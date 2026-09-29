@@ -1,0 +1,6 @@
+[gal_newton] memory cap 7.0 GB (guard at 90%; cgroup unlimited), threads 2, GAL_PC=(gal_pc.make_pc)
+[gal_newton] prolonging seed 8,8,16,4 -> 8,8,16,8
+[gal_newton] DtN Omega anchor for the final solve: 0.47200000000000003
+[gal_newton] Krylov workspace 0.06 GB (n=13721, restart 300, defl 60)
+[gal_newton] size=8,8,16,8 n=13721 Re 65 -> 65
+[gal_newton] ABORT (preconditioner): gal_pc.make_pc failed (GalPCMemoryError: gal_pc: preconditioner 'coupled' at size 8,8,16,8 (bm=32, trace=full, dtype=f64) needs ~5.56 GB > cap 1.63 GB.  Modelled GB [bm=1: 0.817, bm=2: 1.29, bm=4: 2.23, bm=8: 3.89, bm=16: 5.55, bm=32: 5.56].  No smaller configuration is substituted automatically: choose bm/dtype/size explicitly (GAL_PC_BM, GAL_PC_DTYPE) or raise the cap.) at budget 1.63 GB

@@ -1,0 +1,473 @@
+{
+ "meta": "64_Z0_Z2 energy-route NK inputs; value=null means not certified; ind = plug-in (INDICATIVE/ASSUMED)",
+ "params": {
+  "nu": {
+   "value": 0.03076923076923077,
+   "ind": null,
+   "status": "PROVED",
+   "source": "Re=65"
+  },
+  "Omega": {
+   "value": 0.42,
+   "ind": null,
+   "status": "PROVED",
+   "source": "worst end of certified Omega range (23)"
+  },
+  "q2": {
+   "value": null,
+   "ind": 0.3,
+   "status": "OPEN",
+   "source": "47 §2 (D1-b: wall/Stokes + r=100 BC, RC-28 C1/C2)"
+  },
+  "Lam_P": {
+   "value": null,
+   "ind": 4.0,
+   "status": "OPEN",
+   "source": "47 §4.2 far-element tail Poincare (level-2 bubble constant OPEN, RC-28 C4)"
+  },
+  "C_grad": {
+   "value": null,
+   "ind": 10.0,
+   "status": "OPEN",
+   "source": "47 §4.1 C_nabla = sup||W grad u||/||u||_XS on J (weighted BS/CZ)"
+  },
+  "c_E": {
+   "value": null,
+   "ind": 30.0,
+   "status": "OPEN",
+   "source": "47 RC-28 C3: H2 extension across r=1 and r=100, O(5-30)"
+  },
+  "I_W": {
+   "value": 1.584,
+   "ind": null,
+   "status": "INDICATIVE",
+   "source": "47 §3 (float quadrature)"
+  },
+  "K_T": {
+   "value": null,
+   "ind": 100,
+   "status": "OPEN",
+   "source": "harmonics in T: K_E (GP-E, 46 row 5) or K_GP=287"
+  },
+  "kappa_R": {
+   "value": 142.48,
+   "ind": null,
+   "status": "PROVED",
+   "source": "06"
+  },
+  "kappa_ct": {
+   "value": null,
+   "ind": 2.0,
+   "status": "OPEN",
+   "source": "47 §5.1 ||C L_ct||_{T->X_S}; 1-D test 0.6-3.9 (47 §5.2)"
+  },
+  "S_norm": {
+   "value": null,
+   "ind": 0.5,
+   "status": "OPEN",
+   "source": "47 §5.1 ||L_tt^-1 L_tc C L_ct||_T; Schur-rule design value (47 §5.3)"
+  },
+  "beta_tc": {
+   "value": null,
+   "ind": 1.0,
+   "status": "OPEN",
+   "source": "64 §2.2 NEW: ||L_tt^-1 L_tc||_{X_S->T}"
+  },
+  "Ep_X": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "source": "D2: ||E^p||_X (36 §4, 48): X-proxy 0.95 (N10 raw, Galerkin, p=8), ~0.1-0.16 (LSQ / syn)"
+  },
+  "eps_round": {
+   "value": null,
+   "ind": 1e-06,
+   "status": "OPEN",
+   "source": "38 certinv a-posteriori + 48 §4 amplification (delta<=4e-6 rel)"
+  },
+  "eps_tt": {
+   "value": null,
+   "ind": 0.0,
+   "status": "OPEN",
+   "source": "D1-b: 0 if Lax-Milgram exact on T with wall/Stokes; else parametrix defect"
+  },
+  "A_core": {
+   "value": null,
+   "ind": 3000.0,
+   "status": "OPEN",
+   "source": "||A_dagger||_{Y_S->X_S} by column sweep (64 §3.2); triangle bound H_p*||T|| ~1e7-1e10"
+  },
+  "E_nw": {
+   "value": null,
+   "ind": 1560.0,
+   "status": "INDICATIVE",
+   "source": "43 §4 non-wall e-block"
+  },
+  "B_nw": {
+   "value": null,
+   "ind": 1120.0,
+   "status": "INDICATIVE",
+   "source": "24/43 b-block non-wall"
+  },
+  "b_wall": {
+   "value": null,
+   "ind": 77000.0,
+   "status": "INDICATIVE",
+   "source": "39 b-row wall, m slot (target 4.5e-12)"
+  },
+  "W_blk": {
+   "value": null,
+   "ind": 2100.0,
+   "status": "INDICATIVE",
+   "source": "39 d1/2 wall block after split"
+  },
+  "A_g": {
+   "value": null,
+   "ind": 1500.0,
+   "status": "ASSUMED",
+   "source": "time-tail block ||L_1^-1|| (19) or GP-E 1/(nu(1-q)) -- not computed"
+  },
+  "A_ext": {
+   "value": null,
+   "ind": 1500.0,
+   "status": "ASSUMED",
+   "source": "exterior/far-wake blocks (03, AGP, AR4; 07) at final drag"
+  },
+  "kappa_Q": {
+   "value": null,
+   "ind": 1000.0,
+   "status": "OPEN",
+   "source": "47 §3 item 3: ||C Q||_{L2(D)->X_S}"
+  },
+  "L0": {
+   "value": 299.67,
+   "ind": null,
+   "status": "PROVED",
+   "source": "27 §1 (2 kappa_R + 14.70)"
+  },
+  "L1": {
+   "value": 286.96,
+   "ind": null,
+   "status": "PROVED",
+   "source": "27 §1 (2 kappa_R + 2)"
+  },
+  "C_TA": {
+   "value": null,
+   "ind": 0.0,
+   "status": "OPEN",
+   "source": "64 §2.4 NEW GAP: tail -> T-row omega/grad omega/P~ on A=[98,99]; 0 iff A is tail-free"
+  },
+  "use_supGP": {
+   "value": null,
+   "ind": 0,
+   "status": "OPEN",
+   "source": "D1-e: 1 = sup-GP time tail in D (19/30/40/45), 0 = GP-E (47 §6 ii)"
+  },
+  "tau_A": {
+   "value": null,
+   "ind": 11.22,
+   "status": "INDICATIVE",
+   "source": "02 v10 N96 (pre-rdeal; lower bound on G_W, 45 N2)"
+  },
+  "ell_K": {
+   "value": null,
+   "ind": 0.0156,
+   "status": "INDICATIVE",
+   "source": "30: layer scale sqrt(nu/(K Omega)) at K=287"
+  },
+  "A_w": {
+   "value": null,
+   "ind": 3000.0,
+   "status": "OPEN",
+   "source": "30 §6.2 core inverse on wall-flux class (must be computed)"
+  },
+  "B_w": {
+   "value": null,
+   "ind": 100.0,
+   "status": "OPEN",
+   "source": "30 §6.2 layer part of core wall field"
+  },
+  "Gamma_t": {
+   "value": null,
+   "ind": 1.0,
+   "status": "OPEN",
+   "source": "30 §7 tail wall trace ratio"
+  },
+  "q_w": {
+   "value": null,
+   "ind": 0.3,
+   "status": "INDICATIVE",
+   "source": "30/45 wall loop q(K_GP)"
+  },
+  "z_gg": {
+   "value": null,
+   "ind": 0.5,
+   "status": "OPEN",
+   "source": "time-tail self term: q+dq (45; needs G_W<=3.95 at K=287) or GP-E coercivity defect (47 §6, RC-28 C9)"
+  },
+  "z_cg": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "source": "14 R8 / 47 §6 R7: harmonics crossing K_tail, time-tail -> core"
+  },
+  "z_gc": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "source": "same, core -> time tail"
+  },
+  "c_tg": {
+   "value": null,
+   "ind": 0.02,
+   "status": "OPEN",
+   "source": "time tail -> T (per unit theta_T): G_tot I_W/(nu(1-q2)) x cross-K weight"
+  },
+  "c_gt": {
+   "value": null,
+   "ind": 0.5,
+   "status": "OPEN",
+   "source": "T -> time tail via C_t (47 §3; 123 at rho=1) x GP gain; per 1/theta_T"
+  },
+  "c_Gamma": {
+   "value": null,
+   "ind": 0.004,
+   "status": "INDICATIVE",
+   "source": "19 §2 collar commutator coefficient"
+  },
+  "Xi": {
+   "value": null,
+   "ind": 10.0,
+   "status": "OPEN",
+   "source": "19 §2 collar datum (IFACE-REG)"
+  },
+  "z_refl": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "source": "24 §1.2/31 R9 reflection parametrix mismatch at r=100 (sup-GP harmonics only)"
+  },
+  "G_W": {
+   "value": null,
+   "ind": 11.22,
+   "status": "INDICATIVE",
+   "source": "wall shear sup; 20 §3.5 layer drift mismatch G/(K Omega)"
+  },
+  "z_ec": {
+   "value": null,
+   "ind": 0.05,
+   "status": "OPEN",
+   "source": "core/interior -> exterior rows (T-row, DtN in A)"
+  },
+  "z_ce": {
+   "value": null,
+   "ind": 0.05,
+   "status": "OPEN",
+   "source": "exterior -> core rows"
+  },
+  "eps_ext": {
+   "value": null,
+   "ind": 0.0,
+   "status": "OPEN",
+   "source": "exterior group-A inverse defect (exact inverse => 0)"
+  },
+  "F_S": {
+   "value": null,
+   "ind": 1e-12,
+   "status": "OPEN",
+   "source": "||F(xbar)||_{Y_S} (working target)"
+  },
+  "F_T": {
+   "value": null,
+   "ind": 1e-12,
+   "status": "OPEN",
+   "source": "theta_Y||P_T F(xbar)||_{Y_T} (x-bar not in T: Galerkin/aliasing residual)"
+  },
+  "r_cap": {
+   "value": null,
+   "ind": 0.03,
+   "status": "INDICATIVE",
+   "source": "10 §B.3: ball must stay in the certified Omega range"
+  }
+ },
+ "z0_entries": [
+  {
+   "row": "c",
+   "col": "c",
+   "name": "eps_core(D2+round)",
+   "expr": "Ep_X + eps_round",
+   "source": "36 §4, 48, 38"
+  },
+  {
+   "row": "c",
+   "col": "t",
+   "name": "glue kappa_ct/theta_T",
+   "expr": "kappa_ct/theta_T",
+   "source": "47 §5.1"
+  },
+  {
+   "row": "t",
+   "col": "c",
+   "name": "glue theta_T*beta*Ep (NEW)",
+   "expr": "theta_T*beta_tc*Ep_X",
+   "source": "64 §2.2"
+  },
+  {
+   "row": "t",
+   "col": "t",
+   "name": "glue ||S||",
+   "expr": "S_norm",
+   "source": "47 §5.1"
+  },
+  {
+   "row": "t",
+   "col": "t",
+   "name": "tail coercivity defect",
+   "expr": "eps_tt",
+   "source": "47 §2 / D1-b"
+  },
+  {
+   "row": "c",
+   "col": "g",
+   "name": "time-tail -> core",
+   "expr": "z_cg",
+   "source": "14 R8, 47 §6"
+  },
+  {
+   "row": "g",
+   "col": "c",
+   "name": "core -> time-tail",
+   "expr": "z_gc",
+   "source": "14 R8, 47 §6"
+  },
+  {
+   "row": "g",
+   "col": "g",
+   "name": "time-tail self (q+dq / GP-E)",
+   "expr": "z_gg",
+   "source": "19, 40, 45 / 47 §6"
+  },
+  {
+   "row": "c",
+   "col": "g",
+   "name": "wall Wiener Z_tc",
+   "expr": "use_supGP*A_w*tau_A*0.7805*ell_K/sqrt(6)/(1-q_w)*Gamma_t",
+   "source": "30 §6.2 (1)"
+  },
+  {
+   "row": "g",
+   "col": "c",
+   "name": "wall Wiener Z_ct",
+   "expr": "use_supGP*tau_A*B_w/(K_T*Omega)",
+   "source": "30 §6.2 (2)"
+  },
+  {
+   "row": "g",
+   "col": "g",
+   "name": "wall drift mismatch G/(K Om)",
+   "expr": "use_supGP*G_W/(K_T*Omega)",
+   "source": "20 §3.5, 13 §7"
+  },
+  {
+   "row": "t",
+   "col": "g",
+   "name": "time-tail -> T",
+   "expr": "theta_T*c_tg",
+   "source": "64 §2.3"
+  },
+  {
+   "row": "g",
+   "col": "t",
+   "name": "T -> time-tail",
+   "expr": "c_gt/theta_T",
+   "source": "47 §3 (C_t), 64 §2.3"
+  },
+  {
+   "row": "e",
+   "col": "c",
+   "name": "Z0^Gamma collar c_G*Xi",
+   "expr": "c_Gamma*Xi",
+   "source": "19 §2"
+  },
+  {
+   "row": "g",
+   "col": "c",
+   "name": "Z0^Gamma reflection (supGP)",
+   "expr": "use_supGP*z_refl",
+   "source": "24 §1.2, 31 R9"
+  },
+  {
+   "row": "e",
+   "col": "t",
+   "name": "Z0^Gamma tail trace (NEW)",
+   "expr": "C_TA/theta_T",
+   "source": "64 §2.4"
+  },
+  {
+   "row": "e",
+   "col": "c",
+   "name": "interface core->ext",
+   "expr": "z_ec",
+   "source": "18, 34"
+  },
+  {
+   "row": "c",
+   "col": "e",
+   "name": "interface ext->core",
+   "expr": "z_ce",
+   "source": "18, 34"
+  },
+  {
+   "row": "e",
+   "col": "e",
+   "name": "exterior defect",
+   "expr": "eps_ext",
+   "source": "03/07/08"
+  }
+ ],
+ "lip_rows": [
+  {
+   "yrow": "S",
+   "name": "core x core -> Y_S",
+   "expr": "L0 + L1/sigma_b",
+   "source": "27 §1, 43"
+  },
+  {
+   "yrow": "S",
+   "name": "tail -> interface sup",
+   "expr": "2*kappa_R**2*0.564*c_E/(Lam_P*theta_T)",
+   "source": "47 §4.1 row 4"
+  },
+  {
+   "yrow": "S",
+   "name": "tail -> T-row derivs (GAP)",
+   "expr": "2*kappa_R*C_TA/theta_T",
+   "source": "64 §2.4"
+  },
+  {
+   "yrow": "T",
+   "name": "core x core -> Y_T",
+   "expr": "2*I_W*C_grad",
+   "source": "47 §4.1 row 1"
+  },
+  {
+   "yrow": "T",
+   "name": "core x tail -> Y_T",
+   "expr": "2*(1/Lam_P + C_grad/Lam_P**2)/sqrt(2)/theta_T",
+   "source": "47 §4.1 row 2 (x2 both orders)"
+  },
+  {
+   "yrow": "T",
+   "name": "tail x tail -> Y_T",
+   "expr": "2*sqrt(2*K_T)*0.564*c_E/(Lam_P**2*theta_T**2)",
+   "source": "47 §4.1 row 3 + RC-28 C8"
+  }
+ ],
+ "A_blocks": {
+  "SS": "max(A_core, E_nw, sigma_b*(B_nw+b_wall), W_blk, A_g, A_ext)",
+  "ST": "kappa_Q",
+  "TS": "theta_T*beta_tc*A_core",
+  "TT": "theta_T*(1/(nu*(1-q2)) + beta_tc*kappa_Q)"
+ },
+ "Y0_direct": false
+}

@@ -1,0 +1,7 @@
+VALIDATION vs arb (24x20 R_n=8 Re=40 lam=0, arb certificate 593.626546):
+   N=961 k=22  rho <= 1.757e-10   ||A^{-1}P||_inf <= 593.626546   (0.1 s)
+
+PRODUCTION (the grid that gives Re_c = 46.558):
+   95x48 R_n=100  steady block, lam=0 (E2/B1)                  N=9121  rho <= 3.330e-08   ||A^{-1}P||_inf <= 562771.5355   (24 s)
+   64x32 R_n=100  k=2 block, lam=2i Om0 (discrete non-resonance) N=4097  rho <= 7.224e-09   ||A^{-1}P||_inf <= 47320.2085   (9 s)
+   64x32 R_n=100  k=3 block, lam=3i Om0                        N=4097  rho <= 5.916e-09   ||A^{-1}P||_inf <= 32181.9540   (9 s)

@@ -1,0 +1,6 @@
+[gal_bc] row-B DtN = symbol (auto; M=8, threshold 350)
+block(0,0): max|diff|/max|B| = 7.05e-18  (fast 18.2s, gal_jac 110.0s)
+block(1,1): max|diff|/max|B| = 7.05e-18  (fast 16.9s, gal_jac 114.9s)
+block(2,1): max|diff|/max|B| = 5.70e-16  (fast 7.0s, gal_jac 94.4s)
+S adjoint: 1.04e-15
+P adjoint: 9.13e-16

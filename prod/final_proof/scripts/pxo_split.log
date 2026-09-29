@@ -1,0 +1,25 @@
+0,equal,20,10000 a: {'loc': 2.6041, 'psi': 5.5434, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885} | b_loc: {'loc': 253.4443, 'psi': 675.4632, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885}
+0,equal,20,1000 a: {'loc': 4.6093, 'psi': 17.7431, 'pres': 0.8034, 'cut': 1.9172, 'gapratio': 0.4573} | b_loc: {'loc': 96.2367, 'psi': 339.884, 'pres': 0.8767, 'cut': 1.9172, 'gapratio': 0.4573}
+0,wide,20,10000 a: {'loc': 2.2124, 'psi': 3.7042, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937} | b_loc: {'loc': 284.1485, 'psi': 535.4309, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937}
+0,wide,20,1000 a: {'loc': 4.022, 'psi': 14.9085, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561} | b_loc: {'loc': 77.8696, 'psi': 223.6841, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561}
+1,equal,20,10000 a: {'loc': 0.0003, 'psi': 0.3878, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885} | b_loc: {'loc': 5.8591, 'psi': 29.9288, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885}
+1,equal,20,1000 a: {'loc': 0.1568, 'psi': 29.1588, 'pres': 0.8034, 'cut': 1.9172, 'gapratio': 0.4573} | b_loc: {'loc': 15.4839, 'psi': 80.4886, 'pres': 0.8767, 'cut': 1.9172, 'gapratio': 0.4573}
+1,wide,20,10000 a: {'loc': 0.0005, 'psi': 0.5015, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937} | b_loc: {'loc': 4.0255, 'psi': 22.9386, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937}
+1,wide,20,1000 a: {'loc': 0.2549, 'psi': 37.3244, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561} | b_loc: {'loc': 11.907, 'psi': 67.6843, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561}
+2,equal,20,10000 a: {'loc': 0.0001, 'psi': 0.3876, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885} | b_loc: {'loc': 0.2872, 'psi': 2.5843, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885}
+2,equal,20,1000 a: {'loc': 0.0025, 'psi': 0.9134, 'pres': 0.8034, 'cut': 1.9172, 'gapratio': 0.4573} | b_loc: {'loc': 2.7218, 'psi': 21.5068, 'pres': 0.8767, 'cut': 1.9172, 'gapratio': 0.4573}
+2,wide,20,10000 a: {'loc': 0.0002, 'psi': 0.4008, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937} | b_loc: {'loc': 0.1473, 'psi': 1.517, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937}
+2,wide,20,1000 a: {'loc': 0.007, 'psi': 2.1587, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561} | b_loc: {'loc': 1.7935, 'psi': 16.7006, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561}
+4,equal,20,10000 a: {'loc': 0.0001, 'psi': 0.3876, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885} | b_loc: {'loc': 0.0367, 'psi': 0.7754, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885}
+4,equal,20,1000 a: {'loc': 0.0012, 'psi': 0.8066, 'pres': 0.8034, 'cut': 1.9172, 'gapratio': 0.4573} | b_loc: {'loc': 0.1336, 'psi': 2.0774, 'pres': 0.8767, 'cut': 1.9172, 'gapratio': 0.4573}
+4,wide,20,10000 a: {'loc': 0.0001, 'psi': 0.4007, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937} | b_loc: {'loc': 0.028, 'psi': 0.7178, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937}
+4,wide,20,1000 a: {'loc': 0.0014, 'psi': 0.8142, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561} | b_loc: {'loc': 0.0874, 'psi': 1.5733, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561}
+8,equal,20,10000 a: {'loc': 0.0, 'psi': 0.3875, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885} | b_loc: {'loc': 0.0184, 'psi': 0.7332, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885}
+8,equal,20,1000 a: {'loc': 0.0006, 'psi': 0.805, 'pres': 0.8034, 'cut': 1.9172, 'gapratio': 0.4573} | b_loc: {'loc': 0.0412, 'psi': 1.4346, 'pres': 0.8767, 'cut': 1.9172, 'gapratio': 0.4573}
+8,wide,20,10000 a: {'loc': 0.0001, 'psi': 0.4007, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937} | b_loc: {'loc': 0.014, 'psi': 0.6881, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937}
+8,wide,20,1000 a: {'loc': 0.0007, 'psi': 0.8116, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561} | b_loc: {'loc': 0.0302, 'psi': 1.2048, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561}
+16,equal,20,10000 a: {'loc': 0.0, 'psi': 0.3875, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885} | b_loc: {'loc': 0.0092, 'psi': 0.7122, 'pres': 0.3482, 'cut': 1.2068, 'gapratio': 0.2885}
+16,equal,20,1000 a: {'loc': 0.0003, 'psi': 0.8042, 'pres': 0.8034, 'cut': 1.9172, 'gapratio': 0.4573} | b_loc: {'loc': 0.0206, 'psi': 1.3847, 'pres': 0.8767, 'cut': 1.9172, 'gapratio': 0.4573}
+16,wide,20,10000 a: {'loc': 0.0, 'psi': 0.4007, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937} | b_loc: {'loc': 0.007, 'psi': 0.6733, 'pres': 0.3167, 'cut': 0.8046, 'gapratio': 0.3937}
+16,wide,20,1000 a: {'loc': 0.0003, 'psi': 0.8103, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561} | b_loc: {'loc': 0.0151, 'psi': 1.1699, 'pres': 0.7108, 'cut': 1.2781, 'gapratio': 0.5561}
+total 27s

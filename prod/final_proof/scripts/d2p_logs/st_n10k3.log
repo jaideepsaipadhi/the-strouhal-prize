@@ -1,0 +1,7 @@
+N10 K3 m=16 Nn=861  ||G||=8.94e+02 rho(G)=1.344  ||I-Pi||=1.93e+09  ||E||=1.22e+05 rho(E)=0.1296
+  per-block ||P^-1 diag blocks||: 1.17e+04 1.37e+04 5.45e+03 4.83e+03   ||J_off||=7.35e+01
+  r_k=0  (rank removed   0): max||Q_k||=1.37e+04  ||G_s||=8.94e+02 rho(M(G_s))=5.45e+02 | E_s=G_s(I-Pi)G_s: ||E_s||=1.22e+05 rho(M(E_s))=1.00e+05
+  r_k=2  (rank removed   8): max||Q_k||=3.10e+03  ||G_s||=2.00e+02 rho(M(G_s))=1.96e+02 | E_s=G_s(I-Pi)G_s: ||E_s||=1.25e+05 rho(M(E_s))=9.37e+04
+  r_k=4  (rank removed  16): max||Q_k||=1.53e+03  ||G_s||=1.38e+02 rho(M(G_s))=1.22e+02 | E_s=G_s(I-Pi)G_s: ||E_s||=7.93e+04 rho(M(E_s))=4.34e+04
+  r_k=8  (rank removed  32): max||Q_k||=6.72e+02  ||G_s||=1.09e+02 rho(M(G_s))=9.45e+01 | E_s=G_s(I-Pi)G_s: ||E_s||=5.32e+04 rho(M(E_s))=2.54e+04
+  r_k=16 (rank removed  64): max||Q_k||=2.19e+02  ||G_s||=7.76e+01 rho(M(G_s))=6.56e+01 | E_s=G_s(I-Pi)G_s: ||E_s||=3.42e+04 rho(M(E_s))=1.52e+04

@@ -1,0 +1,12 @@
+N16 K3 r1=0.044  n=2040  build 1s  |F|inf=4.88e+04  Om=0.3320
+RES N16: sigma_min(L0)=6.22e-05 (next 2.89e-04)  s_D = 1 - V_D L0^-1 U_D = 1.149e+00  (V_D L0^-1 U_D = -0.1491)  sigma_min(L0|D bordered)=5.97e-05  |L0^-1 U_D|=8.85e+00
+N18 K3 r1=0.044  n=2546  build 1s  |F|inf=6.93e+04  Om=0.3320
+RES N18: sigma_min(L0)=8.52e-05 (next 1.68e-04)  s_D = 1 - V_D L0^-1 U_D = 5.243e-01  (V_D L0^-1 U_D = 0.4757)  sigma_min(L0|D bordered)=5.87e-05  |L0^-1 U_D|=7.02e+00
+N20 K3 r1=0.044  n=3108  build 2s  |F|inf=3.70e+04  Om=0.3320
+RES N20: sigma_min(L0)=5.55e-05 (next 9.43e-05)  s_D = 1 - V_D L0^-1 U_D = -1.975e-02  (V_D L0^-1 U_D = 1.0197)  sigma_min(L0|D bordered)=3.19e-07  |L0^-1 U_D|=3.97e+01
+N22 K3 r1=0.044  n=3726  build 2s  |F|inf=9.21e+04  Om=0.3320
+RES N22: sigma_min(L0)=4.85e-06 (next 1.98e-04)  s_D = 1 - V_D L0^-1 U_D = 2.983e+01  (V_D L0^-1 U_D = -28.8277)  sigma_min(L0|D bordered)=8.66e-05  |L0^-1 U_D|=3.32e+02
+N24 K3 r1=0.044  n=4400  build 3s  |F|inf=5.96e+02  Om=0.3320
+RES N24: sigma_min(L0)=8.29e-07 (next 1.71e-04)  s_D = 1 - V_D L0^-1 U_D = 1.395e+01  (V_D L0^-1 U_D = -12.9511)  sigma_min(L0|D bordered)=1.22e-05  |L0^-1 U_D|=1.18e+03
+N26 K3 r1=0.044  n=5130  build 5s  |F|inf=3.77e+03  Om=0.3320
+RES N26: sigma_min(L0)=1.09e-05 (next 1.54e-04)  s_D = 1 - V_D L0^-1 U_D = 1.632e+00  (V_D L0^-1 U_D = -0.6315)  sigma_min(L0|D bordered)=1.74e-05  |L0^-1 U_D|=8.72e+01

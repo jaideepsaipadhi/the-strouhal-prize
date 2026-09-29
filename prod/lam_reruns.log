@@ -1,0 +1,18 @@
+HOPF (Lambda-fixed, 64x48 R100): Re_c = 46.34444  Omega = 0.356715  St = 0.113546  |Re lam| = 1.6e-12  (380s)
+
+$ python3 -u b4cert48.py 46.2844 46.4044 2>&1 | grep -v '^|J'
+Re=46.28 lam=-1.17396247e-04+3.56681827e-01i |G|=1.4e-14 ||DG^-1||<=7.277e+05 L~1.45e+01 h=2.2e-01 radius=2.1e-08  sign(Re lam) CERTIFIED  (51s)
+Re=46.40 lam=+1.16988827e-04+3.56747112e-01i |G|=1.2e-14 ||DG^-1||<=7.249e+05 L~1.45e+01 h=1.8e-01 radius=1.8e-08  sign(Re lam) CERTIFIED  (50s)
+Re nu' in [1.9532e-03, 1.9532e-03] (secant over the two enclosures)
+
+$ sed -i 's/^Nr, Nt, Rn, Re, Om = 64, 48, 100.0, .*/Nr, Nt, Rn, Re, Om = 64, 48, 100.0, 46.34444, 0.356715/' b23sweep48.py && python3 -u b23sweep48.py
+G_s=2.835 |U|=1.182 |om|=6.35  Y0=12.76  k0=35
+k=  0  rho<=1.5e-04  ||J(ikOm)^-1 P|| <=      18.19  INVERTIBLE  (17s)
+k=  2  rho<=7.6e-06  ||J(ikOm)^-1 P|| <=      40.96  INVERTIBLE  (42s)
+k=  3  rho<=7.9e-06  ||J(ikOm)^-1 P|| <=      41.29  INVERTIBLE  (47s)
+k=  4  rho<=9.4e-06  ||J(ikOm)^-1 P|| <=      42.96  INVERTIBLE  (52s)
+k=  5  rho<=1.2e-05  ||J(ikOm)^-1 P|| <=      45.06  INVERTIBLE  (51s)
+k=  6  rho<=1.3e-05  ||J(ikOm)^-1 P|| <=      47.31  INVERTIBLE  (53s)
+k=  7  rho<=1.7e-05  ||J(ikOm)^-1 P|| <=      49.60  INVERTIBLE  (30s)
+k=  8  rho<=2.3e-05  ||J(ikOm)^-1 P|| <=      51.88  INVERTIBLE  (26s)
+Terminated

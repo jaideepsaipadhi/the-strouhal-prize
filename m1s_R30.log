@@ -1,0 +1,7 @@
+T 14.595282899337054 harmonic amplitudes [1.000e+00 5.347e-02 1.241e-02 3.950e-03 1.210e-03 7.100e-04]
+dim 57121 factor time 159 s; s_min(DF) weighted = 3.877089103619195e-06
+R 30.0 SIG 1.0 smallest eigenvalues [-0.001486-0.j       -0.009826-0.000193j -0.009826+0.000193j
+ -0.009885-0.000154j -0.009885+0.000154j -0.015759-0.j      ]
+  eig -1.49e-03-1.33e-15j: r_peak 1.0, frac r>0.6R 0.05, harmonics [0.04 0.2  1.   0.9  1.   0.2  0.04], Omega-comp 3.6e-02
+  eig -9.83e-03-1.93e-04j: r_peak 1.0, frac r>0.6R 0.00, harmonics [0.03 1.   0.08 0.06 0.05 0.01 0.  ], Omega-comp 4.2e-03
+  eig -9.83e-03+1.93e-04j: r_peak 1.0, frac r>0.6R 0.00, harmonics [0.   0.01 0.05 0.06 0.08 1.   0.03], Omega-comp 4.2e-03

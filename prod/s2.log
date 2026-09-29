@@ -1,0 +1,3 @@
+SELF-CONSISTENT leading eigenvalue, 60x32 R_n=48 -- the only place the t-correction can act
+
+    Re    sigma(fix=False)   sigma(fix=True)    d sigma      Om(False)   Om(True)

@@ -1,0 +1,9 @@
+base ke_base65_coarse.npz (R=30.0, hx=0.040, Nth=128); eigenvalues near sigma=(0.05+0.45j):
+   lam = +0.0064 +0.4104i
+   lam = +0.0257 +0.3684i
+   lam = -0.0613 +0.4969i
+   lam = -0.1187 +0.4503i
+mode normalised to max_theta|om'(wall)| = 1   (lam = +0.0064 +0.4104i, St = Im/pi = 0.1306):
+  r<= 4: sup|u'|=0.353 (at r=3.90)  sup|grad u'|=0.932 (interior r>1+h: 0.793 at r=1.04)  sup|om'|=1.000
+  r<=10: sup|u'|=1.331 (at r=9.78)  sup|grad u'|=0.955 (interior r>1+h: 0.955 at r=9.78)  sup|om'|=1.951
+  r<=30: sup|u'|=3.502 (at r=24.56)  sup|grad u'|=4.158 (interior r>1+h: 4.158 at r=28.82)  sup|om'|=8.768

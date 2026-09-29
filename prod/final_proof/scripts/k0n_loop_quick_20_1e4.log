@@ -1,0 +1,11 @@
+== (R1,R2)=(20,10000) radii [20.0, 69.3, 240.2, 832.6, 2885.4, 10000.0]  [163s]
+  (beta,gam)=(0,0     ) Pi_c= 4.14e+03 | S2 split u       60 g    0.046 psi  4.1e+02 p       16 rem  4.1e+03 | argmax r=741.0 th=3.028
+  (beta,gam)=(0.5,0   ) Pi_c= 1.03e+04 | S2 split u       35 g    0.032 psi  2.5e+02 p      9.3 rem    1e+04 | argmax r=741.0 th=3.028
+  (beta,gam)=(1,0     ) Pi_c= 5.04e+04 | S2 split u       41 g    0.044 psi  3.2e+02 p       11 rem    5e+04 | argmax r=741.0 th=3.028
+  (beta,gam)=(2,0     ) Pi_c=  5.4e+06 | S2 split u    3e+02 g     0.37 psi  2.6e+03 p       81 rem  5.4e+06 | argmax r=741.0 th=3.028
+  (beta,gam)=(0,0.5   ) Pi_c=      749 | S2 split u       11 g    0.011 psi       75 p      2.9 rem  7.5e+02 | argmax r=741.0 th=3.028
+  (beta,gam)=(1,0.5   ) Pi_c= 2.03e+04 | S2 split u       17 g    0.023 psi  1.3e+02 p      4.3 rem    2e+04 | argmax r=741.0 th=3.028
+  (beta,gam)=(2,0.5   ) Pi_c=  2.9e+06 | S2 split u  1.9e+02 g     0.26 psi  1.4e+03 p       44 rem  2.9e+06 | argmax r=741.0 th=3.028
+  (beta,gam)=(3,0     ) Pi_c= 1.12e+09 | S2 split u  4.9e+03 g        6 psi  4.3e+04 p  1.3e+03 rem  1.1e+09 | argmax r=741.0 th=3.028
+  (beta,gam)=(-0.5,0  ) Pi_c= 2.67e+03 | S2 split u  1.5e+02 g      0.1 psi    1e+03 p       40 rem  2.7e+03 | argmax r=586.9 th=2.764
+total 163s

@@ -1,0 +1,37 @@
+{"mode": "diag", "M": 8, "K": 16, "k": 0, "a": 0.0, "N": 2193, "normC": 658.4345454249342, "t_blk": 26.9, "t_lu": 16.7}
+{"mode": "diag", "M": 8, "K": 16, "k": 0, "a": 0.5, "N": 2193, "normC": 2819.92452614816, "t_blk": 26.9, "t_lu": 4.0}
+{"mode": "diag", "M": 8, "K": 16, "k": 0, "a": 1.0, "N": 2193, "normC": 19073.70514389095, "t_blk": 26.9, "t_lu": 4.2}
+{"mode": "diag", "M": 8, "K": 16, "k": 1, "a": 0.0, "N": 2193, "normC": 801.8178251489016, "t_blk": 18.2, "t_lu": 3.8}
+{"mode": "diag", "M": 8, "K": 16, "k": 2, "a": 0.0, "N": 2193, "normC": 30.261116335789836, "t_blk": 17.1, "t_lu": 3.5}
+{"mode": "diag", "M": 8, "K": 16, "k": 4, "a": 0.0, "N": 2193, "normC": 15.962607962810383, "t_blk": 16.2, "t_lu": 4.0}
+{"mode": "diag", "M": 8, "K": 16, "k": 8, "a": 0.0, "N": 2193, "normC": 8.196723052592573, "t_blk": 16.6, "t_lu": 3.7}
+{"mode": "diag", "M": 8, "K": 16, "k": 16, "a": 0.0, "N": 2193, "normC": 4.174913829680265, "t_blk": 14.0, "t_lu": 3.2}
+[gal_bc] row-B DtN = symbol (auto; M=4, threshold 350)
+{"mode": "diag", "M": 12, "K": 16, "k": 0, "a": 0.0, "data_weight": "r^-0", "N": 3225, "normC": 446.97566480106707, "t_blk": 44.0, "t_lu": 9.1}
+{"mode": "diag", "M": 12, "K": 16, "k": 0, "a": 0.5, "data_weight": "r^-0.5", "N": 3225, "normC": 1782.6798079271136, "t_blk": 44.0, "t_lu": 14.2}
+{"mode": "diag", "M": 12, "K": 16, "k": 0, "a": 1.0, "data_weight": "r^-1", "N": 3225, "normC": 11809.395923686983, "t_blk": 44.0, "t_lu": 11.7}
+{"mode": "diag", "M": 12, "K": 16, "k": 0, "a": 0.5, "data_weight": "r^0.5", "N": 3225, "normC": 33.67687399073298, "t_blk": 44.0, "t_lu": 12.1}
+{"mode": "diag", "M": 12, "K": 16, "k": 0, "a": 1.0, "data_weight": "r^1", "N": 3225, "normC": 8.047936513962519, "t_blk": 44.0, "t_lu": 14.5}
+{"mode": "diag", "M": 12, "K": 16, "k": 1, "a": 0.0, "data_weight": "r^-0", "N": 3225, "normC": 1966.7843280106422, "t_blk": 43.1, "t_lu": 12.8}
+{"mode": "diag", "M": 12, "K": 16, "k": 2, "a": 0.0, "data_weight": "r^-0", "N": 3225, "normC": 31.02636105915853, "t_blk": 38.8, "t_lu": 11.8}
+{"mode": "diag", "M": 12, "K": 16, "k": 4, "a": 0.0, "data_weight": "r^-0", "N": 3225, "normC": 16.657640019008948, "t_blk": 38.7, "t_lu": 13.3}
+{"mode": "diag", "M": 12, "K": 16, "k": 16, "a": 0.0, "data_weight": "r^-0", "N": 3225, "normC": 4.260445372213368, "t_blk": 36.0, "t_lu": 12.1}
+{"mode": "diag", "M": 16, "K": 16, "k": 0, "a": 0.0, "data_weight": "r^-0", "N": 4257, "normC": 358.9826591315101, "t_blk": 54.9, "t_lu": 16.0}
+{"mode": "diag", "M": 16, "K": 16, "k": 0, "a": 0.5, "data_weight": "r^-0.5", "N": 4257, "normC": 1328.691119132487, "t_blk": 54.9, "t_lu": 18.2}
+{"mode": "diag", "M": 16, "K": 16, "k": 0, "a": 1.0, "data_weight": "r^-1", "N": 4257, "normC": 8520.36019423159, "t_blk": 54.9, "t_lu": 19.8}
+{"mode": "diag", "M": 16, "K": 16, "k": 0, "a": 0.5, "data_weight": "r^0.5", "N": 4257, "normC": 24.85944141856022, "t_blk": 54.9, "t_lu": 22.1}
+{"mode": "diag", "M": 16, "K": 16, "k": 0, "a": 1.0, "data_weight": "r^1", "N": 4257, "normC": 6.379920014664315, "t_blk": 54.9, "t_lu": 21.0}
+{"mode": "diag", "M": 16, "K": 16, "k": 1, "a": 0.0, "data_weight": "r^-0", "N": 4257, "normC": 9389.178203470925, "t_blk": 51.2, "t_lu": 21.0}
+{"mode": "diag", "M": 16, "K": 16, "k": 2, "a": 0.0, "data_weight": "r^-0", "N": 4257, "normC": 31.189954616841842, "t_blk": 47.8, "t_lu": 21.4}
+{"mode": "diag", "M": 16, "K": 16, "k": 16, "a": 0.0, "data_weight": "r^-0", "N": 4257, "normC": 4.747203807394663, "t_blk": 54.0, "t_lu": 26.9}
+[gal_bc] row-B DtN = symbol (auto; M=5, threshold 350)
+{"mode": "coupled", "M": 5, "kmax": 2, "bordered": true, "N": 6931, "normC": 469.7226953183472, "t_blk": 163.0, "t_lu": 75.5}
+{"mode": "coupled", "M": 5, "kmax": 2, "bordered": false, "N": 6930, "normC": 526.6416889442964, "t_blk": 142.1, "t_lu": 64.6}
+DONE
+[gal_bc] row-B DtN = symbol (auto; M=4, threshold 350)
+{"mode": "coupled", "M": 4, "kmax": 2, "bordered": true, "N": 5671, "normC": 1461.920589289109, "t_blk": 64.6, "t_lu": 28.1}
+{"mode": "coupled", "M": 4, "kmax": 2, "bordered": false, "N": 5670, "normC": 1461.920588241549, "t_blk": 79.6, "t_lu": 33.1}
+[gal_bc] row-B DtN = symbol (auto; M=6, threshold 350)
+{"mode": "coupled", "M": 6, "kmax": 2, "bordered": true, "N": 8191, "normC": 17221.231817491545, "t_blk": 129.9, "t_lu": 97.6}
+{"mode": "coupled", "M": 6, "kmax": 2, "bordered": false, "N": 8190, "normC": 17221.232060683673, "t_blk": 118.9, "t_lu": 69.0}
+DONE2

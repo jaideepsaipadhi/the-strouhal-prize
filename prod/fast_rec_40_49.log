@@ -1,0 +1,11 @@
+[    0.0s] STAGE 1 (Re_c): steady states at (44.0, 46.0, 48.0) on (40,49); k=1 eigenvalue, conj=True
+[   96.7s]   steady Re=10.000 |R|=4.3e-10 C_D=2.756691
+[  139.2s]   steady Re=20.000 |R|=4.5e-10 C_D=2.001534
+[  195.4s]   steady Re=30.000 |R|=4.1e-10 C_D=1.692515
+[  251.3s]   steady Re=40.000 |R|=3.6e-10 C_D=1.499306
+[  294.7s]   steady Re=44.000 |R|=4.4e-10 C_D=1.437979
+[  349.7s]   steady Re=46.000 |R|=4.8e-10 C_D=1.409963
+[  453.6s]   steady Re=48.000 |R|=3.7e-10 C_D=1.383562
+[  925.0s]     Re=44.000 it0 frozen-symbol Om=0.360000 -> lam=-1.137476e-02+0.366106i
+[ 1347.1s]     Re=44.000 it1 frozen-symbol Om=0.366106 -> lam=-1.148152e-02+0.366234i
+exit=124

@@ -1,0 +1,5 @@
+[setup] K=2 M=4 elems=2 p=6 n=9 nq=36
+[dd] residual 1.45s
+[cmp] max|R_dd - arb| = 7.40e-31 (rel 8.0e-31); max|R| 9.20e-01; arb radius 2.0e-58
+[bound] max a-priori 1.39e-27; worst measured/bound 1.00e-03
+PASS (6.0s)

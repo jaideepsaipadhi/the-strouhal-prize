@@ -1,0 +1,31 @@
+[   65.7s]   steady Re=10.000 |R|=4.3e-10 C_D=2.756691
+[  196.7s]   steady Re=20.000 |R|=4.5e-10 C_D=2.001534
+[  356.7s]   steady Re=30.000 |R|=4.1e-10 C_D=1.692515
+[  489.4s]   steady Re=40.000 |R|=3.6e-10 C_D=1.499306
+[  535.9s]   steady Re=44.000 |R|=4.4e-10 C_D=1.437979
+[  595.2s]   steady Re=46.000 |R|=4.8e-10 C_D=1.409963
+[  696.1s]   steady Re=48.000 |R|=3.7e-10 C_D=1.383562
+[  702.1s]     Re=44.000 it0 frozen-symbol Om=0.370000 -> lam=-1.154962e-02+0.366316i  (block n=2050)
+[  707.6s]     Re=44.000 it1 frozen-symbol Om=0.366316 -> lam=-1.148519e-02+0.366239i  (block n=2050)
+[  714.2s]     Re=44.000 it2 frozen-symbol Om=0.366239 -> lam=-1.148384e-02+0.366237i  (block n=2050)
+RESULT Re=44.0 dealias=True lam=-1.148384e-02+0.366237i
+[  719.5s]     Re=44.000 it0 frozen-symbol Om=0.370000 -> lam=-2.086509e-03+0.374109i  (block n=2050)
+[  725.3s]     Re=44.000 it1 frozen-symbol Om=0.374109 -> lam=-2.104267e-03+0.374150i  (block n=2050)
+[  730.5s]     Re=44.000 it2 frozen-symbol Om=0.374150 -> lam=-2.104442e-03+0.374151i  (block n=2050)
+RESULT Re=44.0 dealias=False lam=-2.104442e-03+0.374151i
+[  736.7s]     Re=46.000 it0 frozen-symbol Om=0.370000 -> lam=-9.312856e-03+0.367956i  (block n=2050)
+[  743.0s]     Re=46.000 it1 frozen-symbol Om=0.367956 -> lam=-9.277630e-03+0.367906i  (block n=2050)
+[  749.6s]     Re=46.000 it2 frozen-symbol Om=0.367906 -> lam=-9.276758e-03+0.367904i  (block n=2050)
+RESULT Re=46.0 dealias=True lam=-9.276758e-03+0.367904i
+[  755.1s]     Re=46.000 it0 frozen-symbol Om=0.370000 -> lam=-6.448789e-04+0.375584i  (block n=2050)
+[  761.0s]     Re=46.000 it1 frozen-symbol Om=0.375584 -> lam=-6.556123e-04+0.375649i  (block n=2050)
+[  767.0s]     Re=46.000 it2 frozen-symbol Om=0.375649 -> lam=-6.557315e-04+0.375649i  (block n=2050)
+RESULT Re=46.0 dealias=False lam=-6.557315e-04+0.375649i
+[  772.5s]     Re=48.000 it0 frozen-symbol Om=0.370000 -> lam=-7.156453e-03+0.369677i  (block n=2050)
+[  778.4s]     Re=48.000 it1 frozen-symbol Om=0.369677 -> lam=-7.150685e-03+0.369668i  (block n=2050)
+RESULT Re=48.0 dealias=True lam=-7.150685e-03+0.369668i
+[  784.1s]     Re=48.000 it0 frozen-symbol Om=0.370000 -> lam=+6.131570e-04+0.377487i  (block n=2050)
+[  789.1s]     Re=48.000 it1 frozen-symbol Om=0.377487 -> lam=+6.275253e-04+0.377589i  (block n=2050)
+[  794.2s]     Re=48.000 it2 frozen-symbol Om=0.377589 -> lam=+6.277386e-04+0.377591i  (block n=2050)
+RESULT Re=48.0 dealias=False lam=+6.277386e-04+0.377591i
+exit=0

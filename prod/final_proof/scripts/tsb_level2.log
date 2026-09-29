@@ -1,0 +1,15 @@
+[small] m=101 nJ=58 nV=106 | T_B: S2=3.415 Lam=9.55 sin2=0.792 | T_perp: S2=3.305 Lam=9.70
+   k=200: T*: S2=3.070 Lam=10.07 sin2=0.361 adjcross=4.9e-16 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=0.9742  T_B=0.9365
+   k=290: T*: S2=3.066 Lam=10.07 sin2=0.285 adjcross=7.8e-16 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=0.9570  T_B=0.8945
+[small] m=50 nJ=58 nV=106 | T_B: S2=3.965 Lam=8.86 sin2=0.961 | T_perp: S2=3.920 Lam=8.91
+   k=200: T*: S2=3.563 Lam=9.34 sin2=0.326 adjcross=1.7e-15 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=0.9740  T_B=0.9275
+   k=290: T*: S2=3.558 Lam=9.35 sin2=0.254 adjcross=2.4e-15 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=0.9549  T_B=0.8883
+[L80f] m=0 nJ=505 nV=841 | T_B: S2=0.861 Lam=6.76 sin2=0.998 | T_perp: S2=0.861 Lam=6.76
+   k=200: T*: S2=0.803 Lam=7.22 sin2=0.205 adjcross=4.6e-13 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=1.0000  T_B=1.0001
+   k=290: T*: S2=0.799 Lam=7.22 sin2=0.181 adjcross=8.7e-13 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=1.0000  T_B=1.0000
+[L80f] m=219 nJ=388 nV=841 | T_B: S2=0.746 Lam=7.19 sin2=0.000 | T_perp: S2=0.702 Lam=7.30
+   k=200: T*: S2=0.670 Lam=7.70 sin2=0.227 adjcross=3.9e-15 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=1.0000  T_B=3306.7305
+   k=290: T*: S2=0.668 Lam=7.70 sin2=0.199 adjcross=4.4e-15 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=1.0000  T_B=3303.4881
+[L80f] m=400 nJ=178 nV=841 | T_B: S2=0.904 Lam=6.34 sin2=0.000 | T_perp: S2=0.830 Lam=6.62
+   k=200: T*: S2=0.823 Lam=6.65 sin2=0.265 adjcross=1.2e-15 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=1.0000  T_B=37593.5437
+   k=290: T*: S2=0.823 Lam=6.65 sin2=0.235 adjcross=2.7e-15 | Stokes Schur: coer/nu T*=1.0000  nu*||Sig^-1|| T*=1.0000  T_B=33408.2129

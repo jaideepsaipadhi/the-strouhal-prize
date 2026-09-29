@@ -1,0 +1,8 @@
+N10 K12 state=syn r1=0.044 dec=0.45  Nn=3017  build 6s
+  exact ||J^-1||_X = 1.2027e+06   (dense inv 11.9s)
+[ideal] B= 6  Z0=||I-Y_B J||_X=8.369e+03
+   [local] B= 6 Bw= 6  Z0=8.965e+03  (window flops 1.8e+11 vs full 2.7e+10)  94s
+   [local] B= 6 Bw= 8  Z0=8.375e+03  (window flops 2.6e+11 vs full 2.7e+10)  145s
+   [local] B= 6 Bw=10  Z0=8.369e+03  (window flops 3.3e+11 vs full 2.7e+10)  104s
+[ideal] B= 8  Z0=||I-Y_B J||_X=1.576e+03
+   [local] B= 8 Bw= 8  Z0=1.702e+03  (window flops 2.6e+11 vs full 2.7e+10)  68s

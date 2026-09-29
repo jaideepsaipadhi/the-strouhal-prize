@@ -1,0 +1,6 @@
+T 13.827730888333496 harmonic amplitudes [1.000e+00 5.747e-02 1.169e-02 3.670e-03 1.020e-03 5.800e-04]
+initial |F| = 4.82999325397751
+Newton 0: |F| = 4.830e+00  Omega = 0.4543901930
+   deflated eigenvalues [-1.103+0.298j -1.103-0.298j  1.12 +0.288j  1.12 -0.288j]
+   gmres info 0, iters 5, 225s
+Newton 1: |F| = 1.110e+01  Omega = 0.9201621362

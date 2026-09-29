@@ -1,0 +1,11 @@
+   gen w L 2: 9.709e-06 (cells 9.71e-06, tail 7.17e-07)
+   gen w yy None: 9.675e-06 (cells 9.68e-06, tail 3.61e-07)
+   gen w dL inf: 0.004855 (cells 0.00485, tail 0.00252)
+   gen w dL 1: 2.232e-05 (cells 2.23e-05, tail 1.95e-06)
+   gen u L inf: 1.005e-07 (cells 1.01e-07, tail 3.16e-09)
+   gen u L 1.05: 1e-07 (cells 1e-07, tail 3.16e-09)
+   gen u dL 3.0: 2.017e-07 (cells 2.02e-07, tail 6.31e-09)
+   gen v L inf: 0.08417 (cells 0.0842, tail 0.0584)
+   gen v L 1.05: 0.08256 (cells 0.0826, tail 0.0584)
+   gen v dL 3.0: 0.001339 (cells 0.00134, tail 0.000329)
+n=1 x0=1.0e+14 (3.33e+12 radii): l_osc=0.173 [33s]

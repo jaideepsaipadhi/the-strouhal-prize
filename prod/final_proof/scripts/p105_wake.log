@@ -1,0 +1,8 @@
+sup W|vbar0| on centreline: 2.190351709568724
+X=   200: W(X)*int |gradG| |vbar0|/W = 10.448
+X=   400: W(X)*int |gradG| |vbar0|/W = 12.622
+X=  1600: W(X)*int |gradG| |vbar0|/W = 14.008
+X=  6400: W(X)*int |gradG| |vbar0|/W = 14.332
+R=    100: deficit 0.219;  phase proxy dU/(nu k Om) at k=1,5,25: 14.83, 2.97, 0.59
+R=   1000: deficit 0.069;  phase proxy dU/(nu k Om) at k=1,5,25: 4.69, 0.94, 0.19
+R=  10000: deficit 0.022;  phase proxy dU/(nu k Om) at k=1,5,25: 1.48, 0.30, 0.06

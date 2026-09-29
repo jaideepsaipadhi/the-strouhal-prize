@@ -1,0 +1,191 @@
+                          Hostile referee report on rp/RP.tex
+
+
+
+Checks: rp/referee/ref check.py → ref check.json (independent of rp linear.py). Paper text
+from pdftotext; p. 313 checked on the rendered image. RP.tex, C4.tex and ledger.json were not
+modified.
+
+
+Findings, most severe first
+F1. CL2 = 2.870 is wrong (R4, Task-4 table). (a) |L2 |1 = ∥F −1 [|k|/(1 + k 2 )]∥1 = 2.870, from
+    the closed form − 2π 1
+                           (e−y Ei(y) + ey E1 (y)). (b) The sign is wrong. The correct kernel is h(y) =
+       1   −y          y
+    − 2π (e Ei(y) − e E1 (y)), which I checked against direct oscillatory quadrature at y = 0.5, 2, 10
+    (agreement to 10−9 ). RP’s version has a −1/(πy) tail, so its L1 norm is infinite. The value 2.870
+    is an artefact of cutting the integral off at y = 50. The correct value is CL2 = 0.8276 (closed form
+    plus quad), confirmed by FFT: 0.8277. The scaling claim (τ -independence) and |L1 − 1|1 = 1 are
+    correct. (c) MATERIAL: a wrong number labelled measured. It happens to be a valid (loose)
+    upper bound. (d) Replace it with 0.8276 and fix the formula.
+F2. Claim B, “every φ-loss comes from one device”, is false as stated. (a) Abstract and §2:
+    one device, ⟨τ ⟩/τ ≤ ⟨x0 ⟩φ . (b) The four cited sites are verified verbatim: p. 302 (“To get bounds
+    depending only on x0 and not on the Strouhal number”); (3.8) p. 313; Lemma 3.5 p. 312; and
+                                      1        1        φ
+    Prop. 3.13 p. 318, “we used τ − 4s ≤ ⟨τ ⟩− 4s ⟨x0 ⟩ 4s ”. Lemma A.4 itself is τ -explicit (C|τ |−1/4 ); the
+    conversion happens where it is used (Props. 3.10, 3.13). There are further conversion sites that
+    RP’s D-list omits: A.8/A.9 enter Prop. 3.10 as ⟨x0 ⟩φ in B1 (p. 316). But Prop. 3.8’s φ2 involves
+    no τ : “The proof follows at once from Lemma A.3 and (3.4)” (p. 314), and A.3’s constant is
+    τ -independent by scaling. RP’s own item D4 concedes this loss is in the lossy v-weight ⟨x⟩1−φ .
+    The constraint 1 − p1 < φ in (1.16) is also τ -free. (c) MATERIAL, but it does not change the
+    conclusion. The binding periodic losses have two sources: the τ -conversion (D1, D2) and the
+    weight choice (D4). The second is removed by re-weighting Pu, Pv, which is a norm redesign
+    rather than dropping the conversion. (d) Restate B that way.
+F3. Claim D, “intrinsic” resonance floor: the model is correct, but it is intrinsic only to
+    non-phase-tracking contraction schemes. It is not intrinsic to the problem, and W14
+                                               2       4                                                   2
+    would remove it. (a) x0 ≳ (2cu /(eτ   √ )) ≈ 10 radii, “regardless of weights”, growing like Re .
+    (b) Model verified. With cu = a1 / 4π, a1 = λCd (the drag in units ρU ν is CRd ReD /2 = λCd ),
+    cu = 9.87 at Cd = 1.40. The first Picard correction of a free mode is Λ− eΛ− z u0 . Its relative
+                         √                     √               √
+    sup is maxz τ cu (z/ x0 )e−βz = cu τ /(eβ x0 ) = cu /(eτ x0 ), using β ≃ τ 2 and βx0 ≈ 52 ≫ 1.
+    The numbers reproduce: 2.5 × 105 paper units, 1.00 × 104 radii. It is dimensionally consistent: in
+    paper units cu carries length1/2 . Scaling is wrong. In radii, x0 ∝ c2u /(τ 2 λ) ∝ λ3 /ω 2 , which is Re3
+    at fixed ω. RP’s own table gives a slope of 2.51 in log–log over Re 50–1000, because ω roughly
+    doubles; that is not Re2 . (Only τ −2 scales like Re2 .) Not intrinsic.        The Duhamel operator
+    is Volterra in x. Its n-th iterate on a free mode is Λn− eΛ− z ( u0 )n /n!. With the true u0 =
+                                                                      R                               R
+         √    √                 √
+    2cu ( x − x0 ), supz (2cu τ z)n e−βz /n! → 0R superexponentially, so the Neumann series converges
+    for every x0 . Its sum is the phase factor eiτ u0 , of modulus ≈ 1, i.e. the exact transport by 1+u0 .
+
+                                                      1
+     The threshold therefore comes only from asking the one-step map to contract in a norm that
+     bounds the √ kernels by2 absolute     value. Bounding the resolvent by absolute values is catastrophic:
+                                2          2
+     supz e2cu τ z−βz = ecu τ /β ≈ ecu ≈ e97 . Bounding it by phase gives O(1). So linearising the
+     periodic sector about the mean wake (W14), or any phase-tracking (WKB) resolvent, puts this
+     term in the linear operator. What remains is quadratic in the periodic amplitude, which is small
+                                                                             √
+     near onset.  Infer,    heuristic    only: u0 is y-dependent on the same   x scale as the mode, so the
+                                                            2
+              R
+     phase τ u0 (x, y)dx is y-dependent. Through ∂y that gives an extra shear-dephasing damping
+     rate of order τ 2 |∂y Φ|2 ∼ τ 2 c2u ≫ β. The mean-wake-linearised periodic vorticity mode would then
+     decay much faster than the uniform-flow β suggests, and the “floor” would be removed, not merely
+     moved. (c) MATERIAL. “Intrinsic” and “cannot be beaten in the uniform-flow framework” (§3)
+     must be weakened to “binding for any one-step contraction about uniform flow that bounds the
+     advective phase by absolute value”. It is not a floor on the near-zone size for other techniques.
+     (d) Relabel D. Make W14 (or a phase/WKB resolvent for ∂x − ∆y + inτ + u0 ·) a primary route,
+     not an “optional” one. Replace “grows like Re2 ” with “∝ λ3 /ω 2 in radii (slope ≈ 2.5 over Re
+     50–1000 at fixed Cd )”.
+
+F4. Claim E: the nonlinear coupling is unchecked, and the sizing formula assumes a block
+    structure that is not established. (a) κosc = 21 with Cosc ∝ 1/τ ; x0 = max{steady, periodic}.
+    (b) RP checks only linear kernels. W6 (“(3.4) in the split norm”) is labelled routine; it is not. (i)
+    Loop through the velocity reconstruction. At n ̸= 0, Lu = ik/(Λ− +inτ ) and Λ− +iα ≃ −(k 2 +α2 ).
+    At |k| ∼ x−1/2 ≪ α, i.e. everywhere beyond 190 radii, this gives Pu ≃ −α−2 ∂y Pω: a τ −2 factor
+    on every slaved vorticity fed back into Pu. The loop Pu → P0 ω Pu → ωsl → Pu has power-count
+    gain ρ τ −3 x−3/2 with the oscillation route (R6) and ρ τ −4 x−3/2 with absolute values. Neither is
+           √
+    “ρ/(τ x0 )”. This is W9 in disguise, and it bears directly on Cosc . (ii) Weight mismatch. P0 ω ·Pu
+    with Pu at ⟨x⟩−1+φ gives slaved vorticity at x−2+φ , which does not fit the proposed ⟨x⟩2 weight
+    on ωsl . The weights need φ = 0 on Pu, or ⟨x⟩2−φ on ωsl . (iii) Cross-sector τ -constants. Under
+    E the τ -factors move into constants. The periodic×periodic→ n = 0 terms (Pu Pu in S, Pu Pω
+    in the ω0 source) are estimated in the steady sector at κs = 41 . If any of them carries τ −a , it
+    enters x0 as τ −4a ; one τ −1 alone is 2 × 107 . The max{·, ·} formula of §5 implicitly assumes that
+                                                                               −1/2
+    the off-diagonal Lipschitz blocks carry no τ -factor, or gain enough x0         to absorb it. This is
+    not shown. (iv) Compatible parts. The n = 0 products from periodic Eulerian velocity (width
+    |y| ∼ x, L2 size x−1/2 ) are better than the steady ones in u, v. Vorticity products stay on the heat
+    scale, so the ρβ weights survive. (c) MATERIAL. E is a coherent power-counting proposal, not
+    a closed scheme. “Periodic exponent 21 with constant ∼ 1/τ ” is conditional on W9, which RP
+    itself calls “unknown whether true”, and on (iii). (d) Add W6′ : the Lipschitz block matrix with
+    explicit τ -powers in every block. Make E conditional on W9 explicitly (not “W6–W11”). Do not
+    quote the 1.2 × 107 –3.4 × 108 range as “proved-bookkeeping route”.
+
+F5. Sizing honesty (G). (a) 1.2 × 107 –3.4 × 108 radii (κs = 14 ); 104 –1.8 × 107 with W12. (b) The
+    arithmetic reproduces: (2 · 66)4 /25, (4 · 76)4 /25, (2 · 66)8 /25 = 3.7√
+                                                                            × 1015 . But all constants are set
+    to 1, and every constant already made explicit is > 1: Carlson 2 2, R2’s 1.79, Mikhlin Cp → ∞
+    as p → 1. They enter to the 4th power at κ = 41 . The figures are therefore optimistic (lower)
+    estimates, not “directionally conservative”. Also (1.16)’s “1 − p1 < φ” forces p away from 1 if
+    φ → 0 is wanted, which raises Cp . (c) MATERIAL for the downstream corpus. (d) Label them
+    “unit-constant lower sketches”.
+
+F6. τ at Re = 50 (A, G). (a) Williamson fit St = 0.2175 − 5.1064/Re = 0.1154, τ = 0.0145. (b)
+    The conversion is right: ωR = π St (time R/U ), τ = ωR /λ (paper time ν/U 2 ), λ = ReD /2. So
+    τ = πSt/λ = 0.01450, β = 2.100 × 10−4 , and the e-fold is 1/(βλ) = 190.5 radii. Also correct:
+    β = τ 2 (1+O(τ 2 )), |ImΛ− |/β = 69, 1/|Λ− | = 69.0. However, the corpus Hopf value 0.73741 (D/U
+
+                                                      2
+      units) at Rec ≈ 46.6 is Stc = 0.1174, and St increases with Re. RP’s St(50) = 0.1154 is below the
+      onset value, so the fit is the low outlier (Williamson 1988 parallel-shedding fit and Roshko both
+      give ≈ 0.122–0.123). For St 0.12/0.13: τ = 0.0151/0.0163, e-fold 176/150 radii. (c) COSMETIC:
+      all thresholds scale like τ −2 , about −12%, and RP’s choice is the conservative direction. (d) Use
+      St≈ 0.122 ± 0.004 and drop the “agrees within 1.7%” claim (it compares with an onset value).
+
+ F7. b is exactly −β/2, not “to O(α4 )”. b(α) = 41 (1 − s1 ) and β = 21 (s1 − 1) identically. (c)
+     COSMETIC. (d) State the identity.
+
+ F8. R2 statement at small x; unsharp Carlson. (a) |K1,n |1 ≤ 1.787(1 − θ)−1/2 e−θβx + ϵ(x).
+     (b) The displayed bound is correct; I re-derived every step, including |∂k Λ− | = 2|k|/|Λ0 | and
+     g ≥ |k|/2 on |k| ≥ 1. But ϵ(x) is not small near 0: the bound is 2.04 at x = 1, 3.38 at 10−2 and
+     5.84 at 10−4 , since it grows like x−1/8 . Duhamel integrands need x − x̃ → 0, so a builder must
+     use the full formula, not “1.787”.
+                                  p      The table row “true ≤ 1” for n ̸= 0 is measured,
+                                                                                  √       not proved.
+     Carlson:                         2    2
+               taking the weight a + y in place of a + |y| gives the constant 2π = 2.507 instead
+         √
+     of 2 2. That improves R2 to 1.583 and R3 to 1.057. (c) COSMETIC. (d) State R2 as a sup over
+     x ≥ x∗ or keep the full formula; optionally sharpen.
+
+ F9. W1 parameter conflict. W1 fixes β = 2, but Lemma 3.2 (p. 310) requires “β > 2” (and
+     Def. 1.2 requires 13                                     5
+                       7 ≤ β ≤ 3). (c) COSMETIC. (d) Take β = 2 .
+
+F10. Typo claim I: CONFIRMED. The image of p. 313 reads “since |b(τ )| ≤ Cτ −2 ≤ C⟨x0 ⟩2φ ”.
+     It should be |b(τ )|−1 , since |b| ∼ τ 2 /4. REF2 (item on ωN,3 ) already used the corrected form
+     silently, but no earlier report flags it. Harmless.
+
+
+ Items verified correct (safe to build on)
+                                         √
+  R1 (i)–(iii):
+         p       closed form β = 4α 2 /(( 1 + 16α2 + 1)(s + 1)), with α = nτ , matching the paper’s
+                                                           1
+   Λ0 = 1 + 4(k 2 + inτ ) (p. 305). The√bounds α2 /((1 + 4α2 )(1 + α2 )) ≤ β ≤ α2 hold, and so does
+   −ReΛ− ≥ max(β, g) for all k: s2A = ( A2 + 16α2 + A)/2 is monotone in A and |α|. Re-proved, and
+   checked on 2×105 random points with k ∈ [10−6 , 105 ], α ∈ [10−6 , 104 ]: relative margin ≥ −2×10−16 .
+                                                                          √
+  R2 displayed formula and the (1 − θ)−1/2 : the leading constant 2 2(2π)−1/4 = 1.7865. R2 L∞
+   bound as well.
+
+  R3: proof   p re-done. The paper’s K13 = −iσK12 with P0 K12 = Poisson (p. 337) has modulus
+   |k|e −|k|x / k 2 + (nτ )2 , identical to RP’s m, and m is C 0 at k = 0 for n ̸= 0. The constant is
+    √
+   2 2(1.25/4π 2 )1/4 = 1.1931. It is valid for all x > 0 with no x0 condition. The rate is genuine:
+   for |n|τ x ≫ 1, K13 ≈ (nτ )−1 ∂y (Poisson), whose L1 norm is 2/(πx), hence the true constant 2/π.
+   The claim is less surprising than it looks, since the paper’s A.4 already bounds ∥⟨τ x⟩P∂ym K13 ∥q
+   for q ≥ 2. It beats A.4’s Cτ −1/4 x−1/4 only for τ x ≳ 1 (x ≳ 2.8 radii). Below that one must use
+   min(1.193/A, C(1 + log(1/A))).
+
+  R4 |L1 − 1|1 = 1 (kernel − a2 e−a|y| , from L1 = k 2 /(k 2 + (nτ )2 ), p. 307); τ -independence of |L2 |1 ; K0
+   Ls closed form (c2 = 0.39894, c4 = 0.31685, checked by quadrature).
+
+  R5: correct and trivial. The “constant exactly 1” uses only half the exponential, θβ/2. R6
+   identities: correct.
+
+  Claim C (global exponential weight fails): agreed, on the quoted pp. 304, 307, 308.
+
+
+
+                                                        3
+Bottom line
+Safe to build on: R1, R2 (use the full formula at small x), R3 (valid at all x, useful for τ x ≳ 1), R4
+with CL2 = 0.8276, R5, R6, and the β/e-fold numbers. Not safe as stated: CL2 = 2.870 (wrong);
+“sole device” (B); “intrinsic floor” (D); the scheme’s periodic constant 1/τ and the max-form sizing
+(E, G). Resonance floor: the model and its 104 radii are correct for a one-step, absolute-value
+contraction about uniform flow. It is not intrinsic. The Volterra/phase structure sums to a bounded
+phase, and a mean-wake (W14) or WKB linearisation removes it, plausibly adding shear-dephasing
+damping. It is not a floor on near-zone size. Scheme coherence: plausible at power counting for
+products landing in n = 0. It is not demonstrated for the n ̸= 0 loop through Lu ≃ −α−2 ∂y (gain
+ρτ −3 x−3/2 at best), nor for τ -constants in the off-diagonal blocks. E stays conditional, on W9 above
+all, and the x0 table should be read as unit-constant optimistic sketches.
+
+
+
+
+                                                  4
+

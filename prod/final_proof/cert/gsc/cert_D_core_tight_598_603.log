@@ -1,0 +1,8 @@
+# gsc_cert cert N=48 J=24 variant=core pairing=D eta=2.9e-21  K_e=[92, 92, 92, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 105, 96, 90, 85, 81, 78, 67, 66, 53]
+m= 598  est=0.74402  cert_lam=0.7439  CERT  sin2>=0.743900  eps=0.354  [sig=8.2e-13 dmax=1.4e-13 lamG=2 errN=9.9e-14 tau=2.0e-13]  (2 s)
+m= 599  est=0.74298  cert_lam=0.7429  CERT  sin2>=0.742900  eps=0.356  [sig=8.2e-13 dmax=1.4e-13 lamG=2 errN=1.0e-13 tau=2.0e-13]  (3 s)
+m= 600  est=0.74194  cert_lam=0.7419  CERT  sin2>=0.741900  eps=0.357  [sig=8.2e-13 dmax=1.4e-13 lamG=2 errN=1.0e-13 tau=2.0e-13]  (5 s)
+m= 601  est=0.74089  cert_lam=0.7408  CERT  sin2>=0.740800  eps=0.358  [sig=8.2e-13 dmax=1.4e-13 lamG=2 errN=1.0e-13 tau=2.1e-13]  (7 s)
+m= 602  est=0.73985  cert_lam=0.7398  CERT  sin2>=0.739800  eps=0.359  [sig=8.2e-13 dmax=1.4e-13 lamG=2 errN=1.0e-13 tau=2.1e-13]  (9 s)
+m= 603  est=0.73882  cert_lam=0.7387  CERT  sin2>=0.738700  eps=0.360  [sig=8.3e-13 dmax=1.4e-13 lamG=2 errN=1.1e-13 tau=2.1e-13]  (10 s)
+# RESULT m in 598..603 (6 modes): certified 6, failures []; min certified sin2 >= 0.738700 at m=603  (10 s)

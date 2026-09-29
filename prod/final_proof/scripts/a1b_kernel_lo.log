@@ -1,0 +1,39 @@
+nu=0.03077 a=16.25 Om=0.42
+k=   1  L=512 h=0.25000  q=16.2554+0.4199j  kappa=Re q - a=0.0054  screen sqrt(nu/(k Om))=0.2707   (15s)
+   Plancherel ||E_k||_L2: exact 4.36202   grid+multipole 4.35030   (rel -2.69e-03)
+   R=  100.00  W||E||_L2(collar) max over theta =   237.413   circles   159.089
+   R=  100.25  W||E||_L2(collar) max over theta =   212.573   circles   148.994
+   R=  100.50  W||E||_L2(collar) max over theta =   197.332   circles   137.884
+   R=  101.00  W||E||_L2(collar) max over theta =   169.515   circles   114.726
+   R=  103.00  W||E||_L2(collar) max over theta =   140.277   circles     0.000
+   R=  110.00  W||E||_L2(collar) max over theta =   101.261   circles     0.000
+   R=  150.00  W||E||_L2(collar) max over theta =    27.829   circles     0.000
+   Plancherel deficit (mass the grid misses, all charged to the collar at the argmax): +29.748 in quadrature
+   ==> Lambda_R(1) = 237.772 (deficit-corrected 239.626) at R=100, theta=1.418;  Lambda_c(1) = 159.089 at (100, np.float64(1.3962634015954636))   (32s)
+k=   2  L=512 h=0.25000  q=16.2716+0.8389j  kappa=Re q - a=0.0216  screen sqrt(nu/(k Om))=0.1914   (52s)
+   Plancherel ||E_k||_L2: exact 3.05867   grid+multipole 2.98431   (rel -2.43e-02)
+   R=  100.00  W||E||_L2(collar) max over theta =   208.956   circles   134.081
+   R=  100.25  W||E||_L2(collar) max over theta =   183.383   circles   125.669
+   R=  100.50  W||E||_L2(collar) max over theta =   169.308   circles   117.482
+   R=  101.00  W||E||_L2(collar) max over theta =   145.554   circles   100.931
+   R=  103.00  W||E||_L2(collar) max over theta =   104.680   circles     0.000
+   R=  110.00  W||E||_L2(collar) max over theta =    56.681   circles     0.000
+   R=  150.00  W||E||_L2(collar) max over theta =     9.001   circles     0.000
+   Plancherel deficit (mass the grid misses, all charged to the collar at the argmax): +62.396 in quadrature
+   ==> Lambda_R(2) = 209.963 (deficit-corrected 219.039) at R=100, theta=1.418;  Lambda_c(2) = 134.081 at (100, np.float64(1.3962634015954636))   (68s)
+k=   4  L=256 h=0.12500  q=16.3357+1.6712j  kappa=Re q - a=0.0857  screen sqrt(nu/(k Om))=0.1353   (82s)
+   Plancherel ||E_k||_L2: exact 2.12660   grid+multipole 2.06021   (rel -3.12e-02)
+   R=  100.00  W||E||_L2(collar) max over theta =   159.184   circles    97.334
+   R=  100.25  W||E||_L2(collar) max over theta =   130.338   circles    85.159
+   R=  100.50  W||E||_L2(collar) max over theta =   112.411   circles    74.370
+   R=  101.00  W||E||_L2(collar) max over theta =    91.714   circles    62.230
+   R=  103.00  W||E||_L2(collar) max over theta =    49.017   circles     0.000
+   R=  110.00  W||E||_L2(collar) max over theta =    14.165   circles     0.000
+   R=  150.00  W||E||_L2(collar) max over theta =     0.175   circles     0.000
+   R=  300.00  W||E||_L2(collar) max over theta =     0.028   circles     0.000
+   R= 1000.00  W||E||_L2(collar) max over theta =     0.007   circles     0.000
+   R=10000.00  W||E||_L2(collar) max over theta =     0.001   circles     0.000
+   Plancherel deficit (mass the grid misses, all charged to the collar at the argmax): +49.074 in quadrature
+   ==> Lambda_R(4) = 159.679 (deficit-corrected 167.050) at R=100, theta=1.418;  Lambda_c(4) = 97.334 at (100, np.float64(1.3962634015954636))   (104s)
+   resolution check at argmax: h=0.1250: 159.679   h=0.0625 (L=128.0): 160.576   (Plancherel grid 2.09353 vs exact 2.12660)
+done 120s

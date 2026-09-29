@@ -1,0 +1,20 @@
+sympy: L_phi T~phi0 expansion verified
+sympy: MR energy identity verified (2 test pairs, b=c=1/2)
+A: I0 5.0133 XA 1.93928 A(1) 5.7196 | Hnorms ca 1.63055 cb 2.10503 cc 2.10503 |G| 1.88279 |eta G''| 4.21005 Ksup 11.11331
+IMS (31.6, 15.8, 600, 5) d1=0.100656 dI=0.000846159 lam1=-0.0390816 lam3=0.90881 sp2=0.00107355 epsf=1.64313e-25 g1=0.907782 g2=25.4502 g3=0.499107 gap=0.499107 U2c=61.66 C3=0.000875 memb=70.7107
+IMS (31.6, 15.8, 600, 7) d1=0.100656 dI=0.000846159 lam1=-0.0390816 lam3=0.90881 sp2=0.00107355 epsf=1.64313e-25 g1=0.907782 g2=25.4502 g3=0.99839 gap=0.907782 U2c=61.66 C3=0.001575 memb=70.7107
+IMS (31.6, 15.8, 400, 6.8) d1=0.100656 dI=0.000846159 lam1=-0.0390816 lam3=0.90881 sp2=0.00107355 epsf=1.64313e-25 g1=0.907782 g2=25.4502 g3=0.948428 gap=0.907782 U2c=61.66 C3=0.001496 memb=70.7107
+IMS (20, 10, 400, 6.8) d1=0.0408 dI=0.00394784 lam1=-0.0169725 lam3=0.960398 sp2=0.000196468 epsf=8.93822e-6 g1=0.960204 g2=5.22033 g3=0.948428 gap=0.948428 U2c=24.25 C3=0.001496 memb=70.7107
+IMS (16, 8, 300, 6.8) d1=0.0264 dI=0.0109662 lam1=-0.0141457 lam3=0.966993 sp2=0.000135955 epsf=0.0209726 g1=0.923272 g2=1.41593 g3=0.948367 gap=0.923272 U2c=15.25 C3=0.001496 memb=70.7107
+gap 1 R0 200: Gamma 1.6808 Gamma_g 3.0499 a(gap1) 0.5124 a_g 0.5124 Gamma_1(old) 2.0508 Gamma_1(gap-corrected) 2.0508
+gap 1 R0 300: Gamma 1.5232 Gamma_g 2.3591 a(gap1) 0.3877 a_g 0.3877 Gamma_1(old) 1.6333 Gamma_1(gap-corrected) 1.6333
+gap 0.907 R0 200: Gamma 1.6808 Gamma_g 3.3709 a(gap1) 0.5124 a_g 0.5332 Gamma_1(old) 2.0508 Gamma_1(gap-corrected) 2.2495
+gap 0.907 R0 300: Gamma 1.5232 Gamma_g 2.6612 a(gap1) 0.3877 a_g 0.4038 Gamma_1(old) 1.6333 Gamma_1(gap-corrected) 1.7610
+gap 0.90 R0 200: Gamma 1.6808 Gamma_g 3.3974 a(gap1) 0.5124 a_g 0.5350 Gamma_1(old) 2.0508 Gamma_1(gap-corrected) 2.2667
+gap 0.90 R0 300: Gamma 1.5232 Gamma_g 2.6862 a(gap1) 0.3877 a_g 0.4051 Gamma_1(old) 1.6333 Gamma_1(gap-corrected) 1.7719
+gap 1.0 D1 0.0000: ell* 1.00  int_J||Gphi0''||^2<=34.726  int_J||S||^2<=363.190  factor 1/(1-e^{-r ell}) r=0.4876 -> sup Q^{1/2} f0-part <= 6.6601 ||g||
+gap 1.0 D1 0.1331: ell* 1.00  int_J||Gphi0''||^2<=35.762  int_J||S||^2<=366.524  factor 1/(1-e^{-r ell}) r=0.4876 -> sup Q^{1/2} f0-part <= 6.6906 ||g||
+gap 1.0 D1 0.3766: ell* 1.00  int_J||Gphi0''||^2<=37.840  int_J||S||^2<=373.112  factor 1/(1-e^{-r ell}) r=0.4876 -> sup Q^{1/2} f0-part <= 6.7505 ||g||
+gap 0.907 D1 0.0000: ell* 1.25  int_J||Gphi0''||^2<=37.078  int_J||S||^2<=429.846  factor 1/(1-e^{-r ell}) r=0.4234 -> sup Q^{1/2} f0-part <= 7.1765 ||g||
+gap 0.907 D1 0.1331: ell* 1.25  int_J||Gphi0''||^2<=38.232  int_J||S||^2<=433.752  factor 1/(1-e^{-r ell}) r=0.4234 -> sup Q^{1/2} f0-part <= 7.2091 ||g||
+gap 0.907 D1 0.3766: ell* 1.25  int_J||Gphi0''||^2<=40.547  int_J||S||^2<=441.471  factor 1/(1-e^{-r ell}) r=0.4234 -> sup Q^{1/2} f0-part <= 7.2729 ||g||

@@ -1,0 +1,55 @@
+h held at 0.04839 (the R_n=48 Nr=80 value).  Re = 20: the wake is GLOBALLY STABLE,
+so sigma_1 < 0 is a CORRECTNESS REQUIREMENT, not a preference.
+
+  R_n     Nr   Nt  amap    sigma_1      Om_1     St_1    gap s1-s2   #(St~0.09)
+    48.0    80   40  0.75    -0.01538   0.36091  0.1149    +0.02754      0   (a=0.750)
+    48.0    80   40  auto    -0.01980   0.37120  0.1182    +0.03388      0   (a=0.900)
+   100.0    95   40  0.75    -0.05310   0.32653  0.1039    +0.02944      0   (a=0.750)
+   100.0    95   40  auto    -0.04664   0.32398  0.1031    +0.02687      0   (a=0.900)
+   200.0   109   40  0.75    -0.09708   0.35723  0.1137    +0.00104      0   (a=0.750)
+   200.0   109   40  auto    -0.08686   0.34223  0.1089    +0.00761      0   (a=0.900)
+   400.0   124   40  0.75    -0.09384   0.35830  0.1141    +0.00073      0   (a=0.750)
+   400.0   124   40  auto    -0.08238   0.34885  0.1110    +0.00712      0   (a=0.900)
+
+(P1) sigma_1(Re=20) < 0 for: R_n=48/0.75, R_n=48/auto, R_n=100/0.75, R_n=100/auto, R_n=200/0.75, R_n=200/auto, R_n=400/0.75, R_n=400/auto
+
+CROSSING OF THE LEADING MODE for the configurations that pass (P3: should move toward 46.7):
+   R_n=48/0.75  Re= 20.0  sigma_1 =  -0.01538  St = 0.1149  gap +0.02754
+   R_n=48/0.75  Re= 35.0  sigma_1 =  +0.02355  St = 0.1168  gap +0.02818
+   R_n=48/0.75  Re= 45.0  sigma_1 =  +0.04010  St = 0.1177  gap +0.02824
+   R_n=48/0.75  Re= 50.0  sigma_1 =  +0.04702  St = 0.1180  gap +0.02830
+   R_n=48/0.75  Re= 60.0  sigma_1 =  +0.05884  St = 0.1185  gap +0.02839
+   *** R_n=48/0.75  CROSSES AT Re = 25.93   (literature 46.7) ***
+   R_n=48/auto  Re= 20.0  sigma_1 =  -0.01980  St = 0.1182  gap +0.03388
+   R_n=48/auto  Re= 35.0  sigma_1 =  +0.01907  St = 0.1202  gap +0.03381
+   R_n=48/auto  Re= 45.0  sigma_1 =  +0.03856  St = 0.1225  gap +0.03612
+   R_n=48/auto  Re= 50.0  sigma_1 =  +0.04686  St = 0.1237  gap +0.03617
+   R_n=48/auto  Re= 60.0  sigma_1 =  +0.06136  St = 0.1263  gap +0.03572
+   *** R_n=48/auto  CROSSES AT Re = 27.64   (literature 46.7) ***
+   R_n=100/0.75  Re= 20.0  sigma_1 =  -0.05310  St = 0.1039  gap +0.02944
+   R_n=100/0.75  Re= 35.0  sigma_1 =  -0.02673  St = 0.1084  gap +0.00718
+   R_n=100/0.75  Re= 45.0  sigma_1 =  -0.00620  St = 0.1133  gap +0.00679
+   R_n=100/0.75  Re= 50.0  sigma_1 =  +0.00395  St = 0.1141  gap +0.01191
+   R_n=100/0.75  Re= 60.0  sigma_1 =  +0.00024  St = 0.1155  gap +0.03199
+   *** R_n=100/0.75  CROSSES AT Re = 48.05   (literature 46.7) ***
+   R_n=100/auto  Re= 20.0  sigma_1 =  -0.04664  St = 0.1031  gap +0.02687
+   R_n=100/auto  Re= 35.0  sigma_1 =  -0.01937  St = 0.1123  gap +0.02640
+   R_n=100/auto  Re= 45.0  sigma_1 =  -0.00303  St = 0.1183  gap +0.02436
+   R_n=100/auto  Re= 50.0  sigma_1 =  +0.00553  St = 0.1218  gap +0.02388
+   R_n=100/auto  Re= 60.0  sigma_1 =  +0.02037  St = 0.1288  gap +0.02295
+   *** R_n=100/auto  CROSSES AT Re = 46.77   (literature 46.7) ***
+   R_n=200/0.75  Re= 20.0  sigma_1 =  -0.09708  St = 0.1137  gap +0.00104
+   R_n=200/0.75  Re= 35.0  sigma_1 =  -0.02615  St = 0.1118  gap +0.04350
+   R_n=200/0.75  Re= 45.0  sigma_1 =  -0.00014  St = 0.1200  gap +0.04725
+   R_n=200/0.75  Re= 50.0  sigma_1 =  +0.01149  St = 0.1258  gap +0.05230
+   *** R_n=200/0.75  CROSSES AT Re = 45.06   (literature 46.7) ***
+   R_n=200/auto  Re= 20.0  sigma_1 =  -0.08686  St = 0.1089  gap +0.00761
+   R_n=200/auto  Re= 35.0  sigma_1 =  -0.02908  St = 0.1134  gap +0.03015
+   R_n=200/auto  Re= 45.0  sigma_1 =  -0.00609  St = 0.1183  gap +0.04054
+   R_n=200/auto  Re= 50.0  sigma_1 =  +0.00374  St = 0.1225  gap +0.03996
+   *** R_n=200/auto  CROSSES AT Re = 48.10   (literature 46.7) ***
+   R_n=400/0.75  Re= 20.0  sigma_1 =  -0.09384  St = 0.1141  gap +0.00073
+   R_n=400/0.75  Re= 35.0  sigma_1 =  -0.02248  St = 0.1203  gap +0.03825
+   R_n=400/0.75  no crossing in [20,60]
+   R_n=400/auto  Re= 20.0  sigma_1 =  -0.08238  St = 0.1110  gap +0.00712
+   R_n=400/auto  no crossing in [20,60]

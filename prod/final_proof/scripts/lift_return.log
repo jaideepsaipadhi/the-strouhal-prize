@@ -1,0 +1,29 @@
+[0] inputs: Gh*d = 1.2231  G_l(78) = 0.844
+
+[1] norm-product route, k = K_E = 290, worst U over |U_t|,|U_n| <= 1.25
+   rho_R = 7.070, tau_tr = 6.110  (78 §6)
+   m=     1: N_R=0.0418 N_S=0.3117 c_l=61725617.614  G_l(m)=0.826  L_lg=21839986.098  per-mode loop=22050773.783
+   m=     3: N_R=0.0418 N_S=0.3117 c_l=20575206.729  G_l(m)=0.826  L_lg=7281149.542  per-mode loop=7351423.281
+   m=    10: N_R=0.0418 N_S=0.3118 c_l=6172564.944  G_l(m)=0.826  L_lg=2185557.126  per-mode loop=2206651.077
+   m=    30: N_R=0.0419 N_S=0.3122 c_l=2057530.219  G_l(m)=0.826  L_lg=729674.647  per-mode loop=736717.496
+   m=   100: N_R=0.0421 N_S=0.3133 c_l=617288.316  G_l(m)=0.826  L_lg=220119.367  per-mode loop=222245.269
+   m=   300: N_R=0.0428 N_S=0.3166 c_l=205848.489  G_l(m)=0.826  L_lg=74540.986  per-mode loop=75264.768
+   m=   603: N_R=0.0438 N_S=0.3212 c_l=102558.047  G_l(m)=0.826  L_lg=37973.023  per-mode loop=38348.456
+   m=  1000: N_R=0.0451 N_S=0.3269 c_l=62047.121  G_l(m)=0.826  L_lg=23597.004  per-mode loop=23839.941
+   m=  3000: N_R=0.0480 N_S=0.3362 c_l=21541.687  G_l(m)=0.830  L_lg= 8665.965  per-mode loop= 8796.469
+   m=  7900: N_R=0.0230 N_S=0.2051 c_l=10415.353  G_l(m)=0.844  L_lg= 2098.303  per-mode loop= 2165.731
+   m= 20000: N_R=0.0057 N_S=0.0811 c_l=11269.400  G_l(m)=0.752  L_lg=  628.201  per-mode loop=  577.867
+   sup-product loop Gh d * sup G_l * sup L_lg = 2.254e+07   (need < 1; 78 condition L_lg < 0.97)
+
+[2] composite loop ||M(k,m)|| (flat, exact interior Dirichlet field, chi-commutator transmission)
+   sanity: depth -> 5 (transition further from 100) should shrink M like e^{-kappa*depth}
+Traceback (most recent call last):
+  File "/root/cyl/prod/final_proof/scripts/lift_return.py", line 126, in <module>
+    a = np.linalg.norm(M_matrix(KE, m, depth=1.0), 2); b = np.linalg.norm(M_matrix(KE, m, depth=5.0), 2)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cyl/prod/final_proof/scripts/lift_return.py", line 110, in M_matrix
+    T0 = np.trapz(Th, eta, axis=1)
+         ^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/numpy/__init__.py", line 792, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?

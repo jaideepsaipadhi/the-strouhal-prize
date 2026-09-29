@@ -1,0 +1,1 @@
+bc_run.sh: line 11:  1686 Killed                  python3 bc_svd.py $D/o_$t.npz $s --out $D/o_$t.json > $D/o_$t.svd.log 2>&1

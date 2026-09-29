@@ -1,0 +1,10 @@
+Omega=0.441435  M=48
+x= 20.0  int(1-u1)dy=1.03987  Oseen per unit F=0.64758  => F_fit=1.6058  max deficit=0.2389  (Oseen F=1.39: 0.9001)
+x= 30.0  int(1-u1)dy=1.09765  Oseen per unit F=0.70483  => F_fit=1.5573  max deficit=0.2108  (Oseen F=1.39: 0.9797)
+x= 50.0  int(1-u1)dy=1.18128  Oseen per unit F=0.78522  => F_fit=1.5044  max deficit=0.2134  (Oseen F=1.39: 1.0915)
+x= 70.0  int(1-u1)dy=1.23032  Oseen per unit F=0.83475  => F_fit=1.4739  max deficit=0.2068  (Oseen F=1.39: 1.1603)
+x= 90.0  int(1-u1)dy=1.27098  Oseen per unit F=0.86688  => F_fit=1.4662  max deficit=0.1886  (Oseen F=1.39: 1.2050)
+r=  40: max|w_dns-w_osn| = 0.1559  max|w_dns| = 0.2111  (F=1.4662)
+r=  60: max|w_dns-w_osn| = 0.0887  max|w_dns| = 0.2118  (F=1.4662)
+r=  80: max|w_dns-w_osn| = 0.0623  max|w_dns| = 0.1984  (F=1.4662)
+r=  95: max|w_dns-w_osn| = 0.0576  max|w_dns| = 0.1819  (F=1.4662)

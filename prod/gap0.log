@@ -1,0 +1,7 @@
+=== STAGE 1: DOES R_n = 48 RECOVER WITH THE CORRECTED SYMBOL? ===
+    §81 predicted YES (reflection, not distance, was the mechanism).
+   R_n=48 fix=False           NO BRACKET  s(18.0)=-0.12771 s(102.0)=-2.43944
+   R_n=48 fix=True            NO BRACKET  s(18.0)=-0.11479 s(102.0)=-0.30180
+    -> contaminated value was ~26; literature 46.7
+
+=== STAGE 2: Re_c CONVERGENCE, corrected symbol, mode carried ACROSS grids ===

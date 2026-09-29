@@ -1,0 +1,12 @@
+K=1 Nr=24 Nt=20 R_n=8  N=1923   |F|=2.888e-06   steady |res|=1.5e-13  sigma=+0.04687 Om=0.45666
+  J formed (1923 x 1923)
+
+  sigma_max = 6.981983e+02   sigma_min = 3.267840e-08   cond = 2.1366e+10
+  smallest six singular values: 1.1505e-02  1.0131e-02  7.2648e-03  3.0686e-03  3.5641e-05  3.2678e-08
+
+  RIGHT NULL VECTOR, fraction of norm per block:
+    psi0 0.0504 | om0 0.2103 | psi1 0.0000 | om1 0.0000 | scalars 0.9763
+    within om_1: wall row 0.3309 | outer row 0.1011 | interior 0.9382
+
+  |<null vector, time-translation mode>| = 0.000003   (1 = the phase row failed to kill it)
+  |J @ time-translation mode| / sigma_max = 7.0873e-04   (0 = it IS an exact kernel direction)

@@ -1,0 +1,4 @@
+k=0: dim 4500, nnz 1182102, LU 16.9s, solve residual 3.18e-09
+k=1: dim 4500, nnz 1182102, LU 35.8s, solve residual 3.58e-10
+k=3: dim 4500, nnz 1182102, LU 62.0s, solve residual 5.14e-10
+

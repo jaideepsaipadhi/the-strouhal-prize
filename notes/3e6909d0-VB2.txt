@@ -1,0 +1,400 @@
+  VB2: van Baalen, JMFM 9 (2007) 295–342, verified from the full
+                       published text
+     Where x0 comes from, what κ is, and whether the wake wall is dissolved in zone 2
+
+
+
+
+                                                   Abstract
+         Source. This note reads the whole published paper, vb/vanbaalen2007.pdf (48 pp., JMFM
+    pages 295–342). The text was extracted with pdftotext -layout, and every formula this note
+    depends on was checked against rendered page images (pp. 302, 307, 308, 314). No page was
+    unreadable. The published numbering differs from the arXiv numbering the corpus
+    used: the arXiv “Thm 3.8 (κ1 )” does not exist here; the corpus’s “Prop. 1.5” is published Prop. 1.7;
+    and the arXiv “equivalence” Thm 1.4 is split into Thm 1.4 (existence) and Thm 1.8 (converse).
+    The mechanism (p. 308, §3). The contraction is in §3, not §4. It is proved in the paper that x0
+    is fixed by ⟨x0 ⟩ > (C1 C2 ρε−1 )1/κ , together with the parameter constraint ⟨τ ⟩/τ ≤ ⟨x0 ⟩φ . Here ρ is
+    the boundary-data norm. The paper states no other smallness, and none is hidden anywhere in it
+    (searched). The drag enters only through ρ. The exponent. κ is the minimum of the exponents
+    of Props. 3.8–3.14. Its supremum over the admissible parameters is exactly 1/8 (attained at
+    φ = 1/4, η = 0). That is sharper than REF’s κ0 < 1/4. The constants. C1 and C2 are never
+    given, bounded, or tracked; the paper only says they are “independent of x0 ”. With unit constants
+    and ρ ≈ 66, the condition gives x0 ≳ 4 × 1015 cylinder radii from the stated formula, and 2.5 × 1018
+    radii once a missing (1 + ε)2 factor is restored. Verdict. (a) no drag smallness: yes, proved.
+    (b) satisfiable for our flow by a constructive route: conditional. (c) usable Lipschitz trace map:
+    conditional; it is not stated in the paper, but it follows in one line from the displayed estimates,
+    with unknown constant. The wall is dissolved qualitatively. Quantitatively the near zone this route
+    requires is not conceivable, unless C1 C2 ≲ 0.03, which nothing in the paper supports.
+
+
+Contents
+1 Provenance and numbering map                                                                                  1
+
+2 Item 1: the mechanism and the quantifier order                                                                2
+
+3 Item 2: the exponents                                                                                         3
+
+4 Item 3: constants and an explicit x0                                                                          3
+
+5 Item 4: Lipschitz dependence                                                                                  4
+
+6 Item 5: the compatibility condition                                                                           4
+
+7 Item 6: the period τ                                                                                          5
+
+8 Item 7: Prop. 1.7 (the corpus’s “Prop. 1.5”) and its proof, §6                                                5
+
+9 Item 8: the linear estimates against the corpus                                                               5
+
+
+                                                       1
+10 Item 9: errors, gaps and typos                                                                                                 6
+
+11 Verdict                                                                                                                        6
+
+12 What the paper does not cover                                                                                                  7
+
+
+1     Provenance and numbering map
+Reading. All 48 pages were read, pp. 295–342: abstract, §§1–7, Appendix A and the references. The
+paper has seven sections; VB’s “Sections 5–8” do not exist. §4 is “Asymptotics”, §5 “Refined asymp-
+totics”, §6 “Checking the applicability to the usual exterior problem” (Prop. 1.7), and §7 “Estimates
+on the boundary data” (Thm 1.8). The PDF is typeset text, so pdftotext is faithful. Formula-critical
+pages were compared against the rendered images and agree. Quotations below give the printed page
+(JMFM numbering).
+
+
+ Corpus (arXiv, via VB/REF)           Published (this file)                                Remark
+ Thm 1.4 “equivalent”                 Thm 1.4 (p. 303) + Thm 1.8 (p. 304)                  existence and converse are separate
+ Thm 3.8, κ1                          no such item; §3.3 (3.6), Props. 3.8–3.14            κ never stated as a number
+ Prop. 3.7, κ0                        Prop. 3.8 (p. 314)                                   same formula as REF quoted
+ Prop. 1.5 (PR solutions)             Prop. 1.7 (p. 304), proof §6
+ (1.17) bounds on P, Q                (3.4) (p. 309)                                       published (1.17) is Cor. 1.5’s estimate
+ Cor. 1.7 (a1 , a2 , a3 )             (1.3)–(1.6), (1.9), Cors. 1.5–1.6                    six coefficients a1 ..a6
+ “Section 4: contraction”             §3 opening, p. 308
+
+
+VB’s Def. 1.1 transcription is confirmed (p. 302, (1.15)), including the exact weights |||u|||∞, 1 and
+                                                                                                                            2
+|||ω|||2, 3 . RI1’s “verbatim risk” is therefore closed: the weight is exactly 12 . VB’s (1.16) transcription
+          4
+                                         r
+had three omissions: q < 2, φ < 1+2r       , and ξ ≥ min(φ, η) where VB wrote ξ ≥ φ, ξ ≥ η.
+
+
+2     Item 1: the mechanism and the quantifier order
+Shows, Thm 1.4 (p. 303), verbatim: “If x0 is sufficiently large, and ν and w are in the class
+Ci (ρ) with parameters satisfying (1.16), then there exist ρ′ > ρ and a (locally) unique solution to (1.1)
+in Cu (ρ′ ) with parameters satisfying (1.16).”
+     Shows, proof (p. 308, §3 opening), verbatim: “we will prove that if the parameters satisfy
+(1.16), then there exists κ > 0, such that for all ui , vi and ωi , i = 1, 2 with |||(ui , vi , ωi )||| ≤ ρ̃, we have
+
+ |||F(ui , vi , ωi )||| ≤ C1 ∥(ν, Hν, w)∥ + C2 ⟨x0 ⟩−κ ρ̃2 ,    |||F(u1 , ..) − F(u2 , ..)||| ≤ C2 ⟨x0 ⟩−κ |||(u1 − u2 , ..)||| ρ̃.
+                                                                           1/κ
+Let ρ > 0 and 0 < ε < 12 . If ∥(ν, Hν, w)∥ ≤ ρ and ⟨x0 ⟩ > C1 C2 ρε−1           , the map F is a contraction
+in B0 ((1 + ε)C1 ρ) ⊂ W.” It continues: “the letter C stands for a constant which may change its value
+from instance to instance, but is independent of x0 , |||(u, v, ω)||| and ∥(ν, Hν, w)∥.”
+    Quantifier order, as the proof establishes it. Fix the parameters (β, p, q, r, φ, η, ξ) satisfying
+(1.16). This fixes C1 , C2 and κ. Next fix ρ and ε. Then x0 must satisfy two conditions:
+                                                         1/κ
+                                    ⟨x0 ⟩ > C1 C2 ρ/ε               and ⟨x0 ⟩φ ≥ ⟨τ ⟩/τ.
+
+The second is the (1.16) row “ ⟨ττ ⟩ ≤ ⟨x0 ⟩φ ” (p. 302); p. 302 gives its purpose as “To get bounds
+depending only on x0 and not on the Strouhal number τ ”. After that, the conclusion holds for all
+
+
+                                                                2
+data in Ci (ρ). So x0 = x0 (ρ; parameters, ε, τ ). The theorem’s wording (“If x0 is sufficiently large, and
+. . . Ci (ρ)”) hides the dependence on ρ; the proof makes it explicit. VB’s inferred form (VB eq. (1)) is
+confirmed, with CL = C1 and CN = C2 .
+      Hidden smallness: a search of the whole text. “small” occurs only in non-hypothesis
+contexts: p. 297, “smaller order”; p. 312, “(small) nonlinear correction”; p. 309, “choose p1 as small as
+possible”; p. 330, “ε is arbitrarily small”. “sufficiently” occurs only as “x0 sufficiently large” (Thm 1.4,
+Prop. 1.7, Thm 1.8, §6) and “decays sufficiently fast” (p. 319, Lemma 4.1 motivation). “choose” occurs
+only for exponent choices (ε1 = φ, ε2 = φ/2, p. 315; γi , σ, p. 323). “there exist(s) a constant” always
+introduces an unquantified C. Nothing bounds the drag, the lift, ρ, or the shape of the data.
+The only other conditions are: (i) the data must lie in Ci (ρ), i.e. have finite trace norm and satisfy
+M0 (P0 w) = 0 (Def. 1.3); (ii) the parameter window (1.16); (iii) the period condition. Prop. 1.7 adds
+r > (2 min(η, ξ))−1 (p. 331), but that is not a size condition.
+      Why the nonlinearity gains ⟨x0 ⟩−κ although the norm is scale-invariant (Infer from
+Props. 3.8–3.14 and p. 302). The gain is bought by the deliberately lossy weights: |||v|||∞,1−φ on a
+field of size x−1 , and η, ξ on the y ∼ x scale. Each nonlinear term then inherits a surplus of x−φ/2
+or x−(1/4−φ/2−η) . The data are not small; the nonlinearity is merely weaker than the norm is able to
+measure.
+      Conclusion (item 1). proved (in the paper, modulo the errors of §9): x0 depends only on ρ,
+the fixed exponents, ε and τ . It does not depend on drag, lift or data shape, except through ρ.
+
+
+3    Item 2: the exponents
+Shows. (3.6) (p. 312): “there exist constants C and κ > 0 such that |||(uN , vN , ωN )||| ≤ C⟨x0 ⟩−κ |||(u, v, ω)|||2 ”.
+The paper never writes κ as a formula; it assembles it from:
+
+            Prop. (page)            term                exponent (verbatim definition)
+            3.8 (314)               uN,6 , vN,6         κ0 = min( φ2 , 12 − η + ξ − φ)
+            3.9 (314)               ωN,1..3             κ1,1 = min( 14 − φ2 − η, 12 − ξ)
+            3.10 (315)              vN,1,2,3,7          κ1,2 = min(κ1,1 , φ2 , 12 − η + ξ − 2φ)
+            3.11 (316)              uN,1..3             κ1,3 = min(κ1,2 , 12 − (1 + 2r 1
+                                                                                         )φ, 12 − ξ + η − φr )
+                                                               1
+            3.12 (317)              ωN,4                κ2,1 = 4 − η
+            3.13, 3.14 (318–319)    vN,4,5,8 , uN,4,5   κ2,2 = κ2,3 = min(κ2,1 , φ2 )
+
+Infer: κ = min(κ0 , κ1,3 , κ2,3 ). The two binding terms are φ2 and 14 − φ2 − η. Their minimum is at most
+1                          1                                                        1       3          4
+8 , with equality iff φ = 4 and η = 0. The other constraints are then slack if 8 ≤ ξ ≤ 8 and p < 3 .
+certified-computation (grid over φ, η, ξ, r under (1.16) and ξ ≥ φ; vb/vb2/vb2 kappa.py/.json):
+the maximum is 0.125 at (φ, η, ξ) = (0.25, 0, 0.25). The analytic argument above is the proof; the grid
+is a check.
+    Against REF. REF’s inference “the contraction exponent inherits κ0 < 1/4” is confirmed:
+κ ≤ κ0 ≤ φ/2. It is also sharpened to κ ≤ 1/8 by Prop. 3.9’s 41 − φ2 − η. REF’s “≥ 2 × 108 radii
+at κ → 1/4” is therefore superseded: κ = 1/4 is not reachable. REF’s heuristic t ≤ 1/8 is now the
+exact value. VB’s table rows κ = 1/2 and κ = 0.163 are closed-negative: both lie outside what
+the proof gives. Caveat: 1/8 is the ceiling of this proof, not a property of Navier–Stokes. A sharper
+proof might do better (open).
+
+
+4    Item 3: constants and an explicit x0
+Shows. No constant in §3 is explicit. C1 is assembled from Lemmas 3.1, 3.3 and 3.6 via (3.3), and from
+Lemmas 3.2, 3.4 (Mikhlin–Hörmander, Cp “there exist constants”) and 3.5. C2 is assembled from (3.4),
+
+                                                          3
+Lemma 3.7 and Appendix A (Lemmas A.1–A.9). Several of these proofs are abbreviated: “Omitting
+the details for concision” (p. 310, Lemma 3.1); “we omit the details” (Lemmas A.5, A.8, A.9, 5.5);
+“we easily get” (Props. 3.12–3.14). Every constant also depends on the exponents (Lemma 3.2 has
+Cβ and Cβ,γ ; Lemma 3.7 blows up as p1 → 1). Near the optimum p → 1+ , η → 0 these constants are
+uncontrolled. The paper gives no constant, no bound on one, and no bookkeeping.
+    Formula. With ε ∈ (0, 21 ), the stated condition is at best ⟨x0 ⟩κ > 2C1 C2 ρ (take ε → 21 ). With
+                                                                          2
+the self-map factor restored (§9, E1) it becomes ⟨x0 ⟩κ > (1+ε)ε  C1 C2 ρ ≥ 4.5 C1 C2 ρ. Units (p. 296,
+verbatim): “With appropriate scalings, we can set |u∞ | = u∞ = 1 and Re = 1 without loss of
+generality. The scale of the Reynolds number then translates to the scale of ub .” Paper lengths are
+therefore lengths in units of ν/U . The corpus has U = 1, radius 1 and ν = 1/λ, so xpaper = λxours
+and xradii
+      0    = xpaper
+              0     /λ with λ = 23.5 at ReD = 47. This confirms VB/REF. The same rescaling gives
+the drag in paper units as λCd , and |a1 | = |2a2 | = λCd by (1.7) and a1 + 2a2 = 0 (p. 297). The sign
+is convention-dependent.
+
+                x0 in cylinder radii, ρ = 65.7, κ = 1/8      C1 C2 = 1               10          100
+                stated condition (ε → 21 )                   3.8 × 1015
+                                                                              3.8 × 1023
+                                                                                           3.8 × 1031
+                                    2
+                corrected (×(1 + ε) )                        2.5 × 1018       2.5 × 1026   2.5 × 1034
+
+conditional on unknown C1 C2 . ρ = 65.7 is VB’s analytic leading-order value of the solution norm
+(β = 2), measured/analytic, reused. The theorem needs the data norm ∥(ν, Hν, w)∥. Infer from
+(7.1): the two differ by the O(⟨x0 ⟩−κ ) nonlinear trace and by the bounded symbols Lu , Lv , so they
+are of the same order, but that has not been computed. Because the exponent is 1/κ = 8, a factor 3
+in ρ moves x0 by a factor of 6.6 × 103 . For x0 = 103 radii (2.35 × 104 paper units) one would need
+C1 C2 ≤ 0.027 (stated form) or ≤ 0.012 (corrected). Infer: C1 ≳ 1, because ωL (x0 ) = w (p. 306,
+ωL (x) = K1 (x − x0 )w and K1 (0) = id), so |||ωL ||| ≥ ∥(0, 0, w)∥. That would require C2 ≲ 0.03, and
+no such bound is available. Status of explicit x0 : open. There is no text-supported upper or lower
+bound, only a sufficient condition with unknown constants.
+
+
+5    Item 4: Lipschitz dependence
+Shows. Absent. The paper never uses the words “Lipschitz” or “continuous dependence”. The
+abstract says only “coefficients depending mildly on the boundary data” (p. 295). Cors. 1.5 and 1.6
+give constants that “depend on x0 , |||(u, v, ω)||| and ∥(ν, Hν, w)∥” (p. 303), with no statement of how.
+    Infer (one line, not in the paper). The data enter F only through the linear terms (uL , vL , ωL ),
+which are linear in (ν, w) and bounded by C1 (§3.2). The two displayed estimates on p. 308 therefore
+give, for solutions z1 , z2 in the ball with data d1 , d2 ,
+                                        C1
+                    |||z1 − z2 ||| ≤       ∥d1 − d2 ∥,       θ = C2 ⟨x0 ⟩−κ (1 + ε)C1 ρ < 1.
+                                       1−θ
+The trace norm at x0 is dominated by the W norm (§1.3 defines it by replacing the supx ), so the
+trace map (ν, w) 7→ (u, v, ω)(x0 ) is Lipschitz with the same constant. The constant is structured
+(C1 /(1 − θ)) but not explicit. Not covered even by this inference: (i) the trace of ∂x ω (η in
+(1.11)) and the pressure. These are what an elliptic near zone would consume as RNeumann-type data,
+and they are not in the W norm. (ii) The coefficients a1 ..a6 . a1 = −M0 (IP0 w)− Ω+ P0 (vω) (Cor. 1.5,
+p. 303) is Lipschitz by the same argument together with (3.4) (Infer). a2 , a3 (Cor. 1.6) need the extra
+hypothesis ∥ρ 1 −(1+ε)φ Sν∥1 < ∞, and no modulus is given. Status: conditional (derivable, with
+               2
+unknown constant, in the paper’s own norms only).
+
+
+                                                         4
+6    Item 5: the compatibility condition
+Shows. The “center-stable manifold compatibility condition” is not only the scalar M0 (P0 w) = 0. At
+the linear level (p. 299): “we thus have to restrict the boundary conditions z(x0 ) to the linear center-
+stable manifold”. The manifold        parametrised as Ps z0 = LV w + LE ν (p. 300). Nonlinearly, (1.13)
+                               R ∞ isL(x
+holds: z(x0 ) = LV w +LE ν − x0 e 0 −x̃) (1−Ps )q. Here z = (ω, η, u, v) has four components and there
+are two free functions (w, ν). P. 301: “The functions w and ν can be determined by inverting any two of
+the four (linear and local) relations (1.13), the two remaining relations, which correspond to the central-
+stable manifold condition . . . being automatically satisfied since we know that the solution exist.” So
+the condition is two functional relations on the four-component trace (infinite-dimensional). In
+addition, Def. 1.3 (p. 302) imposes the one scalar condition M0 (P0 w) = 0. Thm 1.8’s proof (p. 332)
+shows that this scalar is necessary for any solution in Cu : “This is compatible with IP0 w ∈ Lq only if
+M0 (P0 w) vanishes.” For symmetric flows it is automatic (p. 302: “a trivial consequence of the fact
+that w is an odd function of y”). VB/REF’s reading “one scalar condition” is therefore incomplete:
+it is correct for the class condition, but the abstract’s phrase refers to the whole manifold restriction.
+     Consequence for a construction (Infer). Thm 1.4 is not a Dirichlet problem. One prescribes
+the manifold coordinates (ν, w), and the boundary values (u, v, ω)(x0 ) are then outputs via (7.1).
+A coupled scheme must exchange (ν, w) against the complementary trace. That is a Dirichlet-to-
+Neumann-type interface, not a Dirichlet interface.                                               R
+     Drag and lift. They are outputs, not free parameters. a1 (Cor. 1.5), a2 = M0 (Sν) − P0 (vω)
+and a3 = M0 (SHν) (Cor. 1.6, p. 303) are functionals of the data and of the solution. The link to the
+force, (1.7), belongs to the exterior problem; for time-periodic flows the author labels it conjectural
+(p. 299: “we consider these physical interpretations as conjectures”).
+
+
+7    Item 6: the period τ
+Shows (p. 296): “time-periodic boundary data ub (y, t) = n∈Z einτ t ub,n (y) where τ > 0 is the ba-
+                                                              P
+sic frequency (Strouhal number)”. τ is a temporal frequency in paper units, as VB/REF read it
+(confirmed). The paper treats time-periodic flow on the half-plane; stationary flow is the special
+case with only the n = 0 mode. The title is “. . . from Stationary Wakes to Time Periodic Flows”.
+    Steady base flow (Infer). Steady data have only n = 0. F maps n = 0 fields to n = 0 fields
+(products of n = 0 modes stay n = 0), and every τ -dependent kernel bound acts through P, which
+annihilates
+          √ them. So   τ may be chosen freely, e.g. τ = 1, which makes the period condition vacuous
+                     φ
+(⟨1⟩/1 = 2 ≤ ⟨x0 ⟩ ). Prize (periodic) (conditional, sizing): τp = ωshed /λ ≈ 0.377/23.5 = 0.016,
+so ⟨τ ⟩/τ ≈ 62. At the κ-optimal φ = 14 this gives xpaper
+                                                       0    ≥ 624 ≈ 1.5 × 107 , i.e. 6 × 105 radii. That
+is negligible next to §4. The paper also leaves periodic exterior solutions open (p. 298): “Though
+we believe it should also hold for time periodic solutions of (1.2) just after the Hopf bifurcation, this
+question is left open in this present work”.
+
+
+8    Item 7: Prop. 1.7 (the corpus’s “Prop. 1.5”) and its proof, §6
+Shows (p. 304): “For any stationary solution of (1.2) ‘Physically Reasonable’ (PR) in the sense of
+Finn and Smith . . . , the fields u, v and ω satisfy |||(u, v, ω)||| ≤ C with parameters satisfying (1.16)
+if x0 is sufficiently large. Furthermore ∥ρ 1 v(x0 )∥4 and ∥ρ 1 −(1+ε)φ Sv(x0 )∥1 are bounded for all ε >
+                                            2                   2
+0.” The proof (pp. 330–332) imports the pointwise PR asymptotics (6.1) from Babenko, Clark and
+Galdi, and the Oseen-tensor far field (6.2)–(6.3) from Galdi X.6. It adds the parameter condition
+“r > (2 min(η, ξ))−1 ” (p. 331), which forces η > 0 and so excludes the κ = 1/8 corner. The proof is a
+sketch (“we get immediately”). The ∂y u and ∂y v terms are not written out. Checked here by hand:
+
+
+                                                    5
+                                       1
+the ∂y u term closes exactly when η > 2r , which is the stated condition. C is not quantified. Thm 1.8
+plus local uniqueness then transfers Cors. 1.5–1.6 to PR solutions (p. 304).
+    Applies to our flow? Only if an exact stationary PR solution at Re≈ 47–50 exists, which is
+SD-attainment-open (open). Even then it gives ||| · ||| ≤ C with C not quantified. It is an a posteriori
+characterisation and not on the constructive route (REF F1 confirmed).
+
+
+9    Item 8: the linear estimates against the corpus
+                           1
+                                  q    √                    1
+                                                               q   √
+Shows (p. 307): b(α) =     4   1 − (1 + 1 + 16α )/2 , c(α) = 2 (1 + 1 + 16α2 )/(2 + 32α2 ), and
+                                               2
+
+ReΛ− ≤ b(nτ ) − c(nτ )k 2 for |k| ≤ 1, ≤ b(nτ ) − |k|
+                                                   2 for |k| ≥ 1. The paper’s Λ± = (1 ± Λ0 )/2 with
+Λ0 = 1 + 4(k + inτ ) (p. 305) agrees with VB’s Λ− at nτ = 0. At n = 0: b = 0 and c = 21 , so the
+      p
+                2
+
+paper has −Λ− ≥ k 2 /2 (|k| ≤ 1) and ≥ |k|/2 (|k| ≥ 1). The corpus bound −Λ− ≥ k 2 /(1 + |k|) is at
+least as strong on both ranges and coincides at |k| = 1. No discrepancy. certified-computation
+(vb2 kappa.json): no violation of the paper’s bound for nτ ∈ [0, 5] and |k| ≤ 20; the corpus bound’s
+minimum margin is 0 (roundoff). Remark: b is half of the exact ReΛ− (0), a valid but lossy bound.
+The paper never uses the corpus constants 0.632 or 0.2233. Lemma 3.1 (p. 309) uses M0 (P0 w) = 0
+exactly as VB Claim B does (through ∥P0 Iw∥1 and |∂y K1 |2 ), which confirms that zero mean is the
+mechanism of the ⟨x⟩3/4 weight.
+
+
+10     Item 9: errors, gaps and typos
+E1. Contraction constant (p. 308), material to sizing only. On B0 (R) with R = (1+ε)C1 ρ, the
+    self-map needs C1 ρ + C2 ⟨x0 ⟩−κ R2 ≤ R, i.e. ⟨x0 ⟩κ ≥ (1 + ε)2 C1 C2 ρ/ε. The stated condition lacks
+    the factor (1 + ε)2 ≤ 94 . It is fixable by changing a constant, and it does not affect the theorem.
+
+E2. ξ constraint. Def. 1.2 allows min(φ, η) ≤ ξ, but the proofs use ξ ≥ φ (Lemma 3.3, p. 311: “and
+    ξ ≥ φ”; Lemma 3.6, p. 312; Props. 3.12–3.14: “φ ≤ ξ”). Read (1.16) with ξ ≥ φ.
+
+E3. Typo in (1.16) (p. 302, checked on the image): “ 12 + η − ξ − φr w > 0” has a stray w. It is
+    harmless.
+
+E4. κ is never assembled, and (3.6) gives no formula. It is inferred in §3 above.
+
+E5. Abbreviated proofs. Lemma 3.1 (“omitting the details”), A.5, A.8, A.9, 5.5 (“we omit the
+    details”), Props. 3.12–3.14 (“easily”) and Prop. 1.7 (“immediately”). I could not reconstruct
+    every A[·]/B[·] exponent bookkeeping of Props. 3.9–3.11 line by line. I spot-checked Prop. 3.9’s
+    ωN,1 exponents (⟨x0 ⟩−1/2+φ + ⟨x0 ⟩−1/2+ξ ) against Lemma 3.7 and they are consistent. The rest
+    is unverified here, though no inconsistency was seen.
+
+E6. Weight inconsistency (harmless). Lemma 3.3 bounds |||uL,1 |||q, 1 − 1 while (1.15) uses 12 − 1q .
+                                                                    2  2q
+    The former is stronger.
+
+E7. Numbering (§1): the corpus’s citations “Thm 3.8”, “Prop. 3.7”, “Prop. 1.5”, “(1.17)” and
+    “Cor. 1.7” do not match the published version.
+
+
+11     Verdict
+Definition (owner’s): “The wake wall is dissolved in zone 2” means that there is a proved theorem
+whose hypotheses (a) contain no drag smallness, (b) are satisfiable for our flow at Re≈ 47–50 at some
+
+                                                   6
+ finite x0 via a constructive route (near-zone data + Thm 1.4), and (c) deliver the wake in a form a
+ coupled construction can use (a Lipschitz trace map).
+
+(a) YES. Argument: p. 308 shows the only small factor is ⟨x0 ⟩−κ , with x0 > (C1 C2 ρ/ε)1/κ , and the
+    text search (§2) found no drag, lift or data-size hypothesis. Conclusion: proved in the paper,
+    subject to E1 and E2, which are constant- and parameter-level and fixable. It was conditional
+    in VB; it is now closed.
+
+(b) CONDITIONAL. Argument: Thm 1.4 needs data (ν, w) ∈ Ci (ρ) at x = x0 with x0 above the
+    threshold. Our flow’s norm is bounded as x0 grows (VB, measured+analytic, ρ ≈ 66; REF F3),
+    so the threshold is finite. Dependencies: (i) a near-zone solution that reaches x = x0 and supplies
+    manifold coordinates (ν, w) with M0 (P0 w) = 0 (automatic by symmetry for the steady base flow);
+    (ii) the unknown C1 , C2 ; (iii) the region x < x0 , which is unbounded laterally and upstream and
+    which no theorem here covers; (iv) the matching of the complementary trace (§6). Prop. 1.7 is not
+    needed. Conclusion: conditional. Finiteness of x0 is proved; its value is open.
+
+(c) CONDITIONAL. Argument: the paper states no Lipschitz result, but one follows in one line
+    from p. 308 (§5), with constant C1 /(1−θ), in the paper’s trace norm of (u, v, ω)(x0 ). Dependencies:
+    C1 , C2 unknown; ∂x ω(x0 ) and the pressure are not controlled; the norm is the supx -weighted Lpy
+    norm, not the corpus’s spaces. Conclusion: conditional. A structured constant is available, an
+    explicit one is not.
+
+ Overall, stated separately from the arguments. Qualitatively the wall is dissolved in zone 2: a
+ proved theorem handles the O(1)-drag wake with no drag smallness and a finite x0 . Items (b) and (c)
+ are conditional on unknown constants and on the unbuilt matching and lateral zone. Quantitatively,
+ no. The proof’s exponent is at most 1/8, so x0 ≳ (2C1 C2 ρ)8 /λ ≈ 4 × 1015 radii at unit constants.
+ Restoring E1 gives 2.5×1018 . Reaching 103 radii would need C1 C2 ≲ 0.01–0.03. A near zone of that
+ size is not conceivable for a computer-assisted proof. Using this route in practice would require
+ re-proving the estimates with explicit constants and a better exponent: a new paper, not a citation.
+
+
+ 12     What the paper does not cover
+ (1) The region x < x0 : lateral, upstream, and the body. P. 296 says, verbatim: “Getting rid of
+ the obstacle by considering the flow only in the downstream region is a brutal simplification.” (2)
+ Matching to an exterior solution. The only link is Prop. 1.7 + Thm 1.8, which is a posteriori and for
+ PR stationary solutions. (3) Periodic exterior solutions: “left open” (p. 298). (4) Explicit constants:
+ none. (5) The upstream asymptotics and the force identity for periodic flows are called “conjectures”
+ (p. 299). Extensions the author mentions: “our method is constructive and could be systematically
+ used to get higher order asymptotics” (pp. 303–304); (1.17)–(1.18) “should hold with φ = 0” with
+ logarithmic corrections (p. 304); the hope that the “techniques . . . could shed a new light” on (1.2)
+ (p. 296). Nothing is said about constants, the lateral region, or coupling to a near field.
+
+
+
+
+                                                    7
+Status summary
+ No drag smallness; x0 = x0 (ρ, exponents, ε, τ )  proved (p. 308; E1, E2 fixable)
+ κ ≤ 1/8 for this proof                            proved (analytic) + certified-computation
+ VB rows κ = 1/2, 0.163; REF 2 × 108               closed-negative / superseded
+ Explicit C1 , C2 , explicit x0                    open (absent in paper)
+ x0 ≈ 4 × 1015 –2.5 × 1018 radii at C1 C2 = 1      conditional sizing
+ Lipschitz trace map                               conditional (derivable, not stated)
+ Compatibility = 2 functional relations + 1 scalar proved (pp. 301, 302, 332)
+ τ = temporal frequency; vacuous for steady data proved (p. 296) / Infer
+ Linear bounds vs corpus                           consistent; certified-computation
+ Wall dissolved qualitatively / quantitatively     (a) proved, (b)(c) conditional / closed-negative for thi
+Artifacts: vb/vb2/vb2 kappa.py, vb/vb2/vb2 kappa.json. C4.tex, ledger.json, VB.tex and REF.tex
+were not modified.
+
+
+
+
+                                              8
+

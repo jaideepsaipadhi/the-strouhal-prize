@@ -1,0 +1,12 @@
+box: Re in (0.00, 0.15), Im in (0.40, 0.52)
+
+--- 1. N vs Re,  R_n = 32, Nr=60 Nt=48 ---
+   Re= 38.0                           N = 0      max|darg|=1.2126 nside=  192 CERTIFIED     C_D=1.5658
+   Re= 44.0                           N = 0      max|darg|=1.2527 nside=  192 CERTIFIED     C_D=1.4776
+   Re= 48.0                           N = 0      max|darg|=1.2943 nside=  192 CERTIFIED     C_D=1.4282
+   Re= 52.0                           N = 0      max|darg|=0.8499 nside=  384 CERTIFIED     C_D=1.3848
+   Re= 58.0                           N = 1      max|darg|=1.3194 nside=  192 CERTIFIED     C_D=1.3286
+
+--- 2. grid independence (the INTEGER must not move) ---
+   Re= 38.0 Nr= 60 Nt= 48             N = 0      max|darg|=1.2126 nside=  192 CERTIFIED     C_D=1.5658
+   Re= 38.0 Nr= 90 Nt= 64             N = 0      max|darg|=0.8490 nside=  384 CERTIFIED     C_D=1.5503

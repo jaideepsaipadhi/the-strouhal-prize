@@ -1,0 +1,13 @@
+zero-mean U = dU cos(x/R), R=20, dU=1
+ Lam=16.00 dU/(nu Lam)=2.031 | ||S|| exact 0.496  coerc bound 0.635
+ Lam=17.00 dU/(nu Lam)=1.912 | ||S|| exact 0.462  coerc bound 0.581
+ Lam=18.00 dU/(nu Lam)=1.806 | ||S|| exact 0.431  coerc bound 0.534
+ Lam=19.00 dU/(nu Lam)=1.711 | ||S|| exact 0.403  coerc bound 0.492
+ Lam=20.00 dU/(nu Lam)=1.625 | ||S|| exact 0.377  coerc bound 0.455
+ Lam=21.00 dU/(nu Lam)=1.548 | ||S|| exact 0.354  coerc bound 0.422
+ Lam=22.00 dU/(nu Lam)=1.477 | ||S|| exact 0.333  coerc bound 0.393
+ Lam=24.00 dU/(nu Lam)=1.354 | ||S|| exact 0.295  coerc bound 0.343
+ Lam=26.00 dU/(nu Lam)=1.250 | ||S|| exact 0.264  coerc bound 0.301
+ Lam=28.00 dU/(nu Lam)=1.161 | ||S|| exact 0.237  coerc bound 0.267
+ Lam=30.00 dU/(nu Lam)=1.083 | ||S|| exact 0.213  coerc bound 0.238
+ Lam=32.00 dU/(nu Lam)=1.016 | ||S|| exact 0.193  coerc bound 0.213

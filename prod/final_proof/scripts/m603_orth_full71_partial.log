@@ -1,0 +1,17 @@
+# A: elements [4.8593, 5.9031, 7.1712] p=64,64 tau=17.64 ring M = [105, 127]
+A jump                       m= 105 Lt=16  sin2_B=9.970e-01  rho_B=37.8178  rho_O=37.9026  sqrt(rho_O)=6.157  (8s)
+A jump                       m= 105 Lt=24  sin2_B=9.970e-01  rho_B=37.8173  rho_O=37.9021  sqrt(rho_O)=6.156  (18s)
+A jump                       m= 106 Lt=16  sin2_B=1.223e-02  rho_B=1.2639  rho_O=1.5162  sqrt(rho_O)=1.231  (4s)
+A jump                       m= 106 Lt=24  sin2_B=1.223e-02  rho_B=1.2639  rho_O=1.5162  sqrt(rho_O)=1.231  (4s)
+A jump                       m= 116 Lt=16  sin2_B=8.029e-03  rho_B=1.4949  rho_O=1.7766  sqrt(rho_O)=1.333  (3s)
+A jump                       m= 116 Lt=24  sin2_B=8.029e-03  rho_B=1.4949  rho_O=1.7766  sqrt(rho_O)=1.333  (8s)
+A jump                       m= 127 Lt=16  sin2_B=5.230e-03  rho_B=1.7712  rho_O=2.0871  sqrt(rho_O)=1.445  (3s)
+A jump                       m= 127 Lt=24  sin2_B=5.230e-03  rho_B=1.7712  rho_O=2.0871  sqrt(rho_O)=1.445  (5s)
+A no-jump(M=127)             m= 106 Lt=16  sin2_B=9.969e-01  rho_B=37.8332  rho_O=37.9195  sqrt(rho_O)=6.158  (4s)
+A no-jump(M=127)             m= 127 Lt=16  sin2_B=9.962e-01  rho_B=38.1900  rho_O=38.3109  sqrt(rho_O)=6.190  (7s)
+A' jump 100/300 tau6         m= 101 Lt=16  sin2_B=1.681e-04  rho_B=0.8612  rho_O=0.9780  sqrt(rho_O)=0.989  (8s)
+A' jump 100/300 tau6         m= 200 Lt=16  sin2_B=5.616e-06  rho_B=3.1212  rho_O=3.3597  sqrt(rho_O)=1.833  (3s)
+A' jump 100/300 tau6         m= 300 Lt=16  sin2_B=7.418e-07  rho_B=6.8051  rho_O=7.1759  sqrt(rho_O)=2.679  (17s)
+# C: 71 ring layout, M_e = [263, 91, 145, 212, 353, 494, 218, 266, 314, 362, 411, 459, 507, 555, 603]
+C 71 ring                    m=   0 Lt=16  sin2_B=9.282e-01  rho_B=1.0756  rho_O=1.0775  sqrt(rho_O)=1.038  (205s)
+C 71 ring                    m=  91 Lt=16  sin2_B=6.714e-01  rho_B=1.1222  rho_O=1.1265  sqrt(rho_O)=1.061  (290s)

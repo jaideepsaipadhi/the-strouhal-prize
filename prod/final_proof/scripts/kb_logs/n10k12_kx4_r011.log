@@ -1,0 +1,20 @@
+N10 K12 state=syn r1=0.011 dec=0.45  Nn=3017  build 23s
+KX=4 k0={0: 6, 1: 7} Omega=0.332006
+N10 K12 state=syn r1=0.011 dec=0.45  Nn=3017  build 99s
+check k=8 via k0=6 x 1.333: rel diff 3.13e-19
+N10 K12 state=syn r1=0.011 dec=0.45  Nn=3017  build 20s
+check k=9 via k0=7 x 1.286: rel diff 2.00e-17
+
+   k  par ||L^-1||_2  ||L^-1||_X  ||B||_2 sum  c_l2(k)   c_X(k)   [c_X per d=1..KX]  (+X tail d>KX)
+N10 K12 state=syn r1=0.011 dec=0.45  Nn=3017  build 21s
+  12  0  1.822e+03  1.044e+05  4.23e+00  6.236e+00  7.614e+02  3.0e+02 2.3e+02 1.4e+02 5.0e+01  (+4.1e+01)
+N10 K12 state=syn r1=0.011 dec=0.45  Nn=3017  build 17s
+  64  0  4.879e+03  2.247e+05  4.23e+00  9.047e+00  1.001e+03  4.0e+02 3.0e+02 1.8e+02 6.2e+01  (+5.1e+01)
+N10 K12 state=syn r1=0.011 dec=0.45  Nn=3017  build 17s
+ 200  0  3.238e+04  7.623e+05  4.23e+00  1.180e+01  5.254e+02  2.2e+02 1.5e+02 9.9e+01 3.0e+01  (+2.5e+01)
+N10 K12 state=syn r1=0.011 dec=0.45  Nn=3017  build 16s
+ 400  0  6.943e+04  6.477e+05  4.23e+00  1.582e+01  2.598e+02  1.1e+02 7.4e+01 4.9e+01 1.5e+01  (+1.3e+01)
+onset K_low(q_b=0.50, l2) = >400
+onset K_low(q_b=0.50, X) = >400
+onset K_low(q_b=0.25, l2) = >400
+onset K_low(q_b=0.25, X) = >400

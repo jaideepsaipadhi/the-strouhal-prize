@@ -1,0 +1,13 @@
+== border
+border(a) rhs transpose=False: |L^-1 B - X~| <= dX (arb) True  max dX 1.59e-14  max|X| 8.11e-01
+border(a) rhs transpose=True: |L^-1 B - X~| <= dX (arb) True  max dX 1.55e-14  max|X| 6.57e-01
+border(a) arrowhead n+b=206: exact ||M^-1||_w 8.6971431239  certified 8.7102675160 (x1.001509)  s-ball contains exact s: True
+border(b) n=1590 Lrad=1e-10|L|: min T/true 1.000000  max T/true 1.000000  bound 1.279861 (true 1.279861)
+border(b) transpose: certified 1.229813  true 1.229813 (x1.00000)
+border(b) D-type arrowhead: s = [24.23368929 +/- 9.02e-9] (float 24.233689286851)  bound 6.193477  true 6.193477 (x1.00000)  0.7s
+== borderrad
+borderrad(a) radii 1e-6: s-balls contain s* at 6 sampled data points, bound 2.11216024 >= max exact 1.94730781 (x1.084657); no-radius bound 2.11215373; s_rad 1.42e-06 vs 7.95e-14: True
+borderrad(b) scalar fallback (lam*T0): |L^-1 B - X~| <= dX (arb) True  mode scalar  max dX 6.84e-14
+== drag0
+[gal_bc] row-B DtN = symbol (auto; M=6, threshold 350)
+drag0 size=(4, 8, 6) seed=None Re=65.000: n=650  ||L0^-1||_inf <= 5.7606e+05  s_D in [1.00826428 +/- 5.22e-9] + i[+/- 3.34e-9] (float 1.008264278121-6.558e-29i)  |s_D| >= 1.00826427  0 excluded True  ||M_D^-1|| <= 5.8110e+05  elim 0.0e+00  smin(L0) 2.314e-06 / 8.105e-06  smin(L0^D) 2.314e-06  modes ['scalar', 'scalar']  [0.7s]

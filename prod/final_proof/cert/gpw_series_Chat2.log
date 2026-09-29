@@ -1,0 +1,100 @@
+Omega=0.420  kernel constants: int|g|=2.3901 (pi=3.1416)  M2=4.4442  Lg=4.4783  m0=3.8210
+Omega=0.42  kernel mass nu s int|gradG| = 2.39012 (pi=3.14159)
+K=287 s=62.6 G=2.00 Chat=2 | qhat=0.500 Dfl=24.31 Lam=9.15 | q_W=0.1063 (trace 0.0091 dir 0.0972 n0 0.0267, n*=30) vs 30: 0.0723
+   N=0  explicit=0  remainder=1.636  dq<=1.636
+   N=1  explicit=0.008867  remainder=0.1971  dq<=0.2059
+   N=2  explicit=0.01023  remainder=0.04477  dq<=0.05501
+   N=3  explicit=0.01056  remainder=0.01474  dq<=0.0253
+   N=4  explicit=0.01067  remainder=0.006325  dq<=0.017
+   N=5  explicit=0.01072  remainder=0.003341  dq<=0.01406
+K=400 s=73.9 G=2.00 Chat=2 | qhat=0.384 Dfl=23.45 Lam=7.50 | q_W=0.0756 (trace 0.0065 dir 0.0690 n0 0.0191, n*=35) vs 30: 0.0519
+   N=0  explicit=0  remainder=0.751  dq<=0.751
+   N=1  explicit=0.004506  remainder=0.06469  dq<=0.0692
+   N=2  explicit=0.005002  remainder=0.01052  dq<=0.01552
+   N=3  explicit=0.005088  remainder=0.002477  dq<=0.007566
+   N=4  explicit=0.005109  remainder=0.0007612  dq<=0.00587
+   N=5  explicit=0.005116  remainder=0.0002879  dq<=0.005404
+K=600 s=90.5 G=2.00 Chat=2 | qhat=0.287 Dfl=22.73 Lam=5.91 | q_W=0.0499 (trace 0.0044 dir 0.0455 n0 0.0127, n*=43) vs 30: 0.0346
+   N=0  explicit=0  remainder=0.3292  dq<=0.3292
+   N=1  explicit=0.001977  remainder=0.01884  dq<=0.02082
+   N=2  explicit=0.002121  remainder=0.002036  dq<=0.004157
+   N=3  explicit=0.002138  remainder=0.000319  dq<=0.002457
+   N=4  explicit=0.002141  remainder=6.518e-05  dq<=0.002206
+   N=5  explicit=0.002141  remainder=1.64e-05  dq<=0.002158
+K=900 s=110.8 G=2.00 Chat=2 | qhat=0.220 Dfl=22.24 Lam=4.67 | q_W=0.0330 (trace 0.0029 dir 0.0301 n0 0.0084, n*=52) vs 30: 0.0231
+   N=0  explicit=0  remainder=0.1546  dq<=0.1546
+   N=1  explicit=0.000869  remainder=0.005884  dq<=0.006753
+   N=2  explicit=0.0009113  remainder=0.000423  dq<=0.001334
+   N=3  explicit=0.0009146  remainder=4.408e-05  dq<=0.0009586
+   N=4  explicit=0.0009149  remainder=5.993e-06  dq<=0.0009209
+   N=5  explicit=0.000915  remainder=1.003e-06  dq<=0.000916
+K=287 s=62.6 G=5.00 Chat=2 | qhat=0.500 Dfl=24.31 Lam=16.54 | q_W=0.2658 (trace 0.0229 dir 0.2429 n0 0.0668, n*=30) vs 30: 0.1809
+   N=0  explicit=0  remainder=7.396  dq<=7.396
+   N=1  explicit=0.05542  remainder=2.227  dq<=2.283
+   N=2  explicit=0.07673  remainder=1.265  dq<=1.342
+   N=3  explicit=0.08961  remainder=1.041  dq<=1.13
+   N=4  explicit=0.1005  remainder=1.117  dq<=1.217
+   N=5  explicit=0.1124  remainder=1.475  dq<=1.587
+K=400 s=73.9 G=5.00 Chat=2 | qhat=0.384 Dfl=23.45 Lam=13.47 | q_W=0.1889 (trace 0.0164 dir 0.1725 n0 0.0477, n*=35) vs 30: 0.1298
+   N=0  explicit=0  remainder=3.371  dq<=3.371
+   N=1  explicit=0.02816  remainder=0.7259  dq<=0.754
+   N=2  explicit=0.03592  remainder=0.295  dq<=0.3309
+   N=3  explicit=0.03927  remainder=0.1737  dq<=0.213
+   N=4  explicit=0.04131  remainder=0.1334  dq<=0.1747
+   N=5  explicit=0.04293  remainder=0.1262  dq<=0.1691
+K=600 s=90.5 G=5.00 Chat=2 | qhat=0.287 Dfl=22.73 Lam=10.51 | q_W=0.1247 (trace 0.0109 dir 0.1138 n0 0.0317, n*=43) vs 30: 0.0865
+   N=0  explicit=0  remainder=1.464  dq<=1.464
+   N=1  explicit=0.01235  remainder=0.2095  dq<=0.2219
+   N=2  explicit=0.01461  remainder=0.05661  dq<=0.07122
+   N=3  explicit=0.01526  remainder=0.02217  dq<=0.03743
+   N=4  explicit=0.01553  remainder=0.01133  dq<=0.02685
+   N=5  explicit=0.01567  remainder=0.007123  dq<=0.02279
+K=900 s=110.8 G=5.00 Chat=2 | qhat=0.220 Dfl=22.24 Lam=8.23 | q_W=0.0825 (trace 0.0072 dir 0.0752 n0 0.0210, n*=52) vs 30: 0.0577
+   N=0  explicit=0  remainder=0.6817  dq<=0.6817
+   N=1  explicit=0.005431  remainder=0.06486  dq<=0.07029
+   N=2  explicit=0.006092  remainder=0.01166  dq<=0.01775
+   N=3  explicit=0.006219  remainder=0.003036  dq<=0.009255
+   N=4  explicit=0.006253  remainder=0.001032  dq<=0.007285
+   N=5  explicit=0.006265  remainder=0.0004319  dq<=0.006697
+K=287 s=62.6 G=11.22 Chat=2 | qhat=0.500 Dfl=24.31 Lam=28.85 | q_W=0.5964 (trace 0.0513 dir 0.5451 n0 0.1499, n*=30) vs 30: 0.4058
+   N=0  explicit=0  remainder=28.95  dq<=28.95
+   N=1  explicit=0.2786  remainder=19.56  dq<=19.84
+   N=2  explicit=0.5138  remainder=24.89  dq<=25.4
+   N=3  explicit=0.8064  remainder=44.58  dq<=45.39
+   N=4  explicit=1.267  remainder=92.94  dq<=94.21
+   N=5  explicit=2.226  remainder=200.6  dq<=202.8
+K=400 s=73.9 G=11.22 Chat=2 | qhat=0.384 Dfl=23.45 Lam=23.42 | q_W=0.4239 (trace 0.0367 dir 0.3872 n0 0.1071, n*=35) vs 30: 0.2912
+   N=0  explicit=0  remainder=13.15  dq<=13.15
+   N=1  explicit=0.1418  remainder=6.357  dq<=6.498
+   N=2  explicit=0.2286  remainder=5.796  dq<=6.024
+   N=3  explicit=0.3093  remainder=7.617  dq<=7.927
+   N=4  explicit=0.4076  remainder=12.51  dq<=12.92
+   N=5  explicit=0.5777  remainder=22.63  dq<=23.21
+K=600 s=90.5 G=11.22 Chat=2 | qhat=0.287 Dfl=22.73 Lam=18.18 | q_W=0.2799 (trace 0.0244 dir 0.2555 n0 0.0710, n*=43) vs 30: 0.1941
+   N=0  explicit=0  remainder=5.681  dq<=5.681
+   N=1  explicit=0.0622  remainder=1.824  dq<=1.887
+   N=2  explicit=0.0877  remainder=1.106  dq<=1.194
+   N=3  explicit=0.1039  remainder=0.9717  dq<=1.076
+   N=4  explicit=0.118  remainder=1.108  dq<=1.226
+   N=5  explicit=0.1354  remainder=1.505  dq<=1.641
+K=900 s=110.8 G=11.22 Chat=2 | qhat=0.220 Dfl=22.24 Lam=14.13 | q_W=0.1850 (trace 0.0163 dir 0.1688 n0 0.0472, n*=52) vs 30: 0.1294
+   N=0  explicit=0  remainder=2.627  dq<=2.627
+   N=1  explicit=0.02735  remainder=0.5608  dq<=0.5882
+   N=2  explicit=0.03482  remainder=0.2262  dq<=0.261
+   N=3  explicit=0.03802  remainder=0.1322  dq<=0.1702
+   N=4  explicit=0.03992  remainder=0.1008  dq<=0.1407
+   N=5  explicit=0.04151  remainder=0.09441  dq<=0.1359
+
+SUMMARY (Omega=0.42, Chat=2): q_W + dq  [dq, N*]   | with 30's q=4.36G/(K Om): q30 + dq
+  G= 2.00 K=  287  q_W=0.1063 dq=0.01406 (N*=5, explicit 0.01072, rem 0.003341)  q_W+dq=0.1204   q30+dq=0.0864
+  G= 2.00 K=  400  q_W=0.0756 dq=0.005404 (N*=5, explicit 0.005116, rem 0.0002879)  q_W+dq=0.0810   q30+dq=0.0573
+  G= 2.00 K=  600  q_W=0.0499 dq=0.002158 (N*=5, explicit 0.002141, rem 1.64e-05)  q_W+dq=0.0520   q30+dq=0.0368
+  G= 2.00 K=  900  q_W=0.0330 dq=0.000916 (N*=5, explicit 0.000915, rem 1.003e-06)  q_W+dq=0.0339   q30+dq=0.0240
+  G= 5.00 K=  287  q_W=0.2658 dq=1.13 (N*=3, explicit 0.08961, rem 1.041)  q_W+dq=1.3962   q30+dq=1.3112
+  G= 5.00 K=  400  q_W=0.1889 dq=0.1691 (N*=5, explicit 0.04293, rem 0.1262)  q_W+dq=0.3580   q30+dq=0.2989
+  G= 5.00 K=  600  q_W=0.1247 dq=0.02279 (N*=5, explicit 0.01567, rem 0.007123)  q_W+dq=0.1475   q30+dq=0.1093
+  G= 5.00 K=  900  q_W=0.0825 dq=0.006697 (N*=5, explicit 0.006265, rem 0.0004319)  q_W+dq=0.0892   q30+dq=0.0644
+  G=11.22 K=  287  q_W=0.5964 dq=19.84 (N*=1, explicit 0.2786, rem 19.56)  q_W+dq=20.4398   q30+dq=20.2493
+  G=11.22 K=  400  q_W=0.4239 dq=6.024 (N*=2, explicit 0.2286, rem 5.796)  q_W+dq=6.4484   q30+dq=6.3157
+  G=11.22 K=  600  q_W=0.2799 dq=1.076 (N*=3, explicit 0.1039, rem 0.9717)  q_W+dq=1.3555   q30+dq=1.2698
+  G=11.22 K=  900  q_W=0.1850 dq=0.1359 (N*=5, explicit 0.04151, rem 0.09441)  q_W+dq=0.3210   q30+dq=0.2653

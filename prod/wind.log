@@ -1,0 +1,12 @@
+=== 1. validation: N = 1 around the known eigenvalue, 0 in empty regions ===
+steady C_D=1.5218 |res|=1.9e-12
+Traceback (most recent call last):
+  File "/root/cyl/prod/wtest2.py", line 16, in <module>
+    w, mx, n, ok = winding.count(a, psi, om, ctr, rad, npts=64)
+    ^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable numpy.float64 object
+
+=== 2. the crossing: N vs Re, then N vs R_n at fixed Re ===
+disc: centre +0.00+0.45i  radius 0.25
+
+--- N vs Re at R_n = 32 (N must jump 0 -> 1 at the crossing) ---

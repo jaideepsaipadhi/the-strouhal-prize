@@ -1,0 +1,211 @@
+ WS: What the Wittwer school already proves about the wake and outer
+                               zones
+    A literature audit of the three-zone architecture (near CAP / parabolic wake / outer potential,
+                                          drag as an unknown)
+
+
+
+
+                                                       Abstract
+           The three-zone architecture’s zone 2 (the wake) is proved in the literature with no restriction on the
+       size of the drag, in one place: G. van Baalen, JMFM 9 (2007), arXiv:math-ph/0411015. The setting is the
+       downstream half-plane √ x ≥ x0 with data on x = x0 and no obstacle. The function class is weighted on the
+       parabolic scale y ∼ x and the linear scale y ∼ x, and x plays the role of time. The contraction comes
+       from taking x0 sufficiently large, with a constant that is not made explicit; it does not come from small
+       data or small drag. Drag and lift appear as asymptotic coefficients (F = (2a2 , −2a3 )). The same paper
+       does not do the matching to an actual obstacle; it calls dropping the obstacle “a brutal simplification”.
+       No paper found combines a near-field computer-assisted proof with these asymptotics, or solves jointly
+       for (remainder, drag). The corpus’s premise about Hillairet–Wittwer 2013 is wrong: that paper treats
+       zero velocity at infinity. Verdict for the architecture: zone 2 is proved (constants not explicit); matching
+       zones 1–2–3 with drag as an unknown is open; no obstruction was found in the literature (a searched
+       negative, not a proof of absence).
+
+
+1     Provenance and reading level
+Every URL below was fetched in this session. The fetch tool returns an automated summary of the page,
+not the raw text. “Full text (summary)” means the whole PDF was fetched and queried for specific items,
+with verbatim quotes requested; “abstract” means only the publisher’s landing page was read. Several PDFs
+(guillod.org) were blocked by robots.txt, and direct arXiv PDF download from the shell was refused by the
+proxy (403). Those items are marked. Statements marked Inference are mine. Ledger ids cited were
+checked against ledger.json: EX-kappa-crux, NF-drag-floor, KA-perturbative-barred.
+
+
+2     Results, paper by paper
+    1. P. Wittwer, CMP 226 (2002), https://link.springer.com/article/10.1007/s002200200616
+       (abstract). Shows: a “detailed description of the fluid flow in a half-plane” in a setup where “the
+       idea of a change of type from an elliptic to a parabolic PDE can be made precise”. The hypotheses
+       (smallness) were not read.
+
+    2. P. Wittwer, CMP 234 (2003), https://link.springer.com/article/10.1007/s00220-003-0795-7
+       (abstract). A supplement to the 2002 paper: “without any additional hypothesis the main result . . .
+       can be considerably strengthened.”
+
+    3. F. Haldi, P. Wittwer, JMFM 7 (2005) 611–648, https://link.springer.com/article/10.
+       1007/s00021-004-0136-4 (abstract). Two dimensions, half-plane, “inertial manifold for the dynam-
+       ical system obtained using the coordinate along the flow as a time”. BHW (item 6) cite it as proving
+       the first-order wake asymptotics. The hypotheses were not read; BHW’s text associates it with small
+       Reynolds number (fetched summary).
+
+
+
+                                                            1
+ 4. P. Wittwer, JMFM 8 (2006) 147–186, https://link.springer.com/article/10.1007/s00021-004-0141-
+    (abstract). The same programme in three dimensions (half-space).
+ 5. G. van Baalen, JMFM 9 (2007) 295–342, https://link.springer.com/article/10.1007/
+    s00021-005-0200-8 (abstract, verbatim) and https://web3.arxiv.org/pdf/math-ph/0411015 (full
+    text, summary). Shows: on Ω+ = [x0 , ∞) × R, for time-periodic or stationary data on x = x0
+    with u∞ = (1, 0), there are locally unique solutions “for all data satisfying a center-stable manifold
+    compatibility condition in a certain class of functions”. As x → ∞, the vorticity is a stationary part
+                       √
+    on the scale y ∼ x plus O(x−3/2+ε ). The velocity is an explicit multi-scale expansion on the scales
+          √
+    y ∼ x and y ∼ x plus O(x−9/8+ε ), with ln(x)x−1 terms. Thm 1.4: “If x0 is sufficiently large”,
+    existence and uniqueness in Cu is equivalent to the data lying in Ci , i.e. ∥(ν, µ, w)∥x0 ≤ ρ with ρ finite
+    and M (P0 w) = 0. The nonlinear terms are bounded by ⟨x0 ⟩−κ1 ∥ · ∥2 , and that bound is where the
+    contraction comes from. The paper states it holds “without restrictions on the size of the drag”.
+    Prop. 1.5: every stationary physically reasonable (Finn–Smith) exterior solution restricted to x ≥ x0
+    lies in the class, for x0 large. Constants: x0 is never quantified. Missing, in the paper’s own words:
+    dropping the obstacle is “a brutal simplification”.
+ 6. S. Bönisch, V. Heuveline, P. Wittwer, JMFM 10 (2008) 45–70, https://link.springer.
+    com/article/10.1007/s00021-005-0216-0 (abstract) and preprint https://web.ma.utexas.edu/
+    mp_arc/c/04/04-109.pdf (full text, summary). An asymptotic far field to second and third order
+                                                                       2
+    in parabolic variables. The first-order term is −θ(x) √dπ x−1/2 e−y /4x . Drag d and lift b are explicit
+    parameters, determined “in a self-consistent way as an integral part of the solution process”, i.e. a
+    numerical fixed point on (flow, d, b). Status in paper : “The discussion will be formal”. First order is
+    “proved in [23]” (Haldi–Wittwer). The second and third orders were “in preparation”; orders above 3
+    are “purely conjectural”. Tested at Re = 1 and 1000 (NACA profile). This paper is numerics, not a
+    proof.
+ 7. M. Hillairet, P. Wittwer, JDE 255 (2013) 2996–3019, https://www.sciencedirect.com/
+    science/article/pii/S0022039613002702
+                                 √                (abstract). Zero velocity at infinity. Solutions are per-
+    turbations of µeθ /r with µ > 48, for boundary data close to µeθ . Not a u∞ ̸= 0 result, and irrelevant
+    to zones 2–3. The brief’s premise is corrected here.
+ 8. J. Guillod, P. Wittwer, M3AS 25 (2015) 229–253, https://ar5iv.arxiv.org/html/1307.6807
+    (full text, summary). Zero velocity at infinity. Its introduction says that for u∞ ̸= 0 the Oseen
+    linearisation lets “a fixed point argument” work (Finn–Smith, Galdi–Sohr, Sazonov): small data.
+ 9. J. Guillod, P. Wittwer, JMPA 108 (2017) 481–499, https://www.sciencedirect.com/science/
+    article/pii/S0021782417300375 (abstract) and https://ar5iv.arxiv.org/html/1506.09029 (par-
+    tial HTML; the proof section was not reached). For u∞ ̸= 0: ω = rA(1−cos θ)+B sin θ [µ(θ)r−1/2 +
+    O(r−1/2−ε )]e−r(1−cos θ) with A, B linear in the net force F . The paper stresses this is “not given by the
+    Oseen linearization”, with a data-dependent decay power, and that it contradicts Galdi Thm XII.8.4
+    whenever F ̸= 0. Smallness: the fetched intro says existence holds “for small data”. The verbatim
+    theorem hypotheses were not obtained, because the PDF was robots-blocked.
+10. J. Guillod, P. Wittwer, SIAM J. Math. Anal. 47 (2015) 955–968 (arXiv:1403.7330), and
+    J. Guillod, arXiv:1511.03938 (“Steady solutions of the Navier–Stokes equations in the plane”).
+    For 1511.03938 only the abstract was read, at https://arxiv.org/abs/1511.03938; for the SIAM
+    paper only the listing at https://arxiv.org/a/guillod_j_1.html. The 1511.03938 abstract gives a
+    formal |x|−1/3 expansion (net force nonzero) with numerical validation. Neither was read in full; the
+    thesis PDF on guillod.org was robots-blocked.
+11. G. P. Galdi, review, https://sites.pitt.edu/~galdi/papers/ReviewArticle.pdf (full text, sum-
+    mary). Existence is for sufficiently small Reynolds number. Whether large-data solutions attain u∞
+    “remains still open”.
+
+                                                     2
+12. J. Gustafsson, B. Protas, TCFD 27 (2013) 665–680, https://link.springer.com/article/
+    10.1007/s00162-011-0256-4 (abstract). Oseen flows at large Re, computed in high precision. Not
+    rigorous and not about the wake.
+
+13. Computer-assisted proof plus exterior asymptotics: search “computer-assisted proof exterior
+    stationary Navier–Stokes wake asymptotics Oseen” found nothing combining the two. This agrees
+    with LT’s searched negative.
+
+
+3    Cross-check: Galdi’s book (local /root/cyl/galdibook.txt)
+     Thm XII.7.2 (line 44786). Hypotheses: v ∈ D1,2 , v → −e1 , and data regularity. No smallness.
+
+     Thm XII.8.1 (line 45459): v + v∞ = m · E + V with V = O(|x|−1+ε ), where m is the net-force vector
+      of (XII.8.29) and E the Oseen tensor. This is an a posteriori leading asymptotic for any physically
+      reasonable solution. It needs no smallness, but it is not an existence result.
+
+     Remark XII.8.1 (line 45740): v1 + 1 = O(|x|−1/2 ), the parabolic region Pσ (XII.8.63), and faster decay
+      outside it (XII.8.64).
+
+     Thm XII.8.4 (line 46014): vorticity = ∇Ψ × m + B with Ψ = eRx1 /2 K0 (R|x|/2). Guillod–Wittwer
+      2017 state that this is contradicted for F ̸= 0 (item 9). Inference: the book’s vorticity asymptotics
+      must not be used at nonzero drag.
+
+
+4    Table
+
+Paper               Year     Venue         Proves                      Smallness         Wake vari-     Drag         Read
+                                                                                         ables          param.
+Wittwer             2002     CMP 226       half-plane,                 not read          x as time      ?            abstract
+                                           elliptic→parabolic
+                                           structure
+Wittwer             2003     CMP 234       strengthens 2002            not read          same           ?            abstract
+Haldi–Wittwer       2005     JMFM 7        2D half-plane inertial      small Re (per     x as time,     ?            abstract
+                                                                                           √
+                                           manifold, leading wake      BHW)              y/ x
+Wittwer             2006     JMFM 8        same, 3D                    not read          x as time      ?            abstract
+                                                                                                 √
+van Baalen          2007     JMFM 9        half-plane x ≥ x0 , ex-     x0       large    y ∼       x    coefficients full
+                                           istence and multi-scale     (non-             and y ∼ x;     a2 , a3      (sum-
+                                           asymptotics; PR exte-       explicit);        x as time                   mary)
+                                           rior solutions lie in the   no drag bound
+                                           class
+                                                                                           √
+Bönisch–           2008     JMFM 10       formal 2nd/3rd-order        none (formal)     y/ x           yes, d, b full
+Heuveline–                                 far field, numerical                                         solved       (sum-
+Wittwer                                    BCs                                                          self-        mary)
+                                                                                                        consistently
+Hillairet–Wittwer   2013     JDE 255       u∞ = 0, near µeθ /r         data√near µeθ ,   n/a            no           abstract
+                                                                       µ > 48
+Guillod–Wittwer     2015     M3AS 25       u∞ = 0 asymptotics          small data        n/a            n/a          full
+                                                                                                                     (sum-
+                                                                                                                     mary)
+Guillod–Wittwer     2017     JMPA 108      vorticity asymptotics,      small data (in-   r(1 − cos θ)   A, B     ∝   partial
+                                           exponent linear in F        tro; theorem                     F
+                                                                       not read)
+Guillod             2015     arXiv:1511.03938formal and numerical      –                 –              –            abstract
+                                             plane results
+Galdi               2011     book Ch. XII a posteriori asymp-          none (a poste-    Pσ             m            local
+                                             totics m · E              riori)                                        text
+
+
+
+
+                                                        3
+5    Answers
+(a) Is zones 2–3 already a theorem? Partly. The argument: van Baalen proves existence, local
+uniqueness and full asymptotics on the half-plane x ≥ x0 , which contains the wake and the outer region
+                                                                                              √
+downstream of x0 . The drag size is not restricted, and the spaces carry parabolic (y ∼ x) and linear
+(y ∼ x) weights, with x as time. Prop. 1.5 places any physically reasonable exterior solution in the class.
+Conclusion: zone 2, and zone 3 downstream of x0 , are proved with non-explicit x0 . Not covered: the outer
+region upstream and to the sides of x < x0 at large r; the joint (remainder, drag) formulation; the matching
+to a body. BHW (2008) do the joint (flow, d, b) problem only numerically and formally.
+    (b) Where does smallness enter? In van Baalen, only through x0 large: the nonlinear terms are
+≤ ⟨x0 ⟩−κ1 ∥ · ∥2 and the linear operator is the uniform-stream (Oseen/heat-type) one. The wake linear
+estimates therefore carry no smallness; the smallness sits in the nonlinear coupling in the wake zone, bought
+by moving far downstream. In the classical exterior results (Finn–Smith, Galdi, Guillod–Wittwer) smallness
+is of the data or the Reynolds number. That is global, not only near-field.
+    (c) What is new at Re ≈ 50? It is not only “replace near-field smallness by a CAP”. It needs:
+
+     explicit constants in van Baalen-type estimates, so as to get a concrete x0 . Inference: with the
+      measured relative deficit ≈ 0.3(60/r)1/2 , x0 is probably large in units of the radius. That makes the
+      near zone large.
+
+     a treatment of the lateral and upstream outer region for x < x0 , which the half-plane theorem does
+      not cover.
+
+     the matching across x = x0 with the CAP near field: van Baalen’s centre-stable-manifold compatibility
+      condition, plus the scalar drag unknown. Nobody has done this.
+
+     for Layer 0 (EX-kappa-crux), an inverse-operator bound for the linearisation at the base flow, which
+      van Baalen’s existence theorem does not provide directly.
+
+Inference: Guillod–Wittwer 2017’s force-dependent vorticity exponent A, B ∝ F means the outer-zone
+vorticity weights must depend on the drag. At Re ≈ 50 the drag is O(1), so this is not a perturbative
+correction.
+    (d) Obstruction in the literature? None found (searched negative). The one drag-size-free result
+(van Baalen) is compatible with moderate Re, conditional on x0 large. The warning signs are the data-
+dependent 2D decay exponents (Guillod–Wittwer 2017) and the non-explicit constants. The status of the
+full architecture is open.
+    Single most useful paper: G. van Baalen, JMFM 9 (2007), arXiv:math-ph/0411015.
+
+
+
+
+                                                     4
+

@@ -1,0 +1,3 @@
+52 direct collar (central)               e-block = 1570 at theta = 0.088; worst k = 1321; collar->CZ crossover k = 1321
+52 direct collar x1.10 (sure-form margin) e-block = 1574 at theta = 0.086; worst k = 1231; collar->CZ crossover k = 1231
+52 direct collar x2 (stress)             e-block = 1614 at theta = 0.066; worst k = 867; collar->CZ crossover k = 867

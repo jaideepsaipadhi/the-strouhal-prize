@@ -1,0 +1,6 @@
+first continuation step: K=3 Nr=50 Nt=40 R_n=16  target eps=2.0e-03
+  seed: C_D=1.4304 Om=0.4598 Re=50.00 sigma=+0.04991
+  --- eps = 5.00e-04 ---
+     it 0  |F| = 2.0067e-06   Om=0.45978 Re=50.0000 D=1.4304
+       gmres info=12 (continuing)
+     it 1  |F| = 1.0792e-01   Om=0.45036 Re=49.9490 D=1.3912

@@ -1,0 +1,30 @@
+STEP 1: sigma(Re) by EIGENVECTOR CONTINUATION (Nr=24 Nt=20 R_n=8)
+   Re =  20.0   sigma = -0.028721   Om = 0.461842   St = 0.1470
+   Re =  22.0   sigma = -0.018906   Om = 0.461755   St = 0.1470  overlap 0.9996
+   Re =  24.0   sigma = -0.010456   Om = 0.461444   St = 0.1469  overlap 0.9996
+   Re =  26.0   sigma = -0.003056   Om = 0.460972   St = 0.1467  overlap 0.9997
+   Re =  28.0   sigma = +0.003519   Om = 0.460402   St = 0.1466  overlap 0.9997
+   Re =  30.0   sigma = +0.009429   Om = 0.459788   St = 0.1464  overlap 0.9997
+   Re =  32.0   sigma = +0.014789   Om = 0.459174   St = 0.1462  overlap 0.9998
+   Re =  34.0   sigma = +0.019680   Om = 0.458596   St = 0.1460  overlap 0.9998
+   Re =  36.0   sigma = +0.024160   Om = 0.458077   St = 0.1458  overlap 0.9998
+   Re =  38.0   sigma = +0.028274   Om = 0.457632   St = 0.1457  overlap 0.9998
+   Re =  40.0   sigma = +0.032057   Om = 0.457269   St = 0.1456  overlap 0.9998
+   Re =  42.0   sigma = +0.035536   Om = 0.456990   St = 0.1455  overlap 0.9999
+   Re =  44.0   sigma = +0.038737   Om = 0.456793   St = 0.1454  overlap 0.9999
+   Re =  46.0   sigma = +0.041680   Om = 0.456676   St = 0.1454  overlap 0.9999
+   Re =  48.0   sigma = +0.044386   Om = 0.456633   St = 0.1454  overlap 0.9999
+   Re =  50.0   sigma = +0.046871   Om = 0.456660   St = 0.1454  overlap 0.9999
+   sigma monotone increasing: True   (must be True, or the tracking is still wrong)
+
+STEP 2: secant on sigma = 0
+   it 0  Re = 26.929582  sigma = -1.333e-01  Om = 0.456949
+   it 1  Re = 27.972458  sigma = -1.314e-01  Om = 0.459921
+   it 2  Re = 102.380943  sigma = -8.416e-02  Om = 0.522661
+   it 3  Re = 234.932369  sigma = +1.217e-01  Om = 0.000000
+   it 4  Re = 156.579728  sigma = +4.434e-02  Om = -1.333765
+   it 5  Re = 111.659426  sigma = +4.854e-02  Om = 0.507975
+   it 6  Re = 630.135405  sigma = -2.252e-01  Om = -0.094632
+   it 7  Re = 203.601466  sigma = +6.863e-02  Om = 0.000000
+   *** Re_c = 203.601466   |sigma| = 6.863e-02   Om_c = 0.000000   St = 0.0000 ***
+   sigma(Re_c) NOT below 1e-6 -- STOPPING as §64 requires

@@ -1,0 +1,92 @@
+"""144: certified sup_{r in cell, theta, t} of |sym grad U| (G_sym) and |grad U|_op = |sym| + |omega|/2 (G_full, exact in 2-D
+for traceless grad U) of the TOTAL orbit field U = x-bar (psi = c + psi_base, uniform flow included; t-dependent), per
+doc80 element.  This is the field in 54 §2.2 (Re<(U.grad)u, -Delta u> = Re sum_i <(d_iU.grad)u, d_iu> <= sup|sym grad U| |grad u|^2
+in space-time L^2; the sup is over x AND t of the full time-periodic linearisation point).
+Polar form (psi total, u_r = psi_th/r, u_th = -psi_r):
+   r^2 e_rr  = r psi_rth - psi_th                  r^2 e_rth = (-r^2 psi_rr + r psi_r + psi_thth)/2
+   r^2 omega = -(r^2 psi_rr + r psi_r + psi_thth)  |sym| = |e_rr + i e_rth|,  |grad U|_op = |sym| + |omega|/2.
+On each orbit element P_km(r) := r^2 z_km(r) is a polynomial of degree <= p+1 -> exact Chebyshev interpolant (checked).
+Bound on a cell [r0,r1] x T^2:  sup|F| <= max_grid|F(r_mid)| + dth/2 sum|m||F_km(r_mid)| + dtau/2 sum|k||F_km(r_mid)|
++ (r1-r0)/2 sum_km max_e|P'_km| + slack, then / r0^2.  All bound arithmetic in arb; float inputs carry an explicit slack
+(measured interpolation/basis defect x 10 + 1e-12 sum|P|).
+Usage: python3 gs_sup.py ORBIT.npz SIZE [out.json]      e.g.  /root/cyl/dnsval/pol_k16.npz 16,10,48,16"""
+import sys, json, time
+d0 = __file__.rsplit('/', 1)[0]; sys.path.insert(0, d0); sys.path.insert(0, d0 + '/gal')
+import numpy as np
+from numpy.polynomial import chebyshev as C
+from flint import arb, ctx
+import gal_core as gc, gal_bc
+from gal_basis import RadialBasis
+ctx.prec = 128
+orb, size = sys.argv[1], sys.argv[2]
+out = sys.argv[3] if len(sys.argv) > 3 else __file__.replace('.py', '_' + orb.rsplit('/', 1)[-1].replace('.npz', '') + '.json')
+import os
+NTH, NTAU, SUB = int(os.environ.get('GS_NTH', 1024)), int(os.environ.get('GS_NTAU', 128)), float(os.environ.get('GS_SUB', 0.004))
+RMIN = float(os.environ.get('GS_RMIN', 1))   # only orbit elements with b > RMIN (partial runs)
+t0 = time.time()
+x = np.load(orb, allow_pickle=True)['x']; c, Om = gc.unpack_x(x, size); Bs = gc._core_for(size).basis
+K = (c.shape[0]-1)//2; M = (c.shape[1]-1)//2
+assert NTH > 2*M and NTAU > 2*K, 'grid must exceed the Fourier support (GS_NTH > 2M, GS_NTAU > 2K)'
+kk = np.arange(-K, K+1)[:, None]; mm = np.arange(-M, M+1)[None, :]
+D80 = RadialBasis.from_layout('doc80', delta=1/128).elems
+def fields(r):
+    """(F, W) coefficient arrays (nr, 2K+1, 2M+1): F = r^2(e_rr + i e_rth), W = r^2 omega / 2 (total psi)."""
+    ps = [np.einsum('kmj,rj->rkm', c, Bs.eval(r, q)) for q in range(3)]
+    for m, g in gal_bc.base_modes(r).items():
+        for q in range(3): ps[q][:, K, M+m] += g[q]
+    R = r[:, None, None]; im = 1j*mm[None]; m2 = (mm**2)[None]
+    err = im*(R*ps[1] - ps[0]); erth = 0.5*(-R**2*ps[2] + R*ps[1] - m2*ps[0])
+    return err + 1j*erth, -0.5*(R**2*ps[2] + R*ps[1] - m2*ps[0])
+def grid_max(A):   # A (2K+1, 2M+1) coefficients -> max over (tau, theta) grid of |sum A e^{i(k tau + m th)}|
+    G = np.zeros((NTAU, NTH), complex)
+    G[np.ix_(np.arange(-K, K+1) % NTAU, np.arange(-M, M+1) % NTH)] = A
+    return np.abs(np.fft.ifft2(G)*NTAU*NTH)
+cells = []; slack_log = []
+for (a, b) in Bs.elems:
+    if b <= RMIN: continue
+    p = max(Bs.p) if not hasattr(Bs, 'p') else (Bs.p[Bs.elems.index((a, b))] if isinstance(Bs.p, list) else Bs.p)
+    nn = p + 6; xi = np.cos(np.pi*(np.arange(nn)+0.5)/nn); rn = (a+b)/2 + (b-a)/2*xi
+    F, W = fields(rn)
+    cf = C.chebfit(xi, F.reshape(nn, -1), nn-1); cw = C.chebfit(xi, W.reshape(nn, -1), nn-1)
+    tail = max(np.abs(cf[p+2:]).max(), np.abs(cw[p+2:]).max())           # degree <= p+1 check
+    xt = np.linspace(-0.97, 0.97, 7); Ft, Wt = fields((a+b)/2 + (b-a)/2*xt)
+    dint = max(np.abs(C.chebval(xt, cf).T - Ft.reshape(7, -1)).max(), np.abs(C.chebval(xt, cw).T - Wt.reshape(7, -1)).max())
+    dF = C.chebder(cf)*2/(b-a); dW = C.chebder(cw)*2/(b-a)                  # Chebyshev coeffs of P'_km (exact)
+    LrF = float(np.abs(dF).sum()); LrW = float(np.abs(dW).sum())            # sum_km max|P'_km| <= sum |coeff|
+    SF = float(np.abs(cf).sum()); SW = float(np.abs(cw).sum())
+    sl = 10*(dint + tail*nn) + 1e-12*(SF + SW); slack_log.append((a, b, tail, dint, sl))
+    br = sorted({a, b} | {e for ab in D80 for e in ab if a < e < b})
+    for lo, hi in zip(br[:-1], br[1:]):
+        n = int(np.ceil((hi-lo)/(SUB*lo)))
+        for i in range(n):
+            r0 = lo + (hi-lo)*i/n; r1 = lo + (hi-lo)*(i+1)/n; rm = (r0+r1)/2
+            Fm, Wm = fields(np.array([rm])); Fm, Wm = Fm[0], Wm[0]
+            gF = grid_max(Fm); gW = grid_max(Wm); gS = gF.max(); gT = (gF + gW).max()
+            ang = lambda A: (np.pi/NTH)*float((np.abs(mm)*np.abs(A)).sum()) + (np.pi/NTAU)*float((np.abs(kk)*np.abs(A)).sum())
+            aF, aW = ang(Fm), ang(Wm)
+            R0 = arb(r0)**2; hr = arb(r1 - r0)/2
+            Gs = (arb(gS) + arb(aF) + hr*arb(LrF) + arb(sl))/R0
+            Gf = (arb(gT) + arb(aF) + arb(aW) + hr*arb(LrF + LrW) + arb(sl))/R0
+            cells.append(dict(r0=r0, r1=r1, Gsym=float(Gs.upper()), Gfull=float(Gf.upper()),
+                              Gsym_grid=float(gS/r0**2), Gfull_grid=float(gT/r0**2),
+                              parts=[float(x)/r0**2 for x in (gS, aF, (r1-r0)/2*LrF, sl)]))
+print(f"orbit {orb} size {size} Omega {Om:.10f}; {len(cells)} radial cells, grid {NTAU}x{NTH}; {time.time()-t0:.0f}s")
+print("interp slack per orbit element (a, b, cheb tail, interp defect, slack):")
+for s in slack_log: print("   [%7.3f,%7.3f] %.1e %.1e %.1e" % s)
+els = []
+for i, (a, b) in enumerate(D80):
+    cs = [q for q in cells if q['r0'] < b - 1e-12 and q['r1'] > a + 1e-12]
+    if not cs: continue
+    e = dict(e=i+1, a=a, b=b, Gsym=max(q['Gsym'] for q in cs), Gfull=max(q['Gfull'] for q in cs),
+             Gsym_grid=max(q['Gsym_grid'] for q in cs), Gfull_grid=max(q['Gfull_grid'] for q in cs))
+    els.append(e)
+    print("e%02d [%9.4f,%9.4f]  G_sym <= %.5f (grid %.5f)   G_full <= %.5f (grid %.5f)  ratio %.2f"
+          % (i+1, a, b, e['Gsym'], e['Gsym_grid'], e['Gfull'], e['Gfull_grid'], e['Gfull']/e['Gsym']))
+    w = max(cs, key=lambda q: q['Gsym']); print("      binding cell [%.4f,%.4f] parts grid/ang/rad/slack = %s" % (w['r0'], w['r1'], ' '.join('%.2e' % v for v in w['parts'])))
+zones = [(1, 1.5), (1.5, 4), (4, 30), (30, 100)]
+for lo, hi in zones:
+    cs = [q for q in cells if q['r0'] < hi and q['r1'] > lo]
+    if not cs: continue
+    print(f"zone ({lo},{hi}]: G_sym <= {max(q['Gsym'] for q in cs):.5f}   G_full <= {max(q['Gfull'] for q in cs):.5f}")
+json.dump(dict(orbit=orb, size=size, Omega=Om, NTH=NTH, NTAU=NTAU, elements=els, cells=cells), open(out, 'w'))
+print("wrote", out, f"{time.time()-t0:.0f}s")

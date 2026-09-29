@@ -1,0 +1,33 @@
+84 r78_thresh.py -- pending-constant thresholds (P4 placeholders, eps = Ep_X). FLOAT, INDICATIVE.
+extnorm_choice.json: {'status': 'PROVISIONAL (83 in progress; final constants follow)', 'norm': 'SPLIT: l1_k weight (1+|k|) on |k| < K_E (identical to core/BASIS_SPEC), weighted l2_k weight (1+K_E)^(1-s)(1+|k|)^s on |k| >= K_E; per-harmonic N_k = sup W|v_k| (12); rho = 1', 's': 1.0, 'alpha': 1.0, 'K_E': 290, 'constants': {'C_alg': 1.502, 'r_c': 1.0, 'f_ec': 1.0, 'C_TA': 16100.0, 'E_x': 5290.0, 'perron_eps1e-6': 0.916}}
+  SP0.75 K=130 a=0.75   : NO E-hat FORM (q > 0.9)
+  SP0.75 K=130 a=1.0    : NO E-hat FORM (q > 0.9)
+  SP0.75 K=130 a=1.5    : NO E-hat FORM (q > 0.9)
+  SP0.75 K=200 a=0.75   : JOINT BLOCK NOT INVERTIBLE rho^=1.74
+  SP0.75 K=200 a=1.0    : JOINT BLOCK NOT INVERTIBLE rho^=1.83
+  SP0.75 K=200 a=1.5    : JOINT BLOCK NOT INVERTIBLE rho^=2.02
+  SP0.75 K=290 a=0.75   : rho^=0.534 d=2.14 A_c=1683 A_t=188.3 A_g=176.7 C_TA=1.609e+04 E_x=5527 G_l=3.48 M_P=0.242 | loop Gh d G_l = 2.8
+      eps=1e-03: Z0*=6.84(e) f*=0.00142 CT*=- EX*=- | at f_w=0.00071: L_lg*=0.0308 c_P*=0.0357 thT=[1.78, 3.16] thg=[1.78, 3.16] F*=1.7e-18 (Z0=0.916 Z2=4.25e+11[S] ||A||=4.87e+03 th=[3.16, 3.16, 100, 0.1])
+      eps=3e-04: Z0*=5.12(c) f*=0.00505 CT*=- EX*=- | at f_w=0.00252: L_lg*=0.0987 c_P*=0.048 thT=[5.62, 10] thg=[3.16, 17.8] F*=1.2e-16 (Z0=0.727 Z2=6.39e+10[S] ||A||=4.87e+03 th=[10, 5.62, 100, 0.1])
+      eps=1e-05: Z0*=2.17(e) f*=0.143 CT*=- EX*=- | at f_w=0.0717: L_lg*=0.174 c_P*=0.00184 thT=[178, 316] thg=[178, 316] F*=4.75e-17 (Z0=0.88 Z2=3.34e+09[S] ||A||=4.54e+04 th=[178, 178, 1e+03, 0.1])
+  SP0.75 K=290 a=1.0    : rho^=0.548 d=2.21 A_c=1771 A_t=194.6 A_g=770.2 C_TA=1.609e+04 E_x=1343 G_l=14.4 M_P=inf | loop Gh d G_l = 12
+      eps=1e-03: Z0*=7.48(e) f*=6.73e-05 CT*=- EX*=- | at f_w=3.37e-05: L_lg*=0.0308 c_P*=- thT=[1, 1.78] thg=[0.178, 0.316] F*=4e-18 (Z0=0.792 Z2=1.27e+12[S] ||A||=4.27e+03 th=[1.78, 0.316, 10, 1])
+      eps=3e-04: Z0*=5.12(c) f*=0.00418 CT*=- EX*=- | at f_w=0.00209: L_lg*=0.0175 c_P*=- thT=[5.62, 10] thg=[1.78, 1.78] F*=1.35e-16 (Z0=0.753 Z2=4.63e+10[S] ||A||=4.89e+03 th=[10, 1.78, 100, 0.1])
+      eps=1e-05: Z0*=2.37(e) f*=0.073 CT*=- EX*=- | at f_w=0.0365: L_lg*=0.0308 c_P*=- thT=[100, 178] thg=[17.8, 31.6] F*=4.01e-16 (Z0=0.646 Z2=3.44e+09[S] ||A||=4.54e+04 th=[178, 31.6, 1e+03, 0.1])
+  SP0.75 K=290 a=1.5    : rho^=0.58 d=2.38 A_c=1981 A_t=209.4 A_g=1.48e+04 C_TA=1.609e+04 E_x=79.29 G_l=245 M_P=inf | loop Gh d G_l = 221
+      eps=1e-03: Z0*=7.6(e) f*=- CT*=- EX*=-
+      eps=3e-04: Z0*=5.17(c) f*=- CT*=- EX*=-
+      eps=1e-05: Z0*=3.69(g) f*=- CT*=- EX*=-
+  SP0.75 K=340 a=0.75   : rho^=0.357 d=1.55 A_c=862.3 A_t=135.8 A_g=98.31 C_TA=1.9e+04 E_x=5485 G_l=4.01 M_P=0.233 | loop Gh d G_l = 1.94
+      eps=1e-03: Z0*=6.98(e) f*=0.00225 CT*=- EX*=- | at f_w=0.00112: L_lg*=0.306 c_P*=0.174 thT=[3.16, 5.62] thg=[1.78, 5.62] F*=1.8e-17 (Z0=0.819 Z2=1.91e+11[S] ||A||=4.77e+03 th=[5.62, 5.62, 100, 0.1])
+      eps=3e-04: Z0*=5.08(c) f*=0.00777 CT*=- EX*=- | at f_w=0.00389: L_lg*=0.174 c_P*=0.0435 thT=[10, 17.8] thg=[5.62, 31.6] F*=5.54e-17 (Z0=0.899 Z2=1.93e+10[S] ||A||=4.77e+03 th=[17.8, 17.8, 100, 0.1])
+      eps=1e-05: Z0*=2.22(e) f*=0.227 CT*=86.1 EX*=- | at f_w=0.113: L_lg*=0.306 c_P*=0.00175 thT=[316, 562] thg=[178, 562] F*=2.4e-17 (Z0=0.924 Z2=2.65e+09[S] ||A||=4.53e+04 th=[316, 316, 1e+03, 0.1])
+  SP0.75 K=340 a=1.0    : rho^=0.365 d=1.57 A_c=884.8 A_t=137.5 A_g=434.9 C_TA=1.9e+04 E_x=1281 G_l=17.2 M_P=inf | loop Gh d G_l = 8.43
+      eps=1e-03: Z0*=7.29(e) f*=0.00237 CT*=- EX*=- | at f_w=0.00119: L_lg*=0.056 c_P*=- thT=[3.16, 5.62] thg=[0.562, 1.78] F*=4.14e-18 (Z0=0.923 Z2=1.48e+11[S] ||A||=4.77e+03 th=[5.62, 1.78, 100, 0.1])
+      eps=3e-04: Z0*=5.08(c) f*=0.00661 CT*=- EX*=- | at f_w=0.00331: L_lg*=0.0308 c_P*=- thT=[10, 17.8] thg=[1.78, 3.16] F*=1.17e-16 (Z0=0.771 Z2=4.71e+10[S] ||A||=4.77e+03 th=[10, 3.16, 100, 0.1])
+      eps=1e-05: Z0*=2.31(e) f*=0.239 CT*=1.5e+03 EX*=- | at f_w=0.12: L_lg*=0.0175 c_P*=- thT=[316, 562] thg=[178, 178] F*=2.97e-19 (Z0=0.923 Z2=2.19e+10[S] ||A||=4.5e+05 th=[562, 178, 1e+04, 0.1])
+  SP0.75 K=340 a=1.5    : rho^=0.382 d=1.62 A_c=934.9 A_t=141.3 A_g=8561 C_TA=1.9e+04 E_x=69.75 G_l=317 M_P=inf | loop Gh d G_l = 160
+      eps=1e-03: Z0*=7.25(e) f*=- CT*=- EX*=-
+      eps=3e-04: Z0*=5.11(c) f*=- CT*=- EX*=-
+      eps=1e-05: Z0*=2.61(e) f*=- CT*=- EX*=-
+wrote r78_thresh.json

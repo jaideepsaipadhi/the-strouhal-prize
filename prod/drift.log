@@ -1,0 +1,6 @@
+grid          dxi       psi<-psi    psi<-om     om<-psi     om<-om      GLOBAL     
+Nr= 42 Nt= 34  0.08453  3.2591e+01 1.9692e+01 2.4596e+03 1.9998e+03 4.4701e+03
+Nr= 60 Nt= 48  0.05874  9.0923e+01 5.5108e+01 4.2283e+03 2.6458e+03 6.8522e+03
+   ratios: 2.790 2.798 1.719 1.323 1.533
+
+  h ratio = 1.440 ;  a block at ~1.44 diverges like 1/h, at ~1.0 is CONVERGED, ~1.1 is the log

@@ -1,0 +1,4 @@
+k=1000 NR=400 NT=60 rmin=1e-08  E_H^S=13275.2 delta*=0.00222 (delta*/ell=0.26)  G(1e-6,1e-4,1e-2,1)=[55798.0, 32763.9, 9417.5, 179.8]  slope/e-fold(small t)=4726.4  time 38s
+k=30000 NR=400 NT=60 rmin=1e-08  E_H^S=256800.6 delta*=0.000397 (delta*/ell=0.25)  G(1e-6,1e-4,1e-2,1)=[1406542.1, 715402.0, 67996.7, 677.3]  slope/e-fold(small t)=141770.9  time 39s
+k=100000 NR=200 NT=30 rmin=1e-08  E_H^S=734445.1 delta*=0.000202 (delta*/ell=0.24)  G(1e-6,1e-4,1e-2,1)=[4380207.1, 2076307.4, 115043.8, 1192.5]  slope/e-fold(small t)=481346.4  time 21s
+k=1e+06 NR=200 NT=30 rmin=1e-09  E_H^S=5500423.9 delta*=6.16e-05 (delta*/ell=0.23)  G(1e-6,1e-4,1e-2,1)=[37941129.4, 14896486.0, 342667.0, 3613.9]  slope/e-fold(small t)=4818647.6  time 26s

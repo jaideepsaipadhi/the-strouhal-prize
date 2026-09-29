@@ -1,0 +1,15 @@
+== Agmon (R^2, Fourier split, PROVED formula): |f|_inf <= (1/sqrt(pi)) |f|^1/2 |Lap f|^1/2 ; 1/sqrt(pi) = 0.5641895835477563
+  Hoelder a=0.5: [f]_a <= 0.8630 |f|^((1-a)/2)|Lap f|^((1+a)/2); with Poincare |f|<=|Lap f|/Lam^2: <= 0.8630 Lam^-(1-a) |Lap f|
+  Hoelder a=0.75: [f]_a <= 0.8660 |f|^((1-a)/2)|Lap f|^((1+a)/2); with Poincare |f|<=|Lap f|/Lam^2: <= 0.8660 Lam^-(1-a) |Lap f|
+== Ladyzhenskaya (vector, H1_0, PROVED): |u|_4^2 <= sqrt2 |u||grad u|; tail: |u|_4^2 <= sqrt2 |grad u|^2/Lam
+== I_W = ||W^-2||_L2(D) = 1.5844   (sup W^2|f| -> L2 data);  |D|^1/2 = 177.2
+   ||W^-1||_L2(D) = 8.515 (sup W|f| -> L2)
+== radial tail Poincare on [-1,1] (truncation K=140; the true inf is <= these, check vs K)
+  N=  5: lam1=8.806  sqrt((N+1)(N+2))=6.481 | lam2=7.570  lam2/lam1=0.860
+  N= 10: lam1=14.768  sqrt((N+1)(N+2))=11.489 | lam2=14.944  lam2/lam1=1.012
+  N= 20: lam1=25.833  sqrt((N+1)(N+2))=21.494 | lam2=26.540  lam2/lam1=1.027
+  N= 40: lam1=47.116  sqrt((N+1)(N+2))=41.497 | lam2=47.997  lam2/lam1=1.019
+== time bridge: tail supported |k|<K_GP, rows |k|>=K_GP: C_t <= (1+K_GP) rho^K_GP * sum_d (rho*r_U)^d, r_U~0.3 decay/harmonic
+  rho=1.0: C_t ~ 123
+  rho=1.01: C_t ~ 2.18e+03
+== GP kernel L2 (no drift): |K|_2 = 1/(2 sqrt(2 nu Om k)) -> k=287: 0.18358242125105786

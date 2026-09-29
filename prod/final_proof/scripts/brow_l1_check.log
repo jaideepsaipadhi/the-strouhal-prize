@@ -1,0 +1,8 @@
+rho=0.9000 r_e=1.0000: kernel-vs-modesum rel err 6.0e-16 ; max direct/Young-bound over 6 data = 0.885
+rho=0.9000 r_e=1.0159: kernel-vs-modesum rel err 6.2e-16 ; max direct/Young-bound over 6 data = 0.895
+rho=0.9990 r_e=1.0000: kernel-vs-modesum rel err 4.8e-16 ; max direct/Young-bound over 6 data = 0.986
+rho=0.9990 r_e=1.0159: kernel-vs-modesum rel err 4.7e-16 ; max direct/Young-bound over 6 data = 0.876
+rho=1.0010 r_e=1.0000: kernel-vs-modesum rel err 4.3e-16 ; max direct/Young-bound over 6 data = 0.722
+rho=1.0010 r_e=1.0159: kernel-vs-modesum rel err 4.5e-16 ; max direct/Young-bound over 6 data = 0.801
+rho=1.1000 r_e=1.0000: kernel-vs-modesum rel err 6.5e-16 ; max direct/Young-bound over 6 data = 0.904
+rho=1.1000 r_e=1.0159: kernel-vs-modesum rel err 5.3e-16 ; max direct/Young-bound over 6 data = 0.917

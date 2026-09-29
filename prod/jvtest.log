@@ -1,0 +1,14 @@
+|F| = 2.0067e-06   |X|_max = 5.0000e+01   N = 16003
+
+      t          |Jv|          rel. change vs previous t
+   1e-10    7.181347e+02
+   1e-9     7.181347e+02    8.808e-05
+   1e-8     7.181348e+02    8.271e-06
+   1e-7     7.181348e+02    8.778e-07
+   1e-6     7.181348e+02    8.174e-08
+   1e-5     7.181348e+02    1.008e-08
+   1e-4     7.181348e+02    6.362e-08
+   1e-3     7.181348e+02    6.361e-07
+   1e-2     7.181348e+02    6.361e-06
+
+  PLATEAU => use that t in orbnewt.  NO PLATEAU => assemble the Jacobian analytically.

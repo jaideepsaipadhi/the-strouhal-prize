@@ -1,0 +1,26 @@
+Lam_P = 4.0, K_E = 290, K_c = 290, Om-bar = 0.436271; Lambda_h <= 33.3430 (arb); sup_(k>=290) P_k <= 0.18281
+
+[1] per-k (k != 0 RIGOROUS kernel bounds; x-bar plug-ins):  k | Lambda_R_bd | Lambda_c_bd | C_TA(k) | (1+k) C_TA(k)
+      0 |    292.50 |    188.60 |   67.678 |      67.7
+      1 |   1930.98 |   9010.94 |  579.333 |    1158.7
+      2 |    886.21 |   4874.89 |  280.738 |     842.2
+      4 |    480.53 |   2678.14 |  153.826 |     769.1
+      8 |    278.60 |   1395.40 |   87.139 |     784.3
+     16 |    162.09 |    611.83 |   47.855 |     813.5
+     32 |    100.29 |    258.26 |   28.169 |     929.6
+     64 |     63.73 |    126.10 |   17.955 |    1167.1
+    128 |     41.75 |     63.03 |   12.118 |    1563.2
+    200 |     32.90 |     40.34 |    9.816 |    1973.1
+    256 |     28.35 |     31.52 |    8.687 |    2232.5
+    289 |     26.61 |     27.92 |    8.252 |    2393.0
+
+[2] C_TA (SPLIT: tail l2_k -> exterior l1(1+|k|), |k| < K_E) = 4.155e+04   (83 IND: 1.609e4);  |k|<=16 part 4.82e+03
+    sup_(k>=K_E) Lambda_R(k) <= 26.565  (enters E_x; 78 used 26.8 'Plancherel, IND')
+
+[3] UNSCALED exterior Lip rows (coefficients of 1/theta_T, 1/theta_T^2):
+    (J,t): per-unit 0.2387 x (S_R 1.385e+05 + S_H 1.526e+04) = 3.671e+04     [79/83 bookkeeping: 2.823e+05]
+    (c,t): 2 (sum ((1+|k|) c_ct(k))^2)^1/2 = 2.822e+05
+    (J,t)+(c,t) = 3.189e+05   (83 IND: 6.0e5)
+    (t,t): per-unit 0.1169 x (T_L 3.22e+06 + T_H 2.816e+05) = 4.094e+05     [79/83 bookkeeping: 5.59e+08; 83 IND: 5.6e8]
+    rows 7 (v,v), T1: 2 -> 2 C_alg = 3;  row 8 (c,v): 2 (h_Omega scalar);  exterior Lip(DF) <= 4.5   (12 Lemma Q', 83 Lemma 83-A)
+-> kn0_rows.json

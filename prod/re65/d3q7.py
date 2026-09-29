@@ -1,0 +1,51 @@
+"""D3-q, both fixes at once.
+ FROZEN: the small-grid operator is assembled from the BIG grid's base flow, restricted to the shared nodes,
+         so D measures only the cut-off (base flow beyond R_s replaced by uniform flow), not base-flow truncation.
+ SPLIT : (k=0) remove the net-force mode: v~ = v - v_D * E_R, where E_R solves A[fields,fields] E = -A[fields,D]
+         (the discrete response to unit drag in the far-field row = the Oseen force field). Measured on both grids."""
+import sys, numpy as np, steadyom, hopfpt
+Nt, Re, Om = 48, 46.367, 0.35660
+k = int(sys.argv[1]); SG = float(__import__('os').environ.get('SG','0')); split = len(sys.argv) > 3 and sys.argv[3] == 'split'; a_out = 1.0 if k == 0 else 2.0
+h = np.log(200.0)/72
+def grid(Nr): Rn = float(np.exp(h*(Nr-1))); return Rn, steadyom.omann.Ann(Nr, Nt, Rn, 2/Re, 0.0, a=0.75)
+def op(ann, F):
+    ann.lam_e = 1j*k*Om; ann.symbol(); A = ann.assemble(*F).toarray()
+    if k == 0 and SG != 0:
+        # circulation border: exterior psi gets -(G/2pi) log r  =>  outer psi row (r d_r psi + Lam psi ...) gets +G/(2pi)
+        N = A.shape[0]; A2 = np.zeros((N+1, N+1), A.dtype); A2[:N, :N] = A
+        n = ann.n; Nr = ann.Nr; h = ann.dxi; dp = ann.dphi; gp = ann.gp
+        for j in range(ann.Nt): A2[ann.P(Nr-1, j), N] = 1.0/(2*np.pi)
+        # closure: G = SG * lift(omega at wall), lift = nu * closed_int (d_r om - om) cos(th) dth
+        A2[N, N] = 1.0
+        for j in range(ann.Nt):
+            w = -SG*ann.nu*np.cos(ann.th[j])*gp[j]*dp
+            A2[N, ann.O(0, j)] += w*(-3/(2*h) - 1.0); A2[N, ann.O(1, j)] += w*(4/(2*h)); A2[N, ann.O(2, j)] += w*(-1/(2*h))
+        A = A2
+    return A.real if k == 0 else A
+def inv(A, n):
+    Ai = np.linalg.inv(A)
+    if split:                                    # project out the force mode from every solution
+        E = -np.linalg.solve(A[:2*n, :2*n], A[:2*n, 2*n])
+        P = np.eye(A.shape[0]); P[:2*n, 2*n] -= E; P[2*n, 2*n] = 0.0   # v~ = v - v_D E ; drop D from output
+        Ai = P @ Ai
+    return Ai
+for Ns, Nb in [(int(x), int(y)) for x, y in (p.split(':') for p in sys.argv[2].split(','))]:
+    Rs, anns = grid(Ns); Rb, annb = grid(Nb); a_, psi, om, D, _ = steadyom.solve(Nb, Nt, Rb, Re, verbose=False, amap=0.75)
+    Fb = hopfpt.fields(annb, psi, om)
+    Fb = [f.copy() for f in Fb]; Fb[0][Ns:] = 1.0; Fb[1][Ns:] = 0.0; Fb[2][Ns:] = 0.0; Fb[3][Ns:] = 0.0   # UNIFORM flow in the shell
+    Rs, anns = grid(Ns); Fs = tuple(f[:Ns].copy() for f in Fb)        # FROZEN base flow on shared nodes
+    ns, nb = Ns*Nt, Nb*Nt
+    Ais = inv(op(anns, Fs), ns); Aib = inv(op(annb, Fb), nb)
+    def big(idx):
+        idx = np.asarray(idx); f = idx // ns; out = f*nb + idx % ns; out[idx == 2*ns] = 2*nb; return out
+    allS = np.arange(2*ns + 1); ii = (allS % ns)//Nt
+    rows = allS[:2*ns]
+    cols = allS[(ii < Ns-1) | (allS == 2*ns)]; cols = cols[~((cols < ns) & (ii[cols] == 0))]
+    r = np.repeat(anns.r, Nt); x1 = r*np.cos(np.tile(anns.th, Ns)); W = np.sqrt(1+r)*np.sqrt(1+r-x1)
+    so = np.concatenate([1/(r*np.log(np.e+r)), W**a_out/np.log(np.e+r)]); sd = np.concatenate([np.ones(ns), W**-4.0, [1.0]])
+    Ts = so[:, None]*Ais[np.ix_(rows, cols)]*sd[None, cols]
+    Tb = so[:, None]*Aib[np.ix_(big(rows), big(cols))]*sd[None, cols]
+    bs = np.abs(Ts).sum(1).max(); Dn = np.abs(Tb - Ts).sum(1); dn = Dn.max()
+    rr = anns.r[ii[rows]]; wall = Dn[rr < 1.5].max()
+    print("k=%d %s shell R %.1f -> %.1f : b_s = %.2f  ||D|| = %.3e (wall %.2e)  eta ~ %.3e"
+          % (k, "UNIFORM-SHELL log-norm SG=%g" % SG, Rs, Rb, bs, dn, wall, dn/bs), flush=True)

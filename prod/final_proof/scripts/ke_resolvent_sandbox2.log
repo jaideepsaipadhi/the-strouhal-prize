@@ -1,0 +1,17 @@
+  proxy-Ubar sups on r<=4: Cbar=sup|U|=1.203  Gbar=sup|gradU|=7.045  Gs_bar=sup|symgradU|=3.516  sup|omega_wall|=7.609
+  proxy-Ubar sups on r<=10: Cbar=sup|U|=1.203  Gbar=sup|gradU|=7.045  Gs_bar=sup|symgradU|=3.516  sup|omega_wall|=7.609
+  proxy-Ubar sups on r<=40: Cbar=sup|U|=1.203  Gbar=sup|gradU|=7.045  Gs_bar=sup|symgradU|=3.516  sup|omega_wall|=7.609
+  recirculation: u_r<0 on the downstream axis up to r = 8.34
+flow=steady Rc=10 hx=0.03 Nth=256 k=10 w=4.20: rho0=1.9705  Oseen(U=1)=1.9011  kappa=1.04  1/w=0.2381  [N=19456, LU 11s, total 16s]
+flow=steady Rc=10 hx=0.03 Nth=256 k=20 w=8.40: rho0=0.5752  Oseen(U=1)=0.5131  kappa=1.12  1/w=0.1190  [N=19456, LU 8s, total 12s]
+flow=steady Rc=10 hx=0.03 Nth=256 k=30 w=12.60: rho0=0.2814  Oseen(U=1)=0.2507  kappa=1.12  1/w=0.0794  [N=19456, LU 7s, total 12s]
+  proxy-Ubar sups on r<=4: Cbar=sup|U|=1.203  Gbar=sup|gradU|=7.045  Gs_bar=sup|symgradU|=3.516  sup|omega_wall|=7.609
+  proxy-Ubar sups on r<=10: Cbar=sup|U|=1.203  Gbar=sup|gradU|=7.045  Gs_bar=sup|symgradU|=3.516  sup|omega_wall|=7.609
+  proxy-Ubar sups on r<=40: Cbar=sup|U|=1.203  Gbar=sup|gradU|=7.045  Gs_bar=sup|symgradU|=3.516  sup|omega_wall|=7.609
+  recirculation: u_r<0 on the downstream axis up to r = 8.34
+flow=steady Rc=4 hx=0.02 Nth=384 k=40 w=16.80: rho0=0.1783  Oseen(U=1)=0.1554  kappa=1.15  1/w=0.0595  [N=26112, LU 10s, total 17s]
+flow=steady Rc=4 hx=0.02 Nth=384 k=60 w=25.20: rho0=0.0926  Oseen(U=1)=0.0828  kappa=1.12  1/w=0.0397  [N=26112, LU 11s, total 18s]
+flow=steady Rc=4 hx=0.02 Nth=384 k=80 w=33.60: rho0=0.0597  Oseen(U=1)=0.0546  kappa=1.09  1/w=0.0298  [N=26112, LU 9s, total 15s]
+flow=potential Rc=4 hx=0.02 Nth=384 k=40 w=16.80: rho0=0.2122  Oseen(U=1)=0.1554  kappa=1.37  1/w=0.0595  [N=26112, LU 12s, total 18s]
+flow=potential Rc=4 hx=0.02 Nth=384 k=60 w=25.20: rho0=0.1176  Oseen(U=1)=0.0828  kappa=1.42  1/w=0.0397  [N=26112, LU 17s, total 22s]
+flow=potential Rc=4 hx=0.02 Nth=384 k=80 w=33.60: rho0=0.0775  Oseen(U=1)=0.0546  kappa=1.42  1/w=0.0298  [N=26112, LU 14s, total 19s]

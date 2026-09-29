@@ -1,0 +1,26 @@
+Re_c = 26.901815  Om_c = 0.460724  N = 1923
+predicted: cond = 5.46e6/eps ; |F_seed| = 2.95 eps^2 ; digits ~ 11 - log10(cond)
+
+=== eps = 1.000e-02   (predicted cond 5.46e+08, ~2.3 digits) ===
+   it 0  |F| = 2.9472e-07  cond = 5.458e+08  Om = 0.4607238  Re = 26.901815  C_D = 1.974212
+   it 1  |F| = 2.5032e-07  cond = 5.458e+08  Om = 0.4607238  Re = 26.901815  C_D = 1.974212
+   no descent; |dX| = 1.790e-05
+   RESULT  |F|: 2.9472e-07 -> 2.5032e-07  (drop 1.2e+00 x)
+   mu = Re-Re_c = -1.480395e-07   mu/eps^2 = -1.480395e-03   Om = 0.4607238   St = 0.146653
+
+=== eps = 3.000e-02   (predicted cond 1.82e+08, ~2.7 digits) ===
+   it 0  |F| = 2.6525e-06  cond = 1.819e+08  Om = 0.4607238  Re = 26.901815  C_D = 1.974212
+   it 1  |F| = 2.2529e-06  cond = 1.819e+08  Om = 0.4607237  Re = 26.901814  C_D = 1.974213
+   no descent; |dX| = 1.611e-04
+   RESULT  |F|: 2.6525e-06 -> 2.2529e-06  (drop 1.2e+00 x)
+   mu = Re-Re_c = -1.332208e-06   mu/eps^2 = -1.480231e-03   Om = 0.4607237   St = 0.146653
+
+=== eps = 1.000e-01   (predicted cond 5.46e+07, ~3.3 digits) ===
+   it 0  |F| = 2.9472e-05  cond = 5.458e+07  Om = 0.4607238  Re = 26.901815  C_D = 1.974212
+   it 1  |F| = 2.5031e-05  cond = 5.458e+07  Om = 0.4607227  Re = 26.901800  C_D = 1.974228
+   no descent; |dX| = 1.790e-03
+   RESULT  |F|: 2.9472e-05 -> 2.5031e-05  (drop 1.2e+00 x)
+   mu = Re-Re_c = -1.478053e-05   mu/eps^2 = -1.478053e-03   Om = 0.4607227   St = 0.146653
+
+THE WINDOW: the eps where |F| drops most is where the K=2 production run should start.
+mu/eps^2 roughly CONSTANT and POSITIVE across eps => supercritical Hopf branch, tracked.

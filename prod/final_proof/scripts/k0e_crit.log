@@ -1,0 +1,5 @@
+per-dyadic L3^3 (exact deficit) 2.7796027418556286
+30 [2.7801, 5.56, 9.6168, 18.5082]
+100 [2.7798, 5.5594, 9.6161, 18.5075]
+1000 [2.7796, 5.5592, 9.6159, 18.5072]
+dimensionless wake strength F/nu = 45.175  Oseen-scaled amplitude F/(nu sqrt(4pi)) = 12.743632218384946

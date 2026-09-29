@@ -1,0 +1,30 @@
+[dns] layout 16,10: DNS n=129 (16 elems, p 10..10) -> output n=129 (lift=False), M=48, Re=65.0, dt=0.01, SBDF3
+[gal_bc] row-B DtN = symbol (auto; M=48, threshold 350)
+[dns] factor: dt=0.01 order=3  LU nnz 9.68e+04 (1.5 MB)  capacitance 97  cond 2.42e+01  [0.1s]
+[dns] setup 0.2s  nq=416 Nth=150  rss 0.09 GB
+[dns] initialised from ck_s1.npz (M 48 -> 48, n 129 -> 129, t=436.35)
+[dns] it 5000 t=486.350 |c|=5.4883e+00 Cd=1.38993 Cl=-0.01205 Dbar=1.39105 amp=1.5199e-01 T=14.23027 St=0.140545 phase=transient  0.014s/step rss=0.09G
+[dns] it 10000 t=536.350 |c|=5.4906e+00 Cd=1.38933 Cl=+0.02394 Dbar=1.39059 amp=1.5164e-01 T=14.23482 St=0.140501 phase=transient  0.014s/step rss=0.09G
+[dns] it 15000 t=586.350 |c|=5.4751e+00 Cd=1.38945 Cl=-0.03520 Dbar=1.39058 amp=1.5158e-01 T=14.23674 St=0.140482 phase=transient  0.014s/step rss=0.09G
+[dns] it 20000 t=636.350 |c|=5.4403e+00 Cd=1.38950 Cl=+0.04659 Dbar=1.39080 amp=1.5160e-01 T=14.23513 St=0.140498 phase=transient  0.014s/step rss=0.09G
+[dns] it 25000 t=686.350 |c|=5.3869e+00 Cd=1.38945 Cl=-0.05781 Dbar=1.39082 amp=1.5162e-01 T=14.23476 St=0.140501 phase=transient  0.014s/step rss=0.09G
+[dns] it 30000 t=736.350 |c|=5.3167e+00 Cd=1.38945 Cl=+0.06874 Dbar=1.39086 amp=1.5164e-01 T=14.23439 St=0.140505 phase=transient  0.014s/step rss=0.09G
+[dns] it 35000 t=786.350 |c|=5.2294e+00 Cd=1.38941 Cl=-0.07926 Dbar=1.39083 amp=1.5164e-01 T=14.23427 St=0.140506 phase=transient  0.014s/step rss=0.09G
+[dns] it 40000 t=836.350 |c|=5.1255e+00 Cd=1.38943 Cl=+0.08924 Dbar=1.39079 amp=1.5164e-01 T=14.23452 St=0.140503 phase=transient  0.014s/step rss=0.09G
+[dns] it 45000 t=886.350 |c|=5.0051e+00 Cd=1.38950 Cl=-0.09864 Dbar=1.39077 amp=1.5163e-01 T=14.23458 St=0.140503 phase=transient  0.014s/step rss=0.09G
+[dns] it 50000 t=936.350 |c|=4.8693e+00 Cd=1.38960 Cl=+0.10742 Dbar=1.39076 amp=1.5163e-01 T=14.23464 St=0.140502 phase=transient  0.014s/step rss=0.10G
+[dns] it 55000 t=986.350 |c|=4.7183e+00 Cd=1.38973 Cl=-0.11554 Dbar=1.39075 amp=1.5163e-01 T=14.23465 St=0.140502 phase=transient  0.014s/step rss=0.10G
+[dns] it 60000 t=1036.350 |c|=4.5534e+00 Cd=1.38989 Cl=+0.12293 Dbar=1.39074 amp=1.5163e-01 T=14.23462 St=0.140503 phase=transient  0.014s/step rss=0.10G
+[dns] it 65000 t=1086.350 |c|=4.3763e+00 Cd=1.39007 Cl=-0.12956 Dbar=1.39074 amp=1.5163e-01 T=14.23461 St=0.140503 phase=transient  0.014s/step rss=0.10G
+[dns] it 70000 t=1136.350 |c|=4.1897e+00 Cd=1.39027 Cl=+0.13538 Dbar=1.39073 amp=1.5163e-01 T=14.23460 St=0.140503 phase=transient  0.014s/step rss=0.10G
+[dns] it 75000 t=1186.350 |c|=3.9972e+00 Cd=1.39049 Cl=-0.14035 Dbar=1.39073 amp=1.5163e-01 T=14.23460 St=0.140503 phase=transient  0.014s/step rss=0.10G
+[dns] it 80000 t=1236.350 |c|=3.8035e+00 Cd=1.39071 Cl=+0.14444 Dbar=1.39073 amp=1.5163e-01 T=14.23461 St=0.140503 phase=transient  0.014s/step rss=0.10G
+[dns] it 85000 t=1286.350 |c|=3.6146e+00 Cd=1.39093 Cl=-0.14764 Dbar=1.39073 amp=1.5163e-01 T=14.23461 St=0.140503 phase=transient  0.014s/step rss=0.10G
+[dns] saturated at t=1290.85
+[dns] period T=14.23460896 (St=0.14050263, Omega=0.44140203) from 5 crossings; sampling 68 pts on [1290.850, 1305.085)
+[dns] return defect |x(t_s+T) - x(t_s)| / |x(t_s)| = 1.928e-07  (removed by linear detrend before the DFT)
+[dns] fit: T=14.23460896 Omega=0.4414020312 St=0.14050263  Fix(S) defect 1.27e-07  real defect 6.46e-16  |c_k| k=0..: 3.4e+00 3.6e+00 5.1e-01 4.2e-01 9.3e-02 4.1e-02 1.5e-02 6.8e-03
+[dns] saved s2.npz: len 206401  [1213.0s, rss 0.13 GB]
+[dns] residual of the OUTPUT x (basis n=129, lift=False):
+[dns] verify (K=16, M=48): |R| total 5.010e-03 (interior 2.310e-04, trace 5.005e-03) vs |R(c=0)| 1.107e+01
+[dns]   by |k|: k0-0 1.15e-05(int 1.15e-05)  k1-1 5.00e-03(int 6.29e-06)  k2-2 9.63e-05(int 1.35e-05)  k3-5 1.41e-04(int 1.36e-04)  k6-10 1.86e-04(int 1.86e-04)  k11-20 7.23e-06(int 7.23e-06)

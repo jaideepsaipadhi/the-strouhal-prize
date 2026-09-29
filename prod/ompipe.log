@@ -1,0 +1,12 @@
+=== gate: MMS must be order 2 before anything downstream ===
+
+=== production rows (Woods wall + local far field) ===
+  R_n = 2.0
+     Nr=  21 Nt=  32   err(psi) 4.357e-03  err(om) 9.153e-02   order  -- 
+     Nr=  41 Nt=  64   err(psi) 1.103e-03  err(om) 2.249e-02   order 2.02
+     Nr=  81 Nt= 128   err(psi) 2.761e-04  err(om) 5.597e-03   order 2.01
+     Nr= 161 Nt= 256   err(psi) 6.907e-05  err(om) 1.400e-03   order 2.00
+  R_n = 4.0
+     Nr=  21 Nt=  32   err(psi) 1.257e-02  err(om) 1.978e-01   order  -- 
+     Nr=  41 Nt=  64   err(psi) 3.116e-03  err(om) 4.752e-02   order 2.06
+     Nr=  81 Nt= 128   err(psi) 7.794e-04  err(om) 1.169e-02   order 2.02

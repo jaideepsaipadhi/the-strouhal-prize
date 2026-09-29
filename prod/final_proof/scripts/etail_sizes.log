@@ -1,0 +1,60 @@
+nu=0.03077; G_full/G_sym=2.0 (ASSUMED); elements [1, 1.5, 2.5, 4, 12, 20, 28, 36, 44, 52, 60, 68, 76, 84, 92, 100]
+
+==== resolution rule U1_poinc (applied to BOTH routes) ====
+[sup_ll_0.25    ] Lam(wall,1.5-2.5,4-12,far)=96/154/116/42  Nx=3939 Np=8457 n=1.33e+08 (ring-var 7.42e+07) fine-el h/harm=3.16e+03
+[sup_0.25       ] Lam(wall,1.5-2.5,4-12,far)=171/212/167/107  Nx=7430 Np=21467 n=6.38e+08 (ring-var 3.17e+08) fine-el h/harm=1.85e+05
+[sup_0.07       ] Lam(wall,1.5-2.5,4-12,far)=356/606/466/238  Nx=18183 Np=47551 n=3.46e+09 (ring-var 1.76e+09) fine-el h/harm=1.1e+07
+[E_sect_0.3     ] Lam(wall,1.5-2.5,4-12,far)=42/29/14/5  Nx=552 Np=955 n=2.11e+06 (ring-var 1.23e+06) fine-el h/harm=9.05
+[E_sect_0.15    ] Lam(wall,1.5-2.5,4-12,far)=60/40/20/7  Nx=750 Np=1351 n=4.05e+06 (ring-var 2.29e+06) fine-el h/harm=17.1
+[E_ring_0.3     ] Lam(wall,1.5-2.5,4-12,far)=42/29/14/5 Lam_th=42/30/24/20  Nx=552 Np=4065 n=8.98e+06 (ring-var 3.55e+06) fine-el h/harm=39.7
+[E_ring_0.3_old2] Lam(wall,1.5-2.5,4-12,far)=42/29/14/5 Lam_th=42/29/19/16  Nx=552 Np=3251 n=7.18e+06 (ring-var 2.86e+06) fine-el h/harm=26.5
+   n ratio (ring-var) sup_ll_0.25/E_sect = 60.2,  sup_ll_0.25/E_ring = 20.9
+   n ratio (ring-var) sup_0.25/E_sect = 257,  sup_0.25/E_ring = 89.4
+   n ratio (ring-var) sup_0.07/E_sect = 1.42e+03,  sup_0.07/E_ring = 496
+
+==== resolution rule U2_band (applied to BOTH routes) ====
+[sup_ll_0.25    ] Lam(wall,1.5-2.5,4-12,far)=96/154/116/42  Nx=7522 Np=20631 n=6.21e+08 (ring-var 3.62e+08) fine-el h/harm=1.88e+05
+[sup_0.25       ] Lam(wall,1.5-2.5,4-12,far)=171/212/167/107  Nx=14841 Np=52377 n=3.11e+09 (ring-var 1.65e+09) fine-el h/harm=1.38e+07
+[sup_0.07       ] Lam(wall,1.5-2.5,4-12,far)=356/606/466/238  Nx=36011 Np=116021 n=1.67e+10 (ring-var 9e+09) fine-el h/harm=8.2e+08
+[E_sect_0.3     ] Lam(wall,1.5-2.5,4-12,far)=42/29/14/5  Nx=932 Np=2329 n=8.68e+06 (ring-var 5.04e+06) fine-el h/harm=40.4
+[E_sect_0.15    ] Lam(wall,1.5-2.5,4-12,far)=60/40/20/7  Nx=1313 Np=3293 n=1.73e+07 (ring-var 1e+07) fine-el h/harm=94
+[E_ring_0.3     ] Lam(wall,1.5-2.5,4-12,far)=42/29/14/5 Lam_th=42/30/24/20  Nx=932 Np=9915 n=3.7e+07 (ring-var 1.52e+07) fine-el h/harm=977
+[E_ring_0.3_old2] Lam(wall,1.5-2.5,4-12,far)=42/29/14/5 Lam_th=42/29/19/16  Nx=932 Np=7931 n=2.96e+07 (ring-var 1.22e+07) fine-el h/harm=445
+   n ratio (ring-var) sup_ll_0.25/E_sect = 71.8,  sup_ll_0.25/E_ring = 23.8
+   n ratio (ring-var) sup_0.25/E_sect = 327,  sup_0.25/E_ring = 108
+   n ratio (ring-var) sup_0.07/E_sect = 1.79e+03,  sup_0.07/E_ring = 591
+
+==== per-element tail coercivity (U1, E_sect, q*=0.3) ====
+ wall angular cut M_w=64: gamma^2=0.3403 (closed form (M+1)/(3M-1)=0.3403), beta=0.0110, leak(r>1.5)=3.58e-12
+ element     Gsym  Gfull   Lam   Q_e=(Gsym+Gfull)/(nu Lam^2)   old 47 q=2Gsym/(nu Lam^2)
+ [  1.0,  1.5]  5.50 11.00  42.28   0.3000                        0.2000
+ [  1.5,  2.5]  2.50  5.00  28.50   0.3000                        0.2000
+ [  2.5,  4.0]  2.50  5.00  28.50   0.3000                        0.2000
+ [  4.0, 12.0]  0.60  1.20  13.96   0.3000                        0.2000
+ [ 12.0, 20.0]  0.60  1.20  13.96   0.3000                        0.2000
+ [ 20.0, 28.0]  0.60  1.20  13.96   0.3000                        0.2000
+ [ 28.0, 36.0]  0.07  0.14   4.77   0.3000                        0.2000
+ [ 36.0, 44.0]  0.07  0.14   4.77   0.3000                        0.2000
+ [ 44.0, 52.0]  0.07  0.14   4.77   0.3000                        0.2000
+ [ 52.0, 60.0]  0.07  0.14   4.77   0.3000                        0.2000
+ [ 60.0, 68.0]  0.07  0.14   4.77   0.3000                        0.2000
+ [ 68.0, 76.0]  0.07  0.14   4.77   0.3000                        0.2000
+ [ 76.0, 84.0]  0.07  0.14   4.77   0.3000                        0.2000
+ [ 84.0, 92.0]  0.07  0.14   4.77   0.3000                        0.2000
+ [ 92.0,100.0]  0.07  0.14   4.77   0.3000                        0.2000
+ wall pressure terms q_pi = gamma*Gfull_w*(beta/Lam_w + 1/Lam_w^2)/nu + leak = 0.1710
+ coercivity: Re b(u,u) >= nu*(1 - gamma^2 - Q)||Du||^2,  1-gamma^2-Q = 1-0.3403-0.4710 = 0.1887
+ ||T||_(Y_T->T) <= 1/(nu*0.1887) = 172.21   (47: 1/(nu*0.7) = 46.43)
+
+==== HEADLINE (U1, sectors): Q_max+q_pi <= 0.3(1-gamma^2) = 0.1979; best split t1=0.1880, t2=0.0099
+ Lam per element: 175.3 36.0 36.0 17.6 17.6 17.6 6.0 6.0 6.0 6.0 6.0 6.0 6.0 6.0 6.0
+ wall: Lam_w=175.3, M_w=263, gamma^2=0.3350, q_pi=0.0099;  far element Lam=6.03, Q_far=0.1880
+ Nx=714 Np=1207 n=3.45e+06 (ring-var 1.96e+06) fine-el h/harm=14.5;  ||T|| <= 1/(nu*0.4655) = 69.82
+ ring-Fourier + Schur (Lam_th>=dU/(1.6nu)): Np=4065 n=1.16e+07 (ring-var 4.41e+06) fine-el h/harm=49.5
+ ring-Fourier + Schur transferred with the 2-D ||T|| (Lam_th>=dU/(1.05nu), etail_schur.log): Np=6193 n=1.77e+07 (ring-var 6.61e+06) fine-el h/harm=140
+   n ratio (ring-var, U1) sup_ll_0.25/HEADLINE-ring(1.05) = 11.2
+   n ratio (ring-var, U1) sup_0.25/HEADLINE-ring(1.05) = 48
+   n ratio (ring-var, U1) sup_0.07/HEADLINE-ring(1.05) = 266
+   n ratio (ring-var, U1) sup_ll_0.25/HEADLINE-sect = 37.9, /HEADLINE-ring = 16.8
+   n ratio (ring-var, U1) sup_0.25/HEADLINE-sect = 162, /HEADLINE-ring = 71.8
+   n ratio (ring-var, U1) sup_0.07/HEADLINE-sect = 898, /HEADLINE-ring = 398

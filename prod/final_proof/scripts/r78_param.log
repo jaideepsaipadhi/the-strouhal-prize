@@ -1,0 +1,116 @@
+84 r78_param.py -- 78 §4-§8 parametric in (alpha, exterior norm, K_E). FLOAT, INDICATIVE.
+
+[1] C_TA per harmonic at Lambda_P = 6.025 (min of route (i), (ii)); 79 check: route (ii) k=0 at Lambda 6.03 -> 39.7
+   k=   0: route (i) 83.03  route (ii) 39.77  -> 39.77
+   k=   1: route (i) 70.79  route (ii) 32.8  -> 32.8
+   k=  16: route (i) 34.05  route (ii) 10.14  -> 10.14
+   k= 128: route (i) 44.3  route (ii) 4.062  -> 4.062
+   k= 256: route (i) 59.07  route (ii) 3.196  -> 3.196
+   k= 400: route (i) 72.7  route (ii) 2.77  -> 2.77
+   aggregated C_TA (e<-t) over |k| < K:
+   K            L1      S0.75         S1
+    100       4931      165.9      524.6   (L1 at Lambda=4: 8796; S1 at Lambda=4: 943.5)
+    130       6762      199.6      671.4   (L1 at Lambda=4: 1.211e+04; S1 at Lambda=4: 1208)
+    200  1.049e+04      216.1      812.5   (L1 at Lambda=4: 1.901e+04; S1 at Lambda=4: 1485)
+    287  1.593e+04        260       1040   (L1 at Lambda=4: 2.912e+04; S1 at Lambda=4: 1901)
+    290  1.609e+04        260       1040   (L1 at Lambda=4: 2.943e+04; S1 at Lambda=4: 1901)
+    340    1.9e+04        260       1087   (L1 at Lambda=4: 3.492e+04; S1 at Lambda=4: 2024)
+
+[2] g<-P~ trace constants per mode (option (b) c_tr = sqrt(E_disc/E_A); option (a) c_H = sqrt(E_A/E_disc))
+   m=       1: c_tr = 0.10075   c_H = 9.9259
+   m=       2: c_tr = 0.14248   c_H = 7.0183
+   m=       3: c_tr = 0.17449   c_H = 5.7309
+   m=       5: c_tr = 0.22521   c_H = 4.4404
+   m=      10: c_tr = 0.31808   c_H = 3.1438
+   m=      20: c_tr = 0.44755   c_H = 2.2344
+   m=      50: c_tr = 0.68417   c_H = 1.4616
+   m=      98: c_tr = 0.87147   c_H = 1.1475
+   m=     200: c_tr = 0.98291   c_H = 1.0174
+   m=     603: c_tr = 1.00000   c_H = 1.0000
+   m=    1000: c_tr = 1.00000   c_H = 1.0000
+   m=    5000: c_tr = 1.00000   c_H = 1.0000
+   m=  100000: c_tr = 1.00000   c_H = 1.0000
+   sup c_tr = 1.00000 (-> 1 as m -> inf; m = 0 term vanishes: flux);  sup_(m>=1) c_H = 9.9259 (m = 1)
+
+[3] Lambda_S(k) (78 flat estimate): k=50: 591, k=574: 284, k=6598: 149, k=75786: 80, k=870551: 43.3, k=10000000: 23.5
+
+[3b] smallest K with an admissible E-hat design (q <= 0.9 on 78's design grid, lam >= 1e-6), main row
+   alpha=0.5: K_min(q<=0.9) = 134
+   alpha=1.0: K_min(q<=0.9) = 140
+   alpha=1.5: K_min(q<=0.9) = 143
+
+[4] entries over (alpha, K_E, norm), main row G = 12; composites as 78 (c_nn = 1, kappa_PB = 0.1, lam_tcB = 0.5)
+   a=0.5 K=130 L1        : no E-hat design with q <= 0.9
+   a=0.5 K=130 S0.75     : no E-hat design with q <= 0.9
+   a=0.5 K=130 S1        : no E-hat design with q <= 0.9
+   a=0.75 K=130 L1       : no E-hat design with q <= 0.9
+   a=0.75 K=130 S0.75    : no E-hat design with q <= 0.9
+   a=0.75 K=130 S1       : no E-hat design with q <= 0.9
+   a=1.0 K=130 L1        : no E-hat design with q <= 0.9
+   a=1.0 K=130 S0.75     : no E-hat design with q <= 0.9
+   a=1.0 K=130 S1        : no E-hat design with q <= 0.9
+   a=1.25 K=130 L1       : no E-hat design with q <= 0.9
+   a=1.25 K=130 S0.75    : no E-hat design with q <= 0.9
+   a=1.25 K=130 S1       : no E-hat design with q <= 0.9
+   a=1.5 K=130 L1        : no E-hat design with q <= 0.9
+   a=1.5 K=130 S0.75     : no E-hat design with q <= 0.9
+   a=1.5 K=130 S1        : no E-hat design with q <= 0.9
+   a=1.75 K=130 L1       : no E-hat design with q <= 0.9
+   a=1.75 K=130 S0.75    : no E-hat design with q <= 0.9
+   a=1.75 K=130 S1       : no E-hat design with q <= 0.9
+   a=0.5 K=200 L1        : q=0.671 lam=1e-06 Gam=0.487 c_inf=52.4 rho^=1.66 d=inf A_c=inf A_t=inf A_g=inf | C_TA=1.049e+04 E_x=inf (route i only inf) G_l=0.675 MP(ext wt)=0.0704/(omega_P)=0.0704 | S_gg=inf S_gt=inf S_tt=7.49e+07 S_Om_g=inf S_Om_t=4.99e+04 E_cc=634
+   a=0.5 K=200 S0.75     : q=0.765 lam=5.5e-05 Gam=0.71 c_inf=19.1 rho^=1.66 d=inf A_c=inf A_t=inf A_g=inf | C_TA=216.1 E_x=5782 (route i only inf) G_l=0.675 MP(ext wt)=0.265/(omega_P)=0.265 | S_gg=inf S_gt=inf S_tt=1.15e+05 S_Om_g=1.38e+04 S_Om_t=1.03e+03 E_cc=634
+   a=0.5 K=200 S1        : q=0.671 lam=1e-06 Gam=0.487 c_inf=52.4 rho^=1.66 d=inf A_c=inf A_t=inf A_g=inf | C_TA=812.5 E_x=inf (route i only inf) G_l=0.675 MP(ext wt)=0.0704/(omega_P)=0.0704 | S_gg=inf S_gt=inf S_tt=1.21e+06 S_Om_g=inf S_Om_t=3.87e+03 E_cc=634
+   a=0.75 K=200 L1       : q=0.677 lam=1e-06 Gam=0.496 c_inf=9.86 rho^=1.74 d=inf A_c=inf A_t=inf A_g=inf | C_TA=1.049e+04 E_x=inf (route i only inf) G_l=2.54 MP(ext wt)=0.265/(omega_P)=0.265 | S_gg=inf S_gt=inf S_tt=7.49e+07 S_Om_g=inf S_Om_t=4.99e+04 E_cc=2.83e+03
+   a=0.75 K=200 S0.75    : q=0.766 lam=5.4e-05 Gam=0.712 c_inf=3.63 rho^=1.74 d=inf A_c=inf A_t=inf A_g=inf | C_TA=216.1 E_x=1550 (route i only 5469) G_l=2.54 MP(ext wt)=1/(omega_P)=1 | S_gg=1.88e+06 S_gt=2.96e+06 S_tt=1.15e+05 S_Om_g=1.45e+03 S_Om_t=1.03e+03 E_cc=2.83e+03
+   a=0.75 K=200 S1       : q=0.748 lam=5e-05 Gam=0.658 c_inf=3.72 rho^=1.74 d=inf A_c=inf A_t=inf A_g=inf | C_TA=812.5 E_x=5934 (route i only inf) G_l=2.54 MP(ext wt)=0.265/(omega_P)=0.265 | S_gg=inf S_gt=inf S_tt=1.21e+06 S_Om_g=1.54e+04 S_Om_t=3.87e+03 E_cc=2.83e+03
+   a=1.0 K=200 L1        : q=0.683 lam=1e-06 Gam=0.506 c_inf=2.14 rho^=1.83 d=inf A_c=inf A_t=inf A_g=inf | C_TA=1.049e+04 E_x=inf (route i only inf) G_l=9.55 MP(ext wt)=1/(omega_P)=1 | S_gg=inf S_gt=inf S_tt=7.49e+07 S_Om_g=inf S_Om_t=4.99e+04 E_cc=1.27e+04
+   a=1.0 K=200 S0.75     : q=0.769 lam=5.2e-05 Gam=0.718 c_inf=0.795 rho^=1.83 d=inf A_c=inf A_t=inf A_g=inf | C_TA=216.1 E_x=414.9 (route i only 1471) G_l=9.55 MP(ext wt)=inf/(omega_P)=1 | S_gg=1.1e+05 S_gt=6.51e+05 S_tt=1.15e+05 S_Om_g=370 S_Om_t=1.03e+03 E_cc=1.27e+04
+   a=1.0 K=200 S1        : q=0.752 lam=4.9e-05 Gam=0.667 c_inf=0.813 rho^=1.83 d=inf A_c=inf A_t=inf A_g=inf | C_TA=812.5 E_x=1587 (route i only 5682) G_l=9.55 MP(ext wt)=1/(omega_P)=1 | S_gg=1.17e+06 S_gt=6.96e+06 S_tt=1.21e+06 S_Om_g=1.47e+03 S_Om_t=3.87e+03 E_cc=1.27e+04
+   a=1.25 K=200 L1       : q=0.689 lam=1e-06 Gam=0.516 c_inf=0.494 rho^=1.92 d=inf A_c=inf A_t=inf A_g=inf | C_TA=1.049e+04 E_x=inf (route i only inf) G_l=35.9 MP(ext wt)=inf/(omega_P)=1 | S_gg=inf S_gt=inf S_tt=7.49e+07 S_Om_g=inf S_Om_t=4.99e+04 E_cc=5.67e+04
+   a=1.25 K=200 S0.75    : q=0.772 lam=5.1e-05 Gam=0.726 c_inf=0.185 rho^=1.92 d=inf A_c=inf A_t=inf A_g=inf | C_TA=216.1 E_x=111 (route i only 395.2) G_l=35.9 MP(ext wt)=inf/(omega_P)=1 | S_gg=6.77e+03 S_gt=1.52e+05 S_tt=1.15e+05 S_Om_g=94.1 S_Om_t=1.03e+03 E_cc=5.67e+04
+   a=1.25 K=200 S1       : q=0.756 lam=4.8e-05 Gam=0.678 c_inf=0.188 rho^=1.92 d=inf A_c=inf A_t=inf A_g=inf | C_TA=812.5 E_x=424.1 (route i only 1524) G_l=35.9 MP(ext wt)=inf/(omega_P)=1 | S_gg=7.23e+04 S_gt=1.62e+06 S_tt=1.21e+06 S_Om_g=375 S_Om_t=3.87e+03 E_cc=5.67e+04
+   a=1.5 K=200 L1        : q=0.752 lam=4.6e-05 Gam=0.668 c_inf=0.0454 rho^=2.02 d=inf A_c=inf A_t=inf A_g=inf | C_TA=1.049e+04 E_x=2946 (route i only 9061) G_l=135 MP(ext wt)=inf/(omega_P)=1 | S_gg=inf S_gt=inf S_tt=7.49e+07 S_Om_g=4.43e+03 S_Om_t=4.99e+04 E_cc=2.53e+05
+   a=1.5 K=200 S0.75     : q=0.775 lam=4.9e-05 Gam=0.737 c_inf=0.0443 rho^=2.02 d=inf A_c=inf A_t=inf A_g=inf | C_TA=216.1 E_x=29.71 (route i only 106.1) G_l=135 MP(ext wt)=inf/(omega_P)=1 | S_gg=431 S_gt=3.64e+04 S_tt=1.15e+05 S_Om_g=25.1 S_Om_t=1.03e+03 E_cc=2.53e+05
+   a=1.5 K=200 S1        : q=0.760 lam=4.7e-05 Gam=0.69 c_inf=0.0451 rho^=2.02 d=inf A_c=inf A_t=inf A_g=inf | C_TA=812.5 E_x=113.4 (route i only 408.9) G_l=135 MP(ext wt)=inf/(omega_P)=1 | S_gg=4.6e+03 S_gt=3.88e+05 S_tt=1.21e+06 S_Om_g=95.3 S_Om_t=3.87e+03 E_cc=2.53e+05
+   a=1.75 K=200 L1       : q=0.755 lam=4.5e-05 Gam=0.676 c_inf=0.0111 rho^=2.12 d=inf A_c=inf A_t=inf A_g=inf | C_TA=1.049e+04 E_x=584.5 (route i only 1845) G_l=508 MP(ext wt)=inf/(omega_P)=1 | S_gg=1.13e+05 S_gt=1.46e+07 S_tt=7.49e+07 S_Om_g=646 S_Om_t=4.99e+04 E_cc=1.13e+06
+   a=1.75 K=200 S0.75    : q=0.779 lam=4.8e-05 Gam=0.75 c_inf=0.0108 rho^=2.12 d=inf A_c=inf A_t=inf A_g=inf | C_TA=216.1 E_x=7.949 (route i only 28.52) G_l=508 MP(ext wt)=inf/(omega_P)=1 | S_gg=28.1 S_gt=8.93e+03 S_tt=1.15e+05 S_Om_g=6.67 S_Om_t=1.03e+03 E_cc=1.13e+06
+   a=1.75 K=200 S1       : q=0.765 lam=4.5e-05 Gam=0.704 c_inf=0.011 rho^=2.12 d=inf A_c=inf A_t=inf A_g=inf | C_TA=812.5 E_x=30.32 (route i only 109.7) G_l=508 MP(ext wt)=inf/(omega_P)=1 | S_gg=299 S_gt=9.51e+04 S_tt=1.21e+06 S_Om_g=25.4 S_Om_t=3.87e+03 E_cc=1.13e+06
+   a=0.5 K=290 L1        : q=0.523 lam=1e-06 Gam=0.278 c_inf=47.5 rho^=0.519 d=2.08 A_c=1293 A_t=182.6 A_g=30.47 | C_TA=1.609e+04 E_x=inf (route i only inf) G_l=0.844 MP(ext wt)=0.0585/(omega_P)=0.0585 | S_gg=inf S_gt=inf S_tt=2.28e+08 S_Om_g=inf S_Om_t=7.66e+04 E_cc=763
+   a=0.5 K=290 S0.75     : q=0.652 lam=6.8e-05 Gam=0.406 c_inf=16.3 rho^=0.519 d=2.08 A_c=1688 A_t=182.6 A_g=44.53 | C_TA=260 E_x=5351 (route i only inf) G_l=0.844 MP(ext wt)=0.242/(omega_P)=0.242 | S_gg=inf S_gt=inf S_tt=2.01e+05 S_Om_g=1.34e+04 S_Om_t=1.24e+03 E_cc=763
+   a=0.5 K=290 S1        : q=0.523 lam=1e-06 Gam=0.278 c_inf=47.5 rho^=0.519 d=2.08 A_c=1293 A_t=182.6 A_g=30.47 | C_TA=1040 E_x=inf (route i only inf) G_l=0.844 MP(ext wt)=0.0585/(omega_P)=0.0585 | S_gg=inf S_gt=inf S_tt=2.53e+06 S_Om_g=inf S_Om_t=4.95e+03 E_cc=763
+   a=0.75 K=290 L1       : q=0.526 lam=1e-06 Gam=0.28 c_inf=8.14 rho^=0.534 d=2.14 A_c=1360 A_t=188.3 A_g=133.2 | C_TA=1.609e+04 E_x=inf (route i only inf) G_l=3.48 MP(ext wt)=0.241/(omega_P)=0.241 | S_gg=inf S_gt=inf S_tt=2.28e+08 S_Om_g=inf S_Om_t=7.66e+04 E_cc=3.74e+03
+   a=0.75 K=290 S0.75    : q=0.649 lam=6.6e-05 Gam=0.402 c_inf=2.83 rho^=0.534 d=2.14 A_c=1762 A_t=188.3 A_g=191.4 | C_TA=260 E_x=1305 (route i only 3922) G_l=3.48 MP(ext wt)=1/(omega_P)=1 | S_gg=1.93e+06 S_gt=4.01e+06 S_tt=2.01e+05 S_Om_g=1.29e+03 S_Om_t=1.24e+03 E_cc=3.74e+03
+   a=0.75 K=290 S1       : q=0.623 lam=6e-05 Gam=0.372 c_inf=2.93 rho^=0.534 d=2.14 A_c=1683 A_t=188.3 A_g=176.7 | C_TA=1040 E_x=5527 (route i only inf) G_l=3.48 MP(ext wt)=0.241/(omega_P)=0.241 | S_gg=inf S_gt=inf S_tt=2.53e+06 S_Om_g=1.52e+04 S_Om_t=4.95e+03 E_cc=3.74e+03
+   a=1.0 K=290 L1        : q=0.529 lam=1e-06 Gam=0.282 c_inf=1.61 rho^=0.548 d=2.21 A_c=1433 A_t=194.6 A_g=583.4 | C_TA=1.609e+04 E_x=inf (route i only inf) G_l=14.4 MP(ext wt)=1/(omega_P)=1 | S_gg=inf S_gt=inf S_tt=2.28e+08 S_Om_g=inf S_Om_t=7.66e+04 E_cc=1.84e+04
+   a=1.0 K=290 S0.75     : q=0.648 lam=6.5e-05 Gam=0.401 c_inf=0.563 rho^=0.548 d=2.21 A_c=1848 A_t=194.6 A_g=829.1 | C_TA=260 E_x=318 (route i only 957.9) G_l=14.4 MP(ext wt)=inf/(omega_P)=1 | S_gg=9.32e+04 S_gt=8.03e+05 S_tt=2.01e+05 S_Om_g=294 S_Om_t=1.24e+03 E_cc=1.84e+04
+   a=1.0 K=290 S1        : q=0.624 lam=5.9e-05 Gam=0.372 c_inf=0.582 rho^=0.548 d=2.21 A_c=1771 A_t=194.6 A_g=770.2 | C_TA=1040 E_x=1343 (route i only 4102) G_l=14.4 MP(ext wt)=1/(omega_P)=1 | S_gg=1.21e+06 S_gt=1.04e+07 S_tt=2.53e+06 S_Om_g=1.32e+03 S_Om_t=4.95e+03 E_cc=1.84e+04
+   a=1.25 K=290 L1       : q=0.533 lam=1e-06 Gam=0.284 c_inf=0.338 rho^=0.564 d=2.29 A_c=1514 A_t=201.6 A_g=2562 | C_TA=1.609e+04 E_x=inf (route i only inf) G_l=59.3 MP(ext wt)=inf/(omega_P)=1 | S_gg=inf S_gt=inf S_tt=2.28e+08 S_Om_g=inf S_Om_t=7.66e+04 E_cc=9.02e+04
+   a=1.25 K=290 S0.75    : q=0.649 lam=6.4e-05 Gam=0.4 c_inf=0.119 rho^=0.564 d=2.29 A_c=1946 A_t=201.6 A_g=3611 | C_TA=260 E_x=77.37 (route i only 233.7) G_l=59.3 MP(ext wt)=inf/(omega_P)=1 | S_gg=4.77e+03 S_gt=1.7e+05 S_tt=2.01e+05 S_Om_g=66.9 S_Om_t=1.24e+03 E_cc=9.02e+04
+   a=1.25 K=290 S1       : q=0.625 lam=5.8e-05 Gam=0.374 c_inf=0.123 rho^=0.564 d=2.29 A_c=1870 A_t=201.6 A_g=3370 | C_TA=1040 E_x=326.4 (route i only 998.2) G_l=59.3 MP(ext wt)=inf/(omega_P)=1 | S_gg=6.2e+04 S_gt=2.21e+06 S_tt=2.53e+06 S_Om_g=300 S_Om_t=4.95e+03 E_cc=9.02e+04
+   a=1.5 K=290 L1        : q=0.621 lam=5.7e-05 Gam=0.371 c_inf=0.0269 rho^=0.58 d=2.38 A_c=1979 A_t=209.4 A_g=1.461e+04 | C_TA=1.609e+04 E_x=2469 (route i only 7346) G_l=245 MP(ext wt)=inf/(omega_P)=1 | S_gg=inf S_gt=inf S_tt=2.28e+08 S_Om_g=4.09e+03 S_Om_t=7.66e+04 E_cc=4.43e+05
+   a=1.5 K=290 S0.75     : q=0.649 lam=6.3e-05 Gam=0.401 c_inf=0.0259 rho^=0.58 d=2.38 A_c=2058 A_t=209.4 A_g=1.58e+04 | C_TA=260 E_x=18.82 (route i only 56.96) G_l=245 MP(ext wt)=inf/(omega_P)=1 | S_gg=252 S_gt=3.71e+04 S_tt=2.01e+05 S_Om_g=16.2 S_Om_t=1.24e+03 E_cc=4.43e+05
+   a=1.5 K=290 S1        : q=0.627 lam=5.8e-05 Gam=0.375 c_inf=0.0267 rho^=0.58 d=2.38 A_c=1981 A_t=209.4 A_g=1.48e+04 | C_TA=1040 E_x=79.29 (route i only 242.8) G_l=245 MP(ext wt)=inf/(omega_P)=1 | S_gg=3.27e+03 S_gt=4.81e+05 S_tt=2.53e+06 S_Om_g=68.2 S_Om_t=4.95e+03 E_cc=4.43e+05
+   a=1.75 K=290 L1       : q=0.616 lam=5.6e-05 Gam=0.365 c_inf=0.006 rho^=0.596 d=2.48 A_c=2070 A_t=218.2 A_g=6.307e+04 | C_TA=1.609e+04 E_x=453.4 (route i only 1307) G_l=1.01e+03 MP(ext wt)=inf/(omega_P)=1 | S_gg=9.68e+04 S_gt=2.4e+07 S_tt=2.28e+08 S_Om_g=571 S_Om_t=7.66e+04 E_cc=2.17e+06
+   a=1.75 K=290 S0.75    : q=0.650 lam=6.2e-05 Gam=0.402 c_inf=0.00576 rho^=0.596 d=2.48 A_c=2185 A_t=218.2 A_g=6.944e+04 | C_TA=260 E_x=4.575 (route i only 13.87) G_l=1.01e+03 MP(ext wt)=inf/(omega_P)=1 | S_gg=13.6 S_gt=8.27e+03 S_tt=2.01e+05 S_Om_g=3.94 S_Om_t=1.24e+03 E_cc=2.17e+06
+   a=1.75 K=290 S1       : q=0.629 lam=5.7e-05 Gam=0.377 c_inf=0.00592 rho^=0.596 d=2.48 A_c=2106 A_t=218.2 A_g=6.523e+04 | C_TA=1040 E_x=19.26 (route i only 59.05) G_l=1.01e+03 MP(ext wt)=inf/(omega_P)=1 | S_gg=176 S_gt=1.07e+05 S_tt=2.53e+06 S_Om_g=16.5 S_Om_t=4.95e+03 E_cc=2.17e+06
+   a=0.5 K=340 L1        : q=0.473 lam=1e-06 Gam=0.232 c_inf=45.5 rho^=0.349 d=1.54 A_c=698.6 A_t=134.1 A_g=16.67 | C_TA=1.9e+04 E_x=inf (route i only inf) G_l=0.933 MP(ext wt)=0.0541/(omega_P)=0.0541 | S_gg=inf S_gt=inf S_tt=3.67e+08 S_Om_g=inf S_Om_t=9.04e+04 E_cc=826
+   a=0.5 K=340 S0.75     : q=0.611 lam=7e-05 Gam=0.339 c_inf=15.5 rho^=0.349 d=1.54 A_c=878.8 A_t=134.1 A_g=24.4 | C_TA=260 E_x=5290 (route i only inf) G_l=0.933 MP(ext wt)=0.232/(omega_P)=0.232 | S_gg=inf S_gt=inf S_tt=2.55e+05 S_Om_g=1.33e+04 S_Om_t=1.24e+03 E_cc=826
+   a=0.5 K=340 S1        : q=0.473 lam=1e-06 Gam=0.232 c_inf=45.5 rho^=0.349 d=1.54 A_c=698.6 A_t=134.1 A_g=16.67 | C_TA=1087 E_x=inf (route i only inf) G_l=0.933 MP(ext wt)=0.0541/(omega_P)=0.0541 | S_gg=inf S_gt=inf S_tt=3.47e+06 S_Om_g=inf S_Om_t=5.17e+03 E_cc=826
+   a=0.75 K=340 L1       : q=0.475 lam=1e-06 Gam=0.233 c_inf=7.49 rho^=0.357 d=1.55 A_c=716.9 A_t=135.8 A_g=74.06 | C_TA=1.9e+04 E_x=inf (route i only inf) G_l=4.01 MP(ext wt)=0.232/(omega_P)=0.232 | S_gg=inf S_gt=inf S_tt=3.67e+08 S_Om_g=inf S_Om_t=9.04e+04 E_cc=4.22e+03
+   a=0.75 K=340 S0.75    : q=0.608 lam=6.8e-05 Gam=0.335 c_inf=2.57 rho^=0.357 d=1.55 A_c=896.4 A_t=135.8 A_g=106.6 | C_TA=260 E_x=1241 (route i only 3840) G_l=4.01 MP(ext wt)=1/(omega_P)=1 | S_gg=1.98e+06 S_gt=4.64e+06 S_tt=2.55e+05 S_Om_g=1.27e+03 S_Om_t=1.24e+03 E_cc=4.22e+03
+   a=0.75 K=340 S1       : q=0.578 lam=6e-05 Gam=0.309 c_inf=2.69 rho^=0.357 d=1.55 A_c=862.3 A_t=135.8 A_g=98.31 | C_TA=1087 E_x=5485 (route i only inf) G_l=4.01 MP(ext wt)=0.232/(omega_P)=0.232 | S_gg=inf S_gt=inf S_tt=3.47e+06 S_Om_g=1.5e+04 S_Om_t=5.17e+03 E_cc=4.22e+03
+   a=1.0 K=340 L1        : q=0.478 lam=1e-06 Gam=0.234 c_inf=1.42 rho^=0.365 d=1.57 A_c=736.2 A_t=137.5 A_g=329.3 | C_TA=1.9e+04 E_x=inf (route i only inf) G_l=17.2 MP(ext wt)=1/(omega_P)=1 | S_gg=inf S_gt=inf S_tt=3.67e+08 S_Om_g=inf S_Om_t=9.04e+04 E_cc=2.15e+04
+   a=1.0 K=340 S0.75     : q=0.606 lam=6.7e-05 Gam=0.333 c_inf=0.493 rho^=0.365 d=1.57 A_c=916.9 A_t=137.5 A_g=468.5 | C_TA=260 E_x=290.4 (route i only 901.5) G_l=17.2 MP(ext wt)=inf/(omega_P)=1 | S_gg=8.84e+04 S_gt=8.91e+05 S_tt=2.55e+05 S_Om_g=290 S_Om_t=1.24e+03 E_cc=2.15e+04
+   a=1.0 K=340 S1        : q=0.579 lam=6e-05 Gam=0.309 c_inf=0.513 rho^=0.365 d=1.57 A_c=884.8 A_t=137.5 A_g=434.9 | C_TA=1087 E_x=1281 (route i only 4039) G_l=17.2 MP(ext wt)=1/(omega_P)=1 | S_gg=1.25e+06 S_gt=1.26e+07 S_tt=3.47e+06 S_Om_g=1.3e+03 S_Om_t=5.17e+03 E_cc=2.15e+04
+   a=1.25 K=340 L1       : q=0.480 lam=1e-06 Gam=0.235 c_inf=0.288 rho^=0.373 d=1.6 A_c=756.6 A_t=139.4 A_g=1465 | C_TA=1.9e+04 E_x=inf (route i only inf) G_l=73.9 MP(ext wt)=inf/(omega_P)=1 | S_gg=inf S_gt=inf S_tt=3.67e+08 S_Om_g=inf S_Om_t=9.04e+04 E_cc=1.1e+05
+   a=1.25 K=340 S0.75    : q=0.605 lam=6.6e-05 Gam=0.332 c_inf=0.1 rho^=0.373 d=1.6 A_c=940.1 A_t=139.4 A_g=2067 | C_TA=260 E_x=67.89 (route i only 211.3) G_l=73.9 MP(ext wt)=inf/(omega_P)=1 | S_gg=4.17e+03 S_gt=1.81e+05 S_tt=2.55e+05 S_Om_g=66 S_Om_t=1.24e+03 E_cc=1.1e+05
+   a=1.25 K=340 S1       : q=0.580 lam=5.9e-05 Gam=0.31 c_inf=0.104 rho^=0.373 d=1.6 A_c=909 A_t=139.4 A_g=1928 | C_TA=1087 E_x=299 (route i only 943.9) G_l=73.9 MP(ext wt)=inf/(omega_P)=1 | S_gg=5.9e+04 S_gt=2.56e+06 S_tt=3.47e+06 S_Om_g=297 S_Om_t=5.17e+03 E_cc=1.1e+05
+   a=1.5 K=340 L1        : q=0.579 lam=5.9e-05 Gam=0.31 c_inf=0.0218 rho^=0.382 d=1.62 A_c=941.4 A_t=141.3 A_g=8549 | C_TA=1.9e+04 E_x=2321 (route i only 6907) G_l=317 MP(ext wt)=inf/(omega_P)=1 | S_gg=inf S_gt=inf S_tt=3.67e+08 S_Om_g=3.96e+03 S_Om_t=9.04e+04 E_cc=5.62e+05
+   a=1.5 K=340 S0.75     : q=0.605 lam=6.5e-05 Gam=0.331 c_inf=0.0209 rho^=0.382 d=1.62 A_c=965.1 A_t=141.3 A_g=9143 | C_TA=260 E_x=15.87 (route i only 49.46) G_l=317 MP(ext wt)=inf/(omega_P)=1 | S_gg=203 S_gt=3.8e+04 S_tt=2.55e+05 S_Om_g=15.4 S_Om_t=1.24e+03 E_cc=5.62e+05
+   a=1.5 K=340 S1        : q=0.581 lam=5.9e-05 Gam=0.31 c_inf=0.0217 rho^=0.382 d=1.62 A_c=934.9 A_t=141.3 A_g=8561 | C_TA=1087 E_x=69.75 (route i only 220.5) G_l=317 MP(ext wt)=inf/(omega_P)=1 | S_gg=2.87e+03 S_gt=5.36e+05 S_tt=3.47e+06 S_Om_g=67.6 S_Om_t=5.17e+03 E_cc=5.62e+05
+   a=1.75 K=340 L1       : q=0.569 lam=5.7e-05 Gam=0.302 c_inf=0.00469 rho^=0.39 d=1.64 A_c=950.7 A_t=143.4 A_g=3.69e+04 | C_TA=1.9e+04 E_x=414.5 (route i only 1172) G_l=1.36e+03 MP(ext wt)=inf/(omega_P)=1 | S_gg=9.22e+04 S_gt=3.02e+07 S_tt=3.67e+08 S_Om_g=542 S_Om_t=9.04e+04 E_cc=2.87e+06
+   a=1.75 K=340 S0.75    : q=0.605 lam=6.4e-05 Gam=0.331 c_inf=0.00447 rho^=0.39 d=1.64 A_c=992.3 A_t=143.4 A_g=4.051e+04 | C_TA=260 E_x=3.706 (route i only 11.57) G_l=1.36e+03 MP(ext wt)=inf/(omega_P)=1 | S_gg=10.1 S_gt=8.14e+03 S_tt=2.55e+05 S_Om_g=3.6 S_Om_t=1.24e+03 E_cc=2.87e+06
+   a=1.75 K=340 S1       : q=0.582 lam=5.8e-05 Gam=0.311 c_inf=0.00462 rho^=0.39 d=1.64 A_c=962.5 A_t=143.4 A_g=3.805e+04 | C_TA=1087 E_x=16.27 (route i only 51.49) G_l=1.36e+03 MP(ext wt)=inf/(omega_P)=1 | S_gg=142 S_gt=1.15e+05 S_tt=3.47e+06 S_Om_g=15.8 S_Om_t=5.17e+03 E_cc=2.87e+06
+
+wrote r78_param.json

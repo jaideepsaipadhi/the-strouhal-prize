@@ -1,0 +1,7 @@
+collar2_LamS: single-layer constant Lambda_S(k) (true W, true Leray tensor, line approx). FLOAT, IND.
+  validation k=290 phi=0.000: scalar Fourier 1.58533  direct quad 1.58533
+  validation k=290 phi=1.571: scalar Fourier 1.56137  direct quad 1.56138
+  validation k=290 phi=0.785: scalar Fourier 1.57296  direct quad 1.57296
+  k=  290: Lambda_S =   171.21 at theta=3.142 d=0.0 (|E|_F line norm 1.2017);  78 flat estimate 344.3  (ratio 2.01)
+  k=  600: Lambda_S =   143.07 at theta=3.142 d=0.0 (|E|_F line norm 1.0041);  78 flat estimate 280.7  (ratio 1.96)  [k > 290: theta in {argmax(290), pi} only]
+  k= 2000: Lambda_S =   106.02 at theta=3.142 d=0.0 (|E|_F line norm 0.7441);  78 flat estimate 203.0  (ratio 1.92)  [k > 290: theta in {argmax(290), pi} only]

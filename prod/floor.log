@@ -1,0 +1,29 @@
+Re_c = 26.90181490  Om_c = 0.46072378  N = 1923
+
+continuing to the stall (hybrid analytic scalar columns):
+   step  5  ds 1.56e-03  |F| 2.535e-09  amp 9.635850e-04  mu -2.6339e-08
+   step  6  ds 2.03e-03  |F| 5.039e-10  amp 2.216246e-03  mu -3.2005e-07
+   step  7  ds 2.64e-03  |F| 2.616e-12  amp 3.844704e-03  mu -6.1668e-07
+   step  8  ds 3.43e-03  |F| 4.835e-09  amp 5.961700e-03  mu -3.3022e-07
+   step  9  ds 4.46e-03  |F| 3.602e-09  amp 8.713795e-03  mu -3.0356e-06
+   step 10  ds 5.80e-03  |F| 4.619e-09  amp 1.229152e-02  mu -5.7711e-06
+   step 12  ds 3.77e-03  |F| 4.239e-09  amp 1.461704e-02  mu -6.4540e-06
+   step 15  ds 1.23e-03  |F| 6.643e-09  amp 1.537283e-02  mu -6.6337e-06
+   step 18  ds 3.98e-04  |F| 9.328e-09  amp 1.561846e-02  mu -6.6485e-06
+   step 22  ds 6.47e-05  |F| 9.765e-09  amp 1.565838e-02  mu -6.6509e-06
+   step 25  ds 2.10e-05  |F| 9.919e-09  amp 1.567135e-02  mu -6.6517e-06
+
+=== AT THE STALL:  |F|_inf = 9.9189e-09   |F|_2 = 7.7378e-08 ===
+(a) WHERE F LIVES: psi_0 0.1531 | om_0 0.9881 | psi_1 0.0000 | om_1 0.0121 | rd 0.0000 | phase 0.0023 | arc 0.0000
+
+(b) k=0 REALITY (nothing in orbit.resid enforces it):
+    ||Im psi_0||/||psi_0|| = 4.3980e-10     ||Im om_0||/||om_0|| = 2.8377e-09
+
+(c) CONSISTENCY: lstsq min ||J dX + F||/||F|| = 2.5541e-11   |dX| = 1.2065e-05
+    cond(J) = 1.0752e+09   sigma_min = 6.4936e-07
+    => noise projected onto Re ~ ||J^-1||*|F| = 1.1916e-01   against |mu| = 6.6517e-06
+
+(d) HYBRID vs ALL-FD scalar columns -- does §69's proposed fix matter at all?
+    ||hybrid - allFD|| / ||hybrid||  over the 3 scalar columns = 3.2776e-05
+    (tiny => the scalar columns were NEVER the floor and §69's next step was aimed at a
+     non-problem; large => it mattered)

@@ -1,0 +1,5 @@
+T 14.595282899337054 harmonic amplitudes [1.000e+00 5.347e-02 1.241e-02 3.950e-03 1.210e-03 7.100e-04]
+dim 57121 factor time 152 s; s_min(DF) weighted = 3.877089103619139e-06
+physical resolvent norm 10474.576792460914 -> effective s_min 9.546925091233766e-05
+  response r_mean 14.6 downstream 0.55 harmonics [0.   0.03 1.   0.37 1.   0.03 0.  ]
+  forcing  r_mean 9.3 downstream 0.49

@@ -1,0 +1,10 @@
+asymptote sqrt(a(100^2-98^2)/2) = 56.723
+R=  1.0e+04  sup_theta W||E_0||_L2(collar) =   33.076   (1s)
+R=  1.0e+05  sup_theta W||E_0||_L2(collar) =   41.080   (2s)
+R=  3.0e+05  sup_theta W||E_0||_L2(collar) =   50.073   (3s)
+R=  1.0e+06  sup_theta W||E_0||_L2(collar) =   54.503   (4s)
+R=  3.0e+06  sup_theta W||E_0||_L2(collar) =   55.933   (5s)
+R=  1.0e+07  sup_theta W||E_0||_L2(collar) =   56.452   (5s)
+R=  1.0e+08  sup_theta W||E_0||_L2(collar) =   56.653   (6s)
+R=  1.0e+09  sup_theta W||E_0||_L2(collar) =   56.674   (7s)
+done

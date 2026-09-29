@@ -1,0 +1,118 @@
+78 a4b_assemble.py -- unified NK assembly (FLOAT, INDICATIVE); main row G = 12, K_E = 290
+
+[0] DERIVED values at the plug-in placeholders (written to z0z2_inputs_a4b.json):
+   gT=86, Gh=0.5881, d=2.08, mh_gt=50.19, lY=0.01034, rho_hat=0.5192, ell_gcX=2.022, ell_cg=0.02732, Gam_E=0.5826, c_inf=14.05, a1=5.701, a2=555.6, q_E=0.7444, lam_E=0.0001053, E_x=254.4, C_TA=97.64, G_l=0.844, Xi_Om=40.01, lt_g=0.0476, lam_tcB_=0.5, lip_T_gg=9.407, lip_T_gc=1.224, lip_T_gt=6.174, lip_T_Om_t=15.98, lip_E_cc=763, lip_E_gc=41.7, lip_E_gg=506.1, lip_E_gt=163.7, lip_E_tt=18.03, lip_E_ct=23.03, lip_S_Jt=37.33, lip_S_Om_t=428.7, lip_S_tt=335.9, lip_S_gg=2752, lip_S_gc=358.1, lip_S_gt=1806, lip_S_Om_g=89.52, z2x_g=190.5
+
+[1] stock 64 assembler on z0z2_inputs_a4b.json --indicative (folded 2x2 form; theta_g = theta_l = theta_e = 1 fixed):
+   theta_T* = 10   sigma_b* = 0.1   (theta_Y = 1)
+      row sums: c=242.5, t=198.2, g=7.418, e=264.3, l=0.2
+   Z0 = 264.3   (binding row: e)
+   Z2 = 4.21e+07  (binding row S; A_SS*Lip_S=3.93e+07, A_ST*Lip_T=2.81e+06)
+   Y0 = 7.987e-09
+   VERDICT: FAIL [ASSUMED] -- Z0 = 264 >= 1 (row e)
+
+[2] exact 3x3 assembly, scan theta_T, theta_g, theta_l (theta_e = 1: exterior not rescaled)
+   [rho^ = 0.519, d = 2.08]
+  P0 plug-ins (eps = 0.1, kQB = 1e3, kct = 2, beta = 1)
+     theta_T*=0.562 theta_g*=31.6 theta_l*=5.62e+04 theta_e=1 sigma_b=1.39 | Z0=211 [c=211, t=10.3, g=202, e=182, l=178]
+     Z2=6.37e+09 [S=6.37e+09, T=2.63e+05, G=5.14e+06] (Omega x E extras: S=239, T=20.8, G=191)
+     ||A||=2.53e+06  Y0=2.53e-06  target (1-Z0)^2/(2 Z2 ||A||) = 0  margin (1-Z0)^2/(2 Z2 Y0) = 0  -> FAIL
+   [rho^ = 0.519, d = 2.08]
+  P1 eps = 1e-3
+     theta_T*=31.6 theta_g*=100 theta_l*=5.62e+03 theta_e=1 sigma_b=1.39 | Z0=6.41 [c=2.17, t=5.79, g=6.41, e=5.72, l=5.72]
+     Z2=1.34e+08 [S=1.34e+08, T=3.24e+06, G=3.59e+06] (Omega x E extras: S=75.5, T=370, G=191)
+     ||A||=2.55e+05  Y0=2.57e-07  target (1-Z0)^2/(2 Z2 ||A||) = 0  margin (1-Z0)^2/(2 Z2 Y0) = 0  -> FAIL
+   [rho^ = 0.519, d = 2.08]
+  P2 eps = 1e-6 (57 exact coupled core, eps_round only)
+     theta_T*=562 theta_g*=1e+03 theta_l*=2.37e+03 theta_e=1 sigma_b=100 | Z0=0.518 [c=0.0653, t=0.473, g=0.499, e=0.518, l=0.337]
+     Z2=3.49e+07 [S=3.31e+07, T=3.49e+07, G=2.19e+07] (Omega x E extras: S=7.55, T=658, G=191)
+     ||A||=1.09e+05  Y0=2.02e-07  target (1-Z0)^2/(2 Z2 ||A||) = 3.06e-14  margin (1-Z0)^2/(2 Z2 Y0) = 0.0165  -> FAIL
+   [rho^ = 0.519, d = 2.08]
+  P3 = P2 + kQB = 4
+     theta_T*=562 theta_g*=1e+03 theta_l*=2.37e+03 theta_e=1 sigma_b=100 | Z0=0.518 [c=0.0517, t=0.473, g=0.499, e=0.518, l=0.337]
+     Z2=3.49e+07 [S=3.25e+07, T=3.49e+07, G=2.19e+07] (Omega x E extras: S=2.36, T=658, G=191)
+     ||A||=1.07e+05  Y0=2.02e-07  target (1-Z0)^2/(2 Z2 ||A||) = 3.11e-14  margin (1-Z0)^2/(2 Z2 Y0) = 0.0165  -> FAIL
+   [rho^ = 0.519, d = 2.08]
+  P4 = P3 + lift exact (eps_l = 0, L_lg = 0.01)
+     theta_T*=562 theta_g*=1e+03 theta_l*=2.37e+03 theta_e=1 sigma_b=100 | Z0=0.518 [c=0.0517, t=0.473, g=0.499, e=0.518, l=0.0237]
+     Z2=3.49e+07 [S=3.25e+07, T=3.49e+07, G=2.19e+07] (Omega x E extras: S=2.36, T=658, G=191)
+     ||A||=1.07e+05  Y0=2.02e-07  target (1-Z0)^2/(2 Z2 ||A||) = 3.11e-14  margin (1-Z0)^2/(2 Z2 Y0) = 0.0165  -> FAIL
+   [rho^ = 0.519, d = 2.08]
+  P5 = P4 + kct = 0.3, beta = 0.3, lam_tc = lam_gc = 0.3
+     theta_T*=422 theta_g*=750 theta_l*=1.33e+03 theta_e=1 sigma_b=100 | Z0=0.661 [c=0.0505, t=0.518, g=0.596, e=0.661, l=0.0178]
+     Z2=1.83e+07 [S=1.83e+07, T=9.94e+06, G=6.45e+06] (Omega x E extras: S=0.496, T=658, G=191)
+     ||A||=7.54e+04  Y0=9.83e-08  target (1-Z0)^2/(2 Z2 ||A||) = 4.17e-14  margin (1-Z0)^2/(2 Z2 Y0) = 0.032  -> FAIL
+   [rho^ = 1.08, d = inf]
+  P6 = P4 with kappa_PB = 1 (Schur band correction large)
+     theta_T*=0.1 theta_g*=0.1 theta_l*=0.1 theta_e=1 sigma_b=1.39 | Z0=inf [c=inf, t=inf, g=inf, e=3.52e+03, l=0.01]
+     Z2=inf [S=inf, T=inf, G=inf] (Omega x E extras: S=inf, T=inf, G=inf)
+     ||A||=inf  Y0=nan  target (1-Z0)^2/(2 Z2 ||A||) = 0  margin (1-Z0)^2/(2 Z2 Y0) = 0  -> FAIL
+   [rho^ = 1.08, d = inf]
+  P7 = P4 with c_nn = 3
+     theta_T*=0.1 theta_g*=0.1 theta_l*=0.1 theta_e=1 sigma_b=1.39 | Z0=inf [c=inf, t=inf, g=inf, e=3.52e+03, l=0.01]
+     Z2=inf [S=inf, T=inf, G=inf] (Omega x E extras: S=inf, T=inf, G=inf)
+     ||A||=inf  Y0=nan  target (1-Z0)^2/(2 Z2 ||A||) = 0  margin (1-Z0)^2/(2 Z2 Y0) = 0  -> FAIL
+
+[3] eps threshold (P4 placeholders otherwise): largest eps with Z0 < 1, and with target >= 1e-12
+   eps=1e-02: Z0=20.2 (binding row g), Z2=1.46e+09, target=0, theta=(10,31.6,5.62e+04)
+   eps=3e-03: Z0=10.8 (binding row g), Z2=1.38e+09, target=0, theta=(17.8,56.2,5.62e+04)
+   eps=1e-03: Z0=6.39 (binding row g), Z2=1.33e+09, target=0, theta=(31.6,100,5.62e+04)
+   eps=3e-04: Z0=3.42 (binding row g), Z2=1.31e+09, target=0, theta=(56.2,178,5.62e+04)
+   eps=1e-04: Z0=2.05 (binding row g), Z2=1.3e+09, target=0, theta=(100,316,5.62e+04)
+   eps=3e-05: Z0=1.12 (binding row g), Z2=1.29e+09, target=0, theta=(178,562,5.62e+04)
+   eps=1e-05: Z0=0.791 (binding row t), Z2=4.35e+07, target=3.51e-15, theta=(316,750,3.16e+03)
+   eps=1e-06: Z0=0.738 (binding row e), Z2=1.96e+07, target=2.89e-14, theta=(316,750,1.33e+03)
+
+[4] OPTIMISTIC variant: theta_e scanned in [1e-3, 1] (exterior Lip scaled as 1/theta_e^2 in Lip_S -- 66 R6 conservative guard)
+  P3 = P2 + kQB = 4 [theta_e free]
+     theta_T*=42.2 theta_g*=75 theta_l*=133 theta_e=0.1 sigma_b=100 | Z0=0.585 [c=0.525, t=0.501, g=0.585, e=0.58, l=0.278]
+     Z2=2.31e+08 [S=1.93e+08, T=2.31e+08, G=1.42e+08] (Omega x E extras: S=31.5, T=658, G=191)
+     ||A||=7.62e+03  Y0=1.52e-08  target (1-Z0)^2/(2 Z2 ||A||) = 4.89e-14  margin (1-Z0)^2/(2 Z2 Y0) = 0.0246  -> FAIL
+  P4 = P3 + lift exact (eps_l = 0, L_lg = 0.01) [theta_e free]
+     theta_T*=42.2 theta_g*=75 theta_l*=133 theta_e=0.1 sigma_b=100 | Z0=0.585 [c=0.525, t=0.501, g=0.585, e=0.58, l=0.0178]
+     Z2=2.31e+08 [S=1.93e+08, T=2.31e+08, G=1.42e+08] (Omega x E extras: S=31.5, T=658, G=191)
+     ||A||=7.62e+03  Y0=1.52e-08  target (1-Z0)^2/(2 Z2 ||A||) = 4.89e-14  margin (1-Z0)^2/(2 Z2 Y0) = 0.0246  -> FAIL
+  P5 = P4 + kct = 0.3, beta = 0.3, lam_tc = lam_gc = 0.3 [theta_e free]
+     theta_T*=42.2 theta_g*=75 theta_l*=133 theta_e=0.1 sigma_b=100 | Z0=0.582 [c=0.504, t=0.496, g=0.582, e=0.58, l=0.0178]
+     Z2=1.82e+08 [S=1.82e+08, T=6.95e+07, G=4.29e+07] (Omega x E extras: S=4.96, T=658, G=191)
+     ||A||=7.54e+03  Y0=9.83e-09  target (1-Z0)^2/(2 Z2 ||A||) = 6.36e-14  margin (1-Z0)^2/(2 Z2 Y0) = 0.0488  -> FAIL
+
+[5] pessimistic sups (G = 12, C_U = 2.1, C_osc = 0.5, G_osc = 6) at P4 placeholders
+   rho^ = 3.75 (joint T(+)E-hat Schur NOT certified)
+
+[6] what-if on the collar constants (DERIVED values overridden; theta_e = 1), P5 placeholders, eps = 1e-6
+  P5 + C_TA = 10
+     theta_T*=237 theta_g*=562 theta_l*=1e+03 theta_e=1 sigma_b=100 | Z0=0.592 [c=0.0506, t=0.384, g=0.592, e=0.585, l=0.0178]
+     Z2=1.37e+07 [S=1.37e+07, T=5.61e+06, G=4.85e+06] (Omega x E extras: S=0.661, T=493, G=191)
+     ||A||=4.5e+04  Y0=5.53e-08  target (1-Z0)^2/(2 Z2 ||A||) = 1.34e-13  margin (1-Z0)^2/(2 Z2 Y0) = 0.109  -> FAIL
+  P5 + E_x = 10
+     theta_T*=178 theta_g*=237 theta_l*=422 theta_e=1 sigma_b=100 | Z0=0.681 [c=0.0514, t=0.669, g=0.585, e=0.681, l=0.0178]
+     Z2=5.84e+06 [S=5.84e+06, T=4.22e+06, G=2.05e+06] (Omega x E extras: S=1.57, T=877, G=191)
+     ||A||=3.18e+04  Y0=4.14e-08  target (1-Z0)^2/(2 Z2 ||A||) = 2.74e-13  margin (1-Z0)^2/(2 Z2 Y0) = 0.21  -> FAIL
+  P5 + C_TA = E_x = 10
+     theta_T*=31.6 theta_g*=56.2 theta_l*=100 theta_e=1 sigma_b=100 | Z0=0.584 [c=0.0558, t=0.496, g=0.582, e=0.584, l=0.0178]
+     Z2=1.48e+06 [S=1.48e+06, T=7.89e+05, G=5.1e+05] (Omega x E extras: S=6.61, T=658, G=191)
+     ||A||=5.66e+03  Y0=7.37e-09  target (1-Z0)^2/(2 Z2 ||A||) = 1.03e-11  margin (1-Z0)^2/(2 Z2 Y0) = 7.92  -> PASS
+  P5 + C_TA = E_x = 1
+     theta_T*=10 theta_g*=17.8 theta_l*=75 theta_e=1 sigma_b=100 | Z0=0.246 [c=0.0578, t=0.209, g=0.245, e=0.246, l=0.0422]
+     Z2=1.55e+06 [S=1.55e+06, T=2.9e+05, G=1.86e+05] (Omega x E extras: S=20.9, T=658, G=191)
+     ||A||=3.9e+03  Y0=3.96e-09  target (1-Z0)^2/(2 Z2 ||A||) = 4.71e-11  margin (1-Z0)^2/(2 Z2 Y0) = 46.3  -> PASS
+  P5 + C_TA = E_x = 1, F_S = F_T = 1e-13
+     theta_T*=10 theta_g*=17.8 theta_l*=75 theta_e=1 sigma_b=100 | Z0=0.246 [c=0.0578, t=0.209, g=0.245, e=0.246, l=0.0422]
+     Z2=1.55e+06 [S=1.55e+06, T=2.9e+05, G=1.86e+05] (Omega x E extras: S=20.9, T=658, G=191)
+     ||A||=3.9e+03  Y0=3.96e-10  target (1-Z0)^2/(2 Z2 ||A||) = 4.71e-11  margin (1-Z0)^2/(2 Z2 Y0) = 463  -> PASS
+
+[7] eps threshold at P5 + C_TA = E_x = 10
+   eps=1e-02: Z0=3.21 (row e), Z2=2.8e+06, target=0, theta=(4.22,13.3,42.2)
+   eps=3e-03: Z0=1.73 (row t), Z2=8.36e+07, target=0, theta=(10,23.7,3.16e+03)
+   eps=1e-03: Z0=1.03 (row t), Z2=1.04e+08, target=0, theta=(17.8,42.2,4.22e+03)
+   eps=3e-04: Z0=0.78 (row t), Z2=1.52e+06, target=3.52e-12, theta=(23.7,42.2,100)
+   eps=1e-04: Z0=0.584 (row e), Z2=1.97e+06, target=7.28e-12, theta=(31.6,56.2,133)
+
+[8] theta_T window (75 redone): for each theta_T, min over (theta_g, theta_l) of Z0, and max of target; theta_e = 1
+   P0 plug-ins, eps = 0.1              : Z0<1 for theta_T in EMPTY              (min Z0 211);  target >= 1e-12 for theta_T in none (max target 0)
+   P2 eps = 1e-6                       : Z0<1 for theta_T in [133, 1e+03]       (min Z0 0.416);  target >= 1e-12 for theta_T in none (max target 3.06e-14)
+   P4 eps = 1e-5                       : Z0<1 for theta_T in [178, 422]         (min Z0 0.721);  target >= 1e-12 for theta_T in none (max target 3.51e-15)
+   P4 eps = 1e-6                       : Z0<1 for theta_T in [133, 1e+03]       (min Z0 0.268);  target >= 1e-12 for theta_T in none (max target 3.11e-14)
+   P5 + C_TA = E_x = 10, eps = 3e-4    : Z0<1 for theta_T in [13.3, 56.2]       (min Z0 0.562);  target >= 1e-12 for theta_T in [17.8, 23.7] (max target 3.52e-12)
+   P5 + C_TA = E_x = 10, eps = 1e-6    : Z0<1 for theta_T in [13.3, 1e+03]      (min Z0 0.124);  target >= 1e-12 for theta_T in [17.8, 100] (max target 1.03e-11)

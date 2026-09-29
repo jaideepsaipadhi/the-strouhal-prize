@@ -1,0 +1,3 @@
+R_D=40 hx=0.0605 Nth=96 N=5760 k= 1 Om=0.44144: ||C_mean||=     1487 ||C_prox||=      105 kappa=    14.2 | bordered ||C||=    272.2 kappa_b=   2.59 | nearest eig dist=0.0083 eigs=['-0.0656+0.4279i', '-0.0073+0.4376i'] [597s]
+R_D=40 hx=0.0605 Nth=96 N=5760 k= 0 Om=0.44144: ||C_mean||=      100 ||C_prox||=    93.64 kappa=    1.07 | nearest eig dist=0.0300 eigs=['-0.0300-0.0017i', '-0.0300+0.0017i'] [312s]
+R_D=40 hx=0.0605 Nth=96 N=5760 k= 2 Om=0.44144: ||C_mean||=    32.05 ||C_prox||=    32.54 kappa=   0.985 | nearest eig dist=0.1722 eigs=['-0.1569+0.8112i', '-0.1561+0.8101i'] [303s]

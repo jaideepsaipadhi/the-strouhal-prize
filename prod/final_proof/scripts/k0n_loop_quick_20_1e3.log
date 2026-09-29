@@ -1,0 +1,11 @@
+== (R1,R2)=(20,1000) radii [20.0, 43.7, 95.6, 209.1, 457.3, 1000.0]  [102s]
+  (beta,gam)=(0,0     ) Pi_c= 1.74e+04 | S2 split u  1.9e+03 g      4.3 psi  1.3e+04 p  2.2e+02 rem  1.6e+04 | argmax r=33.4 th=2.764
+  (beta,gam)=(0.5,0   ) Pi_c=  3.7e+04 | S2 split u  1.8e+03 g      4.1 psi  1.3e+04 p    2e+02 rem  3.7e+04 | argmax r=194.3 th=2.825
+  (beta,gam)=(1,0     ) Pi_c= 1.23e+05 | S2 split u  2.6e+03 g      5.9 psi  1.9e+04 p  2.8e+02 rem  1.2e+05 | argmax r=194.3 th=2.825
+  (beta,gam)=(2,0     ) Pi_c=  3.5e+06 | S2 split u  1.3e+04 g       30 psi  1.1e+05 p  1.3e+03 rem  3.5e+06 | argmax r=194.3 th=2.825
+  (beta,gam)=(0,0.5   ) Pi_c= 4.36e+03 | S2 split u  4.8e+02 g      1.1 psi  3.2e+03 p       52 rem    4e+03 | argmax r=33.4 th=2.706
+  (beta,gam)=(1,0.5   ) Pi_c= 5.23e+04 | S2 split u  1.1e+03 g      2.5 psi  8.1e+03 p  1.2e+02 rem  5.2e+04 | argmax r=194.3 th=2.825
+  (beta,gam)=(2,0.5   ) Pi_c=  1.9e+06 | S2 split u    7e+03 g       16 psi    6e+04 p  7.3e+02 rem  1.9e+06 | argmax r=194.3 th=2.825
+  (beta,gam)=(3,0     ) Pi_c= 1.82e+08 | S2 split u  1.2e+05 g  2.8e+02 psi  1.1e+06 p  1.3e+04 rem  1.8e+08 | argmax r=194.3 th=2.825
+  (beta,gam)=(-0.5,0  ) Pi_c= 2.43e+04 | S2 split u  2.7e+03 g        6 psi  1.8e+04 p  3.1e+02 rem  9.5e+03 | argmax r=33.4 th=2.764
+total 102s

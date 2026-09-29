@@ -1,0 +1,14 @@
+== A1: 1/(a+b l^2) <= 2/(sqrt a+sqrt b l)^2  <=>  2(a+b l^2)-(sqrt a+sqrt b l)^2=(sqrt a-sqrt b l)^2>=0  [algebraic identity]
+   check 0 rad 0
+   check [6.3108872417680944432938285223e-30 +/- 3.78e-59] rad [3.1893151426566635927919310457e-29 +/- 5.19e-59]
+   check [2.5243548967072377773175314089e-28 +/- 4.92e-58] rad [7.6973703551573271134857487101e-28 +/- 4.13e-57]
+== A2: int_0^inf t e^{-alpha t} (4 pi beta t)^{-1} dt = 1/(4 pi alpha beta) [exact]; min_{a,b} (aX+bY)/(2pi sqrt(ab)) = sqrt(XY)/pi
+   => |f(x)|^2 <= |f||Lap f|/pi, constant pi^-1/2 = [0.56418958354775628694807945156 +/- 1.47e-30]  i.e. c_E = 1 EXACTLY
+   R=2.0 a=1 b=1: max_x S=0.01701  bound 1/(2pi sqrt(ab))=0.15915  ratio=0.107
+   R=2.0 a=100 b=1: max_x S=0.01115  bound 1/(2pi sqrt(ab))=0.01592  ratio=0.701
+   R=2.0 a=1 b=100: max_x S=0.00017  bound 1/(2pi sqrt(ab))=0.01592  ratio=0.011
+   R=2.0 a=10000 b=1: max_x S=0.00127  bound 1/(2pi sqrt(ab))=0.00159  ratio=0.795
+   R=4.0 a=1 b=1: max_x S=0.10775  bound 1/(2pi sqrt(ab))=0.15915  ratio=0.677
+   R=4.0 a=100 b=1: max_x S=0.01269  bound 1/(2pi sqrt(ab))=0.01592  ratio=0.797
+   R=4.0 a=1 b=100: max_x S=0.00157  bound 1/(2pi sqrt(ab))=0.01592  ratio=0.099
+   R=4.0 a=10000 b=1: max_x S=0.00127  bound 1/(2pi sqrt(ab))=0.00159  ratio=0.800

@@ -1,0 +1,4 @@
+s3r_rhoR  Ms=36 N_r=382 hmax=0.2 Rout=70.0  S1=[37.0,50.0]  chi_w: 0 at 28.9 -> 1 at 34.7  Omega=0.44143547
+ k=0 U1  : rho_R'(S1) = 5.135e-02   (||u_sc||=3.037e+00, ||u_in||=5.914e+01; |psi_sc| at r=20: 3.54e-01)  282s
+ k=0 U2  : rho_R'(S1) = 3.159e-01   (||u_sc||=1.868e+01, ||u_in||=5.914e+01; |psi_sc| at r=20: 3.70e-01)  198s
+# run stopped after 2 solves (compute budget; pod load ~22 on 2 cores)

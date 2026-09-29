@@ -1,0 +1,10 @@
+Omega = 0.42, theta* = 0.0893, NP = 512, eps factor 1
+  k = 26 s = 18.84: kernels/FFT done 340 s; eps0 near wall 3.80e-03
+     G      r_e = 1.00000: b =    312.3 (coef_S    312.3, coef_H    12.1; n=0   89.7; S by route young/CS/hold ['223', '0', '0']; N_c med near wall 8, max 64)
+     G      r_e = 1.01592: b =    262.9 (coef_S    262.9, coef_H     5.9; n=0   89.7; S by route young/CS/hold ['173', '0', '0']; N_c med near wall 16, max 64)
+     G      r_e = 1.50000: b =    125.9 (coef_S    125.9, coef_H     5.4; n=0   89.7; S by route young/CS/hold ['36', '0', '0']; N_c med near wall 64, max 64)
+=== k = 26 (s = 18.84) slot G     : b =    312.3  (coef_S    312.3, coef_H    12.1, worst r_e 1.0000)
+     mP2    r_e = 1.00000: b =   1345.8 (coef_S   1051.9, coef_H   120.2; n=0  160.6; S by route young/CS/hold ['891', '0', '0']; N_c med near wall 64, max 64)
+     mP2    r_e = 1.01592: b =   1234.0 (coef_S    901.3, coef_H   110.2; n=0  160.6; S by route young/CS/hold ['741', '0', '0']; N_c med near wall 64, max 64)
+     mP2    r_e = 1.50000: b =    946.6 (coef_S    610.8, coef_H    84.5; n=0  160.6; S by route young/CS/hold ['450', '0', '0']; N_c med near wall 64, max 64)
+=== k = 26 (s = 18.84) slot mP2   : b =   1345.8  (coef_S   1051.9, coef_H   120.2, worst r_e 1.0000)

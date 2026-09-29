@@ -1,0 +1,5 @@
+# T*_L lever, layout doc80_small Lt=4 Mq=3 nc/m=140 nt/m=112 | build 27s
+#    k | gam_tt/nu  nu*g_T  sin2_a(J,T*_L) adj-resid
+    25 |  -2.3537  1.0000   0.3068 8.1e-19
+   289 |  -2.3629  0.9930   0.4079 8.0e-18
+# total 74s

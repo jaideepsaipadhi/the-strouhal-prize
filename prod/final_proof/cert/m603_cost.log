@@ -1,0 +1,58 @@
+=== layouts (per k, after Fix(S): 604 m; complex dofs) ===
+doc80  E= 29  sum_p= 1504 (+ 0.0%)  nj= 1452  n_c=8.770e+05 (realified 1.754e+06)  ne_max= 35636  s=1812
+cap48  E= 47  sum_p= 1541 (+ 2.5%)  nj= 1453  n_c=8.776e+05 (realified 1.755e+06)  ne_max= 25972  s=1812
+cap32  E= 54  sum_p= 1565 (+ 4.1%)  nj= 1463  n_c=8.837e+05 (realified 1.767e+06)  ne_max= 16912  s=1812
+cap24  E= 73  sum_p= 1672 (+11.2%)  nj= 1532  n_c=9.253e+05 (realified 1.851e+06)  ne_max= 12080  s=1812
+cap16  E=100  sum_p= 1698 (+12.9%)  nj= 1504  n_c=9.084e+05 (realified 1.817e+06)  ne_max=  7852  s=1812
+cap12  E=142  sum_p= 1835 (+22.0%)  nj= 1557  n_c=9.404e+05 (realified 1.881e+06)  ne_max=  6040  s=1812
+
+=== certinv2 per harmonic (rho = refined-row fraction; hours at 1.0 TF, x7.7 at 0.13 TF) ===
+doc80  real     flop 1.38e+17/1.54e+17/1.83e+17  h@1TF   38.4/  42.6/  50.8  RAM elem  427.6 + iface  53.6 =  481.2 GB  disk   203 GB  share el 0.82 if 0.01 z 0.02 rows 0.05 ref 0.10
+doc80  cplx     flop 6.92e+16/7.68e+16/9.15e+16  h@1TF   19.2/  21.3/  25.4  RAM elem  216.1 + iface  26.8 =  242.9 GB  disk   102 GB  share el 0.82 if 0.01 z 0.02 rows 0.05 ref 0.10
+doc80  cplxf32  flop 6.92e+16/7.68e+16/9.15e+16  h@1TF   19.2/  21.3/  25.4  RAM elem  195.8 + iface  26.8 =  222.6 GB  disk   102 GB  share el 0.82 if 0.01 z 0.02 rows 0.05 ref 0.10
+cap48  real     flop 5.94e+16/7.46e+16/1.04e+17  h@1TF   16.5/  20.7/  28.9  RAM elem  231.3 + iface  85.7 =  317.0 GB  disk   204 GB  share el 0.60 if 0.04 z 0.06 rows 0.09 ref 0.21
+cap48  cplx     flop 2.97e+16/3.73e+16/5.20e+16  h@1TF    8.3/  10.4/  14.5  RAM elem  117.4 + iface  42.9 =  160.2 GB  disk   102 GB  share el 0.60 if 0.04 z 0.06 rows 0.09 ref 0.21
+cap48  cplxf32  flop 2.97e+16/3.73e+16/5.20e+16  h@1TF    8.3/  10.4/  14.5  RAM elem  106.6 + iface  42.9 =  149.4 GB  disk   102 GB  share el 0.60 if 0.04 z 0.06 rows 0.09 ref 0.21
+cap32  real     flop 5.24e+16/6.78e+16/9.77e+16  h@1TF   14.6/  18.8/  27.1  RAM elem  101.6 + iface  98.2 =  199.8 GB  disk   205 GB  share el 0.53 if 0.06 z 0.08 rows 0.10 ref 0.23
+cap32  cplx     flop 2.62e+16/3.39e+16/4.89e+16  h@1TF    7.3/   9.4/  13.6  RAM elem   51.9 + iface  49.1 =  101.0 GB  disk   102 GB  share el 0.53 if 0.06 z 0.08 rows 0.10 ref 0.23
+cap32  cplxf32  flop 2.62e+16/3.39e+16/4.89e+16  h@1TF    7.3/   9.4/  13.6  RAM elem   47.3 + iface  49.1 =   96.4 GB  disk   102 GB  share el 0.53 if 0.06 z 0.08 rows 0.10 ref 0.23
+cap24  real     flop 4.51e+16/6.20e+16/9.48e+16  h@1TF   12.5/  17.2/  26.3  RAM elem   53.9 + iface 132.2 =  186.1 GB  disk   215 GB  share el 0.35 if 0.13 z 0.12 rows 0.13 ref 0.28
+cap24  cplx     flop 2.26e+16/3.10e+16/4.74e+16  h@1TF    6.3/   8.6/  13.2  RAM elem   27.7 + iface  66.1 =   93.8 GB  disk   107 GB  share el 0.35 if 0.13 z 0.12 rows 0.13 ref 0.28
+cap24  cplxf32  flop 2.26e+16/3.10e+16/4.74e+16  h@1TF    6.3/   8.6/  13.2  RAM elem   25.4 + iface  66.1 =   91.5 GB  disk   107 GB  share el 0.35 if 0.13 z 0.12 rows 0.13 ref 0.28
+cap16  real     flop 4.50e+16/6.13e+16/9.29e+16  h@1TF   12.5/  17.0/  25.8  RAM elem   24.4 + iface 180.4 =  204.8 GB  disk   211 GB  share el 0.19 if 0.24 z 0.16 rows 0.15 ref 0.27
+cap16  cplx     flop 2.25e+16/3.06e+16/4.64e+16  h@1TF    6.3/   8.5/  12.9  RAM elem   12.7 + iface  90.2 =  102.9 GB  disk   105 GB  share el 0.19 if 0.24 z 0.16 rows 0.15 ref 0.27
+cap16  cplxf32  flop 2.25e+16/3.06e+16/4.64e+16  h@1TF    6.3/   8.5/  12.9  RAM elem   11.7 + iface  90.2 =  101.9 GB  disk   105 GB  share el 0.19 if 0.24 z 0.16 rows 0.15 ref 0.27
+cap12  real     flop 6.12e+16/7.86e+16/1.12e+17  h@1TF   17.0/  21.8/  31.2  RAM elem   15.3 + iface 255.4 =  270.7 GB  disk   218 GB  share el 0.08 if 0.37 z 0.18 rows 0.14 ref 0.22
+cap12  cplx     flop 3.06e+16/3.93e+16/5.62e+16  h@1TF    8.5/  10.9/  15.6  RAM elem    8.0 + iface 127.7 =  135.7 GB  disk   109 GB  share el 0.08 if 0.37 z 0.18 rows 0.14 ref 0.22
+cap12  cplxf32  flop 3.06e+16/3.93e+16/5.62e+16  h@1TF    8.5/  10.9/  15.6  RAM elem    7.4 + iface 127.7 =  135.2 GB  disk   109 GB  share el 0.08 if 0.37 z 0.18 rows 0.14 ref 0.22
+
+=== border (pi rows, rank 2/m) ===
+doc80 {'width': 1208, 'flop': 4171299186229248, 'h': 1.159, 'ram': 33.902}
+cap24 {'width': 1208, 'flop': 2189978610450432, 'h': 0.608, 'ram': 35.769}
+
+=== pc: ND fill of the per-k time-mean block, bm = 1/2 (nnz L+U; complex64 8 B, complex128 16 B + 4 B idx) ===
+doc80  full m (current gal_pc)  bm=1  nnz(L+U) 2.166e+10  = 12359/row  -> 433.2 GB/k (c128)  259.9 GB/k (c64);  x26 k: 11263 / 6758 GB
+doc80  full m (current gal_pc)  bm=2  nnz(L+U) 3.304e+10  = 18855/row  -> 660.9 GB/k (c128)  396.5 GB/k (c64);  x26 k: 17183 / 10310 GB
+doc80  Fix(S)                   bm=1  nnz(L+U) 8.306e+09  = 9471/row  -> 166.1 GB/k (c128)  99.7 GB/k (c64);  x26 k: 4319 / 2591 GB
+doc80  Fix(S)                   bm=2  nnz(L+U) 1.148e+10  = 13092/row  -> 229.6 GB/k (c128)  137.8 GB/k (c64);  x26 k: 5971 / 3582 GB
+cap32  full m (current gal_pc)  bm=1  nnz(L+U) 2.175e+10  = 12320/row  -> 435.1 GB/k (c128)  261.1 GB/k (c64);  x26 k: 11312 / 6787 GB
+cap32  full m (current gal_pc)  bm=2  nnz(L+U) 3.298e+10  = 18679/row  -> 659.7 GB/k (c128)  395.8 GB/k (c64);  x26 k: 17152 / 10291 GB
+cap32  Fix(S)                   bm=1  nnz(L+U) 8.314e+09  = 9409/row  -> 166.3 GB/k (c128)  99.8 GB/k (c64);  x26 k: 4323 / 2594 GB
+cap32  Fix(S)                   bm=2  nnz(L+U) 1.137e+10  = 12872/row  -> 227.5 GB/k (c128)  136.5 GB/k (c64);  x26 k: 5915 / 3549 GB
+cap24  full m (current gal_pc)  bm=1  nnz(L+U) 2.338e+10  = 12641/row  -> 467.5 GB/k (c128)  280.5 GB/k (c64);  x26 k: 12155 / 7293 GB
+cap24  full m (current gal_pc)  bm=2  nnz(L+U) 3.529e+10  = 19085/row  -> 705.8 GB/k (c128)  423.5 GB/k (c64);  x26 k: 18351 / 11011 GB
+cap24  Fix(S)                   bm=1  nnz(L+U) 8.876e+09  = 9593/row  -> 177.5 GB/k (c128)  106.5 GB/k (c64);  x26 k: 4616 / 2769 GB
+cap24  Fix(S)                   bm=2  nnz(L+U) 1.203e+10  = 13002/row  -> 240.6 GB/k (c128)  144.4 GB/k (c64);  x26 k: 6256 / 3754 GB
+doc80 wS 8 {"nvec": 44691108, "vec_GB": 0.358, "gmres_GB": 11.8, "grid": 439091520, "Japp_flop_local": 999000000000.0, "Japp_s_local": 3.0, "Japp_flop_dense": 14100000000000.0, "Japp_s_dense": 14.1, "chunk_GB_per_radial_pt": 0.0264, "block_true_band_GB": 397.0, "pc_el_GB_c64": 2.1, "pc_if_GB_c64": 0.133, "pc_total_26k_c64": 58.1}
+doc80 wS 16 {"nvec": 44691108, "vec_GB": 0.358, "gmres_GB": 11.8, "grid": 439091520, "Japp_flop_local": 999000000000.0, "Japp_s_local": 3.0, "Japp_flop_dense": 14100000000000.0, "Japp_s_dense": 14.1, "chunk_GB_per_radial_pt": 0.0264, "block_true_band_GB": 397.0, "pc_el_GB_c64": 2.1, "pc_if_GB_c64": 0.258, "pc_total_26k_c64": 61.3}
+doc80 wS 32 {"nvec": 44691108, "vec_GB": 0.358, "gmres_GB": 11.8, "grid": 439091520, "Japp_flop_local": 999000000000.0, "Japp_s_local": 3.0, "Japp_flop_dense": 14100000000000.0, "Japp_s_dense": 14.1, "chunk_GB_per_radial_pt": 0.0264, "block_true_band_GB": 397.0, "pc_el_GB_c64": 2.1, "pc_if_GB_c64": 0.509, "pc_total_26k_c64": 67.8}
+cap32 wS 8 {"nvec": 45029677, "vec_GB": 0.36, "gmres_GB": 11.9, "grid": 476507840, "Japp_flop_local": 807000000000.0, "Japp_s_local": 2.42, "Japp_flop_dense": 15500000000000.0, "Japp_s_dense": 15.5, "chunk_GB_per_radial_pt": 0.0264, "block_true_band_GB": 227.0, "pc_el_GB_c64": 0.965, "pc_if_GB_c64": 0.244, "pc_total_26k_c64": 31.4}
+cap32 wS 16 {"nvec": 45029677, "vec_GB": 0.36, "gmres_GB": 11.9, "grid": 476507840, "Japp_flop_local": 807000000000.0, "Japp_s_local": 2.42, "Japp_flop_dense": 15500000000000.0, "Japp_s_dense": 15.5, "chunk_GB_per_radial_pt": 0.0264, "block_true_band_GB": 227.0, "pc_el_GB_c64": 0.965, "pc_if_GB_c64": 0.474, "pc_total_26k_c64": 37.4}
+cap32 wS 32 {"nvec": 45029677, "vec_GB": 0.36, "gmres_GB": 11.9, "grid": 476507840, "Japp_flop_local": 807000000000.0, "Japp_s_local": 2.42, "Japp_flop_dense": 15500000000000.0, "Japp_s_dense": 15.5, "chunk_GB_per_radial_pt": 0.0264, "block_true_band_GB": 227.0, "pc_el_GB_c64": 0.965, "pc_if_GB_c64": 0.933, "pc_total_26k_c64": 49.4}
+cap24 wS 8 {"nvec": 47153428, "vec_GB": 0.377, "gmres_GB": 12.4, "grid": 521627520, "Japp_flop_local": 806000000000.0, "Japp_s_local": 2.42, "Japp_flop_dense": 17700000000000.0, "Japp_s_dense": 17.7, "chunk_GB_per_radial_pt": 0.0264, "block_true_band_GB": 189.0, "pc_el_GB_c64": 0.701, "pc_if_GB_c64": 0.328, "pc_total_26k_c64": 26.8}
+cap24 wS 16 {"nvec": 47153428, "vec_GB": 0.377, "gmres_GB": 12.4, "grid": 521627520, "Japp_flop_local": 806000000000.0, "Japp_s_local": 2.42, "Japp_flop_dense": 17700000000000.0, "Japp_s_dense": 17.7, "chunk_GB_per_radial_pt": 0.0264, "block_true_band_GB": 189.0, "pc_el_GB_c64": 0.701, "pc_if_GB_c64": 0.637, "pc_total_26k_c64": 34.8}
+cap24 wS 32 {"nvec": 47153428, "vec_GB": 0.377, "gmres_GB": 12.4, "grid": 521627520, "Japp_flop_local": 806000000000.0, "Japp_s_local": 2.42, "Japp_flop_dense": 17700000000000.0, "Japp_s_dense": 17.7, "chunk_GB_per_radial_pt": 0.0264, "block_true_band_GB": 189.0, "pc_el_GB_c64": 0.701, "pc_if_GB_c64": 1.26, "pc_total_26k_c64": 50.9}
+{"nj": 145, "M": 4, "bm": 1, "cells_sum": 148, "nnz_model": 400302.0, "per_row": 306.7448275862069}
+{"nj": 145, "M": 8, "bm": 1, "cells_sum": 148, "nnz_model": 1076828.0, "per_row": 436.84705882352944}
+{"nj": 145, "M": 16, "bm": 1, "cells_sum": 148, "nnz_model": 3156260.0, "per_row": 659.6154649947754}
+{"nj": 145, "M": 32, "bm": 1, "cells_sum": 148, "nnz_model": 8853656.0, "per_row": 939.3799469496021}

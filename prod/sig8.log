@@ -1,0 +1,6 @@
+REALNESS INVARIANT: max|Im J(lam_e=0)| = 0.000e+00  -> PASS
+R_n=8 Nr=121 Nt=64
+  Re= 40.0  sigma=  +0.057753  Omega=+0.450194  St=0.1433  C_D=1.5750
+  Re= 46.0  sigma=  +0.071650  Omega=+0.450911  St=0.1435  C_D=1.4960
+  Re= 52.0  sigma=  +0.083211  Omega=+0.451814  St=0.1438  C_D=1.4322
+  d sigma/d Re = +2.1215e-03   NO sign change

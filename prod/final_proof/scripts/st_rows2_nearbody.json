@@ -1,0 +1,19 @@
+{
+ "_comment": "49: 37 \u00a74 near-body ASSUMED sups (NOT x-bar); K_GP=287 (47)",
+ "nu": 0.03076923076923077,
+ "Omega": 0.437,
+ "Lambda": 117,
+ "k": 1,
+ "rho_loc": 1.0,
+ "diam": 202.0,
+ "G_loc": 1.0,
+ "C0_loc": 1.4,
+ "Cosc_loc": 0.4,
+ "C0_glob": 1.6,
+ "Cosc_glob": 0.5,
+ "alpha": 0.5,
+ "theta_H": 1.0,
+ "C_BS": null,
+ "h_alpha": null,
+ "K_GP": 287
+}

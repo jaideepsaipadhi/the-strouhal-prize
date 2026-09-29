@@ -1,0 +1,25 @@
+## L71f  Omega=0.438 nu=0.03077
+m=  0 perpP (Leray a_P-orth): lam_min(a_P/a)=1.000  sin2_a(J,T)=1.0000 S2=0.928 S0=0.876 | perp S2=0.928 S0=0.876
+m=  0 k=  1 sigma_ct: B=8.267e-03 perp=2.014e-03 stokes=1.3e-13 | T_k: sin2=0.996 S2=0.928 S0=0.876
+m=  0 k= 25 sigma_ct: B=5.263e-02 perp=5.036e-02 stokes=2.3e-12 | T_k: sin2=0.686 S2=0.915 S0=0.851
+m=  0 k=130 sigma_ct: B=2.730e-01 perp=2.619e-01 stokes=1.5e-11 | T_k: sin2=0.392 S2=0.893 S0=0.811
+m=  0 k=290 sigma_ct: B=6.089e-01 perp=5.841e-01 stokes=3.7e-11 | T_k: sin2=0.239 S2=0.888 S0=0.801
+   (26s)
+m=159 perpP (Leray a_P-orth): lam_min(a_P/a)=0.664  sin2_a(J,T)=1.0000 S2=0.815 S0=0.863 | perp S2=0.815 S0=0.863
+m=159 k=  1 sigma_ct: B=3.077e-02 perp=1.908e-03 stokes=1.8e-14 | T_k: sin2=0.996 S2=0.815 S0=0.863
+m=159 k= 25 sigma_ct: B=5.644e-02 perp=4.771e-02 stokes=2.0e-14 | T_k: sin2=0.696 S2=0.807 S0=0.864
+m=159 k=130 sigma_ct: B=2.898e-01 perp=2.481e-01 stokes=1.0e-13 | T_k: sin2=0.402 S2=0.791 S0=0.874
+m=159 k=290 sigma_ct: B=6.462e-01 perp=5.534e-01 stokes=2.9e-13 | T_k: sin2=0.246 S2=0.786 S0=0.910
+   (28s)
+m=300 perpP (Leray a_P-orth): lam_min(a_P/a)=0.665  sin2_a(J,T)=1.0000 S2=0.708 S0=0.830 | perp S2=0.708 S0=0.830
+m=300 k=  1 sigma_ct: B=3.179e-02 perp=2.194e-03 stokes=5.6e-15 | T_k: sin2=0.995 S2=0.708 S0=0.834
+m=300 k= 25 sigma_ct: B=2.115e-01 perp=5.484e-02 stokes=2.6e-14 | T_k: sin2=0.659 S2=0.708 S0=0.884
+m=300 k=130 sigma_ct: B=1.089e+00 perp=2.852e-01 stokes=1.2e-13 | T_k: sin2=0.332 S2=0.708 S0=0.705
+m=300 k=290 sigma_ct: B=2.429e+00 perp=6.361e-01 stokes=3.0e-13 | T_k: sin2=0.261 S2=0.708 S0=0.661
+   (50s)
+m=603 perpP (Leray a_P-orth): lam_min(a_P/a)=0.666  sin2_a(J,T)=1.0000 S2=0.745 S0=0.555 | perp S2=0.745 S0=0.555
+m=603 k=  1 sigma_ct: B=3.218e-02 perp=2.428e-03 stokes=6.6e-17 | T_k: sin2=0.994 S2=0.744 S0=0.555
+m=603 k= 25 sigma_ct: B=2.394e-01 perp=6.071e-02 stokes=5.8e-16 | T_k: sin2=0.640 S2=0.741 S0=0.550
+m=603 k=130 sigma_ct: B=1.235e+00 perp=3.157e-01 stokes=3.7e-15 | T_k: sin2=0.321 S2=0.740 S0=0.549
+m=603 k=290 sigma_ct: B=2.755e+00 perp=7.042e-01 stokes=7.1e-15 | T_k: sin2=0.274 S2=0.740 S0=0.549
+   (83s)

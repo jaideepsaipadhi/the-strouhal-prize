@@ -1,0 +1,6 @@
+SE k=0 n=3456 (Fix(S), realified; E=6, nG=640) w=1  certinv 4.518327e+06 | d=0 6.915233e+06 (x1.5305, 3.7s) d=1 6.915233e+06 (x1.5305, 3.8s) d=99 6.915233e+06 (x1.5305, 4.2s) [extract 12s, certinv 18.8s]
+SE k=0 n=3456 (Fix(S), realified; E=6, nG=640) w=rand  certinv 7.083252e+07 | d=0 1.078323e+08 (x1.5224, 3.6s) d=1 1.078323e+08 (x1.5224, 3.6s) d=99 1.078323e+08 (x1.5224, 3.9s) [extract 12s, certinv 20.7s]
+SE k=1 n=3672 (Fix(S), realified; E=6, nG=680) w=1  certinv 2.517647e+04 | d=0 2.517976e+04 (x1.0001, 3.3s) d=1 2.517976e+04 (x1.0001, 3.5s) d=99 2.517976e+04 (x1.0001, 3.7s) [extract 11s, certinv 21.0s]
+SE k=1 n=3672 (Fix(S), realified; E=6, nG=680) w=rand  certinv 4.060829e+05 | d=0 4.062930e+05 (x1.0005, 3.5s) d=1 4.062930e+05 (x1.0005, 3.8s) d=99 4.062930e+05 (x1.0005, 3.7s) [extract 11s, certinv 18.1s]
+SE k=2 n=3456 (Fix(S), realified; E=6, nG=640) w=1  certinv 2.940284e+04 | d=0 2.940389e+04 (x1.0000, 4.0s) d=1 2.940389e+04 (x1.0000, 4.0s) d=99 2.940389e+04 (x1.0000, 4.2s) [extract 10s, certinv 19.6s]
+SE k=2 n=3456 (Fix(S), realified; E=6, nG=640) w=rand  certinv 5.533417e+05 | d=0 5.534654e+05 (x1.0002, 4.0s) d=1 5.534654e+05 (x1.0002, 4.0s) d=99 5.534654e+05 (x1.0002, 4.0s) [extract 10s, certinv 20.4s]

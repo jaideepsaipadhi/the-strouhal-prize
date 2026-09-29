@@ -1,0 +1,7 @@
+rho0=   20 g=1.3700e-01 U=1.0107 w=1.3664e-01 threshold=2.2693  k_min=6
+rho0=   30 g=9.1257e-02 U=1.0072 w=9.1092e-02 threshold=1.8257  k_min=5
+rho0=   50 g=5.4716e-02 U=1.0044 w=5.4655e-02 threshold=1.3940  k_min=4
+rho0=  100 g=2.7343e-02 U=1.0022 w=2.7327e-02 threshold=0.9721  k_min=3
+rho0=  300 g=9.1107e-03 U=1.0007 w=9.1089e-03 threshold=0.5537  k_min=2
+rho0= 1000 g=2.7328e-03 U=1.0002 w=2.7327e-03 threshold=0.3008  k_min=1
+rho0= 3000 g=9.1090e-04 U=1.0001 w=9.1088e-04 threshold=0.1730  k_min=1

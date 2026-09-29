@@ -1,0 +1,20 @@
+kernel L2 consts: {'1': '1.4142', 's-e': '1.633', 'e/2': '0.8165', '(s-e)^2/2': '1.7889', 'e(s-e)': '1.4606', '(s2-3e2)/8': '0.89443', '|s-2e|': '1.633', '3e/4': '1.2247', '1/2': '0.70711'}
+kernel L1 consts: {'1': '2.6627', 's-e': '3.2611', 'e/2': '1.6305', '(s-e)^2/2': '3.4375', 'e(s-e)': '3.4375', '(s2-3e2)/8': '1.9846', '|s-2e|': '3.2611', '3e/4': '2.4458', '1/2': '1.3313'}
+local: sup|eta/2 e^-eta^2/8| = 0.60653, sup|eta^2/4 e^-eta^2/8| = 0.73576
+D_h = D_tau + 1.2998 D ; m3 = 21.126 D + 10.612 D_tau  (=31.737 at D_tau = D)
+r=0.4239 beta=0.4620 c_S=0.1165 c_split=2.0458 rho_q=2.6503
+K  (u, 2nd level): ||Du||_J <= sqrt(nu/R0)*[1.633 m2 + 0.816 n0]*(1+cS) + low = 1.0975 D
+K' (v, 3rd level): ||Dv||_J <= sqrt(nu/R0)*[1.789 m3 + 1.461 m2 + 0.894 n0]*(1+cS)+low = 4.0013 D
+LINEAR BS defect in data norm: inner u 0.1311 D, inner v 0.4041 D, entrainment u 0.0128 D, v 0.1470 D; total 0.6951 D
+(iv) Poisson correction (frozen coeff.): || eta(1+log)(etaG)''/2 ||_H = 23.958 ; term <= 2.21e-04 (||phi_tau||+||phi||/2)
+quadratic: sup_tau||(D-1)phi||<=87.37 (s_tau 28.75, eta phi' 110.24); window sup_eta|Du|<=1.0848, |Dv|<=4.0141
+Z2_def (per D x D, polarised) = 16.2164   vs BL-level quadratic per D x D = 17.139   ratio 0.9462
+B2: source m=1.5500  delta=m/(2 pi R0)=1.2335e-03
+B2 eta_c=31.6: zone1 g1 0.9295 -> 0.9245 ; zone2 net min 56.84 -> 56.68 ; zone3 0.9488 -> 0.9451 ; gap_cap -> 0.9245
+B2 eta_c=20  : zone1 g1 0.9687 -> 0.9637 ; zone2 net min 23.47 -> 23.41 ; zone3 0.9488 -> 0.9451 ; gap_cap -> 0.9451
+B3 E0: ||E0||_H <= e0 * sum_j c_j S_j ; c_j (per scaled sup) = {'phi0': '2.81', 'phi1': '5.036', 'phi2': '4.048', 'phi3': '3.586', 'phi4': '1.883', 'f': '0.3328'}
+       in physical trace sups (t_wj = sup|d_y^j w|, t_u = sup|u'|): {'phi0': '17.38', 'phi1': '77.25', 'phi2': '154.0', 'phi3': '338.5', 'phi4': '440.9', 'f': '0.8297'}
+       enters B_nu at (nu/R0)^2 = 2.4e-08
+B3 E_int(DtN): nu*sup|n| <=  {'t_w': '9.51e-5', 't_wx': '0.00951', 't_wy': '7.15e-5', 't_u': '2.17e-5', 't_ux': '0.0022', 't_uy': '1.65e-5'} (x trace sups), fp=1.753
+B3 E_int(BS): sup_{r<=R0}|u_ind| <= C_BS sup||phi1||_H, C_BS = 2.7056e-01 ; x n0 = 9.4752e-01 D
+B3 free part in disc: sup|u0| <= 9.9015e-03 ||g|| (original W^-4 data weight)

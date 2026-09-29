@@ -1,0 +1,17 @@
+steady  Re=38.0 R_n=32  C_D=1.5658 |res|=2.0e-12  n=5761
+
+(A) eigenvalue density near the box, shift-invert ARPACK
+   shift +0.02+0.25i ->  1 in box
+   shift +0.02+0.45i ->  1 in box
+   shift +0.02+0.65i ->  0 in box
+   shift +0.30+0.35i ->  2 in box
+   shift +0.30+0.65i ->  2 in box
+   shift +0.55+0.50i ->  2 in box
+   DISTINCT in box (from these shifts): 2
+      +0.043509 +0.292613i   St=0.0931
+      +0.031368 +0.388276i   St=0.1236
+
+(B) small boxes around the Hopf branch (x0 = 0 so it still detects the crossing)
+   Re in (0,0.15) Im in (0.40,0.52) -> N = 0      max|darg|=1.2126 nside=  192 CERTIFIED
+   Re in (0,0.10) Im in (0.42,0.50) -> N = 0      max|darg|=0.8037 nside=  192 CERTIFIED
+   Re in (0,0.06) Im in (0.43,0.49) -> N = 0      max|darg|=1.2018 nside=   96 CERTIFIED

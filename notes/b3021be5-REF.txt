@@ -1,0 +1,171 @@
+                    REF: hostile referee report on vb/VB.tex
+                      van Baalen, JMFM 9 (2007), arXiv:math-ph/0411015
+
+
+
+
+Provenance of this report (Attack A)
+I used only WebFetch and WebSearch. There was no curl, wget or python fetch.
+ web3.arxiv.org/pdf/math-ph/0411015, asked for Section 4. The tool says the text it holds ends
+  in §3.4/3.5 around p. 23. It says Section 4 (“Existence and uniqueness results”) starts on p. 26
+  according to the table of contents. Section 4 was not obtained. VB said the text ended at p. 18;
+  this fetch reached further.
+ The same URL, asked for verbatim text. New, VERBATIM(tool): (1.17) reads ∥P ∥m, 3 − 1 +
+                                                                                                  2   2m
+  ∥Q∥m,2−φ− 1 + ∥∂y P ∥n,2− 1 −η + ∥∂y Q∥n, 5 − 1 −ξ ≤ C∥(v, ω)∥2 . Prop. 3.7 contains “Let κ0 =
+            2m              2n              2  2n
+  min(φ/2, 1/2 − η + ξ − φ)”. No numerical value of κ1 or κ2 is given.
+ link.springer.com/article/10.1007/s00021-005-0200-8. This gave the full published abstract
+  (title: “. . . from Stationary Wakes to Time Periodic Flows”). It includes, VERBATIM(tool): “there
+  exist (locally) unique solutions for all data satisfying a center-stable manifold compatibility condi-
+  tion in a certain class of functions” and “coefficients depending mildly on the boundary data”. The
+  full text is paywalled.
+ arxiv.org/abs/...v2, mp arc/index-04.html: refused by the fetch tool’s provenance filter. mp arc/index-07.h
+  lists only mp arc 07-59 (van Baalen–Popović–Wayne, a different paper). No mp arc copy of this
+  paper was found.
+
+
+Findings, by severity
+F1 (MATERIAL): Attack B, Prop. 1.5 conflated with the constructive path. (a) Claimed:
+(b) is conditional because “Prop. 1.5 requires an exact PR solution . . . SD-attainment-open”
+(abstract, §6(b), status line). (b) Found: VB’s own §6(b) goes on to say that the direction usable for
+a construction is Thm 1.4 (2 ⇒ 1). The headline status still rests on Prop. 1.5. For a construction,
+Prop. 1.5 is off the path: Thm 1.4 (2 ⇒ 1) gives, for any data in Ci , a locally unique downstream
+solution. The Springer abstract confirms “for all data”, as an independent source. Prop. 1.5 matters
+only for the a posteriori identification “the true flow’s wake lies in Cu ”. The correct status of (b) is:
+conditional on a coupled matching fixed point, not on having an exact solution in hand. That is better
+than VB states, but it is not free:
+1. Lipschitz dependence is not stated. The quoted Thm 1.4 gives existence, local uniqueness
+   and the equivalence only. “Depending mildly on the boundary data” refers to the asymptotic
+   coefficients, not to a Lipschitz map. A contraction would give Lipschitz dependence in the Cu norm R∞
+   automatically. The coupled fixed point, however, needs the outgoing trace at x = x0 : the F2 = x
+   backward terms, and whichever of (u, v, ∂x ω) is not prescribed. That trace must be Lipschitz in
+   the data, in a norm the near zone can consume, with an explicit constant. None of this is in the
+   obtained text. It sits in the unread Section 4, if anywhere.
+
+                                                    1
+2. The centre-stable condition M (P0 w) = 0 is a constraint on the near-zone output. For
+   the symmetric steady flow it holds by symmetry. For shedding it must hold for the time mean. It
+   is one scalar condition the coupled scheme must carry.
+3. The complement of x ≥ x0 is not a near zone. It is the half-plane x < x0 : unbounded laterally
+   and upstream. A “near-zone CAP” would have to be a third, unbounded-zone theory (lateral and
+   upstream decay, cf. Guillod–Wittwer). VB lists this under “not covered”. It is a coherence gap in
+   the architecture, not a footnote.
+(c) MATERIAL. (d) Fix: restate (b) as “conditional on (i) a Lipschitz trace map at x = x0
+(Section 4, unread), (ii) a lateral/upstream zone for x < x0 , |y| → ∞, and (iii) the matching with
+drag and lift as unknowns. Prop. 1.5 is needed only to identify the constructed solution with a PR
+one, and not for existence.” Delete “Prop. 1.5 is also used circularly”; it is not on the path.
+
+F2 (MATERIAL): Attack D, the optimistic end of the x0 table is likely unreachable. (a)
+Claimed: x0 ranges from 2.9 × 103 radii (κ = 1/2, C = 1) to 5 × 1025 . κ ≲ 0.163 is the LP maximin of
+the strict (1.16) margins. (b) Found: (i) The LP optimum is a grid artefact. With p → 1+ , r → ∞,
+η = 0, the binding pair φ ≥ t and 14 − φ2 ≥ t gives sup t = 1/6. VB’s 0.163 comes from the grid
+floor p = 1.01. The constraints are otherwise transcribed consistently with VB’s own (1.16) row. (ii)
+The newly obtained κ0 = min(φ/2, . . .) (Prop. 3.7) with φ < 1/2 forced by (1.16) gives κ0 < 1/4.
+If the contraction exponent inherits κ0 (plausible, unverified ), then the κ = 1/2 row is impossible.
+Even at κ → 1/4 with C = 1, the sizing is x0 ≥ 2 × 108 radii. Adding κ0 to VB’s own maximin
+heuristic gives t ≤ 1/8, i.e. x0 ∼ 1018 radii at C = 1. (iii) The units are correct: xpaper
+                                                                                      0     = λxours
+                                                                                                0    with
+νours = 1/λ, and the contraction algebra of VB eq. (1) checks out (R = 2CL ρ; self-map and Lipschitz
+both give 4CL CN ρ⟨x0 ⟩−κ < 1). (iv) The honest statement: no feasibility conclusion can be drawn;
+x0 is unknown within more than 20 orders. The only lower-end evidence (κ0 < 1/4) moves it up, to
+≳ 108 radii. (c) MATERIAL: the “103 –105 ” figure in Finding 1 and §6(3) is presented as a physically
+meaningful lower bound but uses an exponent the paper’s own κ0 appears to exclude. (d) Fix: report
+sup t = 1/6. Add κ0 < 1/4 (VERBATIM(tool), Prop. 3.7) and mark the κ = 1/2 row “excluded if
+κ ≤ κ0 ”. Replace “103 to > 1025 ” with “unknown; ≳ 108 radii if κ ≤ κ0 and C ≥ 1”.
+
+F3 (MATERIAL): Attack C, “the wall reappearing” misreads a bounded ρ. (a) Claimed:
+“ρ does not shrink . . . the wall, reappearing inside the scale-invariant norm”; “not dissolved quan-
+titatively”. (b) Found: The contraction needs 4Cρ(x0 )⟨x0 ⟩−κ < 1. A qualitative obstruction would
+require ρ(x0 ) to grow at least like xκ0 . VB’s own measurement and analytics show ρ(x0 ) → ρ∞ ≈ 66,
+which is bounded. That is exactly the case in which the condition is satisfiable at a finite x0 , so the
+“non-shrinking ρ” finding is the favourable one: it is what makes the qualitative dissolution go through.
+The wall survives only as a quantitative cost, x0 ∝ (Re Cd )1/κ /λ. It is not the same kind of obstruction
+as NF’s ρ ≥ 2.3 × 109 in a non-scale-invariant setting, which VB’s conclusion likens it to. Recomputed
+(ref recompute.py/.out, independent code, outer cut r < 150): ⟨x⟩1/2 |u|∞ = 12.18, 10.81, 9.98, 9.65
+at x = 20, 50, 100, 120, and ⟨x⟩3/4 ∥ω∥2 = 8.90, 8.38, 7.91, 7.72. These are cut-insensitive (|y| < 10 vs
+the full window agree to 10−3 ) and reproduce VB’s table. The analytic coefficients f0 (0) = 0.2821,
+0.2233, 0.8649, 0.1410, 0.4839 give c∗ = 1.995 and ρ∞ = 65.72, confirmed. Weight risk: with ⟨x⟩1/2−ϵ ,
+ϵ = 0.05, the u∞ term falls 8.95 → 6.49 over x = 20 → 120, i.e. it decays like x−ϵ . The Springer ab-
+stract’s remainder exponents (x−3/2+ϵ , x−9/8+ϵ ) are consistent with the exact- 12 weight as VB quoted
+it. The risk remains unverified character-by-character but is unlikely. Either way it only improves ρ
+and changes no verdict. (c) MATERIAL, interpretive: it inverts the reading of VB’s central measure-
+ment. (d) Fix: replace “the wall reappearing” with “ρ is bounded (qualitatively sufficient); its size
+∝ Re Cd enters x0 as a power 1/κ (quantitative cost)”. Delete the NF comparison.
+
+
+
+
+                                                    2
+F4 (MATERIAL): the measured flux-deficit “agreement” is window-dependent. (a) Claimed:
+“flux deficit 1.405 at x = 100 vs D = 1.4017”. (b) Found: the deficit depends strongly on the window:
+1.484 (|y| < 10), 1.218 (|y| < 30) and 0.359 (full r < 150 window) at x = 100. This is expected,
+because the potential term ax2 g0 (y/x) integrates to O(a2 ) over |y| ≲ x and compensates the wake.
+The 1.405 value belongs to one chosen cut (4 half-widths, |y| < 16.5). The match to 10−3 is partly
+coincidental, not a measurement of a1 . (c) MATERIAL to the “measured” label, COSMETIC to the
+verdict. (d) Fix: report the cut dependence. Estimate a1 by fitting f0 in the core, or state “consistent
+with D within the a2 -contamination of a finite window”.
+
+F5 (MATERIAL): Attack F, the period condition is quantifiablep             and VB did not size it.
+(b) Found: τ is the temporal frequency: (1.11) contains inτ ω and Λ0 = 1 + 4(k 2 + inτ ), where n
+indexes time-Fourier modes and k is dual to y. VB’s reading is correct. The paper’s time unit is λ
+times ours, so τp = ωshed /λ. At Re ≈ 47, St ≈ 0.12: τp ≈ 0.016 and ⟨τ ⟩/τ ≈ 62, so xours
+                                                                                     0    ≥ (62)1/φ /λ.
+                2                             3                 9
+That is 4 × 10 radii at φ = 0.45, 1.3 × 10 at 0.4, and 10 at VB’s LP point φ = 0.173. At
+Re = 1000 it is 3 × 104 radii at φ = 0.4. There is a tension: the period needs φ near 1/2, while
+κ0 = min(φ/2, 12 − η + ξ − φ) also prefers larger φ up to about 1/3, and the 41 − φ2 − η > 0 margin
+collapses as φ → 1/2. (c) MATERIAL for the prize problem. (d) Fix: add this sizing to §3(6).
+
+F6 (MATERIAL): Attack H / Attack A, “(a) YES” rests on the abstract, not on the
+mechanism. The smallest claim (a) runs on: “the only smallness is ⟨x0 ⟩−κ and x0 may depend on
+ρ”. What is established is the drag sentence plus “for all data” (Springer abstract, new), and Thm 3.8’s
+⟨x0 ⟩−κ1 ∥ · ∥2 . The quantifier order (x0 = x0 (ρ)) is still inferred ; Section 4 was not obtained. “For
+all data . . . in a certain class” is compatible with the reading but does not fix the order. “Dissolved
+qualitatively” additionally runs on F3’s reading (ρ bounded) and on the non-existence of a hidden size
+condition in Sections 4–8. Both remain unverified. Fix: state (a) as “yes per abstract and theorem
+statement (two independent sources now); mechanism unverified”.
+
+F7 (COSMETIC): Attack E, linear estimate √             confirmed. Independently re-derived: −Λ− =
+       2        2                                       π
+   √2k
+          ≥   k
+1+ 1+4k2p 1+|k|
+                  . The split bound integrals give 2t3/2   and 2e−t ( 1t + t22 + t23 ). The asymptotes are
+           √                                         p  √
+t3/4 c →     π/(2 · 23/2 · 2π) = 0.2233 (exact) and       π/(4π) = 0.3756 (bound), and 23/4 · 0.3756 =
+0.632. All correct. Minor: ⟨x⟩  3/4 versus x 3/4 adds a factor ≤ (1 + x−2 )3/8 , negligible. Zero mean is
+necessary for this weight, correctly stated. The Re-scaling does not enter because the estimate is in
+paper units. It does enter the data size (∥|y|w∥1 ∝ a1 ).
+
+F8 (COSMETIC): Attack G, a phantom ledger id. GAP-warmstart (MEASURED), H3-artefact
+(RETRACTED), FW-amplitude-escapes (MEASURED), NF-tail-artefact (RETRACTED), SD-attainment-op
+(OPEN) and EX-kappa-crux (OPEN) exist with the stated   R   statuses. VW-drag-in-vorticity does
+not exist in ledger.json (no VW-* ids at all). Also, yω on our field is −1.4 to −2.3 depending
+on x and the cut (sign convention; cut-sensitive), so “≈ 1.75” is not a stable number. The quoted
+verbatim items I re-checked (Thm 3.8 wording, κ-free statement, the abstract’s drag sentence) agree
+with fetch output. VB’s “textRends p. 18” is contradicted by this fetch (p. 23). Fix: drop the id or
+cite the VW file directly; give yω with its cut.
+
+
+Bottom line
+The wake wall is dissolved qualitatively by this paper at the level of its stated theorem and abstract
+(”for all data”, ”without restrictions on the size of the drag”; bounded, non-shrinking ρ is exactly
+
+
+                                                    3
+the favourable case). It is not dissolved quantitatively: x0 is unknown over more than 20 orders, and
+the newly read κ0 < 1/4 puts it at ≳ 108 radii even with unit constants. The constructive route
+(near-zone CAP + Thm 1.4 + drag unknown) is coherent in outline, and Prop. 1.5 is not on it (VB
+conflated this), but it is really a three-zone scheme: it also needs an unbounded lateral/upstream zone
+for x < x0 and a Lipschitz outgoing-trace map at x = x0 . The single most important unverified item
+is Section 4: the quantifier order x0 = x0 (ρ), the value of κ versus κ0 , and whether it yields Lipschitz
+dependence of the x = x0 trace on the data.
+Artifacts: vb/referee/ref recompute.py, .out. VB files unmodified.
+
+
+
+
+                                                    4
+

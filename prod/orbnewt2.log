@@ -1,0 +1,7 @@
+K=3 Nr=50 Nt=40 R_n=16 eps=5.0e-04   seed Om=0.45978 Re=50.00 sigma=+0.04991
+  |F| = 2.0067e-06
+  |dF/dOm| = 4.361e-04   |dF/dRe| = 2.614e-01   (the O(eps) columns)
+  J_S = [[-7.7831e-05 +1.9742e-02],[-2.0038e+01 -4.4263e-03]]   det = +3.9559e-01   cond = 1.015e+03
+  gmres info=20   |d| = 3.0826e+00   dOm = 2.6240e-02  dRe = 1.6016e+00  dD = 7.5830e-03
+  *** |F| : 2.0067e-06  ->  1.0526e-01   PREDICTION FAILED ***
+     (well-conditioned scalar step would be ~ |F|/|J| ~ 3e-9; orbnewt gave 1e-2)

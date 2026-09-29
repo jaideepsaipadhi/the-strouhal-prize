@@ -1,0 +1,34 @@
+[dns] layout 16,10: DNS n=129 (16 elems, p 10..10) -> output n=129 (lift=False), M=48, Re=65.0, dt=0.01, SBDF3
+[gal_bc] row-B DtN = symbol (auto; M=48, threshold 350)
+[dns] factor: dt=0.01 order=3  LU nnz 9.68e+04 (1.5 MB)  capacitance 97  cond 2.42e+01  [0.1s]
+[dns] setup 0.2s  nq=416 Nth=150  rss 0.09 GB
+[dns] it 2000 t=20.000 |c|=1.4971e+00 Cd=1.15629 Cl=+0.00424 Dbar=0.87659 amp=3.8896e-03 T=nan St=nan phase=transient  0.014s/step rss=0.09G
+[dns] it 4000 t=40.000 |c|=1.8054e+00 Cd=1.19696 Cl=+0.00357 Dbar=1.07087 amp=4.3371e-03 T=14.98320 St=0.133483 phase=transient  0.015s/step rss=0.09G
+[dns] it 6000 t=60.000 |c|=2.0038e+00 Cd=1.21418 Cl=-0.00246 Dbar=1.15736 amp=5.5803e-03 T=15.73624 St=0.127095 phase=transient  0.016s/step rss=0.09G
+[dns] it 8000 t=80.000 |c|=2.1665e+00 Cd=1.22755 Cl=-0.01434 Dbar=1.19819 amp=8.4209e-03 T=17.40744 St=0.114893 phase=transient  0.016s/step rss=0.09G
+[dns] it 10000 t=100.000 |c|=2.4079e+00 Cd=1.24426 Cl=-0.01428 Dbar=1.22257 amp=1.3312e-02 T=17.12193 St=0.116809 phase=transient  0.018s/step rss=0.09G
+[dns] it 12000 t=120.000 |c|=2.5853e+00 Cd=1.26684 Cl=+0.02921 Dbar=1.24440 amp=3.3693e-02 T=16.78628 St=0.119145 phase=transient  0.019s/step rss=0.09G
+[dns] it 14000 t=140.000 |c|=3.3198e+00 Cd=1.29516 Cl=+0.05271 Dbar=1.26866 amp=5.1651e-02 T=16.48405 St=0.121329 phase=transient  0.020s/step rss=0.09G
+[dns] it 16000 t=160.000 |c|=3.4398e+00 Cd=1.32537 Cl=-0.09005 Dbar=1.29653 amp=7.4757e-02 T=16.07669 St=0.124404 phase=transient  0.020s/step rss=0.09G
+[dns] it 18000 t=180.000 |c|=4.3494e+00 Cd=1.35118 Cl=+0.01215 Dbar=1.32502 amp=1.1935e-01 T=15.19040 St=0.131662 phase=transient  0.021s/step rss=0.09G
+[dns] it 20000 t=200.000 |c|=4.9388e+00 Cd=1.37326 Cl=+0.08830 Dbar=1.35008 amp=1.3375e-01 T=14.83860 St=0.134784 phase=transient  0.022s/step rss=0.09G
+[dns] it 22000 t=220.000 |c|=4.0333e+00 Cd=1.38503 Cl=-0.14411 Dbar=1.36883 amp=1.4270e-01 T=14.58030 St=0.137171 phase=transient  0.023s/step rss=0.09G
+[dns] it 24000 t=240.000 |c|=3.5495e+00 Cd=1.38575 Cl=+0.14170 Dbar=1.37923 amp=1.5034e-01 T=14.31012 St=0.139761 phase=transient  0.024s/step rss=0.09G
+[dns] it 26000 t=260.000 |c|=5.0561e+00 Cd=1.38573 Cl=-0.08691 Dbar=1.38390 amp=1.5176e-01 T=14.26410 St=0.140212 phase=transient  0.025s/step rss=0.09G
+[dns] it 28000 t=280.000 |c|=5.2688e+00 Cd=1.38871 Cl=+0.00059 Dbar=1.38682 amp=1.5351e-01 T=14.24422 St=0.140408 phase=transient  0.025s/step rss=0.09G
+[dns] it 30000 t=300.000 |c|=4.4536e+00 Cd=1.39338 Cl=+0.08584 Dbar=1.38970 amp=1.5432e-01 T=14.23900 St=0.140459 phase=transient  0.026s/step rss=0.09G
+[dns] it 32000 t=320.000 |c|=3.1674e+00 Cd=1.39609 Cl=-0.14199 Dbar=1.39234 amp=1.5471e-01 T=14.22914 St=0.140557 phase=transient  0.027s/step rss=0.09G
+[dns] it 34000 t=340.000 |c|=3.5174e+00 Cd=1.39533 Cl=+0.15127 Dbar=1.39395 amp=1.5398e-01 T=14.20536 St=0.140792 phase=transient  0.028s/step rss=0.09G
+[dns] it 36000 t=360.000 |c|=4.8644e+00 Cd=1.39309 Cl=-0.11192 Dbar=1.39436 amp=1.5333e-01 T=14.20093 St=0.140836 phase=transient  0.029s/step rss=0.09G
+[dns] it 38000 t=380.000 |c|=5.4895e+00 Cd=1.39183 Cl=+0.03612 Dbar=1.39394 amp=1.5263e-01 T=14.20682 St=0.140777 phase=transient  0.030s/step rss=0.09G
+[dns] it 40000 t=400.000 |c|=4.9887e+00 Cd=1.39188 Cl=+0.05191 Dbar=1.39291 amp=1.5253e-01 T=14.21204 St=0.140726 phase=transient  0.031s/step rss=0.09G
+[dns] it 42000 t=420.000 |c|=3.5786e+00 Cd=1.39237 Cl=-0.12285 Dbar=1.39183 amp=1.5248e-01 T=14.21736 St=0.140673 phase=transient  0.032s/step rss=0.09G
+[dns] saturated at t=422.13
+[dns] period T=14.21982931 (St=0.14064866, Omega=0.44186081) from 5 crossings; sampling 64 pts on [422.130, 436.350)
+[dns] return defect |x(t_s+T) - x(t_s)| / |x(t_s)| = 4.146e-03  (removed by linear detrend before the DFT)
+[dns] fit: T=14.21982931 Omega=0.4418608108 St=0.14064866  Fix(S) defect 1.89e-03  real defect 6.40e-16  |c_k| k=0..: 3.4e+00 3.6e+00 5.1e-01 4.2e-01 9.3e-02 4.1e-02 1.5e-02 6.8e-03
+[dns] saved s1.npz: len 106297  [1382.4s, rss 0.12 GB]
+[dns] residual of the OUTPUT x (basis n=129, lift=False):
+[dns] verify (K=8, M=48): |R| total 2.558e-01 (interior 2.557e-01, trace 5.076e-03) vs |R(c=0)| 1.107e+01
+[dns]   by |k|: k0-0 1.67e-01(int 1.67e-01)  k1-1 8.76e-02(int 8.75e-02)  k2-2 5.15e-02(int 5.15e-02)  k3-5 4.54e-02(int 4.54e-02)  k6-10 1.59e-01(int 1.59e-01)
+[dns] prolonged 16,10,48,8 -> 16,10,48,12: saved s1.prolong.npz (len 156349)

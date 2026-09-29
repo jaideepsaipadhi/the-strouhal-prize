@@ -1,0 +1,2 @@
+# proxy composites, doc80 with p x3.0 on r >= 28 (p = [44, 44, 44, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 192, 192, 171, 144, 126, 111, 99, 90, 57, 54, 5]), nJ = 2274, nT = 232 (Lt=8), Om=0.44; setup 132s
+    k    m |       r1       r0       r2      sig     lamS     kapS     rho1     rho0 | 1/sqrt(nu k Om)

@@ -1,0 +1,778 @@
+{
+ "meta": "78_TTAIL_UNIFIED A4b copy of 64's inputs: unified conventions (A-pairing 72, Schur on T(+)E-hat 62/75, Lam_P = 6.025). kind = DERIVED | PLACEHOLDER | SCALING. The stock 2x2 keys (z0_entries, A_blocks, lip_rows) are a CONSERVATIVE fold (Y_T (+) Y_E summed, X-rows t,g maxed); A_blocks3 / lip_rows3 / z2_extra are exact and are evaluated by a4b_assemble.py.",
+ "params": {
+  "nu": {
+   "value": 0.03076923076923077,
+   "ind": null,
+   "status": "PROVED",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "Omega": {
+   "value": 0.42,
+   "ind": null,
+   "status": "PROVED",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "L0": {
+   "value": 299.67,
+   "ind": null,
+   "status": "PROVED",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "L1": {
+   "value": 286.96,
+   "ind": null,
+   "status": "PROVED",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "I_W": {
+   "value": 1.584,
+   "ind": null,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "c_E": {
+   "value": 1.0,
+   "ind": null,
+   "status": "PROVED",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "kappa_R": {
+   "value": 142.48,
+   "ind": null,
+   "status": "PROVED",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "Lam_P": {
+   "value": 6.025,
+   "ind": null,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "K_T": {
+   "value": 290.0,
+   "ind": null,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "F_E": {
+   "value": 0.0,
+   "ind": null,
+   "status": "PROVED",
+   "kind": "DERIVED",
+   "source": "exact / 47 / 61 P4 (Lam_P = 6.025, M = 603) / 78 (F_E = 0: xbar has 25 harmonics)"
+  },
+  "Ep_X": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "64/48 core defect ||R|| = ||I - C L_cc||_X (LSQ proxy); 75 needs <~3e-3"
+  },
+  "eps_round": {
+   "value": null,
+   "ind": 1e-06,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "38/74 certinv a-posteriori"
+  },
+  "kappa_QB": {
+   "value": null,
+   "ind": 1000.0,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "69 ||C||_{band L2 -> X_S} (64 kappa_Q plug-in); certinv band composite"
+  },
+  "kappa_ct": {
+   "value": null,
+   "ind": 2.0,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "75 ||C L_ct||_{T -> X_S}"
+  },
+  "beta": {
+   "value": null,
+   "ind": 1.0,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "75 ||L_tc||_{X_S -> Y_T} (75 R3: could be >> 1)"
+  },
+  "lam_tc": {
+   "value": null,
+   "ind": 1.0,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "75 ||L_tc C||_{Y_S -> Y_T}"
+  },
+  "lam_gc": {
+   "value": null,
+   "ind": 1.0,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "78 ||w L_gc C||_{Y_S -> Y_E} (band composite; plug = lam_tc)"
+  },
+  "kappa_PB": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "78 ||P_top L_tc C L_ct||_{T -> Y_T} (top-band Schur correction; certinv)"
+  },
+  "c_nn": {
+   "value": null,
+   "ind": 1.0,
+   "status": "ASSUMED",
+   "kind": "PLACEHOLDER",
+   "source": "69/78 band core response kQ1 = c_nn/sqrt(nu k Om), kQ0 = c_nn/(k Om)"
+  },
+  "lam_tcB": {
+   "value": null,
+   "ind": 0.5,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "78 ||L_tc C||_{band L2 -> Y_T} (= 69 kappa_tcQ)"
+  },
+  "loss_b": {
+   "value": null,
+   "ind": 0.15,
+   "status": "INDICATIVE",
+   "kind": "PLACEHOLDER",
+   "source": "62 (b)-form loss: g_T = ||T||/(1 - loss)"
+  },
+  "L_lg": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "78 lift rows <- E-hat (kappa^{3/2} trace of Lemma-3prime image; 66 \u00a74.4(ii))"
+  },
+  "eps_l": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "66 \u00a74.3 lift-defect entry"
+  },
+  "C_hmK": {
+   "value": null,
+   "ind": 45.0,
+   "status": "INDICATIVE",
+   "kind": "PLACEHOLDER",
+   "source": "66 \u00a74.3 Dirichlet-lift inverse, k = 100 column (flat model)"
+  },
+  "z_ce": {
+   "value": null,
+   "ind": 0.05,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "64 exterior -> core rows"
+  },
+  "z_ec": {
+   "value": null,
+   "ind": 0.05,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "64 core -> exterior rows"
+  },
+  "cGXi": {
+   "value": null,
+   "ind": 0.04,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "19 \u00a72 collar commutator c_Gamma*Xi (|k| < K_E)"
+  },
+  "eps_ext": {
+   "value": null,
+   "ind": 0.0,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "exterior group-A inverse defect"
+  },
+  "A_core": {
+   "value": null,
+   "ind": 3000.0,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "64 ||A_dagger|| column sweep"
+  },
+  "A_ext": {
+   "value": null,
+   "ind": 3880.0,
+   "status": "INDICATIVE",
+   "kind": "PLACEHOLDER",
+   "source": "63 exterior block"
+  },
+  "C_grad": {
+   "value": null,
+   "ind": 10.0,
+   "status": "ASSUMED",
+   "kind": "PLACEHOLDER",
+   "source": "47 C_nabla"
+  },
+  "F_S": {
+   "value": null,
+   "ind": 1e-12,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "||F(xbar)||_{Y_S} working target"
+  },
+  "F_T": {
+   "value": null,
+   "ind": 1e-12,
+   "status": "OPEN",
+   "kind": "PLACEHOLDER",
+   "source": "||P_T F(xbar)||_{Y_T}"
+  },
+  "r_cap": {
+   "value": null,
+   "ind": 0.03,
+   "status": "INDICATIVE",
+   "kind": "PLACEHOLDER",
+   "source": "10 \u00a7B.3"
+  },
+  "gT": {
+   "value": null,
+   "ind": 86.0,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "Gh": {
+   "value": null,
+   "ind": 0.5880952970553109,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "d": {
+   "value": null,
+   "ind": 2.0796989238535097,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "mh_gt": {
+   "value": null,
+   "ind": 50.19185236456963,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lY": {
+   "value": null,
+   "ind": 0.010343534742049878,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "rho_hat": {
+   "value": null,
+   "ind": 0.5191611687007642,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "ell_gcX": {
+   "value": null,
+   "ind": 2.021578899770453,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "ell_cg": {
+   "value": null,
+   "ind": 0.027324986259898817,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "Gam_E": {
+   "value": null,
+   "ind": 0.5826466636379117,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "c_inf": {
+   "value": null,
+   "ind": 14.05080580203885,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "a1": {
+   "value": null,
+   "ind": 5.7008771254956905,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "a2": {
+   "value": null,
+   "ind": 555.6152389610011,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "q_E": {
+   "value": null,
+   "ind": 0.7444355064869113,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lam_E": {
+   "value": null,
+   "ind": 0.00010527737886001698,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "E_x": {
+   "value": null,
+   "ind": 254.4343739105819,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "C_TA": {
+   "value": null,
+   "ind": 97.64334133611445,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "G_l": {
+   "value": null,
+   "ind": 0.8439542538251715,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "Xi_Om": {
+   "value": null,
+   "ind": 40.010868071715564,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lt_g": {
+   "value": null,
+   "ind": 0.047598507649543625,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lam_tcB_": {
+   "value": null,
+   "ind": 0.5,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_T_gg": {
+   "value": null,
+   "ind": 9.407493102851783,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_T_gc": {
+   "value": null,
+   "ind": 1.2243205949605274,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_T_gt": {
+   "value": null,
+   "ind": 6.174090504068408,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_T_Om_t": {
+   "value": null,
+   "ind": 15.977686334601675,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_E_cc": {
+   "value": null,
+   "ind": 762.9554325122798,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_E_gc": {
+   "value": null,
+   "ind": 41.69885689468741,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_E_gg": {
+   "value": null,
+   "ind": 506.0627810174083,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_E_gt": {
+   "value": null,
+   "ind": 163.70572188524105,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_E_tt": {
+   "value": null,
+   "ind": 18.028888398351192,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_E_ct": {
+   "value": null,
+   "ind": 23.029748451351328,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_S_Jt": {
+   "value": null,
+   "ind": 37.33318960874372,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_S_Om_t": {
+   "value": null,
+   "ind": 428.699724139774,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_S_tt": {
+   "value": null,
+   "ind": 335.88131298248567,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_S_gg": {
+   "value": null,
+   "ind": 2751.691732584147,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_S_gc": {
+   "value": null,
+   "ind": 358.1137740259542,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_S_gt": {
+   "value": null,
+   "ind": 1805.9214724400094,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "lip_S_Om_g": {
+   "value": null,
+   "ind": 89.52279835537263,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "z2x_g": {
+   "value": null,
+   "ind": 190.52794319864554,
+   "status": "INDICATIVE",
+   "kind": "DERIVED",
+   "source": "78 a4b_ttail.py (formula PROVED unless noted in 78 \u00a70; float at G=12, K_E=290; depends on placeholders kappa_PB, c_nn, lam_tcB, loss_b)"
+  },
+  "theta_g": {
+   "value": null,
+   "ind": 1.0,
+   "status": "INDICATIVE",
+   "kind": "SCALING",
+   "source": "78: scanned by a4b_assemble.py (the stock assembler scans theta_T, sigma_b only)"
+  },
+  "theta_l": {
+   "value": null,
+   "ind": 1.0,
+   "status": "INDICATIVE",
+   "kind": "SCALING",
+   "source": "78: scanned by a4b_assemble.py (the stock assembler scans theta_T, sigma_b only)"
+  },
+  "theta_e": {
+   "value": null,
+   "ind": 1.0,
+   "status": "INDICATIVE",
+   "kind": "SCALING",
+   "source": "78: scanned by a4b_assemble.py (the stock assembler scans theta_T, sigma_b only)"
+  }
+ },
+ "z0_entries": [
+  {
+   "row": "c",
+   "col": "c",
+   "name": "D-block core defect x Schur amplification (78 \u00a74.3)",
+   "expr": "(Ep_X + eps_round)*(1 + d*(kappa_ct*gT*beta + kappa_ct*gT*lY*ell_gcX + kappa_QB*ell_cg*Gh*mh_gt*beta + kappa_QB*ell_cg*Gh*ell_gcX))",
+   "source": "78"
+  },
+  {
+   "row": "c",
+   "col": "t",
+   "name": "c<-t (exact Schur: 0)",
+   "expr": "0",
+   "source": "78"
+  },
+  {
+   "row": "c",
+   "col": "g",
+   "name": "c<-g (exact Schur: 0)",
+   "expr": "0",
+   "source": "78"
+  },
+  {
+   "row": "c",
+   "col": "e",
+   "name": "c<-e_ext (64 z_ce)",
+   "expr": "z_ce/theta_e",
+   "source": "78"
+  },
+  {
+   "row": "c",
+   "col": "l",
+   "name": "c<-l (lift via (A_D)_cg L_gl; 78 \u00a75)",
+   "expr": "d*(kappa_ct*gT*lY + kappa_QB*ell_cg*Gh)*G_l/theta_l",
+   "source": "78"
+  },
+  {
+   "row": "t",
+   "col": "c",
+   "name": "t<-c = theta_T eps d g_T (beta + lY ell_gcX) (78 \u00a74.3)",
+   "expr": "theta_T*(Ep_X + eps_round)*d*gT*(beta + lY*ell_gcX)",
+   "source": "78"
+  },
+  {
+   "row": "t",
+   "col": "t",
+   "name": "t<-t (exact Schur: 0)",
+   "expr": "0",
+   "source": "78"
+  },
+  {
+   "row": "t",
+   "col": "g",
+   "name": "t<-g (exact Schur: 0)",
+   "expr": "0",
+   "source": "78"
+  },
+  {
+   "row": "t",
+   "col": "l",
+   "name": "t<-l (78 \u00a75)",
+   "expr": "theta_T*gT*lY*d*G_l/theta_l",
+   "source": "78"
+  },
+  {
+   "row": "g",
+   "col": "c",
+   "name": "g<-c = theta_g eps d Gam^_E (m^_gt beta + ell_gcX) (78 \u00a74.3)",
+   "expr": "theta_g*(Ep_X + eps_round)*d*Gh*(mh_gt*beta + ell_gcX)",
+   "source": "78"
+  },
+  {
+   "row": "g",
+   "col": "t",
+   "name": "g<-t (exact Schur: 0)",
+   "expr": "0",
+   "source": "78"
+  },
+  {
+   "row": "g",
+   "col": "g",
+   "name": "g<-g (exact Schur: 0)",
+   "expr": "0",
+   "source": "78"
+  },
+  {
+   "row": "g",
+   "col": "e",
+   "name": "g<-e_ext and g<-P~ (PROVED 0; 78 \u00a75.1)",
+   "expr": "0",
+   "source": "78"
+  },
+  {
+   "row": "g",
+   "col": "l",
+   "name": "g<-l lift -> E-hat rows (78 \u00a75.2)",
+   "expr": "theta_g*Gh*d*G_l/theta_l",
+   "source": "78"
+  },
+  {
+   "row": "e",
+   "col": "c",
+   "name": "e<-c (64: c_Gamma Xi + z_ec)",
+   "expr": "theta_e*(cGXi + z_ec)",
+   "source": "78"
+  },
+  {
+   "row": "e",
+   "col": "t",
+   "name": "e<-t = C_TA^R (66 Lemma 3prime, Lambda = 6.025, screened)",
+   "expr": "theta_e*C_TA/theta_T",
+   "source": "78"
+  },
+  {
+   "row": "e",
+   "col": "g",
+   "name": "e<-g = E_x (Lemma 3prime for E-hat; 78 \u00a76)",
+   "expr": "theta_e*E_x/theta_g",
+   "source": "78"
+  },
+  {
+   "row": "e",
+   "col": "e",
+   "name": "exterior defect",
+   "expr": "eps_ext",
+   "source": "78"
+  },
+  {
+   "row": "l",
+   "col": "g",
+   "name": "l<-g (lift rows <- E-hat)",
+   "expr": "theta_l*L_lg/theta_g",
+   "source": "78"
+  },
+  {
+   "row": "l",
+   "col": "l",
+   "name": "lift defect (66)",
+   "expr": "eps_l",
+   "source": "78"
+  }
+ ],
+ "lip_rows": [
+  {
+   "yrow": "S",
+   "name": "Y_S (core, Lemma-3prime T-row rows)",
+   "expr": "max(1, 1/theta_e**2)*(L0 + L1/sigma_b) + lip_S_Jt/theta_T + lip_S_Om_t/theta_T + lip_S_tt/theta_T**2 + lip_S_gg/theta_g**2 + lip_S_gc/theta_g + lip_S_gt/(theta_g*theta_T) + lip_S_Om_g/theta_g",
+   "source": "78 \u00a77"
+  },
+  {
+   "yrow": "T",
+   "name": "Y_T + Y_E (folded)",
+   "expr": "(2*I_W*C_grad + 2*(1/Lam_P + C_grad/Lam_P**2)/sqrt(2)/theta_T + 2*sqrt(2*K_T)*0.5642*c_E/(Lam_P**2*theta_T**2) + lip_T_Om_t/theta_T + lip_T_gg/theta_g**2 + lip_T_gc/theta_g + lip_T_gt/(theta_g*theta_T)) + (lip_E_cc + lip_E_gc/theta_g + lip_E_gg/theta_g**2 + lip_E_gt/(theta_g*theta_T) + lip_E_tt/theta_T**2 + lip_E_ct/theta_T)",
+   "source": "78 \u00a77"
+  },
+  {
+   "yrow": "T",
+   "name": "Omega x E non-product terms (folded, max of rows t, g; conservative)",
+   "expr": "max(2*gT*(1 + lam_tcB_)*lt_g*Xi_Om/Omega*theta_T/theta_g, z2x_g)/max(theta_T*gT*d, theta_T*gT*lY*d, theta_g*Gh*mh_gt*d, theta_g*Gh*d)",
+   "source": "78 \u00a77.3"
+  },
+  {
+   "yrow": "S",
+   "name": "Omega x E non-product term, row S",
+   "expr": "(2*(kappa_ct*gT*(1 + lam_tcB_)*lt_g + kappa_QB*ell_cg)*Xi_Om/Omega/theta_g)/(max(A_core, theta_e*A_ext, theta_l*C_hmK) + d*(kappa_ct*gT*lam_tc + kappa_ct*gT*lY*lam_gc + kappa_QB*ell_cg*Gh*mh_gt*lam_tc + kappa_QB*ell_cg*Gh*lam_gc))",
+   "source": "78 \u00a77.3"
+  }
+ ],
+ "A_blocks": {
+  "SS": "max(A_core, theta_e*A_ext, theta_l*C_hmK) + d*(kappa_ct*gT*lam_tc + kappa_ct*gT*lY*lam_gc + kappa_QB*ell_cg*Gh*mh_gt*lam_tc + kappa_QB*ell_cg*Gh*lam_gc)",
+  "ST": "max(d*(kappa_ct*gT + kappa_QB*ell_cg*Gh*mh_gt), d*(kappa_ct*gT*lY + kappa_QB*ell_cg*Gh))",
+  "TS": "max(theta_T*d*gT*(lam_tc + lY*lam_gc), theta_g*d*Gh*(mh_gt*lam_tc + lam_gc))",
+  "TT": "max(theta_T*gT*d, theta_T*gT*lY*d, theta_g*Gh*mh_gt*d, theta_g*Gh*d)"
+ },
+ "A_blocks3": {
+  "SS": "max(A_core, theta_e*A_ext, theta_l*C_hmK) + d*(kappa_ct*gT*lam_tc + kappa_ct*gT*lY*lam_gc + kappa_QB*ell_cg*Gh*mh_gt*lam_tc + kappa_QB*ell_cg*Gh*lam_gc)",
+  "ST": "d*(kappa_ct*gT + kappa_QB*ell_cg*Gh*mh_gt)",
+  "SE": "d*(kappa_ct*gT*lY + kappa_QB*ell_cg*Gh)",
+  "TS": "theta_T*d*gT*(lam_tc + lY*lam_gc)",
+  "TT": "theta_T*gT*d",
+  "TE": "theta_T*gT*lY*d",
+  "GS": "theta_g*d*Gh*(mh_gt*lam_tc + lam_gc)",
+  "GT": "theta_g*Gh*mh_gt*d",
+  "GE": "theta_g*Gh*d"
+ },
+ "lip_rows3": {
+  "S": "max(1, 1/theta_e**2)*(L0 + L1/sigma_b) + lip_S_Jt/theta_T + lip_S_Om_t/theta_T + lip_S_tt/theta_T**2 + lip_S_gg/theta_g**2 + lip_S_gc/theta_g + lip_S_gt/(theta_g*theta_T) + lip_S_Om_g/theta_g",
+  "T": "2*I_W*C_grad + 2*(1/Lam_P + C_grad/Lam_P**2)/sqrt(2)/theta_T + 2*sqrt(2*K_T)*0.5642*c_E/(Lam_P**2*theta_T**2) + lip_T_Om_t/theta_T + lip_T_gg/theta_g**2 + lip_T_gc/theta_g + lip_T_gt/(theta_g*theta_T)",
+  "E": "lip_E_cc + lip_E_gc/theta_g + lip_E_gg/theta_g**2 + lip_E_gt/(theta_g*theta_T) + lip_E_tt/theta_T**2 + lip_E_ct/theta_T"
+ },
+ "z2_extra": {
+  "S": "2*(kappa_ct*gT*(1 + lam_tcB_)*lt_g + kappa_QB*ell_cg)*Xi_Om/Omega/theta_g",
+  "T": "2*gT*(1 + lam_tcB_)*lt_g*Xi_Om/Omega*theta_T/theta_g",
+  "G": "z2x_g"
+ },
+ "Y0_direct": false,
+ "scan": {
+  "theta_T": [
+   0.1,
+   0.1333521432163324,
+   0.1778279410038923,
+   0.23713737056616552,
+   0.31622776601683794,
+   0.4216965034285822,
+   0.5623413251903491,
+   0.7498942093324559,
+   1.0,
+   1.333521432163324,
+   1.7782794100389228,
+   2.371373705661655,
+   3.1622776601683795,
+   4.216965034285822,
+   5.623413251903491,
+   7.498942093324558,
+   10.0,
+   13.33521432163324,
+   17.78279410038923,
+   23.71373705661655,
+   31.622776601683793,
+   42.169650342858226,
+   56.23413251903491,
+   74.98942093324558,
+   100.0,
+   133.3521432163324,
+   177.82794100389228,
+   237.13737056616552,
+   316.22776601683796,
+   421.6965034285823,
+   562.341325190349,
+   749.8942093324558,
+   1000.0
+  ],
+  "sigma_b": [
+   0.1,
+   0.1778279410038923,
+   0.31622776601683794,
+   0.5623413251903491,
+   1.0,
+   1.7782794100389228,
+   3.1622776601683795,
+   5.623413251903491,
+   10.0,
+   17.78279410038923,
+   31.622776601683793,
+   56.23413251903491,
+   100.0
+  ]
+ }
+}

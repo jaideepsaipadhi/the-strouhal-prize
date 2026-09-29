@@ -1,0 +1,13 @@
+REALNESS max|Im J(lam_e=0)| = 0.000e+00  PASS
+
+=== C_D vs R_n, Re=50 (log grid; wall spacing lam*dxi held ~0.3) ===
+   R_n=   8.0 Nr=  87 lam*dxi=0.302  C_D = 1.463357  |res|=3.2e-12
+   R_n=  32.0 Nr= 145 lam*dxi=0.301  C_D = 1.364340  |res|=1.2e-11
+   R_n= 128.0 Nr= 203 lam*dxi=0.300  C_D = 1.359717  |res|=5.0e-11
+   R_n= 330.0 Nr= 242 lam*dxi=0.301  C_D = 1.403777  |res|=1.9e-10
+
+=== sigma(Re=46) vs R_n, L = 109.7 ===
+   R_n=   8.0 FAILED AttributeError("module 'steadyom' has no attribute 'dr_'")
+   R_n=  32.0 FAILED AttributeError("module 'steadyom' has no attribute 'dr_'")
+   R_n= 128.0 FAILED AttributeError("module 'steadyom' has no attribute 'dr_'")
+   R_n= 330.0 FAILED AttributeError("module 'steadyom' has no attribute 'dr_'")

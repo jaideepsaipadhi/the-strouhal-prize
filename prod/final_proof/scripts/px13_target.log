@@ -1,0 +1,24 @@
+[A] tail handled only by its Stokes-diagonal inverse + transport as Z:  q(k) = sup_{lam>=Lam^2} (C_U sqrt(lam)+G)/|ik Om+nu lam|, Neumann needs q(1+lam_tr) < 1, lam_tr ~ 0.92
+   Lam_T= 6.025: k=0:20.18 k=25:3.05 k=100:1.30 k=200:0.87 k=290:0.71 k=400:0.60 | first k with q(1+0.92)<1: 513
+   Lam_T= 8.240: k=0:12.65 k=25:3.05 k=100:1.30 k=200:0.87 k=290:0.71 k=400:0.60 | first k with q(1+0.92)<1: 513
+   Lam_T=30.000: k=0:2.33 k=25:2.18 k=100:1.30 k=200:0.87 k=290:0.71 k=400:0.60 | first k with q(1+0.92)<1: 513
+   Lam_T needed at k=0 for q(1.92)<1: 116
+
+[B] target F* = (1-Z0-Z1)^2 / (2 L ||A||^2),  L = max(L_c, L_ext, L_O),  ||A|| = max(||C||, theta_X ||X|| / theta)
+   ||C||=   3000 (A_core placeholder); Z=0.35: F*=5.17e-11  (A2 variant, x(1+||E||)^-2 at ||E||=1: 1.29e-11); exterior not binding iff theta >= 0.0161
+   ||C||=   3000 (A_core placeholder); Z=0.5: F*=3.06e-11  (A2 variant, x(1+||E||)^-2 at ||E||=1: 7.65e-12); exterior not binding iff theta >= 0.0161
+   ||C||=   3000 (A_core placeholder); Z=0.7: F*=1.10e-11  (A2 variant, x(1+||E||)^-2 at ||E||=1: 2.75e-12); exterior not binding iff theta >= 0.0161
+      ||C|| allowed for F*=1e-12 at Z=0.5: 1.66e+04
+   ||C||=   6630 (x 1/sin (T* doc80 angle)); Z=0.35: F*=1.06e-11  (A2 variant, x(1+||E||)^-2 at ||E||=1: 2.65e-12); exterior not binding iff theta >= 0.00329
+   ||C||=   6630 (x 1/sin (T* doc80 angle)); Z=0.5: F*=6.26e-12  (A2 variant, x(1+||E||)^-2 at ||E||=1: 1.57e-12); exterior not binding iff theta >= 0.00329
+   ||C||=   6630 (x 1/sin (T* doc80 angle)); Z=0.7: F*=2.25e-12  (A2 variant, x(1+||E||)^-2 at ||E||=1: 5.64e-13); exterior not binding iff theta >= 0.00329
+      ||C|| allowed for F*=1e-12 at Z=0.5: 1.66e+04
+   ||C||=  10000 (pessimistic); Z=0.35: F*=4.65e-12  (A2 variant, x(1+||E||)^-2 at ||E||=1: 1.16e-12); exterior not binding iff theta >= 0.00145
+   ||C||=  10000 (pessimistic); Z=0.5: F*=2.75e-12  (A2 variant, x(1+||E||)^-2 at ||E||=1: 6.88e-13); exterior not binding iff theta >= 0.00145
+   ||C||=  10000 (pessimistic); Z=0.7: F*=9.91e-13  (A2 variant, x(1+||E||)^-2 at ||E||=1: 2.48e-13); exterior not binding iff theta >= 0.00145
+      ||C|| allowed for F*=1e-12 at Z=0.5: 1.66e+04
+   L_O ~ M_chi^2 c_Ag/theta_X = 53.0 c_Ag/0.0157 = 3.38e+03 c_Ag at theta=0.02 (vs L_c=454): binding iff c_Ag > 0.134
+   L_O ~ M_chi^2 c_Ag/theta_X = 53.0 c_Ag/0.0785 = 675 c_Ag at theta=0.1 (vs L_c=454): binding iff c_Ag > 0.672
+   L_O ~ M_chi^2 c_Ag/theta_X = 53.0 c_Ag/0.785 = 67.5 c_Ag at theta=1.0 (vs L_c=454): binding iff c_Ag > 6.72
+
+   102 comparison: F*=2.2e-15 = (1-0.552)^2/(2*5.54e4*(2.86e4)^2 /... ) ; removed factors: theta_e^-2 = 119, (theta_l C_hmK/A_core)^2 = 91

@@ -1,0 +1,22 @@
+proxy: sup|omega|/2=3.555; 
+proxy: |div| max 1.03e-02 (FD)  sup u=1.193 sup gam=3.555 sup sigma=3.547  wall tau max=7.517
+sups used: Cbar=1.193 Gbar=7.103 Gs_bar=3.547 ; global c* = Gbar + Cbar sqrt(Gs/nu) = 19.91 (k=47)
+localized: L_k(Ubar) coercive-by-energy for k >= 21 (kOm = 8.82)
+  k= 10  loc rho0=inf rho1=inf | glob rho0=inf rho1=inf | 1/(kOm)=0.2381
+  k= 20  loc rho0=inf rho1=inf | glob rho0=inf rho1=inf | 1/(kOm)=0.1190
+  k= 30  loc rho0=0.4583 rho1=4.735 | glob rho0=inf rho1=inf | 1/(kOm)=0.0794
+  k= 40  loc rho0=0.2179 rho1=2.765 | glob rho0=inf rho1=inf | 1/(kOm)=0.0595
+  k= 60  loc rho0=0.1053 rho1=1.740 | glob rho0=0.3535 rho1=5.089 | 1/(kOm)=0.0397
+  k= 80  loc rho0=0.0666 rho1=1.367 | glob rho0=0.1231 rho1=2.397 | 1/(kOm)=0.0298
+  k=120  loc rho0=0.0366 rho1=1.007 | glob rho0=0.0492 rho1=1.370 | 1/(kOm)=0.0198
+  k=200  loc rho0=0.0183 rho1=0.714 | glob rho0=0.0210 rho1=0.856 | 1/(kOm)=0.0119
+K_E table [loc = Lemma 3L (localized), glob = Lemma 3 (global sups of the same proxy)]:
+  Ct=0.25 Gt=1.0 :  q=1/2: loc 76 glob 108   q=3/4: loc 54 glob 85
+  Ct=0.25 Gt=2.0 :  q=1/2: loc 87 glob 118   q=3/4: loc 62 glob 91
+  Ct=0.40 Gt=1.5 :  q=1/2: loc 121 glob 158   q=3/4: loc 80 glob 112
+  Ct=0.40 Gt=2.0 :  q=1/2: loc 127 glob 163   q=3/4: loc 83 glob 116
+  Ct=0.50 Gt=2.0 :  q=1/2: loc 159 glob 200   q=3/4: loc 100 glob 135
+  Ct=0.50 Gt=3.0 :  q=1/2: loc 169 glob 209   q=3/4: loc 108 glob 141
+  design Ct=0.25 Gt=2.0 K_E=87: theta=0.496  z_E=rho0/(1-theta)=0.1162  y_E=2.538  |wAv| per |wf| beta/(1-theta)=327.7
+  design Ct=0.50 Gt=2.0 K_E=159: theta=0.499  z_E=rho0/(1-theta)=0.0495  y_E=1.656  |wAv| per |wf| beta/(1-theta)=248.0
+diagnostic k=60 eps=.85 s*=0.724: sup attained at r=1.716 theta=93.8 deg (sigma=0.12 gam=0.12 u=1.19); far-field term s^2 Uff^2/(4 eps nu)=5.02

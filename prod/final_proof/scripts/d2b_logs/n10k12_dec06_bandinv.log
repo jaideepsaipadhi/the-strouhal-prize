@@ -1,0 +1,7 @@
+N10 K12 state=syn r1=0.044 dec=0.60  Nn=3017  build 8s
+  exact ||J^-1||_X = 1.5570e+06   (dense inv 14.6s)
+[ideal] B= 2  Z0=||I-Y_B J||_X=3.319e+05
+[ideal] B= 4  Z0=||I-Y_B J||_X=1.425e+05
+[ideal] B= 6  Z0=||I-Y_B J||_X=5.434e+04
+[ideal] B= 8  Z0=||I-Y_B J||_X=1.545e+04
+[ideal] B=10  Z0=||I-Y_B J||_X=1.259e+03

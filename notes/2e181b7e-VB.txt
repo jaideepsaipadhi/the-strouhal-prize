@@ -1,0 +1,407 @@
+ VB: does van Baalen (JMFM 9, 2007) dissolve the drag wall in the
+                         wake zone?
+        A hostile verification of arXiv:math-ph/0411015 against the corpus base flow
+
+
+
+
+                                                  Abstract
+         WS reported, from summaries, that G. van Baalen proves existence, local uniqueness and asymp-
+     totics of stationary (and time-periodic) 2D Navier–Stokes flow on the half-plane x ≥ x0 “without
+     restrictions on the size of the drag”, with all smallness coming from ⟨x0 ⟩−κ1 . What this note
+     confirms (fetch-tool quotations, §1): the drag sentence, Theorem 1.4’s “if x0 is sufficiently large”,
+     Theorem 3.8’s bound C⟨x0 ⟩−κ1 ∥(v, ω)∥2 , Prop. 1.5, the norm of Def. 1.1 and the fact that the paper
+     sets Re = 1 by scaling, so that “the scale of the Reynolds number then translates to the scale of
+     ub ”. What it does not confirm. Section 4 (the contraction, where x0 is chosen) and Sections 5–8
+     (including the proof of Prop. 1.5) could not be obtained: the only fetchable copy stops at page 18.
+     The value of κ1 , the explicit data norm ∥(ν, µ, w)∥x0 and the order of quantifiers between ρ and x0
+     are therefore unverified. Main finding. The drag is not assumed small; it is converted into the
+     size ρ of the solution in a scale-invariant norm, and ρ does not decay as x0 grows. In paper units
+     the drag enters as a1 = λD. measured: ρ ≳ 66 (the analytic leading-order limit for one admissible
+     parameter set), and ≈ 80–90 on the clean window at x0 = 100. The contraction therefore needs
+     x0 ≳ (4Cρ)1/κ in paper units, i.e. xours
+                                           0    ≳ (4C c∗ λD)1/κ /λ with c∗ ≈ 2.0 (derived in §2, assuming
+     the standard contraction form). Here C and κ are unknown. The range runs from 3 × 103 (at
+     κ = 1/2, C = 1) to beyond 1025 (at κ ≈ 0.16, the largest slack (1.16) allows, with C = 100).
+     Verdict. (a) no drag smallness: yes at the level of the statement; the mechanism is conditional
+     on the unread Section 4. (b) our flow in the class at finite x0 : conditional. Prop. 1.5 needs
+     an exact physically reasonable solution, which is SD-attainment-open, and x0 is not explicit. (c)
+     usable by the construction: conditional, and in a function space foreign to the corpus. The wall
+     is dissolved qualitatively in zone 2. It is not dissolved quantitatively: it reappears as a non-small
+     ρ ∝ Re Cd raised to the power 1/κ.
+
+
+Contents
+1 Provenance: what was obtained, and how                                                                     1
+
+2 The theorem, reconstructed (task 1)                                                                        3
+
+3 Where smallness enters (task 2)                                                                            4
+
+4 The linear wake estimate, re-derived (task 3)                                                              4
+
+5 Constants and an explicit x0 (task 4)                                                                      5
+
+6 Does our flow live in his class? (task 5)                                                                  5
+
+7 Verdict (task 6)                                                                                           6
+
+
+
+
+                                                      1
+1      Provenance: what was obtained, and how
+Method. Only the tool WebFetch was used, with no curl, wget or python bypass. It returns the
+answer of a summarising model to a prompt. Items marked VERBATIM(tool) were returned inside
+quotation marks in answer to a prompt demanding verbatim reproduction. They are the closest thing
+to verbatim this session can obtain, but they could not be checked character by character against the
+PDF, and the extraction garbles some formulas. Items marked SUMMARY were paraphrased by
+the tool.
+    URLs. arxiv.org/abs/math-ph/0411015 returned the abstract (first sentence verbatim). arxiv.org/pdf/math
+returned the abstract only. web3.arxiv.org/pdf/math-ph/0411015 returned the text up to p. 18,
+ending mid-proof of Lemma 3.9. ar5iv.labs.arxiv.org/html/... and export.arxiv.org/pdf/...
+were refused by the fetch tool’s provenance filter, so they are not evidence. Sections 4–8 and Ap-
+pendix A were not obtained.
+
+    Item                       Level            Content
+    Abstract, first sentence   VERBATIM(tool)
+                                          “We consider the time-dependent Navier-Stokes
+                                          equations in a half-space with boundary data on
+                                          the line (x, y) = (x0 , y) assumed to be time-periodic
+                                          (or stationary) with a fixed asymptotic velocity
+                                          u∞ = (1, 0) at infinity.”
+                                                             1
+    Eq. (1.1), (1.2)                      ∂t u + u · ∇u = Re
+                               VERBATIM(tool)                   ∆u − ∇p, ∇ · u = 0; (1.1) on
+                                          Ω+ = [x0 , ∞) × R with u|x=x0 = ub ; (1.2) exterior
+                                          with u|∂Ω = 0; u → u∞ .
+    Scaling                    VERBATIM(tool)
+                                          “with appropriate scalings, we can set without loss
+                                          of generality |u∞ | = u∞ = 1 and Re = 1. The scale
+                                          of the Reynolds number then translates to the scale
+                                          of ub .”
+    Drag sentence              VERBATIM(tool)
+                                          “In particular, the asymptotic description holds for
+                                          ‘Physically Reasonable’ stationary solutions in ex-
+                                          terior domains, without restrictions on the size of
+                                          the drag acting on the obstacle.”
+    Brutal                     VERBATIM(tool)
+                                          “Getting rid of the obstacle by considering the flow
+                                          only in the downstream region is a brutal simplifi-
+                                          cation.”
+    Def. 1.1 norm                         ∥(v, ω)∥ = supx≥x0 ∥(v, ω)∥x with ∥(v, ω)∥x =
+                               VERBATIM(tool)
+                                          ∥u∥x,∞, 1 + ∥u∥x,q, 1 − 1 + ∥∂y u∥x,r,1− 1 −η +
+                                                        2               2   q                    2r
+                                                ∥v∥x,∞,1−φ + ∥v∥x,p,1−φ− 1 + ∥∂y v∥x,r, 3 − 1 −ξ +
+                                                                                p            2    2r
+                                          ∥ω∥x,2, 3 + ∥|y|β ω∥x,2, 3 − β + ∥∂y ω∥x,∞, 3 + ∥∂y ω∥x,1,1 ;
+                                                   4
+                                                              P 4 2                     2      √
+                                          ∥f ∥x,p,σ = ⟨x⟩σ n ∥fn (x, ·)∥Lp , ⟨x⟩ = 1 + x2 ;
+                                          u = u∞ + (u, v).
+                                           13                 1           1                         1
+    (1.16)                                 7 ≤ β ≤ 3, 1 − p < φ < 2 , 1 < p ≤ q, r > 2, 2 ≥
+                               VERBATIM(tool)
+                                          ξ ≥ η ≥ 0, ξ ≥ φ, 41 − φ2 − η > 0, 12 − (1 + 2r      1
+                                                                                                 )φ > 0,
+                                           1                                     φ   1            φ
+                                           2 + ξ − η − 2φ >  0, ⟨τ ⟩/τ   ≤  ⟨x0 ⟩  , 2 + η − ξ −  r > 0.
+    Def. 1.2 (Cu )                        “A solution (v, ω) . . . is in the class Cu if ∥(v, ω)∥ ≤
+                               VERBATIM(tool),
+                               partial    ρ for some finite constant ρ and” (parameters in
+                                          (1.16)).
+
+
+
+                                                  2
+Def. 1.3 (Ci )                       “We say that ν and w are in the class Ci if
+                          VERBATIM(tool)
+                                     M (P0 w) = 0 and ∥(ν, µ, w)∥Rx0 ≤ ρ for parameters
+                                     satisfying (1.16).” M (f ) = R f dy; P0 is the time-
+                                     mean.
+Data norm ∥(ν, µ, w)∥x0   not    ob- “not displayed”; defined through Lemmas 3.1–3.6
+                          tained     (SUMMARY).
+Thm 1.4                   VERBATIM(tool)
+                                     “If x0 is sufficiently large, then the two following
+                                     statements are equivalent: (1) There exist a unique
+                                     solution to (1.1) in Cu with parameters satisfying
+                                     (1.16). (2) ν and w are in the class Ci with param-
+                                     eters satisfying (1.16).”
+Prop. 1.5                 VERBATIM(tool)
+                                     “For any stationary solution of (1.2) ‘Physically
+                                     Reasonable’ (PR) in the sense of Finn and Smith
+                                     (see e.g. [6,7,8]), the fields u, v and ω satisfy
+                                     ∥(v, ω)∥ ≤ C with parameters satisfying (1.16) if x0
+                                     is sufficiently large. Furthermore ∥|y|1/2 v(x0 )∥4 +
+                                     ∥|y|1/2−(1+ε)φ . . . v(x0 )∥1 < ∞ for all ε > 0.” (gar-
+                                     bled term)
+System (1.11)                        ∂x ω = η, ∂x η = η − ∂y2 ω + inτ ω + q, ∂x u =
+                          VERBATIM(tool)
+                                     −∂
+                                     p y v, ∂x v = ∂y u + ω, q = u∂x ω + v∂y ω;Λ Λx0 =
+                                         1 + 4(k 2 + inτ ), Λ± = (1 ± Λ0 )/2, K1 = e − .
+(1.12)–(1.14)                        ω(x) = K1 (x − x0 )w + F1,ω + F2,ω and analogous
+                          VERBATIM(tool)
+                                     u, v with K0 (Poisson)      terms in ν, µRand L1 S − L2 R
+                                                       Rx                        ∞
+                                     terms; F1 = x0 (forward), F2 = x (backward),
+                                     quadratic in (P, Q) = (uω, vω).
+Thm 3.8                   VERBATIM(tool)
+                                     “Assume that P and Q satisfy the bounds (1.17),
+                                     and that the parameters satisfy (1.16), then
+                                     there exist constants C and κ1 > 0 such that
+                                     ∥(F1,u , F1,v , F1,ω )∥ ≤ C⟨x0 ⟩−κ1 ∥(v, ω)∥2 .”
+F2 bound, κ2              SUMMARY    ∥(F2 )∥ ≤ C⟨x0 ⟩−κ2 ∥(v, ω)∥2 (“Theorem 3.10”, not
+                                     reached verbatim).
+Lemma 3.1                            “Let f = K1 (x − x0 )w(x0 ). Assume that the pa-
+                          VERBATIM(tool)
+                                     rameters satisfy (1.16), then there exist a constant
+                                     C such that ∥(0, 0, f )∥ ≤ C∥(0, 0, w)∥x0 .”
+Cor. 1.7                  VERBATIM(tool)
+                                     ωa = 2x  a1
+                                                 f1 ( √yx ), ua = √ a1
+                                                                       f ( √yx ) + x1 [a2 g0 ( xy ) −
+                                                                     x 0
+                                            a3 g1 ( xy )], va = 2x
+                                                                 a1
+                                                                    f1 + x1 [a2 g1 + a3 g0 ], fm =
+                                                      2    √
+                                            z m e−z /4 / 4π, gm = π1 z m /(1 + z 2 ); remainders
+                                            O(x−9/8+φ0 ), O(x−3/2+φ0 ).
+F = (2a2 , −2a3 )         SUMMARY           “a2 resp. a3 are linearly related to the drag resp. lift”
+                                            is VERBATIM(tool); the formula is SUMMARY.
+κ1 value                  not        ob-    Not stated in Thm 3.8; its source, §3.4, was only
+                          tained            partly reached.
+Section 4 (contraction,   not        ob-    The fetch stops at p. 18.
+choice of x0 )            tained
+Sections 5–8, App. A      not        ob-    Includes the proof of Prop. 1.5 (§8).
+                          tained
+
+
+
+
+                                              3
+    “small” / “smallness”        SUMMARY         The tool reported no occurrences in the reachable
+                                                 pages. That is a search of a partial text, not a proof
+                                                 of absence.
+
+
+2     The theorem, reconstructed (task 1)
+Shows (VERBATIM(tool)). Thm 1.4 is an equivalence for x0 sufficiently large. There is a unique
+solution of the half-plane problem in Cu if and only if the data (ν, w) on x = x0 lie in Ci , i.e. they
+have finite data norm ≤ ρ and satisfy the centre-stable condition M (P0 w) = 0. It is therefore both an
+existence result for given data (direction 2 ⇒ 1) and a characterisation (direction 1 ⇒ 2). Prop. 1.5
+adds that a physically reasonable exterior solution, restricted to x ≥ x0 , has finite norm for x0 large.
+So the exterior solution is an element of Cu , provided such a solution exists.
+    Norm. This is Def. 1.1 above. Every weight is ⟨x⟩σ with the absolute x, not x − x0 . The wake
+scale enters through the exponents: ⟨x⟩1/2 ∥u∥∞ and ⟨x⟩3/4 ∥ω∥2 are exactly invariant under the heat
+             √
+scaling y ∼ x. The outer scale y ∼ x enters through the gm (y/x) terms, which the weighted Lp
+norms of u, v with p < ∞ see.
+    “No restriction on the size of the drag” means (Infer, from Def. 1.1 and Cor. 1.7): the
+drag sets a1 (the wake flux deficit) and a2 . Each exactly-scaling term of the norm tends to a nonzero
+constant times a1 (Table 2). So ρ is bounded below by a multiple of the drag, for every x0 . The
+theorem allows any finite ρ at the price of x0 = x0 (ρ).
+    Order of quantifiers (unverified). Thm 1.4 says only “if x0 is sufficiently large”. The standard
+contraction from the two displayed bounds is as follows. Let the linear part be ≤ CL ρ and the nonlinear
+part ≤ CN ⟨x0 ⟩−κ ∥ · ∥2 with κ = min(κ1 , κ2 ). On the ball of radius R = 2CL ρ, self-mapping and
+Lipschitz constant < 1 both reduce to
+
+                     4CL CN ρ ⟨x0 ⟩−κ < 1 ⇐⇒ x0 > (4CL CN ρ)1/κ       (paper units).                  (1)
+
+The fetch tool’s summary also mentions “a ball of radius 2Cρ” (SUMMARY). So x0 depends on ρ,
+hence on the data and on the drag. This is Inference consistent with every quoted item, but Section 4
+was not read.
+
+
+3     Where smallness enters (task 2)
+1. ⟨x0 ⟩−κ1 , ⟨x0 ⟩−κ2 in the quadratic terms (Thm 3.8 VERBATIM(tool); κ2 SUMMARY). This is the
+   only small parameter visible in the reachable text.
+
+2. Data. No smallness of ρ is required: Def. 1.3 says ≤ ρ with ρ finite. Smallness is traded against
+   x0 through (1) (Inference).
+
+3. Reynolds number. It is not a free small parameter: it is scaled to 1, and “translates to the scale
+   of ub ”. The corpus has ν = 1/λ, radius 1, U = 1. Paper lengths are xp = λx and velocities are
+   unchanged. For the paper, then, Re= 47 (λ0 = 23.5) means (i) the cylinder has radius 23.5 and
+   (ii) the flux deficit is a1 = λD = 32.9 (with D = Cd = 1.401695, WK; ledger GAP-warmstart). Re
+   is hidden in ρ, and therefore in x0 .
+
+4. Lift. It enters only through a3 , with no restriction; here it is 0 by symmetry (Cl = 3.7 × 10−12 ,
+   WK).
+
+5. Drag relative to something. No such hypothesis appears in the reachable text.
+
+
+                                                   4
+6. Hidden conditions. (1.16) includes ⟨τ ⟩/τ ≤ ⟨x0 ⟩φ , which couples the time period to x0 (VER-
+   BATIM(tool)). The period is irrelevant for stationary data, but it matters for the periodic (prize)
+   problem: x0 ≥ (⟨τ ⟩/τ )1/φ . P, Q must satisfy (1.17), whose text was not obtained.
+
+7. Parameter slack. κ is not stated. Infer: exponents such as ⟨x0 ⟩−q1 +2(1+s1 −p1 )φ (VERBA-
+   TIM(tool) fragment from §3.4) are built from the strict margins of (1.16). The largest possible
+   minimum margin of the strict inequalities of (1.16) is 0.163 (LP over p, r, φ, ξ, η; vb meas.json,
+   attained at p → 1, r → ∞, φ = 0.173). This is not shown to bound κ1 . It indicates that κ is
+   plausibly O(0.1) or smaller rather than 1/2.
+
+
+4    The linear wake estimate, re-derived (task 3)
+Setting. Stationary, Re= 1. The linearised vorticity equation ωxx√+ ωyy − ωx = 0 becomes, after the
+Fourier transform in y, ω̂ ′′ − ω̂ ′ − k 2 ω̂ = 0, with roots Λ± = (1 ± 1 + 4k 2 )/2. These are the paper’s
+Λ± at τ = 0: the sign and the choice of the decaying root Λ− ≤ 0 agree. √
+                                                              2       k2
+   Claim A (proved, elementary). −Λ− (k) = 1+√2k1+4k2 ≥ 1+|k|            , since 1 + 4k 2 ≤ 1 + 2|k|. Hence
+                2
+|K1 (t, k)| ≤ e−k t/2 for |k| ≤ 1 and ≤ e−|k|t/2 for |k| ≥ 1. Low frequencies are a heat kernel at time
+t/2. (Numerical check: minimum margin −8 × 10−17 , i.e. roundoff.)             R
+     Claim B (proved modulo the displayed integral bound). If M (w) = w dy = 0, then |ŵ(k)| ≤
+|k| ∥|y|w∥1 , and by Plancherel
+                                                    Z                     √
+                                           2     1       2 2Λ− t       1 h π       −t 1   2    2
+                                                                                                  i
+      ∥K1 (t)w∥L2 ≤ c(t) ∥|y|w∥L1 ,    c(t) =          k e       dk ≤          + 2e   t + t2 + t3    .
+                                                2π                    2π 2t3/2
+
+So t3/4 c(t) ≤ 0.3756 for t ≥ 10 (exact value 0.2233, which is the heat-kernel constant ∥∂y Gt ∥2 t3/4 ).
+For x ≥ 2x0 we have t = x − x0 ≥ x/2, which gives
+
+                          ⟨x⟩3/4 ∥ω(x)∥2 ≤ 0.632 ∥|y|w∥1     (x ≥ 2x0 , x0 ≥ 10),
+
+and for x0 ≤ x ≤ 2x0 , ⟨x⟩3/4 ∥ω∥2 ≤ 23/4 ⟨x0 ⟩3/4 ∥w∥2 because |K1 | ≤ 1.
+    What this shows. (i) The exponent 3/4 in Def. 1.1 is exactly the heat decay of a mean-zero
+datum. Without M (w) = 0 the bound is ⟨x⟩3/4 · x−1/4 ∥w∥1 , which grows like x1/2 . The centre-
+stable condition M (P0 w) = 0 is therefore forced, and it is correct. (ii) The linear constant carries
+no smallness
+         R      and no drag: it is O(1) and explicit for this term. R(iii) The drag lives in the first
+moment yw, consistent with VW’s VW-drag-in-vorticity, where yω ≈ 1.75. Not re-derived:
+the velocity-recovery lemmas (3.3, 3.6: Lu , Lv , Poisson K0 terms), the ∂y and |y|β terms, and the time-
+periodic modes n ̸= 0. Artifact: vb linear.py/.json. The t = 105 quadrature value is inaccurate
+(the integrand is too narrow for quad); it is not used.
+
+
+5    Constants and an explicit x0 (task 4)
+With (1) and ρ ≥ c∗ a1 = c∗ λD (Table 2: c∗ = 65.72/32.94 = 1.995 for the parameter set below),
+                                                          1/κ
+                                          4 CL CN c∗ λD
+                              xours
+                               0      ≳                            (lift = 0).
+                                                 λ
+The undetermined factors are: CL (the sum of the constants of Lemmas 3.1–3.6; one piece is 0.632 in
+§4), CN (Thms 3.8, 3.10), and κ = min(κ1 , κ2 ). All are unobtained. So is the data-norm definition,
+which sets how ρdata relates to ρ. Note the dependence on Re: at fixed Cd , xours
+                                                                               0   ∝ λ1/κ−1 , which
+grows with Re when κ < 1.
+
+                                                    5
+            xours
+             0    at ρ = 65.7                                            CL CN = 1              10           100
+                                                          −1/2                     3              5
+            κ = 1/2 (scale-invariant ideal, sup |u| ∼ x          )        2.9 × 10        2.9 × 10     2.9 × 107
+            κ = 0.163 (max slack of (1.16), Infer)                       2.8 × 1013      3.6 × 1019   4.8 × 1025
+            κ = 0.05                                                     1.1 × 1047            1067         1087
+
+conditional on (1) and on unknown constants. This is a sizing table, not a bound.
+
+
+6    Does our flow live in his class? (task 5)
+The field is gap/q 280 160 200 47.npz (ReD = 47, λ0 =           p 23.5), loaded with nf tail.py’s con-
+ventions. It is sampled on vertical lines x = x0 , |y| <         1502 − x20 (outer cut r < 150: ledger
+H3-artefact retracted, FW-amplitude-escapes measured, NF-tail-artefact retracted, all
+checked in ledger.json), and converted to paper units. The parameters are β = 2, φ = 0.4, p =
+1.5, q = 2, r = 4, ξ = 0.4, η = 0.02, which satisfy (1.16) with minimum strict margin 0.02.
+                                           1                         3
+                          x0      xp0   ⟨x⟩ 2 |u|∞    |u|q    ⟨x⟩ 4 |ω|2        |ωy |1    |y|β ω (core)   core deficit   sup |u|   NL/L
+                          20     470        12.18     4.62               8.90   17.59             53.1          2.066     0.562    0.374
+                          40     940        11.09     3.36               8.50   17.79             41.8          1.708     0.362    0.227
+                          60    1410        10.61     2.85               8.28   17.59             38.6          1.566     0.282    0.170
+                         100    2350         9.98     2.34               7.92   17.65             38.9          1.405     0.206    0.113
+                         120    2820         9.65     2.16               7.72   17.30             44.6          1.324     0.182    0.101
+ x → ∞ (Cor. 1.7, a1 = λD)                     9.29   →0                 7.36   15.94             28.5    D = 1.402        →0       →0
+
+Table 2: measured (float64), vb meas.json. “NL/L” = ∥uωx + vωy ∥L2y /∥ωx ∥L2y , the size of the
+nonlinear
+       p term against the linear transport term. It is dimensionless and scale-free. The core is
+|y| < 4 4x/λ.
+
+
+Finding 1 (our field matches the class’s asymptotic profile; the norm does not shrink). Argument.
+(i) The wake-core flux deficit decreases towards D: 1.405 at x = 100 against D = 1.4017. The
+scale-invariant terms approach the Cor. 1.7 predictions from above, within 4–35% at x = 100–120
+(for example ⟨x⟩1/2 |u|∞ : 9.65 against 9.29). (ii) Every exactly-scaling term is flat in x0 . So ρ(x0 ) =
+supx≥x0 ∥ · ∥x tends to ρ∞ ≈ 66 and not to 0. At x0 = 100 the clean terms plus the core |y|β term
+sum to ≈ 86. (iii) The full-window |y|β ω term (392 at x0 = 100) is dominated by the off-wake grid
+floor (VW §3) amplified by |y|2 . It is cut-sensitive (the total is 113 at |y| < 40), so it is reported as a
+limitation. (iv) The physical small parameter NL/L falls like x−1/2 : 0.37 → 0.10 over x = 20 → 120.
+Conclusion. measured: the corpus flow is consistent with membership in Cu (finite norm, ρ ≈ 66–
+90 in paper units). The measurement cannot produce x0 , because (1) needs CL , CN , κ. At x = 100
+the wake is already weakly nonlinear (NL/L = 0.11). A scale-invariant contraction with κ = 1/2 and
+O(1) constants would therefore need x0 ∼ 103 –105 , a lower bound on what is required. The proof ’s κ
+is not 1/2 (the losses φ, η in Def. 1.1 exist precisely to make the estimates close).
+
+RI1. The smallest quantity the conclusion runs on is ρ∞ , needed above a nonzero floor for the claim
+“ρ does not shrink”. It rests on the analytic limit of the exactly-scaling terms of Def. 1.1 at a1 = λD.
+That is a lower-type statement: dropping non-negative terms only lowers it. It does not depend on
+the numerical field. The measured values sit above it, in the right direction. The one fragile input is
+that Def. 1.1 is as the tool reproduced it. If a weight differed (say ⟨x⟩1/2−ϵ ), ρ would decay and the
+picture would change. That is flagged as the main verbatim risk.
+
+
+                                                          6
+ 7    Verdict (task 6)
+ Definition. “The wall is dissolved in zone 2” means there is a proved theorem whose hypotheses
+ (a) contain no drag smallness, (b) are verified or verifiable for our flow at Re≈ 47–50 at some finite
+ x0 , and (c) deliver control of the downstream wake usable by the construction.
+
+(a) YES at the level of the statement; the mechanism is conditional. The drag sentence and
+    Thm 3.8 are VERBATIM(tool). No reachable hypothesis bounds D. The drag is absorbed into ρ,
+    and x0 = x0 (ρ) via (1). This depends on Section 4, which was not read. Caveat for the prize:
+    (1.16) ties x0 to the period through ⟨τ ⟩/τ ≤ ⟨x0 ⟩φ .
+(b) conditional. Prop. 1.5 requires an exact PR solution of the exterior problem. The corpus has
+    none: SD-attainment-open and EX-kappa-crux are both open. The numerical field is consistent
+    with the class (measured), but a numerical field is not a PR solution. x0 is “sufficiently large”
+    with no constants, so the requirement “at some finite x0 ” is met only as an existence statement.
+    It cannot be verified : the sizing is 103 to > 1025 radii depending on unknown κ, C. Prop. 1.5 is
+    also used circularly for us: it characterises a solution that we would need to construct first. The
+    direction usable for a construction is Thm 1.4 (2 ⇒ 1), which needs data at x = x0 in Ci with
+    M (P0 w) = 0, and those data come from the unknown solution.
+(c) conditional. Thm 1.4 gives existence and local uniqueness in Cu for given data. Infer: the
+    contraction implies the half-plane linearisation I −DF is invertible with ∥DF ∥ ≤ 2CN ⟨x0 ⟩−κ R < 1.
+    That is a half-plane analogue of the missing inverse bound, but with unknown constants. It lives
+    in sup-in-x weighted Lpy spaces, not in the corpus’s X 2,q or W 2,2 on an annulus, and the transfer
+    across x = x0 is unbuilt.
+
+ Conclusion, checked separately from the argument. The wall is dissolved qualitatively in
+ zone 2: a proved theorem, as far as the quoted statements show, treats the O(1)-drag wake pertur-
+ batively by going downstream, with no drag smallness. It is not dissolved quantitatively. In
+ the scale-invariant norm the wall appears as ρ ≥ c∗ Re Cd /2 ≈ 66, which never decays. Its cost is
+ x0 ∼ (4Cρ)1/κ /λ with κ unknown and plausibly ≲ 0.16. That is the same kind of astronomically
+ large number NF found (ρ ≥ 2.3 × 109 ), unless explicit constants prove otherwise. WS’s summary
+ is confirmed on (a) and on “x0 never explicit”. It is unverified on “smallness enters only via x0 ”
+ (Section 4 unread). It is corrected on one point: Re is not absent; it sits in ρ and hence in x0 .
+      Not covered by this theorem at all. (1) The lateral and upstream outer region {x < x0 } at
+ large r: the half-plane contains no upstream region, and Guillod–Wittwer’s drag-dependent exponents
+ apply there. (2) The matching at x = x0 : data in Ci with the centre-stable condition, plus drag and
+ lift as unknowns (“a brutal simplification”, VERBATIM(tool)). (3) The near zone, which is now a
+ domain of size ≳ x0 , i.e. ≥ 103 radii even in the ideal case. (4) Wall 2: the time-periodic problem’s
+ own obstructions. The theorem covers periodic data but only under ⟨τ ⟩/τ ≤ ⟨x0 ⟩φ and M (P0 w) = 0,
+ and it says nothing about the periodic near field.
+
+
+ Status summary
+  Zone-2 theorem exists, no drag smallness (statement)     proved in source (VERBATIM(tool)); mechanism condi
+  Explicit x0                                              open (constants unobtained); sizing table conditional
+  ρ∞ = c∗ λD ≈ 66 (paper units)                            measured + analytic leading order
+  Our field consistent with Cu                             measured
+  Linear ω-L2 estimate, constant 0.632                     proved (Claims A, B)
+  Wall dissolved quantitatively in zone 2                  open, not favourable
+
+                                                   7
+Artifacts: vb/vb meas.py, vb/vb meas.json, vb/vb linear.py, vb/vb linear.json. C4.tex and
+ledger.json were not modified. No ledger rows are written.
+
+
+
+
+                                           8
+

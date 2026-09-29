@@ -1,0 +1,3 @@
+{"_status": "INDICATIVE - not rigorous inputs. Y from ROUTE_B_RESIDUAL expected spectral residual (1e-10, unmeasured), B=||A||~||DF^-1|| guess 100, Lip~5 (ASM_LIPSCHITZ estimate), Z0 unknown -> 0.1 placeholder. Om from St=0.1435 via St=Om*D/(2*pi*U), D=U=1.",
+ "residual_F": "1e-10", "A_norm": "100", "Lip_DF": "5", "Z0": "0.1",
+ "Om_bar": "0.901637091", "Om_weight": "1", "St_scale": "1", "r_max_request": "1e-3"}

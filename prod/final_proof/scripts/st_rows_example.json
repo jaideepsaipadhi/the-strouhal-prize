@@ -1,0 +1,4 @@
+{"_comment": "37 §4 'near body/wake' ASSUMED round local sups (NOT x-bar). Replace by P10-4 field sups.",
+ "nu": 0.03076923076923077, "Omega": 0.437, "Lambda": 117, "k": 1, "rho_loc": 1.0, "diam": 202.0,
+ "G_loc": 1.0, "C0_loc": 1.4, "Cosc_loc": 0.4, "C0_glob": 1.6, "Cosc_glob": 0.5,
+ "alpha": 0.5, "theta_H": 1.0, "C_BS": null, "h_alpha": null}

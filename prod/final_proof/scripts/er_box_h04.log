@@ -1,0 +1,20 @@
+# er_box h0=0.4 nu=0.0308 S1=[8.39,12.0] (R1=2.0, 112 equal layout scaled)
+/root/cyl/prod/final_proof/scripts/er_box.py:30: RuntimeWarning: invalid value encountered in divide
+  th = k0; thx = KW*k0 - kap*X/r*k1; thy = -kap*Y/r*k1
+/root/cyl/prod/final_proof/scripts/er_box.py:32: RuntimeWarning: invalid value encountered in divide
+  return (Y**2 - X**2)/r**4 + 0j, -2*X*Y/r**4 + 0j
+/root/cyl/prod/final_proof/scripts/er_box.py:40: RuntimeWarning: invalid value encountered in divide
+  dK0x = -kap*X/r*k1; dK0y = -kap*Y/r*k1
+/root/cyl/prod/final_proof/scripts/er_box.py:41: RuntimeWarning: invalid value encountered in divide
+  dxx = kap**2*k0*X*X/r**2 + kap*k1*(2*X*X/r**3 - 1/r)
+/root/cyl/prod/final_proof/scripts/er_box.py:41: RuntimeWarning: divide by zero encountered in divide
+  dxx = kap**2*k0*X*X/r**2 + kap*k1*(2*X*X/r**3 - 1/r)
+/root/cyl/prod/final_proof/scripts/er_box.py:42: RuntimeWarning: invalid value encountered in divide
+  dxy = kap**2*k0*X*Y/r**2 + kap*k1*(2*X*Y/r**3)
+/root/cyl/prod/final_proof/scripts/er_box.py:36: RuntimeWarning: invalid value encountered in divide
+  return X/r**2/(2*KW) + thx/(2*KW) - th, Y/r**2/(2*KW) + thy/(2*KW)
+k= 0 R_e= 13.0 gap=  1.0 n=  17298 (   4s) | dip: 5.17e-01 W0: 1.56e-01 W1: 4.77e-02 drag: 4.34e-01  | psi closure 9e-05
+k= 0 R_e= 14.0 gap=  2.0 n=  19208 (   4s) | dip: 4.66e-01 W0: 7.22e-02 W1: 9.47e-03 drag: 3.31e-01  | psi closure 8e-05
+k= 0 R_e= 16.0 gap=  4.0 n=  23328 (   5s) | dip: 3.91e-01 W0: 3.32e-02 W1: 1.49e-03 drag: 2.52e-01  | psi closure 6e-05
+k= 0 R_e= 20.0 gap=  8.0 n=  32768 (  15s) | dip: 2.90e-01 W0: 1.40e-02 W1: 1.71e-04 drag: 1.85e-01  | psi closure 4e-05
+k= 0 R_e= 28.0 gap= 16.0 n=  56448 (  33s) | dip: 1.73e-01 W0: 5.39e-03 W1: 1.70e-05 drag: 1.26e-01  | psi closure 2e-05

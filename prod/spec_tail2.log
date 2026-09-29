@@ -1,0 +1,27 @@
+delta: spec_core.DCHEB (deg-4 fit of 0.25 e^{-0.3 xi}); FD strain data INDICATIVE (64x32 FD orbit)
+C1c Lemma Phi (xi-only envelope, J=0) with this delta: M* = 229 (gamma 0.80)
+  r=   1.0  max_theta q=3.41 at theta=+2.14 ; q at theta=pi: 0.0925
+  r=   3.0  max_theta q=3.49 at theta=+5.80 ; q at theta=pi: 0.95
+  r=   9.6  max_theta q=23.5 at theta=+0.17 ; q at theta=pi: 0.537
+  r=  31.1  max_theta q=85 at theta=+6.23 ; q at theta=pi: 0.319
+  r= 100.0  max_theta q=251 at theta=+1.27 ; q at theta=pi: 2.53
+  envelope lx=2.0 lp=3.0 sp=0.10 : M* = 226  (theta=0.498, sup K2=0.031)
+  envelope lx=2.0 lp=5.0 sp=0.10 : M* = 235  (theta=0.498, sup K2=0.030)
+  envelope lx=2.0 lp=8.0 sp=0.10 : M* = 250  (theta=0.496, sup K2=0.030)
+  (FD data: binding point r~100 OFF the wake, theta~1-2; FD q there is grid noise, see C_ROUND2.md A.2)
+MODEL majorant: q = FD for r<=5 or |theta| <= (2+3 sqrt(2 nu r))/r (wake cone), q = 2.0 elsewhere
+  model lp=3.0 : M* = 51 (theta 0.482, sup K2 0.149)
+  model lp=5.0 : M* = 53 (theta 0.472, sup K2 0.178)
+  model lp=8.0 : M* = 58 (theta 0.479, sup K2 0.236)
+  model lp=12.0 : M* = 69 (theta 0.474, sup K2 0.286)
+MODEL BEST M* = 51 (lp 3.0), binding r = 91.8; C1c-type (xi-only, J=0) on the same model: M* = 161
+MODEL Q_xi leading order: N >= (L/2) sqrt(2 sup qhat/nu) = 188 ; with a sqrt(r) radial variable: N ~ 97
+BEST M* = 226 (lx 2.0 lp 3.0 sp 0.10): theta_phi = 0.498, binding xi = 4.58 (r = 97.3), sup K2 = 0.031
+   M= 24 theta_phi=335.135
+   M= 32 theta_phi=97.982
+   M= 48 theta_phi=24.687
+   M= 64 theta_phi=10.644
+   M= 96 theta_phi=3.649
+coupling: rho_max = 0.6948 (delta_min 0.0628), buffer b for s(b) <= 1e-3: 24 ; M_fin = max(64, M*+b) = 250
+FD-data Q_xi (leading order, Lemma W-xi): need lambda_xi >= sqrt(2 sup qhat/nu) = 121 -> N >= lambda L/2 = 279
+cpu 19.7s

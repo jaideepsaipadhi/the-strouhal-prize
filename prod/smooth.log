@@ -1,0 +1,6 @@
+grid          dxi       maxrowsum    sup|response| to smooth unit-X sources
+Nr= 42 Nt= 34  0.08453  4.4701e+03  9.645e+02 1.981e+02 1.269e+02 4.107e+01
+Nr= 60 Nt= 48  0.05874  6.8522e+03  1.241e+03 2.427e+02 1.620e+02 8.941e+01
+   ratios: 1.533 | 1.286 1.225 1.277 2.177
+
+  h ratio 1.440.  Smooth-source ratios ~1.0 with maxrowsum ratio 1.53 => SURROGATE IS WRONG.

@@ -1,0 +1,16 @@
+2-D strip model (glue2d_model.py grid).  cols: gamma_T/nu  gamma_Sigma/nu
+== CONSTANT U=(1,0)  [0s]
+  Fourier M=12         | gamma_T/nu=  1.000  gamma_Sigma/nu=  1.000  certifiable gamma_T-lam+(symP)=  1.000
+  Fourier M=24         | gamma_T/nu=  1.000  gamma_Sigma/nu=  1.000  certifiable gamma_T-lam+(symP)=  1.000
+  splines K=25         | gamma_T/nu=  1.000  gamma_Sigma/nu=  1.000  certifiable gamma_T-lam+(symP)=  1.000
+  splines K=49         | gamma_T/nu=  1.000  gamma_Sigma/nu=  1.000  certifiable gamma_T-lam+(symP)=  1.000
+  sectors Ns=4 p=12    | gamma_T/nu=  1.000  gamma_Sigma/nu=  1.000  certifiable gamma_T-lam+(symP)=  1.000
+  sectors Ns=8 p=6     | gamma_T/nu=  1.000  gamma_Sigma/nu=  1.000  certifiable gamma_T-lam+(symP)=  1.000
+== zero-mean ring  [10s]
+  Fourier M=12         | gamma_T/nu=  0.497  gamma_Sigma/nu=  0.503  certifiable gamma_T-lam+(symP)=  0.470
+  Fourier M=24         | gamma_T/nu=  0.719  gamma_Sigma/nu=  0.720  certifiable gamma_T-lam+(symP)=  0.702
+  splines K=25         | gamma_T/nu=  0.514  gamma_Sigma/nu=  0.521  certifiable gamma_T-lam+(symP)=  0.440
+  splines K=49         | gamma_T/nu=  0.758  gamma_Sigma/nu=  0.766  certifiable gamma_T-lam+(symP)=  0.693
+  sectors Ns=4 p=12    | gamma_T/nu=  0.652  gamma_Sigma/nu=  0.659  certifiable gamma_T-lam+(symP)=  0.621
+  sectors Ns=8 p=6     | gamma_T/nu=  0.589  gamma_Sigma/nu=  0.593  certifiable gamma_T-lam+(symP)=  0.512
+done 20s

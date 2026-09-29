@@ -1,0 +1,10 @@
+base sigma=60.5 C=1.72e4: Y_core=2.06e-14 M=299 K=22 |R|pack=8.39e-13
+sigma_3(k=1) 60.5 -> 7.9  (bordered-Floquet rho_R' = O(1), 127-Y restored)     gain x    58.6  Y_core=1.21e-12  M=276 K=20 |R|pack=4.92e-11
+sigma_3(k=1) 60.5 -> 4.97 (k=1 as good as k=2)                                 gain x   148.2  Y_core=3.05e-12  M=270 K=20 |R|pack=1.24e-10
+C_core 1.72e4 -> 3000 (bordered coupled at M>=16 lands at 109 placeholder)     gain x    32.9  Y_core=6.76e-13  M=279 K=20 |R|pack=2.76e-11
+C_core 1.72e4 -> 470                                                           gain x  1339.2  Y_core=2.75e-11  M=257 K=19 |R|pack=1.12e-09
+L 5.56 -> 0.56 (x10 sharper Lip; lower bound 0.02)                             gain x    10.0  Y_core=2.06e-13  M=286 K=20 |R|pack=8.39e-12
+radial-in-core check sigma=60.5 C=1.72e+04: dp_last needed = 8 (vs -1 when booked to k=9-16)
+radial-in-core check sigma=7.9 C=3e+03: dp_last needed = 1 (vs -4 when booked to k=9-16)
+time tail with scaled conversion: K_need=21 (raw: 22)
+uniform-budget comparison: K_need=28 dp_last=7

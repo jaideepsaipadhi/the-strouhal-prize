@@ -1,0 +1,10 @@
+N16 K12 state=syn r1=0.044 dec=0.45  Nn=7211  build 161s
+KX=4 k0={0: 6, 1: 7} Omega=0.332006
+N16 K12 state=syn r1=0.044 dec=0.45  Nn=7211  build 64s
+check k=8 via k0=6 x 1.333: rel diff 4.27e-19
+N16 K12 state=syn r1=0.044 dec=0.45  Nn=7211  build 30s
+check k=9 via k0=7 x 1.286: rel diff 1.63e-17
+
+   k  par ||L^-1||_2  ||L^-1||_X  ||B||_2 sum  c_l2(k)   c_X(k)   [c_X per d=1..KX]  (+X tail d>KX)
+N16 K12 state=syn r1=0.044 dec=0.45  Nn=7211  build 30s
+  12  0  3.868e+03  1.613e+05  9.74e+01  3.774e+01  3.352e+03  1.4e+03 9.7e+02 6.5e+02 2.1e+02  (+1.7e+02)

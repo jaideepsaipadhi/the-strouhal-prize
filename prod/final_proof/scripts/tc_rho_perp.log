@@ -1,0 +1,6 @@
+# T_perp vs T_B vs T* composites, doc80 p x1.0; setup 2s
+/root/cyl/prod/final_proof/scripts/tc_rho_perp.py:20: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.7316149352345817e-21.
+  C = sl.solve(G, V.T, assume_a='pos')
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.731614935173293e-21.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+  k=240 m=  0 | T_B: sig=0.7473 lamS=1.8706 kapS=0.6393 rho1=0.0774 rho0=0.0093 | T_perp: sig=0.7461 lamS=1.8714 kapS=0.6393 rho1=0.0774 rho0=0.0093 (a-cross resid 7.8e-17) | T*: sig'=0.054 rho1'=0.0193 rho0'=0.0011 sin2=0.222

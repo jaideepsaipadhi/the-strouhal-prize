@@ -1,0 +1,21 @@
+=== steady drag vs R_n (border + W.3 gate), Re=50 ===
+   R_n=  8.0 Nr= 161 Nt= 64  lam*dr=0.547   C_D = 1.455745  |res|=8.9e-13
+   R_n= 16.0 Nr= 321 Nt= 96  lam*dr=0.586   C_D = 1.381323  |res|=1.6e-12
+   R_n= 32.0 Nr= 641 Nt= 96  lam*dr=0.605   C_D = 1.355074  |res|=6.4e-12
+
+=== sigma(Re) vs R_n -- the domain-size test ===
+  R_n = 8
+    Re= 40.0  sigma=  +0.057753  Omega=+0.450194  St=0.1433  C_D=1.5750
+    Re= 46.0  sigma=  +0.071650  Omega=+0.450911  St=0.1435  C_D=1.4960
+    Re= 52.0  sigma=  +0.083211  Omega=+0.451814  St=0.1438  C_D=1.4322
+    -> d sigma/d Re = +2.1215e-03   NO sign change (sigma +)
+  R_n = 16
+    Re= 40.0  sigma=  +0.055005  Omega=+0.281590  St=0.0896  C_D=1.5043
+    Re= 46.0  sigma=  +0.060913  Omega=+0.281814  St=0.0897  C_D=1.4232
+    Re= 52.0  sigma=  +0.066119  Omega=+0.281766  St=0.0897  C_D=1.3570
+    -> d sigma/d Re = +9.2612e-04   NO sign change (sigma +)
+  R_n = 32
+    Re= 40.0  sigma=  +0.048947  Omega=+0.290754  St=0.0925  C_D=1.4798
+    Re= 46.0  sigma=  +0.051622  Omega=+0.391707  St=0.1247  C_D=1.3978
+    Re= 52.0  sigma=  +0.060953  Omega=+0.389971  St=0.1241  C_D=1.3302
+    -> d sigma/d Re = +1.0005e-03   NO sign change (sigma +)

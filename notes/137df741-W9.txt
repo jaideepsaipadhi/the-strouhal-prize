@@ -1,0 +1,499 @@
+                 W9: recount of the periodic feedback loop
+Branch by branch: slaved vs. free (resonant) vorticity, the velocity reconstruction, measured
+                           loop gains, and which sector sets x0
+
+
+
+
+                                          Abstract
+        Sources. G. van Baalen, JMFM 9 (2007) 295–342, published numbering. Text via pdftotext
+    -layout, page numbers from the running heads. Also rp/RP.tex, rp/referee/REF RP.tex (F4),
+    w14/W14.tex, w14/referee/REF W14.tex (F2, F3, F7), and w12/W12.tex (steady sizing). Artifacts
+    in /root/cyl/w9/, all float64:
+     w9 loop.py→w9 loop.json: about 15 min. Run it detached: setsid nohup python3 /root/cyl/w9/w9 loop.py
+       &.
+     python3 w9 loop.py quick→w9 quick.json: convergence checks, 35 s.
+     w9 alg.py→w9 alg.json: about 1 min.
+     w9 fit.py→w9 fit.json: fits and sizing, instant.
+    C4.tex and ledger.json were not modified.
+        Results. (a) The loop has two branches, and they must be counted separately.
+        Branch S (slaved). Its input is the Eulerian part of Pu plus the velocity of slaved vorticity,
+    neither of which oscillates in x. The forcing is non-resonant, and it is a small perturbation. De-
+    rived gain: cω τ −1 x−1 , so p = 1, q = 1 (coefficient cω = 4.23 physical, 5.57 Fourier). Measured:
+    gain/(cω /αx0 ) = 0.96–1.03 once α2 x0 ≥ 4.5.
+        Branch F (free, resonant). Its input is the velocity of free vorticity modes. The forcing carries
+    the mode’s own phase and produces a secular response. Its size depends on the norm:
+     Algebraic weights on Pu (RP’s split norm): the ceiling is CK 4.94Rτ −3 x−3/2 , so p = 3, q =
+       3/2. The τ −3 is Lv ∼ α−1 times the resonant Duhamel integral e−θβz ∼ α−2 . It is not
+       “reconstruction α−2 × slaving α−1 ”.
+     Exponential weights: the ceiling is 9.87 CK τ −1 x−1/2 , so p = 1, q = 1/2.
+                                                                      √
+    All branch-F quantities depend on (τ, x0 ) only through s = τ x0 ; this collapse is measured to
+    within 1–13% at equal s. So p = 2q in every branch-F accounting, and branch F always gives
+    x0 ∝ τ −2 .
+        (b) W14’s τ −3 x−3/2 survives only as the algebraic-norm branch-F count, and its mechanism
+    is replaced: superseded. The τ −4 route and REF RP F4’s “α−2 on every slaved vorticity”
+    are retracted, because slaved vorticity is reconstructed by Biot–Savart with no α (paper’s K12
+    branch). REF W14 F2’s τ −1 x−1 is confirmed for branch S. Its τ −2 x−3/2 mixes branches and is not
+    a valid bound.
+        (c) Measured, in the model (one-way n = 1 problem about the Oseen wake, τ ∈ {0.0075, 0.015, 0.03},
+    x0 = 100–1600 radii):
+     Branch-F algebraic gain: ≈ 0.58 τ −2.09 x0−1.04 locally for s ∈ [2, 6], at 0.12–0.65 of the ceiling,
+       with the ratio rising towards the s−3 asymptote. The asymptote is not reached.
+     Branch-F exponential-weight one-step gain: ≈ 8/s (extrapolated to x1 = ∞).
+     Spectral radius of the full loop: < 0.48 in every run.
+     W9′ (branch F inside the operator): because branch F is Volterra in x, its Neumann series
+       converges for every x0 . The measured resolvent amplification is ≤ 2.85 at ≥ 100 radii (τ = 0.015)
+       and tends to 1.
+        (d) Loop conditions at Re = 50 (τ = 0.0145; radii). These are unit-constant sufficient conditions
+    except where CK is shown:
+     S: 12–15.
+     F, algebraic norm: 552 (CK = 1), 813 (CK = 1.79), 3250 (with the paper’s (3.8) exponent b/4).
+
+
+                                              1
+       F, exponential weights: 1.2 × 104 (measured-extrapolated) to 5.9 × 104 (CK = 1.79).
+       W9′ : no condition from branch F.
+      The steady sector (W12) needs 3 × 104 –3 × 106 radii with the endpoint log, or 7 × 102 –3.7 × 103 as
+      a pure-power sketch. So the steady sector binds whenever branch F is closed in algebraic norms
+      or through W9′ (conditional: unit-constant sketches on both sides). W9′ is not necessary
+      at the x0 the steady sector already needs. It becomes necessary only below ∼ 103 radii, or if Pu
+      carries exponential weights.
+
+
+Contents
+1 Task 1: the n ̸= 0 system and the response to a forcing                                                    2
+  1.1 What the paper gives (Shows) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           2
+  1.2 The mode-n system (Infer) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            3
+
+2 Task 3: the velocity reconstruction, branch by branch                                                      4
+
+3 Task 2: the loop, counted per branch                                                                       4
+  3.1 Branch S (non-resonant): argument . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            4
+  3.2 Branch F (resonant, free): argument . . . . . . . . . . . . . . . . . . . . . . . . . . . .            5
+
+4 Task 4: numerical check (measured)                                                                         6
+
+5 Task 5: x0 from the loop at Re = 50, and which sector binds                                                7
+
+6 Task 6: verdicts                                                                                           8
+
+
+Conventions
+Status words as in RP. Shows = read in the paper (page, equation, verbatim quote). Infer = my
+deduction. For each claim I give the argument first and then, in a separate sentence, the conclusion.
+Paper units: Re = 1, xradii = xpaper /λ, λ = 25. α = nτ , n = 1. β = −ReΛ− (0, α) = √ α2 (1 + O(α2 )).
+                                                                         m   −z 2 /4
+   Mean wake (leading Oseen, (1.4)–(1.6)), with a1 = −35 and fm (z) = z e            / 4π:
+                                                              a1                 √
+                          u0 = a1 x−1/2 f0 (ξ),   v0 = ω0 =      f1 (ξ),   ξ = y/ x.
+                                                              2x
+Constants of the mean wake (physical sup):
+ cω = sup x|ω0 | = 4.2345.
+ sup x3/2 |∂y ω0 | = |a21 | f1′ (0) = 4.9367.
+ sup x2 |∂x ω0 | = 4.8176.
+REF W14 F7’s Fourier-norm values are 4.94 for ∂y ω0 and 5.57 for cω . CK is the |K1 |1 constant (1.787,
+REF RP R2; 1 in the measured model), and θ ∈ (0, 1) is the fraction of β that is kept.
+
+
+1     Task 1: the n ̸= 0 system and the response to a forcing
+1.1   What the paper gives (Shows)
+ p. 299, (1.11): “∂x ωn = ηn , ∂x ηn = ηn − ∂y2 ωn + inτ ωn + qn , ∂x un = −∂y vn , ∂x vn = ∂y un + ωn , with
+  q = uη + v∂y ω”.
+
+
+
+
+                                                       2
+ p. 305: “σ(k) = sign(k), Λ0 = 1 + 4(k 2 + inτ ) and Λ± = 1±Λ
+                                      p                                               Λ− (x−x0 ) ω̃ −
+                                                               2 ”. Also “ω− (x) = e
+                                                                 0
+                                                                                                   0
+          eΛ− (x−x̃)                         ∞   eΛ+ (x−x̃)
+  Rx                                       R
+   x0 dx̃    Λ0      q(x̃)” and “ω+ (x) = − x dx̃ Λ0 q(x̃)”. And “q = ∂x (uω) + ∂y (vω) ≡ ∂x (P ) +
+  ∂y (Q)”.
+
+ p. 306, (2.2): “uL,1 (x) = K1 (x − x0 )Lu w, vL,1 (x) = K1 (x − x0 )(Lv − 11)w, ωL (x) = K1 (x −
+  x0 )w, uL,2 (x) = K0 (x − x0 )ν . . . vL,3 (x) = ωL (x)”. Also “uN,1 (x) = −J1 [K8 , Q](x), uN,2 (x) =
+  −J1 [K12 , Q](x)” and “uN,6 (x) = L1 S(x) − L2 R(x)”.
+
+                           , L2 = k2|k|nτ
+                        2
+ p. 307: “L1 = k2 +(nτ
+                    k
+                        )2          +(nτ )2
+                                            , Lu = (Λ− + inτ )−1 ik, Lv = (Λ− + inτ )−1 Λ− ”. Also
+                                                              2 Λ− x                            −|k|x
+  “K0 (x, k) = e−|k|x , K1 (x, k) = eΛ− x ”, “K8 (x, k) = Λ0k(Λe− +inτ ) ” and “K12 (x, k) = ike
+                                                                                             ik+nτ σ ”.
+
+ p. 304 (slaving): “this quantity is slaved to an inhomogeneous nonlinear term built from the n = 0
+  harmonic of the vorticity and the nth harmonic of an ‘Eulerian mode’ (associated
+                                                                                  with
+                                                                                      the eigenvalue
+  −|k|), both modes decaying only algebraically”. p. 308: “PP (x) = P0 ω(x) Pu(x) + . . .”.
+                                                                                                  ⟨τ ⟩
+ p. 312 (Lemma 3.5, symbol of L̃u ): “T (k, n) = Λ−−ik           +inτ if n ̸= 0 . . . with m0 = C τ . . . and
+               2                            b(τ )(x−x̃)               R∞       |b(τ )|z
+  m1 = C ⟨ττ 2⟩ ”. p. 313, (3.8): “ x0 dx̃ e 4
+                                   Rx
+                                                        (x − x̃)p ≤ C 0 dz e− 4 z p ”.
+
+ p. 312 (roadmap for Props. 3.8–3.14): “The estimates of the ‘local’ terms uN,6 and vN,6 are given
+  in Proposition 3.8 below. The estimates for the J1 terms are split component-wise in Propositions
+  3.9, 3.10 and 3.11, those for the J2 terms in Propositions 3.12, 3.13 and 3.14.”
+
+1.2   The mode-n system (Infer)
+Split qn = Tn + Fn + Nn as in W14:
+ Tn = u0 ηn + v0 ∂y ωn (transport by the mean);
+ Fn = un η0 + vn ∂y ω0 (feedback, η0 = ∂x ω0 );
+ Nn (oscillating × oscillating).
+From the ω− formula of p. 305, dropping the ω+ branch, which is local and O(α) relative to the slaved
+part (below), and putting Λ0 → 1 only on the transport term:
+
+  (1 + u0 )∂x ωn = Λ− (∂y )ωn − v0 ∂y ωn − Λ−1
+                                            0 (Fn + Nn ),          (un , vn ) = velocity of ωn (+ K0 νn ).   (1)
+
+This is the model that is marched in §4. The identity Λ2− −Λ− −(k 2 +iα) = 0 (from Λ20 = 1+4(k 2 +iα))
+gives
+                                              Λ−                      1     i
+             Λ− + iα = Λ2− − k 2 ,    Lv = 2       2
+                                                     ,     Lv (0) =        = − 1 + O(α).           (2)
+                                           Λ− − k                   Λ− (0)  α
+
+Lemma L1 (response to a forcing; Infer, leading order). Let ω = −J1 [eΛ− · Λ−1   0 , f ].
+  (i) Free part. This is the homogeneous eΛ− (x−x0 ) w: phase e−iαx , decay e−βx , heat width c(α)x
+                                                                                                  p
+
+      (p. 307, (2.4)).
+ (ii) Non-resonant forcing (f varies on scale x and does not oscillate, with αx ≫ 1). Integration
+      by parts (RP’s R6 identity) gives
+
+                ω = −(Λ− Λ0 )−1 f (x) + eΛ− (x−x0 ) (Λ− Λ0 )−1 f (x0 ) + O (αx)−1 · (Λ− Λ0 )−1 f.
+                                                                                 
+
+
+      The first term is the slaved vorticity. It does not oscillate, and its size is ≤ |f |/α, because
+      supk |Λ− Λ0 |−1 = α−1 (1 + O(α)) (measured 0.9994/α at α = 0.015). The second term is a free
+      transient of the same size born at x0 .
+
+
+
+                                                       3
+                                                                                            Rx
+ (iii) Resonant forcing f = eΛ− (0)(x−x0 ) g with g slowly varying. Then ω ≃ −eΛ− (0)(x−x0 ) x0 Λ−1 g dx̃,
+                                   −1                           θβ(x−x )
+                                                                                             Rx 0
+       which is secular, with no α . In a norm with weight e                                  x0 |g|. In
+                                                                      0 it is bounded by C
+
+                                    a                                              a
+                                                                                        R ∞K −θβz
+       an algebraic norm (weight x , no exponential) it is bounded by CK sup(x |g|) 0 e           dz =
+                a                −2
+       CK sup(x |g|)/(θβ), i.e. α .
+
+Which forcing is resonant (key point). Fn = Pu · ∇ω0 inherits the phase of Pu. Pu has three
+pieces:
+ the velocity of free vorticity (Lu , Lv acting on K1 w), which oscillates like e−iαx ;
+ the Eulerian K0 ν, whose kernel is τ -free and non-oscillating (p. 307: “K0 (x, k) = e−|k|x ”);
+ the velocity of slaved vorticity, which is non-oscillating by L1(ii).
+Conclusion. The premise “the forcing arrives with the n-th mode’s phase, hence it is resonant” is
+true for the first piece only. The loop therefore splits into a resonant branch F and a non-resonant
+branch S. They are separated as follows:
+ branch F: free ω → Lu,v → F → secular free response;
+ branch S: Eulerian or slaved velocity → F → slaved ω → Biot–Savart.
+The two branches couple only through the start-up transients of L1(ii) and through the Eulerian
+by-product of free modes (§4).
+
+
+2    Task 3: the velocity reconstruction, branch by branch
+Lemma L2 (reconstruction factors; proved for the symbols, measured for the sups).               (i) Free mode
+       (p. 306: u = K1 Lu w, v = K1 Lv w). By (2):
+        supk |Lv | = α−1 (1 + O(α)), attained at k = 0. It is 66.69 against 1/α = 66.67 at α = 0.015,
+          and likewise at 0.0075 and 0.03 (multipliers in w9 loop.json).
+        supk |Lu | = (2α)−1 (1 + O(α)), attained at |k| = α: 33.36 against 33.33.
+        For |k| ≪ α, Lu ≃ ik/Λ− (0)2 ≃ −ik/α2 .
+       So the free-mode v is α−1 and local, v ≃ (i/α − 1)ω. The free-mode u is min(|k|/α2 , 1/(2α)).
+       The α−2 is a symbol bound valid only for |k| ≪ α, where it equals α−1 · |k|/α < (2α)−1 . It is
+       never an operator-norm factor.
+                                                                                       1
+  (ii) Eulerian (K0 = e−|k|x ): α0 , algebraic (p. 312, Lemma 3.6: “|K0 (x)|s ≤ Cx s −1 ”).
+                                                   √
+ (iii) Slaved vorticity (non-oscillating, width x, varying on scale x). The full-plane Biot–Savart
+       law gives u ≃ −∂y−1 ω to O(x−1/2 ) relative, and v smaller. This is α0 , at the price of one width
+              √
+       factor   x. In the paper’s variables the same object is uN,2 = −J1 [K12 , Q]. On a slowly varying
+           R ∞ −|k|z
+       Q, 0 e                             iσ
+                     dz = 1/|k| gives − ik+ασ Q → − αi Q for |k| ≪ α. The α−1 there is the slaving factor,
+       since K12 ’s symbol is bounded by 1 (sup = 1.0000 measured). The reconstruction itself costs α0 .
+ (iv) Local (uN,6 = L1 S − L2 R): |L1 | ≤ 1, |L2 | ≤ 12 (0.5000 measured), so α0 .
+
+Conclusion. α−2 is correct for no piece as a norm. α−1 is correct for the free-mode velocity (v: 1/α;
+u: 1/(2α)). α0 is correct for the Eulerian part, for the local part, and for the reconstruction of slaved
+vorticity; slaving adds its own α−1 once. REF W14 F2’s objection is therefore upheld, and sharpened:
+the free-mode factor that matters in the loop is Lv ∼ 1/α (the v∂y ω0 term), not Lu ≤ 1/(2α). The
+uη0 term is measured negligible: switching it off changes the branch-F gain by 2 × 10−4 relative and
+the branch-S gain by 6 × 10−5 (variants).
+
+
+
+
+                                                   4
+3     Task 2: the loop, counted per branch
+3.1     Branch S (non-resonant): argument
+                                                            √
+Input: Eulerian or slaved velocity, with y-scale ≫              x across the wake. F = uη0 + v∂y ω0 . By L1(ii),
+ωsl = −(Λ− Λ0 )−1 F ≃ − αi F . By L2(iii),
+                                                   i −1     i                    
+                            uout = −∂y−1 ωsl ≃       ∂y F =    v ω0 + u ∂x ∂y−1 ω0 ,
+                                                   α        α
+since v is y-uniform on the wake scale and ∂y−1 η0 = ∂x ∂y−1 ω0 = O(x−3/2 ). So
+
+                           sup |ω0 |
+                 gainS ≤             = cω α−1 x−1      (v-input),       O(α−1 x−3/2 )   (u-input).
+                              α
+This is exactly the paper’s uN,2 = −J1 [K12 , Q] ≃ − αi Q with Q = vn ω0 (L2(iii)). Conclusion. Branch
+S is a small perturbation, classification (i). Its gain is Cτ −p x−q with p = 1, q = 1, and C = cω = 4.23
+(physical sup) or 5.57 (Fourier norm, F7). Contraction needs x0 > cω /α. RI1: the quantity this runs
+on is αx0 (slow variation of F ). At the concluding x0 ≈ 12 radii = 292 paper units it is 4.2, which is
+marginal. The measured correction factor there is at most 1.65 (§4), so the condition stays below 25
+radii.
+
+3.2     Branch F (resonant, free): argument
+Input: ωf = eΛ− (x−x0 ) w, with v = Lv ωf and u = Lu ωf . By (2),
+                          i
+                                                                        
+               F =       α ∂y ω0 ωf    − ∂y ω0 ωf + ∂y ω0 (Lv − Lv (0))ωf + η0 Lu ωf .
+                         | {z }        | {z }
+                       imaginary potential real potential
+
+All terms carry the mode’s phase, so by L1(iii) the response is secular. Three accountings are admis-
+sible, and I bound all of them.
+ (F-exp) One-step, exponential weights (RP’s R2/R5 weight eθβ(x−x0 ) on the free branch):
+                                     Z ∞
+                                                           2 · 4.94 CK
+                 gain ≤ CK sup |Lv |     sup |∂y ω0 | dx =      √      (1 + O(α)).
+                            k         x0                      α x0
+
+    So p = 1, q = 21 , C = 9.87 CK .
+ (F-alg) One-step, algebraic weights on Pu (RP §3’s proposal: Pu at the Eulerian rate). The
+  input is not credited with e−βx , so L1(iii) gives 1/(θβ):
+                                           CK · 4.94 −3/2 4.94 CK −3 −3/2
+                                 gain ≤             x0   ≃       τ x0 .
+                                            θαβ              θ
+    So p = 3, q = 23 . With the paper’s own (3.8) exponent b/4 = −β/8 (REF RP: b = −β/2 exactly),
+    the 1/β becomes 8/β.
+ (W9′ ) Branch F inside the linear operator. The branch-F part of the loop is Volterra in x:
+  the Duhamel integral
+                    Rx     runs from x0 , and the reconstruction Lu,v is local in x. So the m-th iterate
+  is bounded by ( x0 g)m /m!, and the Neumann series converges for every x0 . With absolute values
+                                  √
+  the sum is ≤ exp(9.87CK /(α x0 )), finite but large at small s. With phase tracking, the imaginary
+  potential αi ∂y ω0 is a real function times i and drops out of a Kato argument, as u0 does in W14’s
+                                 √
+  M1. What remains is e9.87/ x0 from the real potential, plus the nonlocal remainder. This last step
+  is conditional: it inherits REF W14 F1’s caveat that Kato is proved only for the parabolic model.
+
+                                                            5
+                                                                                         √
+Scaling (Infer, then measured). At leading order branch F is self-similar in s = α x:
+                        √
+ the mode width is x, and Lu,v depend on k/α, i.e. on s;
+ βx
+   R ∞= −1α2 x = s2 ;
+ x0 α x−3/2 dx = 2/s0 .
+                                                       √
+Every branch-F gain is therefore a function of s0 = τ x0 alone, so p = 2q. Both accountings above
+obey this: (1, 21 ) and (3, 32 ).
+     Conclusion (Task 2). The feedback is not one thing:
+ Branch S is (i), a small perturbation: gain cω τ −1 x−1 .
+ Branch F is (ii), a resonant secular term. In one-step contraction its gain is ≤ 4.94 CK θ−1 τ −3 x−3/2
+   (algebraic norms) or ≤ 9.87 CK τ −1 x−1/2 (exponential norms). Including it in the operator, option
+   (iii) or W9′ , removes any x0 condition from branch F at the price of an O(1) resolvent constant
+   (measured in §4).
+W14’s c τ −3 x−3/2 is recovered only as the algebraic-norm branch-F    ceiling. Its coefficient becomes
+4.94 CK /θ instead of cω , and its mechanism becomes Lv (α−1 ) × e−θβz (α−2 ). The “oscillation route”
+                                                                R
+
+of W14/R6 is unavailable for branch F, because the forcing is phase-matched and there is no oscillation
+to integrate by parts. The τ −4 route is not produced by any consistent branch assignment: it needs
+absolute-value slaving of non-oscillating vorticity and the free-mode Lu applied to that same non-
+oscillating vorticity. REF W14 F2’s τ −2 x−3/2 applies non-resonant slaving (α−1 ) to a resonant input.
+It is not an upper bound, and the measured gain exceeds τ −2 x−3/2 -type scaling at large s (§4).
+
+
+4    Task 4: numerical check (measured)
+Model (w9 loop.py): n = 1, (1), marched in x by exponential-time-differencing RK2 with the exact
+symbol Λ− (k). The y direction uses a periodic FFT box |ξ| ≤ 8 at x1 , with Ny = 256. The step is
+dx = 0.3/α, and the domain is [x0 , 3x0 ].
+   Velocity of the forced vorticity is computed by full-plane Biot–Savart in continuous k:
+                               Z                         Z
+                                   −|k||x−x̃|
+                       û = iσ
+                             2   e            ω̂, v̂ = 1
+                                                       2   sgn(x − x̃)e−|k||x−x̃| ω̂,
+
+with vorticity extended by 0 outside [x0 , x1 ] and a log-refined                  −3
+                                                            RR k-grid down to 10 /x1 . A periodic-k
+version was rejected, because its k = 0 mode fakes a v ∝        ω/Ly .
+    Other ingredients:
+ Free-mode velocity: the paper’s multipliers Lu , Lv .
+ Mean wake: leading Oseen (1.4)–(1.6).
+ Eulerian inputs: exact point-vortex and point-source fields (τ -free, K0 class).
+    Checks:
+ Curl of the reconstructed velocity: 1.6% error, which is the central-difference error at αdx = 0.3.
+  Divergence: 4 × 10−4 .
+ Halving dx changes the gains by ≤ 1.7%.
+ Doubling the box and Ny changes them by < 0.1%.
+ Taking x1 = 5x0 leaves the branch-S gain and the W9′ resolvent unchanged (to 10−3 ). It raises the
+  branch-F one-step gain by 1.33, against the predicted secular window factor (1−5−1/2 )/(1−3−1/2 ) =
+  1.31 (w9 quick.json).
+
+
+
+
+                                                   6
+                x0 (radii) at τ = 0.015                   100    200    400     800    1600
+                S: gain · αx0 /cω                         1.38   1.27   1.15    1.08    1.03
+                F-exp one-step (even mode, [x0 , 3x0 ])   3.40   2.71   2.00    1.54    1.12
+                F-alg one-step (w9 alg, x1 = x0 + 6/β)    0.52   0.33   0.21    0.12   0.060
+                W9′ resolvent amplification (even)        2.85   1.74   1.35    1.18    1.09
+                spectral radius ρ(H), full loop           0.32   0.22   0.13   0.071   0.039
+
+Fits (w9 fit.json; τ ∈ {0.0075, 0.015, 0.03}, five x0 each).
+ S: over all runs, 3.64 τ −1.27 x−1.09
+                                   0    . At α2 x0 ≥ 2 it is 3.40 τ −1.18 x−1.04
+                                                                           0     (residual 3%). The excess
+  over p = q = 1 is the start-up transient of L1(ii), which decays over 1/β. The ratio to cω /(αx0 ) is
+  0.96–1.03 for α2 x0 ≥ 4.5 and rises to 1.65 at α2 x0 = 0.14. So p = 1, q = 1, C = cω is confirmed
+  asymptotically.
+ F-exp: collapses on s. At equal s the values from different τ agree to 1–13%. The product
+  gain·s/(1 − 3−1/2 ) is 6.0–8.0 for s ∈ [0.75, 4.2] and 6.1 at s = 6. So the one-step coefficient for
+  x1 = ∞ is ≈ 8, which is 0.81 of the 9.87 ceiling (CK = 1). Fit at s ≥ 2: p = 1.23, q = 0.61 (local).
+ F-alg: collapses on s to within 2% at s = 0.75, 1.5, 2.1, 3. Fit at s ≥ 2: 0.58 τ −2.09 x0−1.04 (residual
+  4%), i.e. locally p ≈ 2, q ≈ 1. The ratio to the vorticity-form ceiling rises 0.12 → 0.65 as s goes
+  0.375 → 6. The s−3 asymptote (p = 3, q = 23 ) is derived, not reached. The gain is < 1 for s > 0.45.
+ ρ(H): fit 0.30 τ −1.45 x−0.78
+                          0     (residual 41%). Power iteration still carries Volterra transients of branch
+  F at 60 iterations: the spread of the last ratios is up to 1.57 at τ = 0.03, x0 = 800 radii. These
+  numbers are upper indications only. All 15 are < 0.48.
+ W9′ resolvent: amplification−1 ≈ 0.85 τ −1.9 x−0.950    . This is again a function of s (p ≈ 2q), and it
+  tends to 1. The largest value, at s = 0.375 (τ = 0.0075, 100 radii), is 4.46.
+ Variants at τ = 0.015, 400 radii:
+  – v∂y ω0 alone reproduces everything to 2 × 10−4 ;
+  – uη0 alone gives S-gain 5.6 × 10−6 and F-gain 0.0045;
+  – without mean transport the F-exp one-step drops 2.00 → 0.95 and the resolvent drops 1.35 →
+     1.01. Transport dephases the reference mode itself (W14’s phase mixing), which inflates the ratio.
+  The odd mode gives F-exp 0.90 (resolvent 1.25) against 2.00 (even) at 400 radii.
+Model limits.
+ The ω+ branch is dropped (O(α)).
+ The transport closure uses Λ− at U = 1 divided by 1 + u0 ; this is not the U -dependent root.
+ The mean wake is leading-order Oseen, with no a2 potential terms (REF W14 F6).
+ The Eulerian datum is excluded from Biot–Savart.
+ The norms are physical L1y /sup, not the paper’s weighted k-norms (REF W14 F7).
+All numbers are measured at model level.
+
+
+5    Task 5: x0 from the loop at Re = 50, and which sector binds
+Condition gain < 1, i.e. x0 > (C c τ −p )1/q . Values in radii for τ = 0.0145 / 0.0163; all constants other
+than those shown are set to 1 (w9 fit.json, sizing radii).
+
+
+
+
+                                                    7
+   branch / accounting             (p, q), coefficient                      τ = 0.0145                  0.0163
+   S                               (1, 1), cω = 4.23 / 5.57                     12 / 15                 10 / 14
+   F-alg, ceiling                  (3, 23 ), 4.94 (CK = 1)                          552                     437
+   F-alg, ceiling                  (3, 32 ), 4.94 · 1.79                            813                     643
+   F-alg, paper’s (3.8) exponent   (3, 23 ), ×8                                    3251                    2573
+   F-alg, measured model gain      s > 0.45                                          39                      30
+   F-exp, ceiling                  (1, 21 ), 9.87 / 9.87 · 1.79   1.9 × 104 / 5.9 × 104   1.5 × 104 / 4.7 × 104
+   F-exp, measured-extrapolated    (1, 12 ), ≈ 8                              1.2 × 104               9.6 × 103
+   W9′ (F in operator)             none (Volterra)                                   —                       —
+   cf. W14 table (p = 3, cω )                                                      498                     394
+   cf. band exit (REF W14 F3)                                                       93                      —
+
+Branch F always scales as x0 ∝ τ −2 , because p/q = 2. Branch S scales as τ −1 .
+    Steady sector (W12 abstract (g), REF2).
+ 7 × 102 –3.7 × 103 radii: pure power, κ = 12 ;
+ 3 × 104 –3 × 106 : with the endpoint log (“what is actually established up to constants”);
+ 1.5 × 104 –6 × 106 : paper norm, φ = 0.1;
+ 1.2 × 107 –3.4 × 108 : κ = 41 .
+    Argument. Take branch F closed in algebraic norms (RP’s own split norm puts Pu there) or
+through W9′ . Then the periodic loop requires at most 8 × 102 radii with CK included, or 3.3 × 103
+with the paper’s (3.8) device. That is below every steady figure except the pure-power sketch, with
+which it is of the same order. The periodic figure could exceed the established steady figures only
+in one case: Pu carried in exponentially weighted norms and closed by one-step absolute contraction
+(F-exp, 1.2–5.9 × 104 ), which is then comparable with the steady 1.5–3 × 104 lower ends.
+    RI1. The comparison runs on two unit-constant sketches. The periodic figure enters x0 as C 2/3
+(F-alg). The steady figure enters as C 1/κ with 1/κ ∈ {2, 4}. At the margin (3 × 104 vs 8.1 × 102 , a
+                                             2/3        2 at κ = 1 . Every explicit steady constant so
+factor 37), flipping the order would need Cper > 37 Cst           2         R∞
+far is > 1, which widens the margin. The F-alg ceiling uses supk |Lv | and 0 e−θβz , so it is valid for
+all s and x0 ; it does not need s ≫ 1. The measured gain lies below it (ratio 0.12–0.65), which is the
+concluding direction.
+    Conclusion. The steady sector binds (conditional: unit-constant sketches on both sides, the
+model-level F-alg ceiling, and the translation to the paper’s k-norms, F7). The periodic loop does not
+raise x0 above the steady requirement, provided Pu is kept in algebraic weights or branch F is put
+into the operator.
+
+
+
+
+                                                         8
+6    Task 6: verdicts
+ τ - and x-powers of the loop             Branch S: p = 1, q = 1, C = cω . Derived (Infer) and mea-
+                                          sured (ratio 0.96–1.03 asymptotically). Branch F: p = 2q
+                                                                                     √
+                                          from leading-order self-similarity in τ x (Infer; broken
+                                          only by the cu x−1/2 transport) and measured (collapse
+                                          to within 1–13%). The ceilings are (3, 32 ) with 4.94 CK /θ
+                                          (algebraic) and (1, 12 ) with 9.87 CK (exponential): condi-
+                                          tional on the translation to the paper’s norms (F7). Mea-
+                                          sured local exponents in s ∈ [2, 6]: (2.1, 1.04) and (1.2, 0.6).
+ W14 τ −3 x−3/2                           superseded. The powers are right for the algebraic-norm
+                                          branch F; the mechanism and coefficient are wrong.
+ τ −4 , and “α−2 on slaved vorticity”     retracted: they require an inconsistent branch assign-
+ (REF RP F4)                              ment.
+ REF W14 F2 alternatives                  τ −1 x−1 : confirmed (branch S). τ −2 x−3/2 : closed-
+                                          negative as a bound.
+ Is the feedback small, secular, or op-   S: small perturbation. F: resonant secular, Volterra; its
+ erator?                                  Neumann series converges for all x0 (proved for the
+                                          Volterra structure; the resolvent of 1.0–2.85 at ≥ 100 radii
+                                          is measured).
+ Is W9′ necessary?                        No, at the x0 the steady sector already requires
+                                          (conditional). It is necessary to go below ∼ 103 radii,
+                                          or if Pu is exponentially weighted. It is then cheap: mea-
+                                          sured O(1) constant. The Kato absorption of αi ∂y ω0 is
+                                          conditional (REF W14 F1).
+ Which sector binds x0                    Steady (conditional; unit-constant sketches). Periodic
+                                          loop: 12–15 radii (S) and ≤ 813 (3251 with the paper’s
+                                          device) radii (F-alg).
+ W9 overall                               The τ -counting question is resolved as above at model level
+                                          (measured plus derived ceilings, conditional on F7).
+                                          W9 as a rigorous lemma in the paper’s norms remains
+                                          open; what is left is the F7 norm translation plus W8 for
+                                          the η component.
+
+Arguments that did not survive (recorded)
+1. “F arrives with the mode’s phase, so the whole feedback is resonant.” This holds only for the
+   free-mode part of Pu; the Eulerian and slaved parts are non-oscillating (§1).
+2. My first branch-F measurement used full Biot–Savart velocity and gave a one-step gain of 1795 at
+   1600 radii. That was not resonance. The free mode, truncated at x0 , induces an algebraic Eulerian
+   by-product that outlives e−βx by e18 . Using the paper’s free-mode reconstruction Lu,v (p. 306)
+   fixed it. The by-product belongs to ν, not to the loop.
+3. Spectral radius from 16 power iterations: it was contaminated by the Volterra transient of branch
+   F. With 60 iterations it is still only an upper indication.
+4. I expected the algebraic branch-F gain to follow τ −3 x−3/2 in the measured range. It follows τ −2 x−1
+   locally (s ≤ 6). The s−3 law is the derived asymptote and an upper bound, not a measurement.
+
+
+
+
+                                                    9
+

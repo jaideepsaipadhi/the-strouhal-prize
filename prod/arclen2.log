@@ -1,0 +1,63 @@
+=== PSEUDO-ARCLENGTH, K=1 Nr=24 Nt=20 R_n=8 ===
+STEP 1: Re_c on THIS grid by eigenvector continuation + secant
+   Re =  20.0  sigma = -0.028721  Om = 0.461842
+   Re =  23.0  sigma = -0.014533  Om = 0.461624
+   Re =  26.0  sigma = -0.003056  Om = 0.460972
+   Re =  29.0  sigma = +0.006549  Om = 0.460097
+   Re =  32.0  sigma = +0.014789  Om = 0.459174
+   Re =  35.0  sigma = +0.021968  Om = 0.458328
+   Re =  38.0  sigma = +0.028274  Om = 0.457632
+   Re =  41.0  sigma = +0.033833  Om = 0.457119
+   Re =  44.0  sigma = +0.038737  Om = 0.456793
+   Re =  47.0  sigma = +0.043062  Om = 0.456646
+   Re =  50.0  sigma = +0.046871  Om = 0.456660
+   Re =  53.0  sigma = +0.050221  Om = 0.456818
+   Re =  56.0  sigma = +0.053160  Om = 0.457103
+   *** Re_c = 26.90181490  |sigma| = 1.268e-12  Om_c = 0.46072378  sigma' = 3.2018e-03 ***
+   N = 1923
+
+STEP 2: continuation.  criterion: mu > 0 and mu/amp^2 roughly CONSTANT
+
+  step      ds        |F|         amp        mu = Re-Re_c    mu/amp^2      Om          C_D
+   step  0  FAILED (|F| = 1.877e-06), halving ds to 2.500e-02
+   step  1  FAILED (|F| = 4.692e-07), halving ds to 1.250e-02
+   step  2  FAILED (|F| = 1.173e-07), halving ds to 6.250e-03
+   step  3  FAILED (|F| = 2.933e-08), halving ds to 3.125e-03
+     4  3.125e-03  7.331e-09  1.927170e-03  +2.415459e-08  +6.503686e-03  0.4607238  1.974212
+   step  5  FAILED (|F| = 4.283e-08), halving ds to 2.031e-03
+   step  6  FAILED (|F| = 1.985e-08), halving ds to 1.016e-03
+   step  7  FAILED (|F| = 1.340e-08), halving ds to 5.078e-04
+     8  5.078e-04  9.845e-09  2.240335e-03  +5.601493e-08  +1.116035e-02  0.4607238  1.974212
+     9  6.602e-04  2.365e-10  2.647450e-03  -7.308414e-08  -1.042720e-02  0.4607238  1.974212
+    10  8.582e-04  1.491e-11  3.176699e-03  -8.545582e-07  -8.468170e-02  0.4607238  1.974212
+    11  1.116e-03  7.089e-12  3.864722e-03  -1.831172e-06  -1.226006e-01  0.4607238  1.974212
+    12  1.450e-03  8.779e-12  4.759153e-03  -3.024018e-06  -1.335135e-01  0.4607238  1.974212
+    13  1.885e-03  1.607e-11  5.921912e-03  -4.404832e-06  -1.256046e-01  0.4607238  1.974212
+    14  2.451e-03  3.605e-11  7.433500e-03  -5.890089e-06  -1.065946e-01  0.4607238  1.974212
+    15  3.186e-03  1.192e-10  9.398564e-03  -7.178685e-06  -8.126844e-02  0.4607238  1.974212
+   step 16  FAILED (|F| = 1.892e-08), halving ds to 2.071e-03
+    17  2.071e-03  6.603e-09  1.067586e-02  -7.652900e-06  -6.714608e-02  0.4607238  1.974213
+   step 18  FAILED (|F| = 1.910e-08), halving ds to 1.346e-03
+   step 19  FAILED (|F| = 1.097e-08), halving ds to 6.731e-04
+    20  6.731e-04  8.788e-09  1.109097e-02  -7.807020e-06  -6.346669e-02  0.4607238  1.974213
+   step 21  FAILED (|F| = 1.163e-08), halving ds to 4.375e-04
+   step 22  FAILED (|F| = 1.021e-08), halving ds to 2.188e-04
+    23  2.188e-04  9.498e-09  1.122589e-02  -7.857109e-06  -6.234782e-02  0.4607238  1.974213
+   step 24  FAILED (|F| = 1.042e-08), halving ds to 1.422e-04
+    25  1.422e-04  9.960e-09  1.131358e-02  -7.889666e-06  -6.163939e-02  0.4607238  1.974213
+   step 26  FAILED (|F| = 1.056e-08), halving ds to 9.243e-05
+   step 27  FAILED (|F| = 1.026e-08), halving ds to 4.622e-05
+   step 28  FAILED (|F| = 1.011e-08), halving ds to 2.311e-05
+   step 29  FAILED (|F| = 1.003e-08), halving ds to 1.155e-05
+    30  1.155e-05  9.997e-09  1.132071e-02  -7.892312e-06  -6.158246e-02  0.4607238  1.974213
+   step 31  FAILED (|F| = 1.005e-08), halving ds to 7.510e-06
+   ds underflow -- stopping
+
+=== SUMMARY ===
+   mu/amp^2 over the branch: min -1.3351e-01  max +1.1160e-02  mean -6.8801e-02
+   fitted exponent in mu ~ amp^p :  p = 2.9148   (Hopf normal form says 2)
+   Re reached: 26.901815   (Re_c = 26.901815)
+
+   mu > 0 with p ~ 2 => SUPERCRITICAL HOPF BRANCH TRACKED, GAP 1c MECHANISM CLOSED.
+   mu < 0            => SUBCRITICAL on this grid; the branch runs the WRONG WAY and cannot
+                        reach Re in [50,1000] by continuation from Re_c.

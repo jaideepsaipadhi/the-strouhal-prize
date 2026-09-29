@@ -1,0 +1,7 @@
+  mode div: ||K|| = 1.9763  (82s)
+  mode free: ||K|| = 6.7381  (113s)
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+/root/cyl/prod/final_proof/scripts/k0b_run.py:33: RuntimeWarning: invalid value encountered in divide
+  El = np.array([-b.Y/(2*np.pi*r2), b.X/(2*np.pi*r2)])  # lift Oseenlet: potential vortex (unit circulation); wake part O(x^-1) omitted
+{"R1": 100.0, "Xin": 200.0, "hx": 2.0, "hy": 0.5, "P": 3, "Yin": 120.0, "F_far": 1.466, "wake": "real", "nx": 526, "ny": 1440, "max_w": 0.23115004283507778, "K_div": 1.976340028237898, "K_free": 6.738054774076879, "KE_drag": NaN, "KE_lift": NaN, "time": 115.57011342048645}

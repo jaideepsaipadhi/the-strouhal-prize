@@ -1,0 +1,655 @@
+{
+ "meta": "69_TTAIL_COUPLING A4 copy of 64 inputs: time-tail (GP-E) coupling entries derived (Gauss-Seidel A: c,t first, then g). Per-unit values from scripts/ttail_coupling.py at G=12, G_s=G, C_U=1.75, C_osc=0.25, G_osc=2, K_E=290, alpha=1/2, glue design (lam,s0,s2)=(1e-3,1.11,0.666), Lam_P=4 (global, 61). value=null means not certified.",
+ "params": {
+  "nu": {
+   "value": 0.03076923076923077,
+   "ind": null,
+   "status": "PROVED",
+   "source": "Re=65"
+  },
+  "Omega": {
+   "value": 0.42,
+   "ind": null,
+   "status": "PROVED",
+   "source": "worst end of certified Omega range (23)"
+  },
+  "q2": {
+   "value": null,
+   "ind": 0.3,
+   "status": "OPEN",
+   "source": "47 §2 (D1-b: wall/Stokes + r=100 BC, RC-28 C1/C2)"
+  },
+  "Lam_P": {
+   "value": null,
+   "ind": 4.0,
+   "status": "OPEN",
+   "source": "47 §4.2 far-element tail Poincare (level-2 bubble constant OPEN, RC-28 C4)"
+  },
+  "C_grad": {
+   "value": null,
+   "ind": 10.0,
+   "status": "OPEN",
+   "source": "47 §4.1 C_nabla = sup||W grad u||/||u||_XS on J (weighted BS/CZ)"
+  },
+  "c_E": {
+   "value": 1.0,
+   "ind": null,
+   "status": "PROVED",
+   "source": "58 (A-W-N): c_E = 1 on H^1_0 with Lap in L^2 (global Agmon); Lam_P must be global (C58-1)"
+  },
+  "I_W": {
+   "value": 1.584,
+   "ind": null,
+   "status": "INDICATIVE",
+   "source": "47 §3 (float quadrature)"
+  },
+  "K_T": {
+   "value": null,
+   "ind": 290,
+   "status": "INDICATIVE",
+   "source": "K_E (GP-E start) = T's harmonic cut; 69 [0]: K_E(1/2) = 267-296 at G = 10-12 (mid), 349 pess"
+  },
+  "kappa_R": {
+   "value": 142.48,
+   "ind": null,
+   "status": "PROVED",
+   "source": "06"
+  },
+  "kappa_ct": {
+   "value": null,
+   "ind": 2.0,
+   "status": "OPEN",
+   "source": "47 §5.1 ||C L_ct||_{T->X_S}; 1-D test 0.6-3.9 (47 §5.2)"
+  },
+  "S_norm": {
+   "value": null,
+   "ind": 0.5,
+   "status": "OPEN",
+   "source": "47 §5.1 ||L_tt^-1 L_tc C L_ct||_T; Schur-rule design value (47 §5.3)"
+  },
+  "beta_tc": {
+   "value": null,
+   "ind": 1.0,
+   "status": "OPEN",
+   "source": "64 §2.2 NEW: ||L_tt^-1 L_tc||_{X_S->T}"
+  },
+  "Ep_X": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "source": "D2: ||E^p||_X (36 §4, 48): X-proxy 0.95 (N10 raw, Galerkin, p=8), ~0.1-0.16 (LSQ / syn)"
+  },
+  "eps_round": {
+   "value": null,
+   "ind": 1e-06,
+   "status": "OPEN",
+   "source": "38 certinv a-posteriori + 48 §4 amplification (delta<=4e-6 rel)"
+  },
+  "eps_tt": {
+   "value": null,
+   "ind": 0.0,
+   "status": "OPEN",
+   "source": "D1-b: 0 if Lax-Milgram exact on T with wall/Stokes; else parametrix defect"
+  },
+  "A_core": {
+   "value": null,
+   "ind": 3000.0,
+   "status": "OPEN",
+   "source": "||A_dagger||_{Y_S->X_S} by column sweep (64 §3.2); triangle bound H_p*||T|| ~1e7-1e10"
+  },
+  "E_nw": {
+   "value": null,
+   "ind": 1560.0,
+   "status": "INDICATIVE",
+   "source": "43 §4 non-wall e-block"
+  },
+  "B_nw": {
+   "value": null,
+   "ind": 1120.0,
+   "status": "INDICATIVE",
+   "source": "24/43 b-block non-wall"
+  },
+  "b_wall": {
+   "value": null,
+   "ind": 77000.0,
+   "status": "INDICATIVE",
+   "source": "39 b-row wall, m slot (target 4.5e-12)"
+  },
+  "W_blk": {
+   "value": null,
+   "ind": 2100.0,
+   "status": "INDICATIVE",
+   "source": "39 d1/2 wall block after split"
+  },
+  "A_ext": {
+   "value": null,
+   "ind": 1500.0,
+   "status": "ASSUMED",
+   "source": "exterior/far-wake blocks (03, AGP, AR4; 07) at final drag"
+  },
+  "kappa_Q": {
+   "value": null,
+   "ind": 1000.0,
+   "status": "OPEN",
+   "source": "47 §3 item 3: ||C Q||_{L2(D)->X_S}"
+  },
+  "L0": {
+   "value": 299.67,
+   "ind": null,
+   "status": "PROVED",
+   "source": "27 §1 (2 kappa_R + 14.70)"
+  },
+  "L1": {
+   "value": 286.96,
+   "ind": null,
+   "status": "PROVED",
+   "source": "27 §1 (2 kappa_R + 2)"
+  },
+  "C_TA": {
+   "value": null,
+   "ind": 0.0,
+   "status": "OPEN",
+   "source": "64 §2.4 NEW GAP: tail -> T-row omega/grad omega/P~ on A=[98,99]; 0 iff A is tail-free"
+  },
+  "use_supGP": {
+   "value": 0,
+   "ind": null,
+   "status": "PROVED",
+   "source": "D1-e decided: GP-E (59 accepted, v16); no sup-GP on D"
+  },
+  "tau_A": {
+   "value": null,
+   "ind": 11.22,
+   "status": "INDICATIVE",
+   "source": "02 v10 N96 (pre-rdeal; lower bound on G_W, 45 N2)"
+  },
+  "ell_K": {
+   "value": null,
+   "ind": 0.0156,
+   "status": "INDICATIVE",
+   "source": "30: layer scale sqrt(nu/(K Omega)) at K=287"
+  },
+  "A_w": {
+   "value": null,
+   "ind": 3000.0,
+   "status": "OPEN",
+   "source": "30 §6.2 core inverse on wall-flux class (must be computed)"
+  },
+  "B_w": {
+   "value": null,
+   "ind": 100.0,
+   "status": "OPEN",
+   "source": "30 §6.2 layer part of core wall field"
+  },
+  "Gamma_t": {
+   "value": null,
+   "ind": 1.0,
+   "status": "OPEN",
+   "source": "30 §7 tail wall trace ratio"
+  },
+  "q_w": {
+   "value": null,
+   "ind": 0.3,
+   "status": "INDICATIVE",
+   "source": "30/45 wall loop q(K_GP)"
+  },
+  "c_Gamma": {
+   "value": null,
+   "ind": 0.004,
+   "status": "INDICATIVE",
+   "source": "19 §2 collar commutator coefficient"
+  },
+  "Xi": {
+   "value": null,
+   "ind": 10.0,
+   "status": "OPEN",
+   "source": "19 §2 collar datum (IFACE-REG)"
+  },
+  "z_refl": {
+   "value": null,
+   "ind": 0.1,
+   "status": "OPEN",
+   "source": "24 §1.2/31 R9 reflection parametrix mismatch at r=100 (sup-GP harmonics only)"
+  },
+  "G_W": {
+   "value": null,
+   "ind": 11.22,
+   "status": "INDICATIVE",
+   "source": "wall shear sup; 20 §3.5 layer drift mismatch G/(K Omega)"
+  },
+  "z_ec": {
+   "value": null,
+   "ind": 0.05,
+   "status": "OPEN",
+   "source": "core/interior -> exterior rows (T-row, DtN in A)"
+  },
+  "z_ce": {
+   "value": null,
+   "ind": 0.05,
+   "status": "OPEN",
+   "source": "exterior -> core rows"
+  },
+  "eps_ext": {
+   "value": null,
+   "ind": 0.0,
+   "status": "OPEN",
+   "source": "exterior group-A inverse defect (exact inverse => 0)"
+  },
+  "F_S": {
+   "value": null,
+   "ind": 1e-12,
+   "status": "OPEN",
+   "source": "||F(xbar)||_{Y_S} (working target)"
+  },
+  "F_T": {
+   "value": null,
+   "ind": 1e-12,
+   "status": "OPEN",
+   "source": "theta_Y||P_T F(xbar)||_{Y_T} (x-bar not in T: Galerkin/aliasing residual)"
+  },
+  "r_cap": {
+   "value": null,
+   "ind": 0.03,
+   "status": "INDICATIVE",
+   "source": "10 §B.3: ball must stay in the certified Omega range"
+  },
+  "theta_g": {
+   "value": null,
+   "ind": 3.16,
+   "status": "INDICATIVE",
+   "source": "69 §2.1: free scaling of the g slot (scanned externally; JSON cannot scan it)"
+  },
+  "Gam_E": {
+   "value": null,
+   "ind": 0.684,
+   "status": "INDICATIVE",
+   "source": "69 §1.3 ||L_gg^-1||_{Y_E->g} = sqrt(rho0^2/(s0 Om K)+lam rho2^2/nu)/(1-q); formula PROVED (cond. D1-b pressure), sups ASSUMED"
+  },
+  "beta_gc": {
+   "value": null,
+   "ind": 1.38,
+   "status": "INDICATIVE",
+   "source": "69 §2.3 ||L_gg^-1 L_gc||_{X_S->g} <= Gam_E w+(C+ kap_grad^B + G+ kap_0^B); kap's PROVED (Lemma 69-G), sups ASSUMED"
+  },
+  "beta_gt": {
+   "value": null,
+   "ind": 1.14,
+   "status": "INDICATIVE",
+   "source": "69 §2.4 ||L_gg^-1 L_gt||_{T->g} <= Gam_E w+(C+/Lam + G+/Lam^2); PROVED formula, Lam_P = 4 global"
+  },
+  "ell_cg": {
+   "value": null,
+   "ind": 0.024,
+   "status": "INDICATIVE",
+   "source": "69 §2.2 ||L_cg v||_{l2L2(band)}/||v||_g, min(route a, Riesz route b with Lam3 = 30 ASSUMED)"
+  },
+  "kappa_QB": {
+   "value": null,
+   "ind": 1000.0,
+   "status": "OPEN",
+   "source": "69 §2.2 ||C||_{l2L2(band)->X_S} (band part of 63 A1 / 64 kappa_Q); certinv. kappa_cg = ||C L_cg|| composite may replace kappa_QB*ell_cg"
+  },
+  "ctg_T": {
+   "value": null,
+   "ind": 1.43,
+   "status": "INDICATIVE",
+   "source": "69 §2.6 ||L_tt^-1|| * ell_tg = 46.4 * 0.0308 (route a); PROVED formula given D1-b"
+  },
+  "Sg": {
+   "value": null,
+   "ind": 1.16,
+   "status": "INDICATIVE",
+   "source": "69 §2.5 ||L_gg^-1 L_{g,ct} A_ct L_{ct,g}||_g: core path 0.029 (c_nn = 1 ASSUMED) + T path 1.13 (Lemma 69-T kOm-aware, Lam_P = 4); 0.38 at Lam_P = 10"
+  },
+  "E_collar_free": {
+   "value": null,
+   "ind": 1,
+   "status": "INDICATIVE",
+   "source": "69 §4 design switch: 1 = E supported in r <= 98 (collar [98,100] carried by the exterior/collar class; e<->g = 19 §2 commutator), 0 = E up to R1 = 100 (59 as written)"
+  },
+  "z_eI": {
+   "value": null,
+   "ind": 2600.0,
+   "status": "INDICATIVE",
+   "source": "69 §4.1 ||A_{e<-interface rows}|| per unit interface sup datum (63 A11 C_P chain ~2.6e3)"
+  },
+  "c_inf": {
+   "value": null,
+   "ind": 3.14,
+   "status": "INDICATIVE",
+   "source": "69 §1.4 sum_k ||v_k||_inf <= c_inf ||v||_g (58 c_E = 1, alpha = 1/2 > 1/4); PROVED formula"
+  },
+  "z_ge": {
+   "value": null,
+   "ind": 0.04,
+   "status": "OPEN",
+   "source": "69 §4.3 collar/exterior class -> E rows (19 §2 commutator at |k| >= K_E, IFACE-REG / 54 N1); NOT derived, plug-in = c_Gamma*Xi"
+  },
+  "lip_T_gg": {
+   "value": null,
+   "ind": 1.3,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row T_gg (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "lip_T_gc": {
+   "value": null,
+   "ind": 0.775,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row T_gc (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "lip_T_gt": {
+   "value": null,
+   "ind": 2.97,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row T_gt (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "lip_E_cc": {
+   "value": null,
+   "ind": 763.0,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row E_cc (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "lip_E_gc": {
+   "value": null,
+   "ind": 26.4,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row E_gc (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "lip_E_gg": {
+   "value": null,
+   "ind": 53.3,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row E_gg (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "lip_E_gt": {
+   "value": null,
+   "ind": 85.5,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row E_gt (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "lip_E_tt": {
+   "value": null,
+   "ind": 40.9,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row E_tt (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "lip_E_ct": {
+   "value": null,
+   "ind": 41.8,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row E_ct (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "lip_S_gI": {
+   "value": null,
+   "ind": 128000.0,
+   "status": "INDICATIVE",
+   "source": "69 §6 Lip row S_gI (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)"
+  },
+  "kappa_ctB": {
+   "value": null,
+   "ind": 2.0,
+   "status": "OPEN",
+   "source": "69 §2.4 ||P_B C L_ct||_{T->X_S}: band rows (K_E-25 <= |k| < K_E) of the kappa_ct composite; certinv (free with kappa_ct). Plug-in = kappa_ct (no band gain)"
+  },
+  "joint": {
+   "value": null,
+   "ind": 1,
+   "status": "INDICATIVE",
+   "source": "69 §3 design switch: 1 = exact (T+E) block inverse B, then Gauss-Seidel with the core (recommended); 0 = Gauss-Seidel c,t then g (59 §4.2)"
+  },
+  "rho": {
+   "value": null,
+   "ind": 0.755,
+   "status": "INDICATIVE",
+   "source": "69 §3.1 T<->E loop ||L_gg^-1 L_gt L_tt^-1 L_tg||_g = Gam_E m_gt ell_tg (Lemma 69-T); 0.431 / 0.234 at Lam_P = 6.03 / 10; must be < 1"
+  },
+  "mu_gt": {
+   "value": null,
+   "ind": 24.5,
+   "status": "INDICATIVE",
+   "source": "69 §3.1 Gam_E*m_gt, m_gt = w+(C+ y^B + G+ z^B) (kOm-aware T band outputs per unit Y_T datum); 14.0 / 7.58 at Lam_P = 6.03 / 10"
+  },
+  "Sg_core": {
+   "value": null,
+   "ind": 0.0286,
+   "status": "INDICATIVE",
+   "source": "69 §2.5 core path of S_g (c_nn = 1 ASSUMED for the band core H1/L2 response)"
+  },
+  "Sg_Tchain": {
+   "value": null,
+   "ind": 0.378,
+   "status": "INDICATIVE",
+   "source": "69 §3.2 T-chain part L_gt T L_tc C L_cg (kappa_tcQ = 0.5 ASSUMED); 0.215 / 0.117 at Lam_P = 6.03 / 10"
+  },
+  "kappa_tcQ": {
+   "value": null,
+   "ind": 0.5,
+   "status": "OPEN",
+   "source": "54 §6 ||L_tc C_T||_{Y_T->Y_T} (enters Sg_Tchain; already folded into its value)"
+  }
+ },
+ "z0_entries": [
+  {
+   "row": "c",
+   "col": "c",
+   "name": "eps_core(D2+round)",
+   "expr": "Ep_X + eps_round",
+   "source": "36 §4, 48, 38"
+  },
+  {
+   "row": "c",
+   "col": "t",
+   "name": "glue kappa_ct/theta_T",
+   "expr": "kappa_ct/theta_T",
+   "source": "47 §5.1"
+  },
+  {
+   "row": "t",
+   "col": "c",
+   "name": "glue theta_T*beta*Ep (NEW)",
+   "expr": "theta_T*Ep_X*(joint*(beta_tc+ctg_T*beta_gc)*(1/(1-rho)) + (1-joint)*beta_tc)",
+   "source": "64 §2.2; 69 §3"
+  },
+  {
+   "row": "t",
+   "col": "t",
+   "name": "glue ||S||",
+   "expr": "joint*(S_norm + ctg_T*beta_gc*kappa_ctB)*(1/(1-rho)) + (1-joint)*S_norm",
+   "source": "47 §5.1; 69 §3"
+  },
+  {
+   "row": "t",
+   "col": "t",
+   "name": "tail coercivity defect",
+   "expr": "eps_tt",
+   "source": "47 §2 / D1-b"
+  },
+  {
+   "row": "c",
+   "col": "g",
+   "name": "wall Wiener Z_tc",
+   "expr": "use_supGP*A_w*tau_A*0.7805*ell_K/sqrt(6)/(1-q_w)*Gamma_t",
+   "source": "30 §6.2 (1)"
+  },
+  {
+   "row": "g",
+   "col": "c",
+   "name": "wall Wiener Z_ct",
+   "expr": "use_supGP*tau_A*B_w/(K_T*Omega)",
+   "source": "30 §6.2 (2)"
+  },
+  {
+   "row": "g",
+   "col": "g",
+   "name": "wall drift mismatch G/(K Om)",
+   "expr": "use_supGP*G_W/(K_T*Omega)",
+   "source": "20 §3.5, 13 §7"
+  },
+  {
+   "row": "e",
+   "col": "c",
+   "name": "Z0^Gamma collar c_G*Xi",
+   "expr": "c_Gamma*Xi",
+   "source": "19 §2"
+  },
+  {
+   "row": "g",
+   "col": "c",
+   "name": "Z0^Gamma reflection (supGP)",
+   "expr": "use_supGP*z_refl",
+   "source": "24 §1.2, 31 R9"
+  },
+  {
+   "row": "e",
+   "col": "t",
+   "name": "Z0^Gamma tail trace (NEW)",
+   "expr": "C_TA/theta_T",
+   "source": "64 §2.4"
+  },
+  {
+   "row": "e",
+   "col": "c",
+   "name": "interface core->ext",
+   "expr": "z_ec",
+   "source": "18, 34"
+  },
+  {
+   "row": "c",
+   "col": "e",
+   "name": "interface ext->core",
+   "expr": "z_ce",
+   "source": "18, 34"
+  },
+  {
+   "row": "e",
+   "col": "e",
+   "name": "exterior defect",
+   "expr": "eps_ext",
+   "source": "03/07/08"
+  },
+  {
+   "row": "c",
+   "col": "g",
+   "name": "c<-g kappa_cg/theta_g (69)",
+   "expr": "kappa_QB*ell_cg/theta_g",
+   "source": "69 §2.2"
+  },
+  {
+   "row": "g",
+   "col": "c",
+   "name": "g<-c theta_g beta_gc Ep (69)",
+   "expr": "theta_g*Ep_X*(joint*(beta_gc+mu_gt*beta_tc*nu*(1-q2))*(1/(1-rho)) + (1-joint)*(beta_gc+beta_gt*beta_tc))",
+   "source": "69 §2.3; 69 §3"
+  },
+  {
+   "row": "g",
+   "col": "g",
+   "name": "g<-g Schur S_g (69)",
+   "expr": "joint*(Sg_core+Sg_Tchain)*(1/(1-rho)) + (1-joint)*Sg",
+   "source": "69 §2.5; 69 §3"
+  },
+  {
+   "row": "t",
+   "col": "g",
+   "name": "t<-g (69)",
+   "expr": "theta_T/theta_g*(joint*(beta_tc+ctg_T*beta_gc)*(1/(1-rho))*kappa_QB*ell_cg + (1-joint)*(ctg_T + beta_tc*kappa_QB*ell_cg))",
+   "source": "69 §2.6; 69 §3"
+  },
+  {
+   "row": "g",
+   "col": "t",
+   "name": "g<-t (69)",
+   "expr": "theta_g/theta_T*(joint*(beta_gc*kappa_ctB + rho*S_norm/ctg_T)*(1/(1-rho)) + (1-joint)*(beta_gc*kappa_ctB + beta_gt*S_norm))",
+   "source": "69 §2.4; 69 §3"
+  },
+  {
+   "row": "e",
+   "col": "g",
+   "name": "e<-g E->interface (69)",
+   "expr": "(1-E_collar_free)*z_eI*kappa_R*c_inf/theta_g + E_collar_free*c_Gamma*Xi/theta_g",
+   "source": "69 §4"
+  },
+  {
+   "row": "g",
+   "col": "e",
+   "name": "g<-e collar->E (OPEN)",
+   "expr": "theta_g*z_ge*(joint*(1/(1-rho)) + (1-joint))",
+   "source": "69 §4.3; 69 §3"
+  }
+ ],
+ "lip_rows": [
+  {
+   "yrow": "S",
+   "name": "core x core -> Y_S",
+   "expr": "L0 + L1/sigma_b",
+   "source": "27 §1, 43"
+  },
+  {
+   "yrow": "S",
+   "name": "tail -> interface sup",
+   "expr": "2*kappa_R**2*0.564*c_E/(Lam_P*theta_T)",
+   "source": "47 §4.1 row 4"
+  },
+  {
+   "yrow": "S",
+   "name": "tail -> T-row derivs (GAP)",
+   "expr": "2*kappa_R*C_TA/theta_T",
+   "source": "64 §2.4"
+  },
+  {
+   "yrow": "T",
+   "name": "core x core -> Y_T",
+   "expr": "2*I_W*C_grad",
+   "source": "47 §4.1 row 1"
+  },
+  {
+   "yrow": "T",
+   "name": "core x tail -> Y_T",
+   "expr": "2*(1/Lam_P + C_grad/Lam_P**2)/sqrt(2)/theta_T",
+   "source": "47 §4.1 row 2 (x2 both orders)"
+  },
+  {
+   "yrow": "T",
+   "name": "tail x tail -> Y_T",
+   "expr": "2*sqrt(2*K_T)*0.564*c_E/(Lam_P**2*theta_T**2)",
+   "source": "47 §4.1 row 3 + RC-28 C8"
+  },
+  {
+   "yrow": "T",
+   "name": "E x E -> Y_T (69)",
+   "expr": "lip_T_gg/theta_g**2",
+   "source": "69 §6"
+  },
+  {
+   "yrow": "T",
+   "name": "E x core -> Y_T (69)",
+   "expr": "lip_T_gc/theta_g",
+   "source": "69 §6"
+  },
+  {
+   "yrow": "T",
+   "name": "E x T -> Y_T (69)",
+   "expr": "lip_T_gt/(theta_g*theta_T)",
+   "source": "69 §6"
+  },
+  {
+   "yrow": "S",
+   "name": "-> Y_E rows (69, conservative in S)",
+   "expr": "lip_E_cc + lip_E_gc/theta_g + lip_E_gg/theta_g**2 + lip_E_gt/(theta_g*theta_T) + lip_E_tt/theta_T**2 + lip_E_ct/theta_T",
+   "source": "69 §6"
+  },
+  {
+   "yrow": "S",
+   "name": "E -> interface sup (69)",
+   "expr": "(1-E_collar_free)*lip_S_gI/theta_g",
+   "source": "69 §6"
+  }
+ ],
+ "A_blocks": {
+  "SS": "max(A_core, E_nw, sigma_b*(B_nw+b_wall), W_blk, A_ext, theta_g*(Gam_E*(joint*(1/(1-rho))+(1-joint)) + (joint*(beta_gc+mu_gt*beta_tc*nu*(1-q2))*(1/(1-rho)) + (1-joint)*(beta_gc+beta_gt*beta_tc))*A_core))",
+  "ST": "max(kappa_Q, theta_g*(joint*mu_gt*(1/(1-rho)) + (1-joint)*beta_gt*(1/(nu*(1-q2))) + (joint*(beta_gc+mu_gt*beta_tc*nu*(1-q2))*(1/(1-rho)) + (1-joint)*(beta_gc+beta_gt*beta_tc))*kappa_Q))",
+  "TS": "theta_T*(joint*ctg_T*Gam_E*(1/(1-rho)) + (joint*(beta_tc+ctg_T*beta_gc)*(1/(1-rho)) + (1-joint)*beta_tc)*A_core)",
+  "TT": "theta_T*((1/(nu*(1-q2)))*(joint*(1/(1-rho))+(1-joint)) + (joint*(beta_tc+ctg_T*beta_gc)*(1/(1-rho)) + (1-joint)*beta_tc)*kappa_Q)"
+ },
+ "Y0_direct": false
+}

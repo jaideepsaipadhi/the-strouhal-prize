@@ -1,0 +1,27 @@
+Omega = 0.42, theta* = 0.0893, NP = 1024, eps factor 2
+  c0: float sup 47.02, closed-form bound 56.65
+  k = 26 s = 18.84: kernels/FFT done 525 s; eps0 near wall 3.59e-03
+     G      n=0: old 108.1 (+H 0.0), localized 100.0 (+H 0.00)
+/root/cyl/prod/final_proof/scripts/brow_l1.py:207: RuntimeWarning: invalid value encountered in multiply
+  if route == 2: cS = Rm[2, 1]*hS; cH = Rm[2, 1]*hH
+     G      r_e = 1.00000: b =    319.0 (coef_S    319.0, coef_H    12.5; n=0  100.0; S by route young/CS/hold ['219', '0', '0']; N_c med near wall 8, max 512)
+     G      r_e = 1.01592: b =    267.6 (coef_S    267.6, coef_H     5.0; n=0  100.0; S by route young/CS/hold ['168', '0', '0']; N_c med near wall 16, max 512)
+     G      r_e = 1.50000: b =    127.6 (coef_S    127.6, coef_H     4.7; n=0  100.0; S by route young/CS/hold ['28', '0', '0']; N_c med near wall 64, max 512)
+=== k = 26 (s = 18.84) slot G     : b =    319.0  (coef_S    319.0, coef_H    12.5, worst r_e 1.0000)
+     mP2    n=0: old 193.5 (+H 83.5), localized 154.9 (+H 22.64)
+     mP2    r_e = 1.00000: b =    806.4 (coef_S    775.9, coef_H    72.0; n=0  154.9; S by route young/CS/hold ['621', '0', '0']; N_c med near wall 128, max 512)
+     mP2    r_e = 1.01592: b =    689.3 (coef_S    606.0, coef_H    61.6; n=0  154.9; S by route young/CS/hold ['451', '0', '0']; N_c med near wall 256, max 512)
+     mP2    r_e = 1.50000: b =    404.3 (coef_S    311.0, coef_H    36.1; n=0  154.9; S by route young/CS/hold ['156', '0', '0']; N_c med near wall 256, max 512)
+=== k = 26 (s = 18.84) slot mP2   : b =    806.4  (coef_S    775.9, coef_H    72.0, worst r_e 1.0000)
+  c0: float sup 496.5, closed-form bound 591.3
+  k = 3000 s = 202.36: kernels/FFT done 268 s; eps0 near wall 4.13e-01
+     G      n=0: old 95.9 (+H 0.0), localized 95.2 (+H 0.00)
+     G      r_e = 1.00000: b =    790.8 (coef_S    790.8, coef_H     4.7; n=0   95.2; S by route young/CS/hold ['696', '0', '0']; N_c med near wall 32, max 2048)
+     G      r_e = 1.00148: b =    755.5 (coef_S    755.5, coef_H     4.2; n=0   95.2; S by route young/CS/hold ['660', '0', '0']; N_c med near wall 64, max 2048)
+     G      r_e = 1.50000: b =    601.5 (coef_S    601.5, coef_H     3.6; n=0   95.2; S by route young/CS/hold ['506', '0', '0']; N_c med near wall 64, max 2048)
+=== k = 3000 (s = 202.36) slot G     : b =    790.8  (coef_S    790.8, coef_H     4.7, worst r_e 1.0000)
+     mP2    n=0: old 171.6 (+H 74.1), localized 138.0 (+H 5.90)
+     mP2    r_e = 1.00000: b =   1383.2 (coef_S   1383.2, coef_H    47.1; n=0  138.0; S by route young/CS/hold ['1206', '0', '40']; N_c med near wall 64, max 2048)
+     mP2    r_e = 1.00148: b =   1315.1 (coef_S   1315.1, coef_H    42.3; n=0  138.0; S by route young/CS/hold ['1144', '0', '33']; N_c med near wall 128, max 2048)
+     mP2    r_e = 1.50000: b =   1019.4 (coef_S   1019.4, coef_H    22.7; n=0  138.0; S by route young/CS/hold ['881', '0', '0']; N_c med near wall 128, max 2048)
+=== k = 3000 (s = 202.36) slot mP2   : b =   1383.2  (coef_S   1383.2, coef_H    47.1, worst r_e 1.0000)

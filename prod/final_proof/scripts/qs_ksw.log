@@ -1,0 +1,8 @@
+# qs_core scale=0.5 Lt=4 Mc=2 Mb=4 pfar=1.0: nJ/m=697 nT/m=116 nq=2200 p_max=32 Om=0.441435; setup 2s
+  k=   0: p=9.137e-17 (min -2.31e-01)  q*=0.0000 | coer(Sig)/nu=1.0000 coer(Ltt)/nu=1.0000 Stokes coer/nu=1.0000 | adj-cross 1.7e-18 | g(T*)=||Sig^-1||=32.5 | q_rel=0.0000 | cond(GT' scaled)=1.2e+00 | q_S=0.0000 q_B=0.0000
+  k=  25: p=1.227e-02 (min -4.57e-02)  q*=0.8966 | coer(Sig)/nu=0.1717 coer(Ltt)/nu=0.1967 Stokes coer/nu=1.0000 | adj-cross 1.0e-17 | g(T*)=||Sig^-1||=35.6 | q_rel=0.4011 | cond(GT' scaled)=2.3e+00 | q_S=1.9295 q_B=0.0024
+  k=  90: p=8.426e-03 (min -1.66e-02)  q*=0.6159 | coer(Sig)/nu=0.2089 coer(Ltt)/nu=0.1998 Stokes coer/nu=1.0000 | adj-cross 1.4e-16 | g(T*)=||Sig^-1||=33.5 | q_rel=0.2738 | cond(GT' scaled)=2.5e+00 | q_S=0.8604 q_B=0.0058
+  k= 150: p=7.023e-03 (min -1.19e-02)  q*=0.5134 | coer(Sig)/nu=0.2365 coer(Ltt)/nu=0.2217 Stokes coer/nu=1.0000 | adj-cross 1.8e-16 | g(T*)=||Sig^-1||=33.0 | q_rel=0.2282 | cond(GT' scaled)=2.5e+00 | q_S=0.6608 q_B=0.0058
+  k= 250: p=5.762e-03 (min -8.71e-03)  q*=0.4212 | coer(Sig)/nu=0.3030 coer(Ltt)/nu=0.2776 Stokes coer/nu=1.0000 | adj-cross 2.2e-16 | g(T*)=||Sig^-1||=32.7 | q_rel=0.1873 | cond(GT' scaled)=2.6e+00 | q_S=0.5113 q_B=0.0029
+  k= 289: p=5.438e-03 (min -7.96e-03)  q*=0.3975 | coer(Sig)/nu=0.3341 coer(Ltt)/nu=0.3039 Stokes coer/nu=1.0000 | adj-cross 2.6e-16 | g(T*)=||Sig^-1||=32.7 | q_rel=0.1767 | cond(GT' scaled)=2.6e+00 | q_S=0.4741 q_B=0.0021
+# total 433s

@@ -1,0 +1,5 @@
+# T*_L lever, layout 16,10 Lt=6 Mq=6 nc/m=127 nt/m=96 | build 29s
+#    k | gam_tt/nu  nu*g_T  sin2_a(J,T*_L) adj-resid
+    25 |  -2.8951  1.0000   0.2474 1.6e-18
+   289 |  -2.8950  0.9936   0.3329 1.3e-17
+# total 203s

@@ -1,0 +1,9 @@
+grid 128x12, R=3.0, a=0.75, nu=0.0308, Jy=3 (radial tail Lam_y=16.8); closed U: Phi=G(x)(a/pi)sin(pi y/a)
+
+== streamline weight w(x)=exp(-beta R cos(x/R)) (U_x w_x <= 0 where h'>0), ring Fourier M=12  [0s]
+beta=0.00 (w ratio        1)         nx=  25  | gam/nu= 0.497  ||S||=  0.419  S_cert=  0.925  kct=  0.922
+beta=0.25 (w ratio     4.48)         nx=  25  | gam/nu= 0.496  ||S||=   0.42  S_cert=  0.926  kct=  0.923
+beta=0.50 (w ratio     20.1)         nx=  25  | gam/nu= 0.496  ||S||=   0.42  S_cert=  0.929  kct=  0.924
+beta=1.00 (w ratio      403)         nx=  25  | gam/nu=-0.090  ||S||=  0.423  S_cert=    inf  kct=  0.931
+beta=2.00 (w ratio 1.63e+05)         nx=  25  | gam/nu=-4.301  ||S||=  0.435  S_cert=    inf  kct=  0.957
+done 15s

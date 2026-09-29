@@ -1,0 +1,2 @@
+[ 1163.6s] Re=50.00 |R|_inf=7.94e+01 Om=0.387955 St=0.12349 C_D=2.08216 |om_k|=1.27e+01 4.89e+00 6.00e+00 2.45e+00
+[ 1163.6s] STOP: Newton did not converge at Re=50.00 (reduce the Re step)

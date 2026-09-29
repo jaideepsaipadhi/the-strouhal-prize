@@ -1,0 +1,90 @@
+
+=== Lam_P = 4.0 ===
+C_TA^R(k=  0) =     121.4   (Lemma 3' residual identity, RECOMMENDED)
+C_TA^R(k=100) =     889.2   (Lemma 3' residual identity, RECOMMENDED)
+Lip S-row via Lemma 3': (J,t) 69.8/theta_T, (c,t) 3.66e+03/theta_T, (t,t) 483.7/theta_T^2
+C_TA^w(k=  0) =     925.0   (pressure-slot route, superseded) [f 15.5, circles 2.05, h 2.08, G 59.1, pressure 846.3]
+C_TA^w(k=100) =    7225.0   (pressure-slot route, superseded) [f 15.5, circles 2.05, h 2.08, G 59.1, pressure 7146.3]
+C_TA^(a)(k=  0) ~  4.34e+04   (level-4 local bootstrap, order of magnitude)
+C_TA^(a)(k=100) ~  1.51e+05   (level-4 local bootstrap, order of magnitude)
+Lip S-row, (J,t) weak: 174.0/theta_T   (old Agmon bridge 2 kR^2 0.564 c_E/Lam = 1.72e+05/theta_T at c_E=30)
+Lip S-row, (c,t) weak P-row Omega-class: 3e+04/theta_T ;  (t,t) weak: 6040.8/theta_T^2
+
+=== Lam_P = 6.03 ===
+C_TA^R(k=  0) =      83.0   (Lemma 3' residual identity, RECOMMENDED)
+C_TA^R(k=100) =     420.8   (Lemma 3' residual identity, RECOMMENDED)
+Lip S-row via Lemma 3': (J,t) 37.3/theta_T, (c,t) 1.61e+03/theta_T, (t,t) 196.9/theta_T^2
+C_TA^w(k=  0) =     619.9   (pressure-slot route, superseded) [f 6.8, circles 1.11, h 0.92, G 29.8, pressure 581.3]
+C_TA^w(k=100) =    3392.1   (pressure-slot route, superseded) [f 6.8, circles 1.11, h 0.92, G 29.8, pressure 3353.5]
+C_TA^(a)(k=  0) ~  4.34e+04   (level-4 local bootstrap, order of magnitude)
+C_TA^(a)(k=100) ~  1.51e+05   (level-4 local bootstrap, order of magnitude)
+Lip S-row, (J,t) weak: 104.9/theta_T   (old Agmon bridge 2 kR^2 0.564 c_E/Lam = 1.14e+05/theta_T at c_E=30)
+Lip S-row, (c,t) weak P-row Omega-class: 1.32e+04/theta_T ;  (t,t) weak: 2585.5/theta_T^2
+
+=== assembler (64 z0z2_assemble.py, theta_T/sigma_b scan only; Lam_P = 4) ===
+-- S0 64 as-is (gap ignored)
+    theta_T* = 4.217   sigma_b* = 10   (theta_Y = 1)
+    Z0 = 0.7186   (binding row: g)
+    Z2 = 5.195e+08  (binding row T; A_TS*Lip_S=5.19e+08, A_TT*Lip_T=1.49e+05)
+    residual target ||F(xbar)||_Y < (1-Z0)^2/(2 Z2 ||A||) = 6.03e-15
+    VERDICT: FAIL [ASSUMED] -- 2 Z2 Y0 = 17.7 >= (1-Z0)^2 = 0.0792
+-- S1 (c) tail-free [INVALID]
+    theta_T* = 3.162   sigma_b* = 8.66   (theta_Y = 1)
+    Z0 = 0.7825   (binding row: c)
+    Z2 = 3.273e+06  (binding row T; A_TS*Lip_S=3.16e+06, A_TT*Lip_T=1.16e+05)
+    residual target ||F(xbar)||_Y < (1-Z0)^2/(2 Z2 ||A||) = 7.45e-13
+    VERDICT: FAIL [ASSUMED] -- 2 Z2 Y0 = 0.0838 >= (1-Z0)^2 = 0.0473
+-- S2 (b)+Lemma3', C_TA^R(k=0)
+    theta_T* = 74.99   sigma_b* = 0.1   (theta_Y = 1)
+    Z0 = 2.1   (binding row: t)
+    Z2 = 7.268e+08  (binding row T; A_TS*Lip_S=7.24e+08, A_TT*Lip_T=2.64e+06)
+    VERDICT: FAIL [ASSUMED] -- Z0 = 2.1 >= 1 (row t)
+-- S2 (b)+Lemma3', C_TA^R(k=100)
+    theta_T* = 177.8   sigma_b* = 0.1   (theta_Y = 1)
+    Z0 = 5.091   (binding row: e)
+    Z2 = 1.708e+09  (binding row T; A_TS*Lip_S=1.7e+09, A_TT*Lip_T=6.26e+06)
+    VERDICT: FAIL [ASSUMED] -- Z0 = 5.09 >= 1 (row e)
+-- S2p pressure-slot, C_TA^w(k=0) [superseded]
+    theta_T* = 177.8   sigma_b* = 0.1   (theta_Y = 1)
+    Z0 = 5.292   (binding row: e)
+    Z2 = 1.788e+09  (binding row T; A_TS*Lip_S=1.78e+09, A_TT*Lip_T=6.26e+06)
+    VERDICT: FAIL [ASSUMED] -- Z0 = 5.29 >= 1 (row e)
+-- S3 (a) level-4 bridge
+    theta_T* = 1334   sigma_b* = 0.1   (theta_Y = 1)
+    Z0 = 32.63   (binding row: e)
+    Z2 = 5.033e+10  (binding row T; A_TS*Lip_S=5.03e+10, A_TT*Lip_T=4.42e+07)
+    VERDICT: FAIL [ASSUMED] -- Z0 = 32.6 >= 1 (row e)
+
+=== Z0 with full diagonal scaling (Perron root of the 4x4 block-norm matrix, plug-ins, Ep=0) ===
+   (edge e<-t lies on a cycle only through c<-e, g<-c, t<-g: t->e->c->g->t)
+   C_TA =         0   rho(Z0) = 0.6361
+   C_TA =       121   rho(Z0) = 0.7077
+   C_TA =       889   rho(Z0) = 0.8702
+   C_TA =       925   rho(Z0) = 0.8748
+   C_TA =  7.23e+03   rho(Z0) = 1.2145
+   C_TA =  4.34e+04   rho(Z0) = 1.7200
+
+=== theta_e-extended scan (theta_T, sigma_b, theta_e), Lam_P = 4, consistent GP-E baseline ===
+-- S0 64 as-is (gap ignored)                    theta_e*=1 theta_T*=4.22 Z0=0.719 [c=0.624, t=0.584, g=0.719, e=0.09] Z2=5.2e+08 target=6.03e-15
+-- S1 (c) tail-free [INVALID]                   theta_e*=1 theta_T*=3.16 Z0=0.782 [c=0.782, t=0.563, g=0.758, e=0.09] Z2=3.32e+06 target=7.51e-13
+-- S2 (b)+Lemma3', C_TA^R(k=0)                  theta_e*=0.1 theta_T*=13.3 Z0=0.92 [c=0.75, t=0.867, g=0.637, e=0.92] Z2=3.28e+07 target=2.47e-15
+-- S2 (b)+Lemma3', C_TA^R(k=100)                theta_e*=0.0562 theta_T*=42.2 Z0=1.44 [c=1.04, t=1.44, g=0.612, e=1.19] Z2=4.98e+08 target=nan
+-- S2p pressure-slot, C_TA^w(k=0) [superseded]  theta_e*=0.0562 theta_T*=42.2 Z0=1.44 [c=1.04, t=1.44, g=0.612, e=1.24] Z2=5.77e+08 target=nan
+-- S3 (a) level-4 bridge                        theta_e*=0.0178 theta_T*=178 Z0=4.34 [c=2.92, t=4.06, g=0.603, e=4.34] Z2=4.27e+10 target=nan
+
+=== sensitivity of S2 (k=0) in the theta_e-extended scan: which 66 inputs bind ===
+-- S2 as run
+        theta_e*=0.1 theta_T*=13.3 Z0=0.92 Z2=3.28e+07 A=SS=3.54e+04, ST=1e+03, TS=4e+04, TT=1.48e+04 target=2.47e-15
+        Lip>1: core x core -> Y_S=525, tail -> interface (66)=279, core x core -> Y_T=31.7, tail x tail -> interface (66)=2.72
+-- S2, (c,t) Omega-class row -> 0
+        theta_e*=0.1 theta_T*=13.3 Z0=0.92 Z2=2.18e+07 A=SS=3.54e+04, ST=1e+03, TS=4e+04, TT=1.48e+04 target=3.71e-15
+        Lip>1: core x core -> Y_S=525, tail -> interface (66)=5.24, core x core -> Y_T=31.7, tail x tail -> interface (66)=2.72
+-- S2, no lift penalty (C_hm=46.4, defect 0)
+        theta_e*=0.1 theta_T*=17.8 Z0=0.856 Z2=3.97e+07 A=SS=4.72e+04, ST=1e+03, TS=5.33e+04, TT=1.86e+04 target=4.92e-15
+        Lip>1: core x core -> Y_S=522, tail -> interface (66)=210, core x core -> Y_T=31.7, tail x tail -> interface (66)=1.53
+-- S2, C_TA = 0 (tail-trace cycle removed)
+        theta_e*=1 theta_T*=4.22 Z0=0.719 Z2=1.58e+07 A=SS=1.12e+04, ST=1e+03, TS=1.27e+04, TT=4.69e+03 target=1.98e-13
+        Lip>1: core x core -> Y_S=328, tail -> interface (66)=884, core x core -> Y_T=31.7, tail x tail -> Y_T=1.68, tail x tail -> interface (66)=27.2
+-- S1 (c) for reference (INVALID)
+        theta_e*=1 theta_T*=3.16 Z0=0.782 Z2=3.32e+06 A=SS=8.4e+03, ST=1e+03, TS=9.49e+03, TT=3.31e+03 target=7.51e-13
+        Lip>1: core x core -> Y_S=338, core x core -> Y_T=31.7, tail x tail -> Y_T=2.99

@@ -1,0 +1,48 @@
+[
+ {
+  "block": "k=0 drag",
+  "n": 6192,
+  "s": "[1.0043 +/- 3.09e-5]",
+  "sT": "[1.004321 +/- 3.55e-7]",
+  "s_overlap": true,
+  "excl0": true,
+  "s_abs_low": 1.0043115461193164,
+  "Linv_inf": 31088.112098152502,
+  "Linv_1": 36718.73275803824,
+  "Minv_inf": 31348.170304336614,
+  "Minv_1": 38644.152537112284,
+  "smin_L_low": 2.959776946700023e-05,
+  "smin_M_low": 2.8731083704797837e-05,
+  "modes": [
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "max_dW": [
+   1.3559454335366716e-06
+  ],
+  "max_dLam": [
+   0.0010002848995980715
+  ],
+  "t": 681.2848801612854,
+  "nparts": 16,
+  "n_iface": 2352,
+  "rss_GB": 3.217456,
+  "elim_check": "b8_block selftest (L0^D - L0 = u v^T through gal_jac, small size)",
+  "fixS_invariance": NaN,
+  "drag_imag_rel": 0.0,
+  "U_outside_fixS": 0.0,
+  "bm": null,
+  "drop_rowsum_max": 0.0,
+  "svd_L": [
+   7.23566362650445e-05,
+   0.00023394319669814943
+  ],
+  "svd_M": [
+   7.272533175417863e-05,
+   0.00023339284832946802
+  ],
+  "t_svd": 295.52153301239014
+ }
+]

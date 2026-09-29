@@ -1,0 +1,539 @@
+  W12: the steady (n = 0) decay exponent κ in van Baalen’s
+                    downstream theorem
+  Where the 14 comes from, what replaces it, the ceiling 12 , and what x0 that buys
+
+
+
+
+                                            Abstract
+    Sources. G. van Baalen, JMFM 9 (2007) 295–342, published numbering. Text via pdftotext
+-layout; pp. 314–319 were checked on the rendered images. Also vb/VB2.tex, vb/referee2/REF2.tex
+with ref2 kappa.py/json, rp/RP.tex, rp/referee/REF RP.tex. Artifacts in /root/cyl/w12/:
+ w12 kappa.py→w12 kappa.json: max–min, kernel norms, check of Lemma W1, sizing. About
+   3 min; run python3 /root/cyl/w12/w12 kappa.py.
+ w12 terms.py→w12 terms.json: the four limiting terms evaluated on the model wake. About
+   30 s.
+ w12 j2.py→w12 j2.json: the two J2 terms over x ∈ [4, 105 ]. About 1 min.
+C4.tex and ledger.json were not modified.
+    Results. (a) The limiting estimates. Exactly four steady estimates hold κ at 41 . Every other
+steady exponent is 12 minus bookkeeping (φ, η, ξ, 2r
+                                                   1
+                                                     , εi ).
+ T1: ∂y ωN,2 in L∞ (Prop. 3.9).
+ T2: ∂y ωN,4 in L∞ (Prop. 3.12).
+ T3: ∂y vN,2 in Lr (Prop. 3.10), and ∂y uN,2 through (3.3).
+ T4: ∂y vN,4 and uN,4 (Props. 3.13–3.14).
+T1 and T2 lose through an L2 kernel bound: L2 × L2 → L∞ applied to ∂y P . T3 and T4 lose
+through Lemma 3.7, whose√     local branch ignores the crossover between the Poisson scale and the
+heat scale at x − x̃ ∼ x. (b) Replacements. Lemma W1 is a sharp local branch of Lemma 3.7
+with constant 4; it is proved. With it, T3 and T4 gain ⟨x0 ⟩−1/2 . This is proved relative to
+(3.4) and the explicit n = 0 conjugate-Poisson kernel, whose constants are also explicit. T1 and
+                                                             ′
+T2 gain ⟨x0 ⟩−(1/2−1/(2r)−η) once the kernel is taken in Lr (interpolating the paper’s own L1 and
+  2                        r
+L bounds) and ∂y P in L . That is conditional on A.6 and on the unnamed kernel exponents of
+p. 318, both at n = 0. For T1 the constant grows like r. (c) Products. No weight changes, so (3.4) is
+used exactly as printed; proved. Products of two oscillating modes that land in n = 0 are covered
+in the paper’s ℓ1 norm (proved, relative to (3.4)). In RP’s split norm they are conditional on
+W6′ . (d) κ. Under (1.16), the steady max–min rises from 41 (REF2) to sup = 21 , which is not
+attained. conditional, on (3.4), A.6, p. 318 and REF2’s n = 0 reduction of Props. 3.8–3.11.
+(e) Ceiling. κ > 12 is impossible in the paper’s framework: a single explicit test field shows it
+(closed-negative, proved). (f) What stops exactly 12 . Three things:
+ an L∞ /L1 -endpoint logarithm in the ∂y ω components of (1.15), which is the parabolic Calderón–
+   Zygmund endpoint (infer);
+ φ > 0, forced by ∥Hν∥p with p ↓ 1. As φ ↓ 0 this inflates ρ by ≈ |a2 |x−φ      0 ∥g1 ∥p , i.e. +19 at
+   φ = 0.1 and +90 at φ = 0.05 (measured arithmetic);
+ r < ∞.
+The lift logarithm a6 = a1 P0 a3 vanishes for symmetric flow (proved from the definitions). No
+drag-proportional logarithm appears at relative order x−1/2 (Shows: a5 = a21 multiplies h with no
+log). (g) x0 at Re = 50. The unit-constant figure at κ = 12 , 7 × 102 –3.7 × 103 radii, assumes a pure
+power. With the endpoint log, i.e. what is actually established up to constants, it becomes 3 × 104 –
+3 × 106 radii. With the paper’s norm at φ = 0.1 (κ = 0.4 and ρ inflated) it is 1.5 × 104 –6 × 106
+radii. All of these are unit-constant lower sketches. REF2’s figure at κ = 14 is 1.2 × 107 –3.4 × 108
+radii.
+
+
+                                                 1
+Contents
+1 What the paper sets up (Shows)                                                                                                2
+
+2 Task 1: the estimates that hold the steady exponent below 12                                                                  3
+
+3 Task 2: sharper estimates                                                                                                     4
+
+4 Task 3: the products                                                                                                          5
+
+5 Task 4: is there an intrinsic obstruction?                                                                                    6
+
+6 Task 5: x0 at Re = 50 (steady sector only)                                                                                    7
+
+7 Task 6: W12 sub-items                                                                                                         8
+
+
+Conventions
+Status words: proved, certified-computation, measured, conditional, open, closed-negative,
+retracted, superseded. Shows means read in the paper, with page and a verbatim quote. Infer
+means my deduction. Each claim gives its argument first and then its conclusion in a separate sen-
+tence. RI1 names the quantity each conclusion runs on and checks it in the regime used. “Steady”
+means n = 0 inputs and n = 0 output: the P0 kernels acting on P0 q. Paper units are Re = 1;
+xradii = xpaper /λ with λ = 25 at Re = 50. I write wσ (x) = ⟨x⟩σ .
+
+
+1       What the paper sets up (Shows)
+ Norm, (1.15), p. 302: “|||(u, v, ω)||| = |||u|||∞, 1 + |||u|||q, 1 − 1 + |||∂y u|||r,1− 1 −η + |||v|||∞,1−φ + |||v|||p,1−φ− 1 +
+                                                                  2               2   q             2r                      p
+    |||∂y v|||r, 3 − 1 −ξ + |||ω|||2, 3 + |||ρβ ω|||2, 3 − β + |||∂y ω|||∞, 3 + |||∂y ω|||1,1 ”.
+              2   2r                4                4   2                    2
+
+
+ Contraction, p. 308: “|||F(u1 , ..) − F(u2 , ..)||| ≤ C2 ⟨x0 ⟩−κ |||(u1 − u2 , ..)|||ρ̃ . . . for all ui , vi and ωi ,
+  i = 1, 2 with |||(ui , vi , ωi )||| ≤ ρ̃”. Also (3.6), p. 312: “|||(uN , vN , ωN )||| ≤ C⟨x0 ⟩−κ |||(u, v, ω)|||2 ”.
+
+ Products, (3.4), p. 309 (rendered): “|||P |||m, 3 − 1 + |||∂y P |||n,2− 1 −η + |||ρβ P |||2, 5 − β ≤ C|||(u, v, ω)|||2 ,
+                                                                      2   2m                   2n        4   2
+    |||Q|||m,2−φ− 1 + |||ρβ Q|||2, 7 −φ− β + |||∂y Q|||n, 5 − 1 −ξ ≤ C|||(u, v, ω)|||2 . . . for all 1 ≤ m ≤ ∞ and
+                 2m                4     2                2  2n
+    1 ≤ n ≤ r”.
+                                                                                                                 −|k|x
+                                          , L2 = k2|k|nτ   ” and “K13 (x, k) = |k|e
+                                                             2
+ n = 0 kernels. P. 306: “L1 = k2 +(nτ
+                                   k
+                                       )2          +(nτ )2                      ik+nτ σ ”. P. 337:
+                                                       y
+  “P0 K12 (x, y) = π1 x2 +y
+                         x                        1
+                                                                                            / L1 ”. P. 325:
+                            2 and P0 K13 (x, y) = π x2 +y 2 . This shows that P0 K13 (x, y) ∈
+  “P0 L1 = 11, P0 L2 = 0”.
+
+ Lemma 3.7, p. 313: “A pp21 ,q
+                               2 ,s                 1−q1 −p1 + ⟨x⟩s−p2 max(⟨x⟩1−q2 , ⟨x ⟩1−q2 ) . . . while
+                                                                                                 
+                                 ,q1 (x, x0 ) ≤ C ⟨x⟩                                    0
+                                                                                     Rx            ⟨x̃⟩−q1 ⟨x⟩s ⟨x̃⟩−q2 
+  the same inequality holds with max(·) replaced by ln(1+x) if q2 = 1”. Here A = x0 dx̃ min (x−x̃)       p1 , (x−x̃)p2
+
+  (p. 312).
+
+ Parameters, (1.16), p. 302: “1 < p ≤ q < 2, r > 2, 1 − p1 < φ < 1+2r            r
+                                                                                    , 0 ≤ η < 14 − φ2 ,
+  min(φ, η) ≤ ξ ≤ 21 , 12 + ξ − η − 2φ > 0 . . . ”. The proofs also use ξ ≥ φ (VB2 E2).
+
+
+
+
+                                                                          2
+2      Task 1: the estimates that hold the steady exponent below 12
+REF2’s steady list (ref2 kappa.py, kB) is min( 12 , 12 − η + ξ − φ, 21 − φ, 12 − ξ, 14 − η, 14 , 12 − (1 + 2r
+                                                                                                           1
+                                                                                                              )φ, 12 −
+        φ
+ξ + η − r ). Only four estimates produce a fixed deficit ( 41 ). All other entries are 21 minus parameters
+that may be taken to 0.
+
+ Term                Paper text (verbatim, page)                        Exponent       Losing ingredient
+                                                                        1
+ T1:    ∂y ωN,2 ,    p.     314,            Prop.        3.9:           4 − ε2 − η     L2          kernel      bound:
+                                2, 23 , 21
+ L∞                          3
+                                                                                       |K6 |2 ∥∂y P ∥2 (A.6 with
+                                            
+                     “+C ⟨x⟩ 2 A 1−ε , 7 −η (x, x0 ) + . . .”;
+                                         2 4
+                                                                                       ξ3 = 2 − 2ε2 ). The source
+                     p. 315: “κ̃(ε1 , ε2 ) = min( 12 − φ, 12 −
+                                                                                       weight 47 − η is (3.4) at
+                     ε1 − η, 14 − ε2 − η)”
+                                                                                       n = 2.
+ T2: ωN,4            p. 317: “κ2,1 = 41 − η”; p. 318:                   1
+                                                                        4 −η           Only L1 and L2 kernel
+                     “there are exponents p ≥ 0 and q <                                norms are listed.          The
+                     1 such that ∥K1 + K6 + K7 ∥1,{p,q} ,                              |||∂y ω|||∞, 32 component then
+                     ∥K2 ∥1,{p,q} , ∥K1 + K6 + K7 ∥2,{p,q} ,                                                    7
+                                                                                       needs ∥∂y P ∥2 ∼ x− 4 +η ,
+                     ∥K2 ∥2,{p,q} . . . are all bounded”                               giving
+                                                                                                     1
+                                                                                                  x− 4 +η   exactly
+                     and “we easily get ∥(0, 0, ωN,4 )∥ ≤                              (Infer: the paper omits
+                              1
+                     C⟨x0 ⟩η− 4 ”                                                      this computation).
+ T3:      ∂y vN,2    p. 316:      “∥∂y vN,2 (x)∥r, 23 − 2r1 −ξ ≤ 14 (REF2)             Lemma 3.7’s local branch
+ (∂y uN,2     via         3    1   Rx                             −7+ 1               uses only the
+                                                                                                  R first entry of
+                     C⟨x⟩ 2 − 2r −ξ x0 dx̃ min E29(x−x̃)      , x̃ 4 2r3 ”
+ (3.3))                                                − 1 −ξ
+                                                   ⟨x̃⟩ 4   2r    (x−x̃) 2             the min ( (x − x̃)−1/2 ∼
+                     and “|∂y K13 (x)|2 ≤ Cx      − 32
+                                                      ”                                x1/2 ). The Poisson width
+                                                                                       √ − x̃ and the heat width
+                                                                                       x                       √
+                                                                                         x̃ cross at x − x̃ ∼ x,
+                                                                                       and this is ignored (two-
+                                                                                       scale mismatch).
+                                                                        1
+ T4:     ∂y vN,4 ,   pp.      318–319,               Prop.     3.13:    4              Same as T3 for the back-
+ uN,4                “∥∂y vN,4 (x)∥r, 32 − 2r1 −ξ                   ≤                  ward Poisson kernel (J2 ).
+                     C⟨x⟩ − 14 ∞
+                              R
+                                      dz z
+                                                   1
+                                           − 94 + 2r +η        − 21
+                                                        (z − 1) +                      The (z − 1)−5/8 term is the
+                                  1
+                             − 58                                                      PK13 part and is absent at
+                     (z − 1)         ”; Prop. 3.14: “The bounds
+                                                                                       n = 0.
+                     on vN,4 . . . apply mutatis mutandis”
+
+   The other ingredients the owner listed.
+ The lossy v-weight (⟨x⟩1−φ , REF RP F2). At n = 0 it costs only −φ, not a fixed amount. But
+  φ > 1 − p1 , and that turns into a constant penalty (§5).
+ Hölder/Young exponent choice: this is T1 and T2.
+ Poisson/Biot–Savart step: this is T3 and T4, and the loss is the lemma, not the kernel.
+ The log term: it is not what limits the exponent (§4).
+Lemma 3.7’s ln(1 + x) for q2 = 1 (p. 313) produces the −ε1 entries (the choice ε1 = φ, p. 315). The
+same proof gives ln(x/x0 ) in the far branch, and supx≥x0 x−1/2 ln(x/x0 ) = 2e ⟨x0 ⟩−1/2 costs nothing.
+   Conclusion (Task 1). The steady 14 comes from T1–T4 and from nothing else. Status: proved
+as a reading of the printed bounds. That no other steady term is worse than 12 − O(φ, η, ξ, 1r ) is
+REF2’s inference, re-checked here on the printed exponents of Props. 3.8–3.11; the line-by-line n = 0
+reduction remains W11. RI1: the load-bearing quantities are the source weights 47 − η (T1, T2) and
+                    √
+the crossover scale x (T3, T4).
+
+
+
+
+                                                                   3
+3    Task 2: sharper estimates
+Lemma W1 (sharp local branch; proved). Let 0 ≤ p1 < 1 < p2 , a, b > 0, T ∈ (0, ∞]. Then
+                       Z T                                     1       1  pp2−p
+                                                                               −1    1−p1
+                             min(a t−p1 , b t−p2 ) dt ≤             +       a 2 1 b p2 −p1 .
+                         0                                    1 − p1 p2 − 1
+
+Proof. Split at t∗ = (b/a)1/(p2 −p1 ) . The piece below t∗ is ≤ at∗1−p1 /(1 − p1 ) and the piece above is
+≤ bt1−p
+     ∗
+        2
+          /(p2 − 1). Both at1−p
+                            ∗
+                                1
+                                  and bt∗1−p2 equal a(p2 −1)/(p2 −p1 ) b(1−p1 )/(p2 −p1 ) . □ For p1 = 12 , p2 = 32
+the constant is 4. certified-computation check against quadrature (lemmaW1 check T3): ratio
+0.78–0.95 for x = 102 –105 . By contrast, the local branch of Lemma 3.7, times x2 , grows like x1/4
+(4.5 → 25), whereas the true integral times x2 stays between 3.1 and 3.8.
+
+Lemma W2 (n = 0 Poisson kernels, explicit; proved). |P0 K13 (t)|2 = |P0 K12 (t)|2 = (2πt)−1/2 and
+                                       −3/2
+|∂y P0 K13 (t)|2 = |∂y P0 K12 (t)|2 = t2√π .
+
+                                                                    s2                1
+                                                                                                     R (1−s2 )2             4s2
+                                                                                            = π2 ,                                 = π4 .
+                                                          R                    R                                      R
+Proof. Use p. 337’s closed forms, scale y = ts, and               (1+s2 )2
+                                                                           =       (1+s2 )2            (1+s2 )4
+                                                                                                                  =       (1+s2 )4
+Checked by quadrature in conjPoisson. □
+
+Proposition W3 (T3). Argument. At n = 0, ∂y vN,2 = J1 [K13 , ∂y Q] = J1 [∂y K13 , Q]. For each x̃
+take the smaller of two Young bounds into Lr :
+ |K13 |2 ∥∂y Q∥n with n1 = 12 + 1r , which lies in [1, r];
+ |∂y K13 |2 ∥Q∥m with m  1
+                            = 21 + 1r .
+By (3.4), ∥∂y Q(x̃)∥n ≤ C⟨x̃⟩−q1 and ∥Q(x̃)∥m ≤ C⟨x̃⟩−q2 , with q1 = 94 − 2r
+                                                                          1
+                                                                             − ξ and q2 = 47 − φ − 2r
+                                                                                                    1
+                                                                                                      .
+Take x ≥ 2x0 .
+                                                                                             1  ξ+φ
+ On x̃ ∈ [x/2, x], Lemmas W1–W2 with a ≃ x−q1 , b ≃ x−q2 give ≤ C x−(q1 +q2 )/2 = Cx−2+ 2r + 2 .
+ On [x0 , x/2] the second branch gives ≤ Cx−3/2 ⟨x0 ⟩1−q2 .
+                    3   1
+Multiplying by ⟨x⟩ 2 − 2r −ξ :
+                                                1  ξ−φ         3                1
+              ∥∂y vN,2 (x)∥r, 3 − 1 −ξ ≤ C ⟨x⟩− 2 − 2 + ⟨x0 ⟩− 4 +φ−ξ ≤ C⟨x0 ⟩− 2
+                                                                     
+                                                                                                           (ξ ≥ φ).
+                             2   2r
+
+
+For x0 ≤ x ≤ 2x0 , only the first estimate is needed. Conclusion. T3’s exponent is min( 21 + ξ−φ   3
+                                                                                               2 , 4 +ξ −
+φ) ≥ 21 , up from 41 . ∂y uN,2 follows through (3.3), and K12 has the same constants. proved, relative
+to (3.4). RI1: the crossover t∗ = (b/a) = x1/2−(ξ−φ) lies inside (0, x/2) for x ≥ 4, so the regime is the
+one used.
+
+Proposition W4 (T4). Argument. ∂y vN,4 (x) = −J2 [∂y K13 , Q] = −J2 [K13 , ∂y Q], with t =
+x̃ − x ∈ (0, ∞) and ⟨x̃⟩ ≥ ⟨x⟩. The same two branches with a = Cx−q1 and b = Cx−q2 , together
+with Lemma W1 on (0, ∞), give ≤ 4Cx−(q1 +q2 )/2 , hence gain ⟨x0 ⟩−1/2−(ξ−φ)/2 . The paper’s other vN,4
+bounds (p. 319) have exponents 21 − εφ and 12 once the (z − 1)−φ/4 and (z − 1)−1/(4p) (PK13 ) factors
+are dropped at n = 0. Conclusion. T4 and uN,4 reach ≥ 12 . proved, relative to (3.4).
+
+Proposition W5 (T1). Argument. This needs three facts from Lemma A.6 at n = 0.
+ A.6 (p. 338), verbatim: “For all 1 ≤ β ≤ 3, 14 ≤ ξ2 ≤ 1 and 1 ≤ ξ3 ≤ 25 , there exists a constant
+  C > 0 such that ∥K6 ∥1,{0,ξ2 } + ∥K6 ∥2,{0, ξ3 } + ∥K6 ∥∞,{ 1 ,2} + ∥∂y K6 ∥∞,{1,3} + . . . ≤ C”.
+                                                 2                     2
+
+ Hence |K6 (t)|1 ≤ C min(t−1/4 , t−1 ) and |K6 (t)|2 ≤ C min(t−1/2 , t−5/4 ).
+                                                  1−2/r      2/r             1 1         1      R∞
+ By log-convexity of Ls norms, |K6 (t)|r′ ≤ |K6 |1     |K6 |2 ≤ C min(t− 4 − 2r , t−1− 2r ), so 0 |K6 (t)|r′ dt ≤
+  C(2 + 2r).
+
+
+                                                              4
+Now bound ∂y ωN,2 = −J1 [K6 , ∂y P ] in two ranges.
+                                                                             1
+ On x̃ ≥ x/2: ∥K6 ∗ ∂y P ∥∞ ≤ |K6 |r′ ∥∂y P ∥r , with ∥∂y P ∥r ≤ C⟨x̃⟩−(2− 2r −η) by (3.4) at n = r.
+ On x̃ ≤ x/2: ∥∂y K6 ∗ P ∥∞ ≤ |∂y K6 (t)|∞ ∥P ∥1 ≤ Cx−2 x̃−1 .
+Adding the two ranges,
+              3                                    1  1         1                        1    1
+          ⟨x⟩ 2 ∥∂y ωN,2 (x)∥∞ ≤ C (2 + 2r)⟨x⟩− 2 + 2r +η + x− 2 ln xx0 ≤ C ′ (r)⟨x0 ⟩−( 2 − 2r −η) .
+                                                                       
+
+
+Conclusion. T1 moves from 14 − ε2 − η to 21 − 2r     1
+                                                       − η, with constant ∝ r. Optimising r ∼ ln x
+turns this into the same bound with a single ln x. conditional on A.6 at n = 0: the paper omits
+its details, but the power laws are measured (K6 n0 norms: large-t slopes −0.995, −1.119, −1.244
+against −1, − 98 , − 54 ). The other ωN,2 components already sit at 12 − ε1 − η or better (p. 314). RI1:
+r′ ∈ (1, 2) requires r > 2, which is in (1.16).
+
+Proposition W6 (T2). Argument. Take p. 318’s statement at n = 0 (quoted in §2): |K(t)|s ≤
+C⟨t⟩p t−q for s = 1, 2, q < 1. By log-convexity the same holds for s = r′ . Then
+                                 Z ∞
+       3                       3                                                                1    1
+                                     e−t C⟨t⟩p t−q dt sup ∥∂y P (x̃)∥r + ∥∂y Q(x̃)∥r ≤ C⟨x0 ⟩−( 2 − 2r −η) .
+                                                                                    
+   ⟨x⟩ 2 ∥∂y ωN,4 (x)∥∞ ≤ ⟨x⟩ 2
+                                 0                  x̃≥x
+
+The other components are:
+ ω in L2 : ⟨x0 ⟩φ−1 (p. 318);
+ ∂y ω in L1 : |EK|1 ∥∂y P ∥1 , giving 21 − η;
+ ρβ ω via (3.1): 41 + β2 and 12 .
+Here the constant does not grow with r, because e−t localises the kernel. Conclusion. T2 reaches
+1    1                                                                       −t
+2 − 2r − η. conditional on the unnamed (p, q) of p. 318 at n = 0 (routine: e Ki at n = 0 is the
+backward Λ+ mode).
+
+Measured check on the model wake. (w12 terms.json, w12 j2.json; measured.) The model
+                √
+wake is u = f0 / x, v = ω = f1 /(2x) ((1.4)–(1.6), a1 = 1). Let G(x0 ) = maxx≥x0 of the weighted
+norm.
+ Local slopes d ln G/d ln x0 over x0 = 4–256:
+    – T1: −0.35 → −0.49;
+    – T3: −0.45 to −0.47;
+    – T2 (as a function of x, since J2 does not see x0 ): −0.15 → −0.500 by x = 104 ;
+    – T4: −0.30 → −0.487 at x = 105 , approaching − 21 slowly.
+ None stalls at − 14 .
+ This is one smooth field, so it is consistent with W3–W6 but does not prove them.
+
+
+4    Task 3: the products
+Argument. W3–W6 use only these instances of (3.4) as printed, with the paper’s weights: P ∈ L1 ,
+∂y P ∈ Lr , Q ∈ Lm (m ∈ (1, 2)), ∂y Q ∈ Ln (n ∈ (1, 2)), and ∂y Q ∈ Lr . No weight of (1.15) is changed.
+The ∂y R weight with REF2’s F4 typo is not used.
+ Mean×mean. The products are unchanged, so they survive.
+
+ Osc×osc→ n = 0. P   The paper’s norm is ℓ1 in n (p. 301: “∥f (x)∥p,σ = ⟨x⟩σ n∈Z ∥fn (x, ·)∥Lp ”).
+                                                                             P
+  Hence ∥P0 (f g)∥ ≤ n ∥fn ∥ ∥g−n ∥ ≤ ∥f ∥ ∥g∥. The same (3.4) bounds hold for P0 P and P0 Q with
+  time-periodic inputs. W3–W6 act only on P0 q with P0 kernels, so they hold for the n = 0 output
+  of time-periodic data too.
+
+                                                     5
+ RP’s split norm. This norm has faster periodic weights and τ -explicit constants. Decay can only
+  improve (REF RP F4(iv): Eulerian periodic velocity has width x and L2 size x−1/2 ). Any τ −a in
+  the periodic norm enters the n = 0 block as τ −2a , which is exactly REF RP F4(iii).
+
+Conclusion. The new estimates need no new weights. (3.4) survives for mean×mean and, in the
+paper’s ℓ1 norm, for osc×osc→ 0: proved, relative to (3.4). In RP’s split norm this is conditional
+on W6′ (τ -powers in the off-diagonal blocks).
+
+
+5    Task 4: is there an intrinsic obstruction?
+(a) Ceiling 21 . Argument. Take z = (u, 0, 0) with u = ⟨x⟩−1/2 g(y⟨x⟩−1/2 ), g ∈ C0∞ . Then P = Q =
+                       2
+R = 0 and S = − u2 . By (2.2)–(2.3) every J -term vanishes, vN = −L2 S = 0 (P0 L2 = 0), ωN = 0, and
+                    2
+uN = L1 S = − u2 .
+ |||z||| ≤ ∥g∥∞ + ∥g∥q + ∥g ′ ∥r =: M uniformly in x0 , since each weight is at most scale-invariant.
+                                              2
+ |||N (z)||| ≥ ⟨x0 ⟩1/2 ∥u(x0 )∥2∞ /2 = ∥g∥2 ∞ ⟨x0 ⟩−1/2 .
+                                 2
+(3.6) with exponent κ forces ∥g∥  ∞
+                               2M 2
+                                    ⟨x0 ⟩−1/2 ≤ C⟨x0 ⟩−κ for all large x0 . Conclusion. κ ≤ 21 for every
+admissible parameter choice: closed-negative for κ > 12 (proved; the quantifier “for all ui , vi , ωi ”
+is on p. 308). More generally, in any heat-scale-invariant norm the quadratic term carries exactly one
+extra x−1/2 under x → λ2 x, y → λy, u → u/λ (infer). The norm must be scale-invariant, since
+       √
+a1 f0 / x has to have finite norm. RI1: ⟨x⟩ ≃ x needs x0 ≫ 1, which holds.
+
+(b) The lift logarithm. Shows.
+ P. 303, Cor. 1.6: “a = (a1 , a2 , a3 , a4 , a21 , a1 P0 a3 )” and “a3 = M0 (SHν)”.
+ (1.9), p. 298: “− 2x1
+                         (a4 + a6 ln(x))f1 ( √yx ) + a5 h( √yx ) ”.
+ P. 327: “a6 = (−a1,2 , 0, 0, ln(x0 )a1 P0 a3 + a4,3 , 0, a1 P0 a3 )”.
+Argument.
+ For symmetric flow v is odd, so Hν (the v-trace) is odd. Then SHν = 0 (Sf = f (y) + f (−y),
+  p. 301), so a3 = 0 and a6 = 0.
+ The drag enters at relative order x−1/2 only through a5 = a21 , whose profile h carries no logarithm.
+ Even when a3 ̸= 0, the log inside the contraction is ln(x/x0 ): the drift of the wake centre starts at
+  x0 , as p. 327’s ln(x0 ) in a4 shows. And supx≥x0 x−1/2 ln(x/x0 ) = 2e ⟨x0 ⟩−1/2 .
+Conclusion. The lift log is zero for our flow (proved from the definitions). It would not obstruct
+κ = 21 in any case (infer). No drag-proportional log appears at the order that matters. Logs at
+higher relative orders (x−1 ln x) cannot affect κ ≤ 21 (infer). I could not check Guillod–Wittwer’s
+force-dependent exponents: the corpus has no copy. As far as I know they concern u∞ = 0. For
+u∞ ̸= 0, p. 297 says the force fixes the amplitudes: “the first order asymptotics in the wake are
+completely determined by the net force”.
+
+(c) Zero-frequency (Stokes-paradox) degeneracy. Shows, p. 337: “P0 K13 (x, y) ∈            / L1 ”. P. 302
+explains: “for the v component, we will need φ > 0. Namely . . . the optimal decay rate for v as x → ∞
+can only be obtained if Hν ∈ L1 . But (apart from symmetric flows), Hν(y) ∼ 1/y”.
+   Argument.
+ W3/W4 use only L2 norms of K13 , which are finite, so T3/T4 do not see the degeneracy.
+ It acts through the linear Lemma 3.6 (p. 312: “using . . . 1 − p1 ≤ φ < 21 ”): φ > 1 − p1 with p > 1.
+ Contrary to the parenthesis on p. 302, symmetry does not put Hν in L1 : a2 g1 (y/x0 )/x0 ∼ 1/y with
+  a2 = −a1 /2 ̸= 0 (infer from (1.4)–(1.5)).
+
+
+
+                                                   6
+ As φ ↓ 0 the data norm grows. The term ⟨x0 ⟩1−φ−1/p ∥v(x0 )∥p ≈ |a2 |x−φ                        2
+                                                                        0 ∥g1 ∥p with ∥g1 ∥p ∼ π(p−1) .
+  At |a2 | = 17.5 it adds +2 (φ = 0.25), +12 to +30 (φ = 0.1), +72 to +114 (φ = 0.05) and +360 to
+  +440 (φ = 0.02) over x0 = 104 –108 paper units (rho inflation vp term; measured arithmetic).
+ A redesign avoids this: put ∥ν∥1 in the data norm and bound K0 Hν = (P0 K13 ) ∗ ν by ∥ν∥1 /(π(x −
+  x0 )). That decouples φ from p and allows φ = 0 with p fixed. Cost: ρ rises by roughly π2 ∥ν∥1 ≈ 33
+  (infer).
+Conclusion. This is not an obstruction to the exponent. It is a δ-penalty in the paper’s norm and is
+removable by a routine-looking norm change (infer).
+
+(d) Is exactly 21 borderline? Argument.
+ T1 and the |||∂y ω|||1,1R part of ωN,2 put the kernel K6 ≈ ∂y2 Gt against ∂y P in L∞ (resp. L1 ). There
+                            x
+  |K6 (t)|1 ≃ c/t, and 1 dt/t = ln x with cutoff t ∼ 1, not x0 .
+ This is the L∞ /L1 endpoint failure of the parabolic singular integral ∂y2 (∂x − ∂y2 )−1 .
+ It can be traded for x1/(2r) with constant ∝ r (W5), but not removed while the norm keeps |||∂y ω|||∞, 3
+                                                                                                         2
+  and |||∂y ω|||1,1 .
+ On the smooth model wake the logarithm does not appear (T1 slope → −0.49). It is a uniform-
+  over-the-ball effect.
+Conclusion. In the paper’s norm the honest target is 12 with one logarithm (≡ 12 − δ, C ∝ δ −1 ).
+Exactly 12 would need Ls (1 < s < ∞) in place of the endpoint components, or ∂x -control (the R6
+route). That is a norm redesign with unknown knock-on effects: open. That the logarithm is sharp
+for the ball is infer (no extremiser constructed).
+
+Best κ, stated separately.
+ Best rigorous, at the paper’s own standard (its (3.4) and Appendix A as stated, REF2’s n = 0
+  reduction of 3.8–3.11): κs = 21 − δ for every δ > 0, sup = 21 not attained. Max–min over (1.16):
+  0.4975 on the grid (w12 steady), 0.4898 at (φ, η, ξ, r) = (0.01, 0, 0.01, 50). REF2’s list gives 0.25.
+  conditional. Only W1, W2, W3, W4 and the ceiling are proved outright, relative to (3.4).
+ Best argued: 12 with a single ln x.
+ Ceiling: 21 , proved.
+ What blocks 21 with no log: the endpoint components (d), φ > 0 (c), and r < ∞.
+
+
+6     Task 5: x0 at Re = 50 (steady sector only)
+                                                         1/2
+The contraction needs ⟨x0 ⟩κ > F C1 C2 ρ (with a log: x0 ≥ F Cρ(1 + c ln x0 )). Here F = (1 + ε)2 /ε ∈
+{2 (stated), 4 (corrected)} and xradii
+                                 √ =x
+                                          paper /25. All constants are 1 unless stated. Every constant
+
+made explicit so far exceeds 1 (2 2, 1.79, Cp → ∞, Lemma W1’s 4, W5’s 2 + 2r), so every row is a
+lower sketch. (sizing, sizing log model, sizing scenarios.)
+
+    Scenario                                         ρ                                x0 (radii), F = 2 / 4
+    REF2/RP: κ = 41 (paper, steady)                  66–76     1.2 × 10 –2.1 × 10 / 1.9 × 108 –3.4 × 108
+                                                                       7          7
+
+    S1: paper norm, φ = 0.1, κ = 0.40, C = 1         85–95     1.5 × 104 –2.0 × 104 / 8.5 × 104 –1.1 × 105
+    S1′ : as S1 with C = r = 5                       85–95     8.4 × 105 –1.1 × 106 / 4.8 × 106 –6.3 × 106
+    S2: φ = 0 redesign, 21 with log, c = 41          100–110   3.1 × 104 –3.8 × 104 / 1.5 × 105 –1.8 × 105
+    S2: same, c = 1                                  100–110   4.8 × 105 –5.9 × 105 / 2.3 × 106 –2.8 × 106
+    S3: pure κ = 21 (no log), C = 1                  66–100    7.0 × 102 –1.6 × 103 / 2.8 × 103 –6.4 × 103
+
+Argument. Arithmetic on the displayed formulas, using the measured/analytic ρ from VB/REF2
+and the inflation or redesign estimates of §4(c). A one-factor C ∝ 1/δ model optimised over δ gives
+
+
+                                                    7
+ κ ≈ 0.44 and 1.6 × 106 –107 radii (sizing delta penalty, a = 1). That model is looser than the log
+ model, because x−1/2 ln x ≤ x−1/2+δ /(eδ) is itself lossy.
+     Conclusion. What W12 establishes up to constants (S1/S2) is 104 –106 radii. That is 1–4 orders
+ of magnitude better than κ = 41 , but still 1–3 orders above RP’s “7 × 102 –3.7 × 103 with W12”. That
+ figure (S3) needs the no-log 21 , which is open, and unit constants. conditional (unit constants, ρ
+ inflation infer). RI1: the conclusion runs on the coefficient c of the endpoint logarithm. Between
+ c = 14 and c = 1 the answer moves by a factor ≈ 15. c has not been computed.
+
+
+ 7    Task 6: W12 sub-items
+ W12.1 Identify the steady 41 -limiting estimates (T1–T4, with page and quote). Done (proved as a
+       reading).
+
+ W12.2 Lemma W1 (sharp local branch of Lemma 3.7, constant 4) and Lemma W2 (explicit n = 0
+       Poisson constants). proved.
+
+ W12.3 T3, T4 (and uN,2 , uN,4 via (3.3)) to ≥ 21 . proved, relative to (3.4).
+                   1
+ W12.4 T1 to 21 − 2r − η (equivalently 12 with a log). conditional on A.6 at n = 0. Remaining work
+       is routine (W3: heat-kernel closed forms).
+
+ W12.5 T2 to 12 − 2r
+                  1
+                     − η. conditional on p. 318’s kernel exponents at n = 0. Routine (W3).
+
+ W12.6 Line-by-line n = 0 re-derivation of Props. 3.8–3.11, including ln(1+x) → ln(x/x0 ) in Lemma 3.7.
+       Routine, long (inside W11).
+
+ W12.7 κ > 21 . closed-negative (proved for the paper’s norm; infer for any heat-scale-invariant
+       norm).
+
+ W12.8 Lift log. proved zero for symmetric flow; harmless in general (ln(x/x0 ); infer).
+
+ W12.9 φ = 0 via ∥ν∥1 in the data norm (removes the ρ-inflation). Routine-looking, open.
+
+W12.10 Pure κ = 21 (no endpoint log): replace |||∂y ω|||∞, 3 and |||∂y ω|||1,1 by Ls norms, or add ∂x -control.
+                                                           2
+       Hard, unknown whether true.
+
+W12.11 Coefficient c of the endpoint log, and explicit constants for W3–W6. Routine given W2/W6 ;
+       it decides S2’s factor 15.
+
+W12.12 ρ in the redesigned norm (VB/REF2 recomputation with ∥ν∥1 ). Routine computation.
+
+W12.13 Osc×osc→ n = 0 products in RP’s split norm. conditional on W6′ (REF RP F4(iii)).
+
+ W12 overall. RP listed it as “unknown whether true”. The exponent question (sup κs = 12 ) is now
+ conditional on the paper’s own lemmas, with the ceiling proved. The quantitative hope of 103
+ radii is not supported: it needs W12.10 (open, hard) plus constants ≈ 1.
+
+
+
+
+                                                       8
+Status summary
+Steady 14 comes only from T1–T4                            proved (reading) / REF2 inference for the rest
+Lemma W1 (sharp A local branch), Lemma W2                  proved
+T3, T4 →≥ 21                                               proved relative to (3.4)
+T1, T2 → 12 − 2r 1
+                    −η                                     conditional (A.6, p. 318 at n = 0)
+New weights needed? (3.4) survives?                        none; yes (proved); split norm conditional (W6′ )
+sup κs = 21 (not attained); 0.49 at a concrete point       conditional
+κ > 12                                                     closed-negative (proved)
+Lift log = 0 (symmetric); no drag log at order x−1/2       proved (definitions, p. 303)
+Exactly 12 without log                                     open
+x0 : 104 –106 radii (established exponent), 7×102 –6×103   conditional, unit-constant lower sketches
+(pure 12 )
+RP’s “7 × 102 –3.7 × 103 with W12”                         superseded by the two-tier statement above
+
+
+
+
+                                                  9
+

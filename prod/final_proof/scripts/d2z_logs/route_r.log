@@ -1,0 +1,45 @@
+N10 K3 state=syn r1=0.044  Nn=861  build 3s
+  ||J^-1||_X = 5.965e+05   ||J||_X = 1.778e+04   cond_X = 1.06e+10
+[r] certified coupled inverse (N10 K3, n=861): Z0^cc = ||I-AJ||_X <= 1.52e-06   ||A||_X <= 5.9651e+05   ||J^-1||_X <= 5.9651e+05  (float 5.9651e+05, ratio 1.000002)  3s
+    certinv.py (weighted-inf, w=1/(w_k W)): delta=9.46e-07  inv_bound=7.0043e+05  -> X bound (K+1)x = 2.802e+06  (loss vs direct X 4.7x)  t=1.4s
+done 7s
+N10 K5 state=syn r1=0.044  Nn=1345  build 3s
+  ||J^-1||_X = 1.121e+06   ||J||_X = 2.336e+04   cond_X = 2.62e+10
+[r] certified coupled inverse (N10 K5, n=1345): Z0^cc = ||I-AJ||_X <= 3.29e-06   ||A||_X <= 1.1213e+06   ||J^-1||_X <= 1.1213e+06  (float 1.1213e+06, ratio 1.000003)  6s
+    certinv.py (weighted-inf, w=1/(w_k W)): delta=1.68e-06  inv_bound=1.1649e+06  -> X bound (K+1)x = 6.989e+06  (loss vs direct X 6.2x)  t=2.8s
+done 11s
+N16 K3 state=syn r1=0.044  Nn=2043  build 4s
+  ||J^-1||_X = 8.041e+06   ||J||_X = 2.312e+04   cond_X = 1.86e+11
+[r] certified coupled inverse (N16 K3, n=2043): Z0^cc = ||I-AJ||_X <= 4.77e-05   ||A||_X <= 8.0408e+06   ||J^-1||_X <= 8.0412e+06  (float 8.0408e+06, ratio 1.000048)  12s
+    certinv.py (weighted-inf, w=1/(w_k W)): delta=1.21e-05  inv_bound=3.5799e+06  -> X bound (K+1)x = 1.432e+07  (loss vs direct X 1.8x)  t=6.2s
+done 22s
+N16 K5 state=syn r1=0.044  Nn=3199  build 8s
+  ||J^-1||_X = 8.946e+06   ||J||_X = 2.860e+04   cond_X = 2.56e+11
+[r] certified coupled inverse (N16 K5, n=3199): Z0^cc = ||I-AJ||_X <= 8.36e-05   ||A||_X <= 8.9465e+06   ||J^-1||_X <= 8.9472e+06  (float 8.9465e+06, ratio 1.000084)  47s
+    certinv.py (weighted-inf, w=1/(w_k W)): delta=2.18e-05  inv_bound=4.2235e+06  -> X bound (K+1)x = 2.534e+07  (loss vs direct X 2.8x)  t=24.8s
+done 67s
+N16 K5 state=raw  Nn=3199  build 8s
+  ||J^-1||_X = 1.405e+07   ||J||_X = 1.104e+05   cond_X = 1.55e+12
+[r] certified coupled inverse (N16 K5, n=3199): Z0^cc = ||I-AJ||_X <= 2.28e-04   ||A||_X <= 1.4051e+07   ||J^-1||_X <= 1.4055e+07  (float 1.4051e+07, ratio 1.000228)  47s
+    certinv.py (weighted-inf, w=1/(w_k W)): delta=7.32e-05  inv_bound=1.0506e+07  -> X bound (K+1)x = 6.303e+07  (loss vs direct X 4.5x)  t=25.5s
+done 67s
+N20 K3 state=syn r1=0.044  Nn=3111  build 9s
+  ||J^-1||_X = 4.729e+06   ||J||_X = 3.944e+04   cond_X = 1.87e+11
+[r] certified coupled inverse (N20 K3, n=3111): Z0^cc = ||I-AJ||_X <= 5.41e-05   ||A||_X <= 4.7294e+06   ||J^-1||_X <= 4.7297e+06  (float 4.7294e+06, ratio 1.000054)  39s
+    certinv.py (weighted-inf, w=1/(w_k W)): delta=2.21e-05  inv_bound=3.5940e+06  -> X bound (K+1)x = 1.438e+07  (loss vs direct X 3.0x)  t=20.3s
+done 60s
+N20 K3 state=raw  Nn=3111  build 8s
+  ||J^-1||_X = 3.502e+07   ||J||_X = 1.566e+05   cond_X = 5.48e+12
+[r] certified coupled inverse (N20 K3, n=3111): Z0^cc = ||I-AJ||_X <= 6.45e-04   ||A||_X <= 3.5023e+07   ||J^-1||_X <= 3.5046e+07  (float 3.5023e+07, ratio 1.000645)  29s
+    certinv.py (weighted-inf, w=1/(w_k W)): delta=3.03e-04  inv_bound=3.0983e+07  -> X bound (K+1)x = 1.239e+08  (loss vs direct X 3.5x)  t=15.7s
+done 47s
+N20 K5 state=syn r1=0.044  Nn=4875  build 10s
+  ||J^-1||_X = 1.351e+08   ||J||_X = 5.183e+04   cond_X = 7.00e+12
+[r] certified coupled inverse (N20 K5, n=4875): Z0^cc = ||I-AJ||_X <= 2.56e-03   ||A||_X <= 1.3507e+08   ||J^-1||_X <= 1.3542e+08  (float 1.3507e+08, ratio 1.002568)  87s
+    certinv.py (weighted-inf, w=1/(w_k W)): delta=1.09e-03  inv_bound=1.0506e+08  -> X bound (K+1)x = 6.303e+08  (loss vs direct X 4.7x)  t=45.2s
+done 126s
+N20 K5 state=raw  Nn=4875  build 8s
+  ||J^-1||_X = 4.706e+06   ||J||_X = 2.346e+05   cond_X = 1.10e+12
+[r] certified coupled inverse (N20 K5, n=4875): Z0^cc = ||I-AJ||_X <= 1.59e-04   ||A||_X <= 4.7061e+06   ||J^-1||_X <= 4.7069e+06  (float 4.7061e+06, ratio 1.000159)  58s
+    certinv.py (weighted-inf, w=1/(w_k W)): delta=4.33e-05  inv_bound=3.6055e+06  -> X bound (K+1)x = 2.163e+07  (loss vs direct X 4.6x)  t=31.9s
+done 86s

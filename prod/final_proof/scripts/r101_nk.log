@@ -1,0 +1,296 @@
+102 r101_nk.py -- 84 NK assembly rerun with the 101 weighted-tail inputs. FLOAT, INDICATIVE. P4 placeholders (z_ce = 0.05, L_lg = 0.01, kappa_QB = 4).
+[K=160] 78 E-hat design exists: rho^=4.97  A_t=inf A_g=inf  -> JOINT BLOCK NOT INVERTIBLE (rho^ >= 1): A_t/A_g at 160 UNAVAILABLE
+[K=290 design] rho^=0.5484 d=2.214 Gh=0.376 A_c=1771 A_t=194.6 A_g=770.2
+   loop g<-P~ x e<-g : Gh d G_P = 0.5535  => theta-free necessary E_x < 1.807 (P~ in e group)
+
+=== K_E = 290  ===
+ C_TA: old l2->l1(w) 2.354e+04 -> weighted-tail 680.8
+ S_R: 1.385e+05 -> 3689 (+S_H' 26.6);  T_L: 3.22e+06 -> 4.059e+04 (+T_H' 636)
+ rows: (J,t) 474.3 [99: 1.963e+04; 84 r78: 1.905e+04]  (c,t) 1757 [99: 1.763e+05; 84: 7.659e+04]  (t,t) 1966 [99: 1.67e+05; 84: 2.716e+06]
+ S_gt: 84 1.598e+07;  l2(w)-tail variant 6.061e+05 (C_w = 1.5110);  S_gg 8.52e+05 (unchanged: E x E)
+
+  -- K=290 C_TA=681 E_x=40.2 Sgt 84
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 8.691  eps=1e-05: 8.693  eps=1e-04: 8.713  eps=3e-04: 8.759  | eps* = None
+        floor (eps->0) Perron = 8.691; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 40.2
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.368  eps=1e-05: 0.5078  eps=1e-04: 0.9787  eps=3e-04: 1.41  | eps* = 0.000107
+        eps=5.35e-05: grid Z0 min 1.21 (theta grid too coarse vs Perron 0.804)
+        eps=1e-07: Perron 0.348, grid Z0 0.519, F* = 1.14e-15  Z2=2.23e+09 ||A||=4.54e+04 th(T,g,l,e)=(178,31.6,1e+03,0.1)
+          windows theta_T [100,1.78e+04] theta_g [17.8,3.16e+03];  Z2 needed for F=1e-12: 2.55e+06 (x876 over)
+          z2 rows S=2.23e+09, T=1.67e+09, G=1.15e+09 | Lip S=4.92e+04, T=31.8, E=1.84e+04
+          Lip_S terms core=4.54e+04, S_Jt=2.67, S_Om_t=9.88, S_tt=0.0622, S_gg=852, S_gc=18.2, S_gt=2.84e+03, S_Om_g=41.8  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 681 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00701 (x94.9)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 681 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.000502 (x1.33e+03)
+
+  -- K=290 C_TA=681 E_x=40.2 Sgt_w
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 8.691  eps=1e-05: 8.693  eps=1e-04: 8.713  eps=3e-04: 8.759  | eps* = None
+        floor (eps->0) Perron = 8.691; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 40.2
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.368  eps=1e-05: 0.5078  eps=1e-04: 0.9787  eps=3e-04: 1.41  | eps* = 0.000107
+        eps=5.35e-05: grid Z0 min 1.21 (theta grid too coarse vs Perron 0.804)
+        eps=1e-07: Perron 0.348, grid Z0 0.519, F* = 1.21e-15  Z2=2.11e+09 ||A||=4.54e+04 th(T,g,l,e)=(178,31.6,1e+03,0.1)
+          windows theta_T [100,1.78e+04] theta_g [17.8,3.16e+03];  Z2 needed for F=1e-12: 2.55e+06 (x827 over)
+          z2 rows S=2.11e+09, T=1.58e+09, G=1.09e+09 | Lip S=4.65e+04, T=31.8, E=1.84e+04
+          Lip_S terms core=4.54e+04, S_Jt=2.67, S_Om_t=9.88, S_tt=0.0622, S_gg=852, S_gc=18.2, S_gt=108, S_Om_g=41.8  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 681 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00701 (x94.9)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 681 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.000502 (x1.33e+03)
+
+  -- K=290 C_TA=681 E_x=5.29 Sgt 84
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 7.497  eps=1e-05: 7.5  eps=1e-04: 7.523  eps=3e-04: 7.574  | eps* = None
+        floor (eps->0) Perron = 7.497; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 5.29
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3628  eps=1e-05: 0.4833  eps=1e-04: 0.9235  eps=3e-04: 1.331  | eps* = 0.000128
+        eps=6.39e-05: grid Z0 min 1.25 (theta grid too coarse vs Perron 0.802)
+        eps=1e-07: Perron 0.348, grid Z0 0.49, F* = 1.29e-15  Z2=2.25e+08 ||A||=4.5e+05 th(T,g,l,e)=(1.78e+03,316,1e+04,1)
+          windows theta_T [100,1.78e+04] theta_g [17.8,3.16e+03];  Z2 needed for F=1e-12: 2.89e+05 (x776 over)
+          z2 rows S=2.25e+08, T=1.84e+08, G=1.29e+08 | Lip S=499, T=31.7, E=1.84e+04
+          Lip_S terms core=454, S_Jt=0.267, S_Om_t=0.988, S_tt=0.000622, S_gg=8.52, S_gc=1.82, S_gt=28.4, S_Om_g=4.18  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 681 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00958 (x69.4)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 681 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00227 (x293)
+
+  -- K=290 C_TA=681 E_x=5.29 Sgt_w
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 7.497  eps=1e-05: 7.5  eps=1e-04: 7.523  eps=3e-04: 7.574  | eps* = None
+        floor (eps->0) Perron = 7.497; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 5.29
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3628  eps=1e-05: 0.4833  eps=1e-04: 0.9235  eps=3e-04: 1.331  | eps* = 0.000128
+        eps=6.39e-05: grid Z0 min 1.25 (theta grid too coarse vs Perron 0.802)
+        eps=1e-07: Perron 0.348, grid Z0 0.49, F* = 1.36e-15  Z2=2.12e+08 ||A||=4.5e+05 th(T,g,l,e)=(1.78e+03,316,1e+04,1)
+          windows theta_T [100,1.78e+04] theta_g [17.8,3.16e+03];  Z2 needed for F=1e-12: 2.89e+05 (x734 over)
+          z2 rows S=2.12e+08, T=1.74e+08, G=1.23e+08 | Lip S=471, T=31.7, E=1.84e+04
+          Lip_S terms core=454, S_Jt=0.267, S_Om_t=0.988, S_tt=0.000622, S_gg=8.52, S_gc=1.82, S_gt=1.08, S_Om_g=4.18  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 681 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00958 (x69.4)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 681 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00227 (x293)
+
+  -- K=290 C_TA=300 E_x=40.2 Sgt 84
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 6.768  eps=1e-05: 6.77  eps=1e-04: 6.789  eps=3e-04: 6.83  | eps* = None
+        floor (eps->0) Perron = 6.768; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 40.2
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3594  eps=1e-05: 0.4527  eps=1e-04: 0.8189  eps=3e-04: 1.172  | eps* = 0.000187
+        eps=9.35e-05: grid Z0 min 1.12 (theta grid too coarse vs Perron 0.802)
+        eps=1e-07: Perron 0.347, grid Z0 0.403, F* = 1.76e-15  Z2=2.25e+08 ||A||=4.5e+05 th(T,g,l,e)=(1.78e+03,316,1e+04,1)
+          windows theta_T [31.6,1.78e+04] theta_g [17.8,3.16e+03];  Z2 needed for F=1e-12: 3.96e+05 (x567 over)
+          z2 rows S=2.25e+08, T=1.84e+08, G=1.29e+08 | Lip S=499, T=31.7, E=1.84e+04
+          Lip_S terms core=454, S_Jt=0.267, S_Om_t=0.988, S_tt=0.000622, S_gg=8.52, S_gc=1.82, S_gt=28.4, S_Om_g=4.18  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 300 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.0121 (x55)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 300 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00598 (x111)
+
+  -- K=290 C_TA=300 E_x=40.2 Sgt_w
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 6.768  eps=1e-05: 6.77  eps=1e-04: 6.789  eps=3e-04: 6.83  | eps* = None
+        floor (eps->0) Perron = 6.768; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 40.2
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3594  eps=1e-05: 0.4527  eps=1e-04: 0.8189  eps=3e-04: 1.172  | eps* = 0.000187
+        eps=9.35e-05: grid Z0 min 1.12 (theta grid too coarse vs Perron 0.802)
+        eps=1e-07: Perron 0.347, grid Z0 0.403, F* = 1.87e-15  Z2=2.12e+08 ||A||=4.5e+05 th(T,g,l,e)=(1.78e+03,316,1e+04,1)
+          windows theta_T [31.6,1.78e+04] theta_g [17.8,3.16e+03];  Z2 needed for F=1e-12: 3.96e+05 (x536 over)
+          z2 rows S=2.12e+08, T=1.74e+08, G=1.23e+08 | Lip S=471, T=31.7, E=1.84e+04
+          Lip_S terms core=454, S_Jt=0.267, S_Om_t=0.988, S_tt=0.000622, S_gg=8.52, S_gc=1.82, S_gt=1.08, S_Om_g=4.18  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 300 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.0121 (x55)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 300 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00598 (x111)
+
+  -- K=290 C_TA=300 E_x=5.29 Sgt 84
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 5.147  eps=1e-05: 5.149  eps=1e-04: 5.171  eps=3e-04: 5.221  | eps* = None
+        floor (eps->0) Perron = 5.146; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 5.29
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3539  eps=1e-05: 0.4193  eps=1e-04: 0.7324  eps=3e-04: 1.047  | eps* = 0.000262
+        eps=0.000131: grid Z0 min 1.13 (theta grid too coarse vs Perron 0.797)
+        eps=0.0001: grid Z0 min 1.01 (theta grid too coarse vs Perron 0.732)
+        eps=1e-07: Perron 0.347, grid Z0 0.403, F* = 1.76e-15  Z2=2.25e+08 ||A||=4.5e+05 th(T,g,l,e)=(1.78e+03,316,1e+04,1)
+          windows theta_T [31.6,1.78e+04] theta_g [1.78,3.16e+03];  Z2 needed for F=1e-12: 3.96e+05 (x567 over)
+          z2 rows S=2.25e+08, T=1.84e+08, G=1.29e+08 | Lip S=499, T=31.7, E=1.84e+04
+          Lip_S terms core=454, S_Jt=0.267, S_Om_t=0.988, S_tt=0.000622, S_gg=8.52, S_gc=1.82, S_gt=28.4, S_Om_g=4.18  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 300 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.0213 (x31.3)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 300 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.0137 (x48.6)
+
+  -- K=290 C_TA=300 E_x=5.29 Sgt_w
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 5.147  eps=1e-05: 5.149  eps=1e-04: 5.171  eps=3e-04: 5.221  | eps* = None
+        floor (eps->0) Perron = 5.146; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 5.29
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3539  eps=1e-05: 0.4193  eps=1e-04: 0.7324  eps=3e-04: 1.047  | eps* = 0.000262
+        eps=0.000131: grid Z0 min 1.13 (theta grid too coarse vs Perron 0.797)
+        eps=0.0001: grid Z0 min 1.01 (theta grid too coarse vs Perron 0.732)
+        eps=1e-07: Perron 0.347, grid Z0 0.403, F* = 1.87e-15  Z2=2.12e+08 ||A||=4.5e+05 th(T,g,l,e)=(1.78e+03,316,1e+04,1)
+          windows theta_T [31.6,1.78e+04] theta_g [1.78,3.16e+03];  Z2 needed for F=1e-12: 3.96e+05 (x536 over)
+          z2 rows S=2.12e+08, T=1.74e+08, G=1.23e+08 | Lip S=471, T=31.7, E=1.84e+04
+          Lip_S terms core=454, S_Jt=0.267, S_Om_t=0.988, S_tt=0.000622, S_gg=8.52, S_gc=1.82, S_gt=1.08, S_Om_g=4.18  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 300 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.0213 (x31.3)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 300 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.0137 (x48.6)
+
+=== K_E = 160 (A_t/A_g/design from K=290: OPTIMISTIC) ===
+ C_TA: old l2->l1(w) 1.372e+04 -> weighted-tail 675.3
+ S_R: 8.167e+04 -> 3654 (+S_H' 37);  T_L: 1.421e+06 -> 3.248e+04 (+T_H' 545)
+ rows: (J,t) 471.2 [99: 1.963e+04; 84 r78: 1.905e+04]  (c,t) 1633 [99: 1.763e+05; 84: 7.659e+04]  (t,t) 1575 [99: 1.67e+05; 84: 2.716e+06]
+ S_gt: 84 1.598e+07;  l2(w)-tail variant 6.061e+05 (C_w = 1.5110);  S_gg 8.52e+05 (unchanged: E x E)
+
+  -- K=160 C_TA=675 E_x=40.2 Sgt 84
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 8.666  eps=1e-05: 8.668  eps=1e-04: 8.689  eps=3e-04: 8.734  | eps* = None
+        floor (eps->0) Perron = 8.666; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 40.2
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3679  eps=1e-05: 0.5071  eps=1e-04: 0.9768  eps=3e-04: 1.407  | eps* = 0.000108
+        eps=5.38e-05: grid Z0 min 1.22 (theta grid too coarse vs Perron 0.804)
+        eps=1e-07: Perron 0.348, grid Z0 0.516, F* = 1.16e-15  Z2=2.23e+09 ||A||=4.54e+04 th(T,g,l,e)=(178,31.6,1e+03,0.1)
+          windows theta_T [100,1.78e+04] theta_g [17.8,3.16e+03];  Z2 needed for F=1e-12: 2.58e+06 (x865 over)
+          z2 rows S=2.23e+09, T=1.67e+09, G=1.15e+09 | Lip S=4.92e+04, T=31.8, E=1.84e+04
+          Lip_S terms core=4.54e+04, S_Jt=2.65, S_Om_t=9.18, S_tt=0.0498, S_gg=852, S_gc=18.2, S_gt=2.84e+03, S_Om_g=41.8  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 675 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00705 (x94.3)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 675 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.000549 (x1.21e+03)
+
+  -- K=160 C_TA=675 E_x=5.29 Sgt 84
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 7.469  eps=1e-05: 7.471  eps=1e-04: 7.494  eps=3e-04: 7.545  | eps* = None
+        floor (eps->0) Perron = 7.469; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 5.29
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3627  eps=1e-05: 0.4825  eps=1e-04: 0.9213  eps=3e-04: 1.328  | eps* = 0.000129
+        eps=6.44e-05: grid Z0 min 1.24 (theta grid too coarse vs Perron 0.802)
+        eps=1e-07: Perron 0.348, grid Z0 0.486, F* = 1.3e-15  Z2=2.25e+08 ||A||=4.5e+05 th(T,g,l,e)=(1.78e+03,316,1e+04,1)
+          windows theta_T [100,1.78e+04] theta_g [17.8,3.16e+03];  Z2 needed for F=1e-12: 2.93e+05 (x767 over)
+          z2 rows S=2.25e+08, T=1.83e+08, G=1.29e+08 | Lip S=499, T=31.7, E=1.84e+04
+          Lip_S terms core=454, S_Jt=0.265, S_Om_t=0.918, S_tt=0.000498, S_gg=8.52, S_gc=1.82, S_gt=28.4, S_Om_g=4.18  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 675 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00966 (x68.8)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 675 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00234 (x284)
+
+  -- K=160 C_TA=300 E_x=40.2 Sgt 84
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 6.768  eps=1e-05: 6.77  eps=1e-04: 6.789  eps=3e-04: 6.83  | eps* = None
+        floor (eps->0) Perron = 6.768; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 40.2
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3594  eps=1e-05: 0.4527  eps=1e-04: 0.8189  eps=3e-04: 1.172  | eps* = 0.000187
+        eps=9.35e-05: grid Z0 min 1.12 (theta grid too coarse vs Perron 0.802)
+        eps=1e-07: Perron 0.347, grid Z0 0.403, F* = 1.76e-15  Z2=2.25e+08 ||A||=4.5e+05 th(T,g,l,e)=(1.78e+03,316,1e+04,1)
+          windows theta_T [31.6,1.78e+04] theta_g [17.8,3.16e+03];  Z2 needed for F=1e-12: 3.96e+05 (x567 over)
+          z2 rows S=2.25e+08, T=1.83e+08, G=1.29e+08 | Lip S=499, T=31.7, E=1.84e+04
+          Lip_S terms core=454, S_Jt=0.265, S_Om_t=0.918, S_tt=0.000498, S_gg=8.52, S_gc=1.82, S_gt=28.4, S_Om_g=4.18  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 300 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.0121 (x55)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 300 < none (xinf); E_x 40.2 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.00598 (x111)
+
+  -- K=160 C_TA=300 E_x=5.29 Sgt 84
+     [P~ in e (98/MF4)] Perron: eps=1e-06: 5.147  eps=1e-05: 5.149  eps=1e-04: 5.171  eps=3e-04: 5.221  | eps* = None
+        floor (eps->0) Perron = 5.146; M[g,e] (g<-P~) = 0.5535, M[e,g] (E_x) = 5.29
+     [P~ decoupled, row-free (OPTIMISTIC)] Perron: eps=1e-06: 0.3539  eps=1e-05: 0.4193  eps=1e-04: 0.7324  eps=3e-04: 1.047  | eps* = 0.000262
+        eps=0.000131: grid Z0 min 1.13 (theta grid too coarse vs Perron 0.797)
+        eps=0.0001: grid Z0 min 1.01 (theta grid too coarse vs Perron 0.732)
+        eps=1e-07: Perron 0.347, grid Z0 0.403, F* = 1.76e-15  Z2=2.25e+08 ||A||=4.5e+05 th(T,g,l,e)=(1.78e+03,316,1e+04,1)
+          windows theta_T [31.6,1.78e+04] theta_g [1.78,3.16e+03];  Z2 needed for F=1e-12: 3.96e+05 (x567 over)
+          z2 rows S=2.25e+08, T=1.83e+08, G=1.29e+08 | Lip S=499, T=31.7, E=1.84e+04
+          Lip_S terms core=454, S_Jt=0.265, S_Om_t=0.918, S_tt=0.000498, S_gg=8.52, S_gc=1.82, S_gt=28.4, S_Om_g=4.18  (dominant: core)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-05: C_TA 300 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.0213 (x31.3)
+     single-constant thresholds (Perron<1, P~ in e) eps=1e-04: C_TA 300 < none (xinf); E_x 5.29 < none (xinf); z_ce 0.05 < none (xinf); L_lg 0.01 < none (xinf); cP 0.665 < 0.0137 (x48.6)
+
+
+=== PART 2: optimised target (Nelder-Mead over theta from the Perron scaling), K_E = 290, E x T row = l2(w) variant ===
+
+  -- C_TA=681 E_x=40.2 [P~ decoupled (OPTIMISTIC)]
+     eps=1e-07: Perron 0.348  Z0 0.552  F* 2.22e-15  Z2 1.59e+09  ||A|| 2.86e+04  th(T,g,l,e)=(150,28.8,627,0.0916)
+         Z2 needed for F=1e-12: 3.52e+06 (x451);  z2 S=1.59e+09, T=1.59e+09, G=1.18e+09
+         a: SS=2.86e+04, ST=386, SE=0.241, TS=2.86e+04, TT=2.86e+04, TE=17.6, GS=2.13e+04, GT=2.13e+04, GE=23.9 | a_SS parts A_core=3e+03, th_e_A_ext=355, th_l_C_hmK=2.82e+04 (max th_l_C_hmK)
+         Lip S=5.54e+04, T=31.8, E=1.84e+04 | Lip_S core=5.42e+04, S_gg=1.03e+03, S_gt=140, S_Om_g=45.9, S_gc=20, S_Om_t=11.7, S_Jt=3.16, S_tt=0.0873 (dominant core)
+     eps=1e-06: Perron 0.368  Z0 0.56  F* 2.18e-15  Z2 1.59e+09  ||A|| 2.78e+04  th(T,g,l,e)=(146,27.5,610,0.0902)
+         Z2 needed for F=1e-12: 3.47e+06 (x459);  z2 S=1.59e+09, T=1.59e+09, G=1.17e+09
+         a: SS=2.78e+04, ST=386, SE=0.241, TS=2.78e+04, TT=2.78e+04, TE=17.1, GS=2.04e+04, GT=2.03e+04, GE=22.9 | a_SS parts A_core=3e+03, th_e_A_ext=350, th_l_C_hmK=2.74e+04 (max th_l_C_hmK)
+         Lip S=5.72e+04, T=31.8, E=1.84e+04 | Lip_S core=5.59e+04, S_gg=1.13e+03, S_gt=151, S_Om_g=48.1, S_gc=21, S_Om_t=12, S_Jt=3.25, S_tt=0.0921 (dominant core)
+     eps=1e-05: Perron 0.508  Z0 0.635  F* 1.81e-15  Z2 1.64e+09  ||A|| 2.24e+04  th(T,g,l,e)=(118,19.7,490,0.0802)
+         Z2 needed for F=1e-12: 2.98e+06 (x551);  z2 S=1.64e+09, T=1.64e+09, G=1.07e+09
+         a: SS=2.24e+04, ST=386, SE=0.241, TS=2.24e+04, TT=2.24e+04, TE=13.8, GS=1.46e+04, GT=1.46e+04, GE=16.4 | a_SS parts A_core=3e+03, th_e_A_ext=311, th_l_C_hmK=2.2e+04 (max th_l_C_hmK)
+         Lip S=7.32e+04, T=31.8, E=1.84e+04 | Lip_S core=7.07e+04, S_gg=2.19e+03, S_gt=261, S_Om_g=66.9, S_gc=29.2, S_Om_t=14.9, S_Jt=4.03, S_tt=0.142 (dominant core)
+     eps=3e-05: Perron 0.677  Z0 0.815  F* 7.68e-16  Z2 1.64e+09  ||A|| 1.36e+04  th(T,g,l,e)=(70.4,12.8,295,0.0632)
+         Z2 needed for F=1e-12: 1.26e+06 (x1.3e+03);  z2 S=1.64e+09, T=1.61e+09, G=1.14e+09
+         a: SS=1.36e+04, ST=386, SE=0.241, TS=1.34e+04, TT=1.34e+04, TE=8.27, GS=9.48e+03, GT=9.47e+03, GE=10.6 | a_SS parts A_core=3e+03, th_e_A_ext=245, th_l_C_hmK=1.33e+04 (max th_l_C_hmK)
+         Lip S=1.2e+05, T=31.9, E=1.84e+04 | Lip_S core=1.14e+05, S_gg=5.21e+03, S_gt=673, S_Om_g=103, S_gc=45.1, S_Om_t=24.9, S_Jt=6.73, S_tt=0.396 (dominant core)
+     eps=1e-04: Perron 0.979  Z0 0.979  F* 5.54e-19  Z2 8.27e+09  ||A|| 4.94e+04  th(T,g,l,e)=(46.6,11.1,1.09e+03,0.0534)
+         Z2 needed for F=1e-12: 4.58e+03 (x1.8e+06);  z2 S=8.27e+09, T=1.49e+09, G=1.38e+09
+         a: SS=4.94e+04, ST=386, SE=0.241, TS=8.87e+03, TT=8.87e+03, TE=5.47, GS=8.24e+03, GT=8.23e+03, GE=9.26 | a_SS parts A_core=3e+03, th_e_A_ext=207, th_l_C_hmK=4.9e+04 (max th_l_C_hmK)
+         Lip S=1.68e+05, T=32, E=1.84e+04 | Lip_S core=1.59e+05, S_gg=6.89e+03, S_gt=1.17e+03, S_Om_g=119, S_gc=51.8, S_Om_t=37.7, S_Jt=10.2, S_tt=0.906 (dominant core)
+     single-constant thresholds (P~ decoupled, Perron<1) eps=1e-04: C_TA 681 < 742 (x0.917); E_x 40.2 < 54.9 (x0.732); z_ce 0.05 < 0.0536 (x0.933); L_lg 0.01 < 0.0169 (x0.592); eps (core defect) 0.0001 < 0.0001 (x1)
+     single-constant thresholds (P~ decoupled, Perron<1) eps=3e-04: C_TA 681 < 108 (x6.29); E_x 40.2 < none (xinf); z_ce 0.05 < 0.0163 (x3.06); L_lg 0.01 < none (xinf); eps (core defect) 0.0003 < 0.000107 (x2.81)
+
+  -- C_TA=681 E_x=40.2 [P~ in e]
+     eps=1e-07: Perron 8.69; no theta with Z0<1 found
+     eps=1e-06: Perron 8.69; no theta with Z0<1 found
+     eps=1e-05: Perron 8.69; no theta with Z0<1 found
+     eps=3e-05: Perron 8.7; no theta with Z0<1 found
+     eps=1e-04: Perron 8.71; no theta with Z0<1 found
+     P~ loops: t<-P~ * e<-t = gT lY d G_P C_TA = 53.1;  g<-P~ * e<-g = Gh d G_P E_x = 22.2
+
+  -- C_TA=681 E_x=5.29 [P~ decoupled (OPTIMISTIC)]
+     eps=1e-07: Perron 0.348  Z0 0.517  F* 3.49e-15  Z2 1.28e+09  ||A|| 2.6e+04  th(T,g,l,e)=(137,24.6,570,0.0978)
+         Z2 needed for F=1e-12: 4.48e+06 (x286);  z2 S=1.28e+09, T=1.28e+09, G=8.96e+08
+         a: SS=2.6e+04, ST=386, SE=0.241, TS=2.6e+04, TT=2.6e+04, TE=16, GS=1.82e+04, GT=1.82e+04, GE=20.4 | a_SS parts A_core=3e+03, th_e_A_ext=380, th_l_C_hmK=2.57e+04 (max th_l_C_hmK)
+         Lip S=4.92e+04, T=31.8, E=1.84e+04 | Lip_S core=4.75e+04, S_gg=1.41e+03, S_gt=181, S_Om_g=53.8, S_gc=23.5, S_Om_t=12.9, S_Jt=3.47, S_tt=0.105 (dominant core)
+     eps=1e-06: Perron 0.363  Z0 0.519  F* 3.48e-15  Z2 1.28e+09  ||A|| 2.6e+04  th(T,g,l,e)=(136,23.8,568,0.0977)
+         Z2 needed for F=1e-12: 4.47e+06 (x288);  z2 S=1.28e+09, T=1.28e+09, G=8.72e+08
+         a: SS=2.6e+04, ST=386, SE=0.241, TS=2.6e+04, TT=2.59e+04, TE=16, GS=1.76e+04, GT=1.76e+04, GE=19.8 | a_SS parts A_core=3e+03, th_e_A_ext=379, th_l_C_hmK=2.56e+04 (max th_l_C_hmK)
+         Lip S=4.94e+04, T=31.8, E=1.84e+04 | Lip_S core=4.77e+04, S_gg=1.51e+03, S_gt=187, S_Om_g=55.6, S_gc=24.3, S_Om_t=12.9, S_Jt=3.48, S_tt=0.106 (dominant core)
+     eps=1e-05: Perron 0.483  Z0 0.604  F* 3.15e-15  Z2 1.29e+09  ||A|| 1.93e+04  th(T,g,l,e)=(101,16.7,420,0.0846)
+         Z2 needed for F=1e-12: 4.08e+06 (x317);  z2 S=1.29e+09, T=1.29e+09, G=8.3e+08
+         a: SS=1.93e+04, ST=386, SE=0.241, TS=1.93e+04, TT=1.93e+04, TE=11.9, GS=1.24e+04, GT=1.23e+04, GE=13.9 | a_SS parts A_core=3e+03, th_e_A_ext=328, th_l_C_hmK=1.89e+04 (max th_l_C_hmK)
+         Lip S=6.71e+04, T=31.8, E=1.84e+04 | Lip_S core=6.36e+04, S_gg=3.07e+03, S_gt=360, S_Om_g=79.3, S_gc=34.6, S_Om_t=17.4, S_Jt=4.69, S_tt=0.192 (dominant core)
+     eps=3e-05: Perron 0.64  Z0 0.773  F* 1.68e-15  Z2 1.29e+09  ||A|| 1.18e+04  th(T,g,l,e)=(61.9,11,254,0.0669)
+         Z2 needed for F=1e-12: 2.17e+06 (x596);  z2 S=1.29e+09, T=1.29e+09, G=8.95e+08
+         a: SS=1.18e+04, ST=386, SE=0.241, TS=1.18e+04, TT=1.18e+04, TE=7.27, GS=8.16e+03, GT=8.15e+03, GE=9.16 | a_SS parts A_core=3e+03, th_e_A_ext=260, th_l_C_hmK=1.14e+04 (max th_l_C_hmK)
+         Lip S=1.1e+05, T=32, E=1.84e+04 | Lip_S core=1.02e+05, S_gg=7.03e+03, S_gt=889, S_Om_g=120, S_gc=52.4, S_Om_t=28.4, S_Jt=7.66, S_tt=0.513 (dominant core)
+     eps=1e-04: Perron 0.923  Z0 0.947  F* 1.67e-17  Z2 3.64e+09  ||A|| 2.29e+04  th(T,g,l,e)=(41.5,9.39,501,0.0555)
+         Z2 needed for F=1e-12: 6.08e+04 (x5.99e+04);  z2 S=3.64e+09, T=1.26e+09, G=1.11e+09
+         a: SS=2.29e+04, ST=386, SE=0.241, TS=7.9e+03, TT=7.9e+03, TE=4.87, GS=6.96e+03, GT=6.95e+03, GE=7.81 | a_SS parts A_core=3e+03, th_e_A_ext=215, th_l_C_hmK=2.25e+04 (max th_l_C_hmK)
+         Lip S=1.59e+05, T=32.1, E=1.84e+04 | Lip_S core=1.47e+05, S_gg=9.67e+03, S_gt=1.56e+03, S_Om_g=141, S_gc=61.4, S_Om_t=42.3, S_Jt=11.4, S_tt=1.14 (dominant core)
+     single-constant thresholds (P~ decoupled, Perron<1) eps=1e-04: C_TA 681 < 888 (x0.767); E_x 5.29 < 54.9 (x0.0964); z_ce 0.05 < 0.0647 (x0.773); L_lg 0.01 < 0.0333 (x0.3); eps (core defect) 0.0001 < 0.0001 (x1)
+     single-constant thresholds (P~ decoupled, Perron<1) eps=3e-04: C_TA 681 < 254 (x2.68); E_x 5.29 < none (xinf); z_ce 0.05 < 0.0197 (x2.54); L_lg 0.01 < none (xinf); eps (core defect) 0.0003 < 0.000128 (x2.35)
+
+  -- C_TA=681 E_x=5.29 [P~ in e]
+     eps=1e-07: Perron 7.5; no theta with Z0<1 found
+     eps=1e-06: Perron 7.5; no theta with Z0<1 found
+     eps=1e-05: Perron 7.5; no theta with Z0<1 found
+     eps=3e-05: Perron 7.5; no theta with Z0<1 found
+     eps=1e-04: Perron 7.52; no theta with Z0<1 found
+     P~ loops: t<-P~ * e<-t = gT lY d G_P C_TA = 53.1;  g<-P~ * e<-g = Gh d G_P E_x = 2.93
+
+  -- C_TA=300 E_x=40.2 [P~ decoupled (OPTIMISTIC)]
+     eps=1e-07: Perron 0.347  Z0 0.579  F* 6.48e-15  Z2 9.28e+08  ||A|| 1.48e+04  th(T,g,l,e)=(77.4,15.4,319,0.088)
+         Z2 needed for F=1e-12: 6.01e+06 (x154);  z2 S=9.27e+08, T=9.28e+08, G=7.19e+08
+         a: SS=1.48e+04, ST=386, SE=0.241, TS=1.48e+04, TT=1.47e+04, TE=9.09, GS=1.14e+04, GT=1.14e+04, GE=12.8 | a_SS parts A_core=3e+03, th_e_A_ext=342, th_l_C_hmK=1.44e+04 (max th_l_C_hmK)
+         Lip S=6.29e+04, T=31.9, E=1.84e+04 | Lip_S core=5.86e+04, S_gg=3.59e+03, S_gt=508, S_Om_g=85.7, S_gc=37.4, S_Om_t=22.7, S_Jt=6.13, S_tt=0.328 (dominant core)
+     eps=1e-06: Perron 0.359  Z0 0.582  F* 6.38e-15  Z2 9.34e+08  ||A|| 1.47e+04  th(T,g,l,e)=(76.9,15.1,317,0.0876)
+         Z2 needed for F=1e-12: 5.95e+06 (x157);  z2 S=9.33e+08, T=9.34e+08, G=7.14e+08
+         a: SS=1.47e+04, ST=386, SE=0.241, TS=1.47e+04, TT=1.47e+04, TE=9.03, GS=1.12e+04, GT=1.12e+04, GE=12.6 | a_SS parts A_core=3e+03, th_e_A_ext=340, th_l_C_hmK=1.43e+04 (max th_l_C_hmK)
+         Lip S=6.36e+04, T=31.9, E=1.84e+04 | Lip_S core=5.92e+04, S_gg=3.72e+03, S_gt=521, S_Om_g=87.3, S_gc=38.1, S_Om_t=22.8, S_Jt=6.16, S_tt=0.332 (dominant core)
+     eps=1e-05: Perron 0.453  Z0 0.613  F* 5.48e-15  Z2 9.85e+08  ||A|| 1.39e+04  th(T,g,l,e)=(72.9,12.9,300,0.0837)
+         Z2 needed for F=1e-12: 5.39e+06 (x183);  z2 S=9.84e+08, T=9.85e+08, G=6.77e+08
+         a: SS=1.39e+04, ST=386, SE=0.241, TS=1.39e+04, TT=1.39e+04, TE=8.56, GS=9.55e+03, GT=9.54e+03, GE=10.7 | a_SS parts A_core=3e+03, th_e_A_ext=325, th_l_C_hmK=1.35e+04 (max th_l_C_hmK)
+         Lip S=7.08e+04, T=31.9, E=1.84e+04 | Lip_S core=6.49e+04, S_gg=5.13e+03, S_gt=645, S_Om_g=103, S_gc=44.7, S_Om_t=24.1, S_Jt=6.51, S_tt=0.37 (dominant core)
+     eps=3e-05: Perron 0.58  Z0 0.724  F* 3.72e-15  Z2 1.01e+09  ||A|| 1.01e+04  th(T,g,l,e)=(53.1,9.24,216,0.0718)
+         Z2 needed for F=1e-12: 3.75e+06 (x269);  z2 S=1.01e+09, T=1.01e+09, G=6.83e+08
+         a: SS=1.01e+04, ST=386, SE=0.241, TS=1.01e+04, TT=1.01e+04, TE=6.24, GS=6.85e+03, GT=6.84e+03, GE=7.69 | a_SS parts A_core=3e+03, th_e_A_ext=279, th_l_C_hmK=9.74e+03 (max th_l_C_hmK)
+         Lip S=9.96e+04, T=32, E=1.84e+04 | Lip_S core=8.82e+04, S_gg=9.98e+03, S_gt=1.23e+03, S_Om_g=143, S_gc=62.4, S_Om_t=33.1, S_Jt=8.93, S_tt=0.697 (dominant core)
+     eps=1e-04: Perron 0.819  Z0 0.887  F* 3.45e-16  Z2 1.65e+09  ||A|| 1.13e+04  th(T,g,l,e)=(33.5,7.01,242,0.06)
+         Z2 needed for F=1e-12: 5.69e+05 (x2.9e+03);  z2 S=1.65e+09, T=9.35e+08, G=7.61e+08
+         a: SS=1.13e+04, ST=386, SE=0.241, TS=6.39e+03, TT=6.39e+03, TE=3.94, GS=5.19e+03, GT=5.19e+03, GE=5.83 | a_SS parts A_core=3e+03, th_e_A_ext=233, th_l_C_hmK=1.09e+04 (max th_l_C_hmK)
+         Lip S=1.46e+05, T=32.2, E=1.84e+04 | Lip_S core=1.26e+05, S_gg=1.73e+04, S_gt=2.58e+03, S_Om_g=189, S_gc=82.2, S_Om_t=52.4, S_Jt=14.1, S_tt=1.75 (dominant core)
+     single-constant thresholds (P~ decoupled, Perron<1) eps=1e-04: C_TA 300 < 742 (x0.404); E_x 40.2 < 146 (x0.275); z_ce 0.05 < 0.0968 (x0.516); L_lg 0.01 < 0.0501 (x0.2); eps (core defect) 0.0001 < 0.0001 (x1)
+     single-constant thresholds (P~ decoupled, Perron<1) eps=3e-04: C_TA 300 < 108 (x2.77); E_x 40.2 < none (xinf); z_ce 0.05 < 0.0296 (x1.69); L_lg 0.01 < none (xinf); eps (core defect) 0.0003 < 0.000187 (x1.6)
+
+  -- C_TA=300 E_x=40.2 [P~ in e]
+     eps=1e-07: Perron 6.77; no theta with Z0<1 found
+     eps=1e-06: Perron 6.77; no theta with Z0<1 found
+     eps=1e-05: Perron 6.77; no theta with Z0<1 found
+     eps=3e-05: Perron 6.77; no theta with Z0<1 found
+     eps=1e-04: Perron 6.79; no theta with Z0<1 found
+     P~ loops: t<-P~ * e<-t = gT lY d G_P C_TA = 23.4;  g<-P~ * e<-g = Gh d G_P E_x = 22.2
+
+  -- C_TA=300 E_x=5.29 [P~ decoupled (OPTIMISTIC)]
+     eps=1e-07: Perron 0.347  Z0 0.521  F* 1.44e-14  Z2 6.6e+08  ||A|| 1.21e+04  th(T,g,l,e)=(63.4,11.3,260,0.0985)
+         Z2 needed for F=1e-12: 9.5e+06 (x69.5);  z2 S=6.59e+08, T=6.6e+08, G=4.57e+08
+         a: SS=1.21e+04, ST=386, SE=0.241, TS=1.21e+04, TT=1.21e+04, TE=7.44, GS=8.37e+03, GT=8.37e+03, GE=9.41 | a_SS parts A_core=3e+03, th_e_A_ext=382, th_l_C_hmK=1.17e+04 (max th_l_C_hmK)
+         Lip S=5.46e+04, T=31.9, E=1.84e+04 | Lip_S core=4.68e+04, S_gg=6.67e+03, S_gt=846, S_Om_g=117, S_gc=51, S_Om_t=27.7, S_Jt=7.48, S_tt=0.489 (dominant core)
+     eps=1e-06: Perron 0.354  Z0 0.523  F* 1.43e-14  Z2 6.62e+08  ||A|| 1.2e+04  th(T,g,l,e)=(63.1,11.1,258,0.0982)
+         Z2 needed for F=1e-12: 9.47e+06 (x69.9);  z2 S=6.62e+08, T=6.62e+08, G=4.54e+08
+         a: SS=1.2e+04, ST=386, SE=0.241, TS=1.2e+04, TT=1.2e+04, TE=7.41, GS=8.24e+03, GT=8.23e+03, GE=9.25 | a_SS parts A_core=3e+03, th_e_A_ext=381, th_l_C_hmK=1.16e+04 (max th_l_C_hmK)
+         Lip S=5.51e+04, T=32, E=1.84e+04 | Lip_S core=4.71e+04, S_gg=6.9e+03, S_gt=865, S_Om_g=119, S_gc=51.9, S_Om_t=27.9, S_Jt=7.52, S_tt=0.494 (dominant core)
+     eps=1e-05: Perron 0.419  Z0 0.538  F* 1.34e-14  Z2 6.89e+08  ||A|| 1.15e+04  th(T,g,l,e)=(60.5,9.6,247,0.0961)
+         Z2 needed for F=1e-12: 9.25e+06 (x74.5);  z2 S=6.88e+08, T=6.89e+08, G=4.26e+08
+         a: SS=1.15e+04, ST=386, SE=0.241, TS=1.15e+04, TT=1.15e+04, TE=7.1, GS=7.12e+03, GT=7.11e+03, GE=7.99 | a_SS parts A_core=3e+03, th_e_A_ext=373, th_l_C_hmK=1.11e+04 (max th_l_C_hmK)
+         Lip S=5.97e+04, T=32, E=1.84e+04 | Lip_S core=4.92e+04, S_gg=9.24e+03, S_gt=1.04e+03, S_Om_g=138, S_gc=60, S_Om_t=29, S_Jt=7.84, S_tt=0.537 (dominant core)
+     eps=3e-05: Perron 0.523  Z0 0.657  F* 1.06e-14  Z2 7.12e+08  ||A|| 7.78e+03  th(T,g,l,e)=(40.8,6.85,164,0.0801)
+         Z2 needed for F=1e-12: 7.54e+06 (x94.4);  z2 S=7.12e+08, T=7.12e+08, G=4.65e+08
+         a: SS=7.78e+03, ST=386, SE=0.241, TS=7.78e+03, TT=7.77e+03, TE=4.79, GS=5.08e+03, GT=5.07e+03, GE=5.71 | a_SS parts A_core=3e+03, th_e_A_ext=311, th_l_C_hmK=7.39e+03 (max th_l_C_hmK)
+         Lip S=9.15e+04, T=32.1, E=1.84e+04 | Lip_S core=7.09e+04, S_gg=1.81e+04, S_gt=2.17e+03, S_Om_g=193, S_gc=84.1, S_Om_t=43, S_Jt=11.6, S_tt=1.18 (dominant core)
+     eps=1e-04: Perron 0.732  Z0 0.836  F* 2.39e-15  Z2 9.13e+08  ||A|| 6.16e+03  th(T,g,l,e)=(25.6,4.91,128,0.065)
+         Z2 needed for F=1e-12: 2.18e+06 (x419);  z2 S=9.13e+08, T=7.25e+08, G=5.4e+08
+         a: SS=6.16e+03, ST=386, SE=0.241, TS=4.88e+03, TT=4.88e+03, TE=3.01, GS=3.64e+03, GT=3.63e+03, GE=4.09 | a_SS parts A_core=3e+03, th_e_A_ext=252, th_l_C_hmK=5.77e+03 (max th_l_C_hmK)
+         Lip S=1.48e+05, T=32.3, E=1.84e+04 | Lip_S core=1.08e+05, S_gg=3.54e+04, S_gt=4.82e+03, S_Om_g=269, S_gc=117, S_Om_t=68.5, S_Jt=18.5, S_tt=2.99 (dominant core)
+     single-constant thresholds (P~ decoupled, Perron<1) eps=1e-04: C_TA 300 < 888 (x0.338); E_x 5.29 < 146 (x0.0362); z_ce 0.05 < 0.14 (x0.357); L_lg 0.01 < 0.0633 (x0.158); eps (core defect) 0.0001 < 0.0001 (x1)
+     single-constant thresholds (P~ decoupled, Perron<1) eps=3e-04: C_TA 300 < 254 (x1.18); E_x 5.29 < none (xinf); z_ce 0.05 < 0.0429 (x1.17); L_lg 0.01 < none (xinf); eps (core defect) 0.0003 < 0.000262 (x1.14)
+
+  -- C_TA=300 E_x=5.29 [P~ in e]
+     eps=1e-07: Perron 5.15; no theta with Z0<1 found
+     eps=1e-06: Perron 5.15; no theta with Z0<1 found
+     eps=1e-05: Perron 5.15; no theta with Z0<1 found
+     eps=3e-05: Perron 5.15; no theta with Z0<1 found
+     eps=1e-04: Perron 5.17; no theta with Z0<1 found
+     P~ loops: t<-P~ * e<-t = gT lY d G_P C_TA = 23.4;  g<-P~ * e<-g = Gh d G_P E_x = 2.93
+
+wrote r101_nk.json

@@ -1,0 +1,3 @@
+E=3 n=480  structured 1.80875  monolithic certinv 1.14276  float-true 1.14276  ratio struct/true 1.583
+E=4 n=1050  structured 2.2576  monolithic certinv 1.25406  float-true 1.25406  ratio struct/true 1.800
+E=6 n=1590  structured 2.41089  monolithic certinv 1.26254  float-true 1.26254  ratio struct/true 1.910

@@ -1,0 +1,15 @@
+84 r78_thresh.py -- pending-constant thresholds (P4 placeholders, eps = Ep_X). FLOAT, INDICATIVE.
+extnorm_choice.json: {'status': 'FINAL (83_EXTERIOR_NORM.md). Norm structure PROVED; constants FLOAT/INDICATIVE unless marked', 'norm': 'SPLIT', 'definition': '||v||_X = sum_{|k|<K_E} (1+|k|) N(v_k) + ( sum_{|k|>=K_E} ((1+|k|) N(v_k))^2 )^{1/2};  N(v_k) = sup_{r>R1} W|v_k| (12); Y_ext identical weights on n(f_k); rho = 1', 's': 1.0, 'alpha': 1.0, 'K_E': 290, 'rho': 1.0, 'low_range_equals': '12 X_ext exactly (and BASIS_SPEC core l1(1+|k|)) on |k| < K_E', 'constants': {'inverse_Lext': {'value': 3820.0, 'label': 'same as 12 (sup_k per-harmonic, Lemma 83-I PROVED; constants IND per 12)'}, 'C_alg': {'value': 1.5, 'label': "PROVED for K_E >= 32 (Lemma 83-A); 12 Lemma Q' coefficient 1 -> 3/2, exterior Lip(DF) 3 -> 4.5"}, 'r_c_ext_to_core': {'value': 1.0, 'label': 'PROVED (identical weights)'}, 'f_ec_core_to_ext': {'value': 1.0, 'label': 'PROVED'}, 'e_to_t': {'value': 1.0, 'label': 'PROVED factor (l1(1+k) -> unweighted l2 contraction) times per-k constant'}, 'e_to_g': {'value': 1.0, 'label': 'PROVED factor k^alpha/(1+k)^s <= 1 at alpha = s = 1, times per-k constant'}, 'lift_inverse': {'value': 127.8, 'label': 'k-diagonal => sup_k (79, IND)'}, 'C_TA': {'K130': 6761, 'K160': 8172, 'K200': 10490.0, 'K290': 16090.0, 'K340': 18990.0, 'label': "Lambda_P = 6.025, IND; = 12's l1 aggregate"}, 'E_x': {'K160': 11160.0, 'K200': 7389, 'K290': 5290, 'K340': 4628, 'label': 'alpha = 1, IND'}, 'A_t_A_g_K290': [194.6, 1201], 'Perron_Z0_eps1e-6': {'K160': 0.983, 'K200': 0.92, 'K290': 0.916, 'K340': 0.824, 'K130': None, 'label': 'IND; z_ce = 0.05 placeholder; K160/200 borrow K290 amplifications; K130 no E-hat design'}, 'eps_star': {'K160': 1.1e-06, 'K200': 1.4e-06, 'K290': 1.4e-06, 'K340': 2.2e-06}, 'Perron_vs_z_ce_K290': {'0.01': 0.635, '0.05': 0.916, '0.1': 1.1, '0.2': 1.338}, 'Lip_rows_K290': {'(J,t)+(c,t)': '6.0e5/theta_T', '(t,t)': '5.6e8/theta_T^2', 'label': 'IND, 79 R4 scaled by W_K; Z2 assembly OPEN'}}, 'fallback': 'SPLIT s = alpha = 0.75 (Perron 0.831 at K290, eps* 1.9e-6, c_inf 2.42 vs 0.48); algebra constant not proved analytically for s<1', 'rejected': {'L1(1+|k|) (12 as is)': 'needs alpha > 3/2 -> A_g ~ 1e5, Perron 2.29', 'weighted l2 s=1': 'reverse r_c = 24.1 -> Perron 2.03', 'weighted l2 s=0.75': 'r_c 81 -> 1.89', 'Linf': 'Perron >= 7.8'}}
+  L1 K=130 a=0.75       : NO E-hat FORM (q > 0.9)
+  L1 K=130 a=1.0        : NO E-hat FORM (q > 0.9)
+  L1 K=130 a=1.5        : NO E-hat FORM (q > 0.9)
+  L1 K=200 a=0.75       : JOINT BLOCK NOT INVERTIBLE rho^=1.74
+  L1 K=200 a=1.0        : JOINT BLOCK NOT INVERTIBLE rho^=1.83
+  L1 K=200 a=1.5        : JOINT BLOCK NOT INVERTIBLE rho^=2.02
+  L1 K=290 a=0.75       : INFINITE ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  L1 K=290 a=1.0        : INFINITE ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  L1 K=290 a=1.5        : INFINITE ['S_gg', 'S_gt']
+  L1 K=340 a=0.75       : INFINITE ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  L1 K=340 a=1.0        : INFINITE ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  L1 K=340 a=1.5        : INFINITE ['S_gg', 'S_gt']
+wrote r78_thresh_L1.json

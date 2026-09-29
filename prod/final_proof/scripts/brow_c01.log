@@ -1,0 +1,6 @@
+k=    3 s=  6.399  c0 <= 20.372 (float sup 16.557, ratio 1.230)   c1 <= 23.474 (float sup 16.763, ratio 1.400)
+k=   26 s= 18.839  c0 <= 56.652 (float sup 47.019, ratio 1.205)   c1 <= 59.525 (float sup 47.086, ratio 1.264)
+k=  100 s= 36.946  c0 <= 109.41 (float sup 91.369, ratio 1.197)   c1 <= 112.22 (float sup 91.402, ratio 1.228)
+k=  287 s= 62.590  c0 <= 184.12 (float sup 154.18, ratio 1.194)   c1 <= 186.9 (float sup 154.2, ratio 1.212)
+k= 1000 s=116.833  c0 <= 342.13 (float sup 287.05, ratio 1.192)   c1 <= 344.89 (float sup 287.06, ratio 1.201)
+k= 3000 s=202.361  c0 <= 591.27 (float sup 496.55, ratio 1.191)   c1 <= 594.02 (float sup 496.55, ratio 1.196)

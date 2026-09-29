@@ -1,0 +1,4 @@
+E=12 SE k=1 n=3024 d=0 bound 8.933809e+04 true(float) 8.933735e+04 ratio 1.00001 refined 720/1872 t=1.9s
+E=12 SE k=1 n=3024 d=1 bound 8.933809e+04 true(float) 8.933735e+04 ratio 1.00001 refined 628/1872 t=2.2s
+E=12 SE k=1 n=3024 d=3 bound 8.933809e+04 true(float) 8.933735e+04 ratio 1.00001 refined 412/1692 t=2.0s
+synth E=32 refined 13/400

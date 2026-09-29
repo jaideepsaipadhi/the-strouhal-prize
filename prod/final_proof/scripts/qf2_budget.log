@@ -1,0 +1,89 @@
+qf2_budget: route-P tail slot and route-W QF overshoot vs 78's exact assembly (FLOAT, IND)
+shares s_T = 0.5, s_S = 0.45
+
+A  N12 derived (C_TA 97.6, E_x 254), P4, eps 1e-6
+   theta=(562,1e+03,2.37e+03)  Z0=0.518  Z2=3.49e+07  ||A||=1.07e+05  Y_tgt=3.33e-09  (78 'target' = 3.11e-14)
+   a_ST=364 a_TT=1.01e+05 a_GT=6.14e+04 | a_SS=1.07e+05 a_TS=1.02e+05 a_GS=6.26e+04
+   ROUTE P slot F_T^max = 1.66e-14   (x 0.9/0.5 if F_S is exactly at the floor: 2.98e-14)
+   F_S^max = 1.4e-14;  ROUTE W no-margin overshoot (eta=1) = x1.18;  eta needed at 10% of core slot = 0.0845
+
+B  NW s=1, C_TA 39.7, E_x 254, z_ce x14, P4
+   theta=(237,562,1e+03)  Z0=0.71  Z2=1.48e+07  ||A||=4.54e+04  Y_tgt=2.85e-09  (78 'target' = 6.28e-14)
+   a_ST=364 a_TT=4.24e+04 a_GT=3.45e+04 | a_SS=4.54e+04 a_TS=4.29e+04 a_GS=3.52e+04
+   ROUTE P slot F_T^max = 3.36e-14   (x 0.9/0.5 if F_S is exactly at the floor: 6.05e-14)
+   F_S^max = 2.83e-14;  ROUTE W no-margin overshoot (eta=1) = x1.19;  eta needed at 10% of core slot = 0.0841
+
+C  NW s=1, C_TA 39.7, E_x 254, z_ce x14, P5
+   theta=(237,562,1e+03)  Z0=0.71  Z2=1.37e+07  ||A||=4.5e+04  Y_tgt=3.06e-09  (78 'target' = 6.8e-14)
+   a_ST=60.4 a_TT=4.24e+04 a_GT=3.45e+04 | a_SS=4.5e+04 a_TS=1.29e+04 a_GS=1.06e+04
+   ROUTE P slot F_T^max = 3.61e-14   (x 0.9/0.5 if F_S is exactly at the floor: 6.5e-14)
+   F_S^max = 3.06e-14;  ROUTE W no-margin overshoot (eta=1) = x1.18;  eta needed at 10% of core slot = 0.0848
+
+D  NW s=1, C_TA = E_x = 10, z_ce x14, P5
+   theta=(23.7,56.2,100)  Z0=0.706  Z2=1.51e+06  ||A||=4.52e+03  Y_tgt=2.87e-08  (78 'target' = 6.35e-12)
+   a_ST=60.4 a_TT=4.24e+03 a_GT=3.45e+03 | a_SS=4.52e+03 a_TS=1.29e+03 a_GS=1.06e+03
+   ROUTE P slot F_T^max = 3.38e-12   (x 0.9/0.5 if F_S is exactly at the floor: 6.09e-12)
+   F_S^max = 2.86e-12;  ROUTE W no-margin overshoot (eta=1) = x1.18;  eta needed at 10% of core slot = 0.0845
+
+E  78 closure point: C_TA = E_x = 10, P5 (z_ce .05)
+   theta=(31.6,56.2,100)  Z0=0.584  Z2=1.48e+06  ||A||=5.66e+03  Y_tgt=5.84e-08  (78 'target' = 1.03e-11)
+   a_ST=60.4 a_TT=5.66e+03 a_GT=3.45e+03 | a_SS=4.52e+03 a_TS=1.71e+03 a_GS=1.06e+03
+   ROUTE P slot F_T^max = 5.16e-12   (x 0.9/0.5 if F_S is exactly at the floor: 9.29e-12)
+   F_S^max = 5.81e-12;  ROUTE W no-margin overshoot (eta=1) = x0.888;  eta needed at 10% of core slot = 0.113
+
+F  optimistic: C_TA = E_x = 1, P5
+   theta=(10,17.8,75)  Z0=0.246  Z2=1.55e+06  ||A||=3.9e+03  Y_tgt=1.83e-07  (78 'target' = 4.71e-11)
+   a_ST=60.4 a_TT=1.79e+03 a_GT=1.09e+03 | a_SS=3.9e+03 a_TS=542 a_GS=334
+   ROUTE P slot F_T^max = 5.13e-11   (x 0.9/0.5 if F_S is exactly at the floor: 9.23e-11)
+   F_S^max = 2.12e-11;  ROUTE W no-margin overshoot (eta=1) = x2.42;  eta needed at 10% of core slot = 0.0413
+
+G  E with eps = 3e-4
+   theta=(23.7,42.2,100)  Z0=0.78  Z2=1.52e+06  ||A||=4.52e+03  Y_tgt=1.59e-08  (78 'target' = 3.52e-12)
+   a_ST=60.4 a_TT=4.24e+03 a_GT=2.59e+03 | a_SS=4.52e+03 a_TS=1.29e+03 a_GS=792
+   ROUTE P slot F_T^max = 1.87e-12   (x 0.9/0.5 if F_S is exactly at the floor: 3.37e-12)
+   F_S^max = 1.58e-12;  ROUTE W no-margin overshoot (eta=1) = x1.18;  eta needed at 10% of core slot = 0.0845
+
+H4 A0 extnorm (C_TA 1.61e+04, E_x 5.29e+03, K_E 290), z_ce x14, P4
+   Z0 = 16.7 >= 1  (no window) -> no budget
+
+H5 A0 extnorm (C_TA 1.61e+04, E_x 5.29e+03, K_E 290), z_ce x14, P5
+   Z0 = 16.7 >= 1  (no window) -> no budget
+
+S  sweep C_TA=100, E_x=100, P5, z_ce x14
+   theta=(316,422,750)  Z0=0.701  Z2=1.03e+07  ||A||=5.66e+04  Y_tgt=4.34e-09  (78 'target' = 7.68e-14)
+   a_ST=60.4 a_TT=5.66e+04 a_GT=2.59e+04 | a_SS=3.38e+04 a_TS=1.71e+04 a_GS=7.92e+03
+   ROUTE P slot F_T^max = 3.84e-14   (x 0.9/0.5 if F_S is exactly at the floor: 6.91e-14)
+   F_S^max = 5.79e-14;  ROUTE W no-margin overshoot (eta=1) = x0.663;  eta needed at 10% of core slot = 0.151
+
+S  sweep C_TA=1000, E_x=1000, P5, z_ce x14
+   Z0 = 1.19 >= 1  (no window) -> no budget
+
+S  sweep C_TA=16100, E_x=1, P5, z_ce x14
+   Z0 = 16.2 >= 1  (no window) -> no budget
+
+S  sweep C_TA=1, E_x=5290, P5, z_ce x14
+   theta=(1e+03,7.5e+03,1.33e+04)  Z0=0.796  Z2=1.82e+08  ||A||=6e+05  Y_tgt=1.14e-10  (78 'target' = 1.9e-16)
+   a_ST=60.4 a_TT=1.79e+05 a_GT=4.6e+05 | a_SS=6e+05 a_TS=5.42e+04 a_GS=1.41e+05
+   ROUTE P slot F_T^max = 1.24e-16   (x 0.9/0.5 if F_S is exactly at the floor: 2.23e-16)
+   F_S^max = 8.54e-17;  ROUTE W no-margin overshoot (eta=1) = x1.45;  eta needed at 10% of core slot = 0.069
+
+S  sweep C_TA=3000, E_x=3000, P5, z_ce x14
+   Z0 = 3.39 >= 1  (no window) -> no budget
+
+stale references: 76 (Y_S 2.9e-9, tail 9.9e-12, A_core 3.88e3) -> overshoot x13.2;  82 z_gg=.5 (CF_c 1.29e-8, F^_T 8.3e-12) -> x2.5; 82 z_gg=.1 -> x2.5
+
+SUMMARY  scenario | Y_tgt | F_T^max (route P) | route-W overshoot
+  A  N12 derived (C_TA 97.6, E_x 254), P4, eps 1e-6    | 3.33e-09 | 1.66e-14 | x1.18
+  B  NW s=1, C_TA 39.7, E_x 254, z_ce x14, P4          | 2.85e-09 | 3.36e-14 | x1.19
+  C  NW s=1, C_TA 39.7, E_x 254, z_ce x14, P5          | 3.06e-09 | 3.61e-14 | x1.18
+  D  NW s=1, C_TA = E_x = 10, z_ce x14, P5             | 2.87e-08 | 3.38e-12 | x1.18
+  E  78 closure point: C_TA = E_x = 10, P5 (z_ce .05)  | 5.84e-08 | 5.16e-12 | x0.888
+  F  optimistic: C_TA = E_x = 1, P5                    | 1.83e-07 | 5.13e-11 | x2.42
+  G  E with eps = 3e-4                                 | 1.59e-08 | 1.87e-12 | x1.18
+  H4 A0 extnorm (C_TA 1.61e+04, E_x 5.29e+03, K_E 290) | no window
+  H5 A0 extnorm (C_TA 1.61e+04, E_x 5.29e+03, K_E 290) | no window
+  S  sweep C_TA=100, E_x=100, P5, z_ce x14             | 4.34e-09 | 3.84e-14 | x0.663
+  S  sweep C_TA=1000, E_x=1000, P5, z_ce x14           | no window
+  S  sweep C_TA=16100, E_x=1, P5, z_ce x14             | no window
+  S  sweep C_TA=1, E_x=5290, P5, z_ce x14              | 1.14e-10 | 1.24e-16 | x1.45
+  S  sweep C_TA=3000, E_x=3000, P5, z_ce x14           | no window

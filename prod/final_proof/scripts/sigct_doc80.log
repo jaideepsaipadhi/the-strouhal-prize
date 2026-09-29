@@ -1,0 +1,54 @@
+# sigma_ct on layout doc80: E = 29, nJ = 1450, nT = 348 (Lt = 12), nq = 2436; Om = 0.44, nu = 0.030769; setup 11.7s
+   m | sig(k=240) sig(k=265) sig(k=289) | sig_nu-part(k=0) | quad-check dsig | rigorous RQ lower (k=289)
+    0 |    0.7473    0.8251    0.8999 | 0.0015 | 8.3e-14 | 0.899874
+    1 |    0.7473    0.8251    0.8999 | 0.0015 | nan | 0.899875
+    2 |    0.7473    0.8251    0.8999 | 0.0015 | nan | 0.899879
+    5 |    0.7473    0.8252    0.8999 | 0.0015 | 8.3e-14 | 0.899907
+   10 |    0.7474    0.8253    0.9000 | 0.0015 | nan | 0.900008
+   30 |    0.7483    0.8262    0.9011 | 0.0015 | 8.3e-14 | 0.901075
+   60 |    0.7512    0.8295    0.9046 | 0.0015 | nan | 0.904613
+  100 |    0.7579    0.8368    0.9126 | 0.0017 | nan | 0.912606
+  200 |    0.7834    0.8650    0.9434 | 0.0031 | nan | 0.943380
+  300 |    0.8095    0.8938    0.9748 | 0.0055 | nan | 0.974795
+  400 |    0.8222    0.9078    0.9900 | 0.0088 | nan | 0.990047
+  500 |    0.8144    0.8992    0.9806 | 0.0123 | nan | 0.980612
+  603 |    0.7853    0.8671    0.9456 | 0.0157 | 4.4e-14 | 0.945609
+
+# per-element attribution at m = 400, k = 289 (T restricted to one element; J full)
+   e= 0 [  1.0000,  1.1445] p=44  sigma_e = 0.0084   (kOm/Lam_r^2 scale: 0.001)
+   e= 1 [  1.1445,  1.3105] p=44  sigma_e = 0.0084   (kOm/Lam_r^2 scale: 0.002)
+   e= 2 [  1.3105,  1.5000] p=44  sigma_e = 0.0084   (kOm/Lam_r^2 scale: 0.002)
+   e= 3 [  1.5000,  1.8252] p=64  sigma_e = 0.0084   (kOm/Lam_r^2 scale: 0.003)
+   e= 4 [  1.8252,  2.2207] p=64  sigma_e = 0.0084   (kOm/Lam_r^2 scale: 0.005)
+   e= 5 [  2.2207,  2.7021] p=64  sigma_e = 0.0084   (kOm/Lam_r^2 scale: 0.007)
+   e= 6 [  2.7021,  3.2871] p=64  sigma_e = 0.0084   (kOm/Lam_r^2 scale: 0.011)
+   e= 7 [  3.2871,  4.0000] p=64  sigma_e = 0.0085   (kOm/Lam_r^2 scale: 0.016)
+   e= 8 [  4.0000,  4.8594] p=64  sigma_e = 0.0085   (kOm/Lam_r^2 scale: 0.023)
+   e= 9 [  4.8594,  5.9033] p=64  sigma_e = 0.0087   (kOm/Lam_r^2 scale: 0.034)
+   e=10 [  5.9033,  7.1709] p=64  sigma_e = 0.0091   (kOm/Lam_r^2 scale: 0.050)
+   e=11 [  7.1709,  8.7119] p=64  sigma_e = 0.0100   (kOm/Lam_r^2 scale: 0.074)
+   e=12 [  8.7119, 10.5830] p=64  sigma_e = 0.0116   (kOm/Lam_r^2 scale: 0.109)
+   e=13 [ 10.5830, 12.8564] p=64  sigma_e = 0.0146   (kOm/Lam_r^2 scale: 0.160)
+   e=14 [ 12.8564, 15.6182] p=64  sigma_e = 0.0196   (kOm/Lam_r^2 scale: 0.237)
+   e=15 [ 15.6182, 18.9727] p=64  sigma_e = 0.0274   (kOm/Lam_r^2 scale: 0.349)
+   e=16 [ 18.9727, 23.0488] p=64  sigma_e = 0.0395   (kOm/Lam_r^2 scale: 0.516)
+   e=17 [ 23.0488, 28.0000] p=64  sigma_e = 0.0576   (kOm/Lam_r^2 scale: 0.761)
+   e=18 [ 28.0000, 34.1172] p=64  sigma_e = 0.0875   (kOm/Lam_r^2 scale: 1.162)
+   e=19 [ 34.1172, 41.5713] p=64  sigma_e = 0.1296   (kOm/Lam_r^2 scale: 1.725)
+   e=20 [ 41.5713, 49.5713] p=57  sigma_e = 0.1895   (kOm/Lam_r^2 scale: 2.505)
+   e=21 [ 49.5713, 57.5713] p=48  sigma_e = 0.2712   (kOm/Lam_r^2 scale: 3.532)
+   e=22 [ 57.5713, 65.5713] p=42  sigma_e = 0.3594   (kOm/Lam_r^2 scale: 4.614)
+   e=23 [ 65.5713, 73.5713] p=37  sigma_e = 0.4708   (kOm/Lam_r^2 scale: 5.945)
+   e=24 [ 73.5713, 81.5713] p=33  sigma_e = 0.6024   (kOm/Lam_r^2 scale: 7.473)
+   e=25 [ 81.5713, 89.5713] p=30  sigma_e = 0.7410   (kOm/Lam_r^2 scale: 9.042)
+   e=26 [ 89.5713, 94.7861] p=19  sigma_e = 0.8762   (kOm/Lam_r^2 scale: 9.579)
+   e=27 [ 94.7861, 99.9922] p=18  sigma_e = 0.9900   (kOm/Lam_r^2 scale: 10.637)
+   e=28 [ 99.9922,100.0000] p= 5  sigma_e = 0.0001   (kOm/Lam_r^2 scale: 0.000)
+
+# Lt dependence at m = 400, k = 289 (monotone non-decreasing: T grows)
+   Lt =  2: sigma = 0.98420
+   Lt =  4: sigma = 0.98999
+   Lt =  8: sigma = 0.99005
+   Lt = 12: sigma = 0.99005
+
+# SUP over sampled m: sigma_ct >= 0.9900 at m = 400 (k = 289); total 290s

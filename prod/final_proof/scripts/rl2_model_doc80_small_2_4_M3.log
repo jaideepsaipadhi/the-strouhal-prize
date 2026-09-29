@@ -1,0 +1,5 @@
+# rl2 two-level, layout doc80_small Lt_V=2 Lt_tot=4 Mq=3: nc/m=140 nv/m=56 nw/m=56 | build 349s
+#   k | nu*g_V  nu*g_full  ratio | gW0/nu  nu*g_W | eps_vw/nu^-1 eps_wv/nu^-1 (Stokes|transp) | c_vw | bound  | sin2 full / V
+   25 | 1.0000 1.0000 1.0000 |  1.0000 1.0000 | 7.095e+01 7.096e+01 (6.93e+01,6.93e+01|1.16e+01,1.16e+01) | 0.074 | inf | 0.3068 / 0.3068
+  289 | 0.9503 0.9930 1.0450 |  1.0000 0.9815 | 8.016e+02 8.016e+02 (8.02e+02,8.02e+02|1.16e+01,1.16e+01) | 0.070 | inf | 0.4079 / 0.4079
+# total 535s

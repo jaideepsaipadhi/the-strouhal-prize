@@ -1,0 +1,27 @@
+N10 K5 state=syn r1=0.044  Nn=1345  build 4s
+  ||J^-1||_X = 1.121e+06   ||J||_X = 2.336e+04   cond_X = 2.62e+10
+[a] coupled LU:  ||R||bound_X=2.44e-07   RIGOROUS-shape Z0 <= ||<U>^-1<L>^-1|R| ||_X = 3.725e+258   float ||I-AJ||_X = 1.08e-07
+    growth: ||<U>^-1<L>^-1||_inf = 6.06e+268  vs ||J^-1||_inf = 5.42e+04  (ratio 1.1e+264);  max|L|=1.00  7s
+    certinv-shape (all rows): ||I - Yhat J||_X float = 8.14e-06
+[h] kc=-1  rho(E)=0.241  ||E||_X=2.22e+04  ||E^2||_X=8.96e+03  ||E^4||_X=3.41e+02  Perron(best diag)=1.50e+01  blockmaj rho=9.32e+03 colsum=2.22e+04
+[b] kc= 0 arrow/Schur rho(E)=0.197  ||E||_X=1.86e+04  ||E^2||_X=6.83e+03 ||E^4||_X=2.08e+02 Perron=1.39e+01
+[b] kc= 0 blockGS     rho(E)=0.098  ||E||_X=1.59e+04  ||E^2||_X=2.02e+03 ||E^4||_X=1.26e+01 Perron=1.14e+01
+[h] kc= 0  rho(E)=0.241  ||E||_X=2.22e+04  ||E^2||_X=8.96e+03  ||E^4||_X=3.41e+02  Perron(best diag)=1.50e+01  blockmaj rho=9.32e+03 colsum=2.22e+04
+[b] kc= 1 arrow/Schur rho(E)=0.095  ||E||_X=5.96e+03  ||E^2||_X=1.15e+03 ||E^4||_X=6.78e+00 Perron=5.38e+00
+[b] kc= 1 blockGS     rho(E)=0.065  ||E||_X=1.59e+04  ||E^2||_X=2.03e+03 ||E^4||_X=8.33e+00 Perron=1.11e+01
+[h] kc= 1  rho(E)=0.192  ||E||_X=1.87e+04  ||E^2||_X=6.87e+03  ||E^4||_X=2.09e+02  Perron(best diag)=1.40e+01  blockmaj rho=8.78e+03 colsum=1.87e+04
+[b] kc= 2 arrow/Schur rho(E)=0.085  ||E||_X=4.58e+03  ||E^2||_X=7.50e+02 ||E^4||_X=4.60e+00 Perron=4.33e+00
+[b] kc= 2 blockGS     rho(E)=0.092  ||E||_X=8.53e+03  ||E^2||_X=1.27e+03 ||E^4||_X=1.42e+01 Perron=1.01e+01
+[h] kc= 2  rho(E)=0.288  ||E||_X=1.17e+04  ||E^2||_X=3.75e+03  ||E^4||_X=2.74e+02  Perron(best diag)=1.29e+01  blockmaj rho=7.99e+03 colsum=1.17e+04
+[b] kc= 3 arrow/Schur rho(E)=0.047  ||E||_X=2.16e+03  ||E^2||_X=1.15e+02 ||E^4||_X=2.60e-01 Perron=1.78e+00
+[b] kc= 3 blockGS     rho(E)=0.029  ||E||_X=5.29e+03  ||E^2||_X=3.40e+02 ||E^4||_X=2.69e-01 Perron=1.23e+00
+[h] kc= 3  rho(E)=0.157  ||E||_X=5.80e+03  ||E^2||_X=1.50e+03  ||E^4||_X=4.25e+01  Perron(best diag)=5.60e+00  blockmaj rho=4.59e+03 colsum=5.80e+03
+[b] kc= 4 arrow/Schur rho(E)=0.000  ||E||_X=1.01e-07  ||E^2||_X=1.88e-18 ||E^4||_X=1.53e-40 Perron=7.70e-11
+[b] kc= 4 blockGS     rho(E)=0.006  ||E||_X=3.84e+03  ||E^2||_X=3.00e+01 ||E^4||_X=1.63e-03 Perron=2.35e-01
+[h] kc= 4  rho(E)=0.072  ||E||_X=3.90e+03  ||E^2||_X=1.95e+02  ||E^4||_X=1.06e+00  Perron(best diag)=3.08e+00  blockmaj rho=2.26e+03 colsum=3.90e+03
+[b] kc= 5 arrow/Schur rho(E)=0.000  ||E||_X=1.01e-07  ||E^2||_X=1.88e-18 ||E^4||_X=1.53e-40 Perron=7.70e-11
+[b] kc= 5 blockGS     rho(E)=0.000  ||E||_X=1.01e-07  ||E^2||_X=1.88e-18 ||E^4||_X=1.53e-40 Perron=7.70e-11
+[h] kc= 5  rho(E)=0.000  ||E||_X=1.01e-07  ||E^2||_X=1.88e-18  ||E^4||_X=1.53e-40  Perron(best diag)=7.70e-11  blockmaj rho=6.16e-08 colsum=1.01e-07
+[c] Galerkin rho=0.002  ||E||_X=1.31e+05  Perron(best diag)=6.25e+01  J-frame ||JEJ^-1||_X=2.42e+03 ||.||_2=3.75e+02  ||E^2||_X=7.91e+01
+[c] LSQ      rho=0.002  ||E||_X=2.36e+04  Perron(best diag)=7.23e+00  J-frame ||JEJ^-1||_X=1.52e+02 ||.||_2=5.93e+01  ||E^2||_X=1.87e+01
+done 1092s

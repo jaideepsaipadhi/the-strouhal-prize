@@ -1,0 +1,20 @@
+[tr_perk] 16,10,16,2 N=4257 pde rows=4191 Om=0.4414354656
+[tr_perk] M=16 k= 0  L2 6.6204e+03   WS(sup W|u|/sup W^2|G|) 4.8686e+02   S(unweighted sup/sup flux) 8.2101e+03   (92s)
+[tr_perk] M=16 k= 1  L2 8.1060e+03   WS(sup W|u|/sup W^2|G|) 5.7335e+03   S(unweighted sup/sup flux) 5.0910e+04   (148s)
+[tr_perk] M=16 k= 2  L2 8.0836e+01   WS(sup W|u|/sup W^2|G|) 3.8681e+01   S(unweighted sup/sup flux) 2.3010e+02   (72s)
+[tr_perk] 16,10,16,2 N=4257 pde rows=4191 Om=0.4414354656
+[tr_perk] M=16 k= 0  L2 6.6204e+03 L2|FixS 1.8082e+03 | WS 4.8686e+02 WS|FixS 1.1928e+02 | unweighted sup|FixS 4.7183e+03  (78s)
+[tr_perk] M=16 k= 1  L2 8.1060e+03 L2|FixS 8.1060e+03 | WS 5.7335e+03 WS|FixS 5.7335e+03 | unweighted sup|FixS 5.0910e+04  (50s)
+[tr_perk] M=16 k= 2  L2 8.0836e+01 L2|FixS 3.4567e+01 | WS 3.8681e+01 WS|FixS 3.0369e+01 | unweighted sup|FixS 1.4393e+02  (39s)
+[tr_perk] 16,10,16,16 N=4257 pde rows=4191 Om=0.4414354656
+[tr_perk] M=16 k= 4  L2 4.0361e+01 L2|FixS 9.3938e+00 | WS 1.9376e+01 WS|FixS 1.5780e+01 | unweighted sup|FixS 7.9925e+01  (98s)
+[tr_perk] M=16 k= 8  L2 2.0174e+01 L2|FixS 2.6164e+00 | WS 9.4922e+00 WS|FixS 9.6714e+00 | unweighted sup|FixS 3.7546e+01  (108s)
+[tr_perk] M=16 k=16  L2 1.0086e+01 L2|FixS 7.8210e-01 | WS 8.6295e+00 WS|FixS 6.4317e+00 | unweighted sup|FixS 1.6817e+01  (155s)
+[tr_perk] 16,10,24,2 N=6321 pde rows=6223 Om=0.4414354656
+[tr_perk] M=24 k= 0  L2 5.5415e+03 L2|FixS 1.8125e+03 | WS 4.0510e+02 WS|FixS 1.5582e+02 | unweighted sup|FixS 4.1552e+03  (148s)
+[tr_perk] 16,10,24,16 N=6321 pde rows=6223 Om=0.4414354656
+[tr_perk] M=24 k= 4  L2 4.0361e+01 L2|FixS 9.7909e+00 | WS 1.9108e+01 WS|FixS 1.4789e+01 | unweighted sup|FixS 9.2126e+01  (148s)
+[tr_perk] 16,10,32,2 N=8385 pde rows=8255 Om=0.4414354656
+[tr_perk] 16,10,32,16 N=8385 pde rows=8255 Om=0.4414354656
+[tr_perk] M=32 k= 4  L2 4.0361e+01 L2|FixS 9.9161e+00 | WS 1.9676e+01 WS|FixS 1.4760e+01 | unweighted sup|FixS 1.0196e+02  (234s)
+DONE

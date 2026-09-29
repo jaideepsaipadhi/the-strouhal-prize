@@ -1,0 +1,82 @@
+grid R_n=50.0 E=6 J=14 M=12 Re=20.0 | K=3 Omega0=0.402241 amp=0.05 | unknowns 9001 | 4 procs
+Newton  0: |F|=2.1600e+00  Omega=0.40224069  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton  1: |F|=2.4176e+01  Omega=-0.09216414  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton  2: |F|=7.9165e+01  Omega=2.02601173  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton  3: |F|=2.9596e+02  Omega=-5.67018867  (0s)
+    gmres info 8 its 8  alpha 0.125
+Newton  4: |F|=9.9029e+01  Omega=2.43293147  (0s)
+    gmres info 8 its 8  alpha 0.125
+Newton  5: |F|=3.7181e+01  Omega=-0.35878450  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton  6: |F|=4.4229e+01  Omega=-0.50282679  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton  7: |F|=5.0820e+01  Omega=-0.63760035  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton  8: |F|=5.7097e+01  Omega=-0.76565063  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton  9: |F|=6.1227e+01  Omega=-0.84964548  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 10: |F|=6.1460e+01  Omega=-0.85379379  (0s)
+    gmres info 8 its 8  alpha 1.0
+Newton 11: |F|=4.0534e+01  Omega=-0.41670804  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 12: |F|=4.3785e+01  Omega=-0.48115954  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 13: |F|=4.9462e+01  Omega=-0.59458987  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 14: |F|=5.3062e+01  Omega=-0.66652390  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 15: |F|=5.6845e+01  Omega=-0.74186220  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 16: |F|=6.3182e+01  Omega=-0.86821678  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 17: |F|=7.0059e+01  Omega=-1.00484584  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 18: |F|=8.0208e+01  Omega=-1.20665011  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 19: |F|=9.6224e+01  Omega=-1.52539287  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 20: |F|=1.2492e+02  Omega=-2.09694425  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 21: |F|=1.9755e+02  Omega=-3.54462479  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 22: |F|=6.0287e+03  Omega=120.53684254  (0s)
+    gmres info 8 its 8  alpha 0.25
+Newton 23: |F|=3.1076e+03  Omega=-61.42065922  (0s)
+    gmres info 8 its 8  alpha 1.0
+Newton 24: |F|=1.7898e+02  Omega=-59.65529699  (0s)
+    gmres info 8 its 8  alpha 0.25
+Newton 25: |F|=5.0210e+01  Omega=-10.49059173  (0s)
+    gmres info 8 its 8  alpha 0.125
+Newton 26: |F|=8.1810e+00  Omega=1.31829056  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 27: |F|=6.4789e+00  Omega=1.06599348  (0s)
+    gmres info 8 its 8  alpha 0.125
+Newton 28: |F|=3.9624e+00  Omega=0.51314673  (0s)
+    gmres info 8 its 8  alpha 0.25
+Newton 29: |F|=2.8779e+00  Omega=0.31124358  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 30: |F|=5.9436e+00  Omega=0.58040400  (0s)
+    gmres info 8 its 8  alpha 0.25
+Newton 31: |F|=1.8758e+00  Omega=0.38700656  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 32: |F|=1.8861e+00  Omega=0.41449346  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 33: |F|=2.5737e+00  Omega=0.44395437  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 34: |F|=1.1693e+01  Omega=0.69543234  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 35: |F|=6.3843e+00  Omega=0.23713861  (0s)
+    gmres info 8 its 8  alpha 0.25
+Newton 36: |F|=1.9404e+00  Omega=0.39166102  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 37: |F|=1.9481e+00  Omega=0.39334750  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 38: |F|=2.0177e+00  Omega=0.40551260  (0s)
+    gmres info 8 its 8  alpha 0.0625
+Newton 39: |F|=2.7601e+00  Omega=0.43747942  (0s)
+    gmres info 8 its 8  alpha 0.0625
+saved orbit_50_6_14_12_K3.npz

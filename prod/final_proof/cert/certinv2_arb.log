@@ -1,0 +1,2 @@
+arb n=204 exact ||L^-1||_w = 0.905580811164   certinv2(d=0) 0.905580811164  ratio-1 = 9.73e-14  RIGOROUS True
+arb n=204 exact ||L^-1||_w = 0.905580811164   certinv2(d=99) 0.905580811164  ratio-1 = 9.73e-14  RIGOROUS True

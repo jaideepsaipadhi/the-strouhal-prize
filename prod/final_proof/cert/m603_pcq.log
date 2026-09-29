@@ -1,0 +1,6 @@
+exact LU of bm_pc=1 219 7.1e-07
+condensed wS=1 (S nnz 37828 / 2238016) 519 7.1e-07
+condensed wS=2 (S nnz 55318 / 2238016) 351 6.5e-07
+condensed wS=4 (S nnz 86800 / 2238016) 290 2.6e-07
+condensed wS=16 (S nnz 177748 / 2238016) 219 7.1e-07
+no pc 4800 5.3e-01

@@ -1,0 +1,134 @@
+84 r78_nk.py -- NK verdicts, parametric (alpha, norm, K_E, eps). FLOAT, INDICATIVE. Placeholders P4 (78) unless noted.
+  a=0.5 K=130 L1        : NO E-hat FORM (q > 0.9)
+  a=0.5 K=130 S0.75     : NO E-hat FORM (q > 0.9)
+  a=0.5 K=130 S1        : NO E-hat FORM (q > 0.9)
+  a=0.75 K=130 L1       : NO E-hat FORM (q > 0.9)
+  a=0.75 K=130 S0.75    : NO E-hat FORM (q > 0.9)
+  a=0.75 K=130 S1       : NO E-hat FORM (q > 0.9)
+  a=1.0 K=130 L1        : NO E-hat FORM (q > 0.9)
+  a=1.0 K=130 S0.75     : NO E-hat FORM (q > 0.9)
+  a=1.0 K=130 S1        : NO E-hat FORM (q > 0.9)
+  a=1.25 K=130 L1       : NO E-hat FORM (q > 0.9)
+  a=1.25 K=130 S0.75    : NO E-hat FORM (q > 0.9)
+  a=1.25 K=130 S1       : NO E-hat FORM (q > 0.9)
+  a=1.5 K=130 L1        : NO E-hat FORM (q > 0.9)
+  a=1.5 K=130 S0.75     : NO E-hat FORM (q > 0.9)
+  a=1.5 K=130 S1        : NO E-hat FORM (q > 0.9)
+  a=1.75 K=130 L1       : NO E-hat FORM (q > 0.9)
+  a=1.75 K=130 S0.75    : NO E-hat FORM (q > 0.9)
+  a=1.75 K=130 S1       : NO E-hat FORM (q > 0.9)
+  a=0.5 K=200 L1        : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.66)
+  a=0.5 K=200 S0.75     : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.66)
+  a=0.5 K=200 S1        : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.66)
+  a=0.75 K=200 L1       : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.74)
+  a=0.75 K=200 S0.75    : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.74)
+  a=0.75 K=200 S1       : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.74)
+  a=1.0 K=200 L1        : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.83)
+  a=1.0 K=200 S0.75     : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.83)
+  a=1.0 K=200 S1        : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.83)
+  a=1.25 K=200 L1       : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.92)
+  a=1.25 K=200 S0.75    : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.92)
+  a=1.25 K=200 S1       : JOINT BLOCK NOT INVERTIBLE (rho^ = 1.92)
+  a=1.5 K=200 L1        : JOINT BLOCK NOT INVERTIBLE (rho^ = 2.02)
+  a=1.5 K=200 S0.75     : JOINT BLOCK NOT INVERTIBLE (rho^ = 2.02)
+  a=1.5 K=200 S1        : JOINT BLOCK NOT INVERTIBLE (rho^ = 2.02)
+  a=1.75 K=200 L1       : JOINT BLOCK NOT INVERTIBLE (rho^ = 2.12)
+  a=1.75 K=200 S0.75    : JOINT BLOCK NOT INVERTIBLE (rho^ = 2.12)
+  a=1.75 K=200 S1       : JOINT BLOCK NOT INVERTIBLE (rho^ = 2.12)
+  a=0.5 K=290 L1        : INFINITE entries ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  a=0.5 K=290 S0.75     : INFINITE entries ['S_gg', 'S_gt']
+  a=0.5 K=290 S1        : INFINITE entries ['E_x', 'S_gg', 'S_gt', 'S_Om_g']
+  a=0.75 K=290 L1       : INFINITE entries ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  a=0.75 K=290 S0.75     eps=1e-03: Z0   Z0=7.1 (bind c) Z2=4.71e+10 ||A||=4.5e+05 target=0 marg=0 th(T,g,l,e)=(10,31.6,1e+04,0.1) | collar factor for PASS: None
+  a=0.75 K=290 S0.75     eps=3e-04: Z0   Z0=5.75 (bind g) Z2=1.53e+10 ||A||=1.42e+06 target=0 marg=0 th(T,g,l,e)=(56.2,100,3.16e+04,0.3) | collar factor for PASS: None
+  a=0.75 K=290 S0.75     eps=1e-05: Z0   Z0=1.94 (bind g) Z2=4.02e+09 ||A||=4.5e+06 target=0 marg=0 th(T,g,l,e)=(562,1e+03,1e+05,1) | collar factor for PASS: None
+  a=0.75 K=290 S0.75     eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=0.75 K=290 S1       : INFINITE entries ['S_gg', 'S_gt']
+  a=1.0 K=290 L1        : INFINITE entries ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  a=1.0 K=290 S0.75      eps=1e-03: Z0   Z0=7.11 (bind c) Z2=1.36e+10 ||A||=1.43e+05 target=0 marg=0 th(T,g,l,e)=(31.6,5.62,3.16e+03,0.1) | collar factor for PASS: None
+  a=1.0 K=290 S0.75      eps=3e-04: Z0   Z0=6.17 (bind e) Z2=4.8e+08 ||A||=4.54e+04 target=0 marg=0 th(T,g,l,e)=(100,17.8,1e+03,0.3) | collar factor for PASS: None
+  a=1.0 K=290 S0.75      eps=1e-05: Z0   Z0=2.14 (bind e) Z2=4.01e+08 ||A||=4.5e+05 target=0 marg=0 th(T,g,l,e)=(1e+03,178,1e+04,1) | collar factor for PASS: None
+  a=1.0 K=290 S0.75      eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.0 K=290 S1         eps=1e-03: Z0   Z0=12.3 (bind c) Z2=4.5e+11 ||A||=4.5e+05 target=0 marg=0 th(T,g,l,e)=(5.62,10,1e+04,0.03) | collar factor for PASS: None
+  a=1.0 K=290 S1         eps=3e-04: Z0   Z0=7.34 (bind g) Z2=3.28e+10 ||A||=4.5e+05 target=0 marg=0 th(T,g,l,e)=(56.2,31.6,1e+04,0.1) | collar factor for PASS: None
+  a=1.0 K=290 S1         eps=1e-05: Z0   Z0=2.56 (bind g) Z2=1.05e+10 ||A||=1.42e+06 target=0 marg=0 th(T,g,l,e)=(316,316,3.16e+04,0.3) | collar factor for PASS: None
+  a=1.0 K=290 S1         eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.25 K=290 L1       : INFINITE entries ['E_x', 'S_gg', 'S_gt', 'S_Om_g']
+  a=1.25 K=290 S0.75     eps=1e-03: Z0   Z0=7.13 (bind c) Z2=4.59e+09 ||A||=4.54e+04 target=0 marg=0 th(T,g,l,e)=(10,1.78,1e+03,0.1) | collar factor for PASS: None
+  a=1.25 K=290 S0.75     eps=3e-04: Z0   Z0=6.19 (bind g) Z2=1.51e+09 ||A||=1.43e+05 target=0 marg=0 th(T,g,l,e)=(56.2,5.62,3.16e+03,0.3) | collar factor for PASS: None
+  a=1.25 K=290 S0.75     eps=1e-05: Z0   Z0=2.24 (bind c) Z2=1.42e+09 ||A||=1.43e+05 target=0 marg=0 th(T,g,l,e)=(56.2,31.6,3.16e+03,0.3) | collar factor for PASS: None
+  a=1.25 K=290 S0.75     eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.25 K=290 S1        eps=1e-03: Z0   Z0=12.2 (bind e) Z2=1.24e+09 ||A||=1.46e+04 target=0 marg=0 th(T,g,l,e)=(56.2,3.16,316,0.1) | collar factor for PASS: None
+  a=1.25 K=290 S1        eps=3e-04: Z0   Z0=6.85 (bind e) Z2=1.4e+09 ||A||=1.97e+04 target=0 marg=0 th(T,g,l,e)=(100,5.62,316,0.1) | collar factor for PASS: None
+  a=1.25 K=290 S1        eps=1e-05: Z0   Z0=2.19 (bind t) Z2=3.27e+09 ||A||=4.5e+05 target=0 marg=0 th(T,g,l,e)=(1e+03,56.2,1e+04,0.3) | collar factor for PASS: None
+  a=1.25 K=290 S1        eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.5 K=290 L1        : INFINITE entries ['S_gg', 'S_gt']
+  a=1.5 K=290 S0.75      eps=1e-03: Z0   Z0=7.21 (bind t) Z2=6.11e+08 ||A||=6.47e+03 target=0 marg=0 th(T,g,l,e)=(31.6,0.316,100,0.1) | collar factor for PASS: None
+  a=1.5 K=290 S0.75      eps=3e-04: Z0   Z0=6.86 (bind c) Z2=1.54e+09 ||A||=1.52e+04 target=0 marg=0 th(T,g,l,e)=(5.62,1,316,0.1) | collar factor for PASS: None
+  a=1.5 K=290 S0.75      eps=1e-05: Z0   Z0=2.25 (bind c) Z2=8.48e+08 ||A||=8.54e+04 target=0 marg=0 th(T,g,l,e)=(100,5.62,1e+03,0.3) | collar factor for PASS: None
+  a=1.5 K=290 S0.75      eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.5 K=290 S1         eps=1e-03: Z0   Z0=12.3 (bind c) Z2=1.41e+10 ||A||=1.46e+04 target=0 marg=0 th(T,g,l,e)=(5.62,0.562,316,0.03) | collar factor for PASS: None
+  a=1.5 K=290 S1         eps=3e-04: Z0   Z0=8.29 (bind g) Z2=3.5e+09 ||A||=4.54e+04 target=0 marg=0 th(T,g,l,e)=(31.6,1.78,1e+03,0.1) | collar factor for PASS: None
+  a=1.5 K=290 S1         eps=1e-05: Z0   Z0=3.16 (bind l) Z2=1.05e+09 ||A||=1.43e+05 target=0 marg=0 th(T,g,l,e)=(562,10,3.16e+03,0.3) | collar factor for PASS: None
+  a=1.5 K=290 S1         eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.75 K=290 L1        eps=1e-03: Z0   Z0=20.9 (bind g) Z2=1.27e+11 ||A||=1.92e+04 target=0 marg=0 th(T,g,l,e)=(31.6,0.316,316,0.01) | collar factor for PASS: None
+  a=1.75 K=290 L1        eps=3e-04: Z0   Z0=12.3 (bind g) Z2=1.42e+11 ||A||=3.41e+04 target=0 marg=0 th(T,g,l,e)=(56.2,0.562,316,0.01) | collar factor for PASS: None
+  a=1.75 K=290 L1        eps=1e-05: Z0   Z0=4.91 (bind g) Z2=7.54e+10 ||A||=2.13e+05 target=0 marg=0 th(T,g,l,e)=(1e+03,3.16,1e+03,0.03) | collar factor for PASS: None
+  a=1.75 K=290 L1        eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.75 K=290 S0.75     eps=1e-03: Z0   Z0=10 (bind l) Z2=7.38e+08 ||A||=6.68e+03 target=0 marg=0 th(T,g,l,e)=(5.62,0.1,100,0.1) | collar factor for PASS: None
+  a=1.75 K=290 S0.75     eps=3e-04: Z0   Z0=6.89 (bind c) Z2=1.13e+09 ||A||=1.19e+04 target=0 marg=0 th(T,g,l,e)=(10,0.178,100,0.1) | collar factor for PASS: None
+  a=1.75 K=290 S0.75     eps=1e-05: Z0   Z0=3.91 (bind g) Z2=6.91e+08 ||A||=6.68e+04 target=0 marg=0 th(T,g,l,e)=(31.6,1,316,0.3) | collar factor for PASS: None
+  a=1.75 K=290 S0.75     eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.75 K=290 S1        eps=1e-03: Z0   Z0=12.4 (bind c) Z2=6.32e+09 ||A||=6.27e+03 target=0 marg=0 th(T,g,l,e)=(5.62,0.1,100,0.03) | collar factor for PASS: None
+  a=1.75 K=290 S1        eps=3e-04: Z0   Z0=9.21 (bind g) Z2=1.46e+09 ||A||=1.98e+04 target=0 marg=0 th(T,g,l,e)=(56.2,0.316,100,0.1) | collar factor for PASS: None
+  a=1.75 K=290 S1        eps=1e-05: Z0   Z0=3.67 (bind g) Z2=4.16e+09 ||A||=6.27e+04 target=0 marg=0 th(T,g,l,e)=(100,1,316,0.1) | collar factor for PASS: None
+  a=1.75 K=290 S1        eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=0.5 K=340 L1        : INFINITE entries ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  a=0.5 K=340 S0.75     : INFINITE entries ['S_gg', 'S_gt']
+  a=0.5 K=340 S1        : INFINITE entries ['E_x', 'S_gg', 'S_gt', 'S_Om_g']
+  a=0.75 K=340 L1       : INFINITE entries ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  a=0.75 K=340 S0.75     eps=1e-03: Z0   Z0=6.99 (bind c) Z2=1.59e+11 ||A||=1.42e+06 target=0 marg=0 th(T,g,l,e)=(5.62,56.2,3.16e+04,0.1) | collar factor for PASS: None
+  a=0.75 K=340 S0.75     eps=3e-04: Z0   Z0=4.53 (bind e) Z2=1.52e+08 ||A||=1.45e+04 target=0 marg=0 th(T,g,l,e)=(100,100,316,0.3) | collar factor for PASS: None
+  a=0.75 K=340 S0.75     eps=1e-05: Z0   Z0=1.59 (bind e) Z2=4e+08 ||A||=4.5e+05 target=0 marg=0 th(T,g,l,e)=(1e+03,1e+03,1e+04,1) | collar factor for PASS: None
+  a=0.75 K=340 S0.75     eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=0.75 K=340 S1       : INFINITE entries ['S_gg', 'S_gt']
+  a=1.0 K=340 L1        : INFINITE entries ['E_x', 'S_gg', 'S_gc', 'S_gt', 'S_Om_g']
+  a=1.0 K=340 S0.75      eps=1e-03: Z0   Z0=7 (bind c) Z2=1.43e+10 ||A||=1.43e+05 target=0 marg=0 th(T,g,l,e)=(10,10,3.16e+03,0.1) | collar factor for PASS: None
+  a=1.0 K=340 S0.75      eps=3e-04: Z0   Z0=4.47 (bind g) Z2=4.71e+09 ||A||=4.5e+05 target=0 marg=0 th(T,g,l,e)=(56.2,31.6,1e+04,0.3) | collar factor for PASS: None
+  a=1.0 K=340 S0.75      eps=1e-05: Z0   Z0=1.57 (bind g) Z2=1.27e+09 ||A||=1.42e+06 target=0 marg=0 th(T,g,l,e)=(562,316,3.16e+04,1) | collar factor for PASS: None
+  a=1.0 K=340 S0.75      eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.0 K=340 S1         eps=1e-03: Z0   Z0=9.14 (bind e) Z2=1.2e+09 ||A||=1.45e+04 target=0 marg=0 th(T,g,l,e)=(56.2,17.8,316,0.1) | collar factor for PASS: None
+  a=1.0 K=340 S1         eps=3e-04: Z0   Z0=5.15 (bind e) Z2=1.02e+09 ||A||=1.45e+04 target=0 marg=0 th(T,g,l,e)=(100,31.6,316,0.1) | collar factor for PASS: None
+  a=1.0 K=340 S1         eps=1e-05: Z0   Z0=1.57 (bind e) Z2=1.03e+10 ||A||=1.42e+06 target=0 marg=0 th(T,g,l,e)=(1e+03,316,3.16e+04,0.3) | collar factor for PASS: None
+  a=1.0 K=340 S1         eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.25 K=340 L1       : INFINITE entries ['E_x', 'S_gg', 'S_gt', 'S_Om_g']
+  a=1.25 K=340 S0.75     eps=1e-03: Z0   Z0=7 (bind c) Z2=4.83e+09 ||A||=4.53e+04 target=0 marg=0 th(T,g,l,e)=(5.62,3.16,1e+03,0.1) | collar factor for PASS: None
+  a=1.25 K=340 S0.75     eps=3e-04: Z0   Z0=4.43 (bind e) Z2=4.65e+08 ||A||=4.53e+04 target=0 marg=0 th(T,g,l,e)=(100,5.62,1e+03,0.3) | collar factor for PASS: None
+  a=1.25 K=340 S0.75     eps=1e-05: Z0   Z0=1.78 (bind l) Z2=4.01e+08 ||A||=4.5e+05 target=0 marg=0 th(T,g,l,e)=(562,56.2,1e+04,1) | collar factor for PASS: None
+  a=1.25 K=340 S0.75     eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.25 K=340 S1        eps=1e-03: Z0   Z0=10.9 (bind g) Z2=1.21e+10 ||A||=1.43e+05 target=0 marg=0 th(T,g,l,e)=(31.6,5.62,3.16e+03,0.1) | collar factor for PASS: None
+  a=1.25 K=340 S1        eps=3e-04: Z0   Z0=5.9 (bind g) Z2=1.01e+10 ||A||=1.43e+05 target=0 marg=0 th(T,g,l,e)=(56.2,10,3.16e+03,0.1) | collar factor for PASS: None
+  a=1.25 K=340 S1        eps=1e-05: Z0   Z0=1.95 (bind e) Z2=1.04e+09 ||A||=1.43e+05 target=0 marg=0 th(T,g,l,e)=(1e+03,56.2,3.16e+03,0.3) | collar factor for PASS: None
+  a=1.25 K=340 S1        eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.5 K=340 L1        : INFINITE entries ['S_gg', 'S_gt']
+  a=1.5 K=340 S0.75      eps=1e-03: Z0   Z0=7.01 (bind c) Z2=1.42e+09 ||A||=1.45e+04 target=0 marg=0 th(T,g,l,e)=(10,0.562,316,0.1) | collar factor for PASS: None
+  a=1.5 K=340 S0.75      eps=3e-04: Z0   Z0=5.57 (bind e) Z2=1.45e+08 ||A||=1.39e+04 target=0 marg=0 th(T,g,l,e)=(100,1,100,0.3) | collar factor for PASS: None
+  a=1.5 K=340 S0.75      eps=1e-05: Z0   Z0=2.24 (bind c) Z2=4.9e+08 ||A||=4.93e+04 target=0 marg=0 th(T,g,l,e)=(100,5.62,1e+03,0.3) | collar factor for PASS: None
+  a=1.5 K=340 S0.75      eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.5 K=340 S1         eps=1e-03: Z0   Z0=9.07 (bind g) Z2=1.14e+09 ||A||=1.45e+04 target=0 marg=0 th(T,g,l,e)=(56.2,1,316,0.1) | collar factor for PASS: None
+  a=1.5 K=340 S1         eps=3e-04: Z0   Z0=5.47 (bind g) Z2=1.01e+09 ||A||=1.46e+04 target=0 marg=0 th(T,g,l,e)=(100,1.78,316,0.1) | collar factor for PASS: None
+  a=1.5 K=340 S1         eps=1e-05: Z0   Z0=2.42 (bind g) Z2=1.08e+09 ||A||=1.46e+05 target=0 marg=0 th(T,g,l,e)=(316,17.8,3.16e+03,0.3) | collar factor for PASS: None
+  a=1.5 K=340 S1         eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.75 K=340 L1        eps=1e-03: Z0   Z0=15 (bind e) Z2=7.17e+10 ||A||=1.45e+04 target=0 marg=0 th(T,g,l,e)=(100,0.316,316,0.01) | collar factor for PASS: None
+  a=1.75 K=340 L1        eps=3e-04: Z0   Z0=8.44 (bind e) Z2=9.11e+10 ||A||=2.51e+04 target=0 marg=0 th(T,g,l,e)=(178,0.562,316,0.01) | collar factor for PASS: None
+  a=1.75 K=340 L1        eps=1e-05: Z0   Z0=4.43 (bind t) Z2=8.81e+10 ||A||=2.51e+05 target=0 marg=0 th(T,g,l,e)=(1.78e+03,3.16,1e+03,0.03) | collar factor for PASS: None
+  a=1.75 K=340 L1        eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.75 K=340 S0.75     eps=1e-03: Z0   Z0=7.08 (bind c) Z2=3.87e+08 ||A||=3.88e+03 target=0 marg=0 th(T,g,l,e)=(10,0.1,31.6,0.1) | collar factor for PASS: None
+  a=1.75 K=340 S0.75     eps=3e-04: Z0   Z0=6.2 (bind g) Z2=1.36e+08 ||A||=1.23e+04 target=0 marg=0 th(T,g,l,e)=(31.6,0.316,100,0.3) | collar factor for PASS: None
+  a=1.75 K=340 S0.75     eps=1e-05: Z0   Z0=3.16 (bind l) Z2=3.92e+08 ||A||=3.88e+04 target=0 marg=0 th(T,g,l,e)=(56.2,1,316,0.3) | collar factor for PASS: None
+  a=1.75 K=340 S0.75     eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+  a=1.75 K=340 S1        eps=1e-03: Z0   Z0=11.1 (bind e) Z2=6.51e+08 ||A||=7.93e+03 target=0 marg=0 th(T,g,l,e)=(56.2,0.178,31.6,0.1) | collar factor for PASS: None
+  a=1.75 K=340 S1        eps=3e-04: Z0   Z0=6.24 (bind e) Z2=9.92e+08 ||A||=1.41e+04 target=0 marg=0 th(T,g,l,e)=(100,0.316,100,0.1) | collar factor for PASS: None
+  a=1.75 K=340 S1        eps=1e-05: Z0   Z0=3.42 (bind g) Z2=8.81e+08 ||A||=1.15e+05 target=0 marg=0 th(T,g,l,e)=(178,3.16,1e+03,0.3) | collar factor for PASS: None
+  a=1.75 K=340 S1        eps_max (derived collars): P4 None, P5 None; P5 eps=1e-5 collar factor None
+wrote r78_nk.json

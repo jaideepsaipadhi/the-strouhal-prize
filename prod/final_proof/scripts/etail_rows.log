@@ -1,0 +1,23 @@
+inputs: ||T||=1/(nu kappa)=69.82, Lam_min=6.025, sqrt(2K_GP)=23.96, I_W=1.584, Agmon=0.5642, kappa_R=142.48
+
+-- ||A|| blocks (X_E = max(X_S, theta_T T), Y_E = Y_S + theta_Y Y_T; l1->l_inf => ||A|| = max of the four) --
+ A_SS = C_S                          : 1.56e3 (43, non-wall; unchanged)
+ A_ST = C_T  (core <- Y_T)           : kappa_Q/theta_Y
+ A_TS = -T L_tc C_S                  : theta_T*||T||*kappa_tc = 69.82 theta_T kappa_tc
+ A_TT = T(I - L_tc C_T)              : (theta_T/theta_Y)*||T||*(1+kappa_tcQ) = 69.82(theta_T/theta_Y)(1+kappa_tcQ)
+
+-- Lip rows into Y_T (DF(x)-DF(y) = 2B(x-y,.), 4 orderings; per unit r, Y_T-scaled by theta_Y) --
+ (c,c)        : 2 I_W C_nabla theta_Y                 = 3.168 theta_Y C_nabla
+ (c,t)+(t,c)  : 2 x (1/Lam + C_nabla/Lam^2)/sqrt2 theta_Y/theta_T = 0.2347(1 + 0.1660 C_nabla) theta_Y/theta_T
+ (t,t)        : 2 sqrt(2K_GP) 0.5642 c_E/Lam^2 theta_Y/theta_T^2 = 0.7447 c_E theta_Y/theta_T^2
+ T -> interface sup rows (S-side): kappa_R^2 0.5642 c_E/Lam_far / theta_T = 1901 c_E/theta_T
+
+-- scale-free Z2 products (Lip row x ||A|| block) --
+ A_TT x (c,c)      = 221.2 theta_T C_nabla (1+kappa_tcQ)     [47: 147 theta_T C_nabla]
+ A_TT x (c,t)+(t,c)= 16.39(1+0.1660 C_nabla)(1+kappa_tcQ)   [47: 8.2(1+C_nabla/4)]
+ A_TT x (t,t)      = 52.0 c_E/theta_T (1+kappa_tcQ)          [47: 39 c_E/theta_T, no factor 2]
+ A_TS x Lip_S      = 3.53e+04 theta_T kappa_tc                    [NEW, missing in 47]
+ A_ST x Lip_T      = kappa_Q (2 I_W C_nabla + ...) = 3.168 kappa_Q C_nabla + O(1/theta_T)   [NEW]
+ A_SS x Lip_S      = 7.89e+05  (43, unchanged; reference scale)
+
+ theta_T window: kappa_ct < theta_T <~ min(3.57e+03/C_nabla, 22.3/kappa_tc)  (new A_TS row adds the 2nd cap)

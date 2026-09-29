@@ -1,0 +1,57 @@
+[0] Oseen symbol rho0, rho1 vs k (Uinf=1):
+  k=  10 w=  4.20 rho0=1.9011 (1/w=0.2381) rho1=7.800 (1/(nu w)=7.738, 1/(2sqrt(nu w))=1.391)
+  k=  20 w=  8.40 rho0=0.5131 (1/w=0.1190) rho1=3.983 (1/(nu w)=3.869, 1/(2sqrt(nu w))=0.983)
+  k=  30 w= 12.60 rho0=0.2507 (1/w=0.0794) rho1=2.731 (1/(nu w)=2.579, 1/(2sqrt(nu w))=0.803)
+  k=  40 w= 16.80 rho0=0.1554 (1/w=0.0595) rho1=2.112 (1/(nu w)=1.935, 1/(2sqrt(nu w))=0.695)
+  k=  60 w= 25.20 rho0=0.0828 (1/w=0.0397) rho1=1.499 (1/(nu w)=1.290, 1/(2sqrt(nu w))=0.568)
+  k=  80 w= 33.60 rho0=0.0546 (1/w=0.0298) rho1=1.191 (1/(nu w)=0.967, 1/(2sqrt(nu w))=0.492)
+  k= 120 w= 50.40 rho0=0.0314 (1/w=0.0198) rho1=0.877 (1/(nu w)=0.645, 1/(2sqrt(nu w))=0.402)
+  k= 200 w= 84.00 rho0=0.0165 (1/w=0.0119) rho1=0.613 (1/(nu w)=0.387, 1/(2sqrt(nu w))=0.311)
+[1] K_E(q) = min K s.t. sup_{k>=K} theta(k) <= q; model rho0 = kappa*Oseen; rho1 from Lemma 2
+  Ct=0.25 Gt=1.0 Gs_bar=3.3 kappa=1 : K_E(1/2)=77 K_E(3/4)=54
+  Ct=0.25 Gt=1.0 Gs_bar=3.3 kappa=2 : K_E(1/2)=121 K_E(3/4)=81
+  Ct=0.25 Gt=1.0 Gs_bar=3.3 kappa=4 : K_E(1/2)=200 K_E(3/4)=128
+  Ct=0.25 Gt=1.0 Gs_bar=3.3 kappa=8 : K_E(1/2)=347 K_E(3/4)=214
+  Ct=0.25 Gt=1.0 Gs_bar=6.0 kappa=1 : K_E(1/2)=81 K_E(3/4)=57
+  Ct=0.25 Gt=1.0 Gs_bar=6.0 kappa=2 : K_E(1/2)=128 K_E(3/4)=87
+  Ct=0.25 Gt=1.0 Gs_bar=6.0 kappa=4 : K_E(1/2)=213 K_E(3/4)=139
+  Ct=0.25 Gt=1.0 Gs_bar=6.0 kappa=8 : K_E(1/2)=373 K_E(3/4)=235
+  Ct=0.25 Gt=2.0 Gs_bar=3.3 kappa=1 : K_E(1/2)=86 K_E(3/4)=60
+  Ct=0.25 Gt=2.0 Gs_bar=3.3 kappa=2 : K_E(1/2)=138 K_E(3/4)=93
+  Ct=0.25 Gt=2.0 Gs_bar=3.3 kappa=4 : K_E(1/2)=232 K_E(3/4)=150
+  Ct=0.25 Gt=2.0 Gs_bar=3.3 kappa=8 : K_E(1/2)=None K_E(3/4)=254
+  Ct=0.25 Gt=2.0 Gs_bar=6.0 kappa=1 : K_E(1/2)=90 K_E(3/4)=63
+  Ct=0.25 Gt=2.0 Gs_bar=6.0 kappa=2 : K_E(1/2)=144 K_E(3/4)=98
+  Ct=0.25 Gt=2.0 Gs_bar=6.0 kappa=4 : K_E(1/2)=244 K_E(3/4)=159
+  Ct=0.25 Gt=2.0 Gs_bar=6.0 kappa=8 : K_E(1/2)=None K_E(3/4)=272
+  Ct=0.40 Gt=2.0 Gs_bar=3.3 kappa=1 : K_E(1/2)=131 K_E(3/4)=84
+  Ct=0.40 Gt=2.0 Gs_bar=3.3 kappa=2 : K_E(1/2)=217 K_E(3/4)=134
+  Ct=0.40 Gt=2.0 Gs_bar=3.3 kappa=4 : K_E(1/2)=379 K_E(3/4)=224
+  Ct=0.40 Gt=2.0 Gs_bar=3.3 kappa=8 : K_E(1/2)=None K_E(3/4)=394
+  Ct=0.40 Gt=2.0 Gs_bar=6.0 kappa=1 : K_E(1/2)=135 K_E(3/4)=88
+  Ct=0.40 Gt=2.0 Gs_bar=6.0 kappa=2 : K_E(1/2)=226 K_E(3/4)=141
+  Ct=0.40 Gt=2.0 Gs_bar=6.0 kappa=4 : K_E(1/2)=395 K_E(3/4)=238
+  Ct=0.40 Gt=2.0 Gs_bar=6.0 kappa=8 : K_E(1/2)=None K_E(3/4)=None
+  Ct=0.50 Gt=2.0 Gs_bar=3.3 kappa=1 : K_E(1/2)=166 K_E(3/4)=103
+  Ct=0.50 Gt=2.0 Gs_bar=3.3 kappa=2 : K_E(1/2)=283 K_E(3/4)=167
+  Ct=0.50 Gt=2.0 Gs_bar=3.3 kappa=4 : K_E(1/2)=None K_E(3/4)=286
+  Ct=0.50 Gt=2.0 Gs_bar=3.3 kappa=8 : K_E(1/2)=None K_E(3/4)=None
+  Ct=0.50 Gt=2.0 Gs_bar=6.0 kappa=1 : K_E(1/2)=171 K_E(3/4)=108
+  Ct=0.50 Gt=2.0 Gs_bar=6.0 kappa=2 : K_E(1/2)=293 K_E(3/4)=176
+  Ct=0.50 Gt=2.0 Gs_bar=6.0 kappa=4 : K_E(1/2)=None K_E(3/4)=301
+  Ct=0.50 Gt=2.0 Gs_bar=6.0 kappa=8 : K_E(1/2)=None K_E(3/4)=None
+  Ct=0.50 Gt=3.0 Gs_bar=3.3 kappa=1 : K_E(1/2)=176 K_E(3/4)=110
+  Ct=0.50 Gt=3.0 Gs_bar=3.3 kappa=2 : K_E(1/2)=301 K_E(3/4)=179
+  Ct=0.50 Gt=3.0 Gs_bar=3.3 kappa=4 : K_E(1/2)=None K_E(3/4)=308
+  Ct=0.50 Gt=3.0 Gs_bar=3.3 kappa=8 : K_E(1/2)=None K_E(3/4)=None
+  Ct=0.50 Gt=3.0 Gs_bar=6.0 kappa=1 : K_E(1/2)=180 K_E(3/4)=114
+  Ct=0.50 Gt=3.0 Gs_bar=6.0 kappa=2 : K_E(1/2)=310 K_E(3/4)=187
+  Ct=0.50 Gt=3.0 Gs_bar=6.0 kappa=4 : K_E(1/2)=None K_E(3/4)=322
+  Ct=0.50 Gt=3.0 Gs_bar=6.0 kappa=8 : K_E(1/2)=None K_E(3/4)=None
+[2] Kbar: start of the Ubar-only analytic energy tail (rho0 cert needed only on [K_E, Kbar)); need theta(k)<=q with energy rho0
+  Gbar=6.6 Gs_bar=3.3 Cbar=1.50 Ct=0.25 Gt=2.0: c*=22.1 (kOm=c* at k=52); Kbar(theta<=1/2)=132; energy rho0(Kbar)=0.0518
+  Gbar=6.6 Gs_bar=3.3 Cbar=1.50 Ct=0.50 Gt=2.0: c*=22.1 (kOm=c* at k=52); Kbar(theta<=1/2)=219; energy rho0(Kbar)=0.0214
+  Gbar=7.0 Gs_bar=6.0 Cbar=1.50 Ct=0.25 Gt=2.0: c*=27.9 (kOm=c* at k=66); Kbar(theta<=1/2)=143; energy rho0(Kbar)=0.0491
+  Gbar=7.0 Gs_bar=6.0 Cbar=1.50 Ct=0.50 Gt=2.0: c*=27.9 (kOm=c* at k=66); Kbar(theta<=1/2)=230; energy rho0(Kbar)=0.0206
+  Gbar=12.0 Gs_bar=12.0 Cbar=1.75 Ct=0.25 Gt=2.0: c*=46.6 (kOm=c* at k=110); Kbar(theta<=1/2)=191; energy rho0(Kbar)=0.0450
+  Gbar=12.0 Gs_bar=12.0 Cbar=1.75 Ct=0.50 Gt=2.0: c*=46.6 (kOm=c* at k=110); Kbar(theta<=1/2)=283; energy rho0(Kbar)=0.0193

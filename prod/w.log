@@ -1,0 +1,3 @@
+steady ok, C_D=1.5218, |res|=1.9e-12
+  centre +0.072+0.450i  r=0.03  ->  winding = +1.0000   expect 1 (the known Hopf eigenvalue)
+  centre +0.072+0.450i  r=0.15  ->  winding = -1.0000   expect >=1

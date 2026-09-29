@@ -1,0 +1,13 @@
+# gsc_cert cert N=48 J=24 variant=core pairing=P eta=2.9e-21  K_e=[92, 92, 92, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 105, 96, 90, 85, 81, 78, 67, 66, 53]
+m=   1  est=0.99756  cert_lam=0.9972  CERT  sin2>=0.997200  eps=0.001  [sig=8.6e-13 dmax=1.4e-13 lamG=2 errN=7.4e-16 tau=2.5e-15]  (3 s)
+m=   2  est=0.99756  cert_lam=0.9972  CERT  sin2>=0.997200  eps=0.001  [sig=8.6e-13 dmax=1.4e-13 lamG=2 errN=7.5e-16 tau=2.5e-15]  (6 s)
+m=   5  est=0.99756  cert_lam=0.9972  CERT  sin2>=0.997200  eps=0.001  [sig=8.6e-13 dmax=1.4e-13 lamG=2 errN=7.5e-16 tau=2.5e-15]  (8 s)
+m=  20  est=0.99756  cert_lam=0.9972  CERT  sin2>=0.997200  eps=0.001  [sig=8.5e-13 dmax=1.4e-13 lamG=2 errN=7.1e-16 tau=2.4e-15]  (10 s)
+m= 100  est=0.99696  cert_lam=0.9966  CERT  sin2>=0.996600  eps=0.011  [sig=8.6e-13 dmax=1.4e-13 lamG=2 errN=1.3e-15 tau=3.6e-15]  (11 s)
+m= 200  est=0.98996  cert_lam=0.9896  CERT  sin2>=0.989600  eps=0.041  [sig=8.4e-13 dmax=1.4e-13 lamG=2 errN=4.2e-15 tau=9.4e-15]  (13 s)
+m= 302  est=0.96693  cert_lam=0.9666  CERT  sin2>=0.966600  eps=0.091  [sig=8.0e-13 dmax=1.3e-13 lamG=2 errN=1.3e-14 tau=2.8e-14]  (15 s)
+m= 400  est=0.91739  cert_lam=0.9170  CERT  sin2>=0.917000  eps=0.159  [sig=7.8e-13 dmax=1.3e-13 lamG=2 errN=3.3e-14 tau=6.8e-14]  (17 s)
+m= 500  est=0.83960  cert_lam=0.8392  CERT  sin2>=0.839200  eps=0.248  [sig=7.9e-13 dmax=1.3e-13 lamG=2 errN=6.7e-14 tau=1.4e-13]  (19 s)
+m= 550  est=0.79259  cert_lam=0.7922  CERT  sin2>=0.792200  eps=0.300  [sig=7.9e-13 dmax=1.3e-13 lamG=2 errN=8.4e-14 tau=1.7e-13]  (21 s)
+m= 603  est=0.73882  cert_lam=0.7385  CERT  sin2>=0.738500  eps=0.360  [sig=8.3e-13 dmax=1.4e-13 lamG=2 errN=1.1e-13 tau=2.1e-13]  (23 s)
+# RESULT m in 1..603 (11 modes): certified 11, failures []; min certified sin2 >= 0.738500 at m=603  (23 s)

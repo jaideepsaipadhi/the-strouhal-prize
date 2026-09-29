@@ -1,0 +1,3 @@
+flow=potential Rc=3 hx=0.03 Nth=128 k=10 w=4.20: rho0=1.3371  Oseen(U=1)=1.9011  kappa=0.70  1/w=0.2381  [N=4608, LU 4s, total 6s]
+flow=potential Rc=3 hx=0.03 Nth=128 k=20 w=8.40: rho0=0.5644  Oseen(U=1)=0.5131  kappa=1.10  1/w=0.1190  [N=4608, LU 2s, total 5s]
+flow=potential Rc=3 hx=0.03 Nth=128 k=40 w=16.80: rho0=0.1983  Oseen(U=1)=0.1554  kappa=1.28  1/w=0.0595  [N=4608, LU 3s, total 7s]

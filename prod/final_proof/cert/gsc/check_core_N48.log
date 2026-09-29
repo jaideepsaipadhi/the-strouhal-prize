@@ -1,0 +1,4 @@
+   AJJ scaled eig min/max -9.79e-17 / 3.65e+00, dropped 1
+m=   0  gal dense sin2(J,T_N)=0.997563   gsc T_N-only=0.997562   nodal block rel.diff max=5.4e-13 (scaled 5.4e-13)
+   AJJ scaled eig min/max 3.46e-07 / 4.09e+00, dropped 0
+m= 603  gal dense sin2(J,T_N)=0.738823   gsc T_N-only=0.738822   nodal block rel.diff max=4.5e-13 (scaled 5.4e-13)

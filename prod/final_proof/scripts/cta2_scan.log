@@ -1,0 +1,53 @@
+kappa = g_T(C'/Lam + G'/Lam^2) = 5.938;  Lh/Lam^2 = 0.919
+
+== A 99-rigorous, 2vbar (=101):  cta(0,1,2,4,16,64,289) = 39.77, 353.18, 171.70, 93.95, 28.71, 10.43, 4.59
+   w=1+|k| (M=1, FALSE per referee): 681;  w=1: 23543
+   lin M=  6.5: C_TA=    2009  q=0.913  Phi=C_TA/(1-q)=   23221
+   lin M=    8: C_TA=    2262  q=0.742  Phi=C_TA/(1-q)=    8773
+   lin M=   10: C_TA=    2573  q=0.594  Phi=C_TA/(1-q)=    6333
+   lin M=   15: C_TA=    3264  q=0.396  Phi=C_TA/(1-q)=    5402
+   lin M=   25: C_TA=    4422  q=0.238  Phi=C_TA/(1-q)=    5799
+   lin M=   40: C_TA=    5832  q=0.148  Phi=C_TA/(1-q)=    6848
+   lin M=   50: C_TA=    6628  q=0.119  Phi=C_TA/(1-q)=    7521
+   lin M=  100: C_TA=    9608  q=0.059  Phi=C_TA/(1-q)=   10214
+   exp min(e^(d|k|),1+|k|), J= 1: best Phi=    3327 at d=0.0559 (C_TA=2192, q=0.341)
+   exp min(e^(d|k|),1+|k|), J=50: best Phi=    4946 at d=0.0238 (C_TA=3605, q=0.271)
+
+== B 99-rigorous, vbar (87-F):  cta(0,1,2,4,16,64,289) = 27.64, 273.05, 134.93, 74.01, 21.98, 7.79, 3.48
+   w=1+|k| (M=1, FALSE per referee): 528;  w=1: 17797
+   lin M=  6.5: C_TA=    1548  q=0.913  Phi=C_TA/(1-q)=   17885
+   lin M=    8: C_TA=    1739  q=0.742  Phi=C_TA/(1-q)=    6745
+   lin M=   10: C_TA=    1974  q=0.594  Phi=C_TA/(1-q)=    4859
+   lin M=   15: C_TA=    2495  q=0.396  Phi=C_TA/(1-q)=    4129
+   lin M=   25: C_TA=    3365  q=0.238  Phi=C_TA/(1-q)=    4413
+   lin M=   40: C_TA=    4424  q=0.148  Phi=C_TA/(1-q)=    5195
+   lin M=   50: C_TA=    5022  q=0.119  Phi=C_TA/(1-q)=    5699
+   lin M=  100: C_TA=    7264  q=0.059  Phi=C_TA/(1-q)=    7723
+   exp min(e^(d|k|),1+|k|), J= 1: best Phi=    2584 at d=0.0555 (C_TA=1709, q=0.339)
+   exp min(e^(d|k|),1+|k|), J=50: best Phi=    3790 at d=0.0238 (C_TA=2762, q=0.271)
+
+== C 79-float kernel, vbar:  cta(0,1,2,4,16,64,289) = 27.64, 22.86, 20.84, 16.05, 7.13, 3.81, 2.44
+   w=1+|k| (M=1, FALSE per referee): 124;  w=1: 11977
+   lin M=  6.5: C_TA=     598  q=0.913  Phi=C_TA/(1-q)=    6909
+   lin M=    8: C_TA=     709  q=0.742  Phi=C_TA/(1-q)=    2749
+   lin M=   10: C_TA=     849  q=0.594  Phi=C_TA/(1-q)=    2090
+   lin M=   15: C_TA=    1173  q=0.396  Phi=C_TA/(1-q)=    1941
+   lin M=   25: C_TA=    1737  q=0.238  Phi=C_TA/(1-q)=    2278
+   lin M=   40: C_TA=    2447  q=0.148  Phi=C_TA/(1-q)=    2873
+   lin M=   50: C_TA=    2855  q=0.119  Phi=C_TA/(1-q)=    3240
+   lin M=  100: C_TA=    4413  q=0.059  Phi=C_TA/(1-q)=    4692
+   exp min(e^(d|k|),1+|k|), J= 1: best Phi=     708 at d=0.0733 (C_TA=388, q=0.451)
+   exp min(e^(d|k|),1+|k|), J=50: best Phi=    1449 at d=0.0273 (C_TA=946, q=0.347)
+
+== D floor Lh/Lam^2 only:  cta(0,1,2,4,16,64,289) = 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92
+   w=1+|k| (M=1, FALSE per referee): 22;  w=1: 3713
+   lin M=  6.5: C_TA=     134  q=0.913  Phi=C_TA/(1-q)=    1549
+   lin M=    8: C_TA=     163  q=0.742  Phi=C_TA/(1-q)=     631
+   lin M=   10: C_TA=     200  q=0.594  Phi=C_TA/(1-q)=     491
+   lin M=   15: C_TA=     287  q=0.396  Phi=C_TA/(1-q)=     476
+   lin M=   25: C_TA=     447  q=0.238  Phi=C_TA/(1-q)=     586
+   lin M=   40: C_TA=     654  q=0.148  Phi=C_TA/(1-q)=     768
+   lin M=   50: C_TA=     776  q=0.119  Phi=C_TA/(1-q)=     881
+   lin M=  100: C_TA=    1254  q=0.059  Phi=C_TA/(1-q)=    1333
+   exp min(e^(d|k|),1+|k|), J= 1: best Phi=      73 at d=0.0788 (C_TA=37, q=0.487)
+   exp min(e^(d|k|),1+|k|), J=50: best Phi=     221 at d=0.0305 (C_TA=126, q=0.427)

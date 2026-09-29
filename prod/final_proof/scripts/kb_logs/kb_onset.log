@@ -1,0 +1,20 @@
+C_osc = 2 A1 S(rho), G_osc = 2 G1 S(rho).  59 main: C_osc = 0.25, G_osc = 2; pess C_osc = 0.5
+
+K_on(q_b) for fixed (C_osc, G_osc) -- rho only enters via the buffer:
+  C_osc=0.10 G_osc=1.0 q_b=0.50 : K_on =     17
+  C_osc=0.10 G_osc=1.0 q_b=0.25 : K_on =     48
+  C_osc=0.25 G_osc=2.0 q_b=0.50 : K_on =     63
+  C_osc=0.25 G_osc=2.0 q_b=0.25 : K_on =    205
+  C_osc=0.50 G_osc=2.0 q_b=0.50 : K_on =    181
+  C_osc=0.50 G_osc=2.0 q_b=0.25 : K_on =    672
+
+fixed first-harmonic amplitude A1 = 0.1, G1 = 0.8 (|U_1| of x-bar, 05/35 scale), vary decay rho:
+  rho   C_osc  K_on(q=.5)  K_on(q=.25)   W(alpha/delta=1e2)  W(1e4)   K_low(q=.25, 1e4)
+  0.20  0.250        63        205        10.6          17.3        222
+  0.30  0.286        78        260        10.6          17.3        277
+  0.45  0.364       118        402        10.6          17.3        419
+  0.50  0.400       139        479        10.6          17.3        496
+  0.60  0.500       205        723        13.0          22.0        745
+  0.70  0.667       343       1240        16.9          29.8       1270
+
+c(k) at the sandbox-comparable point (A1=0.1,G1=0.8,rho=.45): k=4:4.71 k=16:1.74 k=64:0.72 k=130:0.47 k=200:0.37 k=290:0.30 k=400:0.25

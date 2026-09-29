@@ -1,0 +1,10 @@
+{"status": "CHOICE (121_R2_TARGET.md); constants IND (float proxies)",
+ "R1": 20, "R2": 1.0e4, "rho_c": "R2 - 50 (core cut end); D2 = {1<r<R2}, Dirichlet at R2 (108 §2.2)",
+ "core_layout": {"fine": "doc 97 L80f on 1<r<100, unchanged (n=3.64e5 per harmonic)",
+                 "coarse": "100<r<1e4: geometric b/a=1.5 to r=1e3, then equal ~60-length elements p=16 to 1e4 (k-wavelength 14.3); wake-sector M<=~900 for |k|<=2; |k|>=3: M~64, p~8",
+                 "n_extra_per_harmonic": {"|k|<=2": "1e6-4e6 (IND)", "|k|>=3": 1.6e4}},
+ "c_A": {"R2=100": 5.257, "R2=1e4": 221.7, "Agmon_factor_sqrt_cA": {"100": 2.293, "1e4": 14.89}, "script": "r2_cA.py"},
+ "C_norm": {"k=0_L2": "3e5 (proxy; grows ~R2) -> k=0 MUST be in weighted 12-type norm (112 REQUIREMENT K0)",
+            "k>=1": 4.0e3, "script": "r2_Cnorm.py"},
+ "target_Fstar_Z0.5": {"k>=1 ||C||=4e3, L_c=454": 1.74e-11, "with Agmon x6.5 in L_c (worst)": 2.7e-12, "k=0 in L2": 3.1e-15},
+ "why": "112: Pi_c<1 at k=1,2 only for R2=1e4 (R2/R1>=200); R1=20 best"}

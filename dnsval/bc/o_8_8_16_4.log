@@ -1,0 +1,16 @@
+[gal_newton] memory cap 7.0 GB (guard at 90%; cgroup unlimited), threads 2, GAL_PC=(gal_pc.make_pc)
+[gal_newton] prolonging seed 16,10,48,8 -> 8,8,16,4
+[gal_newton] DtN Omega anchor for the final solve: 0.441
+[gal_newton] Krylov workspace 0.03 GB (n=7253, restart 300, defl 60)
+[gal_newton] size=8,8,16,4 n=7253 Re 65 -> 65
+[gal_bc] row-B DtN = symbol (auto; M=16, threshold 350)
+[gal_pc] coupled PC 8,8,16,4: bm=32 trace=full f64 L=7252 LU nnz=5.2e+07 (model 1.67 GB) woodbury=0 build 838s
+[Re=65 it   0] |R|=1.346e+01 k0=1.7e+01 k1=9.4e+00 k2=6.7e+00 k3-4=3.1e+00 ph=0e+00 Om=0.4414354323 St=0.14051326 Cd=1.319503 pc=PackedBandedPC:0 dt=0.0s rss=0.72G mem=4.91G
+[Re=65 it   1] |R|=6.677e+00 k0=8.4e+00 k1=4.1e+00 k2=3.5e+00 k3-4=2.5e+00 ph=1e-16 Om=0.4561072273 St=0.14518344 Cd=1.411909 lam=0.522971 gmres=1 eta=1.0e-01 defl=0 pc=PackedBandedPC:1 dt=5.9s rss=0.72G mem=4.92G
+[Re=65 it   2] |R|=3.201e+00 k0=4.0e+00 k1=2.0e+00 k2=1.9e+00 k3-4=9.6e-01 ph=8e-17 Om=0.4623782398 St=0.14717956 Cd=1.449630 lam=0.557333 gmres=3 eta=2.2e-01 defl=3 pc=PackedBandedPC:2 dt=9.6s rss=0.72G mem=4.93G
+[Re=65 it   3] |R|=2.557e+00 k0=2.2e+00 k1=2.3e+00 k2=2.1e+00 k3-4=2.5e+00 ph=9e-17 Om=0.4715453050 St=0.15009753 Cd=1.488159 lam=0.895133 gmres=4 eta=2.1e-01 defl=3 pc=PackedBandedPC:3 dt=11.5s rss=0.72G mem=4.61G
+[Re=65 it   4] |R|=9.204e-01 k0=6.8e-01 k1=7.2e-01 k2=6.6e-01 k3-4=1.2e+00 ph=7e-18 Om=0.4730903232 St=0.15058933 Cd=1.491137 lam=1 gmres=3 eta=5.0e-01 defl=3 pc=PackedBandedPC:4 dt=10.6s rss=0.72G mem=4.64G
+[Re=65 it   5] |R|=1.779e-01 k0=1.2e-01 k1=1.8e-01 k2=2.3e-01 k3-4=1.2e-01 ph=5e-17 Om=0.4729924721 St=0.15055818 Cd=1.491398 lam=1 gmres=5 eta=2.3e-01 defl=4 pc=PackedBandedPC:5 dt=15.6s rss=0.72G mem=4.68G
+[Re=65 it   6] |R|=3.044e-02 k0=2.4e-02 k1=2.4e-02 k2=3.4e-02 k3-4=2.8e-02 ph=6e-17 Om=0.4717150326 St=0.15015156 Cd=1.488406 lam=1 gmres=13 eta=3.4e-02 defl=6 pc=PackedBandedPC:6 dt=34.2s rss=0.73G mem=4.50G
+[Re=65 it   7] |R|=6.030e-04 k0=6.2e-04 k1=4.6e-04 k2=5.5e-04 k3-4=4.2e-04 ph=3e-17 Om=0.4717302981 St=0.15015642 Cd=1.488460 lam=1 gmres=8 eta=2.6e-02 defl=6 pc=PackedBandedPC:7 dt=21.6s rss=0.73G mem=5.42G
+[Re=65 it   8] |R|=2.666e-07 k0=2.1e-07 k1=3.0e-07 k2=2.8e-07 k3-4=1.8e-07 ph=7e-18 Om=0.4717306906 St=0.15015654 Cd=1.488468 lam=1 gmres=23 eta=3.5e-04 defl=12 pc=PackedBandedPC:8 dt=69.6s rss=0.73G mem=6.11G

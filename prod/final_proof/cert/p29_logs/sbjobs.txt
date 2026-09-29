@@ -1,0 +1,8 @@
+D_VERBOSE=1 timeout 590 python3 -u ../int_inv_arb.py D 0 192 > D_sb_0.log 2>&1
+D_VERBOSE=1 timeout 590 python3 -u ../int_inv_arb.py D 192 384 > D_sb_1.log 2>&1
+D_VERBOSE=1 timeout 590 python3 -u ../int_inv_arb.py D 384 576 > D_sb_2.log 2>&1
+D_VERBOSE=1 timeout 590 python3 -u ../int_inv_arb.py D 576 768 > D_sb_3.log 2>&1
+D_VERBOSE=1 timeout 590 python3 -u ../int_inv_arb.py D 768 960 > D_sb_4.log 2>&1
+D_VERBOSE=1 timeout 590 python3 -u ../int_inv_arb.py D 960 1152 > D_sb_5.log 2>&1
+D_VERBOSE=1 timeout 590 python3 -u ../int_inv_arb.py D 1152 1344 > D_sb_6.log 2>&1
+D_VERBOSE=1 timeout 590 python3 -u ../int_inv_arb.py D 1344 1536 > D_sb_7.log 2>&1

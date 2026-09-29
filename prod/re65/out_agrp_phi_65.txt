@@ -1,0 +1,50 @@
+sympy: L_phi T~ = T~ L_phi - T~/2 + 2(G'd - G'''d^{-1}) verified (exact rationals, 2 test fns x 4 pts)
+adjoint formulas T~*, G~* verified on 16 pairs each
+HS^2 (odd class): V 2.4247780  dV 3.9225651  G'd^-1 0.28539816 ; Q-tails 0.00015464959 0.013918576 0.018253023
+setup 2.7s
+  ||T~||  NN 60 theta 1.41 rho 0.975  => <= 1.67510775271
+  C_T~    NN 60 theta 1.00 rho 0.975  => <= 1.90841628078
+  ||G~||  NN 60 theta 6.73 rho 0.075  => <= 1.21314853377
+  ||Z||   NN 60 theta 1.19 rho 0.325  => <= 0.999982954976
+  ||M||   NN 60 theta 5.66 rho 0.125  => <= 1.19160849773
+  C_L~  <= ||M|| + ||EQ|| = 1.1916085 + 0.193003 = 1.3846114   (sup|G'''| = 0.48794577)
+  leak: ||G erf||_H = 1.087030773, leakc = 1.447202509 ; ||L_phi T~ phi1^|| = 0.9419459536 (identity == direct)
+lower bounds (Rayleigh): ||T~|| >= 1.675108  C_T~ >= 1.908416  ||G~|| >= 1.066912  ||Z|| >= 0.999983  ||K~P|| >= 0.943524
+compute 31.9s
+
+A = 2.4926910 ; threshold R0 > (2 A C_T~)^2 = 90.520
+== round-3 formulas: c2 = (T~/2+G~)/(1-eT), a zero-order (G~+T~)
+R0 100 eps0 0.2493 eps0*C_T~ 0.4757 c2 3.5208 Gamma_ref2 14.0795
+  gap 0.5: Gamma 3.7493 Gamma_g 16.3341
+  gap 1.0: Gamma 3.1111 Gamma_g 8.2423
+  leak l 2.3404  a 1.9852  Gamma_1 FAIL (a >= 1)
+R0 200 eps0 0.1763 eps0*C_T~ 0.3364 c2 2.9098 Gamma_ref2 5.1264
+  gap 0.5: Gamma 1.9832 Gamma_g 8.3944
+  gap 1.0: Gamma 1.8384 Gamma_g 4.3466
+  leak l 1.9343  a 1.1247  Gamma_1 FAIL (a >= 1)
+R0 300 eps0 0.1439 eps0*C_T~ 0.2747 c2 2.7021 Gamma_ref2 3.5594
+  gap 0.5: Gamma 1.6491 Gamma_g 6.7464
+  gap 1.0: Gamma 1.6353 Gamma_g 3.5010
+  leak l 1.7962  a 0.8430  Gamma_1 6.3702
+R0 400 eps0 0.1246 eps0*C_T~ 0.2379 c2 2.5918 Gamma_ref2 2.9149
+  gap 0.5: Gamma 1.5277 Gamma_g 6.0531
+  gap 1.0: Gamma 1.5277 Gamma_g 2.9945
+  leak l 1.7229  a 0.6959  Gamma_1 3.2881
+== sharp: zero-order operator Z = T~/2-G~ in c2 and a
+R0 100 eps0 0.2493 eps0*C_T~ 0.4757 c2 1.7169 Gamma_ref2 5.7280
+  gap 0.5: Gamma 2.7355 Gamma_g 10.4614
+  gap 1.0: Gamma 2.5645 Gamma_g 5.9158
+  leak l 2.3404  a 1.1771  Gamma_1 FAIL (a >= 1)
+R0 200 eps0 0.1763 eps0*C_T~ 0.3364 c2 1.4189 Gamma_ref2 3.0308
+  gap 0.5: Gamma 1.8379 Gamma_g 6.7090
+  gap 1.0: Gamma 1.8379 Gamma_g 3.6565
+  leak l 1.9343  a 0.6524  Gamma_1 2.8772
+R0 300 eps0 0.1439 eps0*C_T~ 0.2747 c2 1.3176 Gamma_ref2 2.3895
+  gap 0.5: Gamma 1.6353 Gamma_g 5.6956
+  gap 1.0: Gamma 1.6353 Gamma_g 2.8612
+  leak l 1.7962  a 0.4849  Gamma_1 1.9415
+R0 400 eps0 0.1246 eps0*C_T~ 0.2379 c2 1.2638 Gamma_ref2 2.0935
+  gap 0.5: Gamma 1.5277 Gamma_g 5.0995
+  gap 1.0: Gamma 1.5277 Gamma_g 2.3808
+  leak l 1.7229  a 0.3984  Gamma_1 1.6623
+total 32.0s

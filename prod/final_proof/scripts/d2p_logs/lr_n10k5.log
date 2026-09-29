@@ -1,0 +1,26 @@
+Nn=1345  ||E^p||_2 p=0..8: 1.00e+00 1.02e+03 6.19e-01 9.58e-04 2.05e-06 3.20e-09 5.54e-12 9.59e-15 1.62e-17
+rho(E)=0.0018
+
+(ii) amplification a_p = sum_{j=1..p} ||E^{p-j}|| ||E^{j-1}||  (required per-apply relative accuracy ~ (1-||E^p||)/a_p):
+   p=1  a_p=1.00e+00  delta_req=1.0e-03
+   p=2  a_p=2.03e+03  delta_req=1.9e-04
+   p=3  a_p=1.03e+06  delta_req=9.7e-07
+   p=4  a_p=1.26e+03  delta_req=8.0e-04
+   p=5  a_p=2.33e+00  delta_req=4.3e-01
+   p=6  a_p=5.35e-03  delta_req=1.9e+02
+   p=7  a_p=9.95e-06  delta_req=1.0e+05
+   p=8  a_p=1.91e-08  delta_req=5.2e+07
+
+(iii-a) singular values of E: s_1=1.02e+03  first r with s_{r+1}<1: 21 of 1345 (1.6%)
+   r    ||R||    ||R^p||_2 (p=2,4,6,8)                         bound B_p (p=4,6,8)            [cost: r*p E-applies + R certificate]
+  8    1.20e+01  1.06e-02 3.44e-08 9.13e-14 2.55e-19    5.04e-06 1.57e-11 5.25e-17
+  32   2.24e-01  3.38e-04 4.98e-10 5.45e-16 6.02e-22    7.68e-06 2.34e-11 6.81e-17
+  128  2.80e-03  5.48e-07 1.24e-14 2.23e-22 4.33e-30    2.41e-06 6.72e-12 1.97e-17
+
+(iii-b) block-diag part: ||Rd||=4.21e+02 rho(Rd)=0.045 ; coupling ||C||=8.24e+02, numerical rank of C at 1e-3*s1: 36, at s>1: 33
+   E^4: s1=2.05e-06  #s>1e-2: 0  #s>1e-4: 0  #s>1e-8: 8
+   E^6: s1=5.54e-12  #s>1e-2: 0  #s>1e-4: 0  #s>1e-8: 0
+   E^8: s1=1.62e-17  #s>1e-2: 0  #s>1e-4: 0  #s>1e-8: 0
+   ||E^1[:, block q]||_2, q=0..K: 2.53e+02 2.76e+02 4.86e+02 5.19e+02 5.88e+02 2.47e+02
+   ||E^6[:, block q]||_2, q=0..K: 1.11e-12 1.76e-12 3.00e-12 1.67e-12 3.46e-12 1.65e-12
+   ||E^8[:, block q]||_2, q=0..K: 3.21e-18 5.19e-18 8.49e-18 5.24e-18 1.00e-17 5.17e-18

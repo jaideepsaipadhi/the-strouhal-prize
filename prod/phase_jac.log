@@ -1,0 +1,13 @@
+orbit: Re=50.0000 Om=0.382494 D=1.519545  |F| field+drag = 5.22e+01  Im<phi,om1> = -2.08e-17
+k0=2 (harmonics |k|<=1)  [truncated: orbit not a solution of this ladder]
+  |J_unb d_t x|/|d_t x| = 7.908e-03   (|J_unb|*|d_t x| scale: rel 9.124e-07)
+  UNBORDERED (Om fixed, no phase)    N=12289  sigma_min..: 1.473e-08  1.607e-07  1.818e-07   sigma_max=8.826e+03  (45s)
+  inverse-iter vector vs d_t x: |cos| = 0.782666
+  BORDERED (+Om col, +Im<phi,om1> row) N=12290  sigma_min..: 4.872e-08  1.607e-07  2.164e-06   sigma_max=8.826e+03  (17s)
+  phase row applied to d_t x: 4.209e-01 (must be nonzero for transversality); |phi^H om_1| = 1.100e+00
+k0=4 (harmonics |k|<=3)  [full orbit ladder]
+  |J_unb d_t x|/|d_t x| = 1.101e-03   (|J_unb|*|d_t x| scale: rel 1.270e-07)
+  UNBORDERED (Om fixed, no phase)    N=28673  sigma_min..: 1.149e-09  1.835e-07  1.870e-07   sigma_max=8.826e+03  (120s)
+  inverse-iter vector vs d_t x: |cos| = 0.999978
+  BORDERED (+Om col, +Im<phi,om1> row) N=28674  sigma_min..: 5.067e-08  1.835e-07  2.391e-06   sigma_max=8.826e+03  (216s)
+  phase row applied to d_t x: 4.209e-01 (must be nonzero for transversality); |phi^H om_1| = 1.100e+00

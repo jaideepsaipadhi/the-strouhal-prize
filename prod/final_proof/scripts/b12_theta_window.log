@@ -1,0 +1,65 @@
+== 75 / b12: theta_T window under 62's Schur gluing (FLOAT, INDICATIVE) ==
+g=1/gamma_Sigma=82.14 (||T||=69.82, (b)-loss 0.15); L_S=506.1
+
+-- coefficient table (theta_Y=1) --
+ a_ST = kct*g = 82.1 kct ; a_TS = 82.1 th ltc ; a_TT = 82.1 th ; a_SS += 82.1 kct ltc
+ Lam=6.025: bridge kR^2: 3802 c_E/th ; bridge kR (58 reading): 26.7 c_E/th ; (c,t)+(t,c): 0.2347(1+0.166C)/th ; (t,t) K=287: 0.7447 c_E/th^2
+ Lam=4.0: bridge kR^2: 5727 c_E/th ; bridge kR (58 reading): 40.2 c_E/th ; (c,t)+(t,c): 0.3536(1+0.250C)/th ; (t,t) K=287: 1.6896 c_E/th^2
+
+-- Z2 products (scale-free parts) --
+ row T: th*g*(ltc*L_S + 3.168 C)  = th*(4.16e+04 ltc + 260.2 C)
+ row T bridge: g*ltc*B = 3.12e+05 ltc c_E  (theta_T-FREE)
+ row S bridge: a_SS*B/th = 1.48e+07 c_E/th ; row S core: a_SS*L_S = 1.96e+06
+ row S a_ST*LipT: kct*g*3.168C = 260.2 kct C
+
+-- scenarios (scan th in [1e-3,1e5]) --
+plug-in (64 GP-E consistent)       Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=1.55e+10(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+eps=1e-06                          Z0<1:[1.25, 49.7]           th*=    30.6 Z0=0.616(g) Z2=2.55e+06(S) ||A||=4.04e+03 target=7.12e-12  tgt>=1e-12 on [3.1, 42.7]
+eps=0.0                            Z0<1:[1.25, 49.9]           th*=    30.8 Z0=0.616(g) Z2=2.55e+06(S) ||A||=4.04e+03 target=7.13e-12  tgt>=1e-12 on [3.1, 42.9]
+bridge_on=0                        Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=1.25e+08(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+bridge=kR                          Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=2.32e+08(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+Tnorm=46.4                         Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=1.53e+10(S) ||A||=3.99e+03 target=0  tgt>=1e-12 on none
+K_T=130                            Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=1.55e+10(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+kct=0.6                            Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=1.5e+10(S) ||A||=3.93e+03 target=0  tgt>=1e-12 on none
+kct=10.0                           Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=1.85e+10(S) ||A||=4.7e+03 target=0  tgt>=1e-12 on none
+ltc=0.1                            Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=1.49e+10(S) ||A||=3.9e+03 target=0  tgt>=1e-12 on none
+ltc=10.0                           Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=2.11e+10(S) ||A||=5.52e+03 target=0  tgt>=1e-12 on none
+C_grad=100.0                       Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=1.55e+10(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+c_gt=0.05                          Z0<1:EMPTY                  th*=   0.001 Z0=50.600(g) Z2=1.55e+10(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+z_gg=0.1                           Z0<1:EMPTY                  th*=   0.001 Z0=500.200(g) Z2=1.55e+10(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+Lam=4.0                            Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=2.34e+10(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+C_TA=10.0                          Z0<1:EMPTY                  th*=   0.001 Z0=10000.090(e) Z2=2.7e+10(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+eps=1e-6, z_gg=0.1                 Z0<1:[0.625, 49.7]          th*=      12 Z0=0.242(g) Z2=3.33e+06(S) ||A||=4.04e+03 target=2.13e-11  tgt>=1e-12 on [1.13, 42.7]
+eps=1e-6, z_gg=0.1, bridge off     Z0<1:[0.625, 49.7]          th*=      12 Z0=0.242(g) Z2=2.05e+06(S) ||A||=4.04e+03 target=3.47e-11  tgt>=1e-12 on [0.748, 43.3]
+eps=1e-6, z_gg=0.1, bridge kR      Z0<1:[0.625, 49.7]          th*=      12 Z0=0.242(g) Z2=2.06e+06(S) ||A||=4.04e+03 target=3.45e-11  tgt>=1e-12 on [0.752, 43.3]
+
+-- optimal-th detail, plug-in --
+plug-in                            Z0<1:EMPTY                  th*=   0.001 Z0=500.600(g) Z2=1.55e+10(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none
+  g = 82.14117647058823
+  B = 3801.944921482567
+  LipS = 3802451.0375257325
+  LipT = 745382.6512481886
+  aSS = 4044.2823529411767
+  aST = 164.28235294117647
+  aTS = 0.08214117647058823
+  aTT = 0.08214117647058823
+  Z2S = 15500638844.776773
+  Z2T = 373564.4095884649
+  rows = {'c': 16.67823529411765, 't': np.float64(0.008234117647058824), 'g': np.float64(500.6), 'e': np.float64(0.09)}
+
+-- analytic edges (plug-in) --
+ lower (Z0 row g): th > c_gt/(1-z_gc-z_gg) = 1.25
+ upper (Z0 row t): th < 1/(g*beta*eps+c_tg) = 0.121
+ non-empty iff c_gt*(g*beta*eps+c_tg) < 1-z_gc-z_gg
+ Z2 balance S=T (large-th regime): th_bal ~ a_SS*L_S/(g*(ltc*L_S+3.168C)) = 44.5
+ bridge <= core Lip (S row): th >= B/L_S = 7.51
+Tnorm=46.4                         Z0<1:[0.625, 49.7]          th*=    12.1 Z0=0.242(t) Z2=3.28e+06(S) ||A||=3.99e+03 target=2.2e-11  tgt>=1e-12 on [1.12, 42.9]
+loss=0.0                           Z0<1:[0.625, 49.7]          th*=      12 Z0=0.242(g) Z2=3.31e+06(S) ||A||=4.02e+03 target=2.16e-11  tgt>=1e-12 on [1.13, 42.9]
+ltc=10.0                           Z0<1:[0.625, 49.7]          th*=     6.7 Z0=0.275(g) Z2=5.93e+06(S) ||A||=5.52e+03 target=8.03e-12  tgt>=1e-12 on [1.41, 19.6]
+kct=10.0                           Z0<1:[0.625, 49.7]          th*=      12 Z0=0.242(g) Z2=3.89e+06(S) ||A||=4.7e+03 target=1.57e-11  tgt>=1e-12 on [1.25, 41.5]
+C_grad=100.0                       Z0<1:[0.625, 49.7]          th*=      12 Z0=0.242(g) Z2=3.38e+06(S) ||A||=4.04e+03 target=2.11e-11  tgt>=1e-12 on [1.13, 41.7]
+c_E=1.0                            Z0<1:[0.625, 49.7]          th*=      12 Z0=0.242(g) Z2=3.33e+06(S) ||A||=4.04e+03 target=2.13e-11  tgt>=1e-12 on [1.13, 42.7]
+eps=0.001                          Z0<1:[0.625, 9.77]          th*=     3.4 Z0=0.348(t) Z2=6.57e+06(S) ||A||=4.04e+03 target=8.01e-12  tgt>=1e-12 on [1.13, 8.02]
+eps=0.003                          Z0<1:[0.625, 3.75]          th*=    2.42 Z0=0.646(c) Z2=8.4e+06(S) ||A||=4.04e+03 target=1.85e-12  tgt>=1e-12 on [1.14, 2.82]
+eps=0.005                          Z0<1:[0.625, 2.31]          th*=    2.26 Z0=0.976(c) Z2=8.86e+06(S) ||A||=4.04e+03 target=7.77e-15  tgt>=1e-12 on none
+eps=0.01                           Z0<1:EMPTY                  th*=   0.001 Z0=500.200(g) Z2=1.55e+10(S) ||A||=4.04e+03 target=0  tgt>=1e-12 on none

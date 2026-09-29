@@ -1,0 +1,26 @@
+nu=2/65. Targets Lambda_e (54 headline, Q_e<=0.188; wall 175.3 from q_pi):
+ element      G_sym  target   b_e*target   p_e(min tabulated)  Lambda_r,e(p_e)  [certified]
+ [  1.0,  1.5]  5.50  175.30     263.0       48                 196.954
+ [  1.5,  2.5]  2.50   36.01      90.0       24                  47.546
+ [  2.5,  4.0]  2.50   36.01     144.0       32                  43.135
+ [  4.0, 12.0]  0.60   17.64     211.7     >64 (est p~69, UNCERTIFIED; or split element)
+ [ 12.0, 20.0]  0.60   17.64     352.8     >64 (est p~69, UNCERTIFIED; or split element)
+ [ 20.0, 28.0]  0.60   17.64     493.9     >64 (est p~69, UNCERTIFIED; or split element)
+ [ 28.0, 36.0]  0.07    6.03     216.9       32                   8.090
+ [ 36.0, 44.0]  0.07    6.03     265.1       32                   8.090
+ [ 44.0, 52.0]  0.07    6.03     313.3       32                   8.090
+ [ 52.0, 60.0]  0.07    6.03     361.5       32                   8.090
+ [ 60.0, 68.0]  0.07    6.03     409.7       32                   8.090
+ [ 68.0, 76.0]  0.07    6.03     457.9       32                   8.090
+ [ 76.0, 84.0]  0.07    6.03     506.1       32                   8.091
+ [ 84.0, 92.0]  0.07    6.03     554.3       32                   8.091
+ [ 92.0,100.0]  0.07    6.03     602.5       32                   8.091
+
+Global angular cut: minimal M with (M+1)/(b_e sqrt(c_M)) >= Lambda_e and sqrt(M(M+1)/sqrt(c_M))/b_e >= Lambda_e: M = 603, Np = 2M+1 = 1207
+  c_M = M/(M-2) = [1.003327787 +/- 2.17e-11]
+  Q = (a_s + sqrt(a_f))/nu = [0.21568919 +/- 1.85e-10]   (target 0.188; excess only from [4,12] if p>64 not certified)
+  [4,12] alternatives: p ~ 69 (needs P1 extension to p=72/80), or split into h=2 elements: p ~ 35 (needs P1 rerun for the new rho=2.0/5.0 elements: ~160 s)
+
+Referee C61-1 global fallback: Lambda = 49.3 -> M ~ 4926.  Theorem 71-L2: M = 603  (x8.2 smaller)
+54 headline used M = ceil(6.03*100) = 603 (angular Lambda = M/b_e): 71-L2 costs M/603 = 1.0000
+q_pi wall term: effective Lambda_w (angular, weight 1_wall) = 402.0 >= 175.3: True

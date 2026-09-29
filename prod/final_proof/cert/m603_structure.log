@@ -1,0 +1,19 @@
+n per (k,m) 145 elems 29
+build 174.2091679573059 (725, 725) 31883
+diag m block density 0.056218787158145066
+max elem dist 28
+far part sv [1.00000000e+00 9.99998738e-01 4.48048998e-16 4.11629692e-16
+ 3.41158056e-16 2.80101902e-16]
+m -2 mp -2 maxdist 28 far rank 0 far rows [ 0  1  2  3 82 83 84 87] 8
+m -2 mp -1 maxdist 28 far rank 2 far rows [ 0  1  2  3 82 83 84 87] 8
+m -1 mp -2 maxdist 28 far rank 2 far rows [ 0  1  2  3 82 83 84 87] 8
+m -1 mp -1 maxdist 28 far rank 2 far rows [ 0  1  2  3 82 83 84 87] 8
+m -1 mp 0 maxdist 28 far rank 2 far rows [ 0  1  2  3 82 83 84 87] 8
+m 0 mp -1 maxdist 1 far rank 0 far rows [] 0
+m 0 mp 0 maxdist 1 far rank 0 far rows [] 0
+m 0 mp 1 maxdist 1 far rank 0 far rows [] 0
+m 1 mp 0 maxdist 28 far rank 2 far rows [ 0  1  2  3 82 83 84 87] 8
+m 1 mp 1 maxdist 28 far rank 2 far rows [ 0  1  2  3 82 83 84 87] 8
+m 1 mp 2 maxdist 28 far rank 2 far rows [ 0  1  2  3 82 83 84 87] 8
+m 2 mp 1 maxdist 28 far rank 2 far rows [ 0  1  2  3 82 83 84 87] 8
+m 2 mp 2 maxdist 28 far rank 0 far rows [ 0  1  2  3 82 83 84 87] 8

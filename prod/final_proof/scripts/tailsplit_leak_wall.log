@@ -1,0 +1,20 @@
+## L71r: M on [1.5,2.5] = 91 (wall M=263); n = 4.221e+05
+  m= 92 rule=max S2=1.210 S0=4.317  high-side min Lam2/t=0.971 Lam0/t=0.696 | global min Lam2/t=0.971 Lam0/t=0.696 (10s)
+  m= 92 rule=min S2=4.464 S0=29.970  high-side min Lam2/t=0.477 Lam0/t=0.427 | global min Lam2/t=0.477 Lam0/t=0.427 (8s)
+  m=101 rule=max S2=1.047 S0=3.101  high-side min Lam2/t=1.040 Lam0/t=0.755 | global min Lam2/t=1.040 Lam0/t=0.755 (8s)
+  m=177 rule=max S2=0.793 S0=0.637  high-side min Lam2/t=1.436 Lam0/t=1.123 | global min Lam2/t=1.123 Lam0/t=1.119 (9s)
+  m=263 rule=max S2=0.720 S0=1.005  high-side min Lam2/t=1.687 Lam0/t=1.508 | global min Lam2/t=1.216 Lam0/t=1.014 (11s)
+## L71r: M on [1.5,2.5] = 140 (wall M=263); n = 4.245e+05
+  m=141 rule=max S2=0.837 S0=0.975  high-side min Lam2/t=1.340 Lam0/t=1.009 | global min Lam2/t=1.093 Lam0/t=1.009 (7s)
+  m=141 rule=min S2=1.921 S0=5.546  high-side min Lam2/t=0.727 Lam0/t=0.652 | global min Lam2/t=0.727 Lam0/t=0.652 (7s)
+  m=150 rule=max S2=0.826 S0=1.019  high-side min Lam2/t=1.313 Lam0/t=0.998 | global min Lam2/t=1.100 Lam0/t=0.998 (11s)
+  m=201 rule=max S2=0.761 S0=0.587  high-side min Lam2/t=1.501 Lam0/t=1.230 | global min Lam2/t=1.146 Lam0/t=1.143 (9s)
+  m=263 rule=max S2=0.720 S0=1.005  high-side min Lam2/t=1.687 Lam0/t=1.508 | global min Lam2/t=1.216 Lam0/t=1.014 (11s)
+## L71r: M on [1.5,2.5] = 200 (wall M=263); n = 4.273e+05
+  m=201 rule=max S2=0.761 S0=0.587  high-side min Lam2/t=1.501 Lam0/t=1.230 | global min Lam2/t=1.146 Lam0/t=1.143 (10s)
+  m=201 rule=min S2=0.951 S0=1.359  high-side min Lam2/t=1.033 Lam0/t=0.926 | global min Lam2/t=1.033 Lam0/t=0.926 (10s)
+  m=210 rule=max S2=0.749 S0=0.568  high-side min Lam2/t=1.526 Lam0/t=1.271 | global min Lam2/t=1.156 Lam0/t=1.152 (11s)
+  m=231 rule=max S2=0.890 S0=1.574  high-side min Lam2/t=1.588 Lam0/t=1.364 | global min Lam2/t=1.178 Lam0/t=0.906 (14s)
+  m=263 rule=max S2=0.720 S0=1.005  high-side min Lam2/t=1.687 Lam0/t=1.508 | global min Lam2/t=1.216 Lam0/t=1.014 (15s)
+## L71r: M on [1.5,2.5] = 263 (wall M=263); n = 4.304e+05
+  m=263 rule=max S2=0.720 S0=1.005  high-side min Lam2/t=1.687 Lam0/t=1.683 | global min Lam2/t=1.216 Lam0/t=1.014 (14s)

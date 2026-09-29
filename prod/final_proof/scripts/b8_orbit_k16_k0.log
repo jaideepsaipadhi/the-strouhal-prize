@@ -1,0 +1,2 @@
+[gal_bc] row-B DtN = symbol (auto; M=48, threshold 350)
+{"x": "/root/cyl/dnsval/pol_k16.npz", "size": "16,10,48,16", "Re": 65.0, "Omega": 0.44143546555248514, "dtn": "symbol", "anchor": null, "nj": 129, "resid": 4.81665243692216e-11}

@@ -1,0 +1,5 @@
+   32x 24  R8 lam=0                   N= 1537  rho <= 2.01e-09   scaled ||A^{-1}P||_inf <=   850.1783   (0 s)
+   64x 32  R100 lam=0                 N= 4097  rho <= 1.46e-08   scaled ||A^{-1}P||_inf <= 740058.9852   (3 s)
+   95x 48  R100 lam=0 (production)    N= 9121  rho <= 5.08e-08   scaled ||A^{-1}P||_inf <= 262979.6154   (24 s)
+   64x 32  R100 k=2                   N= 4097  rho <= 5.25e-08   scaled ||A^{-1}P||_inf <= 148505.6958   (9 s)
+   95x 48  R100 k=2 (production)      N= 9121  rho <= 8.73e-07   scaled ||A^{-1}P||_inf <= 147589.8537   (80 s)

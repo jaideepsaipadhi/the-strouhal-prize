@@ -1,0 +1,7 @@
+wk0_run_R10000_g0.0.json     A1<=19.5 A2<=0.3  sup-blocks [[0.34,13.55],[0.18,0.27]] rho=1.87  best-lambda norm=1.77
+wk0_run_R10000_g0.5.json     A1<=19.5 A2<=2.8  sup-blocks [[0.34,0.95],[1.88,0.27]] rho=1.64  best-lambda norm=1.59
+wk0_run_R1000_g0.0.json      A1<=16.9 A2<=0.8  sup-blocks [[0.75,13.62],[0.38,0.59]] rho=2.96  best-lambda norm=2.77
+wk0_run_R1000_g1.0.json      A1<=16.9 A2<=30.0  sup-blocks [[0.75,0.25],[20.11,0.60]] rho=2.94  best-lambda norm=2.79
+wk0_run_R100_g0.0.json       A1<=16.8 A2<=1.6  sup-blocks [[1.79,14.06],[0.98,1.47]] rho=5.35  best-lambda norm=4.93
+wk0_run_R100_g0.5.json       A1<=16.8 A2<=5.9  sup-blocks [[1.79,2.91],[3.70,1.49]] rho=4.92  best-lambda norm=4.93
+wk0_run_R100_g1.0.json       A1<=16.8 A2<=30.0  sup-blocks [[1.79,0.82],[20.12,1.50]] rho=5.70  best-lambda norm=5.18

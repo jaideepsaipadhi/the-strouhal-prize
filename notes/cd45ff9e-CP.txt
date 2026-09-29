@@ -1,0 +1,307 @@
+          CP: wake–potential coupling in the intermediate zone
+    A measurement of the coupled shell dichotomy on the full angular range (Re = 60)
+
+
+
+
+                                             Abstract
+        Sources. G. van Baalen, JMFM 9 (2007) 295–342 (published numbering, p. 297); dc/DC.tex
+    and its code; pr/PR.tex (C̄d = 1.423 at R = 60). Code and data in /root/cyl/cp/: cp shell.py→cp shell.json
+    (main sweep, about 20 min; run it with setsid nohup python3 /root/cyl/cp/cp shell.py >
+    cp shell.log 2>&1 &), cp neutral.py→cp neutral.json (1 min), dc projcheck.py→dc projcheck.json
+    (a check of DC’s projector), and cp table.py (prints the tables). cp shell v0 badproj.json is
+    an earlier sweep. Its projector had a sign error, so its block norms are invalid. Only its eigenvalue
+    counts are used, as the negative control of §5. Everything is float64, so the strongest status available
+    is measured. C4.tex and ledger.json were not modified.
+        Results. (1) I built a genuinely 2D shell generator. It covers all       √ angles 0 < θ < π (odd
+    class, lift = 0) on two patches. The wake patch     √  is resolved  in ξ = y/  x ∈ [0, ξo ]. The potential
+    patch is resolved in θ ∈ [θi , π] with θi = ξi / X. The two are Schwarz-matched through the
+    overlap ξ ∈ [ξi , ξo ]. Over all scales, resolutions, overlaps and norms tested, it has exactly one
+    neutral direction, and that direction is real. No spurious neutral modes appear. A deliberately bad
+    closure (one-sided Taylor extrapolation across an overlap wider than the potential grid spacing)
+    does produce the DC-type artefact: a spurious pair µ = −0.0017 ± 89i. That pair is removed
+    by interpolating across the overlap. (2) The coupled per-shell contraction, Gaussian wake norm
+    ⊕ modal harmonic-energy norm, is qs = ∥T Ps ∥ = 0.5018, 0.5005, 0.5002, 0.5001, 0.5000 at
+    X = 3 × 103 , . . . , 3 × 107 radii. The same numbers hold backward, qu = ∥T −1 Pu ∥ = 0.5000–0.5001.
+    The projection constants are Ks , Ku , Kn ≤ 1.0006. Over 20 shells, ∥T 20 Ps ∥ = 1.02 × 10−6 –
+                                                            P20
+    0.954 × 10−6 (against 2−20 = 0.954 × 10−6 ), and 1 ∥T n Ps ∥ = 1.007–1.000. The change caused
+    by the coupling is qscoupled − qsdecoupled = 1.7 × 10−3 at 3 × 103 radii. It falls like X −1/2 and is
+    < 10−4 from 3 × 106 radii on. Resolution and overlap noise is ≤ 2 × 10−4 . (3) The off-diagonal
+    blocks of the one-shell stable map T Ps (κ = 1) are as follows. Potential→wake: 7.4 × 10−4 , 1.3 ×
+    10−4 , 1.7 × 10−5 , 1.9 × 10−6 , 1.9 × 10−7 , which is ∝ X −1 asymptotically. Wake→potential:
+    1.2 × 10−2 , 3.5 × 10−3 , 1.1 × 10−3 , 5.3 × 10−4 , 4.4 × 10−4 , which is ∝ X −1/2 down to a floor. The
+    floor is set by the overlap: it is the Gaussian tail of the wake vorticity beyond ξi , and it is 1.5×10−2 ,
+    4.4 × 10−4 and 1.1 × 10−4 for ξi = 6, 8, 10. The κ-invariant geometric mean falls from 2.9 × 10−3 to
+    9 × 10−6 . (4) The neutral direction is the drag mode. Its wake part has cosine 0.99993–0.9999997
+    with f1 . Its potential part is the source flow ψ ∝ π − θ (cosine 1 − 7 × 10−8 ), and its amplitude
+    satisfies a1 + 2a2 = 0 to within |res| ≤ 2.5 × 10−3 . The source/mass mode a2 is therefore slaved
+    and is not an independent neutral direction. The potential block has no eigenvalue with |µ| < 1/4.
+    (5) In every wake norm the coupling leaves the wake-norm dependence found in DC unchanged to
+                                                                      2      2
+    < 10−3 . For example, qs = 0.60, 0.77, 0.91 and 2.34 in eξ /6 , eξ /8 , L2 (3) and L2 (4). Verdict:
+    measured for the frozen-scale coupled linear model, conditional for the zone. Coupling does not
+    degrade the wake dichotomy. The coupled q is 0.50 per shell, uniformly over 3 × 103 –3 × 107 radii.
+    There is one neutral direction (drag), a2 is slaved, and the off-diagonal blocks are ≤ 1.2 × 10−2 and
+    decay with scale.
+
+
+Contents
+1 What the paper gives (Shows)                                                                       2
+
+
+                                                 1
+2 Setup (Infer): two sectors, one generator                                                                           2
+
+3 Coupled dichotomy vs scale (Measured, cp shell.json)                                                                3
+
+4 Neutral directions (Measured, cp neutral.json)                                                                      4
+
+5 Robustness and artefacts (Measured)                                                                                 4
+
+6 Verdict                                                                                                             5
+
+
+Conventions
+Shows = read in the paper (page, equation, verbatim quote). Infer = my deduction. Measured =
+float64 computation, with the command given. Each claim states its argument and then, separately, its
+conclusion. Paper units: Re = 1, λ = R/2 = 30, xradii = x/λ, a1 = −λC̄d = −42.69 with C̄d = 1.423
+(pr/PR.tex, row R = 60), a2 = −a1 /2, a3 = 0. One shell is r ∈ [X, 2X], i.e. ∆s = ln 2 with s = ln r.
+Exponents µ are relative to the base: ω ∼ xµ−1 and ψ ∼ rµ , so the per-shell factor is 2µ .
+
+
+1     What the paper gives (Shows)
+ p. 297, (1.4)–(1.6): “ũa (x, y) = √
+                                     a1
+                                        f ( √yx ) + x1 a2 g0 ( xy ) − a3 g1 ( xy ) . . . ωa (x, y) = 2x
+                                                                                                     a1
+                                                                                                        f1 ( √yx ), with
+                                                                                  
+                                       x 0
+              m −z 2 /4                     m
+    fm (z) = z √
+               e
+                 4π
+                          and gm (z) = π1 1+z
+                                           z
+                                              2 .”
+
+
+ p. 297: “a1 + 2a2 = 0 (mass conservation)”.
+
+ p. 297: “the terms on the y ∼ x scale are of smaller order than the stated correction order” and “on
+                                 √
+  the given scales (y ∼ x or y ∼ x)”.
+
+ p. 297: “as we may expect that ∂x2 ω ≪ ∂x ω as x → ∞, the vorticity satisfies (to first order)
+  ∂x ω = ∂y2 ω”.
+
+
+2     Setup (Infer): two sectors, one generator
+Argument. I linearise steady NS about e1 + (ũa , ṽa ) with ωa , lift = 0, so ψ and ω are odd in y. Only
+0 < θ < π is needed, with ψ(θ = π) = 0.
+   Wake patch (ξ ∈ [0, ξo ], uniform finite differences, Nw intervals). Take w = xω and Φ = ψ exactly
+(not ψ = XΨ with X frozen). Then Φξξ = −w, Φ(0) = 0, Φξ (ξo ) = b, and
+                                                     √
+               U wt − cB Φt = U (w + Ew) −               x ṽ wξ − cA Φξ − cB EΦ + wξξ ,     E = 2ξ ∂ξ ,
+
+with U, cA , cB as in DC and x−1 (D2 − D) dropped (the p. 297 reduction; DC §5 showed the elliptic
+part is harmless). Remark (Infer, measured side effect). DC’s form ψ = XΨ with Ψξξ = −ω is exact
+only at x = X. Differentiating it in t drops a term −cB Ψ and replaces U w by w. Both effects are
+O(X −1/2 ). With DC’s operator at λ = 30, frozen at 3 × 103 radii, µn = −0.075; the exact form here
+gives −0.0297. Both tend to 0 like X −1/2 , so nothing structural in DC changes.
+    Potential patch (θ ∈ [θi , π], uniform finite differences, Np intervals). ψ is harmonic, ψss + ψθθ = 0,
+                                                                                     2
+with state (ψ, ψs ). Vorticity beyond ξi is dropped, an error of relative size e−ξi /4 .
+    Matching (Schwarz, overlap [ξi , ξo ]). The potential takes the Dirichlet √ datum ψ(θi ) = Φ(ξi ) from
+the wake. The wake takes the Neumann datum b = Φξ (ξo ) = ψθ (θo )/ X from the potential, with
+
+
+                                                              2
+         √
+θo = ξo / X and ψθ obtained by quadratic interpolation on the three          √ potential nodes around        θo . The
+                                                                                                          θo
+time derivative bt , which enters through Φt , is the exact chain rule: X(bt +b/2) = ψθs (θo )− 2 ψθθ (θo ),
+with ψs (θi ) = Φt (ξi )+ ξ2i Φξ (ξi ). The resulting linear system in (wt , bt ) is solved in weighted coordinates.
+                                                          2
+Solving it unweighted and then conjugating by eξ /8 amplifies round-off to 10−2 at ξo = 16 and to 105
+at ξo = 20. I found this and fixed it.
+    Canonical coordinates. Put p = ψ − Φ(ξi ) ℓ(θ) with ℓ = (π − θ)/(π − θi ). This ℓ is harmonic, and it
+is exactly the a2 source shape. Put ps = ψs − ψs (θi )ℓ. The coupled state is then Z = (w | p, ps ). This
+moves the flux-driven source flow into the wake coordinate, where mass conservation slaves it. The
+potential coordinate vanishes on both rays.
+                                                    2                                          2     2
+    Norms. The wake gets Gaussian L2 (eξ /4 ) (the DC choice), and I scan eξ /6 , eξ /8 , L2 (3) and
+L2 (4). The potential    gets the modal harmonic-energy norm: the eigenvectors of its own block, each
+normalised in (pθ + p2s )dθ. In this norm the r±m pairs are orthogonal, which is the “natural harmonic
+                R 2
+
+weight”. I also scan a modal L2 variant and a sector weight κ ∈ {0.01, 0.1, 1, 10, 100} on the potential
+part.
+    Dichotomy data. These use the frozen-scale generator A(X) and an ordered Schur decomposition,
+with projectors [[I, Y ], [0, 0]] where S11 Y − Y S22 = S12 . The measured quantities are q = ∥eA ln 2 Ps ∥,
+qu = ∥e−A ln 2 Pu ∥, K = ∥P ∥, the iterates to n = 20, and the 2 × 2 block norms of T Ps and T −1 Pu .
+The decoupled reference zeroes the off-diagonal generator blocks in the normed canonical coordinates.
+    Resolution rule (two-scale). The potential grid is not allowed to resolve angles below the wake
+patch, π/Np ≳ θi . Violating the rule (Np = 200 at 3 × 103 radii) leaves q unchanged but makes the
+modal basis ill-conditioned (cond 8 × 103 against 102 ).
+    Conclusion. The coupled shell problem is a well-defined matrix generator on the full angular
+range. Its two sectors are resolved on their own scales, and the coupling enters only through the
+explicit matching functionals.
+
+
+3     Coupled dichotomy vs scale (Measured, cp shell.json)
+Defaults: Nw = 200, ξo = 16, ξi = 8, Np = 100, Gaussian ⊕ modal energy, κ = 1, neutral band
+|µ| < 41 .
+
+                                                                                                           P20
+ X (radii)    nneut        µn         qs         qsdec        Ks / Kn / Ku           qu       ∥T 20 Ps ∥     1     Keff
+    3 × 103     1       −0.0297     0.5018   0.5001      1.0001 / 1.0000 / 1.0001   0.5001   1.02 × 10−6   1.007   1.063
+    3 × 104     1       −0.0091     0.5005   0.5000      1.0000 / 1.0000 / 1.0000   0.5000   9.72 × 10−7   1.002   1.018
+    3 × 105     1       −0.0029     0.5002   0.5000      1.0000 / 1.0000 / 1.0000   0.5000   9.60 × 10−7   1.001   1.005
+    3 × 106     1       −0.0009     0.5001   0.5000      1.0000 / 1.0000 / 1.0000   0.5000   9.56 × 10−7   1.000   1.002
+    3 × 107     1       −0.0003     0.5000   0.5000      1.0000 / 1.0000 / 1.0000   0.5000   9.55 × 10−7   1.000   1.000
+
+
+Off-diagonal blocks             (κ = 1; “P→W” is the block mapping potential data to wake output).
+
+                      X (radii)    T Ps : P→W        T Ps : W→P    T −1 Pu : P→W    T −1 Pu : W→P
+                       3 × 103      7.4 × 10−4       1.17 × 10−2    5.1 × 10−5        7.1 × 10−3
+                       3 × 104      1.3 × 10−4        3.5 × 10−3    5.0 × 10−6        2.1 × 10−3
+                       3 × 105      1.7 × 10−5        1.1 × 10−3    5.0 × 10−7        7.6 × 10−4
+                       3 × 106      1.9 × 10−6        5.3 × 10−4    4.9 × 10−8        4.6 × 10−4
+                       3 × 107      1.9 × 10−7        4.4 × 10−4    4.9 × 10−9        4.2 × 10−4
+
+The diagonal blocks of T Ps are 0.494–0.500 (wake) and 0.500 (potential).
+    Argument. P→W decays per decade  √    by factors 5.8, 7.6, 9.0 and 9.6, i.e. like X −1 . The potential
+velocity through the wake is b = ψθ / X, and it acts through cA , cB = O(X −1/2 ). W→P decays like
+
+                                                             3
+X −1/2 up to 3 × 105 radii and then levels off at ≈ 4 × 10−4 . The floor moves with the overlap: at
+3 × 107 radii it is 1.5 × 10−2 (ξi = 6), 4.4 × 10−4 (ξi = 8) and 1.1 × 10−4 (ξi = 10). It is the functional
+       Rξ                                                                                      2
+w 7→ ξio w (vorticity in the overlap feeding ψ(θi )), whose Gaussian-norm size is ∼ e−ξi /8 . It is a
+matching-convention term, not a physical scale effect, and it vanishes as ξi grows. Under κ the blocks
+scale      ∓1                        similarity to 2 × 10−14 after fixing the projector sign. The invariant
+p as κ . I checked this exact −3
+  ∥P → W∥ ∥W → P∥ is 2.9 × 10 , 6.7 × 10−4 , 1.4 × 10−4 , 3.1 × 10−5 and 9.1 × 10−6 . The coupling
+shifts the exponents by 3 × 10−4 (the −1 pair) at 3 × 103 radii, and by < 10−6 at 3 × 107 . Conclusion.
+The coupled per-shell contraction is q = 0.50 with K = 1.00, uniformly in scale. The coupling moves
+q by 1.7 × 10−3 at the inner edge, and this falls like X −1/2 . Over 20 shells the product stays at 2−20
+(up to ×1.07). The off-diagonal blocks are small (≤ 1.2 × 10−2 ), and none grows with scale.
+
+Resonant pairs (Measured, cp neutral.json). The wake Hermite n = 3, 5 modes (µ = −1 −
+O(X −1/2 ), −2 − . . . ) sit next to the potential doublet/quadrupole (µ = −1, −2). At 3 × 103 radii the
+pair is (−1.0173, −0.9993), gap 0.018; at 3 × 107 it is (−1.00018, −0.99996), gap 2 × 10−4 . Argument.
+Even with the gap closing like X −1/2 , Ks stays 1.0000 and Keff ≤ 1.063. There is no Jordan block
+and no ln x growth, because the coupling between the pair falls faster (X −1 , P→W) than the gap.
+Both members of each pair are also stable, so the pair does not enter any projection that q depends
+on. Conclusion. The near-resonance is harmless for the dichotomy.
+
+
+4     Neutral directions (Measured, cp neutral.json)
+
+ X (radii)      µn        2µn       cos(w, f1 )    cos(p-part, π − θ)   (δa1 + 2δa2 )/|δa1 |   potential-block |µ| < 41
+    3 × 103   −0.02966   0.9796      0.999932        1 − 7 × 10−8          −2.5 × 10−3                    0
+    3 × 104   −0.00910   0.9937      0.999995        1 − 6 × 10−10          5 × 10−5                      0
+    3 × 105   −0.00285   0.9980   1 − 1.5 × 10−7     1 − 6 × 10−12          9 × 10−4                      0
+    3 × 106   −0.00090   0.9994   1 − 1.6 × 10−7     1 − 6 × 10−14         1.2 × 10−3                     0
+    3 × 107   −0.00028   0.9998    1 − 3 × 10−7      1 − 7 × 10−16         1.3 × 10−3                     0
+
+Here δa1 is read from w = δa21 f1 and δa2 from ψ(0+ ) = −δa2 , using the source ψ = aπ2 (θ − π) for
+θ > 0, which reproduces the a2 g0 (y/x)/x term of (1.4). (The “mass” column inside cp shell.json
+was written before a scaling fix and is wrong. cp neutral.json is the valid one.)
+    Argument. The only neutral eigenvector is Rthe drag profile. Its potential footprint is the source
+                                                     ∞
+flow, whose amplitude is fixed by the wake flux 0 ξw dξ = δa1 /2: exactly (1.4) with a1 + 2a2 = 0,
+to discretisation accuracy ≤ 2.5 × 10−3 . The potential block alone has no eigenvalue near 0: its
+homogeneous modes are r±m sin mθ, m ≥ 1. A source needs nonzero data on θ = 0+ , and only a
+wake with a nonzero first moment provides that (Infer, analytic; confirmed by the count). The higher
+Hermite modes have zero first moment, so they have no source footprint. Conclusion. There is one
+scalar neutral unknown (drag,Pa1 ). The mass/source mode a2 is slaved, not independent, and the
+slaving is the p. 297 relation. 20 shells µn gives a bounded drift, as in DC.
+
+
+5     Robustness and artefacts (Measured)
+
+
+
+
+                                                      4
+ variant (3 × 103 / 3 × 107 radii)   nneut         qs                Ks                qu           T Ps P→W           T Ps W→
+ default                             1/1     0.5018 / 0.5000   1.0001 / 1.0000   0.5001 / 0.5000   7.4e-4 / 1.9e-7   1.17e-2 /
+ Nw = 300, Np = 200                  1/1     0.5018 / 0.5000   1.0001 / 1.0000   0.5000 / 0.5000   8.5e-4 / 2.7e-7   1.18e-2 /
+ Np = 60                             1/1     0.5018 / 0.5000   1.0001 / 1.0000   0.5001 / 0.5000   7.5e-4 / 1.5e-7   1.17e-2 /
+ overlap [6, 12]                     1/1     0.5020 / 0.5002   1.0006 / 1.0005   0.5003 / 0.5002   8.7e-4 / 1.9e-7   1.82e-2 / 1
+ overlap [10, 16]                    1/1     0.5018 / 0.5000   1.0001 / 1.0000   0.5001 / 0.5000   7.7e-4 / 1.9e-7   1.17e-2 /
+ ξo = 20, Nw = 240 (lateral)         1/1     0.5018 / 0.5000   1.0001 / 1.0000   0.5001 / 0.5000   8.3e-4 / 1.9e-7   1.17e-2 /
+ modal L2 potential norm             1/1     0.5011 / 0.5000   1.0002 / 1.0000   0.5000 / 0.5000   1.2e-2 / 7.9e-6    8.1e-3 / 3
+
+                                                                                             2
+Norm scans. Wake weight (coupled / decoupled qs , at 3 × 103 and 3 × 107 radii): eξ /6 : 0.598/0.597
+                     2
+and 0.600/0.600. eξ /8 : 0.766/0.765 and 0.763/0.763. L2 (3): 0.911/0.911 and 0.936/0.936. L2 (4):
+2.340/2.340 and 2.413/2.413, with Keff = 4.9 and 5.2; this reproduces DC’s 2.15–2.38 at the new λ.
+Potential weight κ at 3 × 103 radii: qs = 0.5048 (κ = 0.01), 0.5002 (0.1), 0.5018 (1), 0.5384 (10),
+1.31 (100). At 3 × 107 radii: 0.5000, 0.5000, 0.5000, 0.5003, 0.5042. Argument. Resolution, overlap
+width and lateral truncation change qs by ≤ 2 × 10−4 , which is ten times below the coupling signal
+1.7 × 10−3 . The neutral count is 1 in every run. The wake-norm dependence is DC’s, and the coupling
+adds < 10−3 to it in every norm. Overweighting the potential sector (κ = 100) inflates W→P as κ
+and makes q > 1 at 3 × 103 radii. That is a bad norm choice, not an obstruction: κ ∈ [0.01, 10] gives
+q ≤ 0.54.
+
+Negative control and DC’s discarded formulation. Closing the matching by one-sided Taylor
+extrapolation from θi to θo , with Np = 200 so that θo − θi ≈ 3.4 potential cells, gives three neutral
+eigenvalues at 3 × 103 radii, two of them a spurious complex pair µ = −0.0017 ± 89.5i localised on
+the first potential nodes (decay ratio 0.27 per node) (cp shell v0 badproj.json; at ξo = 24 the pair
+moves to µ = +0.003, i.e. unstable). Interpolation removes it at every resolution. With Np = 100
+(overlap below one cell), even the Taylor closure gives exactly one neutral mode. This is the H3-
+artefact / NF-tail-artefact signature (a count that depends on the boundary closure), and it has been
+ruled out here explicitly. DC’s stretched formulation (ξ out to y = x) is avoided by construction,
+since the y ∼ x region is resolved in θ. There is also a round-off artefact of the same flavour (FW-
+                                             2
+amplitude-escapes type): conjugating by eξ /8 after a dense solve gives block norms of 105 at ξo = 20.
+Weighted-coordinate assembly removes it; the ξo = 20 row above is the fixed version.
+
+Side check of DC (dc projcheck.json). DC’s Sylvester sign produces a non-spectral projector:
+∥T P −P T ∥ = 3.5 (L2 (4)), although P 2 = P . Its ∥T Ps ∥ and ∥T n Ps ∥ values are nevertheless identical to
+the correct ones (row norms of [S11 , ±S11 Y ] agree), and so are its K. DC’s reported numbers stand.
+Conclusion. The coupled measurement is resolution-, overlap- and truncation-robust. The only
+boundary-dependent quantity is the W→P floor, which is a matching-convention term that shrinks
+with ξi .
+
+
+6    Verdict
+RI1. The verdict rests on the coupled qs = ∥T Ps ∥ (and qu ) together with the off-diagonal norms of
+T Ps and T −1 Pu . Signal: q coupled − q dec = 1.7 × 10−3 →< 10−4 . Noise: ≤ 2 × 10−4 (resolution/overlap)
+and 2 × 10−14 (similarity check). Off-diagonal norms: ≤ 1.2 × 10−2 , decaying like X −1 (P→W) and
+                                          2
+X −1/2 down to an overlap floor e−ξi /8 (W→P). All of these were measured in the direction of the
+conclusion, i.e. looking for degradation. The free norm choices (wake weight, potential weight, κ) were
+scanned; none produces degradation from the coupling itself.
+
+
+
+                                                        5
+     Argument. (a) The coupled system has exactly one neutral direction (drag). a2 is slaved by
+a1 + 2a2 = 0, with residual ≤ 2.5 × 10−3 . (b) Stable and unstable rates are 2−1 in both sectors
+(µ = ∓1 from wake n = 3, potential r∓1 ). The coupling moves q by ≤ 1.7 × 10−3 and K by ≤ 10−3 .
+(c) The off-diagonal blocks are O(10−2 ) at the inner edge and decay, so the coupled q does not drift
+toward 1 with scale. (d) Over 20 shells ∥T 20 Ps ∥ ≈ 2−20 ≈ 10−6 , and the Lyapunov–Perron sum is
+≤ 1.007. Two limits remain from the model. The generator is frozen-scale; DC measured the non-
+autonomy drift at ≈ 0.1 → 10−3 per shell in the wake, which I did not re-measure here on the coupled
+space. The base is the leading van Baalen asymptotics, not a solution.
+     Conclusion. measured (frozen-scale coupled linear model, Re = 60, 3 × 103 –3 × 107 radii):
+the wake+potential intermediate zone keeps the wake dichotomy. The coupled q = 0.500–0.502 per
+shell, K = 1.000–1.0006, uniform in scale; there is one neutral direction (drag), and a2 is slaved.
+conditional (the zone as a whole): this holds provided (i) the argument is set in the Gaussian-type
+wake norm with a moderate sector weight (κ ≲ 10), since in L2 (m) wake norms q > 1 per shell exactly
+as Pin DC, and (ii) the non-autonomous drift and the nonlinear and near-zone remainders fit under
+1/ ∥T n P ∥ ≈ 1. Not closed-negative. The wake–potential coupling is no longer an open item. q
+sits at 1/2, not below it.
+
+
+
+
+                                                 6
+

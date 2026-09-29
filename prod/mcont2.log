@@ -1,0 +1,34 @@
+STEP 1 (short): continue from Re = 20 up to the bracket, KEEPING the eigenvector
+   Re =  20.0  sigma = -0.028721  Om = 0.461842
+   Re =  22.0  sigma = -0.018906  Om = 0.461755
+   Re =  24.0  sigma = -0.010456  Om = 0.461444
+   Re =  26.0  sigma = -0.003056  Om = 0.460972
+   Re =  28.0  sigma = +0.003519  Om = 0.460402
+   sigma' = 3.287585e-03
+
+STEP 2: secant on sigma = 0, CARRYING the eigenvector through every evaluation
+   it 0  Re = 26.929582  sigma = +9.1625e-05  Om = 0.460716
+   it 1  Re = 26.900967  sigma = -2.8017e-06  Om = 0.460724
+   it 2  Re = 26.901816  sigma = +2.1829e-09  Om = 0.460724
+   it 3  Re = 26.901815  sigma = +4.6222e-14  Om = 0.460724
+   *** Re_c = 26.901815   |sigma| = 4.622e-14   Om_c = 0.460724   St = 0.1467 ***
+
+STEP 3: sigma_min(J) at Re_c -- the test §64 could not run
+   |F| = 7.3679e-10   sigma_max = 6.9820e+02  sigma_min = 6.3964e-08  RATIO = 9.1613e-11
+   (§63 at Re=50: 4.7e-11 ;  §64 at the bad seed: 7.3e-11)
+
+STEP 4: is it REMOVABLE by scaling the Re column? (§9's mu~ = sigma' mu)
+   sigma' = 3.2876e-03  =>  §9's d = 1/sigma' = 3.042e+02 ;  1/eps = 2.000e+03
+      d = 1.000e+00   ratio = 9.1613e-11
+      d = 1.000e+01   ratio = 2.8490e-10
+      d = 1.000e+02   ratio = 2.9812e-10
+      d = 3.042e+02   ratio = 2.9825e-10
+      d = 1.000e+04   ratio = 9.2044e-11
+      d = 2.000e+03   ratio = 2.9827e-10
+      d = 1.000e+06   ratio = 9.2046e-13
+      d = 1.000e+08   ratio = 9.2046e-15
+      d = 1.000e+10   ratio = 9.2046e-17
+      d = 1.000e+12   ratio = 9.2046e-19
+   *** best ratio 2.9827e-10 at d = 2.000e+03 ***
+   REMOVABLE (>= ~1e-3) => units artefact and §9's rescaling IS the fix.
+   NOT REMOVABLE      => genuine degeneracy; the re-seed is not sufficient.

@@ -1,0 +1,29 @@
+N16 K3 r1=0  n=2040  build 1s  |F|inf=4.89e+04  Om=0.3320
+C =
+ [[ 1.      0.     -0.0049]
+ [ 0.      0.      1.    ]
+ [ 0.      0.      0.    ]]
+|A t|/(|A|_F/sqrt(n) |t|) = 3.91e-02   (0 on an exact orbit)
+phase row . t = 1.0000e+00  (|phi||t| = 3.218e+00, cos = 0.311)
+Om column vs t: cos(u, A-range complement) below; |u| = 1.001e+03
+[orbit-emul] A    raw  sigma_min.. 1.44e-14 3.19e-05 5.01e-05 5.73e-05  max 9.75e+03
+[orbit-emul] A    equil sigma_min.. 8.86e-17 2.23e-05 3.01e-05 3.46e-05  max 8.86e+00
+[orbit-emul] Jb   raw  sigma_min.. 7.98e-06 4.08e-05 5.01e-05 6.50e-05  max 9.75e+03
+[orbit-emul] Jb   equil sigma_min.. 5.41e-06 2.42e-05 3.09e-05 3.57e-05  max 1.36e+01
+fill g = u (full Om column)    : sigma_min(A'+g phi^T) = 8.832e-06 ; sigma_g = phi^T Ahat_g^-1 u = 1.000000 ; ell.u/ell.g = 1.000000
+fill g = u restricted to k=1   : sigma_min(A'+g phi^T) = 4.127e-06 ; sigma_g = phi^T Ahat_g^-1 u = 2.720932 ; ell.u/ell.g = 2.720932
+per-harmonic L1: sigma_min 5.445e-06 ; L1 + u1 phi1^T: 1.186e-06
+A': right sing vec (min) cos with t = 1.000000 ; 2nd: 0.000
+A': left null . u / |u| = 1.339e-04  (transversality of Om column; 0 => fold/degenerate)
+A': sigma_1..3 from bottom 8.526e-13 3.190e-05 5.012e-05
+Schur with block-Jacobi P (what PcHarm/BlockSolver forms): svals 2.972e+00 1.308e+00 8.785e-01
+[orbit-emul] exact-core Schur C - V A^-1 U svals 1.598e+12 1.010e+00 9.966e-01 ; |A^-1 U| = 3.20e+14
+Ahat = A' + u phi^T : sigma_min.. 8.832e-06 3.905e-05 4.940e-05 6.571e-05  max 9.75e+03
+   check Ahat^-1 u = t/(phi.t): rel err 4.39e-11 ;  phi^T Ahat^-1 u = 1.000000000001 (theory 1)
+V row norms (drag, Re, phase): 3.365e-01 0.000e+00 1.608e-02 ; U col norms (D, Om, Re): 2.368e+01 1.001e+03 2.582e+00
+‖Jb'^-1‖_2 = 1.253e+05 ; field-field 1.253e+05 ; field<-phase row 2.001e+02 ; Om<-field 8.138e+00 ; Om<-phase 5.749e-14
+‖Ahat^-1‖_2 = 1.132e+05 ; bound (1+|phi||t̂|)‖Ahat^-1‖ + |t̂| = 4.778e+05 (t̂ = t/phi.t, |t̂| = 2.001e+02)
+L_0: n=272 ‖L^-1‖_2 = 1.608e+04  sigma_max 9.75e+03  equil sigma_min 3.11e-05
+L_1: n=612 ‖L^-1‖_2 = 1.836e+05  sigma_max 9.70e+03  equil sigma_min 4.94e-06
+L_2: n=544 ‖L^-1‖_2 = 1.368e+04  sigma_max 9.75e+03  equil sigma_min 3.65e-05
+L_3: n=612 ‖L^-1‖_2 = 7.250e+03  sigma_max 9.70e+03  equil sigma_min 7.68e-05

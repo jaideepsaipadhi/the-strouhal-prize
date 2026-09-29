@@ -1,0 +1,4 @@
+REALNESS 0.000e+00 PASS
+=== sigma(Re=46) vs R_n on the log grid,  L = 109.7 ===
+   R_n=   8.0 Nr=  70 Nt=  96  sigma=  +0.071895 Omega=+0.450134 St=0.1433 C_D=1.5065  e^{-Rn/L}=0.930
+   R_n=  32.0 Nr= 116 Nt= 128  sigma=  -0.151548 Omega=+0.464962 St=0.1480 C_D=1.4137  e^{-Rn/L}=0.747

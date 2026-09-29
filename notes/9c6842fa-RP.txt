@@ -1,0 +1,533 @@
+    RP: re-proof programme for van Baalen’s downstream theorem,
+                         time-periodic case
+Proof map, the source of the periodic penalty, first explicit constants, x0 at Re = 50, work plan
+
+
+
+
+                                                    Abstract
+         Source. G. van Baalen, JMFM 9 (2007) 295–342, published numbering throughout (text from
+     pdftotext; pp. 310–313 checked on rendered images), with vb/VB2.tex and vb/referee2/REF2.tex.
+     Artifacts: rp/rp linear.py → rp/rp linear.json (run: python3 /root/cyl/rp/rp linear.py,
+     about 1 min).
+         Diagnosis (§2). Every φ-loss in κ comes from one device. The paper converts a power of
+     τ −1 into a power of ⟨x0 ⟩φ through the (1.16) row ⟨τ ⟩/τ ≤ ⟨x0 ⟩φ , which it added “to get bounds
+     depending only on x0 and not on the Strouhal number” (p. 302). The conversion happens at four
+     places: (3.8) (p. 313), Lemma 3.5 (p. 312), Lemma A.4 (p. 336) and Prop. 3.13 (p. 318). The small
+     quantity behind them is the downstream decay rate β(τ ) = −Re Λ− (0, τ ) = τ 2 (1 + O(τ 2 )). At
+     Re = 50 its value is 2.10 × 10−4 in paper units, an e-folding length of 190 radii. So the κ-penalty is
+     an artefact of the bookkeeping (proved for the vorticity-mode kernels in Lemmas R2, R3 and R5
+     below). A global exponential weight on n ̸= 0 is closed-negative, however: the periodic Eulerian
+     mode (kernel K0 = e−|k|x , independent of τ ) and the vorticity slaved to it decay only algebraically,
+     as the paper itself says (pp. 304, 308). One part of the penalty is intrinsic to any contraction
+     about the uniform-flow linearisation. The mean wake u0 ≃ cu x−1/2 advects the oscillation. Its first
+     Picard correction is resonant (a phase shift), and it is below 12 only if x0 ≳ (2cu /(eτ ))2 : ≈ 1.0 × 104
+     radii at Re = 50 (measured model, infer relevance).
+         Improved scheme (§3). Keep van Baalen’s weights on the mean mode P0 . Give the P-part
+     τ -explicit weights: faster algebraic decay, plus e−θβx on the vorticity-mode propagator. Linear
+     lemmas with proved explicit constants: the exact decay rate β and a convex split of Re Λ− (R1).
+     |K1,n (x)|1 ≤ 1.787 (1−θ)−1/2 e−θβ(nτ )x plus an exponentially small tail (R2). |K12,n (x)|1 , |K13,n (x)|1 ≤
+     1.193/(|n|τ x), which replaces Lemma A.4’s Cτ −1/4 x−1/4 (R3). Exact multiplier norms, |L1 −1|1 = 1
+     and |L2 |1 = CL2 independent of τ (R4). Lossless exponential absorption for x0 ≥ 2s/(θβ) (R5).
+     Result, conditional on the open lemmas W6–W12 of §6. The periodic sector enters with
+     effective exponent κosc = 21 and a constant ∝ cu /τ . The binding terms move to the steady sector:
+     Prop. 3.12 ( 14 − η) and the L2 -kernel term of ∂y vN,2 ( 14 ), which give κ = 14 unless W12 (steady
+     κ → 12 ) succeeds.
+         Sizing at Re = 50, λ = 25 (§5). With unit constants and ρ ∈ [66, 76]: x0 ≈ 1.2 × 107 –3.4 × 108
+     radii at steady κ = 41 (steady binding). If W12 succeeds: x0 ≈ max(7×102 –3.7×103 , 1.0×104 –1.8×
+     107 ) radii, with the periodic sector binding. The paper as stated needs 4 × 1015 –3 × 1018 radii.
+     Hardest item: W9, a periodic-sector Duhamel bound for PuN with constant O(τ −1 ) rather than
+     O(τ −2 ). unknown whether true.
+
+
+Contents
+1 Task 1: map of the proof                                                                                           2
+
+2 Task 2: diagnosis of the periodic penalty                                                                          3
+  2.1 The dispersion relation (checked against p. 305) . . . . . . . . . . . . . . . . . . . . . .                   3
+  2.2 Where the paper pays for it (Shows) . . . . . . . . . . . . . . . . . . . . . . . . . . . .                    4
+  2.3 Artefact or intrinsic? Argument, then conclusion . . . . . . . . . . . . . . . . . . . . .                     4
+
+                                                         1
+3 Task 3: the modified scheme and its linear lemmas                                                               5
+
+4 Task 4: explicit constants, first pass                                                                          6
+
+5 Task 5: x0 at Re = 50                                                                                           7
+
+6 Task 6: work plan                                                                                               7
+
+
+Conventions
+Status words: proved, certified-computation, measured, conditional, open, closed-negative,
+retracted, superseded. Shows = read in the paper (page, item and quote given); Infer = my de-
+duction. n is the time-harmonic index. “Steady” means the P0 (n = 0) contribution and “periodic”
+means the P (n ̸= 0) contribution. Paper units: Re = 1 (p. 296); xradii = xpaper /λ, λ = ReD /2,
+τ = ωradius /λ (VB2 §3, §6).
+
+
+1     Task 1: map of the proof
+Shows (p. 308): “the map F is a contraction in B0 ((1 + ε)C1 ρ)” if ⟨x0 ⟩ > (C1 C2 ρε−1 )1/κ , and “the
+letter C stands for a constant . . . independent of x0 , |||(u, v, ω)||| and ∥(ν, Hν, w)∥”. C1 is the constant
+of §3.2 and C2 the constant of §3.3. Appendix A, p. 334: “the letter C stands for a constant which is
+independent of τ > 0”. No constant anywhere in the chain is numerical. In the tables below,
+“explicit?” means whether the paper’s text lets one extract a number without redoing the proof.
+“Type” says whether the item is needed only because of n ̸= 0 (P), only for n = 0 (S), or for both
+(S+P).
+
+
+    Item (page)            content / quote                          exponent or loss          explicit?   type
+    (2.1)–(2.3), kernels   K0 , . . . , K13 , L1,2 , Lu,v ; Λ0 =
+                           p                                        —                         exact       S+P
+    (pp. 305–307)              1 + 4(k 2 + inτ ), Λ± = 1±Λ  2
+                                                              0
+
+
+    ReΛ−          bound    ReΛ−           ≤    b(nτ ) − c(nτ )k 2   b ≈ −α2 /2, half the      yes         P
+    (p. 307)               (|k| ≤ 1); b(α) = 41 (1 −                exact rate (R1)
+                           q          √
+                               (1 + 1 + 16α2 )/2)
+    (3.1)–(3.2) (p. 308)   Young; weighted Young                    none                      const. 1    S+P
+    (3.3) (p. 309)         |||(f, 0, 0)||| ≤ C|||(0, f, 0)||| ≤     none                      no          S+P
+                           C|||(0, 0, f )|||
+    (3.4) (p. 309)         product bounds on P, Q, R, S;            fixes the input weights   no          S+P
+                           typo “+” (REF2 F4)
+                                               1           1
+                                           1− 2β
+    Lemma A.1 (p. 334)     ∥f ∥1 ≤ Cβ ∥f ∥2        ∥ρβ f ∥22β       none                      derivable   S+P
+                                                                                              (β√ = 1:
+                                                                                              2 2, R2)
+    Lemma A.2 (p. 335)     Bµ,φ ≤ C eb(nτ )x ⟨x⟩· /x·               source of all ebx         no          S+P
+    Lemma A.3 (p. 336)     |L1 − 1|1 + |L2 |1 ≤ C                   none; P0 L2 = 0           yes (R4)    P
+                                                       1
+    Lemma A.4 (p. 336)     “∥PK12 ∥1,{0, 14 } ≤ C|τ |− 4 ”          τ −1/4 x−1/4              no          P
+    Lemma A.5 (p. 337)     K1 ..K5 norms; “we omit the de-          heat/Poisson scaling      no          S+P
+                           tails”
+    Lemma A.6 (p. 338)     K6 ∝ Re(Λ− )/Λ0                                                    no          S+P
+    Lemma A.7 (p. 338)     K7 ∝ i Im(Λ− )/Λ0 , “PK7 = K7 ”          e−bx/4 weighted           no          P
+    Lemma A.8 (p. 339)     K8 ; K9 with “P0 K9 = 0”                 ⟨τ ⟩/(|τ |x)1/4           no          S+P /
+                                                                                                          P
+
+
+                                                                2
+    Item (page)            content / quote                       exponent or loss          explicit?   type
+                                                                       1
+                                                                    − 4q
+    Lemma A.9 (p. 339)     K10 , K11 ; “P0 K11 = 0”              |τ |                      no          P
+                           ωL ; uses “⟨x⟩ 2 eb(τ )x ≤ ⟨ττ ⟩ ≤
+                                               1
+    Lemma 3.1 (p. 309)                                           no loss in κ (linear)     no          S+P
+                                 1
+                           ⟨x0 ⟩ 2 ” (p. 310)
+    Lemma 3.2 (p. 310)     ∥If ∥∞ , ∥ργ If ∥1                    none                      derivable   S
+    Lemma 3.3 (p. 310)     uL,1 , vL,1 ; P L̃v = L̃v             none                      no          S+P
+    Lemma 3.4 (p. 311)     Mikhlin–Hörmander; Cp                none                      no (Cp )    S+P
+                           “m0 = C ⟨ττ ⟩ ≤ C⟨x0 ⟩ 2 and m1 =
+                                                     1
+    Lemma 3.5 (p. 312)                                           absorbed by ⟨x0 ⟩         no          P
+                                2
+                           C ⟨ττ ⟩2 ≤ C⟨x0 ⟩”                    weights of the data
+    Lemma 3.6 (p. 312)     uL,2 , vL,2 (K0 )                     x−1+φ for x ≥ 2x0         derivable   S+P
+                                                                                           (R4)
+    Lemma 3.7, (3.8)       “since |b(τ )| ≤ Cτ −2 ≤ C⟨x0 ⟩2φ ”   ⟨x0 ⟩2(1+s1 −p1 )φ        no          P
+    (p. 313)               (typo: should read |b(τ )|−1 )
+    Prop. 3.8 (p. 314)     uN,6 , vN,6 ; “follows at once from   κ0 = min( φ2 , 21 − η +   no          φ
+                                                                                                       2: P
+                           Lemma A.3 and (3.4)”                  ξ − φ)
+                                                                 1    φ
+    Prop. 3.9 (p. 314)     ωN,1..3                               4 − 2 − η (from ωN,3 ,    no          binding:
+                                                                 K7 ), 21 − ξ                          P
+                                                                 φ                 1
+    Prop. 3.10 (p. 315)    vN,1,2,3,7                            2 (vN,2 , A.4), 2 − η +   no          P
+                                                                 ξ − 2φ (K9 ..K11 )
+                                                                 1          1      1
+    Prop. 3.11 (p. 316)    uN,1..3                               2 − (1 + 2r )φ, 2 − ξ +   no          S+P
+                                                                      φ
+                                                                 η− r
+                                                                 1
+    Prop. 3.12 (p. 317)    ωN,4 (J2 ), “we easily get”
+                                                       1
+                                                                 4 −η                      no          S
+    Props.     3.13–3.14   vN,4,5,8 ,    uN,4,5 ; “τ − 4s ≤      min( 41 − η, φ2 )         no          φ
+                                                                                                       2: P
+                                 1       φ
+    (p. 318)                   − 4s
+                           ⟨τ ⟩     ⟨x0 ⟩ ”
+                                         4s
+
+    Contraction (p. 308)   self-map misses (1 + ε)2 (VB2 E1)     κ = min of the above      no          —
+                                                                 ≤ 18
+
+
+
+
+Dependency order. (2.1)–(2.3) → p. 307 bound → A.1, A.2 → A.3–A.9 → (3.1)–(3.4) → Lem-
+mas 3.1–3.6 (giving C1 ) and Lemma 3.7 → Props. 3.8–3.14 (giving C2 and κ) → p. 308. Lemmas A.10–
+A.11 and 4.1 are used only for the asymptotics (§§4–5), not for the contraction.
+    Summary, Infer (with REF2 F1). The κ-binding terms φ2 and 14 − φ2 − η are all periodic.
+Without them the minimum is 14 , set by the steady terms 41 − η (Prop. 3.12) and the ∂y part of
+vN,2 (REF2). Constants: nothing is explicit. The hardest to make explicit are Cp of Lemma 3.4 at
+p → 1+ (the Mikhlin constant, which blows up), the A, B constants of Lemma 3.7 near p1 → 1, and
+the “omitted” A.5, A.8, A.9.
+
+
+2     Task 2: diagnosis of the periodic penalty
+2.1     The dispersion relation (checked against p. 305)
+                                                                                       √
+Shows (p. 305): “Λ0 = 1 + 4(k 2 + inτ ) and Λ± = 1±Λ
+                         p
+                                                                                                2
+                                                       2 ”. This is the task’s Λ− = (1− 1 + 4k + 4inτ )/2
+                                                         0
+
+exactly (principal root, ReΛ0 > 0). Fig. 1 (p. 300) displays it.
+                                                                     √            q√
+Lemma R1 (exact rate; proved). Let α = nτ , A = 1+4k 2 , sA = Re A + 4iα = ( A2 + 16α2 + A)/2.
+                                                                                       4α2
+Then −ReΛ− = (sA −1)/2 and ImΛ− = −α/sA . (i) β(α) := −ReΛ− (0, α) = √                                ,
+                                                                              ( 1 + 16α2 + 1)(s1 + 1)
+             α2                                                                           √
+                                                                                                2 −1
+and          2       2
+                        ≤ β(α) ≤ α2 . (ii) −ReΛ− (k, α) ≥ max(β(α), g(k)) with g(k) = 1+4k    2      ≥
+    (1 + 4α )(1 + α )
+
+                                                        3
+ k2
+1+k2
+     .  Hence eReΛ− x ≤ e−θβx e−(1−θ)g(k)x for every θ ∈ [0, 1]. (iii) |Λ0 |2 ≥ 1 + 4k 2 , and |∂k Λ− | =
+2|k|/|Λ0 | ≤ 1.
+           √            p
+Proof. Re √  A + iB = (|A + iB| + A)/2    √  and Im = B/(2 Re). (i) s1 − 1 = (s21 − 1)/(s1 + 1), with
+s21 − 1 = ( 1 + 16α2 − 1)/2√= 8α2 /( 1 + 16α2 + 1). The √       upper bound uses both denominators
+≥ 2. The lower bound uses 1 + 16α2 ≤ 1 + 8α2 and s1 ≤ 1 + 4α2 ≤ 1 + 2α2 . (ii) sA increases
+in A and in |α|; a maximum dominates any convex combination. g ≥ k 2 /(1 + k 2 ) is equivalent
+to (1 + 2k 2 )2 ≥ 1 + 4k 2 . (iii) |Λ0 |2 = |A + 4iα| ≥ A and ∂k Λ0 = 4k/Λ0 . □ measured check
+(rp linear.json, dispersion checks): on a (k, α) grid with k ≤ 103 and α ∈ [10−4 , 5], all margins
+are ≥ −5×10−10 (roundoff). The paper’s b is exactly half of −β to O(α4 ) (ratio 0.5000 at α = 0.0145).
+    Size of the rate. At Re = 50 (λ = 25, T = 17.34, ω = 0.3625, τ = 0.01450; see §5 for the
+provenance): β = 2.10 × 10−4 , e-folding length 4.76 × 103 paper units = 190 radii. The oscillation
+is much faster: |ImΛ− | = 0.01449, a quality factor |ImΛ− |/β = 69. At Re = 120/250/500/1000 the
+e-folding length is 196/297/494/883 radii. measured (arithmetic on Lemma R1).
+
+2.2      Where the paper pays for it (Shows)
+                     R b(τ )(x−x̃)
+D1. (3.8), p. 313:     e 4         (x − x̃)p ≤ C⟨x0 ⟩2(1+p)φ , “since |b(τ )| ≤ Cτ −2 ≤ C⟨x0 ⟩2φ ”. The
+    exponential is used only by absolute value, and the integral is ≃ (4/|b|)1+p Γ(1 + p) ∼ τ −2(1+p) .
+    This drives ωN,3 (Prop. 3.9, binding 41 − φ2 − η) and vN,1 , vN,3 (Prop. 3.10).
+
+D2. Lemma A.4, p. 336: |PK13 (x)|1 ≤ C|τ |−1/4 x−1/4 , obtained by Lemma A.1 interpolation. Used
+                                                            1                φ         1
+    in vN,2 (Prop. 3.10: φ2 ) and in Props. 3.13–3.14 (“τ − 4s ≤ . . . ⟨x0 ⟩ 4s ≤ ⟨x̃⟩ 4s ”, p. 318).
+
+D3. Lemma 3.5, p. 312: Mikhlin constants m0 ∼ ⟨τ ⟩/τ and m1 ∼ ⟨τ ⟩2 /τ 2 of Lu , L̃v . These are
+    linear, absorbed by the ⟨x0 ⟩-weights of the data, so they cost no κ. But they are real τ -factors:
+    Lu = ik/(Λ− + inτ ), and Λ− + inτ = −α2 + O(α4 ) at k = 0.
+
+D4. Prop. 3.8, p. 314: the φ2 comes through L2 (“P0 L1 = 1, P0 L2 = 0”, p. 325). Infer: the
+    loss is in the weights, not in L2 . L2 S with S = 21 (v 2 − u2 ) is measured with the u-weight
+    ⟨x⟩1/2 , which the norm applies to Pu as well. But Pu really decays like x−1 : Lemma 3.6 gives
+    ∥uL,2 (x)∥∞ ≤ C⟨x⟩−1+φ , and Prop. 3.11 gives |||P(uN,1 + uN,3 )|||∞, 3 .
+                                                                          2
+
+
+
+2.3      Artefact or intrinsic? Argument, then conclusion
+Argument A (artefact part). D1 and D2 bound oscillating, exponentially damped kernels by
+absolute value and then trade τ −a for ⟨x0 ⟩aφ . Lemma R2 below shows |K1,n (x)|1 ≤ Ce−θβx with C
+explicit and independent of τ . Lemma R3 shows |K13,n (x)|1 ≤ 1.193/(|n|τ x): faster than the steady
+P0 K13 , which is not even in L1 (p. 337). Lemma R5 shows that, once x0 ≥ 2s/(θβ) (= 190 · 2s/θ radii
+at Re = 50), e−θβ(x−x0 ) pays for any weight ⟨x⟩s with constant exactly 1. So for the vorticity-mode
+kernels there is no loss in the exponent. The price is a τ -dependent constant, paid once, in C2 .
+   Argument B (why not “all n ̸= 0 exponential”). Shows (p. 304): “the time harmonic of
+order n ̸= 0 of the ‘vorticity mode’ associated with Λ− should decay exponentially in the wake, [but] this
+quantity is slaved to an inhomogeneous nonlinear term built from the n = 0 harmonic of the vorticity
+and the nth harmonic of an ‘Eulerian mode’ (associated with the eigenvalue −|k|), both modes decaying
+only algebraically”. Also p. 308: “we cannot conclude from this last remark that e.g. Pω will decay
+exponentially”. And K0 = e−|k|x has no τ in it (p. 307). So a norm with eγx on every n ̸= 0 component
+contains no solution with Pν ̸= 0. Hence closed-negative for the global exponential weight. What
+survives is a split: exponential on the homogeneous vorticity-mode propagator, algebraic but faster
+weights (x−1 velocity, x−2 -type slaved vorticity) on the rest.
+
+
+                                                    4
+    Argument C (intrinsic part). In the periodic sector, the “nonlinear” term ∂x (P0 u·Pω) is linear
+                                                                                                  √
+                                                                       2
+in the periodic field, with the O(ρ) mean wake u0 ≃ −cu x−1/2 e−y /4x as coefficient (cu = a1 / 4π,
+a1 = λCd ; VB.tex). Feed in a free mode ωn = eΛ− (x−x0 ) w. The Duhamel correction  R x is resonant: its
+x-dependence matches the propagator’s. It equals, to leading order, Λ− ωn (x) x0 u0 , i.e. the phase
+shift of an oscillation advected by 1 + u0 . Relative to the algebraic weights it has size
+                                            √   √                          cu
+             R(x0 ) = sup |Λ− (0, τ )| cu 2( x − x0 ) e−β(x−x0 ) ≃         √         (x0 β ≫ 1).
+                       x≥x0                                             e τ x0
+
+measured (resonance model): R = 12 at x0 = 2.49×105 paper = 1.0×104 radii (Re = 50, cu = 9.87),
+and at 5.9 × 104 , 3.9 × 105 , 2.6 × 106 , 1.9 × 107 radii at Re = 120, 250, 500, 1000 (with Cd held at 1.40: a
+model). Infer: no choice of weights removes this, because it is a lower bound on DF in the direction
+of a free mode, relative to that mode. The only ways out are to linearise the periodic sector about the
+mean wake (variable-coefficient Oseen), or to apply a phase (WKB) transformation. Both are open.
+     Conclusion (stated separately). The periodic penalty in the exponent κ is an artefact:
+proved at the linear-kernel level (R2, R3, R5), conditional for the full chain. The periodic penalty
+in the threshold is partly intrinsic. Any uniform-flow contraction needs roughly x0 ≳ (Cρ/τ )2 ,
+i.e. exponent 21 with constant ∝ τ −1 (infer; model value 104 radii at Re = 50). RI1: the smallest
+quantity here is β(τ ). The claim “exponential decay is available from x0 on” needs x0 β ≥ 2s/θ, which
+is checked in the concluding direction: x0 ≥ 104 radii ≫ 190 radii. The claim “the threshold is not
+smaller than ∼ 104 radii” rests on the model’s cu , which is an underestimate of ρ (so the true threshold
+is, if anything, larger). It is the right direction for a lower bound, but it is not a proof.
+     Lower Re is better. τ −2 = (λ/ω)2 grows like Re2 . Re = 50 (the smallest in the prize window)
+minimises the periodic threshold: measured, from the table above.
+
+
+3    Task 3: the modified scheme and its linear lemmas
+Norm (proposal). N (z) = |||P0 z|||VB + |||Pz|||osc . The first term is (1.15) with (1.16) minus the τ row.
+In the second, Pu and Pv carry ⟨x⟩1−φ in L∞ and ⟨x⟩1−φ−1/p in Lp , the Eulerian rate of Lemma 3.6.
+Pω is split as Pω = eΛ− (x−x0 ) Pw + Pωsl : the homogeneous part is bounded through R2 and R5 at
+any algebraic weight, and the slaved part carries the weights of ∂x (u0 Pu), i.e. ⟨x⟩2 in L∞ (Infer, from
+p. 308’s PP ≈ P0 ω Pu). All constants are kept as explicit functions of τ ; the conversion ⟨τ ⟩/τ ≤ ⟨x0 ⟩φ
+is dropped.
+
+Lemma R2 (vorticity-mode propagator; proved). For every n, x > 0 and θ ∈ [0, 1), with t = (1−θ)x
+and βn = β(nτ ) (β0 = 0):
+                                    √  x 12      1       q       −t
+                                                                               √        −t
+             |K1,n (x)|1 ≤ e  −θβn x
+                                   2 2        I0 I2 4 , I0 = πt + 2et , I2 = 2t3/2π + 2et ,
+                                        2π
+
+so that |K1,n (x)|1 ≤ e−θβn x 1.787(1 − θ)−1/2 + ϵ(x) with ϵ(x) → 0 exponentially. Also |K1,n (x)|∞ ≤
+                                                       
+
+e−θβn x (2πt)−1/2 + π2 e−t/2 t−1 .
+                                
+
+Proof. p  Carlson’s inequality with explicit constant: ∥f ∥1 ≤√∥(a + |y|)f ∥2 ∥(a + |y|)−1 ∥2 ≤ (a∥f ∥2 +
+∥yf ∥2 ) 2/a, and at a = ∥yf ∥2 /∥f ∥2 this gives ∥f ∥1 ≤ 2 2(∥f ∥2 ∥yf ∥2 )1/2 . Plancherel then gives
+           1                                           2 R  4k2
+∥f ∥22 = 2π          − dk and, by R1(iii), ∥yf ∥2 ≤ x
+             R 2ReΛ x
+               e                                 2    2π   1+4k2
+                                                                 e2ReΛ− x dk. Use R1(ii) with e2ReΛ− x ≤
+ −2θβx   −2(1−θ)gx , g ≥ k /2 on |k| ≤ 1 and g ≥ |k|/2 on |k| ≥ 1. The L∞ bound is 2π
+                          2                                                                 1
+                                                                                              R ReΛ x
+e       e                                                                                      e − dk
+estimated the same way. □
+measured (K1): the true |K1,0 |1 = 1.000 and the bound is 1.787 (ratio 1.79). For n = 1 at x = 104 :
+true 0.123, bound (θ = 12 ) 0.884.
+
+                                                      5
+                                                                                                  1.193
+Lemma R3 (periodic Poisson kernels; proved). For n ̸= 0 and all x > 0: |K13,n (x)|1 ≤                    and
+                                                                                                  |n|τ x
+                 1.193
+|K12,n (x)|1 ≤          .
+                 |n|τ x
+
+Proof. Put a = |n|τ and m(k) = |k|e−|k|x /(ik + aσ). Then m√is absolutely continuous (for K12 ,
+ik/(ik ± a) has
+              R ∞ a2kink  at 0 but no jump), and |m| = |k|e−|k|x / k 2 + a2 ≤ |k|e−|k|x /a. This gives
+    2     1
+∥f ∥2 ≤ πa2 0 k e     −2kx dk = 4πa12 x3 . For k R> 0, ∂k m = ae−kx /(a + ik)2 − xke−kx /(a + ik), so
+           −1           −kx                         ∞
+|∂k m| ≤ a (1 + kx)e        , and ∥yf ∥22 ≤ πa12 x 0 e−2t (1 + t)2 dt = πa
+                                                                        1.25
+                                                                          2 x . Carlson (as in R2): ∥f ∥1 ≤
+ √              2 1/4
+2 2 (1.25/(4π )) /(ax) = 1.1931/(ax). □
+measured (K13 periodic, scale variable A = |n|τ x): A |K13,n |1 → 0.6366 = 2/π, so the bound is
+within a factor 1.87 for A ≥ 1. For A < 1 it grows like log(1/A); there one uses the Lq , q > 1, Poisson
+bounds of Lemma A.4 (second sentence), which are uniform in τ . Consequence: for x − x̃ ≥ 1/τ
+(= 2.8 radii), the periodic part of vN,2 , uN,2 , vN,4 and uN,4 is better than the steady part. The φ2 of
+Props. 3.10 and 3.13–3.14 disappears (conditional on redoing those propositions: W7).
+
+Lemma R4 (local multipliers; proved, one constant measured). |L1 − 1|1 = 1 exactly (the kernel is
+− a2 e−a|y| ). |L2 |1 = CL2 does not depend on nτ (scaling k 7→ ak). CL2 = ∥F −1 [|k|/(1 + k 2 )]∥1 = 2.870
+( measured, quadrature of the closed form − 2π   1
+                                                   (e−y Ei(y) + ey E1 (y)); it can be certified with interval
+                                                                                                   √
+quadrature). Poisson: |K0 (x)|1 = 1, |K0 (x)|∞ = πx  1
+                                                       , and |K0 (x)|s = cs x1/s−1 with cs = π −1 ( π Γ(s −
+1           1/s (c = 0.399, c = 0.317).
+2 )/Γ(s))         2           4
+
+Lemma R5 (exponential absorption; proved). If s ≥ 0 and x0 ≥ 2s/(θβ), then supx≥x0 (x/x0 )s e−θβ(x−x0 )/2 =
+1. (The logarithmic derivative s/x − θβ/2 is ≤ 0 on [x0 , ∞).)
+                                                                                         R∞
+Lemma RR6 (oscillation versus absolute value; proved identity, use open). 0 |eΛ− z | dz = 1/β,
+           ∞
+whereas | 0 eΛ− z dz| = 1/|Λ− | ≤ s1 /|nτ |. At Re = 50 and n = 1 these are 4762 and 69.0. Integrating
+by parts in x̃, J1 [eΛ− · g, f ](x) = Λ−1           Λ− (x−x0 ) gf (x ) − Λ−1 J [eΛ− · g, ∂ f ]. So an O(τ −1 )
+                                                                      
+                                       − gf (x) − e                 0     −   1           x
+rather than O(τ −2 ) constant is available whenever ∂x f is controlled. Using it requires adding ∂x ω (the
+paper’s η component) to the norm (W8).
+
+    What κ the scheme gives. Argument. (a) With the conversion dropped, each periodic term
+keeps the steady algebraic rate that its x-integral has, times a factor τ −ai . So the φ-losses vanish
+from the exponent, and the minimum over the printed exponents with the periodic ones removed is
+1
+4 (REF2 F1, ref2 kappa.json: steady). (b) With D1 bounded by absolute value, however, ai can
+reach 2(1 + s1 − p1 ) in (3.8), i.e. factors like |b|−1/2 ≈ 98 in ωN,3 . At κ = 41 such a factor enters x0 to
+the fourth power (∼ 108 ). So (a) alone is not an improvement in x0 ; it only moves the loss from κ into
+C2 . (c) R3 removes D2 outright. R6 plus R5 turn D1 into O(τ −1 ) constants attached to terms that
+gain a full x−1/2 , because they are one ∂x better or carry ImΛ− . The periodic sector then contracts
+                  −1/2
+once Cosc ρ τ −1 x0    < 1. Conclusion. conditional (on W6–W11): κosc = 21 with Cosc ∝ τ −1 , and
+Argument C says this cannot be beaten in the uniform-flow framework. The new binding terms are
+in the steady sector: Prop. 3.12’s ωN,4 ( 14 − η) and the |∂y K13 |2 step of ∂y vN,2 ( 14 ). The overall κ is
+therefore 41 unless W12 lifts the steady sector to 21 (REF2 F2: L2 -versus-L1 mismatches; open).
+
+
+4    Task 4: explicit constants, first pass
+
+
+
+
+                                                     6
+ quantity                           value                                          status
+                                                      2           2       2   2
+ β(α)                               closed form; ∈ [α /((1 + 4α )(1 + α )), α ]    proved (R1)
+ paper b vs exact                   b√= −β/2 + O(α4 )                              proved (expansion) / measured
+ Carlson constant (β = 1 in A.1)    2 2                                            proved
+ |K1,n (x)|1                        ≤ 1.787(1 − θ)−1/2 e−θβn x + tail              proved (R2); true ≤ 1
+ |K1,n (x)|∞                        ≤ e−θβn x (2π(1 − θ)x)−1/2 + tail              proved; true (4πx)−1/2 at n = 0
+ |K12,n |1 , |K13,n |1              ≤ 1.193/(|n|τ x)                               proved (R3); true → 0.637/(|n|τ x)
+ |L1 − 1|1 , |L2 |1                 1, 2.870                                       proved / measured
+ |K0 (x)|s                          cs x1/s−1 , c∞ = 1/π                           proved
+ exponential absorption             constant 1 if x0 ≥ 2s/(θβ)                     proved (R5)
+
+Hardest constants in the full chain (Infer). (1) Lemma 3.4’s Cp for p → 1+ (the paper’s optimum
+is p, q → 1). The fix is to work at fixed p = q = 45 or so, and to use explicit Mikhlin/Marcinkiewicz
+constants, which are of order p/(p − 1) with poor numerical values; alternatively, replace all Lp
+multiplier steps by explicit L1 kernel bounds of R2/R3 type. (2) Lemma 3.7’s A, B constants blow
+up as p1 → 1. (3) (3.4)’s product constants, which require the full interpolation chain (Lemma A.1,
+Lemma 3.2 with Cβ,γ ). (4) Lemma 3.5’s m1 ∼ τ −2 : Lu = ik/(Λ− + inτ ) has a pole-like denominator
+≈ −(nτ )2 at k = 0. This is the linear analogue of the hardest item W9.
+
+
+5    Task 5: x0 at Re = 50
+Inputs. λ = 25. τ : the corpus has no DNS period at Re = 50. Williamson’s fit St = 0.2175−5.1064/Re
+(external literature, 49 < Re < 178) gives St = 0.1154, T = 17.34, ω = 0.3625, τ = 0.01450. It
+agrees within 1.7% with the corpus Hopf frequency (ledger RE-lit: 0.73741i in diameter units, i.e.
+ω = 0.369), and at Re = 120 within 0.8% of HR-benchmark’s T = 11.34. measured (consistency). ρ:
+measured/analytic 66–73 at λ0 = 23.5 (VB, REF2 F3), steady field gap/q 280 160 200 47.npz. ρ
+scales with a1 = λCd , which gives ×1.04 at λ = 25, so I use ρ ∈ [66, 76] (conditional).
+    ρ for a periodic    orbit (method, open).          The trace norm is an ℓ1 sum over harmonics (p. 301:
+               σ
+                 P                            P
+∥f (x)∥p = ⟨x⟩      n ∥fn ∥Lp ). So ρ = ρ0 +     n̸=0 ρn . (i) ρ0 : the time-mean field. Its drag C̄d is slightly
+above the steady Cd near onset, so ρ0 ≈ ρsteady C̄d /Cd . (ii) ρn : take the phase-averaged DNS over
+one period T , FFT in t, and evaluate (1.15) on each n at x0 , weights included. At x0 ≫ 190 radii
+the homogeneous vorticity harmonics are e−x0 /190 -small. What remains is the Eulerian √            part νn (∝
+oscillating circulation/lift,  x −1 ) and the slaved vorticity. Near onset the amplitude is ∝         Re − Rec ,
+       ρn ≪ ρ0 at Re = 50 is plausible (Infer). The DNS domain will not reach x0 ∼ 104 radii,
+    P
+so
+so ρn (x0 ) must be extrapolated with the Cor. 1.6 asymptotic form. The periods at Re = 120–1000
+(HR-benchmark) enter only through        τ , which makes those Re strictly worse (§2).
+                  paper
+                        ≥ max (F C1 C2 ρ)1/κs , (Cosc ρ/τ )2 , 2s/(θβ) , where F = (1 + ε)2 /ε ≥ 4 (VB2
+                                 
+    Formula. x0
+E1, REF2 item 5). All constants set to 1 (sizing Re50 radii):
+
+            term (radii), ρ = 66 / 76                     F = 2 (as stated)       F = 4 (corrected)
+            steady, κs = 18 (paper as stated)      3.7 × 1015 / 1.1 × 1016 9.4 × 1017 / 2.9 × 1018
+            steady, κs = 14 (scheme, W1–W11)         1.2 × 107 / 2.1 × 107    1.9 × 108 / 3.4 × 108
+            steady, κs = 21 (needs W12)                      2
+                                                     7.0 × 10 / 9.2 × 10 2
+                                                                              2.8 × 103 / 3.7 × 103
+            periodic, (ρ/τ )2 / (4ρ/τ )2                     5
+                                                     8.3 × 10 / 1.1 × 10 6
+                                                                              1.3 × 107 / 1.8 × 107
+            periodic, resonance model R = 21                       4
+                                                           1.0 × 10 (uses cu = 9.87, not ρ)
+            exponential regime 1/β                                        190
+
+Range (conditional). If only W1–W11 are done (κs = 41 ): x0 ≈ 1.2 × 107 –3.4 × 108 radii ×(C1 C2 )4 ,
+with the steady sector binding. With W12 as well: x0 ≈ 104 –1.8 × 107 radii ×Cosc
+                                                                              2 , with the periodic
+
+
+
+
+                                                          7
+ sector binding. Named unknowns: C1 , C2P(steady); Cosc (periodic, ≥ the resonance-model value by
+ Argument C); ρ for the periodic orbit (ρ0 ,   ρn ); ε (F ∈ [4, ∞)); whether W12 holds; τ at Re = 50
+ (literature fit, ±2%). Compared with the paper as stated, the periodic case moves from ∼ 1016 –1018
+ to ∼ 107 –108 radii (proved-bookkeeping route), or to ∼ 104 –107 radii (if W12 succeeds).
+
+
+ 6    Task 6: work plan
+ W1. Fix parameters away from singular limits (p = q = 45 , r = 4, η, ξ, β = 2), and re-derive (1.16)
+     without the τ row. Routine.
+
+ W2. Explicit
+      √       Lemma A.1 and Lemma 3.2 constants (Carlson, Hardy). Routine (A.1 at β = 1 done:
+     2 2).
+
+ W3. All n = 0 kernel bounds of A.5–A.6, A.8 with explicit constants (heat and Poisson closed forms;
+     R2 pattern). Routine, long.
+
+ W4. n ̸= 0 vorticity-mode kernels with e−θβx (R2 extended to ∂y , ρβ weights, K2 , K6 , K7 ). Routine
+     given R1–R2.
+
+ W5. K12 , K13 periodic, all norms used (R3 extended to Lq , ∂y ). Routine.
+
+ W6. Explicit (3.4) product bounds in the split norm N ; the ℓ1 -in-n convolution has constant 1.
+     Routine but long.
+
+ W7. Linear lemmas 3.1, 3.3, 3.5, 3.6 in N , with τ explicit. Includes Lu , L̃v at n ̸= 0 with explicit L1
+     kernel bounds instead of Mikhlin. Hard (Λ− + inτ ≈ −(nτ )2 at k = 0).
+
+ W8. Add ∂x ω to the periodic norm and close its own estimate (needed for R6). Unknown whether
+     true without losing the scale invariance.
+
+ W9. Periodic PuN (Prop. 3.11 analogue, kernels K8 , K9 , K2 − K9 with the (Λ− + inτ )−1
+     denominator): bound with constant O(τ −1 ) and gain x−1/2 . Unknown whether true. The
+     absolute-value route gives O(τ −2 ); the oscillation route needs W8.
+
+W10. Props. 3.9–3.10 periodic parts (ωN,3 , vN,1 , vN,3 ) via R5+R6: gain x−1/2 at cost τ −1 . Hard.
+
+W11. Steady sector Props. 3.8–3.14 with explicit A, B constants at κs = 41 (writing out the “easily”
+     of 3.12–3.14). Hard (long, but no new idea).
+
+W12. Steady κs → 12 : replace the L2 kernel steps (|∂y K13 |2 , ρβ terms) by L1 /L∞ ones and handle the
+     ln x/x term. Unknown whether true.
+
+W13. Contraction with the (1 + ε)2 factor, the Lipschitz trace map, and a numerical x0 . Routine.
+
+W14. Optional, removes Argument C’s floor: periodic sector linearised about the mean wake. Unknown
+     (a new theory).
+
+ Single hardest item: W9. It decides whether the periodic threshold is (Cρ/τ )2 (∼ 106 radii) or
+ (Cρ/τ 2 )2 -type (∼ 1010 radii or worse). It needs the oscillation (R6) and hence W8, which the paper’s
+ framework deliberately avoids (the norm (1.15) contains no x-derivatives).
+
+
+
+
+                                                    8
+Status summary
+ Dispersion relation matches p. 305; b is half the exact        proved (R1) + measured
+ rate
+ β = 2.10 × 10−4 , e-fold 190 radii at Re = 50                  measured (arithmetic)
+ κ-penalty from ⟨τ ⟩/τ ≤ ⟨x0 ⟩φ at D1–D4                        Shows (pp. 302, 312, 313, 318, 336)
+ Penalty in κ is an artefact                                    proved (linear kernels R2, R3, R5) / conditional (f
+ Global exponential weight on n ̸= 0                            closed-negative (pp. 304, 307, 308)
+ Threshold ≳ (Cρ/τ )2 intrinsic to uniform-flow contrac-        infer; model measured (104 radii)
+ tion
+ Explicit constants R1–R5                                       proved (CL2 = 2.870 measured)
+ κosc = 12 with C ∝ τ −1 ; binding moves to steady 14           conditional on W6–W11
+ x0 at Re = 50: 1.2 × 107 –3.4 × 108 (or 104 –1.8 × 107 with    conditional (unit constants)
+ W12) radii
+ Full re-proof                                                  open (W1–W13)
+Errata found in the paper (new): (3.8) p. 313 prints |b(τ )| ≤ Cτ −2 , which should read |b(τ )|−1 ≤ Cτ −2 .
+C4.tex and ledger.json were not modified.
+
+
+
+
+                                                     9
+

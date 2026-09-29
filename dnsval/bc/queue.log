@@ -1,0 +1,1 @@
+bc_queue.sh: line 4:  8287 Killed                  python3 bc_svd.py $D/o_$t.npz $s --equil --noA --out $D/o_$t.eq.json > $D/o_$t.eq.log 2>&1

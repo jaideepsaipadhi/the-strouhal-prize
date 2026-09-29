@@ -1,0 +1,115 @@
+### strict
+INCOMPLETE: missing inputs (value = null):
+   A_core         [OPEN]  ||A_dagger||_{Y_S->X_S} by column sweep (64 §3.2); triangle bound H_p*||T|| ~1e7-1e10
+   A_ext          [ASSUMED]  exterior/far-wake blocks (03, AGP, AR4; 07) at final drag
+   A_w            [OPEN]  30 §6.2 core inverse on wall-flux class (must be computed)
+   B_nw           [INDICATIVE]  24/43 b-block non-wall
+   B_w            [OPEN]  30 §6.2 layer part of core wall field
+   C_TA           [OPEN]  64 §2.4 NEW GAP: tail -> T-row omega/grad omega/P~ on A=[98,99]; 0 iff A is tail-free
+   C_grad         [OPEN]  47 §4.1 C_nabla = sup||W grad u||/||u||_XS on J (weighted BS/CZ)
+   E_collar_free  [INDICATIVE]  69 §4 design switch: 1 = E supported in r <= 98 (collar [98,100] carried by the exterior/collar class; e<->g = 19 §2 commutator), 0 = E up to R1 = 100 (59 as written)
+   E_nw           [INDICATIVE]  43 §4 non-wall e-block
+   Ep_X           [OPEN]  D2: ||E^p||_X (36 §4, 48): X-proxy 0.95 (N10 raw, Galerkin, p=8), ~0.1-0.16 (LSQ / syn)
+   F_S            [OPEN]  ||F(xbar)||_{Y_S} (working target)
+   F_T            [OPEN]  theta_Y||P_T F(xbar)||_{Y_T} (x-bar not in T: Galerkin/aliasing residual)
+   G_W            [INDICATIVE]  wall shear sup; 20 §3.5 layer drift mismatch G/(K Omega)
+   Gam_E          [INDICATIVE]  69 §1.3 ||L_gg^-1||_{Y_E->g} = sqrt(rho0^2/(s0 Om K)+lam rho2^2/nu)/(1-q); formula PROVED (cond. D1-b pressure), sups ASSUMED
+   Gamma_t        [OPEN]  30 §7 tail wall trace ratio
+   K_T            [INDICATIVE]  K_E (GP-E start) = T's harmonic cut; 69 [0]: K_E(1/2) = 267-296 at G = 10-12 (mid), 349 pess
+   Lam_P          [OPEN]  47 §4.2 far-element tail Poincare (level-2 bubble constant OPEN, RC-28 C4)
+   S_norm         [OPEN]  47 §5.1 ||L_tt^-1 L_tc C L_ct||_T; Schur-rule design value (47 §5.3)
+   Sg             [INDICATIVE]  69 §2.5 ||L_gg^-1 L_{g,ct} A_ct L_{ct,g}||_g: core path 0.029 (c_nn = 1 ASSUMED) + T path 1.13 (Lemma 69-T kOm-aware, Lam_P = 4); 0.38 at Lam_P = 10
+   Sg_Tchain      [INDICATIVE]  69 §3.2 T-chain part L_gt T L_tc C L_cg (kappa_tcQ = 0.5 ASSUMED); 0.215 / 0.117 at Lam_P = 6.03 / 10
+   Sg_core        [INDICATIVE]  69 §2.5 core path of S_g (c_nn = 1 ASSUMED for the band core H1/L2 response)
+   W_blk          [INDICATIVE]  39 d1/2 wall block after split
+   Xi             [OPEN]  19 §2 collar datum (IFACE-REG)
+   b_wall         [INDICATIVE]  39 b-row wall, m slot (target 4.5e-12)
+   beta_gc        [INDICATIVE]  69 §2.3 ||L_gg^-1 L_gc||_{X_S->g} <= Gam_E w+(C+ kap_grad^B + G+ kap_0^B); kap's PROVED (Lemma 69-G), sups ASSUMED
+   beta_gt        [INDICATIVE]  69 §2.4 ||L_gg^-1 L_gt||_{T->g} <= Gam_E w+(C+/Lam + G+/Lam^2); PROVED formula, Lam_P = 4 global
+   beta_tc        [OPEN]  64 §2.2 NEW: ||L_tt^-1 L_tc||_{X_S->T}
+   c_Gamma        [INDICATIVE]  19 §2 collar commutator coefficient
+   c_inf          [INDICATIVE]  69 §1.4 sum_k ||v_k||_inf <= c_inf ||v||_g (58 c_E = 1, alpha = 1/2 > 1/4); PROVED formula
+   ctg_T          [INDICATIVE]  69 §2.6 ||L_tt^-1|| * ell_tg = 46.4 * 0.0308 (route a); PROVED formula given D1-b
+   ell_K          [INDICATIVE]  30: layer scale sqrt(nu/(K Omega)) at K=287
+   ell_cg         [INDICATIVE]  69 §2.2 ||L_cg v||_{l2L2(band)}/||v||_g, min(route a, Riesz route b with Lam3 = 30 ASSUMED)
+   eps_ext        [OPEN]  exterior group-A inverse defect (exact inverse => 0)
+   eps_round      [OPEN]  38 certinv a-posteriori + 48 §4 amplification (delta<=4e-6 rel)
+   eps_tt         [OPEN]  D1-b: 0 if Lax-Milgram exact on T with wall/Stokes; else parametrix defect
+   joint          [INDICATIVE]  69 §3 design switch: 1 = exact (T+E) block inverse B, then Gauss-Seidel with the core (recommended); 0 = Gauss-Seidel c,t then g (59 §4.2)
+   kappa_Q        [OPEN]  47 §3 item 3: ||C Q||_{L2(D)->X_S}
+   kappa_QB       [OPEN]  69 §2.2 ||C||_{l2L2(band)->X_S} (band part of 63 A1 / 64 kappa_Q); certinv. kappa_cg = ||C L_cg|| composite may replace kappa_QB*ell_cg
+   kappa_ct       [OPEN]  47 §5.1 ||C L_ct||_{T->X_S}; 1-D test 0.6-3.9 (47 §5.2)
+   kappa_ctB      [OPEN]  69 §2.4 ||P_B C L_ct||_{T->X_S}: band rows (K_E-25 <= |k| < K_E) of the kappa_ct composite; certinv (free with kappa_ct). Plug-in = kappa_ct (no band gain)
+   kappa_tcQ      [OPEN]  54 §6 ||L_tc C_T||_{Y_T->Y_T} (enters Sg_Tchain; already folded into its value)
+   lip_E_cc       [INDICATIVE]  69 §6 Lip row E_cc (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   lip_E_ct       [INDICATIVE]  69 §6 Lip row E_ct (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   lip_E_gc       [INDICATIVE]  69 §6 Lip row E_gc (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   lip_E_gg       [INDICATIVE]  69 §6 Lip row E_gg (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   lip_E_gt       [INDICATIVE]  69 §6 Lip row E_gt (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   lip_E_tt       [INDICATIVE]  69 §6 Lip row E_tt (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   lip_S_gI       [INDICATIVE]  69 §6 Lip row S_gI (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   lip_T_gc       [INDICATIVE]  69 §6 Lip row T_gc (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   lip_T_gg       [INDICATIVE]  69 §6 Lip row T_gg (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   lip_T_gt       [INDICATIVE]  69 §6 Lip row T_gt (formula PROVED, alpha=1/2; value at the main row; C_grad = 10 ASSUMED where it enters)
+   mu_gt          [INDICATIVE]  69 §3.1 Gam_E*m_gt, m_gt = w+(C+ y^B + G+ z^B) (kOm-aware T band outputs per unit Y_T datum); 14.0 / 7.58 at Lam_P = 6.03 / 10
+   q2             [OPEN]  47 §2 (D1-b: wall/Stokes + r=100 BC, RC-28 C1/C2)
+   q_w            [INDICATIVE]  30/45 wall loop q(K_GP)
+   r_cap          [INDICATIVE]  10 §B.3: ball must stay in the certified Omega range
+   rho            [INDICATIVE]  69 §3.1 T<->E loop ||L_gg^-1 L_gt L_tt^-1 L_tg||_g = Gam_E m_gt ell_tg (Lemma 69-T); 0.431 / 0.234 at Lam_P = 6.03 / 10; must be < 1
+   tau_A          [INDICATIVE]  02 v10 N96 (pre-rdeal; lower bound on G_W, 45 N2)
+   theta_g        [INDICATIVE]  69 §2.1: free scaling of the g slot (scanned externally; JSON cannot scan it)
+   z_ce           [OPEN]  exterior -> core rows
+   z_eI           [INDICATIVE]  69 §4.1 ||A_{e<-interface rows}|| per unit interface sup datum (63 A11 C_P chain ~2.6e3)
+   z_ec           [OPEN]  core/interior -> exterior rows (T-row, DtN in A)
+   z_ge           [OPEN]  69 §4.3 collar/exterior class -> E rows (19 §2 commutator at |k| >= K_E, IFACE-REG / 54 N1); NOT derived, plug-in = c_Gamma*Xi
+   z_refl         [OPEN]  24 §1.2/31 R9 reflection parametrix mismatch at r=100 (sup-GP harmonics only)
+VERDICT: INCOMPLETE (rerun with --indicative for a plug-in estimate)
+
+### --indicative (theta_g = 3.16 plug-in)
+theta_T* = 0.5623   sigma_b* = 0.1   (theta_Y = 1)
+
+Z0 entries (row <- col):
+   c<-c  eps_core(D2+round)                   0.1  [ASSUMED]  36 §4, 48, 38
+   c<-t  glue kappa_ct/theta_T              3.557  [ASSUMED]  47 §5.1
+   t<-c  glue theta_T*beta*Ep (NEW)        0.6825  [ASSUMED]  64 §2.2; 69 §3
+   t<-t  glue ||S||                         18.15  [ASSUMED]  47 §5.1; 69 §3
+   t<-t  tail coercivity defect                 0  [ASSUMED]  47 §2 / D1-b
+   c<-g  wall Wiener Z_tc                       0  [ASSUMED]  30 §6.2 (1)
+   g<-c  wall Wiener Z_ct                       0  [ASSUMED]  30 §6.2 (2)
+   g<-g  wall drift mismatch G/(K Om)           0  [INDICATIVE]  20 §3.5, 13 §7
+   e<-c  Z0^Gamma collar c_G*Xi              0.04  [ASSUMED]  19 §2
+   g<-c  Z0^Gamma reflection (supGP)            0  [ASSUMED]  24 §1.2, 31 R9
+   e<-t  Z0^Gamma tail trace (NEW)              0  [ASSUMED]  64 §2.4
+   e<-c  interface core->ext                 0.05  [ASSUMED]  18, 34
+   c<-e  interface ext->core                 0.05  [ASSUMED]  18, 34
+   e<-e  exterior defect                        0  [ASSUMED]  03/07/08
+   c<-g  c<-g kappa_cg/theta_g (69)         7.595  [ASSUMED]  69 §2.2
+   g<-c  g<-c theta_g beta_gc Ep (69)       2.461  [ASSUMED]  69 §2.3; 69 §3
+   g<-g  g<-g Schur S_g (69)                 1.66  [INDICATIVE]  69 §2.5; 69 §3
+   t<-g  t<-g (69)                          51.83  [ASSUMED]  69 §2.6; 69 §3
+   g<-t  g<-t (69)                          69.36  [ASSUMED]  69 §2.4; 69 §3
+   e<-g  e<-g E->interface (69)           0.01266  [ASSUMED]  69 §4
+   g<-e  g<-e collar->E (OPEN)             0.5159  [ASSUMED]  69 §4.3; 69 §3
+   row sums: c=11.3, t=70.67, g=73.99, e=0.1027
+Z0 = 73.99   (binding row: g)
+
+||A|| blocks: SS=7.382e+04, ST=2.492e+04, TS=2.048e+04, TT=6931
+Lip rows:
+   ->Y_S  core x core -> Y_S                  3169  [PROVED]
+   ->Y_S  tail -> interface sup          1.018e+04  [ASSUMED]
+   ->Y_S  tail -> T-row derivs (GAP)             0  [ASSUMED]
+   ->Y_T  core x core -> Y_T                 31.68  [ASSUMED]
+   ->Y_T  core x tail -> Y_T                 2.201  [ASSUMED]
+   ->Y_T  tail x tail -> Y_T                 5.369  [ASSUMED]
+   ->Y_T  E x E -> Y_T (69)                 0.1302  [INDICATIVE]
+   ->Y_T  E x core -> Y_T (69)              0.2453  [INDICATIVE]
+   ->Y_T  E x T -> Y_T (69)                  1.671  [INDICATIVE]
+   ->Y_S  -> Y_E rows (69, conservative in S)        1028  [INDICATIVE]
+   ->Y_S  E -> interface sup (69)                0  [INDICATIVE]
+   Lip_S = 1.438e+04   Lip_T = 41.3
+Z2 rows: S=1.062e+09, T=2.947e+08
+Z2 = 1.062e+09  (binding row S; A_SS*Lip_S=1.06e+09, A_ST*Lip_T=1.03e+06)
+Y0 = 9.875e-08
+
+NK: need Z0 < 1 and 2 Z2 Y0 < (1-Z0)^2 ;  Y0 budget = 0
+VERDICT: FAIL [ASSUMED] -- Z0 = 74 >= 1 (row g)

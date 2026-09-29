@@ -1,0 +1,15 @@
+{
+ "pol_k16->16,10,48,24": {
+  "outside": 7.639e-06
+ },
+ "pol_k8->16,10,48,16": {
+  "outside": 0.4414
+ },
+ "pol_k16->16,10,72,16": {
+  "outside": 14.38
+ },
+ "pol_k16->16,14,48,16": {
+  "outside": 7.386
+ },
+ "_note": "transcribed from res_embed.log (run killed before its json dump; pol_k8 p14/M72 cases not run)"
+}

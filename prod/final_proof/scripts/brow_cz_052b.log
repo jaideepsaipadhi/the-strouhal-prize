@@ -1,0 +1,8 @@
+Omega = 0.52, theta* = 0.0893, NP = 2048
+  weights done 1 s; c0 = 552, c_1 = 552, c'_1 = 551; max exact/majorant: c 0.703 (n>=3s), c' 0.407 (n>=s); C' = 1.2276
+  kernels+costs done 40 s; eps0 near wall (|rho-1|<1e-2) max 1.24e-01
+=== k = 3000 (s = 225.17) slot G shell sharp: coef_S   2128.5 (Parseval  2032.6, n=0   80.4) coef_H     3.2 (r<1:    0.6) | b =   2128.5   [U1 total 52, N_c med near wall 128]
+=== k = 3000 (s = 225.17) slot m shell crude: coef_S  10068.2 (Parseval  9244.0, n=0  796.3) coef_H    21.3 (r<1:   17.7) | b =  10068.2   [U1 total 267, N_c med near wall 128]
+=== k = 3000 (s = 225.17) slot m shell sharp: coef_S  10068.3 (Parseval  9244.0, n=0  796.3) coef_H    10.1 (r<1:    6.4) | b =  10068.3   [U1 total 141, N_c med near wall 128]
+=== k = 3000 (s = 225.17) slot m shell P2   : coef_S   3806.5 (Parseval  3634.8, n=0  144.0) coef_H   153.5 (r<1:   87.7) | b =   3806.5   [U1 total 140, N_c med near wall 128]
+  (40 s)

@@ -1,0 +1,8 @@
+T 13.827730888333496 harmonic amplitudes [1.000e+00 5.747e-02 1.169e-02 3.670e-03 1.020e-03 5.800e-04]
+smallest |eigenvalues| of bordered DF: [-0.0014859-8.283e-04j -0.0014859+8.283e-04j -0.0053361-8.740e-05j
+ -0.0053361+8.740e-05j -0.005361 -6.770e-05j -0.005361 +6.770e-05j
+ -0.0083105+0.000e+00j -0.0089432+1.964e-04j]
+eig -1.486e-03-8.283e-04j: harmonic weights [0.02  0.129 0.895 0.601 1.    0.136 0.021]; r_peak 1.0, r_mean 8.7, fraction in sponge r>24: 0.060, Ω-component 2.29e-02
+eig -1.486e-03+8.283e-04j: harmonic weights [0.021 0.136 1.    0.601 0.895 0.129 0.02 ]; r_peak 1.0, r_mean 8.7, fraction in sponge r>24: 0.060, Ω-component 2.29e-02
+eig -5.336e-03-8.745e-05j: harmonic weights [0.039 1.    0.067 0.068 0.028 0.01  0.005]; r_peak 1.0, r_mean 1.2, fraction in sponge r>24: 0.000, Ω-component 3.44e-03
+eig -5.336e-03+8.745e-05j: harmonic weights [0.005 0.01  0.028 0.068 0.067 1.    0.039]; r_peak 1.0, r_mean 1.2, fraction in sponge r>24: 0.000, Ω-component 3.44e-03

@@ -1,0 +1,37 @@
+Re_c = 26.901815  sigma = +3.265e-10  Om_c = 0.460724  eps = 5.0e-04  N = 1923
+J formed, |F| = 7.368e-10
+s_max = 6.981981e+02  s_min = 6.396378e-08  ratio = 9.1613e-11
+smallest six: 1.1832e-02  1.1813e-02  9.3708e-03  4.2164e-03  4.3866e-05  6.3964e-08
+
+RIGHT null vector (columns): psi_0 0.1060 | om_0 0.2871 | psi_1 0.0000 | om_1 0.0000 | D 0.0259 | Om 0.0031 | Re 0.9517
+   |<om_1 part, Hopf mode q>| = 0.000005  (1 = it IS the Hopf mode)
+
+LEFT null vector (rows): psi_0 0.0000 | om_0 0.0000 | psi_1 0.7687 | om_1 0.6385 | D 0.0000 | Om 0.0267 | Re 0.0264
+   |<om_1 part, Hopf mode q>| = 0.000625  (1 = it IS the Hopf mode)
+
+--- L_1 = the k=1 diagonal block, which must be EXACTLY singular at Re_c ---
+  s_max(L_1) = 6.9820e+02  s_min(L_1) = 3.1102e-11  ratio = 4.4546e-14
+  |<phi, q_om>| = 6.166944e-01   (must be nonzero, or the amplitude row cannot block q)
+  ||b_Om|| = 4.2433e-04   ||b_Re|| = 7.5709e-06
+  <p,b_Om> = 3.7770e-05   <p,b_Re> = 1.1614e-07
+  Sec 9's 2x2 from measured quantities: |det| = 2.3293e-05 ; sigma'*eps = 1.6438e-06
+
+--- 4. the Om COLUMN scan, which mcont2 never ran (it scanned Re) ---
+   d_Om = 1.000e+00   ratio = 9.1613e-11
+   d_Om = 1.000e+01   ratio = 9.1613e-11
+   d_Om = 1.000e+02   ratio = 9.1613e-11
+   d_Om = 1.000e+03   ratio = 9.1613e-11
+   d_Om = 2.000e+03   ratio = 9.1613e-11
+   d_Om = 1.000e+04   ratio = 9.1613e-11
+   d_Om = 1.000e+05   ratio = 9.1613e-11
+   d_Om = 1.000e+06   ratio = 9.1613e-11
+   d_Om = 1.000e+08   ratio = 1.5074e-12
+   (for contrast, the Re column mcont2 DID scan)
+   d_Re = 1.000e+02   ratio = 2.9812e-10
+   d_Re = 2.000e+03   ratio = 2.9827e-10
+
+--- 5. om_1 = eps v_1 IN THE CORRECT DIRECTION: k=1 cols *= eps, amp rows /= eps ---
+   ratio = 9.1654e-11
+   + Om column /eps : ratio = 9.1654e-11
+
+   sigma' = 3.2876e-03 is the ratio a healthy bordered system should reach

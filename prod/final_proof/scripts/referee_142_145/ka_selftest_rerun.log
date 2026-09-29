@@ -1,0 +1,103 @@
+T1 closed forms
+  [PASS] A closed form: r=0.7, phi=0.3: quad 2.976478707 vs 2.976478707
+  [PASS] int |w|^-3: r=0.7
+  [PASS] int |w|^-2: r=0.7
+  [PASS] A closed form: r=5.0, phi=0.05: quad 0.1714385628 vs 0.1714385628
+  [PASS] int |w|^-3: r=5.0
+  [PASS] int |w|^-2: r=5.0
+  [PASS] A closed form: r=40.0, phi=1.2: quad 2.638244576e-180 vs 2.638277959e-180
+  [PASS] int |w|^-3: r=40.0
+  [PASS] int |w|^-2: r=40.0
+  [PASS] A closed form: r=3.0, phi=2.8: quad 2.266312233e-40 vs 2.266312039e-40
+  [PASS] int |w|^-3: r=3.0
+  [PASS] int |w|^-2: r=3.0
+  [PASS] l0 closed form: rho=0.01: 13.1146 vs 13.1146
+  [PASS] l0 closed form: rho=1.0: 2.3543177 vs 2.3543177
+  [PASS] l0 closed form: rho=50.0: 0.35846475 vs 0.35846475
+T2 majorant vs true kernel (heat-Leray integral by QAWO Fourier quadrature, IND)
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=4.68257 |L|=4.68257 |trL-G|/|L|=1.4e-14
+  [PASS] B >= |E|: k=1 r=0.05 phi=0.4: |E|=4.683  B=8.062  ratio B/|E|=1.72
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=1.91791 |L|=1.91791 |trL-G|/|L|=1.2e-15
+  [PASS] B >= |E|: k=1 r=0.5 phi=0.0: |E|=1.918  B=3.216  ratio B/|E|=1.68
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.462989 |L|=0.462989 |trL-G|/|L|=3.1e-13
+  [PASS] B >= |E|: k=1 r=0.5 phi=1.5: |E|=0.463  B=0.7408  ratio B/|E|=1.6
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.752613 |L|=0.752613 |trL-G|/|L|=1.5e-16
+  [PASS] B >= |E|: k=1 r=3.0 phi=0.02: |E|=0.7526  B=1.409  ratio B/|E|=1.87
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.0370784 |L|=0.0370784 |trL-G|/|L|=1.0e-16
+  [PASS] B >= |E|: k=1 r=3.0 phi=2.5: |E|=0.03708  B=0.08043  ratio B/|E|=2.17
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.142163 |L|=0.142163 |trL-G|/|L|=6.8e-15
+  [PASS] B >= |E|: k=1 r=20.0 phi=0.1: |E|=0.1422  B=0.3429  ratio B/|E|=2.41
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.00132139 |L|=0.00132139 |trL-G|/|L|=3.9e-16
+  [PASS] B >= |E|: k=1 r=20.0 phi=1.0: |E|=0.001321  B=0.009226  ratio B/|E|=6.98
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.0284463 |L|=0.0284463 |trL-G|/|L|=1.0e-15
+  [PASS] B >= |E|: k=1 r=150.0 phi=0.03: |E|=0.02845  B=0.1457  ratio B/|E|=5.12
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=2.29095e-05 |L|=2.29095e-05 |trL-G|/|L|=9.9e-16
+  [PASS] B >= |E|: k=1 r=150.0 phi=3.0: |E|=2.291e-05  B=5.552e-05  ratio B/|E|=2.42
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=3.98463 |L|=3.98463 |trL-G|/|L|=4.9e-14
+  [PASS] B >= |E|: k=16 r=0.05 phi=0.4: |E|=3.985  B=8.062  ratio B/|E|=2.02
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.932654 |L|=0.932654 |trL-G|/|L|=1.9e-15
+  [PASS] B >= |E|: k=16 r=0.5 phi=0.0: |E|=0.9327  B=3.216  ratio B/|E|=3.45
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.207258 |L|=0.207258 |trL-G|/|L|=2.7e-14
+  [PASS] B >= |E|: k=16 r=0.5 phi=1.5: |E|=0.2073  B=0.5247  ratio B/|E|=2.53
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.0174419 |L|=0.0174419 |trL-G|/|L|=8.6e-15
+  [PASS] B >= |E|: k=16 r=3.0 phi=0.02: |E|=0.01744  B=1.409  ratio B/|E|=80.8
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.00358351 |L|=0.00358351 |trL-G|/|L|=1.7e-16
+  [PASS] B >= |E|: k=16 r=3.0 phi=2.5: |E|=0.003584  B=0.009209  ratio B/|E|=2.57
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=8.05958e-05 |L|=8.05958e-05 |trL-G|/|L|=6.7e-13
+  [PASS] B >= |E|: k=16 r=20.0 phi=0.1: |E|=8.06e-05  B=0.04716  ratio B/|E|=585
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=8.06304e-05 |L|=8.06304e-05 |trL-G|/|L|=5.1e-15
+  [PASS] B >= |E|: k=16 r=20.0 phi=1.0: |E|=8.063e-05  B=0.0005766  ratio B/|E|=7.15
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=1.43309e-06 |L|=1.43309e-06 |trL-G|/|L|=2.4e-10
+  [PASS] B >= |E|: k=16 r=150.0 phi=0.03: |E|=1.433e-06  B=0.009106  ratio B/|E|=6.35e+03
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=1.43309e-06 |L|=1.43309e-06 |trL-G|/|L|=1.8e-15
+  [PASS] B >= |E|: k=16 r=150.0 phi=3.0: |E|=1.433e-06  B=3.47e-06  ratio B/|E|=2.42
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=1.10903 |L|=1.10903 |trL-G|/|L|=2.7e-12
+  [PASS] B >= |E|: k=256 r=0.05 phi=0.4: |E|=1.109  B=8.062  ratio B/|E|=7.27
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.00805028 |L|=0.00805028 |trL-G|/|L|=9.5e-14
+  [PASS] B >= |E|: k=256 r=0.5 phi=0.0: |E|=0.00805  B=3.216  ratio B/|E|=399
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.00808183 |L|=0.00808183 |trL-G|/|L|=1.1e-15
+  [PASS] B >= |E|: k=256 r=0.5 phi=1.5: |E|=0.008082  B=0.03279  ratio B/|E|=4.06
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.000223914 |L|=0.000223914 |trL-G|/|L|=1.9e-11
+  [PASS] B >= |E|: k=256 r=3.0 phi=0.02: |E|=0.0002239  B=1.409  ratio B/|E|=6.29e+03
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=0.000223922 |L|=0.000223922 |trL-G|/|L|=9.4e-16
+  [PASS] B >= |E|: k=256 r=3.0 phi=2.5: |E|=0.0002239  B=0.0005756  ratio B/|E|=2.57
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=5.03823e-06 |L|=5.03823e-06 |trL-G|/|L|=2.2e-11
+  [PASS] B >= |E|: k=256 r=20.0 phi=0.1: |E|=5.038e-06  B=0.002947  ratio B/|E|=585
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=5.03824e-06 |L|=5.03824e-06 |trL-G|/|L|=6.8e-15
+  [PASS] B >= |E|: k=256 r=20.0 phi=1.0: |E|=5.038e-06  B=3.604e-05  ratio B/|E|=7.15
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=8.95686e-08 |L|=8.95686e-08 |trL-G|/|L|=2.3e-08
+  [PASS] B >= |E|: k=256 r=150.0 phi=0.03: |E|=8.957e-08  B=0.0005691  ratio B/|E|=6.35e+03
+  [PASS] Lemma F |E|=|L|, tr L = G: |E|=8.9569e-08 |L|=8.9569e-08 |trL-G|/|L|=1.7e-14
+  [PASS] B >= |E|: k=256 r=150.0 phi=3.0: |E|=8.957e-08  B=2.169e-07  ratio B/|E|=2.42
+   max |E|/B = 0.625
+T2b cell bounds used by the certificate (B_row incl. exact-Frobenius table) >= |E| at the sample points
+  [PASS] B_row cell >= |E|: k=1 r=0.05 phi=0.4: |E|=4.683 cell B=8.074 ratio=1.72
+  [PASS] B_row cell >= |E|: k=1 r=0.5 phi=0.0: |E|=1.918 cell B=2.619 ratio=1.37
+  [PASS] B_row cell >= |E|: k=1 r=0.5 phi=1.5: |E|=0.463 cell B=0.742 ratio=1.6
+  [PASS] B_row cell >= |E|: k=1 r=3.0 phi=0.02: |E|=0.7526 cell B=1.16 ratio=1.54
+  [PASS] B_row cell >= |E|: k=1 r=3.0 phi=2.5: |E|=0.03708 cell B=0.08044 ratio=2.17
+  [PASS] B_row cell >= |E|: k=1 r=20.0 phi=0.1: |E|=0.1422 cell B=0.2889 ratio=2.03
+  [PASS] B_row cell >= |E|: k=1 r=20.0 phi=1.0: |E|=0.001321 cell B=0.009234 ratio=6.99
+  [PASS] B_row cell >= |E|: k=1 r=150.0 phi=0.03: |E|=0.02845 cell B=0.1309 ratio=4.6
+  [PASS] B_row cell >= |E|: k=1 r=150.0 phi=3.0: |E|=2.291e-05 cell B=5.568e-05 ratio=2.43
+  [PASS] B_row cell >= |E|: k=16 r=0.05 phi=0.4: |E|=3.985 cell B=8.074 ratio=2.03
+  [PASS] B_row cell >= |E|: k=16 r=0.5 phi=0.0: |E|=0.9327 cell B=2.619 ratio=2.81
+  [PASS] B_row cell >= |E|: k=16 r=0.5 phi=1.5: |E|=0.2073 cell B=0.5263 ratio=2.54
+  [PASS] B_row cell >= |E|: k=16 r=3.0 phi=0.02: |E|=0.01744 cell B=0.5783 ratio=33.2
+  [PASS] B_row cell >= |E|: k=16 r=3.0 phi=2.5: |E|=0.003584 cell B=0.00921 ratio=2.57
+  [PASS] B_row cell >= |E|: k=16 r=20.0 phi=0.1: |E|=8.06e-05 cell B=0.04744 ratio=589
+  [PASS] B_row cell >= |E|: k=16 r=20.0 phi=1.0: |E|=8.063e-05 cell B=0.0005772 ratio=7.16
+  [PASS] B_row cell >= |E|: k=16 r=150.0 phi=0.03: |E|=1.433e-06 cell B=0.008178 ratio=5.71e+03
+  [PASS] B_row cell >= |E|: k=16 r=150.0 phi=3.0: |E|=1.433e-06 cell B=3.48e-06 ratio=2.43
+  [PASS] B_row cell >= |E|: k=256 r=0.05 phi=0.4: |E|=1.109 cell B=8.074 ratio=7.28
+  [PASS] B_row cell >= |E|: k=256 r=0.5 phi=0.0: |E|=0.00805 cell B=0.3414 ratio=42.4
+  [PASS] B_row cell >= |E|: k=256 r=0.5 phi=1.5: |E|=0.008082 cell B=0.03289 ratio=4.07
+  [PASS] B_row cell >= |E|: k=256 r=3.0 phi=0.02: |E|=0.0002239 cell B=0.03614 ratio=161
+  [PASS] B_row cell >= |E|: k=256 r=3.0 phi=2.5: |E|=0.0002239 cell B=0.0005756 ratio=2.57
+  [PASS] B_row cell >= |E|: k=256 r=20.0 phi=0.1: |E|=5.038e-06 cell B=0.002965 ratio=588
+  [PASS] B_row cell >= |E|: k=256 r=20.0 phi=1.0: |E|=5.038e-06 cell B=3.607e-05 ratio=7.16
+  [PASS] B_row cell >= |E|: k=256 r=150.0 phi=0.03: |E|=8.957e-08 cell B=0.0005112 ratio=5.71e+03
+  [PASS] B_row cell >= |E|: k=256 r=150.0 phi=3.0: |E|=8.957e-08 cell B=2.175e-07 ratio=2.43
+T3 window geometry (Monte-Carlo)
+  [PASS] window contains every sampled z-cell: 20000 samples, 0 misses
+ALL PASS

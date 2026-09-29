@@ -1,0 +1,46 @@
+K=2 N=2883 Re_c=26.90181490
+
+continuing to the stall ...
+   stalled at amp = 1.448006e-01, |F|_inf = 9.9475e-09, |F|_2 = 7.0003e-08
+
+1. THE NEWTON STEP
+   ||dX||_2 = 1.3600e-06   ||X||_2 = 5.4342e+01   ratio = 2.5026e-08
+   linear residual ||J dX + F||/||F|| = 4.5595e-14
+
+2. THE QUADRATIC REMAINDER, EXACT (F is quadratic in the fields)
+   ||Q(dX,dX)||_2 = 7.0732e-08   against |F|_2 = 7.0003e-08   ratio ||Q||/||F|| = 1.0104e+00
+   |F(X+dX)|_inf = 1.0095e-08   (vs |F(X)|_inf = 9.9475e-09)
+   ratio >> 1 => the step IS too long (reading A). ratio << 1 => (A) IS DEAD.
+
+3. DENSE SVD: near-null content of dX, and the full LM lambda sweep
+   sigma_max = 6.9820e+02  sigma_min = 9.2337e-05  cond = 7.5614e+06
+   |<dX, smallest right singular vector>| / ||dX|| = 0.909610
+
+   lambda        ||dX(l)||    |F(X+dX)|_inf     vs floor 1e-08
+   0.0e+00   1.3600e-06   1.0095e-08      no
+   1.0e-16   1.3600e-06   1.0095e-08      no
+   1.0e-14   1.3600e-06   1.0095e-08      no
+   1.0e-12   1.3598e-06   1.0095e-08      no
+   1.0e-10   1.3469e-06   1.0093e-08      no
+   1.0e-08   8.0208e-07   1.0005e-08      no
+   1.0e-06   5.6262e-07   9.8874e-09      BEATS
+   1.0e-04   4.4327e-07   1.1122e-08      no
+   1.0e-02   1.6941e-07   1.7848e-08      no
+   1.0e+00   2.0724e-08   4.8188e-09      BEATS
+   1.0e+02   1.7047e-09   6.6120e-09      BEATS
+   *** best LM |F| = 4.8188e-09 at lambda = 1.0 (floor was 9.9475e-09) ***
+
+4. FOR CONTRAST: pure line search along the Newton direction
+   lambda = 1e+00   |F| = 1.0095e-08   no
+   lambda = 5e-01   |F| = 1.0021e-08   no
+   lambda = 2e-01   |F| = 9.9842e-09   no
+   lambda = 1e-01   |F| = 9.9622e-09   no
+   lambda = 1e-02   |F| = 9.9489e-09   no
+   lambda = 1e-03   |F| = 9.9476e-09   no
+   lambda = 1e-04   |F| = 9.9475e-09   no
+
+   NO lambda BEATS THE FLOOR IN BOTH 3 AND 4 => the floor is NOT a step-choice problem,
+   every trust-region-flavoured fix is dead, and X IS ESSENTIALLY A CONVERGED SOLUTION
+   of the arclength system to within 1e-08 -- i.e. the FLOOR IS THE RESIDUAL OF A GENUINE
+   SOLUTION, not a failure to find one. That would make the amplitude ceiling a property of
+   the BRANCH, not of the solver.

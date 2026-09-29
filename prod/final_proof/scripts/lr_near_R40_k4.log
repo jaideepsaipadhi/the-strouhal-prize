@@ -1,0 +1,1 @@
+R_D=40 hx=0.0300 Nth=192 N=23424 k= 4: ||C_true||=    9.449 ||C_prox||=    9.153 kappa_C=    1.03 M_near=    4.473 | 1-mode deflated: ||C||=      nan M_near=      nan | nearest eig dist=1000000000000.0000 eigs=['-1000000000000.0000+1.7451i'] [87s]

@@ -1,0 +1,24 @@
+[gal_newton] memory cap 6.0 GB (guard at 90%; cgroup unlimited), threads 2, GAL_PC=(gal_pc.make_pc)
+[gal_newton] size=16,10,48,8 n=106297 Re 65 -> 65
+[gal_bc] row-B DtN = symbol (auto; M=48, threshold 350)
+[gal_pc] oseen PC 16,10,48,8: bm=1 f64 LU nnz=4.38e+07 (389/unknown) woodbury ranks [98, 97].. build 626s
+[Re=65 it   0] |R|=7.820e-02 k0=1.2e-05 k1=5.0e-03 k2=9.8e-05 k3-5=1.0e-03 k6-8=1.6e-01 ph=9e-19 Om=0.4414020312 St=0.14050263 Cd=1.390809 pc=OseenPC:0 dt=0.0s rss=1.98G mem=2.73G
+          gmres   50 rel~3.12e-01 (eta 1.0e-01) defl=0 227s
+          gmres  100 rel~1.29e-01 (eta 1.0e-01) defl=0 441s
+[Re=65 it   1] |R|=4.369e-02 k0=9.1e-03 k1=1.4e-02 k2=1.5e-02 k3-5=3.0e-02 k6-8=7.9e-02 ph=9e-19 Om=0.4413446933 St=0.14048438 Cd=1.390731 lam=0.5 gmres=109 eta=1.0e-01 defl=19 pc=OseenPC:1 dt=488.5s rss=2.05G mem=2.75G
+          gmres   50 rel~3.90e-01 (eta 2.8e-01) defl=19 209s
+[Re=65 it   2] |R|=3.192e-02 k0=9.7e-03 k1=1.5e-02 k2=1.7e-02 k3-5=3.6e-02 k6-8=4.6e-02 ph=6e-18 Om=0.4414640982 St=0.14052239 Cd=1.390895 lam=0.5 gmres=57 eta=2.8e-01 defl=26 pc=OseenPC:2 dt=226.0s rss=2.05G mem=2.70G
+[Re=65 it   3] |R|=1.547e-02 k0=6.1e-03 k1=1.1e-02 k2=8.9e-03 k3-5=1.6e-02 k6-8=2.1e-02 ph=7e-18 Om=0.4414678338 St=0.14052358 Cd=1.390961 lam=1 gmres=47 eta=4.8e-01 defl=27 pc=OseenPC:3 dt=91.1s rss=2.06G mem=2.68G
+          gmres   50 rel~7.14e-01 (eta 2.1e-01) defl=27 95s
+[Re=65 it   4] |R|=4.362e-03 k0=2.2e-03 k1=3.5e-03 k2=3.1e-03 k3-5=5.7e-03 k6-8=3.5e-03 ph=8e-18 Om=0.4414547122 St=0.14051940 Cd=1.390903 lam=1 gmres=89 eta=2.1e-01 defl=32 pc=OseenPC:4 dt=172.1s rss=2.05G mem=2.68G
+          gmres   50 rel~3.80e-01 (eta 7.2e-02) defl=32 95s
+[Re=65 it   5] |R|=2.963e-04 k0=1.8e-04 k1=3.0e-04 k2=2.1e-04 k3-5=3.1e-04 k6-8=2.3e-04 ph=2e-18 Om=0.4414359784 St=0.14051344 Cd=1.390854 lam=1 gmres=83 eta=7.2e-02 defl=32 pc=OseenPC:5 dt=162.2s rss=2.06G mem=2.69G
+          gmres   50 rel~4.57e-01 (eta 4.2e-03) defl=32 93s
+          gmres  100 rel~1.24e-01 (eta 4.2e-03) defl=32 189s
+[Re=65 it   6] |R|=1.226e-06 k0=7.9e-07 k1=1.2e-06 k2=1.0e-06 k3-5=1.2e-06 k6-8=8.8e-07 ph=4e-18 Om=0.4414354389 St=0.14051326 Cd=1.390854 lam=1 gmres=148 eta=4.2e-03 defl=32 pc=OseenPC:6 dt=285.7s rss=2.09G mem=2.71G
+          gmres   50 rel~8.13e-01 (eta 4.1e-05) defl=32 95s
+          gmres  100 rel~4.00e-01 (eta 4.1e-05) defl=32 191s
+          gmres  150 rel~3.95e-02 (eta 4.1e-05) defl=32 290s
+          gmres  200 rel~1.11e-04 (eta 4.1e-05) defl=32 390s
+[Re=65 it   7] |R|=5.030e-11 k0=3.6e-11 k1=5.3e-11 k2=3.0e-11 k3-5=4.9e-11 k6-8=3.7e-11 ph=9e-19 Om=0.4414354323 St=0.14051326 Cd=1.390854 lam=1 gmres=207 eta=4.1e-05 defl=35 pc=OseenPC:7 dt=407.5s rss=2.12G mem=2.73G
+[gal_newton] done: converged=True |R|=5.030e-11 Re=65

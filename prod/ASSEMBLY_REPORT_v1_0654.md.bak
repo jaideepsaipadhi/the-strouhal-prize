@@ -1,0 +1,78 @@
+# ASSEMBLY_REPORT — Route B (NK) at Re = 50, assembly team (backward from the theorem)
+
+Sources: ASSEMBLY_LOG.md (every asm item has a referee verdict; none is still pending and none was rejected), ASM_THEOREM.md §§0–11, the ASM_* notes, asm_nk_inputs_real.json and asm_nk_check3.py.
+Standing rule, restated to all 15 agents: hand over a computation only when you are absolutely sure, and the referee agrees (APPROVED in MORNING_RUNS.md), that the small run closes a specific named gap. Otherwise keep attacking the gap mathematically. The assembly side has **no PROPOSED or APPROVED MORNING_RUNS entries**. asm_thm_1 was WITHDRAWN.
+
+## 1. Target
+ν = 1/25. There is a time-periodic Fix(S) solution with Ω* ∈ Ω̄ ± r, so St = Ω*/π (D = 2, U = 1; St_scale = 2, w_Ω = 1; ACCEPTED).
+
+## 2. Dependency tree with leaf status
+Status key: PROVED = pure math, refereed. INDIC = floating-point numbers, or the wrong operator or Re. MISSING = nothing yet.
+```
+THEOREM
+├─ T2 regularity (bootstrap/citation)                         MISSING (write-up only)
+├─ T3 decay u→e1                                              PROVED given x∈X
+├─ T4 Fix(S) reduction, phase/D rows equivariant              PROVED (asm_r7_parity ACCEPTED)
+├─ T5 non-triviality r < ||v̄1||_X                             MISSING (trivial once r known; r~2e-5 vs 0.185 INDIC)
+└─ N  NK inequality
+   ├─ N0 radii-polynomial theorem; F exactly quadratic ⇒ r*=∞ PROVED (§8.1); harness asm_nk_check3 ACCEPTED_WITH_CAVEATS
+   │     (fix still owed: reject negative/MISSING inputs, Z2=0 case)
+   ├─ Norms X/Y: R-b (graph norm, weighted Wiener algebra, Ŵ, V=(1+r)^{1/4})  PROVED design (asm_norm_rb, norm-h3-fix, ynorm, wnorm)
+   ├─ N1 spectral orbit x̄ at Re=50                            MISSING (forward: spec_; FD orbit is not admissible, §11.4)
+   ├─ N2 ||F(x̄)||_Y                                           MISSING. N2b/N2c PROVED form. The k=0 row is in flux form (asm_n57_*).
+   │     orbit-resid-audit / flux-residual: forward ACCEPTED_WITH_CAVEATS, no certified number
+   ├─ N3 Ω̄                                                    MISSING (INDIC Ω≈0.451, St≈0.1435)
+   ├─ N4 Lip(DF)=max(1+l1+m1, 1+θ_H L_q, l2+m2)+L_ext+L_mix     PROVED form; L_q≤1.527 PROVED;
+   │     L_ext = 24.6 (R=200) / 97 (R=50)  [asm-k0n-farsum, quadrature not interval]; l1,m1,l2,m2,L_mix MISSING
+   │     (asm-lip-omega-ball, asm-lip-dtn-reweight ACCEPTED_WITH_CAVEATS)
+   └─ N5 ||A||, Z0 (bordered inverse)
+      ├─ N5.0 bordering / injectivity / Fredholm              PROVED w/ caveats (asm-injectivity, asm-fredholm-h1, asm_r7_gauge_rows)
+      ├─ N5.1 coupled finite-block certificate                MISSING. Forward coupled-cert REJECTED (comparison-matrix blow-up predicted)
+      ├─ N5.2 spectral, not FD, operator                      MISSING
+      ├─ N5.3/5.4 time and spatial tails                      PROVED form (asm-tail-joint, schur-d-coupled, tailjoint-L2toP); constants INDIC;
+      │     k0=36 unsupported ⇒ plan k0 ≥ 48; G_h, k_min, c MISSING
+      ├─ N5.5 Schur/band closure                              PROVED form (asm-schur-e, -d); scalar Schur cannot close (G9); numbers INDIC.
+      │     On the adopted R-b path the e-row of 𝒟⁻¹ is still OPEN.
+      ├─ N5.6 exterior, coupled                               PARTIAL
+      │   ├─ k=0 whole-plane kernel: C_Φ·C_tot ≈ 1234, K_I = 54.1  PROVED (asm-k0n-outward, -farsum); no cylinder correction, Ŵ-cap redo OPEN
+      │   ├─ k≥1 DtN (asm-oseendtn)                           algebra only; ε_k mis-specified (E1); k=0 inside P_ee MISSING (E2); L²→sup transfer MISSING
+      │   ├─ η_coup (asm-etacoup, -transfer, -g0lb)           sup-weight Neumann FAILS at k=1 (η_coup ≥ 1 in the frozen model).
+      │   │     Wake coupling must move into the exterior operator L♯ (ū0·∇), which is MISSING.
+      │   └─ Bessel/DtN rows in intervals (N2e)               MISSING (ff_/ccert_)
+      └─ N5.7 k=0 inverse div(W⁻²)⊕ℝ → W                      PROVED form (asm_n57_ci, _vel, k0-norm, kzero-replan); old W³→W form BROKEN
+```
+
+## 3. The NK inequality with every input filled
+Closing condition: (1−Z0)² > 2·‖A‖²·Lip·‖F‖_Y (harness form, Z2 = ‖A‖·Lip). Radius r0 = Y/(1−Z0) to first order. St ∈ (Ω̄ ± r0)/π.
+
+| input | rigorous value | indicative value | source |
+|---|---|---|---|
+| ‖F(x̄)‖_Y | MISSING | ~1e-10 expected (unmeasured). FD orbit 3e-2 is inadmissible. | N2 |
+| ‖A‖ | MISSING. Lower bound ‖A‖ ≥ (1−Z0)/\|λ_amp\| is PROVED. | 50–150 (additive), up to ~5000 (multiplicative) | N5, §11 |
+| Lip(DF) | PROVED form. L_q ≤ 1.527; L_ext ≈ 24.6 at R=200 (quadrature). | ~25–100 (L_ext dominates) | N4 |
+| Z0 | MISSING (must be < 1) | 0–0.5 assumed; η_coup terms currently ≥ 1 ⇒ current decomposition FAILS | I1 |
+| Ω̄ | MISSING | 0.451 (St 0.1435) | N1/N3 |
+| necessary cap | ‖F‖ < λ_amp²/4 ≈ 1e-4 – 4e-4 (PROVED given λ_amp; λ_amp is ESTIMATED) | | §11.2 |
+| working target | ‖F‖_Y ≤ 1e-9 (with Lip ~ 25–100 now, take ≤ 1e-10 to be safe) | | §11.3 |
+
+Every numeric field in asm_nk_inputs_real.json still reads MISSING. The inequality **cannot be evaluated** tonight. No rigorous number exists for any of the four core inputs.
+
+## 4. Binding input
+**Z0, through ‖A‖ on the exterior/wake coupling (N5.6 + N5.1).**
+- The whole-plane sup-weight Neumann step gives η_coup ≥ 1 at k=1. As decomposed, Z0 < 1 is therefore not achievable.
+- The coupled finite-block certificate was REJECTED on the forward side.
+- ‖F‖ is not binding in principle, since a spectral residual of 1e-10 would clear every scenario. It is binding in practice only because N1/N2 do not exist yet.
+
+## 5. Remaining items, assembly side (math, no compute)
+1. Exterior operator L♯ including ū0·∇ (Oseen-with-mean-flow DtN). Needs a k-dependent, resolvent-based ε_k (fixing oseendtn E1), the k=0 block and its P_ee coupling (E2), and the L²→sup transfer lemma.
+2. η_coup transfer: the adjoint double-layer kernel with its upstream exponential (etacoup-tr E3), and the τ_D/τ_N trace constants.
+3. k=0 exterior: cylinder correction to the whole-plane kernel; Ŵ-cap redo; W²|∇ω| and W|∇ψ| outputs; interval bound for the far-sum integral.
+4. Schur on the R-b path: e-row of 𝒟⁻¹, a_e, g_B^e; bounds on G_h, k_min and c; k0 ≥ 48.
+5. Lip constants l1, m1, l2, m2, L_mix, computed with w_Ω = 1 in the Ω-column.
+6. Harness: input sign/range checks, clean MISSING rejection, Z2 = 0 case.
+7. T2 regularity write-up; T5 check once r is known.
+8. Amplitude-mode handling: the certified ‖A‖ must resolve 1/|λ_amp|; ‖P_amp‖ is unknown.
+
+Waiting on the forward team: N1 spectral orbit, N2 certified residual, N5.1/N5.2 coupled spectral certificate (a replacement for the rejected comparison-matrix approach), and N2e interval Bessel rows.
+
+Verdict: the logical skeleton is complete and refereed, with the norms fixed and F exactly quadratic. **No NK input is rigorous yet.** The binding obstruction is Z0 < 1 on the wake/exterior coupling.

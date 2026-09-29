@@ -1,0 +1,48 @@
+k=300 grid 40x19 h-fac 2.0 SMAX 4.0 Ns=1928  table 0s
+  rho O/S on [RT/2,RT] = [1.00536 1.00562 1.00597]   max |O/S - 1| over table = 1.0628
+  S beta=  0.0  E_H=4690.5  delta*=0.00392   (20s)
+  O beta=  0.0  E_H=4814.7  delta*=0.0048   (40s)
+  O beta= 45.0  E_H=4811.2  delta*=0.00469   (58s)
+  O beta= 90.0  E_H=4807.7  delta*=0.00447   (74s)
+  O beta=135.0  E_H=4807.2  delta*=0.00432   (90s)
+  O beta=180.0  E_H=4809.6  delta*=0.00429   (106s)
+  O beta=225.0  E_H=4806.9  delta*=0.00432   (125s)
+  O beta=270.0  E_H=4807.3  delta*=0.00447   (145s)
+  O beta=315.0  E_H=4810.9  delta*=0.00469   (166s)
+RESULT k=300: E_H^O(half-plane, worst beta) = 4814.7   E_H^S(same grid) = 4690.5   O/S = 1.0265
+k=300 grid 70x37 h-fac 2.0 SMAX 4.0 Ns=1928  table 118s
+  rho O/S on [RT/2,RT] = [1.00552 1.00596 1.00655]   max |O/S - 1| over table = 1.0722
+  S beta=  0.0  E_H=4701.4  delta*=0.00397   (149s)
+  O beta=  0.0  E_H=4811.5  delta*=0.00482   (183s)
+  O beta= 45.0  E_H=4808.8  delta*=0.0047   (213s)
+  O beta= 90.0  E_H=4805.6  delta*=0.00448   (245s)
+  O beta=135.0  E_H=4805.0  delta*=0.00433   (279s)
+  O beta=180.0  E_H=4806.3  delta*=0.00428   (312s)
+  O beta=225.0  E_H=4804.7  delta*=0.00432   (342s)
+  O beta=270.0  E_H=4805.2  delta*=0.00448   (373s)
+  O beta=315.0  E_H=4808.6  delta*=0.00469   (406s)
+RESULT k=300: E_H^O(half-plane, worst beta) = 4811.5   E_H^S(same grid) = 4701.4   O/S = 1.0234
+<string>:63: RuntimeWarning: invalid value encountered in divide
+k=300 grid 40x19 h-fac 1.0 SMAX 4.0 Ns=2954  table 65s
+  rho O/S on [RT/2,RT] = [1.00505 1.00532 1.00567]   max |O/S - 1| over table = 1.0631
+  S beta=  0.0  E_H=4690.5  delta*=0.00392   (92s)
+  O beta=  0.0  E_H=4814.6  delta*=0.0048   (117s)
+  O beta= 90.0  E_H=4807.7  delta*=0.00447   (144s)
+  O beta=180.0  E_H=4809.5  delta*=0.00429   (174s)
+  O beta=270.0  E_H=4807.3  delta*=0.00447   (204s)
+RESULT k=300: E_H^O(half-plane, worst beta) = 4814.6   E_H^S(same grid) = 4690.5   O/S = 1.0265
+k=300 grid 40x19 h-fac 2.0 SMAX 6.0 Ns=2448  table 61s
+  rho O/S on [RT/2,RT] = [1.00534 1.00562 1.00598]   max |O/S - 1| over table = 1.0628
+  S beta=  0.0  E_H=4690.5  delta*=0.00392   (97s)
+  O beta=  0.0  E_H=4814.7  delta*=0.0048   (130s)
+  O beta= 90.0  E_H=4807.7  delta*=0.00447   (164s)
+  O beta=180.0  E_H=4809.6  delta*=0.00429   (206s)
+  O beta=270.0  E_H=4807.3  delta*=0.00447   (249s)
+RESULT k=300: E_H^O(half-plane, worst beta) = 4814.7   E_H^S(same grid) = 4690.5   O/S = 1.0265
+k=1000 grid 40x19 h-fac 2.0 SMAX 4.0 Ns=4324  table 121s
+  rho O/S on [RT/2,RT] = [0.97569 0.97634 0.97699]   max |O/S - 1| over table = 0.4017
+  S beta=  0.0  E_H=13224.0  delta*=0.00224   (161s)
+  O beta=  0.0  E_H=13393.1  delta*=0.00224   (198s)
+  O beta= 45.0  E_H=13389.1  delta*=0.00224   (233s)
+  O beta= 90.0  E_H=13386.7  delta*=0.00224   (264s)
+  O beta=135.0  E_H=13386.4  delta*=0.00224   (298s)

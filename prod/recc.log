@@ -1,0 +1,23 @@
+=== Re_c CONVERGENCE  (amap = 0.75) ===
+SWEEP A -- DOMAIN with h = ln(R_n)/Nr HELD FIXED (Nt = 24):
+   R_n=  8.0 Nr= 32 h=0.0650      Re_c =   26.8338   Om_c = 0.455095   St = 0.14486   |s| = 2.3e-11
+   R_n= 16.0 Nr= 43 h=0.0645      Re_c =   41.5754   Om_c = 0.569908   St = 0.18141   |s| = 1.0e-06
+   R_n= 32.0 Nr= 53 h=0.0654      Re_c =   34.4758   Om_c = 0.503947   St = 0.16041   |s| = 1.4e-11
+   R_n= 64.0 Nr= 64 h=0.0650      NO BRACKET  s(27.5)=-0.08372 s(95.5)=-0.20801
+
+SWEEP B -- RESOLUTION at R_n = 32 (sweep-A point was Nr=53, Nt=24):
+   Nr= 40 Nt= 24                  Re_c =   59.4656   Om_c = 0.000000   St = 0.00000   |s| = 4.6e-02
+   Nr= 53 Nt= 20                  Re_c =   25.9347   Om_c = 0.465921   St = 0.14831   |s| = 7.9e-11
+   Nr= 53 Nt= 32                  NO BRACKET  s(27.5)=-0.12020 s(95.5)=-0.03813
+   Nr= 66 Nt= 24                  Re_c =   23.0996   Om_c = 0.385299   St = 0.12264   |s| = 6.7e-07
+
+=== VERDICT ===
+   DOMAIN : R_n=8 -> 26.834 | R_n=16 -> 41.575 | R_n=32 -> 34.476
+   increments +14.7415 then -7.0996 -> ratio 0.482  (|ratio| < 1 = converging)
+   geometric extrapolation to R_n -> infinity:  Re_c ~ 36.784
+   RESOL  : 40x24 -> 59.466 | 53x20 -> 25.935 | 66x24 -> 23.100
+   spread: resolution 36.3660   domain 14.7415
+   *** RESOLUTION SPREAD IS COMPARABLE TO DOMAIN SPREAD -- the domain numbers are
+       resolution artefacts and NOTHING is converged. ***
+
+   Re_c seen: 23.100 .. 59.466   (literature ~46-47; prize window starts at 50)

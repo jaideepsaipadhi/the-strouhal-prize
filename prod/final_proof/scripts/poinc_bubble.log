@@ -1,0 +1,113 @@
+w=1   p=  8  sup<=3.013475e-02  C_P=p*sqrt(sup)=1.38875  cert=True
+w=1   p= 12  sup<=9.057208e-03  C_P=p*sqrt(sup)=1.14203  cert=True
+w=1   p= 16  sup<=4.429102e-03  C_P=p*sqrt(sup)=1.06482  cert=True
+w=1   p= 24  sup<=1.767497e-03  C_P=p*sqrt(sup)=1.00900  cert=True
+w=1   p= 32  sup<=9.548055e-04  C_P=p*sqrt(sup)=0.98880  cert=True
+w=1   p= 48  sup<=4.123202e-04  C_P=p*sqrt(sup)=0.97467  cert=True
+w=1   p= 64  sup<=2.300073e-04  C_P=p*sqrt(sup)=0.97062  cert=True
+[  1.0,  1.5] rho=5.000 p=  8 sup<=3.019941e-02  C_P=1.39024  Lambda_r=23.0176  cert=True
+[  1.0,  1.5] rho=5.000 p= 12 sup<=9.069709e-03  C_P=1.14282  Lambda_r=42.0014  cert=True
+[  1.0,  1.5] rho=5.000 p= 16 sup<=4.433682e-03  C_P=1.06537  Lambda_r=60.0728  cert=True
+[  1.0,  1.5] rho=5.000 p= 24 sup<=1.768733e-03  C_P=1.00935  Lambda_r=95.1106  cert=True
+[  1.0,  1.5] rho=5.000 p= 32 sup<=9.553137e-04  C_P=0.98906  Lambda_r=129.4157  cert=True
+[  1.0,  1.5] rho=5.000 p= 48 sup<=4.124700e-04  C_P=0.97485  Lambda_r=196.9535  cert=True
+[  1.0,  1.5] rho=5.000 p= 64 sup<=2.300710e-04  C_P=0.97076  Lambda_r=263.7115  cert=True
+[  1.5,  2.5] rho=4.000 p=  8 sup<=3.023684e-02  C_P=1.39110  Lambda_r=11.5017  cert=True
+[  1.5,  2.5] rho=4.000 p= 12 sup<=9.076931e-03  C_P=1.14328  Lambda_r=20.9923  cert=True
+[  1.5,  2.5] rho=4.000 p= 16 sup<=4.436324e-03  C_P=1.06569  Lambda_r=30.0274  cert=True
+[  1.5,  2.5] rho=4.000 p= 24 sup<=1.769444e-03  C_P=1.00955  Lambda_r=47.5457  cert=True
+[  1.5,  2.5] rho=4.000 p= 32 sup<=9.556062e-04  C_P=0.98921  Lambda_r=64.6979  cert=True
+[  1.5,  2.5] rho=4.000 p= 48 sup<=4.125561e-04  C_P=0.97495  Lambda_r=98.4665  cert=True
+[  1.5,  2.5] rho=4.000 p= 64 sup<=2.301076e-04  C_P=0.97084  Lambda_r=131.8453  cert=True
+[  2.5,  4.0] rho=4.333 p=  8 sup<=3.022137e-02  C_P=1.39074  Lambda_r=7.6698  cert=True
+[  2.5,  4.0] rho=4.333 p= 12 sup<=9.073946e-03  C_P=1.14309  Lambda_r=13.9972  cert=True
+[  2.5,  4.0] rho=4.333 p= 16 sup<=4.435233e-03  C_P=1.06556  Lambda_r=20.0208  cert=True
+[  2.5,  4.0] rho=4.333 p= 24 sup<=1.769150e-03  C_P=1.00947  Lambda_r=31.6998  cert=True
+[  2.5,  4.0] rho=4.333 p= 32 sup<=9.554854e-04  C_P=0.98915  Lambda_r=43.1347  cert=True
+[  2.5,  4.0] rho=4.333 p= 48 sup<=4.125206e-04  C_P=0.97491  Lambda_r=65.6472  cert=True
+[  2.5,  4.0] rho=4.333 p= 64 sup<=2.300925e-04  C_P=0.97080  Lambda_r=87.8997  cert=True
+[  4.0, 12.0] rho=2.000 p=  8 sup<=3.058373e-02  C_P=1.39906  Lambda_r=1.4295  cert=True
+[  4.0, 12.0] rho=2.000 p= 12 sup<=9.143350e-03  C_P=1.14745  Lambda_r=2.6145  cert=True
+[  4.0, 12.0] rho=2.000 p= 16 sup<=4.460516e-03  C_P=1.06859  Lambda_r=3.7432  cert=True
+[  4.0, 12.0] rho=2.000 p= 24 sup<=1.775923e-03  C_P=1.01140  Lambda_r=5.9324  cert=True
+[  4.0, 12.0] rho=2.000 p= 32 sup<=9.582584e-04  C_P=0.99058  Lambda_r=8.0760  cert=True
+[  4.0, 12.0] rho=2.000 p= 48 sup<=4.133334e-04  C_P=0.97587  Lambda_r=12.2967  cert=True
+[  4.0, 12.0] rho=2.000 p= 64 sup<=2.304372e-04  C_P=0.97153  Lambda_r=16.4689  cert=True
+[ 12.0, 20.0] rho=4.000 p=  8 sup<=3.023684e-02  C_P=1.39110  Lambda_r=1.4377  cert=True
+[ 12.0, 20.0] rho=4.000 p= 12 sup<=9.076931e-03  C_P=1.14328  Lambda_r=2.6240  cert=True
+[ 12.0, 20.0] rho=4.000 p= 16 sup<=4.436324e-03  C_P=1.06569  Lambda_r=3.7534  cert=True
+[ 12.0, 20.0] rho=4.000 p= 24 sup<=1.769444e-03  C_P=1.00955  Lambda_r=5.9432  cert=True
+[ 12.0, 20.0] rho=4.000 p= 32 sup<=9.556062e-04  C_P=0.98921  Lambda_r=8.0872  cert=True
+[ 12.0, 20.0] rho=4.000 p= 48 sup<=4.125561e-04  C_P=0.97495  Lambda_r=12.3083  cert=True
+[ 12.0, 20.0] rho=4.000 p= 64 sup<=2.301076e-04  C_P=0.97084  Lambda_r=16.4807  cert=True
+[ 20.0, 28.0] rho=6.000 p=  8 sup<=3.017941e-02  C_P=1.38978  Lambda_r=1.4391  cert=True
+[ 20.0, 28.0] rho=6.000 p= 12 sup<=9.065844e-03  C_P=1.14258  Lambda_r=2.6256  cert=True
+[ 20.0, 28.0] rho=6.000 p= 16 sup<=4.432267e-03  C_P=1.06520  Lambda_r=3.7551  cert=True
+[ 20.0, 28.0] rho=6.000 p= 24 sup<=1.768351e-03  C_P=1.00924  Lambda_r=5.9451  cert=True
+[ 20.0, 28.0] rho=6.000 p= 32 sup<=9.551569e-04  C_P=0.98898  Lambda_r=8.0891  cert=True
+[ 20.0, 28.0] rho=6.000 p= 48 sup<=4.124238e-04  C_P=0.97479  Lambda_r=12.3103  cert=True
+[ 20.0, 28.0] rho=6.000 p= 64 sup<=2.300514e-04  C_P=0.97072  Lambda_r=16.4827  cert=True
+[ 28.0, 36.0] rho=8.000 p=  8 sup<=3.015973e-02  C_P=1.38932  Lambda_r=1.4395  cert=True
+[ 28.0, 36.0] rho=8.000 p= 12 sup<=9.062041e-03  C_P=1.14234  Lambda_r=2.6262  cert=True
+[ 28.0, 36.0] rho=8.000 p= 16 sup<=4.430873e-03  C_P=1.06504  Lambda_r=3.7557  cert=True
+[ 28.0, 36.0] rho=8.000 p= 24 sup<=1.767975e-03  C_P=1.00914  Lambda_r=5.9457  cert=True
+[ 28.0, 36.0] rho=8.000 p= 32 sup<=9.550023e-04  C_P=0.98890  Lambda_r=8.0898  cert=True
+[ 28.0, 36.0] rho=8.000 p= 48 sup<=4.123782e-04  C_P=0.97474  Lambda_r=12.3110  cert=True
+[ 28.0, 36.0] rho=8.000 p= 64 sup<=2.300320e-04  C_P=0.97068  Lambda_r=16.4834  cert=True
+[ 36.0, 44.0] rho=10.000 p=  8 sup<=3.015070e-02  C_P=1.38912  Lambda_r=1.4398  cert=True
+[ 36.0, 44.0] rho=10.000 p= 12 sup<=9.060294e-03  C_P=1.14223  Lambda_r=2.6264  cert=True
+[ 36.0, 44.0] rho=10.000 p= 16 sup<=4.430233e-03  C_P=1.06496  Lambda_r=3.7560  cert=True
+[ 36.0, 44.0] rho=10.000 p= 24 sup<=1.767802e-03  C_P=1.00909  Lambda_r=5.9460  cert=True
+[ 36.0, 44.0] rho=10.000 p= 32 sup<=9.549312e-04  C_P=0.98886  Lambda_r=8.0901  cert=True
+[ 36.0, 44.0] rho=10.000 p= 48 sup<=4.123573e-04  C_P=0.97472  Lambda_r=12.3113  cert=True
+[ 36.0, 44.0] rho=10.000 p= 64 sup<=2.300231e-04  C_P=0.97066  Lambda_r=16.4837  cert=True
+[ 44.0, 52.0] rho=12.000 p=  8 sup<=3.014581e-02  C_P=1.38900  Lambda_r=1.4399  cert=True
+[ 44.0, 52.0] rho=12.000 p= 12 sup<=9.059348e-03  C_P=1.14217  Lambda_r=2.6266  cert=True
+[ 44.0, 52.0] rho=12.000 p= 16 sup<=4.429886e-03  C_P=1.06492  Lambda_r=3.7562  cert=True
+[ 44.0, 52.0] rho=12.000 p= 24 sup<=1.767709e-03  C_P=1.00906  Lambda_r=5.9461  cert=True
+[ 44.0, 52.0] rho=12.000 p= 32 sup<=9.548927e-04  C_P=0.98884  Lambda_r=8.0903  cert=True
+[ 44.0, 52.0] rho=12.000 p= 48 sup<=4.123459e-04  C_P=0.97470  Lambda_r=12.3114  cert=True
+[ 44.0, 52.0] rho=12.000 p= 64 sup<=2.300182e-04  C_P=0.97065  Lambda_r=16.4839  cert=True
+[ 52.0, 60.0] rho=14.000 p=  8 sup<=3.014287e-02  C_P=1.38894  Lambda_r=1.4400  cert=True
+[ 52.0, 60.0] rho=14.000 p= 12 sup<=9.058779e-03  C_P=1.14213  Lambda_r=2.6267  cert=True
+[ 52.0, 60.0] rho=14.000 p= 16 sup<=4.429678e-03  C_P=1.06489  Lambda_r=3.7562  cert=True
+[ 52.0, 60.0] rho=14.000 p= 24 sup<=1.767652e-03  C_P=1.00904  Lambda_r=5.9462  cert=True
+[ 52.0, 60.0] rho=14.000 p= 32 sup<=9.548695e-04  C_P=0.98883  Lambda_r=8.0904  cert=True
+[ 52.0, 60.0] rho=14.000 p= 48 sup<=4.123391e-04  C_P=0.97469  Lambda_r=12.3116  cert=True
+[ 52.0, 60.0] rho=14.000 p= 64 sup<=2.300153e-04  C_P=0.97064  Lambda_r=16.4840  cert=True
+[ 60.0, 68.0] rho=16.000 p=  8 sup<=3.014097e-02  C_P=1.38889  Lambda_r=1.4400  cert=True
+[ 60.0, 68.0] rho=16.000 p= 12 sup<=9.058411e-03  C_P=1.14211  Lambda_r=2.6267  cert=True
+[ 60.0, 68.0] rho=16.000 p= 16 sup<=4.429542e-03  C_P=1.06488  Lambda_r=3.7563  cert=True
+[ 60.0, 68.0] rho=16.000 p= 24 sup<=1.767616e-03  C_P=1.00903  Lambda_r=5.9463  cert=True
+[ 60.0, 68.0] rho=16.000 p= 32 sup<=9.548545e-04  C_P=0.98882  Lambda_r=8.0904  cert=True
+[ 60.0, 68.0] rho=16.000 p= 48 sup<=4.123347e-04  C_P=0.97469  Lambda_r=12.3116  cert=True
+[ 60.0, 68.0] rho=16.000 p= 64 sup<=2.300134e-04  C_P=0.97064  Lambda_r=16.4840  cert=True
+[ 68.0, 76.0] rho=18.000 p=  8 sup<=3.013966e-02  C_P=1.38886  Lambda_r=1.4400  cert=True
+[ 68.0, 76.0] rho=18.000 p= 12 sup<=9.058158e-03  C_P=1.14209  Lambda_r=2.6268  cert=True
+[ 68.0, 76.0] rho=18.000 p= 16 sup<=4.429450e-03  C_P=1.06487  Lambda_r=3.7563  cert=True
+[ 68.0, 76.0] rho=18.000 p= 24 sup<=1.767591e-03  C_P=1.00903  Lambda_r=5.9463  cert=True
+[ 68.0, 76.0] rho=18.000 p= 32 sup<=9.548442e-04  C_P=0.98882  Lambda_r=8.0905  cert=True
+[ 68.0, 76.0] rho=18.000 p= 48 sup<=4.123316e-04  C_P=0.97469  Lambda_r=12.3117  cert=True
+[ 68.0, 76.0] rho=18.000 p= 64 sup<=2.300121e-04  C_P=0.97063  Lambda_r=16.4841  cert=True
+[ 76.0, 84.0] rho=20.000 p=  8 sup<=3.013873e-02  C_P=1.38884  Lambda_r=1.4400  cert=True
+[ 76.0, 84.0] rho=20.000 p= 12 sup<=9.057977e-03  C_P=1.14208  Lambda_r=2.6268  cert=True
+[ 76.0, 84.0] rho=20.000 p= 16 sup<=4.429384e-03  C_P=1.06486  Lambda_r=3.7564  cert=True
+[ 76.0, 84.0] rho=20.000 p= 24 sup<=1.767573e-03  C_P=1.00902  Lambda_r=5.9464  cert=True
+[ 76.0, 84.0] rho=20.000 p= 32 sup<=9.548369e-04  C_P=0.98881  Lambda_r=8.0905  cert=True
+[ 76.0, 84.0] rho=20.000 p= 48 sup<=4.123295e-04  C_P=0.97468  Lambda_r=12.3117  cert=True
+[ 76.0, 84.0] rho=20.000 p= 64 sup<=2.300112e-04  C_P=0.97063  Lambda_r=16.4841  cert=True
+[ 84.0, 92.0] rho=22.000 p=  8 sup<=3.013804e-02  C_P=1.38882  Lambda_r=1.4401  cert=True
+[ 84.0, 92.0] rho=22.000 p= 12 sup<=9.057844e-03  C_P=1.14207  Lambda_r=2.6268  cert=True
+[ 84.0, 92.0] rho=22.000 p= 16 sup<=4.429335e-03  C_P=1.06485  Lambda_r=3.7564  cert=True
+[ 84.0, 92.0] rho=22.000 p= 24 sup<=1.767560e-03  C_P=1.00902  Lambda_r=5.9464  cert=True
+[ 84.0, 92.0] rho=22.000 p= 32 sup<=9.548314e-04  C_P=0.98881  Lambda_r=8.0905  cert=True
+[ 84.0, 92.0] rho=22.000 p= 48 sup<=4.123278e-04  C_P=0.97468  Lambda_r=12.3117  cert=True
+[ 84.0, 92.0] rho=22.000 p= 64 sup<=2.300105e-04  C_P=0.97063  Lambda_r=16.4841  cert=True
+[ 92.0,100.0] rho=24.000 p=  8 sup<=3.013751e-02  C_P=1.38881  Lambda_r=1.4401  cert=True
+[ 92.0,100.0] rho=24.000 p= 12 sup<=9.057742e-03  C_P=1.14207  Lambda_r=2.6268  cert=True
+[ 92.0,100.0] rho=24.000 p= 16 sup<=4.429297e-03  C_P=1.06485  Lambda_r=3.7564  cert=True
+[ 92.0,100.0] rho=24.000 p= 24 sup<=1.767550e-03  C_P=1.00901  Lambda_r=5.9464  cert=True
+[ 92.0,100.0] rho=24.000 p= 32 sup<=9.548273e-04  C_P=0.98881  Lambda_r=8.0905  cert=True
+[ 92.0,100.0] rho=24.000 p= 48 sup<=4.123266e-04  C_P=0.97468  Lambda_r=12.3117  cert=True
+[ 92.0,100.0] rho=24.000 p= 64 sup<=2.300100e-04  C_P=0.97063  Lambda_r=16.4842  cert=True
+all certified: True  time 159.4s

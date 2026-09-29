@@ -1,0 +1,97 @@
+78 a4b_ttail.py -- unified time-tail entries (A-pairing, Schur on T(+)E-hat, Lambda_P = 6.025). FLOAT, INDICATIVE.
+
+[1] pressure: c_Delta(V) = 5.2568 (72), c_Delta(D(A)) = 5.6926; Agmon factor sqrt: 2.2928 -> 2.3859; outflow-trace constant C_B = 1 + sup tau_loc = 1.7071
+
+[2] K_E: 72 form (E in V) vs E-hat (psi'' free; outflow term Uout[C_B x y + 0.170 y^2 + 0.0122 y z], Uout = 1.25)
+   G12 mid     P=(12.0, 12.0, 1.75, 0.25, 2.0): sigma V/DA = 10.7/11.6;  K_E(q<=1/2): 72 296 -> E-hat 296
+   G11.22 mid  P=(11.22, 11.22, 1.75, 0.25, 2.0): sigma V/DA = 10.5/11.4;  K_E(q<=1/2): 72 285 -> E-hat 285
+   G10 wallGs  P=(10.0, 5.0, 1.75, 0.25, 2.0): sigma V/DA = 10.3/11.2;  K_E(q<=1/2): 72 206 -> E-hat 206
+   G12 pess    P=(12.0, 12.0, 2.1, 0.5, 6.0): sigma V/DA = 12.4/13.4;  K_E(q<=1/2): 72 349 -> E-hat 349
+   main row at K = 290, min q over (s0, s2) for fixed lam (the level-2 weight lam sets c_inf ~ lam^-1/4, a2 = (lam nu)^-1/2):
+      lam = 1e-03: 72 form q = 0.626;  E-hat q = 1.074
+      lam = 3e-04: 72 form q = 0.562;  E-hat q = 0.870
+      lam = 1e-04: 72 form q = 0.528;  E-hat q = 0.647
+      lam = 1e-05: 72 form q = 0.511;  E-hat q = 0.524
+
+[4] Lambda_R(k) <= W(-101,0) ||E_k||_{L2(R^2)} (Plancherel; IND: |x| > 101 tail not bounded) and Lambda_S(k) (flat estimate; IND)
+   k=    1: ||E_k||_L2 = 4.362 (asympt (8 nu k Om)^-1/2 = 3.11) -> Lambda_R(k) <= 627.7;  Lambda_S(k) ~ 1183
+   k=   10: ||E_k||_L2 = 1.281 (asympt (8 nu k Om)^-1/2 = 0.9835) -> Lambda_R(k) <= 184.3;  Lambda_S(k) ~ 954.9
+   k=   50: ||E_k||_L2 = 0.4888 (asympt (8 nu k Om)^-1/2 = 0.4398) -> Lambda_R(k) <= 70.34;  Lambda_S(k) ~ 591.3
+   k=  100: ||E_k||_L2 = 0.3294 (asympt (8 nu k Om)^-1/2 = 0.311) -> Lambda_R(k) <= 47.4;  Lambda_S(k) ~ 473.5
+   k=  200: ||E_k||_L2 = 0.2266 (asympt (8 nu k Om)^-1/2 = 0.2199) -> Lambda_R(k) <= 32.6;  Lambda_S(k) ~ 383.6
+   k=  265: ||E_k||_L2 = 0.1954 (asympt (8 nu k Om)^-1/2 = 0.1911) -> Lambda_R(k) <= 28.12;  Lambda_S(k) ~ 353.4
+   k=  290: ||E_k||_L2 = 0.1865 (asympt (8 nu k Om)^-1/2 = 0.1826) -> Lambda_R(k) <= 26.83;  Lambda_S(k) ~ 344.3
+   k=  400: ||E_k||_L2 = 0.1579 (asympt (8 nu k Om)^-1/2 = 0.1555) -> Lambda_R(k) <= 22.72;  Lambda_S(k) ~ 314.2
+   k= 1000: ||E_k||_L2 = 0.09895 (asympt (8 nu k Om)^-1/2 = 0.09835) -> Lambda_R(k) <= 14.24;  Lambda_S(k) ~ 244.2
+   max_k<K Lambda_R(k) k = 7781 at k = 290 (k=0 kernel: 8.482e+04);  C_TA^R (Lambda=6.025, screened) = 97.64 (66 k=0 only: 83)
+
+[3] unified entries, glue design (min Gam_E (E_x + 10 lip-proxy), lam in [1e-5, 1e-1], q <= 0.9)
+  K=290 G12 mid    : q=0.744 (lam,s0,s2)=(0.000105,0.856,0.789) Gam_E=0.583 a0=0.098 a1=5.7 a2=556 c_inf=14.1
+      E-hat responses per ||wf||: x_A=103 y=0.775 z=0.0194 | ell_tg: g-norm 0.0476, Y-side 0.00683 | ell_gcX=2.02
+      Lemma 78-T top bands Y_0..Y_3 = 4.71, 5.11, 5.6, 6.24 (single pairing 6.98; crude g_T/Lam = 14.3); m_gt=24.3
+      kappa_gct heur 25.9 / np 348; s_gc heur 0.00926 / np 11; m^_gt=50.2 lY=0.0103 => rho^=0.519 d=2.08  (69-style loop 1.5)
+      Gam^_E=0.588 | Z0 per eps: A_c=2111 A_t=182.6 A_g=63.86   (75: A_c = 1 + kct g beta = 173, A_t = g beta = 86)
+      blocks: SS_add=2.07e+03, ST=2.04e+03, SG=37.1, TS=181, TT=179, TG=1.85, GS=62.6, GT=61.4, GG=1.22
+      e<-g: E_x = 254.4 (rho_R=7.07, trace=6.11; Lambda_R(K)=26.8, Lambda_S=344)
+      Lip: T_gg=9.41, T_gc=1.22, T_gt=6.17, T_Om_t=16, E_cc=763, E_gc=41.7, E_gg=506, E_gt=164, E_tt=18, E_ct=23, S_Jt=37.3, S_Om_t=429, S_tt=336, S_gg=2.75e+03, S_gc=358, S_gt=1.81e+03, S_Om_g=89.5, Xi_Om=40, z2x_g=191, z2x_t=1.17e+03, z2x_S=7.55e+03
+  K=290 G11.22 mid : q=0.740 (lam,s0,s2)=(0.000108,0.85,0.786) Gam_E=0.575 a0=0.0983 a1=5.7 a2=548 c_inf=14
+      E-hat responses per ||wf||: x_A=101 y=0.761 z=0.019 | ell_tg: g-norm 0.0476, Y-side 0.00671 | ell_gcX=2.02
+      Lemma 78-T top bands Y_0..Y_3 = 4.63, 5.01, 5.49, 6.11 (single pairing 6.87; crude g_T/Lam = 14.3); m_gt=23.9
+      kappa_gct heur 24.6 / np 348; s_gc heur 0.00909 / np 10.7; m^_gt=48.4 lY=0.0102 => rho^=0.491 d=1.97  (69-style loop 1.46)
+      Gam^_E=0.58 | Z0 per eps: A_c=1923 A_t=172.5 A_g=57.51   (75: A_c = 1 + kct g beta = 173, A_t = g beta = 86)
+      blocks: SS_add=1.89e+03, ST=1.85e+03, SG=34.7, TS=171, TT=169, TG=1.72, GS=56.3, GT=55.2, GG=1.14
+      e<-g: E_x = 251.8 (rho_R=6.99, trace=6.07; Lambda_R(K)=26.8, Lambda_S=344)
+      Lip: T_gg=9.36, T_gc=1.22, T_gt=6.15, T_Om_t=16, E_cc=763, E_gc=41.7, E_gg=500, E_gt=163, E_tt=18, E_ct=23, S_Jt=37.3, S_Om_t=429, S_tt=336, S_gg=2.74e+03, S_gc=358, S_gt=1.8e+03, S_Om_g=89.8, Xi_Om=36.9, z2x_g=176, z2x_t=1.08e+03, z2x_S=6.97e+03
+  K=290 G10 wallGs : q=0.719 (lam,s0,s2)=(0.000114,0.815,0.774) Gam_E=0.536 a0=0.1 a1=5.7 a2=533 c_inf=13.9
+      E-hat responses per ||wf||: x_A=93.2 y=0.695 z=0.0176 | ell_tg: g-norm 0.0477, Y-side 0.00614 | ell_gcX=2.02
+      Lemma 78-T top bands Y_0..Y_3 = 4.5, 4.87, 5.32, 5.91 (single pairing 6.71; crude g_T/Lam = 14.3); m_gt=23.2
+      kappa_gct heur 22.5 / np 348; s_gc heur 0.00833 / np 9.93; m^_gt=45.7 lY=0.00929 => rho^=0.424 d=1.74  (69-style loop 1.33)
+      Gam^_E=0.541 | Z0 per eps: A_c=1560 A_t=152.2 A_g=44.81   (75: A_c = 1 + kct g beta = 173, A_t = g beta = 86)
+      blocks: SS_add=1.53e+03, ST=1.5e+03, SG=29.1, TS=151, TT=149, TG=1.39, GS=43.8, GT=42.9, GG=0.939
+      e<-g: E_x = 247.2 (rho_R=6.85, trace=5.99; Lambda_R(K)=26.8, Lambda_S=344)
+      Lip: T_gg=9.33, T_gc=1.23, T_gt=6.14, T_Om_t=16, E_cc=763, E_gc=41.8, E_gg=493, E_gt=163, E_tt=18, E_ct=23, S_Jt=37.3, S_Om_t=429, S_tt=336, S_gg=2.73e+03, S_gc=359, S_gt=1.79e+03, S_Om_g=91.7, Xi_Om=29.9, z2x_g=142, z2x_t=875, z2x_S=5.73e+03
+  K=290 G12 pess   : q=0.776 (lam,s0,s2)=(8.38e-05,0.703,0.696) Gam_E=0.655 a0=0.108 a1=5.7 a2=623 c_inf=15.6
+      E-hat responses per ||wf||: x_A=119 y=0.932 z=0.027 | ell_tg: g-norm 0.103, Y-side 0.0184 | ell_gcX=4.61
+      Lemma 78-T top bands Y_0..Y_3 = 4.94, 5.37, 5.9, 6.59 (single pairing 7.25; crude g_T/Lam = 14.3); m_gt=65.4
+      kappa_gct heur 63 / np 793; s_gc heur 0.0529 / np 76.8; m^_gt=128 lY=0.0292 => rho^=3.75 d=inf  (69-style loop 9.69)
+      Gam^_E=0.691 | Z0 per eps: A_c=inf A_t=inf A_g=inf   (75: A_c = 1 + kct g beta = 173, A_t = g beta = 86)
+      blocks: SS_add=inf, ST=inf, SG=inf, TS=inf, TT=inf, TG=inf, GS=inf, GT=inf, GG=inf
+      e<-g: E_x = 282.1 (rho_R=7.96, trace=6.47; Lambda_R(K)=26.8, Lambda_S=344)
+      Lip: T_gg=10.5, T_gc=1.23, T_gt=6.7, T_Om_t=16, E_cc=763, E_gc=42, E_gg=623, E_gt=176, E_tt=18, E_ct=23, S_Jt=37.3, S_Om_t=429, S_tt=336, S_gg=3.06e+03, S_gc=361, S_gt=1.96e+03, S_Om_g=98.7, Xi_Om=inf, z2x_g=inf, z2x_t=inf, z2x_S=inf
+
+[5] g <- e (lift l0,l1 at |k| >= K_E -> E-hat rows): G_l = sup_m w_K (nu + (K Om + G) c0(m) + C_U c1(m)), m in [0, 1e5]
+   delta=0.018: G_l(290) = 0.844 at m=7943 (c0=5.05e-05, c1=0.00688; nu w_K = 0.524);  G_l(580)/G_l(290) = 1.59
+   delta=0.100: G_l(290) = 5.538 at m=1 (c0=0.00179, c1=0.0316; nu w_K = 0.524);  G_l(580)/G_l(290) = 2.36
+   delta=0.500: G_l(290) = 107.1 at m=1 (c0=0.0447, c1=0.158; nu w_K = 0.524);  G_l(580)/G_l(290) = 2.64
+   delta=0.900: G_l(290) = 339.3 at m=1 (c0=0.145, c1=0.285; nu w_K = 0.524);  G_l(580)/G_l(290) = 2.67
+   => g<-l = theta_g/theta_l * Gam^_E d G_l = 1.03 theta_g/theta_l;  t<-l = theta_T/theta_l * g_T lY d G_l = 1.56;  c<-l = 31.3/theta_l
+
+[7] alpha dependence (main row, K = 290)
+   alpha=0.3: Gam=0.553 c_inf=98.5 rho^=0.508 A_g=18.8 E_x=806 G_l=0.272 T_gg=205 E_gg=2.41e+03 E_cc=214 Xi=37.7; per-harmonic e<-g bounded: False; l1 in k (screened): False
+   alpha=0.5: Gam=0.583 c_inf=14.1 rho^=0.519 A_g=63.9 E_x=254 G_l=0.844 T_gg=9.41 E_gg=506 E_cc=763 Xi=40; per-harmonic e<-g bounded: True; l1 in k (screened): False
+   alpha=0.75: Gam=0.583 c_inf=2.42 rho^=0.534 A_g=278 E_x=61.8 G_l=3.48 T_gg=0.393 E_gg=113 E_cc=3.74e+03 Xi=41.4; per-harmonic e<-g bounded: True; l1 in k (screened): False
+   alpha=1.0: Gam=0.58 c_inf=0.482 rho^=0.548 A_g=1.2e+03 E_x=15.1 G_l=14.4 T_gg=0.0189 E_gg=28 E_cc=1.84e+04 Xi=42.8; per-harmonic e<-g bounded: True; l1 in k (screened): False
+
+[7b] K_E raised (main row): the outflow term lets lam grow, which shrinks a2 and hence e<-g
+   K=330: lam=0.00012 q=0.729 Gam=0.533 a2=521 c_inf=12.9 rho^=0.375 A_g=40.8 A_c=1227 E_x=214.9
+   K=400: lam=0.00015 q=0.714 Gam=0.496 a2=465 c_inf=11.3 rho^=0.242 A_g=27.6 A_c=725.2 E_x=165.3
+   K=500: lam=0.1 q=0.861 Gam=21 a2=18 c_inf=0.552 rho^=0.153 A_g=919 A_c=1115 E_x=5.562
+
+[8] sensitivities (main row, K = 290): rho^, d, A_c, A_t, A_g
+   kappa_PB=0.0: rho^=0.384 d=1.62 s_gc=0.00926 A_c=1308 A_t=142.6 A_g=37.39
+   kappa_PB=0.5: rho^=0.828 d=5.82 s_gc=0.00926 A_c=8693 A_t=510.6 A_g=280.7
+   kappa_PB=1.0: rho^=1.08 d=inf s_gc=0.00926 A_c=inf A_t=inf A_g=inf
+   c_nn=3.0: rho^=1.08 d=inf s_gc=0.0278 A_c=inf A_t=inf A_g=inf
+   c_nn=10.0: rho^=3.2 d=inf s_gc=0.0926 A_c=inf A_t=inf A_g=inf
+   lam_tcB=0.0: rho^=0.346 d=1.53 s_gc=0.00926 A_c=1551 A_t=133.4 A_g=46.96
+   lam_tcB=2.0: rho^=1.04 d=inf s_gc=0.00926 A_c=inf A_t=inf A_g=inf
+   composite=0: rho^=inf d=inf s_gc=11 A_c=inf A_t=inf A_g=inf
+   kappa_QB=4.0: rho^=0.519 d=2.08 s_gc=0.00926 A_c=373.2 A_t=182.6 A_g=63.86
+   kappa_QB=30.0: rho^=0.519 d=2.08 s_gc=0.00926 A_c=418.5 A_t=182.6 A_g=63.86
+   kappa_ct=0.1: rho^=0.519 d=2.08 s_gc=0.00926 A_c=1764 A_t=182.6 A_g=63.86
+   beta=0.1: rho^=0.519 d=2.08 s_gc=0.00926 A_c=279.6 A_t=21.63 A_g=8.611
+   beta=10.0: rho^=0.519 d=2.08 s_gc=0.00926 A_c=2.043e+04 A_t=1792 A_g=616.3
+   Lam_P=4.0: rho^=0.761 d=4.19 s_gc=0.00926 A_c=5833 A_t=368.1 A_g=186.5
+   gT=73.1: rho^=0.443 d=1.8 s_gc=0.00926 A_c=1564 A_t=134 A_g=47.39
+
+wrote a4b_ttail.json (main row, K = 290)

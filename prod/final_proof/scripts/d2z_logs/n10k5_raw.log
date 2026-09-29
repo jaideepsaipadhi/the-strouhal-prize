@@ -1,0 +1,19 @@
+N10 K5 state=raw  Nn=1345  build 3s
+  ||J^-1||_X = 3.652e+06   ||J||_X = 1.084e+05   cond_X = 3.96e+11
+[a] coupled LU:  ||R||bound_X=3.03e-07   RIGOROUS-shape Z0 <= ||<U>^-1<L>^-1|R| ||_X = 1.382e+254   float ||I-AJ||_X = 1.78e-07
+    growth: ||<U>^-1<L>^-1||_inf = 1.98e+264  vs ||J^-1||_inf = 2.45e+05  (ratio 8.1e+258);  max|L|=1.00  6s
+    certinv-shape (all rows): ||I - Yhat J||_X float = 1.45e-05
+[h] kc=-1  rho(E)=1.339  ||E||_X=5.59e+04  ||E^2||_X=1.22e+05  ||E^4||_X=2.42e+05  Perron(best diag)=5.00e+01  blockmaj rho=3.32e+04 colsum=5.59e+04
+[b] kc= 0 arrow/Schur rho(E)=1.281  ||E||_X=7.53e+04  ||E^2||_X=1.01e+05 ||E^4||_X=1.47e+05 Perron=4.32e+01
+[b] kc= 0 blockGS     rho(E)=1.832  ||E||_X=1.42e+05  ||E^2||_X=3.00e+05 ||E^4||_X=1.02e+06 Perron=6.91e+01
+[h] kc= 0  rho(E)=1.339  ||E||_X=5.59e+04  ||E^2||_X=1.22e+05  ||E^4||_X=2.42e+05  Perron(best diag)=5.00e+01  blockmaj rho=3.32e+04 colsum=5.59e+04
+[b] kc= 1 arrow/Schur rho(E)=0.786  ||E||_X=4.34e+04  ||E^2||_X=8.04e+04 ||E^4||_X=3.53e+04 Perron=3.85e+01
+[b] kc= 1 blockGS     rho(E)=1.802  ||E||_X=1.70e+05  ||E^2||_X=2.84e+05 ||E^4||_X=9.19e+05 Perron=5.84e+01
+[h] kc= 1  rho(E)=1.307  ||E||_X=7.42e+04  ||E^2||_X=9.92e+04  ||E^4||_X=1.49e+05  Perron(best diag)=4.35e+01  blockmaj rho=3.13e+04 colsum=7.42e+04
+[b] kc= 2 arrow/Schur rho(E)=0.697  ||E||_X=4.98e+04  ||E^2||_X=6.43e+04 ||E^4||_X=2.76e+04 Perron=3.41e+01
+[b] kc= 2 blockGS     rho(E)=0.622  ||E||_X=5.30e+04  ||E^2||_X=4.36e+04 ||E^4||_X=1.39e+04 Perron=4.27e+01
+[h] kc= 2  rho(E)=0.803  ||E||_X=4.40e+04  ||E^2||_X=8.47e+04  ||E^4||_X=4.32e+04  Perron(best diag)=3.78e+01  blockmaj rho=2.88e+04 colsum=4.40e+04
+[b] kc= 3 arrow/Schur rho(E)=0.734  ||E||_X=5.06e+04  ||E^2||_X=2.87e+04 ||E^4||_X=1.30e+04 Perron=2.26e+01
+[b] kc= 3 blockGS     rho(E)=0.341  ||E||_X=8.68e+04  ||E^2||_X=3.98e+04 ||E^4||_X=7.32e+03 Perron=2.96e+01
+[h] kc= 3  rho(E)=0.866  ||E||_X=4.48e+04  ||E^2||_X=5.99e+04  ||E^4||_X=3.83e+04  Perron(best diag)=3.31e+01  blockmaj rho=2.75e+04 colsum=4.48e+04
+[b] kc= 4 arrow/Schur rho(E)=0.000  ||E||_X=1.96e-07  ||E^2||_X=2.14e-18 ||E^4||_X=8.12e-41 Perron=8.88e-11

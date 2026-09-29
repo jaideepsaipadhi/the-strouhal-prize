@@ -1,0 +1,3 @@
+R1=100.0 X=2000.0 ny=481 Y=94.1 h=0.392 A=F/sqrt(4 pi nu)=2.187 deficit(R1)=0.219
+k=   1 nx=   951  rho_A(Oseen ref)=   3.544  rho_B(ubar1 ref)=   0.011  maxgain A/B=5.648/0.174  [39s]
+k=   4 nx=  1071  rho_A(Oseen ref)=   2.320  rho_B(ubar1 ref)=   0.006  maxgain A/B=2.777/0.026  [81s]

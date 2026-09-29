@@ -1,0 +1,10 @@
+D3: ||A^{-1}||_inf under N-doubling  (Re = 40, R_n = 8, steady base)
+   Nr x Nt     N     full(0)    RESTRICTED lam=0   RESTRICTED lam=0.4i
+    16x 16     513     716.643      668.4461           452.8434   (0 s)
+    32x 32    2049     741.797      590.9069           401.8644   (16 s)
+    64x 64    8193     935.728      578.5678           309.0242   (14 s)
+
+D5: CERTIFIED ||A^{-1}||_inf on the real block (arb)
+   16x16 lam=0.0  N=513   rho <= 7.229e-12   certified ||A^{-1}P||_inf <= 668.446062   (float 668.446062)  (1 s)
+   16x16 lam=0.4j  N=513   rho <= 1.387e-11   certified ||A^{-1}P||_inf <= 452.843384   (float 452.843384)  (3 s)
+   24x20 lam=0.0  N=961   rho <= 1.053e-10   certified ||A^{-1}P||_inf <= 593.626546   (float 593.626546)  (5 s)

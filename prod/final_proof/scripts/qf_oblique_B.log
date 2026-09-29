@@ -1,0 +1,29 @@
+
+## layout LREC
+# e  [a,b]  p  M_e  Lam_r(61)  mu=M_e/(a Lam_r)
+   [  1.00,  1.50] p= 64 M= 263 Mhat= 263 Lam_r= 263.48 mu=1.00 muhat=1.00
+   [  1.50,  1.70] p= 16 M=  62 Mhat= 263 Lam_r= 149.73 mu=0.28 muhat=1.17
+   [  1.70,  2.10] p= 12 M=  76 Mhat= 101 Lam_r=  52.29 mu=0.86 muhat=1.14
+   [  2.10,  2.80] p= 24 M= 101 Mhat= 145 Lam_r=  67.80 mu=0.71 muhat=1.02
+   [  2.80,  4.00] p= 32 M= 145 Mhat= 145 Lam_r=  53.84 mu=0.96 muhat=0.96
+   [  4.00,  5.00] p= 16 M=  89 Mhat= 145 Lam_r=  29.95 mu=0.74 muhat=1.21
+   [  5.00,  6.25] p= 16 M= 111 Mhat= 138 Lam_r=  23.96 mu=0.93 muhat=1.15
+   [  6.25,  7.80] p= 24 M= 138 Mhat= 172 Lam_r=  30.62 mu=0.72 muhat=0.90
+   [  7.80,  9.75] p= 24 M= 172 Mhat= 216 Lam_r=  24.34 mu=0.91 muhat=1.14
+   [  9.75, 12.20] p= 32 M= 216 Mhat= 270 Lam_r=  26.37 mu=0.84 muhat=1.05
+   [ 12.20, 15.25] p= 48 M= 270 Mhat= 336 Lam_r=  32.25 mu=0.69 muhat=0.85
+   [ 15.25, 19.00] p= 48 M= 336 Mhat= 415 Lam_r=  26.23 mu=0.84 muhat=1.04
+   [ 19.00, 23.50] p= 48 M= 415 Mhat= 494 Lam_r=  21.86 mu=1.00 muhat=1.19
+   [ 23.50, 28.00] p= 48 M= 494 Mhat= 494 Lam_r=  21.86 mu=0.96 muhat=0.96
+   [ 28.00, 32.00] p= 32 M= 193 Mhat= 494 Lam_r=  16.15 mu=0.43 muhat=1.09
+   [ 32.00, 40.00] p= 32 M= 242 Mhat= 290 Lam_r=   8.08 mu=0.94 muhat=1.12
+   [ 40.00, 48.00] p= 32 M= 290 Mhat= 338 Lam_r=   8.08 mu=0.90 muhat=1.05
+   [ 48.00, 56.00] p= 32 M= 338 Mhat= 386 Lam_r=   8.08 mu=0.87 muhat=1.00
+   [ 56.00, 64.00] p= 32 M= 386 Mhat= 435 Lam_r=   8.08 mu=0.85 muhat=0.96
+   [ 64.00, 72.00] p= 32 M= 435 Mhat= 483 Lam_r=   8.08 mu=0.84 muhat=0.93
+   [ 72.00, 80.00] p= 32 M= 483 Mhat= 531 Lam_r=   8.08 mu=0.83 muhat=0.91
+   [ 80.00, 88.00] p= 32 M= 531 Mhat= 579 Lam_r=   8.08 mu=0.82 muhat=0.90
+   [ 88.00, 96.00] p= 32 M= 579 Mhat= 603 Lam_r=   8.08 mu=0.81 muhat=0.85
+   [ 96.00,100.00] p= 16 M= 603 Mhat= 603 Lam_r=   7.49 mu=0.84 muhat=0.84
+m=   0  sin2_global(Lt16)=0.9898  binder=[1,1.5] 0.9898
+m=  62  sin2_global(Lt16)=0.9110  binder=[1.7,2.1] 0.9110

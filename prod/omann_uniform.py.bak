@@ -1,0 +1,164 @@
+"""THE ANNULUS IN THE UNCONJUGATED om VARIABLE, with a LOCAL far-field condition.
+
+WHY THIS FORM. Closeouts 22/23: om -> W = e^{-lam x1}om is an UNBOUNDED weight, not a bounded
+similarity; L_W acquires a zeroth-order term up to +2.5 lam against nu = 0.04 and goes INDEFINITE
+(smin 5e-7, erratic). L_om = nu Lap - u.grad - lam_e has zeroth order -lam_e ONLY and measured
+smin ~ 0.1, smooth and monotone. So we carry om.
+
+THE FAR FIELD MUST BE LOCAL. An EXACT DtN in om is M_+ S M_- (cond e^{2 lam R_n}, closeout 20) because
+the exact exterior solution is om = e^{lam x1} sum a_m K_m(mu r). We therefore use its LEADING LOCAL
+behaviour instead: d_r om = (lam cos th - mu) om, i.e.
+
+    d_r om + (mu - lam cos th) om = 0,        mu = sqrt(lam^2 + 2 lam lam_e).
+
+Re(mu - lam cos th) >= mu_r - lam > 0 for lam_e with Re >= 0 (and > 0 generally at the Hopf point since
+mu_r > lam when Re lam_e >= 0), so this is an OUTFLOW/absorbing sign: it ADDS to coercivity rather than
+destroying it. It is diagonal in theta -- no dense block, no conjugation, nothing exponential.
+Its ERROR is the neglected 1/(mu r) and angular-derivative terms, which is exactly the quantity the
+(C8-ff-K) constant bounds; empirically it shows as R_n-sensitivity of the outputs, reported below.
+
+psi: Delta psi = -om, psi harmonic outside, so (psi - psi_inf) carries the exact Laplace multiplier
+-|m|/R with psi_inf = (r - 1/r) sin th (the potential-flow stream function, exact solution of the
+exterior Laplace problem with psi=0 on the body).
+
+WALL: psi = 0, and WOODS om_0 + om_1/2 + 3 psi_1/dr^2 = 0 (second order; Thom is only first)."""
+import numpy as np, scipy.sparse as sp
+from scipy.special import kve, ive
+from scipy.integrate import quad
+
+def mu_of(lam, lam_e):
+    m = np.sqrt(lam*lam + 2*lam*lam_e + 0j)
+    return m if m.real >= 0 else -m
+
+def dtn_psi(Nt, R):
+    m = np.fft.fftfreq(Nt, d=1.0/Nt); s = -np.abs(m)/R + 0j
+    F = np.fft.fft(np.eye(Nt), axis=0)/Nt
+    return (np.conj(F.T)*Nt) @ (np.diag(s) @ F)
+
+class Ann:
+    def __init__(self, Nr, Nt, Rn, nu, lam_e=0.0):
+        self.Nr,self.Nt,self.Rn,self.nu,self.lam_e = Nr,Nt,Rn,nu,lam_e
+        self.lam = 1.0/(2*nu)
+        self.r = np.linspace(1.0, Rn, Nr); self.dr = self.r[1]-self.r[0]
+        self.th = 2*np.pi*np.arange(Nt)/Nt; self.dth = self.th[1]-self.th[0]
+        self.R,self.T = np.meshgrid(self.r, self.th, indexing='ij')
+        self.n = Nr*Nt
+        self.symbol(); self.border()
+    def border(self):
+        """THE DOUBLE BORDER (oseen_rows.py, restored -- it was closed in the object closeout and then
+        dropped on this rebuild). D is an EXTRA UNKNOWN; the psi outer row carries the drag source and
+        D carries its own wall-traction row.
+            psi outer :  r d_r psi + Lam psi - R_n (I + Lam) sin th - R_n s_src D = 0
+            drag      :  D - nu * closed_int [ d_r om - om ]_{r=1} sin th dth     = 0
+        s_src_m = (i m / 2 pi nu) int_1^inf u^{-|m|} K_1(z0 u) I_m(z0 u) du   (z0 = lam R_n; m=0 gives 0).
+        kve*ive is the product K_1 I_m EXACTLY -- the exponential scalings cancel, no overflow."""
+        Nt=self.Nt; th=self.th; z0=self.lam*self.Rn
+        k=np.fft.fftfreq(Nt,d=1.0/Nt).astype(int)
+        F=np.fft.fft(np.eye(Nt),axis=0)/Nt; Fi=np.conj(F.T)*Nt
+        self.Lam = np.real(Fi @ (np.diag(np.abs(k).astype(float)) @ F))
+        sm=np.zeros(Nt,complex)
+        for i,m in enumerate(k):
+            am=abs(int(m))
+            if am==0: continue
+            f=lambda u: u**(-am)*kve(1.0,z0*u)*ive(am,z0*u)
+            v1,_=quad(f,1.0,1.0+80.0/am,limit=400,epsabs=0,epsrel=1e-11)
+            v2,_=quad(f,1.0+80.0/am,200.0,limit=400,epsabs=0,epsrel=1e-9)
+            tail=(1.0/(2*z0))*200.0**(-am)/am
+            sm[i]=(1j*m/(2*np.pi*self.nu))*(v1+v2+tail)
+        self.s_src=np.real(np.fft.ifft(sm)*Nt)          # physical theta profile, real
+        self.sin_th=np.sin(th)
+        return self
+
+    def symbol(self):
+        """The (W.2) Oseen DtN symbol on the uniform theta grid (g' = 1). Cached; depends on lam_e."""
+        z = mu_of(self.lam, self.lam_e)*self.Rn; th = self.th; Nt = self.Nt
+        self.z = z; self.j2 = 1.0 - 1.0/z
+        q2 = -(z/2)*(1-np.cos(th))**2 - 0.5 + self.j2/(8*z) + np.cos(th)/2
+        cap = 30.0
+        self.q2 = -cap*np.tanh(-np.real(q2)/cap) + 1j*np.imag(q2)     # saturate Re only; Im is the phase
+        # (W.3) INFLOW GATE -- THIRD dropped piece, default ON in production (oseen_rows OS['W3']).
+        # Without it the om DtN is HOMOGENEOUS, so it fixes no amplitude and admits inflow vorticity
+        # (measured 1.83e-1 upstream vs 2.90e-2 downstream on the old converged Re=54 state, which is
+        # what holds the angular spectrum up at the cutoff and destroys T_W).
+        #     chi(th)(r d_r om - Q om) + (1 - chi(th)) om = 0,
+        #     chi = exp(-((1-cos th)/u0)^p),  u0 = min(frac/|z|, 0.8),  p = 4, frac = 200.
+        p=4; frac=200.0; ucap=0.8
+        u0=min(frac/abs(z), ucap)
+        self.chi=np.exp(-np.clip(((1-np.cos(th))/u0)**p, 0.0, 700.0))
+        k = np.fft.fftfreq(Nt, d=1.0/Nt)
+        F = np.fft.fft(np.eye(Nt), axis=0)/Nt; Fi = np.conj(F.T)*Nt
+        # NYQUIST. For EVEN Nt the mode k = Nt/2 is its own negative, so 1j*k there is NOT the symbol of
+        # a real operator: leaving it in makes Dth COMPLEX (measured max|Im J| = 0.375 at lam_e = 0, the
+        # same scale as the spurious Omega ~ 0.45 that was being tracked as a Hopf mode). A real operator's
+        # eigenvalues must come in conjugate pairs; a complex one has no such constraint, which is exactly
+        # how a spurious growing mode got through. Zero it -- standard for ODD-order spectral derivatives.
+        kd = k.astype(complex).copy()
+        if Nt % 2 == 0: kd[Nt//2] = 0.0
+        self.Dth  = np.real(Fi @ (np.diag(1j*kd) @ F))
+        self.D2th = np.real(Fi @ (np.diag(-(k**2).astype(float)) @ F))
+        return self
+
+    def P(self,i,j): return i*self.Nt + (j % self.Nt)
+    def O(self,i,j): return self.n + i*self.Nt + (j % self.Nt)
+
+    def assemble(self, U1, U2, Om0r, Om0t, couple=True):
+        nu,lam,le = self.nu,self.lam,self.lam_e
+        Nr,Nt,dr,dth = self.Nr,self.Nt,self.dr,self.dth
+        mu = mu_of(lam, le); SP = dtn_psi(Nt, self.Rn)
+        self.symbol(); self.border()
+        c,s = np.cos(self.T), np.sin(self.T)
+        Ur =  U1*c + U2*s
+        Ut = -U1*s + U2*c
+        rows=[];cols=[];vals=[]
+        A=lambda a,b,v:(rows.append(a),cols.append(b),vals.append(v))
+        for i in range(Nr):
+            for j in range(Nt):
+                ri=self.r[i]
+                if i==0:
+                    A(self.P(i,j),self.P(i,j),1.0)                       # psi = 0
+                    A(self.O(i,j),self.O(i,j),1.0)                       # WOODS
+                    A(self.O(i,j),self.O(1,j),0.5)
+                    A(self.O(i,j),self.P(1,j),3.0/dr**2)
+                elif i==Nr-1:
+                    # psi outer (O.3):  r d_r psi + Lam psi - R_n(I+Lam) sin th - R_n s_src D = 0
+                    A(self.P(i,j),self.P(i,j),ri*3/(2*dr)); A(self.P(i,j),self.P(i-1,j),-ri*4/(2*dr))
+                    A(self.P(i,j),self.P(i-2,j),ri*1/(2*dr))
+                    for jj in range(Nt):
+                        if abs(self.Lam[j,jj])>1e-14: A(self.P(i,j),self.P(i,jj),self.Lam[j,jj])
+                    A(self.P(i,j),2*self.n,-self.Rn*self.s_src[j])          # the D column
+                    # OSEEN DtN (W.2) of omdtn.py, on om DIRECTLY -- no conjugation anywhere:
+                    #   r d_r om = q2 om + sin(th) d_th om + (j2/(2z)) d_th^2 om
+                    # with z -> z_e = mu_e R_n for lam_e != 0 (omdtn_e). Saturation on Re(q2) ONLY:
+                    # Im(q2) is the outgoing PHASE and must not be capped.
+                    ch=self.chi[j]
+                    A(self.O(i,j),self.O(i,j),  ch*(ri*3/(2*dr) - self.q2[j]) + (1.0-ch))
+                    A(self.O(i,j),self.O(i-1,j),-ch*ri*4/(2*dr)); A(self.O(i,j),self.O(i-2,j),ch*ri*1/(2*dr))
+                    for jj in range(Nt):
+                        c = np.sin(self.th[j])*self.Dth[j,jj] + (self.j2/(2*self.z))*self.D2th[j,jj]
+                        if abs(c)>1e-14: A(self.O(i,j),self.O(i,jj),-ch*c)
+                else:
+                    A(self.P(i,j),self.P(i-1,j),1/dr**2-1/(2*ri*dr)); A(self.P(i,j),self.P(i+1,j),1/dr**2+1/(2*ri*dr))
+                    A(self.P(i,j),self.P(i,j),-2/dr**2-2/(ri**2*dth**2))
+                    A(self.P(i,j),self.P(i,j-1),1/(ri**2*dth**2)); A(self.P(i,j),self.P(i,j+1),1/(ri**2*dth**2))
+                    A(self.P(i,j),self.O(i,j),1.0)                       # Delta psi + om = 0
+                    # nu Lap om - u.grad om - lam_e om
+                    A(self.O(i,j),self.O(i-1,j),nu*(1/dr**2-1/(2*ri*dr)) + Ur[i,j]/(2*dr))
+                    A(self.O(i,j),self.O(i+1,j),nu*(1/dr**2+1/(2*ri*dr)) - Ur[i,j]/(2*dr))
+                    A(self.O(i,j),self.O(i,j),-2*nu/dr**2-2*nu/(ri**2*dth**2) - le)
+                    A(self.O(i,j),self.O(i,j-1),nu/(ri**2*dth**2) + Ut[i,j]/(ri*2*dth))
+                    A(self.O(i,j),self.O(i,j+1),nu/(ri**2*dth**2) - Ut[i,j]/(ri*2*dth))
+                    if couple:   # production -(u'.grad Om_0), u' = grad^perp psi
+                        # production = -(u'.grad Om0), u'_r = (1/r)d_th psi, u'_th = -d_r psi
+                        #            = -(Om0r/r) d_th psi + (Om0t/r) d_r psi
+                        aa = -Om0r[i,j]/ri; bb = Om0t[i,j]/ri
+                        A(self.O(i,j),self.P(i,j-1),-aa/(2*dth)); A(self.O(i,j),self.P(i,j+1),aa/(2*dth))
+                        A(self.O(i,j),self.P(i-1,j),-bb/(2*dr));  A(self.O(i,j),self.P(i+1,j),bb/(2*dr))
+        # --- THE DRAG ROW: D - nu * closed_int [d_r om - om]_{r=1} sin th dth = 0 ---
+        A(2*self.n, 2*self.n, 1.0)
+        for j in range(Nt):
+            w = -nu*np.sin(self.th[j])*dth
+            A(2*self.n, self.O(0,j), w*(-3/(2*dr) - 1.0))
+            A(2*self.n, self.O(1,j), w*( 4/(2*dr)))
+            A(2*self.n, self.O(2,j), w*(-1/(2*dr)))
+        N2 = 2*self.n + 1
+        return sp.csr_matrix((vals,(rows,cols)),shape=(N2,N2),dtype=complex)

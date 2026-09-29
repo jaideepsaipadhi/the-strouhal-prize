@@ -1,0 +1,48 @@
+=== pod_bench start 2026-09-27T18:03:17+00:00 host vm  log /tmp/claude-0/-home-claude/2a4c636d-049d-5764-a7fd-b24786910b13/scratchpad/bench_test2.log
+2
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+Model name:                              Intel(R) Xeon(R) Processor @ 2.80GHz
+Thread(s) per core:                      1
+Socket(s):                               1
+L3 cache:                                33 MiB (1 instance)
+NUMA node(s):                            1
+RESULT {"mode": "info", "python": "3.11.15", "numpy": "2.4.4", "cpus": 2, "scipy": "1.17.1", "blas": [["openblas", "0.3.31.188.0", 1, "SkylakeX"]], "MemTotal_GB": 8.224868}
+=== stage 2b: P concurrent processes x T threads
+RESULT {"mode": "blasmp", "P": 2, "T": 1, "aggregate_GF": 45.774176169746205, "per_proc_GF_min": 22.29501883278324, "per_proc_GF_max": 23.479157336962967}
+RESULT {"mode": "blasmp", "P": 1, "T": 2, "aggregate_GF": 46.58901722905118, "per_proc_GF_min": 46.58901722905118, "per_proc_GF_max": 46.58901722905118}
+=== stage 3: certinv2 calibration (limit 5 GB tree RSS, 200 s per job)
+--- cal n~2e3 W=1 T=1 diag=4.0 18:03:39
+RESULT {"mode": "cal", "diag": 4.0, "n": 1876, "E": 3, "b": 134, "ne": 536, "nG": 268, "W": 1, "T": 1, "t": 1.4496433734893799, "t_pass1": 0.6500706672668457, "t_iface": 0.03878617286682129, "t_pass2": 0.760784387588501, "t_build": 0.1861872673034668, "t_lower": 0.07791948318481445, "peak_tree_GB": 0.128476, "peak_parent_GB": 0.14724, "worker_GB_model": 0.06500608, "bound": 2.3143123735351603, "lower": 2.3143123735304196, "ratio": 1.0000000000020484, "cF": 5.325815906585354e-15, "refined": "0/1608", "model_flop": 14126343521.955559, "model_GFs": 9.74470258016121}
+--- cal n~2e3 W=2 T=1 diag=4.0 18:03:42
+RESULT {"mode": "cal", "diag": 4.0, "n": 1876, "E": 3, "b": 134, "ne": 536, "nG": 268, "W": 2, "T": 1, "t": 1.6747527122497559, "t_pass1": 0.7636082172393799, "t_iface": 0.14318203926086426, "t_pass2": 0.7679591178894043, "t_build": 0.1517040729522705, "t_lower": 0.054054975509643555, "peak_tree_GB": 0.374012, "peak_parent_GB": 0.114492, "worker_GB_model": 0.06500608, "bound": 2.3143123735351603, "lower": 2.3143123735304196, "ratio": 1.0000000000020484, "cF": 5.325815906585354e-15, "refined": "0/1608", "model_flop": 14126343521.955559, "model_GFs": 8.4348832031322}
+--- cal n~6e3 W=1 T=1 diag=4.0 18:03:45
+RESULT {"mode": "cal", "diag": 4.0, "n": 5568, "E": 5, "b": 232, "ne": 928, "nG": 928, "W": 1, "T": 1, "t": 7.124724626541138, "t_pass1": 2.856128692626953, "t_iface": 0.526132345199585, "t_pass2": 3.7424628734588623, "t_build": 0.43922853469848633, "t_lower": 0.3597540855407715, "peak_tree_GB": 0.377212, "peak_parent_GB": 0.380368, "worker_GB_model": 0.157270016, "bound": 2.737532589877343, "lower": 2.737532589863414, "ratio": 1.0000000000050882, "cF": 1.1933531107704146e-14, "refined": "93/4640", "model_flop": 141577054687.23196, "model_GFs": 19.871231817132536}
+--- cal n~6e3 W=2 T=1 diag=4.0 18:03:55
+RESULT {"mode": "cal", "diag": 4.0, "n": 5568, "E": 5, "b": 232, "ne": 928, "nG": 928, "W": 2, "T": 1, "t": 9.626055479049683, "t_pass1": 3.7089293003082275, "t_iface": 0.8966708183288574, "t_pass2": 5.020451545715332, "t_build": 0.34467291831970215, "t_lower": 0.36398887634277344, "peak_tree_GB": 1.046616, "peak_parent_GB": 0.3131, "worker_GB_model": 0.157270016, "bound": 2.737532589877343, "lower": 2.737532589863414, "ratio": 1.0000000000050882, "cF": 1.1933531107704146e-14, "refined": "93/4640", "model_flop": 141577054687.23196, "model_GFs": 14.707691535267251}
+--- cal n~2e4 W=16 T=8 diag=2.02 18:04:06
+RESULT {"mode": "cal", "error": "tree RSS 7.0 GB > limit 5.0 GB: killed"}
+pb.sh: line 87: 16242 Killed                  timeout $TMAX $PY pod_bench_helper.py cal $1 $2 $3 --limit $LIMIT --diag ${4:-4.0}
+RESULT {"mode": "cal", "n": "2e4 W16 T8", "error": "exit 137 (timeout 200 s or killed)"}
+=== pod_bench done 2026-09-27T18:04:15+00:00
+
+################ SUMMARY (paste back) ################
+INFO {"mode": "info", "python": "3.11.15", "numpy": "2.4.4", "cpus": 2, "scipy": "1.17.1", "blas": [["openblas", "0.3.31.188.0", 1, "SkylakeX"]], "MemTotal_GB": 8.224868}
+
+== BLAS (one process, T threads) ==
+  T | GEMM n^3 GF/s | GEMM ne x ne x g GF/s | LU GF/s
+
+== BLAS (P concurrent processes x T threads, DGEMM 3000^3) ==
+   P x T | aggregate GF/s | per-proc min..max
+   2 x 1   |      45.8 | 22.3 .. 23.5
+   1 x 2   |      46.6 | 46.6 .. 46.6
+
+== certinv2 calibration (synthetic SE-like chain, pe 0.9; ratio = bound / exact float row sum of the argmax row) ==
+       n  diag   E     b    ne |  WxT   | t/s (p1/if/p2)          | treeGB parGB wGB* | bound        ratio-1   cF       refined   | model GF/s
+    1876  4.00   3   134   536 |   1x1   |     1.4 (1/0/1) |   0.1   0.1  0.07 | 2.314312e+00  2.0e-12 5.3e-15    0/1608 | 9.7
+    1876  4.00   3   134   536 |   2x1   |     1.7 (1/0/1) |   0.4   0.1  0.07 | 2.314312e+00  2.0e-12 5.3e-15    0/1608 | 8.4
+    5568  4.00   5   232   928 |   1x1   |     7.1 (3/1/4) |   0.4   0.4  0.16 | 2.737533e+00  5.1e-12 1.2e-14   93/4640 | 19.9
+    5568  4.00   5   232   928 |   2x1   |     9.6 (4/1/5) |   1.0   0.3  0.16 | 2.737533e+00  5.1e-12 1.2e-14   93/4640 | 14.7
+  ? ERROR tree RSS 7.0 GB > limit 5.0 GB: killed
+  2e4 W16 T8 ERROR exit 137 (timeout 200 s or killed)
+  (treeGB = sum of VmRSS over the process tree, counts COW-shared pages per worker: an over-estimate; wGB* = per-worker model)

@@ -1,0 +1,4 @@
+# er_box h0=0.2 nu=0.0308 S1=[8.39,12.0] (R1=2.0, 112 equal layout scaled)
+k=16 R_e= 13.0 gap=  1.0 n=  45000 (  40s) | dip: 5.11e-01 W0: 7.11e-05 W1: 7.11e-05  | psi closure 4e-16
+k=16 R_e= 14.0 gap=  2.0 n=  51200 (  50s) | dip: 4.36e-01 W0: 9.76e-06 W1: 9.77e-06  | psi closure 8e-16
+k=16 R_e= 16.0 gap=  4.0 n=  64800 (  73s) | dip: 3.30e-01 W0: 3.47e-07 W1: 3.47e-07  | psi closure 6e-16

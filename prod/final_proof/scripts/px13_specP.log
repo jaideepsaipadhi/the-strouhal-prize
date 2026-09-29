@@ -1,0 +1,9 @@
+m=0 far p x1.0: dim J_B=505 dimV=729 | perp(J_B): cross=1.029e+00 S2=0.857 | spec in J_B-space: N=505: cross=1.029e+00 S2=0.857 | N=378: cross=1.028e+00 S2=34.296
+m=0 far p x1.5: dim J_B=623 dimV=847 | perp(J_B): cross=4.033e-01 S2=0.857 | spec in J_B-space: N=505: cross=3.988e-01 S2=19.234 | N=378: cross=3.452e-01 S2=87.539
+m=0 far p x2.0: dim J_B=733 dimV=957 | perp(J_B): cross=2.252e-01 S2=0.857 | spec in J_B-space: N=505: cross=1.946e-01 S2=51.865 | N=378: cross=6.867e-02 S2=117.719
+m=219 far p x1.0: dim J_B=388 dimV=729 | perp(J_B): cross=8.605e-01 S2=0.697 | spec in J_B-space: N=388: cross=8.605e-01 S2=0.697 | N=291: cross=8.561e-01 S2=1.303
+m=219 far p x1.5: dim J_B=506 dimV=847 | perp(J_B): cross=3.700e-01 S2=0.697 | spec in J_B-space: N=388: cross=3.543e-01 S2=1.303 | N=291: cross=3.057e-01 S2=1.503
+m=219 far p x2.0: dim J_B=616 dimV=957 | perp(J_B): cross=2.146e-01 S2=0.697 | spec in J_B-space: N=388: cross=1.645e-01 S2=1.303 | N=291: cross=7.038e-02 S2=1.943
+m=400 far p x1.0: dim J_B=178 dimV=729 | perp(J_B): cross=8.009e-01 S2=0.830 | spec in J_B-space: N=178: cross=8.009e-01 S2=0.830 | N=133: cross=7.988e-01 S2=0.830
+m=400 far p x1.5: dim J_B=235 dimV=847 | perp(J_B): cross=8.006e-01 S2=0.830 | spec in J_B-space: N=178: cross=7.841e-01 S2=0.830 | N=133: cross=7.618e-01 S2=1.191
+m=400 far p x2.0: dim J_B=287 dimV=957 | perp(J_B): cross=8.006e-01 S2=0.830 | spec in J_B-space: N=178: cross=7.743e-01 S2=0.940 | N=133: cross=7.249e-01 S2=1.424

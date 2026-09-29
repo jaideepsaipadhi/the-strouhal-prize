@@ -1,0 +1,6 @@
+Lb=   40 lam=1e-02 delta=1e-4 | eps_y 7.73e-03  XY/y 1.70e-02  gain 2.20e+00
+Lb=   40 lam=1e-03 delta=1e-4 | eps_y 7.52e-02  XY/y 6.66e-01  gain 8.86e+00
+Lb=   80 lam=1e-02 delta=1e-4 | eps_y 5.35e-03  XY/y 9.61e-03  gain 1.80e+00
+Lb=   80 lam=1e-03 delta=1e-4 | eps_y 7.36e-02  XY/y 4.55e-01  gain 6.19e+00
+Lb=  160 lam=1e-02 delta=1e-4 | eps_y 2.69e-03  XY/y 2.79e-03  gain 1.04e+00
+Lb=  160 lam=1e-03 delta=1e-4 | eps_y 6.82e-02  XY/y 2.54e-01  gain 3.72e+00

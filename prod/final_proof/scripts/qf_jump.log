@@ -1,0 +1,31 @@
+rule=max m=101 jump     sin2_global=1.68e-04 per-element ['0.000', '0.938']
+rule=max m=101 jump_rev sin2_global=9.11e-04 per-element ['0.792', '0.001']
+rule=max m=101 no_jump  sin2_global=7.92e-01 per-element ['0.792', '0.938']
+rule=max m=120 jump     sin2_global=7.15e-05 per-element ['0.000', '0.900']
+rule=max m=120 jump_rev sin2_global=3.91e-04 per-element ['0.695', '0.000']
+rule=max m=120 no_jump  sin2_global=6.95e-01 per-element ['0.695', '0.900']
+rule=max m=200 jump     sin2_global=5.62e-06 per-element ['0.000', '0.651']
+rule=max m=200 jump_rev sin2_global=3.11e-05 per-element ['0.312', '0.000']
+rule=max m=200 no_jump  sin2_global=3.12e-01 per-element ['0.312', '0.651']
+rule=max m=300 jump     sin2_global=7.42e-07 per-element ['0.000', '0.337']
+rule=max m=300 jump_rev sin2_global=4.12e-06 per-element ['0.095', '0.000']
+rule=max m=300 no_jump  sin2_global=9.54e-02 per-element ['0.095', '0.337']
+rule=min m=101 jump     sin2_global=9.11e-04 per-element ['0.001', '0.030']
+rule=min m=101 jump_rev sin2_global=1.68e-04 per-element ['0.004', '0.000']
+rule=min m=101 no_jump  sin2_global=7.92e-01 per-element ['0.792', '0.938']
+rule=min m=120 jump     sin2_global=3.91e-04 per-element ['0.000', '0.025']
+rule=min m=120 jump_rev sin2_global=7.15e-05 per-element ['0.003', '0.000']
+rule=min m=120 no_jump  sin2_global=6.95e-01 per-element ['0.695', '0.900']
+rule=min m=200 jump     sin2_global=3.11e-05 per-element ['0.000', '0.016']
+rule=min m=200 jump_rev sin2_global=5.62e-06 per-element ['0.002', '0.000']
+rule=min m=200 no_jump  sin2_global=3.12e-01 per-element ['0.312', '0.651']
+rule=min m=300 jump     sin2_global=4.12e-06 per-element ['0.000', '0.013']
+rule=min m=300 jump_rev sin2_global=7.42e-07 per-element ['0.001', '0.000']
+rule=min m=300 no_jump  sin2_global=9.54e-02 per-element ['0.095', '0.337']
+71 ring layout m=  0 sin2_global=9.28e-01 binder [4,12] 9.282e-01
+71 ring layout m= 91 sin2_global=6.71e-01 binder [1.5,2.5] 6.714e-01
+71 ring layout m= 92 sin2_global=1.15e-04 binder [1.5,2.5] 1.153e-04
+71 ring layout m=145 sin2_global=1.20e-05 binder [1.5,2.5] 1.202e-05
+71 ring layout m=146 sin2_global=1.76e-05 binder [1.5,2.5] 1.764e-05
+71 ring layout m=212 sin2_global=2.75e-06 binder [1.5,2.5] 2.747e-06
+71 ring layout m=263 sin2_global=4.43e-08 binder [4,12] 4.433e-08

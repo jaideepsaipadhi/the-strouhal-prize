@@ -1,0 +1,14 @@
+Nr=42 Nt=34 n=2857  dxi=0.0845
+   interior rows: max row sum = 4.4701e+03   (count 2720)
+   wall     rows: max row sum = 2.6340e+02   (count 68)
+   outer    rows: max row sum = 2.4500e+03   (count 68)
+   drag     rows: max row sum = 4.4592e+00   (count 1)
+   GLOBAL max = 4.4701e+03 at row class 0
+
+Nr=60 Nt=48 n=5761  dxi=0.0587
+   interior rows: max row sum = 6.8522e+03   (count 5568)
+   wall     rows: max row sum = 6.1209e+02   (count 96)
+   outer    rows: max row sum = 4.7229e+03   (count 96)
+   drag     rows: max row sum = 5.5129e+00   (count 1)
+   GLOBAL max = 6.8522e+03 at row class 0
+

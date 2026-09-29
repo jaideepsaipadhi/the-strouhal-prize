@@ -1,0 +1,70 @@
+qf2_model case=pess: rho=0.38 sigma0=0.35 streamwise decay=ON; N_th=2048, radial p_e+120
+
+(1) model harmonic L2 norms ||om_k|| (whole disc) and the time-cut residual R_time(K) ~ sqrt(sum_{K<k<=2K}(2 k Om ||om_k||)^2)
+   k= 1 ||om_k||=1.088e+00
+   k= 2 ||om_k||=2.040e-01
+   k= 4 ||om_k||=1.853e-02
+   k= 8 ||om_k||=1.974e-04
+   k=12 ||om_k||=2.439e-06
+   k=16 ||om_k||=3.309e-08
+   k=20 ||om_k||=4.805e-10
+   k=24 ||om_k||=7.343e-12
+   K= 8: R_time=5.557e-04
+   K=10: R_time=7.528e-05
+   K=12: R_time=1.013e-05
+   K=14: R_time=1.361e-06
+   K=16: R_time=1.830e-07
+   K=18: R_time=2.466e-08
+   K=20: R_time=3.330e-09
+   K=22: R_time=4.510e-10
+   K=24: R_time=6.099e-11
+   K=26: R_time=8.195e-12
+   K=28: R_time=1.095e-12
+   K=30: R_time=1.457e-13
+
+(2) spatial residual per harmonic on the 80 §3.4 layout (p_e as tabulated, M = 603), and the binding element
+   k= 1: R_sp=3.712e-13  worst element #1 [1.0, 1.1447] p=44: T_r=2.19e-17, T_th(603)=0.00e+00
+   k= 2: R_sp=7.116e-14  worst element #9 [4.0, 4.8593] p=64: T_r=3.47e-17, T_th(603)=0.00e+00
+   k= 3: R_sp=2.950e-14  worst element #9 [4.0, 4.8593] p=64: T_r=1.57e-17, T_th(603)=0.00e+00
+   k= 4: R_sp=1.182e-14  worst element #9 [4.0, 4.8593] p=64: T_r=7.36e-18, T_th(603)=0.00e+00
+   k= 5: R_sp=4.775e-15  worst element #9 [4.0, 4.8593] p=64: T_r=2.93e-18, T_th(603)=0.00e+00
+   k= 6: R_sp=1.817e-15  worst element #9 [4.0, 4.8593] p=64: T_r=1.09e-18, T_th(603)=0.00e+00
+   k= 7: R_sp=7.021e-16  worst element #9 [4.0, 4.8593] p=64: T_r=4.24e-19, T_th(603)=0.00e+00
+   k= 8: R_sp=2.657e-16  worst element #9 [4.0, 4.8593] p=64: T_r=1.59e-19, T_th(603)=0.00e+00
+   k= 9: R_sp=9.951e-17  worst element #7 [2.7019, 3.2875] p=64: T_r=2.73e-20, T_th(603)=0.00e+00
+   k=10: R_sp=3.754e-17  worst element #7 [2.7019, 3.2875] p=64: T_r=1.09e-20, T_th(603)=0.00e+00
+   k=11: R_sp=1.407e-17  worst element #7 [2.7019, 3.2875] p=64: T_r=4.45e-21, T_th(603)=0.00e+00
+   k=12: R_sp=5.232e-18  worst element #7 [2.7019, 3.2875] p=64: T_r=1.74e-21, T_th(603)=0.00e+00
+   k=16: R_sp=1.041e-19  worst element #6 [2.2206, 2.7019] p=64: T_r=2.50e-23, T_th(603)=0.00e+00
+   k=20: R_sp=2.012e-21  worst element #6 [2.2206, 2.7019] p=64: T_r=4.80e-25, T_th(603)=0.00e+00
+   k=24: R_sp=3.930e-23  worst element #6 [2.2206, 2.7019] p=64: T_r=9.06e-27, T_th(603)=0.00e+00
+   aggregate l2 over k<=32: 3.793e-13
+
+(3) resolution needed per element for a per-element/per-harmonic share: tol_e = B/sqrt(28*K_eff), K_eff = 12, for budgets B
+   B=5.0e-11: need M=255 (layout 603); Sum p_need=426 (layout 1504); elements short (#, need, have): []
+      p_need per element: [8, 8, 8, 10, 11, 11, 12, 12, 12, 13, 13, 14, 15, 15, 16, 17, 18, 19, 21, 22, 22, 21, 20, 20, 19, 19, 15, 15]
+      time cut: K >= 25 for R_time <= B/2
+   B=5.2e-12: need M=269 (layout 603); Sum p_need=456 (layout 1504); elements short (#, need, have): []
+      p_need per element: [8, 9, 9, 11, 12, 12, 13, 13, 13, 14, 14, 15, 16, 16, 17, 18, 19, 21, 22, 24, 24, 22, 21, 21, 20, 20, 16, 16]
+      time cut: K >= 28 for R_time <= B/2
+   B=3.4e-12: need M=271 (layout 603); Sum p_need=466 (layout 1504); elements short (#, need, have): []
+      p_need per element: [9, 9, 9, 11, 12, 12, 13, 13, 14, 14, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 24, 23, 22, 21, 21, 20, 16, 16]
+      time cut: K >= 28 for R_time <= B/2
+   B=1.9e-12: need M=274 (layout 603); Sum p_need=471 (layout 1504); elements short (#, need, have): []
+      p_need per element: [9, 9, 10, 11, 12, 13, 13, 13, 14, 14, 15, 15, 16, 17, 18, 19, 20, 21, 23, 25, 24, 23, 22, 21, 21, 21, 16, 16]
+      time cut: K >= 29 for R_time <= B/2
+   B=3.4e-14: need M=1023 (layout 603); Sum p_need=4864 (layout 1504); elements short (#, need, have): [(1, 164, 44), (2, 164, 44), (3, 164, 44), (4, 184, 64), (5, 184, 64), (6, 184, 64), (7, 184, 64), (8, 184, 64), (9, 184, 64), (10, 184, 64), (11, 184, 64), (12, 184, 64), (13, 184, 64), (14, 184, 64), (15, 184, 64), (16, 184, 64), (17, 184, 64), (18, 184, 64), (19, 184, 64), (20, 184, 64), (21, 177, 57), (22, 168, 48), (23, 162, 42), (24, 157, 37), (25, 153, 33), (26, 150, 30), (27, 139, 19), (28, 138, 18)]
+      p_need per element: [164, 164, 164, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 177, 168, 162, 157, 153, 150, 139, 138]
+      time cut: K >= 33 for R_time <= B/2
+   B=1.7e-14: need M=1024 (layout 603); Sum p_need=4864 (layout 1504); elements short (#, need, have): [(1, 164, 44), (2, 164, 44), (3, 164, 44), (4, 184, 64), (5, 184, 64), (6, 184, 64), (7, 184, 64), (8, 184, 64), (9, 184, 64), (10, 184, 64), (11, 184, 64), (12, 184, 64), (13, 184, 64), (14, 184, 64), (15, 184, 64), (16, 184, 64), (17, 184, 64), (18, 184, 64), (19, 184, 64), (20, 184, 64), (21, 177, 57), (22, 168, 48), (23, 162, 42), (24, 157, 37), (25, 153, 33), (26, 150, 30), (27, 139, 19), (28, 138, 18)]
+      p_need per element: [164, 164, 164, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 184, 177, 168, 162, 157, 153, 150, 139, 138]
+      time cut: K >= 33 for R_time <= B/2
+
+(4) uniform radial margin dp (all elements, M = 603): max_k R_sp(k)
+   dp=  0: max_k R_sp=3.712e-13
+   dp=  8: max_k R_sp=4.880e-13
+   dp= 16: max_k R_sp=6.193e-13
+   dp= 24: max_k R_sp=7.586e-13
+   dp= 32: max_k R_sp=9.016e-13
+   dp= 48: max_k R_sp=1.171e-12
+   dp= 64: max_k R_sp=1.427e-12

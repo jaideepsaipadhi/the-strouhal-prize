@@ -1,0 +1,26 @@
+[A] SPLIT(s=1) algebra: brute-force bilinear piece constants vs the proved 3/2 (83 Lemma A)
+  K=5: numeric C_alg = 1.6000  (proved bound 1.5; H*H piece 1 + 2*sqrt(2/K) = 2.265)
+  K=26: numeric C_alg = 1.5192  (proved bound 1.5; H*H piece 1 + 2*sqrt(2/K) = 1.555)
+  K=130: numeric C_alg = 1.5038  (proved bound 1.5; H*H piece 1 + 2*sqrt(2/K) = 1.248)
+  K=290: numeric C_alg = 1.5017  (proved bound 1.5; H*H piece 1 + 2*sqrt(2/K) = 1.166)
+
+[B] Lip-row harmonic factors (79 §3.2): W_K = (sum_{|l|<K}(1+|l|)^2)^{1/2}; (J,t),(c,t) ~ W_K, (t,t) ~ W_K^2
+  K=130: W_K=1217  SPLIT (J,t)+(c,t) 1.81e+05/th_T  (t,t) 5.06e+07/th_T^2   |  L2(s=1) 1.81e+04 / 4.75e+06
+  K=200: W_K=2318  SPLIT (J,t)+(c,t) 3.44e+05/th_T  (t,t) 1.83e+08/th_T^2   |  L2(s=1) 2.78e+04 / 1.12e+07
+  K=290: W_K=4043  SPLIT (J,t)+(c,t) 6e+05/th_T  (t,t) 5.58e+08/th_T^2   |  L2(s=1) 4.03e+04 / 2.36e+07
+  K=340: W_K=5130  SPLIT (J,t)+(c,t) 7.61e+05/th_T  (t,t) 8.98e+08/th_T^2   |  L2(s=1) 4.73e+04 / 3.25e+07
+
+[C] Perron root of the 78 unified Z0 vs the placeholder z_ce (the only exterior->core edge), eps = 1e-6, K = 290
+  SPLIT(s=1)      z_ce=0.01: 0.635  z_ce=0.05: 0.916  z_ce=0.1: 1.100  z_ce=0.2: 1.338
+  SPLIT(s=0.75)   z_ce=0.01: 0.558  z_ce=0.05: 0.830  z_ce=0.1: 1.014  z_ce=0.2: 1.254
+  L2(s=1)         z_ce=0.01: 1.210  z_ce=0.05: 2.031  z_ce=0.1: 2.554  z_ce=0.2: 3.219
+  L2(s=0.75)      z_ce=0.01: 1.112  z_ce=0.05: 1.888  z_ce=0.1: 2.392  z_ce=0.2: 3.041
+  L1(beta=1)      z_ce=0.01: 1.514  z_ce=0.05: 2.294  z_ce=0.1: 2.801  z_ce=0.2: 3.452
+  (A_c term set to 0 above: row c is eps*A_c = 2.3e-3 at eps = 1e-6, immaterial)
+
+[D] chosen norm, per K_E (78 design at alpha = 1; K = 160/200 borrow K = 290 amplifications, no E-hat with q<=0.9 there)
+  K=130: C_TA=6761  r_c=1  E-hat design not run / not available -> Perron n/a
+  K=160: C_TA=8172 E_x=1.116e+04 A_t=194.6 A_g=1201 r_c=1 f_ec=1 Perron(1e-6)=0.983 Perron(3e-4)=6.343 eps*=1.1e-06
+  K=200: C_TA=1.049e+04 E_x=7389 A_t=194.6 A_g=1201 r_c=1 f_ec=1 Perron(1e-6)=0.920 Perron(3e-4)=5.742 eps*=1.4e-06
+  K=290: C_TA=1.609e+04 E_x=5290 A_t=194.6 A_g=1201 r_c=1 f_ec=1 Perron(1e-6)=0.916 Perron(3e-4)=5.501 eps*=1.4e-06
+  K=340: C_TA=1.899e+04 E_x=4628 A_t=137.5 A_g=728.8 r_c=1 f_ec=1 Perron(1e-6)=0.824 Perron(3e-4)=4.639 eps*=2.2e-06

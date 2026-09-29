@@ -1,0 +1,2 @@
+Fix(S): full n=1904  reduced n=1008
+  ||(B|Fix)^-1||_inf (float) 1.703152e+04 <= ||B^-1||_inf (float) 4.277778e+04 ; certinv2 on reduced 1.703152e+04 (x1.00000)

@@ -1,0 +1,14 @@
+  base Re=5 it=4 |res|=1.4e-10
+  base Re=10 it=4 |res|=6.8e-13
+  base Re=20 it=4 |res|=3.2e-13
+  base Re=30 it=4 |res|=3.4e-13
+  base Re=40 it=4 |res|=3.7e-13
+  base Re=50 it=4 |res|=3.6e-13
+  base Re=58 it=4 |res|=3.2e-13
+  base Re=65 it=3 |res|=7.2e-10
+base flow 226s
+  proxy-Ubar sups on r<=4: Cbar=sup|U|=1.193  Gbar=sup|gradU|=7.103  Gs_bar=sup|symgradU|=3.547  sup|omega_wall|=7.517
+  proxy-Ubar sups on r<=10: Cbar=sup|U|=1.193  Gbar=sup|gradU|=7.103  Gs_bar=sup|symgradU|=3.547  sup|omega_wall|=7.517
+  proxy-Ubar sups on r<=40: Cbar=sup|U|=1.193  Gbar=sup|gradU|=7.103  Gs_bar=sup|symgradU|=3.547  sup|omega_wall|=7.517
+  recirculation: u_r<0 on the downstream axis up to r = 8.67
+flow=steady Rc=3 hx=0.03 Nth=64 k=10 w=4.20: rho0=1.1869  Oseen(U=1)=1.9011  kappa=0.62  1/w=0.2381  [N=2304, LU 0s, total 1s]

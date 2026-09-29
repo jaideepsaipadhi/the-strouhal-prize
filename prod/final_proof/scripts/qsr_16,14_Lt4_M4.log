@@ -1,0 +1,5 @@
+# layout 16,14 Lt=4 Mq=4 dmax=None | nc/m=191 nt/m=64 N=2295 Om=0.44144 | build 44s
+#   k  tail |   q_raw   q*=q/gT   q/nu  | lmin(hP)/nu  ||P||/nu | gam_tt/nu gam_S/nu  nu*g_T | gamSt/nu  adj
+    25  T*  | 1.270e-02   0.9284  0.4128 |   -1.7431   2.9467 |  -0.9353  -0.9663  1.0961 |  1.0000 5.3e-18
+   289  T*  | 5.390e-03   0.3940  0.1752 |   -0.2547   0.4757 |  -0.9371  -0.9374  0.9929 |  1.0000 1.5e-17
+# total 86s

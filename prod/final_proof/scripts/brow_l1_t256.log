@@ -1,0 +1,22 @@
+Omega = 0.42, theta* = 0.0893, NP = 256, eps factor 1
+  k = 26 s = 18.84: kernels/FFT done 445 s; eps0 near wall 8.52e-03
+/root/cyl/prod/final_proof/scripts/brow_l1.py:181: RuntimeWarning: invalid value encountered in multiply
+  if route == 2: cS = Rm[2, 1]*hS; cH = Rm[2, 1]*hH
+     G      r_e = 1.00000: b =    327.8 (coef_S    327.8, coef_H    12.1; n=0   89.7; S by route young/CS/hold ['238', '0', '0'])
+     G      r_e = 1.00106: b =    324.7 (coef_S    324.7, coef_H    11.7; n=0   89.7; S by route young/CS/hold ['235', '0', '0'])
+     G      r_e = 1.00531: b =    312.3 (coef_S    312.3, coef_H    10.1; n=0   89.7; S by route young/CS/hold ['223', '0', '0'])
+     G      r_e = 1.01592: b =    283.3 (coef_S    283.3, coef_H     8.5; n=0   89.7; S by route young/CS/hold ['194', '0', '0'])
+     G      r_e = 1.05308: b =    221.7 (coef_S    221.7, coef_H     7.8; n=0   89.7; S by route young/CS/hold ['132', '0', '0'])
+     G      r_e = 1.15925: b =    168.2 (coef_S    168.2, coef_H     7.6; n=0   89.7; S by route young/CS/hold ['78', '0', '0'])
+     G      r_e = 1.50000: b =    154.1 (coef_S    154.1, coef_H     7.7; n=0   89.7; S by route young/CS/hold ['64', '0', '0'])
+     G      r_e = 2.50000: b =    153.9 (coef_S    153.9, coef_H     7.7; n=0   89.7; S by route young/CS/hold ['64', '0', '0'])
+=== k = 26 (s = 18.84) slot G     : b =    327.8  (coef_S    327.8, coef_H    12.1, worst r_e 1.0000)
+     mP2    r_e = 1.00000: b =   1388.3 (coef_S   1310.1, coef_H   124.0; n=0  160.6; S by route young/CS/hold ['1150', '0', '0'])
+     mP2    r_e = 1.00106: b =   1379.5 (coef_S   1298.2, coef_H   123.2; n=0  160.6; S by route young/CS/hold ['1138', '0', '0'])
+     mP2    r_e = 1.00531: b =   1348.1 (coef_S   1257.5, coef_H   120.4; n=0  160.6; S by route young/CS/hold ['1097', '0', '0'])
+     mP2    r_e = 1.01592: b =   1287.1 (coef_S   1184.1, coef_H   114.9; n=0  160.6; S by route young/CS/hold ['1024', '0', '0'])
+     mP2    r_e = 1.05308: b =   1161.3 (coef_S   1050.3, coef_H   103.7; n=0  160.6; S by route young/CS/hold ['890', '0', '0'])
+     mP2    r_e = 1.15925: b =   1038.9 (coef_S    928.4, coef_H    92.8; n=0  160.6; S by route young/CS/hold ['768', '0', '0'])
+     mP2    r_e = 1.50000: b =   1003.7 (coef_S    894.3, coef_H    89.6; n=0  160.6; S by route young/CS/hold ['734', '0', '0'])
+     mP2    r_e = 2.50000: b =   1003.3 (coef_S    893.9, coef_H    89.6; n=0  160.6; S by route young/CS/hold ['733', '0', '0'])
+=== k = 26 (s = 18.84) slot mP2   : b =   1388.3  (coef_S   1310.1, coef_H   124.0, worst r_e 1.0000)

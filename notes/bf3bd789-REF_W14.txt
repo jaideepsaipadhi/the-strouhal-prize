@@ -1,0 +1,171 @@
+                              Referee report on W14 (hostile)
+
+
+
+Scope: /root/cyl/w14/W14.tex and all artifacts; paper pp. 297–299 re-read (published numbering).
+Referee scripts in this directory: ref cplxdiff.py→ref cplxdiff.json (W14 model plus the next-
+order symbol term, about 1 min), ref wakeOS.py, ref wakeOS2.py→ref wakeOS.json (local Orr–
+Sommerfeld analysis of the Oseen mean wake, about 2 min). I did not rerun w14 model.py (8 min).
+I re-analysed its stored JSON, and my ref cplxdiff.py reproduces its plain-model |W |1 ratios to
+machine precision (0.8025, 0.9013). C4.tex and ledger.json are untouched.
+
+
+Verified correct
+ a1 = −λCd = −35: from (1.7),  √    p. 297, drag = 2a2 , and a1 +√2a2 = 0.√ The paper-unit drag is
+  Cd ReD /2 = λCd . cu = 35/ 4π = 9.873. cω = 35    2 sup f1 = 2
+                                                                35
+                                                                   2e−1/2 / 4π = 4.234. The Oseen
+                             √
+  deficit at 60 radii is cu / 1500 = 0.25.
+ The leading pair (u0 , v0 ) = (a1 x−1/2 f0 , a1 f1 /(2x)) is exactly divergence-free: ∂x u0 = a1 x−3/2 (− 12 +
+  ξ2
+  4 )f0 = −∂y v0 .
+
+ M1 proof, within the model: Kato’s inequality appliesR (real second-order part, real drift, purely
+  imaginary   potential).  The weighted functional E = (1 + u0 )|W | closes, because ∂x u0 cancels
+                                                                                            √
+  − v0 ∂y |W | = ∂y v0 |W |. The step (1 + u0 )−2 ≥ 1 + u0 uses u0 ≤ 0. The factor (1 − cu / x0 )−1 is
+    R              R
+
+  sup(1 + u0 )−1 , used to convert E back to |W |1 . The values 1.25/1.11/1.02 at 100/400/104 radii are
+  correct.
+                                                                   √
+ The sizing arithmetic (w14 sizing.json) reproduces. P = τ cu x is the right parameter (dephasing
+  per unit s = ln x). The crossover (τ cu )−2 = 1.95 radii and P ≥ αc2u = 1.41 wherever 1 + u0 > 0 are
+  correct. The table “extra rate/β” equals − ln(ratio)/(5/β) as stated.
+ The three self-reported failures (i)–(iii) are corrected in the text. But see F4 on how the measurement
+  behind (iii) is interpreted.
+
+
+Findings (most severe first)
+F1. M1’s decay rate α2 is inserted by the model, not proved (Attack A). (a) Claimed:
+    resonance absorbed with rate α2 and constant 1.11, “proved”; the floor drops to 104 (ϵp /cu )2 or
+    about 140 radii. (b) Found: the closure ∂x2 → −α2 (1 + u0 )−2 turns a phase effect into a real
+    potential by hand. This is exactly the structure that Kato’s inequality cannot produce from
+    the true operator. On |ω| the oscillation is gone, so ∂x2 |ω| does not see α2 . That is why M2,
+    the faithful elliptic version, loses β entirely. The next-order term of the true one-way symbol,
+    Λ− (k, α; U ) = −s/U +s2 /U 3 +. . . with s = k 2 +iα, also contains a complex, y-dependent diffusion
+    (1−2iαU −2 )U −1 ∂y2 . Kato’s inequality does not apply to that term, so M1’s proof does not survive
+    the next order of the reduction. Numerically the term is harmless: ref cplxdiff.json gives end-
+    state changes of 0.4–3% and no violation of the M1 bound. But the proof does not cover it. So
+
+                                                       1
+     “resonance-free and rate β” is proved only for a model that assumes the rate. For the real
+     operator one has either β with resonance (uniform scheme) or no resonance without β (M2).
+     The combination, which every floor figure in §1.4 and in abstract (a) and (d) uses, is open. (c)
+     MATERIAL. The labels in the text are formally honest, but the abstract and the verdicts treat
+     the floor reduction as a result. (d) Relabel the floor reductions conditional on a new item
+     M2β: resonance-free decay at rate θβ for Ltr with b = e1 + U0 , in the paper’s norms. State that
+     the parabolic closure presupposes it.
+
+F2. The W9 loop’s τ -power is not robust, and “unchanged by W14” inherits an unverified
+    count (Attack E). (a) Claimed: α−2 in velocity reconstruction plus α−1 from slaving give
+    τ −3 or τ −4 , independent of the base flow. (b) Found: Lu = ik/(Λ− + iα) reconstructs the
+    velocity of a free vorticity mode (eΛ− x branch). It uses Λ2− − k 2 = Λ− + iα. The slaved vorticity
+    ωsl ≈ Fn /(−iα) does not oscillate in x (W14 itself notes that Fn is non-oscillatory). The Biot–
+    Savart law for such a slowly varying field is the Eulerian-type −ik/k 2 , not ik/(k 2 + α2 ). Even on
+    the mode branch, supk |k|/(k 2 + α2 ) = 1/(2α), so α−2 is paid only when ∂y is charged to x−1/2
+    separately. Different consistent counts give different powers. Examples: the vorticity form with
+    sup x3/2 |∂y ω0 | = 4.94, slaving α−1 and Lu ≤ 1/(2α) gives gain ≈ 2.5τ −2 x−3/2 ; the slaved Eulerian
+    branch gives ≈ 4.9τ −1 x−1 (times width factors). These are sketches, not proofs. They show that
+    the τ −3 /τ −4 in REF RP F4, and hence W14 §3 point (3), is one power count among several, not a
+    structural fact. (c) MATERIAL (plausible, not confirmed). The loop table (5.0 × 102 –5.7 × 104
+    radii) could be off by orders of magnitude in either direction. (d) Before W9′ , redo the loop count
+    in the paper’s variables, with the branch (mode or Eulerian) of each velocity piece explicit.
+
+F3. The “outside the instability band beyond ∼ 27 radii” criterion is wrong in form
+    (Attack E). (a) Claimed: the local forcing frequency τ x/cu leaves the O(1) band beyond cu /τ ≈
+    27 radii. (b) Found: this scales τ by deficit/width and so omits the Doppler shift by the free
+                                              2 2                 √            √
+    stream. The mean flow is 1 − d e−y /b with d = cu / x, b = 2 x, and phase speed ≈ 1,
+                                                √            √
+     so the forcing wavenumber is kb ≈ 2τ x (scaling x, not x). The local Reynolds number is
+    db = 2cu = 19.7, not cu . Temporal Orr–Sommerfeld (ref wakeOS.json) at Re = 19.7: unstable
+    for kb ≲ 1.3–1.4, maximum growth 0.096 d/b. So the forcing leaves the band at x ≈ (1.4/(2τ ))2 ≈
+    R93 radii (τ = 0.0145), about 3.4 times W14’s 27. Inside the band              the integrated growth is
+       0.096 cu /(2x) dx, so the amplification is at most algebraic, ∼ (x2 /x1 )0.47 (parallel-flow heuristic).
+     (c) MATERIAL for the argument, COSMETIC for the conclusion: the thresholds of interest,
+                                                                                       √
+     ≳ 500 radii, are still outside the band. (d) Replace the criterion with 2τ x > Kn ≈ 1.4 and
+    quote about 93 radii. Note that W9′ still needs more than local stability: an operator bound on
+    the nonlocal F .
+
+F4. The measured “phase-mixing” rate includes model real-part damping (Attack D). (a)
+    Claimed: extra rate 0.9/0.6/0.06β is phase mixing. (b) Found: the stored JSON splits the ratio
+    mean/uniform into Kato-real/uniform and mean/Kato-real. The phase-only extra rate is 0.66–
+    0.69β (100 radii), 0.44–0.52β (400), 0.022–0.026β (104 ). The rest (0.25/0.17/0.04β for even data)
+    comes from the closure’s α2 (1 + u0 )−3 and the (1 + u0 )−1 rescaling, not from phase mixing. (c)
+    COSMETIC. The correction strengthens the closed-negative verdict on τ 2 c2u . The reproduction
+    in reduced form (the x0 = 100 and 400 plain runs) matches. (d) Report the phase-only column.
+
+F5. The M1 numerical check is vacuous (Attack A). (a) “max |W |1 /bound = 0.80–0.98, never
+                                                                                         √
+    violated.” (b) The maximum occurs at x = x0 , where the ratio is identically 1 − cu / x0 , so the
+    test is trivial. (c) COSMETIC. (d) Report supx>x0 of the ratio, excluding the initial point, or
+    drop the column.
+
+
+
+                                                      2
+F6. The true mean is not ≤ 0 (Attack A). (a) M1 uses −cu x−1/2 ≤ u0 ≤ 0. (b) (1.9), p. 298, has
+    the potential term a2 g0 (y/x)/x with a2 = −a1 /2 = 17.5 > 0, so u0 > 0 outside the wake. Then
+    (1 + u0 )−2 ≥ 1 + u0 fails, and the rate becomes α2 (1 + sup u+  −3
+                                                                  0 ) , a relative change of about 10
+                                                                                                      −3
+
+    at x0 ≥ 100 radii. (c) COSMETIC. (d) State the model as leading-order Oseen only, or carry
+    sup u+
+         0.
+
+F7. The coefficient cω is not in the paper’s norm and is optimistic (Attack C/F). (a)
+    cω = 4.23 replaces ρ. (b) This value is the physical-space sup. In the paper’s k-space L1 norm the
+    explicit wake has 35   1
+                       2 · π = 5.57, and in the vorticity form the loop sees ∂y ω0 (sup x
+                                                                                          3/2 |∂ ω | = 4.94).
+                                                                                                y 0
+    The x0 figures become 5.5–6.0 × 102 (p = 3) and 9.3 × 103 –1.0 × 104 (p = 4) radii, 10–20% higher,
+    which is the optimistic direction. M1’s physical-L1y bound likewise controls only supk |ω̂|, not the
+    paper’s weighted k-norms. (c) COSMETIC for the numbers. For M1, MATERIAL if it is to be
+    built on inside the paper’s function spaces. (d) Quote the norm, and translate M1 to the paper’s
+    norms or state that this translation is open.
+
+F8. The residual-resonance floors are overstated by a factor 4 (A) and 2 (B) (Attack F).
+                                                           √     √          √
+    (a) x0 ≳ (2ϵp /(eτ ))2 and x1−φ
+                                0     ≳ 2ρr /(eτ ). (b) 2δ( x − x0 ) ≤ δz/ x0 , so the 2 cancels. The
+    correct values are 2.5 × 103 (ϵp /cu )2 and about 71 radii. These are conservative errors. However,
+    ρr = 70 in (B) is the whole-solution bound, borrowed without justification; the actual remainder
+    size is an unknown, as W14 says. (c) COSMETIC. (d) Fix the constants.
+
+F9. M3 is true only in a trivial sense and is over-read (Attack B). (a) “No phase choice
+    helps; every non-constant Φ breaks positivity.” (b) The isometry statement is trivial and correct,
+    for real Φ only. Complex “phases”, i.e. exponential weights, do change norms, and the paper
+    relies on them. In the parabolic model, Φ = Φ(x) is non-constant and preserves positivity: W14’s
+    own code marches W eiα(x−x0 ) . The “over all phases” claim therefore holds only for the elliptic
+    operator and real y-dependent Φ. The “exact offset by Cauchy–Schwarz” remark shows only that
+    the energy bound does not improve, which is not a lower bound. (c) COSMETIC. (d) Restrict
+    the statement to real Φ with ∇y Φ ̸= 0 in the elliptic setting. Call “direct is cleaner than WKB”
+    a methodological judgement, not proved.
+
+
+Bottom line
+Safe to build on: a1 = −35, cu = 9.87, cω = 4.23 (physical sup; see F7), the split of qn , the
+divergence-free Kato argument as a statement about the model, the L1 bound in M1 for that model,
+M2 as conditional, the closed-negative verdict on τ 2 c2u phase mixing (strengthened by F4), and the
+sizing arithmetic.
+    Is the resonance floor truly gone? No, not for the Navier–Stokes operator. It is gone in a
+model whose closure supplies the decay rate. For the elliptic operator, removing the resonance costs
+β (M2). “Resonance-free with rate θβ” (M2β) is the real open item. Until it is proved, the figures
+104 (ϵp /cu )2 (correctly 2.5 × 103 (ϵp /cu )2 ) and ≈ 140 (correctly 71) radii are conditional.
+    Is W9′ correctly posed? Only partly. It is the right object (a linear bound for Ltr − F ), and
+including F does turn the loop into a linear stability question. But: (i) the “O(τ −1 ) velocity constant”
+target is ill-specified until the branch-dependent power count of F2 is redone; (ii) the local-stability
+support should use the Doppler-shifted criterion (F3, about 93 radii, not 27); (iii) the norm must be
+the paper’s weighted k-norm (F7). Recommend restating W9′ as: for x0 ≥ x∗ , bound (Ltr − F )−1 in
+the paper’s norms, with the τ -dependence of each block (mode or Eulerian branch) explicit, where x∗
+is at least the band exit of about 93 radii.
+
+
+
+                                                     3
+

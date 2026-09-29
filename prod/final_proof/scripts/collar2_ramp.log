@@ -1,0 +1,11 @@
+collar2_ramp: k = 0 sub-collar kernel constants (FLOAT, IND). sup over x = (R cos th, R sin th), R in {100, 100.1}, th grid [np.float64(0.0), np.float64(0.262), np.float64(0.524), np.float64(0.785), np.float64(1.047), 1.2, 1.3, np.float64(1.309), 1.35, 1.41, 1.47, 1.55, np.float64(1.571), 1.7, np.float64(1.833), np.float64(2.094), np.float64(2.356), np.float64(2.618), np.float64(2.88), np.float64(3.142)]
+  [98, 100]: Lam_R(0) =   292.28 at (100.0, 1.41);  Lam_h =    0.00 at None   (81s)
+  [98, 99]: Lam_R(0) =   182.80 at (100.0, 1.35);  Lam_h =   33.34 at (100.0, np.float64(3.142))   (124s)
+  [99, 100]: Lam_R(0) =   243.48 at (100.0, 1.47);  Lam_h =    0.00 at None   (203s)
+  [99, 99.5]: Lam_R(0) =   156.14 at (100.0, 1.41);  Lam_h =   33.40 at (100.0, np.float64(3.142))   (249s)
+  [99.5, 100]: Lam_R(0) =   202.05 at (100.0, 1.47);  Lam_h =    0.00 at None   (320s)
+  [99.5, 99.75]: Lam_R(0) =   127.07 at (100.0, 1.47);  Lam_h =    0.00 at None   (345s)
+  [99.75, 100]: Lam_R(0) =   157.07 at (100.0, 1.47);  Lam_h =    0.00 at None   (412s)
+  [99.75, 99.875]: Lam_R(0) =   102.77 at (100.0, 1.47);  Lam_h =    0.00 at None   (435s)
+  [99.875, 100]: Lam_R(0) =   119.39 at (100.0, 1.47);  Lam_h =    0.00 at None   (493s)
+done 493s

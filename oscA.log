@@ -1,0 +1,87 @@
+/root/cyl/osc_kern.py:27: IntegrationWarning: The maximum number of subdivisions (800) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  tot+=quad(g,lo,hi,points=ps or None,limit=800,epsabs=0,epsrel=1e-7)[0]
+/root/cyl/osc_kern.py:27: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  tot+=quad(g,lo,hi,points=ps or None,limit=800,epsabs=0,epsrel=1e-7)[0]
+K1
+K2
+K3
+K4
+K5
+K6
+K7
+/root/cyl/osc_kern.py:27: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  tot+=quad(g,lo,hi,points=ps or None,limit=800,epsabs=0,epsrel=1e-7)[0]
+K8
+K9
+K10
+K11
+K12
+K13
+/root/cyl/osc_kern.py:27: IntegrationWarning: The maximum number of subdivisions (800) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  tot+=quad(g,lo,hi,points=ps or None,limit=800,epsabs=0,epsrel=1e-7)[0]
+/root/cyl/osc_kern.py:27: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  tot+=quad(g,lo,hi,points=ps or None,limit=800,epsabs=0,epsrel=1e-7)[0]
+K1
+K2
+K3
+K4
+K5
+K6
+K7
+K8
+K9
+K10
+K11
+/root/cyl/osc_kern.py:27: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  tot+=quad(g,lo,hi,points=ps or None,limit=800,epsabs=0,epsrel=1e-7)[0]
+K12
+K13
+/root/cyl/osc_kern.py:27: IntegrationWarning: The maximum number of subdivisions (800) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  tot+=quad(g,lo,hi,points=ps or None,limit=800,epsabs=0,epsrel=1e-7)[0]
+/root/cyl/osc_kern.py:27: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  tot+=quad(g,lo,hi,points=ps or None,limit=800,epsabs=0,epsrel=1e-7)[0]
+K1
+K2
+K3
+K4
+K5
+K6
+K7
+K8
+K9
+K10
+K11
+/root/cyl/osc_kern.py:27: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  tot+=quad(g,lo,hi,points=ps or None,limit=800,epsabs=0,epsrel=1e-7)[0]
+K12
+K13

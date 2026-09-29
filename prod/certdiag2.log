@@ -1,0 +1,5 @@
+grid           dxi          ell=r        ell=r*dxi
+Nr= 42 Nt= 34  0.08453   4.4701e+03   2.2086e+03
+Nr= 60 Nt= 48  0.05874   6.8522e+03  (x1.533)   2.8922e+03  (x1.310)
+
+  h ratio between the two rows = 1.440 ; sqrt(N) ratio = 1.420

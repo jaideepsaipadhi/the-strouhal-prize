@@ -1,0 +1,3 @@
+# qs_core scale=1.0 Lt=4 Mc=2 Mb=4 pfar=1.0: nJ/m=1450 nT/m=116 nq=3608 p_max=64 Om=0.441435; setup 5s
+  k=  90: p=6.563e-03 (min -1.29e-02)  q*=0.4797 | coer(Sig)/nu=0.7973 coer(Ltt)/nu=0.8825 Stokes coer/nu=1.0000 | adj-cross 1.5e-16 | g(T*)=||Sig^-1||=33.6 | q_rel=0.2099 | cond(GT' scaled)=1.6e+00 | q_S=0.7540 q_B=0.0000
+# total 200s

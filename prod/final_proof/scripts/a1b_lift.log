@@ -1,0 +1,15 @@
+nu = 0.03077  1/nu = 32.500
+
+[1] validation: coupling off, U_r frozen = U0 on every mode (flat 'D' model + curvature, one mode block)
+   m=603 (kappa=6.03) U_n=1.0: C = 111.549   (a1_flat 'D': 111.606)   (1s)
+
+[2] REAL annulus, all modes m > M_far coupled by U = U0 e1 (theta-dependent U_n = U0 cos theta)
+   M_far   Nm    N   U0    k   |  C (sup ||grad zeta|| / ||g||_{H^-1_0})
+     603    60   80  1.00    0   |    108.715   (62s)
+     603   120   80  1.00    0   |    108.708   (101s)
+     603   200   80  1.00    0   |    108.707   (186s)
+     603   120  110  1.00    0   |    108.707   (312s)
+     603   120   80  1.25    0   |    127.790   (394s)
+     603   120   80  1.00  100   |     46.013   (476s)
+     400   120   80  1.00    0   |    143.232   (524s)
+done 524s

@@ -1,0 +1,39 @@
+nu=0.03077 Omega=0.42 K_GP=287; elements [1, 1.5, 2.5, 4, 12, 20, 28, 36, 44, 52, 60, 68, 76, 84, 92, 100]
+
+[sup_ll q*=0.25] Lambda per element: 96 154 154 116 116 116 42 42 42 42 42 42 42 42 42
+  N_e: 58 184 276 1116 1116 1116 406 406 406 406 406 406 406 406 406
+  Np_e: 705 1875 2999 6809 11347 15883 7429 9079 10729 12379 14031 15681 17331 18981 20631
+  Nx=7518 Np=20631 n=4NxNp=6.2e+08 (ring-var 3.62e+08); dense h/harm(k=0)=4.35e+12 (ring-var 8.63e+11); static-cond h/harm=1.18e+10
+  total over k<287: dense 2.26e+14 h, static-cond 1.81e+12 h, fine-element 1.32e+07 h (k=0: 1.88e+05 h); dense mem ~7.43e+09 GB
+
+[sup q*=0.25] Lambda per element: 171 212 212 167 167 167 107 107 107 107 107 107 107 107 107
+  N_e: 102 255 382 1607 1607 1607 1030 1030 1030 1030 1030 1030 1030 1030 1030
+  Np_e: 1251 2591 4145 9803 16339 22873 18857 23047 27237 31427 35617 39807 43997 48187 52377
+  Nx=14832 Np=52377 n=4NxNp=3.11e+09 (ring-var 1.65e+09); dense h/harm(k=0)=5.47e+14 (ring-var 8.12e+13); static-cond h/harm=7.46e+11
+  total over k<287: dense 9.91e+16 h, static-cond 1.33e+14 h, fine-element 2.61e+09 h (k=0: 1.38e+07 h); dense mem ~1.86e+11 GB
+
+[sup q*=0.07] Lambda per element: 356 606 606 466 466 466 238 238 238 238 238 238 238 238 238
+  N_e: 213 727 1091 4476 4476 4476 2282 2282 2282 2282 2282 2282 2282 2282 2282
+  Np_e: 2607 7397 11833 27307 45509 63713 41769 51051 60333 69613 78895 88177 97459 106741 116021
+  Nx=36001 Np=116021 n=4NxNp=1.67e+10 (ring-var 9e+09); dense h/harm(k=0)=8.5e+16 (ring-var 1.33e+16); static-cond h/harm=1.17e+14
+  total over k<287: dense 2.24e+19 h, static-cond 3.11e+16 h, fine-element 2.17e+11 h (k=0: 8.2e+08 h); dense mem ~5.39e+12 GB
+
+[energy q*=0.3] Lambda per element: 35 23 23 11 11 11 4 4 4 4 4 4 4 4 4
+  N_e: 10 14 21 78 58 53 17 16 16 16 16 15 15 15 15
+  Np_e: 103 117 187 273 457 639 281 343 405 467 529 591 655 717 779
+  Nx=393 Np=779 n=4NxNp=1.23e+06 (ring-var 7.51e+05); dense h/harm(k=0)=3.36e+04 (ring-var 7.71e+03); static-cond h/harm=101
+  total over k<287: dense 9.65e+06 h, static-cond 2.91e+04 h, fine-element 1.58e+03 h (k=0: 5.49 h); dense mem ~2.9e+04 GB
+
+[energy q*=0.15] Lambda per element: 49 33 33 16 16 16 6 6 6 6 6 6 6 6 6
+  N_e: 14 20 30 111 82 75 24 23 23 23 22 22 22 22 22
+  Np_e: 147 165 263 387 645 903 397 485 573 661 749 837 925 1013 1101
+  Nx=537 Np=1101 n=4NxNp=2.37e+06 (ring-var 1.35e+06); dense h/harm(k=0)=2.42e+05 (ring-var 4.5e+04); static-cond h/harm=691
+  total over k<287: dense 6.94e+07 h, static-cond 1.98e+05 h, fine-element 2.86e+03 h (k=0: 9.95 h); dense mem ~1.08e+05 GB
+
+[energyS q*=0.3] Lambda per element: 35 24 24 19 19 19 16 16 16 16 16 16 16 16 16
+  N_e: 10 14 21 78 58 53 17 16 16 16 16 15 15 15 15
+  Np_e: 103 121 195 467 779 1091 1169 1429 1689 1949 2209 2469 2729 2989 3249
+  Nx=393 Np=3249 n=4NxNp=5.12e+06 (ring-var 1.96e+06); dense h/harm(k=0)=2.44e+06 (ring-var 1.37e+05); static-cond h/harm=1.06e+03
+  total over k<287: dense 7e+08 h, static-cond 3.04e+05 h, fine-element 5.23e+03 h (k=0: 18.2 h); dense mem ~5.05e+05 GB
+
+[x-bar floor only] n=3.51e+05 dense h/harm=788 static-cond 3.5 fine 2.56

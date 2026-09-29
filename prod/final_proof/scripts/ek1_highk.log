@@ -1,0 +1,20 @@
+R1 50.0 real sups on x>=R1: {'ubar2': 0.00283, 'd2ubar2': 0.00121, 'grad_ubar': 0.05059, '1-ubar1': 0.21341, 'w1': 0.11634, 'w2': 0.00618, 'w3': 0.00321, 'w4': 0.0004}
+/root/cyl/prod/final_proof/scripts/ek1_highk.py:20: RuntimeWarning: overflow encountered in exp
+  G = np.abs(np.exp(a*z1 - q*R)*kv(0, q*R)*np.exp(q*R))/(2*np.pi*nu)  # K0 scaled to avoid underflow
+/root/cyl/prod/final_proof/scripts/ek1_highk.py:20: RuntimeWarning: invalid value encountered in multiply
+  G = np.abs(np.exp(a*z1 - q*R)*kv(0, q*R)*np.exp(q*R))/(2*np.pi*nu)  # K0 scaled to avoid underflow
+  k=   16 C=21.284 C0=nan  Row_B0<=nan  cpl(j=1..4, both signs)=[9.905, 0.526, 0.2737, 0.0338]  total=nan
+  k=   32 C=9.672 C0=0.5244  Row_B0<=5.45e-02  cpl(j=1..4, both signs)=[4.5011, 0.239, 0.1244, 0.0154]  total=4.934
+  k=   64 C=5.420 C0=0.1837  Row_B0<=2.48e-02  cpl(j=1..4, both signs)=[2.5223, 0.1339, 0.0697, 0.0086]  total=2.759
+  k=  128 C=3.389 C0=0.0762  Row_B0<=1.35e-02  cpl(j=1..4, both signs)=[1.5772, 0.0837, 0.0436, 0.0054]  total=1.723
+  k=  256 C=2.245 C0=0.0345  Row_B0<=8.14e-03  cpl(j=1..4, both signs)=[1.0449, 0.0555, 0.0289, 0.0036]  total=1.141
+  k=  512 C=1.524 C0=0.0164  Row_B0<=5.16e-03  cpl(j=1..4, both signs)=[0.7091, 0.0377, 0.0196, 0.0024]  total=0.774
+  k= 1024 C=1.050 C0=0.0080  Row_B0<=3.38e-03  cpl(j=1..4, both signs)=[0.4887, 0.0259, 0.0135, 0.0017]  total=0.533
+R1 100.0 real sups on x>=R1: {'ubar2': 0.00103, 'd2ubar2': 0.00056, 'grad_ubar': 0.03573, '1-ubar1': 0.18278, 'w1': 0.05465, 'w2': 0.00017, 'w3': 3e-05, 'w4': 0.0}
+  k=   16 C=21.284 C0=nan  Row_B0<=nan  cpl(j=1..4, both signs)=[4.6525, 0.0147, 0.0027, 0.0001]  total=nan
+  k=   32 C=9.672 C0=0.5244  Row_B0<=2.90e-02  cpl(j=1..4, both signs)=[2.1142, 0.0067, 0.0012, 0.0001]  total=2.151
+  k=   64 C=5.420 C0=0.1837  Row_B0<=1.23e-02  cpl(j=1..4, both signs)=[1.1848, 0.0037, 0.0007, 0.0]  total=1.201
+  k=  128 C=3.389 C0=0.0762  Row_B0<=6.26e-03  cpl(j=1..4, both signs)=[0.7408, 0.0023, 0.0004, 0.0]  total=0.750
+  k=  256 C=2.245 C0=0.0345  Row_B0<=3.57e-03  cpl(j=1..4, both signs)=[0.4908, 0.0015, 0.0003, 0.0]  total=0.496
+  k=  512 C=1.524 C0=0.0164  Row_B0<=2.17e-03  cpl(j=1..4, both signs)=[0.3331, 0.001, 0.0002, 0.0]  total=0.336
+  k= 1024 C=1.050 C0=0.0080  Row_B0<=1.37e-03  cpl(j=1..4, both signs)=[0.2295, 0.0007, 0.0001, 0.0]  total=0.232

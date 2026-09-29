@@ -1,0 +1,20 @@
+  mode div: ||K|| = 1.9887  (97s)
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 100.0, "Xin": 400.0, "hx": 2.0, "hy": 0.5, "P": 3, "Yin": 120.0, "F_far": 1.466, "wake": "real", "nx": 826, "ny": 1440, "max_w": 0.23115004283507778, "K_div": 1.9886986612666082, "KE_drag": NaN, "KE_lift": 0.34801802762777656, "time": 99.5977783203125}
+  mode div: ||K|| = 2.1285  (32s)
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 30.0, "Xin": 120.0, "hx": 1.0, "hy": 0.3, "P": 3, "Yin": 36.0, "F_far": 1.466, "wake": "real", "nx": 496, "ny": 720, "max_w": 0.23645959729323024, "K_div": 2.128519299359221, "KE_drag": NaN, "KE_lift": 0.40111009326939434, "time": 33.188376665115356}
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+  mode div: ||K|| = 1.9763  (72s)
+{"R1": 100.0, "Xin": 200.0, "hx": 2.0, "hy": 0.5, "P": 3, "Yin": 120.0, "F_far": 1.466, "wake": "osn", "nx": 526, "ny": 1440, "max_w": 0.23115004283507778, "K_div": 1.976340028237898, "KE_drag": NaN, "KE_lift": 0.1958677787202528, "time": 74.161217212677}
+  mode div: ||K|| = 2.0002  (73s)
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 100.0, "Xin": 200.0, "hx": 2.0, "hy": 0.5, "P": 3, "Yin": 120.0, "F_far": 1.466, "wake": "gauss", "nx": 526, "ny": 1440, "max_w": 0.23343750505637892, "K_div": 2.0001877798132153, "KE_drag": NaN, "KE_lift": 0.1995876924276932, "time": 75.79135799407959}
+  mode div: ||K|| = 2.0316  (86s)
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 100.0, "Xin": 800.0, "hx": 4.0, "hy": 0.5, "P": 3, "Yin": 120.0, "F_far": 1.466, "wake": "gauss", "nx": 714, "ny": 1440, "max_w": 0.23118201733009713, "K_div": 2.031630559342861, "KE_drag": 1.283937937092173, "KE_lift": 0.4779236519168456, "time": 100.89848566055298}

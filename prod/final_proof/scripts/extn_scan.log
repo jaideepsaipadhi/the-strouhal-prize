@@ -1,0 +1,170 @@
+83 extn_scan.py -- exterior norm candidates. FLOAT, INDICATIVE. Lambda_P = 6.025, rho = 1, Om = 0.42
+
+[1] family constants: algebra C_alg (12 Lemma Q'), alpha_req, reverse r_c = ||ext -> core l1(1+|k|)|| and forward f_ec, K_c = K_E
+  L1(beta=0)             C_alg=1.000 alpha>= 0.75  r_c(K=130/200/290/340) = 130 / 200 / 290 / 340   f_ec(290) = 1
+  L1(beta=0.5)           C_alg=1.000 alpha>= 1.25  r_c(K=130/200/290/340) = 11.4 / 14.1 / 17 / 18.4   f_ec(290) = 1
+  L1(beta=1)             C_alg=1.000 alpha>= 1.75  r_c(K=130/200/290/340) = 1 / 1 / 1 / 1   f_ec(290) = 1
+  L2(s=0.75)             C_alg=2.856 alpha>= 0.75  r_c(K=130/200/290/340) = 44.6 / 61.5 / 81.2 / 91.5   f_ec(290) = 1
+  L2(s=1)                C_alg=2.140 alpha>= 1.00  r_c(K=130/200/290/340) = 16.1 / 20 / 24.1 / 26.1   f_ec(290) = 1
+  L2(s=1.25)             C_alg=1.850 alpha>= 1.25  r_c(K=130/200/290/340) = 6.46 / 7.26 / 8.02 / 8.36   f_ec(290) = 4.13
+  L2(s=1.5)              C_alg=1.705 alpha>= 1.50  r_c(K=130/200/290/340) = 3.15 / 3.28 / 3.39 / 3.44   f_ec(290) = 17
+  L2(s=2)                C_alg=1.569 alpha>= 2.00  r_c(K=130/200/290/340) = 1.51 / 1.51 / 1.51 / 1.51   f_ec(290) = 290
+  Linf(s=1.5)            C_alg=8.157 alpha>= 1.50  r_c(K=130/200/290/340) = 41.8 / 52.7 / 64.3 / 69.9   f_ec(290) = 17
+  Linf(s=2)              C_alg=4.579 alpha>= 2.00  r_c(K=130/200/290/340) = 9.9 / 10.8 / 11.5 / 11.8   f_ec(290) = 290
+  HYB(k0=5,s=1)          C_alg=1.583 alpha>= 1.00  r_c(K=130/200/290/340) = 15.7 / 19.7 / 23.8 / 25.8   f_ec(290) = 1
+  HYB(k0=25,s=1)         C_alg=1.519 alpha>= 1.00  r_c(K=130/200/290/340) = 14.4 / 18.7 / 23 / 25.1   f_ec(290) = 1
+  SPLIT(s=0.75)          C_alg=1.501 alpha>= 0.75  r_c(K=130/200/290/340) = 1 / 1 / 1 / 1   f_ec(290) = 1
+  SPLIT(s=1)             C_alg=1.502 alpha>= 1.00  r_c(K=130/200/290/340) = 1 / 1 / 1 / 1   f_ec(290) = 1
+
+[2] e<-t: C_TA = ||diag C_TA(k) : l2_k(|k|<K) -> family||  (79 route min(i,ii), Lambda_P = 6.025)
+      per-k c0(k): k=0:39.77, k=1:32.81, k=4:22.98, k=16:10.14, k=64:5.25, k=128:4.06, k=256:3.19, k=400:2.78
+  L1(beta=0)             K=130: 159.3  K=160: 162.4  K=200: 166.4  K=290: 173.9  K=340: 176.8
+  L1(beta=0.5)           K=130: 822  K=160: 905.5  K=200: 1029  K=290: 1293  K=340: 1411
+  L1(beta=1)             K=130: 6761  K=160: 8172  K=200: 1.049e+04  K=290: 1.609e+04  K=340: 1.899e+04
+  L2(s=0.75)             K=130: 199.6  K=160: 199.6  K=200: 216.2  K=290: 260.1  K=340: 260.1
+  L2(s=1)                K=130: 671.5  K=160: 671.5  K=200: 812.9  K=290: 1040  K=340: 1085
+  L2(s=1.25)             K=130: 2259  K=160: 2313  K=200: 3057  K=290: 4162  K=340: 4659
+  L2(s=1.5)              K=130: 7597  K=160: 8226  K=200: 1.15e+04  K=290: 1.665e+04  K=340: 2.001e+04
+  L2(s=2)                K=130: 8.595e+04  K=160: 1.04e+05  K=200: 1.626e+05  K=290: 2.684e+05  K=340: 3.689e+05
+  Linf(s=1.5)            K=130: 7597  K=160: 8226  K=200: 1.15e+04  K=290: 1.665e+04  K=340: 2.001e+04
+  Linf(s=2)              K=130: 8.595e+04  K=160: 1.04e+05  K=200: 1.626e+05  K=290: 2.684e+05  K=340: 3.689e+05
+  HYB(k0=5,s=1)          K=130: 755.2  K=160: 755.2  K=200: 883.3  K=290: 1096  K=340: 1139
+  HYB(k0=25,s=1)         K=130: 1506  K=160: 1506  K=200: 1574  K=290: 1703  K=340: 1731
+  SPLIT(s=0.75)          K=130: 6761  K=160: 8172  K=200: 1.049e+04  K=290: 1.609e+04  K=340: 1.899e+04
+  SPLIT(s=1)             K=130: 6761  K=160: 8172  K=200: 1.049e+04  K=290: 1.609e+04  K=340: 1.899e+04
+  (79 toy 4x4 Perron at the l1 K=287 / l2 s=1 values, as a continuity check): 1.586 / 0.971 (Lambda = 4; REFEREE 1.59 / 0.971)
+
+[3] E-hat design per (K, alpha) (78 a4b_ttail design, main row G12 mid) and e<-g under each family
+/root/cyl/prod/final_proof/scripts/a4b_ttail.py:296: IntegrationWarning: The integral is probably divergent, or slowly convergent.
+  v, _ = integrate.quad(inner, a, b, limit=400)
+  K=160|a=0.5: q=0.875 lam=4.8e-05 c_inf=20.9 A_c=inf A_t=inf A_g=inf rho^=4.24 E_x(78, single k=K, unweighted)=608.5
+        E_x per family: L1(beta=0)=1.3e+04, L1(beta=0.5)=inf, L1(beta=1)=inf, L2(s=0.75)=inf, L2(s=1)=inf, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=inf, HYB(k0=25,s=1)=inf, SPLIT(s=0.75)=inf, SPLIT(s=1)=inf
+  K=160|a=0.75: q=0.880 lam=4.6e-05 c_inf=4.2 A_c=inf A_t=inf A_g=inf rho^=4.58 E_x(78, single k=K, unweighted)=173.6
+        E_x per family: L1(beta=0)=2.98e+03, L1(beta=0.5)=inf, L1(beta=1)=inf, L2(s=0.75)=9.13e+03, L2(s=1)=inf, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=inf, HYB(k0=25,s=1)=inf, SPLIT(s=0.75)=3.25e+04, SPLIT(s=1)=inf
+  K=160|a=1.0: q=0.900 lam=3.1e-05 c_inf=0.971 A_c=inf A_t=inf A_g=inf rho^=4.97 E_x(78, single k=K, unweighted)=56.63
+        E_x per family: L1(beta=0)=848, L1(beta=0.5)=1.67e+04, L1(beta=1)=inf, L2(s=0.75)=2.98e+03, L2(s=1)=1.12e+04, L2(s=1.25)=4.18e+04, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=1.12e+04, HYB(k0=25,s=1)=1.12e+04, SPLIT(s=0.75)=1.06e+04, SPLIT(s=1)=1.12e+04
+  K=160|a=1.25: q=0.900 lam=2.6e-05 c_inf=0.247 A_c=inf A_t=inf A_g=inf rho^=5.42 E_x(78, single k=K, unweighted)=17.14
+        E_x per family: L1(beta=0)=233, L1(beta=0.5)=4.1e+03, L1(beta=1)=1.27e+05, L2(s=0.75)=901, L2(s=1)=3.38e+03, L2(s=1.25)=1.26e+04, L2(s=1.5)=4.74e+04, L2(s=2)=inf, Linf(s=1.5)=4.74e+04, Linf(s=2)=inf, HYB(k0=5,s=1)=3.38e+03, HYB(k0=25,s=1)=3.38e+03, SPLIT(s=0.75)=3.2e+03, SPLIT(s=1)=3.38e+03
+  K=160|a=1.5: q=0.900 lam=2.1e-05 c_inf=0.0668 A_c=inf A_t=inf A_g=inf rho^=5.93 E_x(78, single k=K, unweighted)=5.309
+        E_x per family: L1(beta=0)=67.3, L1(beta=0.5)=1.11e+03, L1(beta=1)=2.18e+04, L2(s=0.75)=279, L2(s=1)=1.05e+03, L2(s=1.25)=3.92e+03, L2(s=1.5)=1.47e+04, L2(s=2)=inf, Linf(s=1.5)=1.47e+04, Linf(s=2)=inf, HYB(k0=5,s=1)=1.05e+03, HYB(k0=25,s=1)=1.05e+03, SPLIT(s=0.75)=993, SPLIT(s=1)=1.05e+03
+  K=160|a=1.75: q=0.900 lam=2.7e-05 c_inf=0.0174 A_c=inf A_t=inf A_g=inf rho^=6.54 E_x(78, single k=K, unweighted)=1.348
+        E_x per family: L1(beta=0)=16.2, L1(beta=0.5)=258, L1(beta=1)=4.53e+03, L2(s=0.75)=70.9, L2(s=1)=266, L2(s=1.25)=995, L2(s=1.5)=3.73e+03, L2(s=2)=5.23e+04, Linf(s=1.5)=3.73e+03, Linf(s=2)=5.23e+04, HYB(k0=5,s=1)=266, HYB(k0=25,s=1)=266, SPLIT(s=0.75)=252, SPLIT(s=1)=266
+  K=160|a=2.0: q=0.900 lam=1e-05 c_inf=0.0053 A_c=inf A_t=inf A_g=inf rho^=7.25 E_x(78, single k=K, unweighted)=0.5723
+        E_x per family: L1(beta=0)=6.54, L1(beta=0.5)=102, L1(beta=1)=1.68e+03, L2(s=0.75)=30.1, L2(s=1)=113, L2(s=1.25)=422, L2(s=1.5)=1.58e+03, L2(s=2)=2.22e+04, Linf(s=1.5)=1.58e+03, Linf(s=2)=2.22e+04, HYB(k0=5,s=1)=113, HYB(k0=25,s=1)=113, SPLIT(s=0.75)=107, SPLIT(s=1)=113
+  K=200|a=0.5: q=0.813 lam=7.1e-05 c_inf=17.7 A_c=inf A_t=inf A_g=inf rho^=1.66 E_x(78, single k=K, unweighted)=420.5
+        E_x per family: L1(beta=0)=1.01e+04, L1(beta=0.5)=inf, L1(beta=1)=inf, L2(s=0.75)=inf, L2(s=1)=inf, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=inf, HYB(k0=25,s=1)=inf, SPLIT(s=0.75)=inf, SPLIT(s=1)=inf
+  K=200|a=0.75: q=0.816 lam=7e-05 c_inf=3.34 A_c=inf A_t=inf A_g=inf rho^=1.74 E_x(78, single k=K, unweighted)=112.5
+        E_x per family: L1(beta=0)=2.17e+03, L1(beta=0.5)=inf, L1(beta=1)=inf, L2(s=0.75)=6.97e+03, L2(s=1)=inf, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=inf, HYB(k0=25,s=1)=inf, SPLIT(s=0.75)=2.62e+04, SPLIT(s=1)=inf
+  K=200|a=1.0: q=0.818 lam=6.8e-05 c_inf=0.731 A_c=inf A_t=inf A_g=inf rho^=1.83 E_x(78, single k=K, unweighted)=30.16
+        E_x per family: L1(beta=0)=508, L1(beta=0.5)=1.13e+04, L1(beta=1)=inf, L2(s=0.75)=1.87e+03, L2(s=1)=7.39e+03, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=7.39e+03, HYB(k0=25,s=1)=7.39e+03, SPLIT(s=0.75)=7.02e+03, SPLIT(s=1)=7.39e+03
+  K=200|a=1.25: q=0.821 lam=6.7e-05 c_inf=0.17 A_c=inf A_t=inf A_g=inf rho^=1.92 E_x(78, single k=K, unweighted)=8.091
+        E_x per family: L1(beta=0)=124, L1(beta=0.5)=2.44e+03, L1(beta=1)=inf, L2(s=0.75)=501, L2(s=1)=1.98e+03, L2(s=1.25)=7.84e+03, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=1.98e+03, HYB(k0=25,s=1)=1.98e+03, SPLIT(s=0.75)=1.88e+03, SPLIT(s=1)=1.98e+03
+  K=200|a=1.5: q=0.823 lam=6.5e-05 c_inf=0.0406 A_c=inf A_t=inf A_g=inf rho^=2.02 E_x(78, single k=K, unweighted)=2.172
+        E_x per family: L1(beta=0)=30.9, L1(beta=0.5)=572, L1(beta=1)=1.27e+04, L2(s=0.75)=134, L2(s=1)=532, L2(s=1.25)=2.11e+03, L2(s=1.5)=8.33e+03, L2(s=2)=inf, Linf(s=1.5)=8.33e+03, Linf(s=2)=inf, HYB(k0=5,s=1)=532, HYB(k0=25,s=1)=532, SPLIT(s=0.75)=506, SPLIT(s=1)=532
+  K=200|a=1.75: q=0.826 lam=6.4e-05 c_inf=0.00994 A_c=inf A_t=inf A_g=inf rho^=2.12 E_x(78, single k=K, unweighted)=0.5832
+        E_x per family: L1(beta=0)=7.82, L1(beta=0.5)=139, L1(beta=1)=2.75e+03, L2(s=0.75)=36.1, L2(s=1)=143, L2(s=1.25)=565, L2(s=1.5)=2.24e+03, L2(s=2)=inf, Linf(s=1.5)=2.24e+03, Linf(s=2)=inf, HYB(k0=5,s=1)=143, HYB(k0=25,s=1)=143, SPLIT(s=0.75)=136, SPLIT(s=1)=143
+  K=200|a=2.0: q=0.830 lam=6.2e-05 c_inf=0.00247 A_c=inf A_t=inf A_g=inf rho^=2.24 E_x(78, single k=K, unweighted)=0.1567
+        E_x per family: L1(beta=0)=2, L1(beta=0.5)=34.8, L1(beta=1)=645, L2(s=0.75)=9.7, L2(s=1)=38.4, L2(s=1.25)=152, L2(s=1.5)=601, L2(s=2)=9.4e+03, Linf(s=1.5)=601, Linf(s=2)=9.4e+03, HYB(k0=5,s=1)=38.4, HYB(k0=25,s=1)=38.4, SPLIT(s=0.75)=36.5, SPLIT(s=1)=38.4
+  K=290|a=0.5: q=0.744 lam=0.00011 c_inf=14.1 A_c=2111 A_t=182.6 A_g=63.86 rho^=0.519 E_x(78, single k=K, unweighted)=254.4
+        E_x per family: L1(beta=0)=7.4e+03, L1(beta=0.5)=inf, L1(beta=1)=inf, L2(s=0.75)=inf, L2(s=1)=inf, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=inf, HYB(k0=25,s=1)=inf, SPLIT(s=0.75)=inf, SPLIT(s=1)=inf
+  K=290|a=0.75: q=0.745 lam=0.0001 c_inf=2.42 A_c=2226 A_t=188.3 A_g=277.5 rho^=0.534 E_x(78, single k=K, unweighted)=61.82
+        E_x per family: L1(beta=0)=1.44e+03, L1(beta=0.5)=inf, L1(beta=1)=inf, L2(s=0.75)=5.01e+03, L2(s=1)=inf, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=inf, HYB(k0=25,s=1)=inf, SPLIT(s=0.75)=2.07e+04, SPLIT(s=1)=inf
+  K=290|a=1.0: q=0.744 lam=0.0001 c_inf=0.482 A_c=2337 A_t=194.6 A_g=1201 rho^=0.548 E_x(78, single k=K, unweighted)=15.07
+        E_x per family: L1(beta=0)=306, L1(beta=0.5)=8.2e+03, L1(beta=1)=inf, L2(s=0.75)=1.22e+03, L2(s=1)=5.29e+03, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=5.29e+03, HYB(k0=25,s=1)=5.29e+03, SPLIT(s=0.75)=5.04e+03, SPLIT(s=1)=5.29e+03
+  K=290|a=1.25: q=0.744 lam=0.0001 c_inf=0.102 A_c=2459 A_t=201.6 A_g=5211 rho^=0.564 E_x(78, single k=K, unweighted)=3.674
+        E_x per family: L1(beta=0)=67.5, L1(beta=0.5)=1.6e+03, L1(beta=1)=inf, L2(s=0.75)=298, L2(s=1)=1.29e+03, L2(s=1.25)=5.58e+03, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=1.29e+03, HYB(k0=25,s=1)=1.29e+03, SPLIT(s=0.75)=1.23e+03, SPLIT(s=1)=1.29e+03
+  K=290|a=1.5: q=0.744 lam=0.0001 c_inf=0.0222 A_c=2597 A_t=209.4 A_g=2.271e+04 rho^=0.58 E_x(78, single k=K, unweighted)=0.8957
+        E_x per family: L1(beta=0)=15.3, L1(beta=0.5)=340, L1(beta=1)=9.11e+03, L2(s=0.75)=72.6, L2(s=1)=314, L2(s=1.25)=1.36e+03, L2(s=1.5)=5.89e+03, L2(s=2)=inf, Linf(s=1.5)=5.89e+03, Linf(s=2)=inf, HYB(k0=5,s=1)=314, HYB(k0=25,s=1)=314, SPLIT(s=0.75)=300, SPLIT(s=1)=314
+  K=290|a=1.75: q=0.744 lam=9.8e-05 c_inf=0.00494 A_c=2753 A_t=218.2 A_g=9.94e+04 rho^=0.596 E_x(78, single k=K, unweighted)=0.2183
+        E_x per family: L1(beta=0)=3.5, L1(beta=0.5)=75.1, L1(beta=1)=1.78e+03, L2(s=0.75)=17.7, L2(s=1)=76.6, L2(s=1.25)=332, L2(s=1.5)=1.44e+03, L2(s=2)=inf, Linf(s=1.5)=1.44e+03, Linf(s=2)=inf, HYB(k0=5,s=1)=76.6, HYB(k0=25,s=1)=76.6, SPLIT(s=0.75)=73.1, SPLIT(s=1)=76.6
+  K=290|a=2.0: q=0.760 lam=8e-05 c_inf=0.00111 A_c=2838 A_t=228 A_g=4.653e+05 rho^=0.614 E_x(78, single k=K, unweighted)=0.05674
+        E_x per family: L1(beta=0)=0.865, L1(beta=0.5)=18.1, L1(beta=1)=401, L2(s=0.75)=4.6, L2(s=1)=19.9, L2(s=1.25)=86.2, L2(s=1.5)=373, L2(s=2)=6.99e+03, Linf(s=1.5)=373, Linf(s=2)=6.99e+03, HYB(k0=5,s=1)=19.9, HYB(k0=25,s=1)=19.9, SPLIT(s=0.75)=19, SPLIT(s=1)=19.9
+  K=340|a=0.5: q=0.726 lam=0.00012 c_inf=12.7 A_c=1112 A_t=134.1 A_g=37.75 rho^=0.349 E_x(78, single k=K, unweighted)=206.6
+        E_x per family: L1(beta=0)=6.48e+03, L1(beta=0.5)=inf, L1(beta=1)=inf, L2(s=0.75)=inf, L2(s=1)=inf, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=inf, HYB(k0=25,s=1)=inf, SPLIT(s=0.75)=inf, SPLIT(s=1)=inf
+  K=340|a=0.75: q=0.726 lam=0.00012 c_inf=2.1 A_c=1144 A_t=135.8 A_g=166.6 rho^=0.357 E_x(78, single k=K, unweighted)=48.25
+        E_x per family: L1(beta=0)=1.21e+03, L1(beta=0.5)=inf, L1(beta=1)=inf, L2(s=0.75)=4.39e+03, L2(s=1)=inf, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=inf, HYB(k0=25,s=1)=inf, SPLIT(s=0.75)=1.88e+04, SPLIT(s=1)=inf
+  K=340|a=1.0: q=0.724 lam=0.00012 c_inf=0.403 A_c=1169 A_t=137.5 A_g=728.8 rho^=0.365 E_x(78, single k=K, unweighted)=11.32
+        E_x per family: L1(beta=0)=247, L1(beta=0.5)=7.17e+03, L1(beta=1)=inf, L2(s=0.75)=1.03e+03, L2(s=1)=4.63e+03, L2(s=1.25)=inf, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=4.63e+03, HYB(k0=25,s=1)=4.63e+03, SPLIT(s=0.75)=4.42e+03, SPLIT(s=1)=4.63e+03
+  K=340|a=1.25: q=0.723 lam=0.00012 c_inf=0.0818 A_c=1196 A_t=139.4 A_g=3193 rho^=0.373 E_x(78, single k=K, unweighted)=2.654
+        E_x per family: L1(beta=0)=52.6, L1(beta=0.5)=1.35e+03, L1(beta=1)=inf, L2(s=0.75)=241, L2(s=1)=1.09e+03, L2(s=1.25)=4.88e+03, L2(s=1.5)=inf, L2(s=2)=inf, Linf(s=1.5)=inf, Linf(s=2)=inf, HYB(k0=5,s=1)=1.09e+03, HYB(k0=25,s=1)=1.09e+03, SPLIT(s=0.75)=1.04e+03, SPLIT(s=1)=1.09e+03
+  K=340|a=1.5: q=0.721 lam=0.00012 c_inf=0.0172 A_c=1225 A_t=141.3 A_g=1.403e+04 rho^=0.382 E_x(78, single k=K, unweighted)=0.622
+        E_x per family: L1(beta=0)=11.4, L1(beta=0.5)=275, L1(beta=1)=7.97e+03, L2(s=0.75)=56.6, L2(s=1)=254, L2(s=1.25)=1.14e+03, L2(s=1.5)=5.14e+03, L2(s=2)=inf, Linf(s=1.5)=5.14e+03, Linf(s=2)=inf, HYB(k0=5,s=1)=254, HYB(k0=25,s=1)=254, SPLIT(s=0.75)=243, SPLIT(s=1)=254
+  K=340|a=1.75: q=0.721 lam=0.00011 c_inf=0.00367 A_c=1256 A_t=143.4 A_g=6.179e+04 rho^=0.39 E_x(78, single k=K, unweighted)=0.1458
+        E_x per family: L1(beta=0)=2.52, L1(beta=0.5)=58.4, L1(beta=1)=1.5e+03, L2(s=0.75)=13.3, L2(s=1)=59.6, L2(s=1.25)=268, L2(s=1.5)=1.21e+03, L2(s=2)=inf, Linf(s=1.5)=1.21e+03, Linf(s=2)=inf, HYB(k0=5,s=1)=59.6, HYB(k0=25,s=1)=59.6, SPLIT(s=0.75)=56.9, SPLIT(s=1)=59.6
+  K=340|a=2.0: q=0.720 lam=0.00011 c_inf=0.000796 A_c=1291 A_t=145.6 A_g=2.727e+05 rho^=0.399 E_x(78, single k=K, unweighted)=0.03414
+        E_x per family: L1(beta=0)=0.562, L1(beta=0.5)=12.7, L1(beta=1)=305, L2(s=0.75)=3.1, L2(s=1)=14, L2(s=1.25)=62.8, L2(s=1.5)=282, L2(s=2)=5.71e+03, Linf(s=1.5)=282, Linf(s=2)=5.71e+03, HYB(k0=5,s=1)=14, HYB(k0=25,s=1)=14, SPLIT(s=0.75)=13.3, SPLIT(s=1)=14
+
+[4] Perron root of the 78-unified Z0 (c,t,g,e,l) and eps* (Perron = 1); A_c at kappa_Q^B = 1e3 as in 78 main row
+    (per family: alpha = alpha_req rounded up to the design grid; K_E in {160, 200, 290, 340})
+  L1(beta=0)             alpha=0.75
+      K=160: C_TA=162 E_x=2.98e+03 rho(1e-6)=2.044 rho(3e-4)=12.975 eps*=3.6e-08 eps_win(te=1)=1.2e-06
+      K=200: C_TA=166 E_x=2.17e+03 rho(1e-6)=2.030 rho(3e-4)=12.647 eps*=1.4e-08 eps_win(te=1)=1.7e-06
+      K=290: C_TA=174 E_x=1.44e+03 rho(1e-6)=2.093 rho(3e-4)=12.602 eps*=0 eps_win(te=1)=2.5e-06
+      K=340: C_TA=177 E_x=1.21e+03 rho(1e-6)=1.901 rho(3e-4)=10.642 eps*=0 eps_win(te=1)=5e-06
+  L1(beta=0.5)           alpha=1.25
+      K=160: C_TA=906 E_x=4.1e+03 rho(1e-6)=2.418 rho(3e-4)=16.251 eps*=5.9e-08 eps_win(te=1)=4.7e-08
+      K=200: C_TA=1.03e+03 E_x=2.44e+03 rho(1e-6)=2.131 rho(3e-4)=14.264 eps*=8.5e-08 eps_win(te=1)=7.9e-08
+      K=290: C_TA=1.29e+03 E_x=1.6e+03 rho(1e-6)=1.995 rho(3e-4)=13.265 eps*=9.8e-08 eps_win(te=1)=1.2e-07
+      K=340: C_TA=1.41e+03 E_x=1.35e+03 rho(1e-6)=1.677 rho(3e-4)=10.892 eps*=1.7e-07 eps_win(te=1)=2.3e-07
+  L1(beta=1)             alpha=1.75
+      K=160: C_TA=8.17e+03 E_x=4.53e+03 rho(1e-6)=2.887 rho(3e-4)=19.306 eps*=2.9e-08 eps_win(te=1)=2.2e-09
+      K=200: C_TA=1.05e+04 E_x=2.75e+03 rho(1e-6)=2.507 rho(3e-4)=16.466 eps*=3.8e-08 eps_win(te=1)=3.7e-09
+      K=290: C_TA=1.61e+04 E_x=1.78e+03 rho(1e-6)=2.295 rho(3e-4)=14.408 eps*=3.8e-08 eps_win(te=1)=5.7e-09
+      K=340: C_TA=1.9e+04 E_x=1.5e+03 rho(1e-6)=1.972 rho(3e-4)=11.593 eps*=5.8e-08 eps_win(te=1)=1.1e-08
+  L2(s=0.75)             alpha=0.75
+      K=160: C_TA=200 E_x=9.13e+03 rho(1e-6)=1.945 rho(3e-4)=12.851 eps*=1e-07 eps_win(te=1)=3.9e-07
+      K=200: C_TA=216 E_x=6.97e+03 rho(1e-6)=1.894 rho(3e-4)=12.450 eps*=1.1e-07 eps_win(te=1)=5.2e-07
+      K=290: C_TA=260 E_x=5.01e+03 rho(1e-6)=1.889 rho(3e-4)=12.303 eps*=9.5e-08 eps_win(te=1)=7.2e-07
+      K=340: C_TA=260 E_x=4.39e+03 rho(1e-6)=1.631 rho(3e-4)=10.303 eps*=1.5e-07 eps_win(te=1)=1.4e-06
+  L2(s=1)                alpha=1.0
+      K=160: C_TA=671 E_x=1.12e+04 rho(1e-6)=2.324 rho(3e-4)=15.602 eps*=6.7e-08 eps_win(te=1)=7.5e-08
+      K=200: C_TA=813 E_x=7.39e+03 rho(1e-6)=2.116 rho(3e-4)=14.179 eps*=8.8e-08 eps_win(te=1)=1.1e-07
+      K=290: C_TA=1.04e+03 E_x=5.29e+03 rho(1e-6)=2.032 rho(3e-4)=13.570 eps*=9.7e-08 eps_win(te=1)=1.6e-07
+      K=340: C_TA=1.08e+03 E_x=4.63e+03 rho(1e-6)=1.713 rho(3e-4)=11.252 eps*=1.6e-07 eps_win(te=1)=3e-07
+  L2(s=1.25)             alpha=1.25
+      K=160: C_TA=2.31e+03 E_x=1.26e+04 rho(1e-6)=2.861 rho(3e-4)=19.210 eps*=3.4e-08 eps_win(te=1)=1.5e-08
+      K=200: C_TA=3.06e+03 E_x=7.84e+03 rho(1e-6)=2.510 rho(3e-4)=16.793 eps*=4.8e-08 eps_win(te=1)=2.4e-08
+      K=290: C_TA=4.16e+03 E_x=5.58e+03 rho(1e-6)=2.344 rho(3e-4)=15.589 eps*=5.6e-08 eps_win(te=1)=3.4e-08
+      K=340: C_TA=4.66e+03 E_x=4.88e+03 rho(1e-6)=1.964 rho(3e-4)=12.812 eps*=9.5e-08 eps_win(te=1)=6.4e-08
+  L2(s=1.5)              alpha=1.5
+      K=160: C_TA=8.23e+03 E_x=1.47e+04 rho(1e-6)=3.811 rho(3e-4)=25.551 eps*=1.2e-08 eps_win(te=1)=3e-09
+      K=200: C_TA=1.15e+04 E_x=8.33e+03 rho(1e-6)=3.213 rho(3e-4)=21.409 eps*=1.8e-08 eps_win(te=1)=5.3e-09
+      K=290: C_TA=1.66e+04 E_x=5.89e+03 rho(1e-6)=2.948 rho(3e-4)=19.408 eps*=1.9e-08 eps_win(te=1)=7.5e-09
+      K=340: C_TA=2e+04 E_x=5.14e+03 rho(1e-6)=2.476 rho(3e-4)=15.860 eps*=3e-08 eps_win(te=1)=1.4e-08
+  L2(s=2)                alpha=2.0
+      K=160: C_TA=1.04e+05 E_x=2.22e+04 rho(1e-6)=9.287 rho(3e-4)=61.998 eps*=0 eps_win(te=1)=9.7e-11
+      K=200: C_TA=1.63e+05 E_x=9.4e+03 rho(1e-6)=7.133 rho(3e-4)=46.790 eps*=0 eps_win(te=1)=2.3e-10
+      K=290: C_TA=2.68e+05 E_x=6.99e+03 rho(1e-6)=6.688 rho(3e-4)=42.622 eps*=0 eps_win(te=1)=3.1e-10
+      K=340: C_TA=3.69e+05 E_x=5.71e+03 rho(1e-6)=5.591 rho(3e-4)=33.505 eps*=0 eps_win(te=1)=6.4e-10
+  Linf(s=1.5)            alpha=1.5
+      K=160: C_TA=8.23e+03 E_x=1.47e+04 rho(1e-6)=9.323 rho(3e-4)=61.990 eps*=0 eps_win(te=1)=3e-09
+      K=200: C_TA=1.15e+04 E_x=8.33e+03 rho(1e-6)=8.117 rho(3e-4)=53.593 eps*=0 eps_win(te=1)=5.3e-09
+      K=290: C_TA=1.66e+04 E_x=5.89e+03 rho(1e-6)=7.850 rho(3e-4)=51.253 eps*=0 eps_win(te=1)=7.5e-09
+      K=340: C_TA=2e+04 E_x=5.14e+03 rho(1e-6)=6.734 rho(3e-4)=43.023 eps*=0 eps_win(te=1)=1.4e-08
+  Linf(s=2)              alpha=2.0
+      K=160: C_TA=1.04e+05 E_x=2.22e+04 rho(1e-6)=17.639 rho(3e-4)=117.329 eps*=0 eps_win(te=1)=9.7e-11
+      K=200: C_TA=1.63e+05 E_x=9.4e+03 rho(1e-6)=13.649 rho(3e-4)=89.643 eps*=0 eps_win(te=1)=2.3e-10
+      K=290: C_TA=2.68e+05 E_x=6.99e+03 rho(1e-6)=12.946 rho(3e-4)=83.379 eps*=0 eps_win(te=1)=3.1e-10
+      K=340: C_TA=3.69e+05 E_x=5.71e+03 rho(1e-6)=10.711 rho(3e-4)=66.139 eps*=0 eps_win(te=1)=6.4e-10
+  HYB(k0=5,s=1)          alpha=1.0
+      K=160: C_TA=755 E_x=1.12e+04 rho(1e-6)=2.311 rho(3e-4)=15.519 eps*=6.8e-08 eps_win(te=1)=7.5e-08
+      K=200: C_TA=883 E_x=7.39e+03 rho(1e-6)=2.108 rho(3e-4)=14.121 eps*=8.9e-08 eps_win(te=1)=1.1e-07
+      K=290: C_TA=1.1e+03 E_x=5.29e+03 rho(1e-6)=2.027 rho(3e-4)=13.535 eps*=9.8e-08 eps_win(te=1)=1.6e-07
+      K=340: C_TA=1.14e+03 E_x=4.63e+03 rho(1e-6)=1.710 rho(3e-4)=11.229 eps*=1.7e-07 eps_win(te=1)=3e-07
+  HYB(k0=25,s=1)         alpha=1.0
+      K=160: C_TA=1.51e+03 E_x=1.12e+04 rho(1e-6)=2.268 rho(3e-4)=15.223 eps*=7.2e-08 eps_win(te=1)=7.5e-08
+      K=200: C_TA=1.57e+03 E_x=7.39e+03 rho(1e-6)=2.082 rho(3e-4)=13.939 eps*=9.2e-08 eps_win(te=1)=1.1e-07
+      K=290: C_TA=1.7e+03 E_x=5.29e+03 rho(1e-6)=2.016 rho(3e-4)=13.453 eps*=9.9e-08 eps_win(te=1)=1.6e-07
+      K=340: C_TA=1.73e+03 E_x=4.63e+03 rho(1e-6)=1.708 rho(3e-4)=11.200 eps*=1.6e-07 eps_win(te=1)=3e-07
+  SPLIT(s=0.75)          alpha=0.75
+      K=160: C_TA=8.17e+03 E_x=3.25e+04 rho(1e-6)=0.866 rho(3e-4)=5.651 eps*=1.6e-06 eps_win(te=1)=1.1e-07
+      K=200: C_TA=1.05e+04 E_x=2.62e+04 rho(1e-6)=0.837 rho(3e-4)=5.420 eps*=1.8e-06 eps_win(te=1)=1.4e-07
+      K=290: C_TA=1.61e+04 E_x=2.07e+04 rho(1e-6)=0.831 rho(3e-4)=5.331 eps*=1.9e-06 eps_win(te=1)=1.7e-07
+      K=340: C_TA=1.9e+04 E_x=1.88e+04 rho(1e-6)=0.738 rho(3e-4)=4.541 eps*=2.9e-06 eps_win(te=1)=3.2e-07
+  SPLIT(s=1)             alpha=1.0
+      K=160: C_TA=8.17e+03 E_x=1.12e+04 rho(1e-6)=0.983 rho(3e-4)=6.343 eps*=1.1e-06 eps_win(te=1)=7.5e-08
+      K=200: C_TA=1.05e+04 E_x=7.39e+03 rho(1e-6)=0.920 rho(3e-4)=5.742 eps*=1.4e-06 eps_win(te=1)=1.1e-07
+      K=290: C_TA=1.61e+04 E_x=5.29e+03 rho(1e-6)=0.916 rho(3e-4)=5.501 eps*=1.4e-06 eps_win(te=1)=1.6e-07
+      K=340: C_TA=1.9e+04 E_x=4.63e+03 rho(1e-6)=0.824 rho(3e-4)=4.639 eps*=2.2e-06 eps_win(te=1)=3e-07
+
+wrote extn_scan.json

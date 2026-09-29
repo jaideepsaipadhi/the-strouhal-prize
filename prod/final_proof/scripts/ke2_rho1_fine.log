@@ -1,0 +1,3 @@
+Rc=4 hx=0.02 Nth=288 Om=0.438 k=60: FD rho0=0.0839 rho1=1.5017 | L3L rho0=0.0983 rho1=1.6759 (L3L/FD: 1.17, 1.12) | Lemma2(FD rho0) rho1=1.881 | Oseen U=1 rho0=0.0778 rho1=1.4481 ; U=1.19 rho1=1.6314 | 1/(nu k Om)=1.237 [N=19584 115s]
+Rc=4 hx=0.02 Nth=288 Om=0.438 k=87: FD rho0=0.0479 rho1=1.0915 | L3L rho0=0.0550 rho1=1.2285 (L3L/FD: 1.15, 1.13) | Lemma2(FD rho0) rho1=1.350 | Oseen U=1 rho0=0.0458 rho1=1.0806 ; U=1.19 rho1=1.1957 | 1/(nu k Om)=0.853 [N=19584 21s]
+Rc=4 hx=0.02 Nth=288 Om=0.438 k=120: FD rho0=0.0304 rho1=0.8374 | L3L rho0=0.0345 rho1=0.9383 (L3L/FD: 1.13, 1.12) | Lemma2(FD rho0) rho1=1.047 | Oseen U=1 rho0=0.0298 rho1=0.8510 ; U=1.19 rho1=0.9278 | 1/(nu k Om)=0.618 [N=19584 6s]

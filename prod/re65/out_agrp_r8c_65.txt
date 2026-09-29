@@ -1,0 +1,45 @@
+
+=== lam0 0.95 (gamma = 6.8), core R = 6  [4 sqrt c = 5.2154] ===
+C1 gap: bound states 2, mu1 -0.95052720, mu2 -0.0185673, overlap^2 >= 0.99764326, form gap >= 0.92924; commutator core 7.62e-03 tail 2.12e-03 => g >= 0.92162
+   membership: ||(1+|eta|)^-4||_w <= 0.9343, ||(1+|eta|)^-5||_w <= 0.3377 (half line); core cost e^{R^2/8} = 90.0
+C2: ||T~||_w <= 1.675378 (delta 3.00e-02)  ||Z||_w <= 1.000283 (delta 2.44e-02)  leak factor 1.000085  C_L~^w <= 1.42318 (D 0.4614)  C_T~^w <= 2.68159 (kE 0.2849, d1 0.4497, B 0.1849)  sup|p| 0.428 sup|p'| 0.269
+   Agmon: c_f 0.941413 (H 0.941396), c_T5 1.332011 (H 1.331335)
+C3 [H-constants (untransferred)]: eps0 C_T 0.3364 | Gamma 1.8379  Gamma_g 3.9389  a_g 0.6613  (2nd-level comm. +6.03e-03)  Gamma_1 3.1311 | b0_A: Gw 3.374 n0 4.987 n1 7.122 m2 19.100 b0_A 25.614 | C_M = max(2c_f, sqrt2 c_T5) 1.8837 -> x R0^-1/2 0.1332, Z2_00 3.412
+C3 [transferred]: eps0 C_T 0.4727 | Gamma 1.8630  Gamma_g 4.6849  a_g 0.6865  (2nd-level comm. +6.10e-03)  Gamma_1 3.3891 | b0_A: Gw 3.632 n0 5.368 n1 8.732 m2 21.347 b0_A 29.195 | C_M = max(2c_f, sqrt2 c_T5) 1.8837 -> x R0^-1/2 0.1332, Z2_00 3.889
+  (1.8s)
+
+=== lam0 0.95 (gamma = 6.8), core R = 6.5  [4 sqrt c = 5.2154] ===
+C1 gap: bound states 1, mu1 -0.95018716, mu2 0, overlap^2 >= 0.99934373, form gap >= 0.94938; commutator core 1.02e-02 tail 1.89e-03 => g >= 0.93917
+   membership: ||(1+|eta|)^-4||_w <= 1.275, ||(1+|eta|)^-5||_w <= 0.3397 (half line); core cost e^{R^2/8} = 196.6
+C2: ||T~||_w <= 1.675173 (delta 1.46e-02)  ||Z||_w <= 1.000055 (delta 1.19e-02)  leak factor 1.000020  C_L~^w <= 1.36835 (D 0.2446)  C_T~^w <= 2.51644 (kE 0.3067, d1 0.5516, B 0.0860)  sup|p| 0.429 sup|p'| 0.270
+   Agmon: c_f 0.941401 (H 0.941396), c_T5 1.331544 (H 1.331335)
+C3 [H-constants (untransferred)]: eps0 C_T 0.3364 | Gamma 1.8379  Gamma_g 3.8721  a_g 0.6562  (2nd-level comm. +5.79e-03)  Gamma_1 3.0530 | b0_A: Gw 3.298 n0 4.829 n1 6.930 m2 18.533 b0_A 24.864 | C_M = max(2c_f, sqrt2 c_T5) 1.8831 -> x R0^-1/2 0.1332, Z2_00 3.311
+C3 [transferred]: eps0 C_T 0.4435 | Gamma 1.8420  Gamma_g 4.4330  a_g 0.6634  (2nd-level comm. +5.81e-03)  Gamma_1 3.1191 | b0_A: Gw 3.364 n0 4.926 n1 7.799 m2 19.097 b0_A 26.228 | C_M = max(2c_f, sqrt2 c_T5) 1.8831 -> x R0^-1/2 0.1332, Z2_00 3.492
+  (3.8s)
+
+=== lam0 0.9 (gamma = 6.6), core R = 6  [4 sqrt c = 5.1381] ===
+C1 gap: bound states 1, mu1 -0.90057258, mu2 0, overlap^2 >= 0.99749241, form gap >= 0.89774; commutator core 7.62e-03 tail 1.96e-03 => g >= 0.89013
+   membership: ||(1+|eta|)^-4||_w <= 0.6879, ||(1+|eta|)^-5||_w <= 0.3372 (half line); core cost e^{R^2/8} = 90.0
+C2: ||T~||_w <= 1.675391 (delta 3.07e-02)  ||Z||_w <= 1.000297 (delta 2.50e-02)  leak factor 1.000089  C_L~^w <= 1.42919 (D 0.4797)  C_T~^w <= 2.71650 (kE 0.2817, d1 0.4918, B 0.1913)  sup|p| 0.428 sup|p'| 0.269
+   Agmon: c_f 0.941414 (H 0.941396), c_T5 1.332078 (H 1.331335)
+C3 [H-constants (untransferred)]: eps0 C_T 0.3364 | Gamma 1.8379  Gamma_g 4.0646  a_g 0.6709  (2nd-level comm. +6.51e-03)  Gamma_1 3.2856 | b0_A: Gw 3.524 n0 5.300 n1 7.503 m2 20.243 b0_A 27.117 | C_M = max(2c_f, sqrt2 c_T5) 1.8838 -> x R0^-1/2 0.1332, Z2_00 3.612
+C3 [transferred]: eps0 C_T 0.4788 | Gamma 1.8715  Gamma_g 4.8546  a_g 0.6982  (2nd-level comm. +6.59e-03)  Gamma_1 3.5899 | b0_A: Gw 3.828 n0 5.758 n1 9.333 m2 22.941 b0_A 31.312 | C_M = max(2c_f, sqrt2 c_T5) 1.8838 -> x R0^-1/2 0.1332, Z2_00 4.171
+  (5.4s)
+
+=== lam0 0.95 (gamma = 6.8), core R = 5.75  [4 sqrt c = 5.2154] ===
+C1 gap: bound states 2, mu1 -0.95079295, mu2 -0.0312202, overlap^2 >= 0.99581575, form gap >= 0.91493; commutator core 6.53e-03 tail 2.31e-03 => g >= 0.90840
+   membership: ||(1+|eta|)^-4||_w <= 0.8444, ||(1+|eta|)^-5||_w <= 0.3373 (half line); core cost e^{R^2/8} = 62.4
+C2: ||T~||_w <= 1.675629 (delta 4.17e-02)  ||Z||_w <= 1.000561 (delta 3.40e-02)  leak factor 1.000164  C_L~^w <= 1.48054 (D 0.6160)  C_T~^w <= 2.90261 (kE 0.2673, d1 0.4079, B 0.2662)  sup|p| 0.427 sup|p'| 0.269
+   Agmon: c_f 0.941425 (H 0.941396), c_T5 1.332448 (H 1.331335)
+C3 [H-constants (untransferred)]: eps0 C_T 0.3364 | Gamma 1.8379  Gamma_g 3.9907  a_g 0.6652  (2nd-level comm. +6.22e-03)  Gamma_1 3.1936 | b0_A: Gw 3.435 n0 5.113 n1 7.275 m2 19.558 b0_A 26.218 | C_M = max(2c_f, sqrt2 c_T5) 1.8844 -> x R0^-1/2 0.1332, Z2_00 3.493
+   transferred threshold FAILS: eps0 C_T = 0.5116
+  (7.2s)
+
+=== lam0 0.98 (gamma = 6.92), core R = 6  [4 sqrt c = 5.2612] ===
+C1 gap: bound states 2, mu1 -0.98050107, mu2 -0.0395958, overlap^2 >= 0.99772684, form gap >= 0.93827; commutator core 7.62e-03 tail 2.22e-03 => g >= 0.93065
+   membership: ||(1+|eta|)^-4||_w <= 1.444, ||(1+|eta|)^-5||_w <= 0.338 (half line); core cost e^{R^2/8} = 90.0
+C2: ||T~||_w <= 1.675370 (delta 2.96e-02)  ||Z||_w <= 1.000275 (delta 2.41e-02)  leak factor 1.000083  C_L~^w <= 1.42017 (D 0.4520)  C_T~^w <= 2.66287 (kE 0.2857, d1 0.4260, B 0.1813)  sup|p| 0.428 sup|p'| 0.269
+   Agmon: c_f 0.941412 (H 0.941396), c_T5 1.331974 (H 1.331335)
+C3 [H-constants (untransferred)]: eps0 C_T 0.3364 | Gamma 1.8379  Gamma_g 3.9042  a_g 0.6587  (2nd-level comm. +5.91e-03)  Gamma_1 3.0903 | b0_A: Gw 3.334 n0 4.904 n1 7.021 m2 18.802 b0_A 25.221 | C_M = max(2c_f, sqrt2 c_T5) 1.8837 -> x R0^-1/2 0.1332, Z2_00 3.359
+C3 [transferred]: eps0 C_T 0.4694 | Gamma 1.8594  Gamma_g 4.6275  a_g 0.6829  (2nd-level comm. +5.97e-03)  Gamma_1 3.3318 | b0_A: Gw 3.576 n0 5.260 n1 8.548 m2 20.896 b0_A 28.584 | C_M = max(2c_f, sqrt2 c_T5) 1.8837 -> x R0^-1/2 0.1332, Z2_00 3.807
+  (9.1s)

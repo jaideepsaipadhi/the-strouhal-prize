@@ -1,0 +1,11 @@
+(a) symbol ratio, w = on-axis Oseen deficit C_D/sqrt(4 pi nu R1), C_D=1.4
+/root/cyl/prod/final_proof/scripts/px_wake.py:10: RuntimeWarning: invalid value encountered in divide
+  return np.max(np.abs(w*xi)/np.abs(1j*(k*Om+xi)+nu*xi**2))
+R1=     100 w=0.225      nan    16.3    8.13    4.07    2.04    1.04   0.545   0.303   0.179   0.103
+R1=     300 w=0.130      nan    9.39     4.7    2.35    1.18     0.6   0.315   0.175   0.104  0.0597
+R1=    1000 w=0.071      nan    5.14    2.57    1.29   0.647   0.329   0.172  0.0958  0.0567  0.0327
+R1=   10000 w=0.023      nan    1.63   0.813   0.407   0.204   0.104  0.0545  0.0303  0.0179  0.0103
+R1=  100000 w=0.007      nan   0.514   0.257   0.129  0.0647  0.0329  0.0172 0.00958 0.00567 0.00327
+   (columns k=0,1,2,4,8,16,32,64,128,290)
+(b) 1-D axis model spectral radius of K (Neumann series for wake term)
+R1=   100 k=0:0.205 k=1:1.22 k=4:1.58 k=16:0.065

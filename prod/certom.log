@@ -1,0 +1,8 @@
+certifying omann at Nr=60 Nt=48 R_n=32 Re=58.0 (lam_e = 0.460i)
+  steady C_D=1.328571 |res|=1.8e-12
+  n = 5761, nnz = 46916 (8.1 per row)
+  Abar in 42.4 s
+  residual in 3.7 s ;  rounding majorant gamma_52 = 5.77e-15
+  *** rho = ||I - Abar M||_inf <= 2.3410e-08 ***
+      ||Abar||_inf = 1.283502e+04
+      ||M^{-1}||_inf <= 1.283502e+04     CERTIFIED

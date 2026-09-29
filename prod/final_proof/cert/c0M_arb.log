@@ -1,0 +1,28 @@
+== chunk 0 1
+h-table: 13823 cells, built 0.2s; max h <= 0.029827; g* = 2/pi, A = 0.043359
+c0 CERTIFIED(arb): sup <= 0.20994   boxes 157   4s
+time 4.8s
+== chunk 1 3
+h-table: 13823 cells, built 0.3s; max h <= 0.029827; g* = 2/pi, A = 0.043359
+c0 CERTIFIED(arb): sup <= 0.20994   boxes 235   7s
+time 7.8s
+== chunk 3 5.5
+h-table: 13823 cells, built 0.3s; max h <= 0.029827; g* = 2/pi, A = 0.043359
+c0 CERTIFIED(arb): sup <= 0.21000   boxes 359   12s
+time 12.7s
+== chunk 5.5 10
+h-table: 13823 cells, built 0.3s; max h <= 0.029827; g* = 2/pi, A = 0.043359
+c0 CERTIFIED(arb): sup <= 0.20996   boxes 612   20s
+time 20.8s
+== chunk 10 15
+h-table: 13823 cells, built 0.2s; max h <= 0.029827; g* = 2/pi, A = 0.043359
+c0 CERTIFIED(arb): sup <= 0.20998   boxes 554   18s
+time 19.2s
+== chunk 15 22
+h-table: 13823 cells, built 0.2s; max h <= 0.029827; g* = 2/pi, A = 0.043359
+c0 CERTIFIED(arb): sup <= 0.20996   boxes 357   11s
+time 12.1s
+== chunk 22 40
+h-table: 13823 cells, built 0.2s; max h <= 0.029827; g* = 2/pi, A = 0.043359
+c0 CERTIFIED(arb): sup <= 0.21000   boxes 758   26s
+time 26.5s

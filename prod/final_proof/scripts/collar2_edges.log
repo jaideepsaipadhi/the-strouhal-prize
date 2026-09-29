@@ -1,0 +1,92 @@
+87 collar2_edges.py -- collar edges e<-t, e<-g (FLOAT, IND).  Lambda_P = 6.025, main row G = 12, K_E = 290
+
+[1] e<-t = C_TA(k) per unit ||Delta u_t||, route (ii) (79 §1.2) vs route (i) (66/78), Lambda = 6.025
+    78 used route (i) with Lambda_R(k) <= W_max ||E_k||_{L2(R^2)} (Plancherel): 97.6 (max at k = 290)
+     k   Lam_R  Lam_c | route(i)  route(ii) 2vb  route(ii) vb |  (1+k)*min
+      0   292.5 188.60 |    83.03      39.77          27.64    |     39.8
+      1   239.6 159.09 |    70.79      32.81          22.86    |     65.6
+      2   219.0 134.08 |    67.25      29.93          20.84    |     89.8
+      4   167.0  97.33 |    55.15      22.98          16.05    |    114.9
+      8   110.8  50.26 |    41.72      15.38          10.78    |    138.4
+     16    72.6  12.44 |    34.06      10.14           7.13    |    172.4
+     32    48.7   2.96 |    31.82       7.03           5.01    |    232.0
+     64    34.5   1.49 |    35.34       5.25           3.81    |    341.0
+    128    25.1   0.75 |    44.33       4.06           3.02    |    524.3
+    256    18.2   0.37 |    58.95       3.19           2.44    |    820.1
+    287    17.2   0.33 |    62.16       3.08           2.36    |    886.0
+    k = 0 route (ii) breakdown: laplace=0.92, u_d1chi=8.06, grad_chi=2.99, u_over_r=0.00, F_transport=24.27, F_react=1.21, circles=2.33  total 39.77
+    aggregate (cv = 2): per-harmonic sup 39.77 | weighted l2, s = 3/4: 215, s = 1: 886 | 12's l1(1+|k|) (l2->l1 C-S): 1.4e+04   [Laplace floor alone: s=1 265, s=3/4 64]
+    aggregate (cv = 1): per-harmonic sup 27.64 | weighted l2, s = 3/4: 165, s = 1: 680 | 12's l1(1+|k|) (l2->l1 C-S): 1.06e+04   [Laplace floor alone: s=1 265, s=3/4 64]
+
+[1b] cutoff placement (k = 0, route (ii)); Lambda over the chi-support S and the ramp A_chi (collar2_ramp.json)
+    localised D^2 constant C_D = 1.0252; Hardy: ||grad u||_[100-d,100] <= 2 d C_D ||Delta u||, ||u|| <= (4/3) d^2 C_D ||Delta u||
+    current (linear ramp [98,99], support [98,100]): 39.77
+    quintic ramp [99, 99.5], support [99, 100]      : Lam_R(S)  243.5, Lam_R(A)  156.1, Lam_h(A)  33.4 -> C_TA(0) =   49.83  [laplace 3.45, u_d1chi 16.13, grad_chi 5.98, u_lap_chi 3.06, F_transport 20.21, F_react 1.01]
+    quintic ramp [99.5, 99.75], support [99.5, 100] : Lam_R(S)  202.1, Lam_R(A)  127.1, Lam_h(A)  33.4 -> C_TA(0) =   70.45  [laplace 6.91, u_d1chi 26.25, grad_chi 9.73, u_lap_chi 9.96, F_transport 16.77, F_react 0.83]
+    quintic ramp [99.75, 99.875], support [99.75, 100]: Lam_R(S)  157.1, Lam_R(A)  102.8, Lam_h(A)  33.5 -> C_TA(0) =  117.92  [laplace 13.83, u_d1chi 42.47, grad_chi 15.75, u_lap_chi 32.20, F_transport 13.03, F_react 0.65]
+
+[2] e<-g per unit column norm, harmonic K = 290 (78 §6 main row)
+    constants: Lambda_R(K) Plancherel 26.83 -> true(256) 18.16;  Lambda_S flat(78) 344.3 -> true 171.2;  Lambda_c(256) 0.373
+    78 g-norm design: a0=0.09796 a1=5.701 a2=555.6 Gam_E=0.5826;  responses per ||wf||: x_A=102.6 y=0.7752 z=0.01944
+    E0  78 as published: route (i), Plancherel Lam_R, flat Lam_S, g-norm    :   254.43
+    E1  = E0 with true Lambda_R(K), Lambda_S                                :   160.59
+    E2  route (ii) for E-hat (Lemma 87-G), 78's constants, g-norm           :    70.15
+    E3  route (ii) + true constants, g-norm (78 design)                     :    35.92
+    E4  route (ii) + true constants, GRAPH norm ||w P L v|| (Lemma 87-N)    :     5.63
+    E4b = E4 with F-transport coefficient v-bar (not 2 v-bar)               :     5.42
+    E3 parts: F 3.06, ramp 0.48, circles 0.01, laplace 0.19, layer 32.19  (trace/w = 6.110)
+    E4 parts: F 0.416, ramp 0.072, circles 0.001, laplace 0.038, layer 5.100  (trace/w = 0.968)
+    theta_g-free comparison (e<-g x Gam per unit data): 78 148.2; E3 20.93; graph norm E4 5.63 (Gam = 1)
+
+[2b] k-dependence of the graph-norm e<-g (route (ii)); w_k = k^alpha; exterior weight (1+k)^s
+    k=  290: x_A=102.6 y=0.7752 z=0.0194 Lam_S=171.2 | E_x(k): alpha=1/2 5.601, 3/4 1.357, 1 0.329 | (1+k)^s E_x at alpha=1/2: s=3/4 394.6, s=1 1629.9
+    k=  600: x_A=65.02 y=0.3901 z=0.00612 Lam_S=143.1 | E_x(k): alpha=1/2 1.793, 3/4 0.362, 1 0.073 | (1+k)^s E_x at alpha=1/2: s=3/4 217.7, s=1 1077.8
+    k= 2000: x_A=45.02 y=0.1728 z=0.00143 Lam_S=106.0 | E_x(k): alpha=1/2 0.392, 3/4 0.059, 1 0.009 | (1+k)^s E_x at alpha=1/2: s=3/4 117.2, s=1 784.0
+    alpha=0.5: E_x(k) ~ k^-1.377  ->  sup_k (1+k)^s E_x(k) finite iff s <= 1.38
+    alpha=0.75: E_x(k) ~ k^-1.627  ->  sup_k (1+k)^s E_x(k) finite iff s <= 1.63
+    alpha=1.0: E_x(k) ~ k^-1.877  ->  sup_k (1+k)^s E_x(k) finite iff s <= 1.88
+
+[3] NK what-if in 78's exact 3x3 assembly (a4b_assemble.py; per-harmonic frame of 78 §8, theta_e = 1 unless stated)
+   P2 eps = 1e-6: C_TA = 39.77, E_x = 35.61 (redesigned g-norm: lam=0.000109, a2=545, Gam_E=0.628)
+  P2 eps = 1e-6
+     theta_T*=100 theta_g*=237 theta_l*=422 theta_e=1 sigma_b=100 | Z0=0.642 [c=0.13, t=0.389, g=0.642, e=0.638, l=0.278]
+     Z2=6.64e+06 [S=6.64e+06, T=6.3e+06, G=5.69e+06] (Omega x E extras: S=33.4, T=524, G=203)
+     ||A||=2.11e+04  Y0=3.6e-08  target (1-Z0)^2/(2 Z2 ||A||) = 4.56e-13  margin (1-Z0)^2/(2 Z2 Y0) = 0.268  -> FAIL
+  P2 eps = 1e-6 [theta_e free]
+     theta_T*=56.2 theta_g*=100 theta_l*=178 theta_e=0.562 sigma_b=100 | Z0=0.649 [c=0.276, t=0.504, g=0.633, e=0.649, l=0.278]
+     Z2=1.03e+07 [S=9.97e+06, T=1.03e+07, G=6.86e+06] (Omega x E extras: S=79.2, T=699, G=203)
+     ||A||=1.02e+04  Y0=2.02e-08  target (1-Z0)^2/(2 Z2 ||A||) = 5.91e-13  margin (1-Z0)^2/(2 Z2 Y0) = 0.298  -> FAIL
+   P4: C_TA = 39.77, E_x = 35.61 (redesigned g-norm: lam=0.000109, a2=545, Gam_E=0.628)
+  P4
+     theta_T*=100 theta_g*=237 theta_l*=422 theta_e=1 sigma_b=100 | Z0=0.642 [c=0.0581, t=0.389, g=0.642, e=0.638, l=0.0178]
+     Z2=6.3e+06 [S=6e+06, T=6.3e+06, G=5.69e+06] (Omega x E extras: S=10.6, T=524, G=203)
+     ||A||=1.93e+04  Y0=3.6e-08  target (1-Z0)^2/(2 Z2 ||A||) = 5.25e-13  margin (1-Z0)^2/(2 Z2 Y0) = 0.282  -> FAIL
+  P4 [theta_e free]
+     theta_T*=31.6 theta_g*=56.2 theta_l*=100 theta_e=0.316 sigma_b=100 | Z0=0.63 [c=0.191, t=0.5, g=0.63, e=0.626, l=0.0178]
+     Z2=1.77e+07 [S=1.49e+07, T=1.77e+07, G=1.18e+07] (Omega x E extras: S=44.6, T=699, G=203)
+     ||A||=5.71e+03  Y0=1.14e-08  target (1-Z0)^2/(2 Z2 ||A||) = 6.79e-13  margin (1-Z0)^2/(2 Z2 Y0) = 0.341  -> FAIL
+   P5: C_TA = 39.77, E_x = 35.61 (redesigned g-norm: lam=0.000109, a2=545, Gam_E=0.628)
+  P5
+     theta_T*=100 theta_g*=178 theta_l*=316 theta_e=1 sigma_b=100 | Z0=0.688 [c=0.0519, t=0.499, g=0.63, e=0.688, l=0.0178]
+     Z2=4.42e+06 [S=4.42e+06, T=2.39e+06, G=1.67e+06] (Omega x E extras: S=2.22, T=699, G=203)
+     ||A||=1.79e+04  Y0=2.33e-08  target (1-Z0)^2/(2 Z2 ||A||) = 6.16e-13  margin (1-Z0)^2/(2 Z2 Y0) = 0.473  -> FAIL
+  P5 [theta_e free]
+     theta_T*=31.6 theta_g*=56.2 theta_l*=100 theta_e=0.316 sigma_b=100 | Z0=0.627 [c=0.164, t=0.496, g=0.627, e=0.626, l=0.0178]
+     Z2=1.38e+07 [S=1.38e+07, T=5.46e+06, G=3.65e+06] (Omega x E extras: S=7.02, T=699, G=203)
+     ||A||=5.66e+03  Y0=7.37e-09  target (1-Z0)^2/(2 Z2 ||A||) = 8.91e-13  margin (1-Z0)^2/(2 Z2 Y0) = 0.684  -> FAIL
+   P5, E_x -> graph-norm value x Gam_E^-1 (upper bound for re-plumbed row g; IND): C_TA = 39.77, E_x = 8.96 (redesigned g-norm: lam=0.000109, a2=545, Gam_E=0.628)
+  P5, E_x -> graph-norm value x Gam_E^-1 (upper bound for re-plumbed row g; IND)
+     theta_T*=75 theta_g*=100 theta_l*=178 theta_e=1 sigma_b=100 | Z0=0.71 [c=0.0533, t=0.663, g=0.628, e=0.71, l=0.0178]
+     Z2=2.52e+06 [S=2.52e+06, T=1.81e+06, G=9.48e+05] (Omega x E extras: S=3.95, T=932, G=203)
+     ||A||=1.34e+04  Y0=1.75e-08  target (1-Z0)^2/(2 Z2 ||A||) = 1.24e-12  margin (1-Z0)^2/(2 Z2 Y0) = 0.955  -> FAIL
+  P5, E_x -> graph-norm value x Gam_E^-1 (upper bound for re-plumbed row g; IND) [theta_e free]
+     theta_T*=42.2 theta_g*=56.2 theta_l*=100 theta_e=0.562 sigma_b=100 | Z0=0.671 [c=0.0948, t=0.661, g=0.627, e=0.671, l=0.0178]
+     Z2=4.42e+06 [S=4.42e+06, T=2.54e+06, G=1.29e+06] (Omega x E extras: S=7.02, T=932, G=203)
+     ||A||=7.54e+03  Y0=9.83e-09  target (1-Z0)^2/(2 Z2 ||A||) = 1.63e-12  margin (1-Z0)^2/(2 Z2 Y0) = 1.25  -> PASS
+
+[3b] eps threshold at P5 with the new C_TA, E_x (redesigned g-norm)
+   eps=1e-03: Z0=1.82 (row e), Z2=2.38e+08, target=0, theta=(31.6,75,1e+04)
+   eps=3e-04: Z0=1.06 (row e), Z2=2.33e+07, target=0, theta=(56.2,133,1e+03)
+   eps=1e-04: Z0=0.887 (row e), Z2=4.45e+06, target=9.98e-14, theta=(75,133,316)
+   eps=3e-05: Z0=0.688 (row e), Z2=5.89e+06, target=4.35e-13, theta=(100,178,422)
+   eps=1e-05: Z0=0.688 (row e), Z2=4.42e+06, target=6.16e-13, theta=(100,178,316)

@@ -1,0 +1,1 @@
+Rc=8 hx=0.03 Nth=256 Om=0.438 k=60: FD rho0=0.0823 rho1=1.4769 | L3L rho0=0.0983 rho1=1.6759 (L3L/FD: 1.19, 1.13) | Lemma2(FD rho0) rho1=1.859 | Oseen U=1 rho0=0.0778 rho1=1.4481 ; U=1.19 rho1=1.6314 | 1/(nu k Om)=1.237 [N=17408 110s]

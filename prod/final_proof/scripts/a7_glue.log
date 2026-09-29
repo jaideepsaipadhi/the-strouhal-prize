@@ -1,0 +1,33 @@
+72 a7_glue.py (INDICATIVE; 54 headline profile ASSUMED)
+   m   gamma^2    sig_m    sigL_m     sigL1_m    [per unit ||grad pi_m||]
+    1  0.9638     2.035   9.828e-04  5.470e-03
+    2  0.8615     3.209   1.007e-03  6.504e-03
+    3  0.5998     4.141   9.359e-04  6.673e-03
+    4  0.5000     4.892   8.107e-04  6.558e-03
+    5  0.4545     5.498   6.730e-04  6.438e-03
+    8  0.4000     6.691   3.689e-04  6.565e-03
+   12  0.3750     7.423   2.566e-04  7.041e-03
+   20  0.3571     7.803   2.540e-04  7.381e-03
+   30  0.3488     7.837   2.550e-04  7.414e-03
+   45  0.3435     7.821   2.545e-04  7.399e-03
+   60  0.3409     7.810   2.542e-04  7.389e-03
+  core modes (m <= M_w): sup sig = 7.837, sup sigL = 1.007e-03, sup sigL1 = 7.414e-03  (sup over computed m; large m decays)
+
+  tail pressure term p_T = sig_T gamma_T / (nu Lam^2):  sig_264 = 7.786, gamma_T = 0.5788
+     L-W conditional (Lam_w^2 = 30730):   p_T = 0.0048
+     PROVED form (Lam_w * Lam_min = 1057): p_T = 0.1386
+     [54's q_pi first term, same conditionality: gamma G beta/(nu Lam_w) = 0.0032]
+
+  core pressure term p_J = (sigL_J + kappa_0 sig_J) kappa_pi / nu ;  kappa_pi = ||grad pi(C L_ct .)||_{T->L2}
+  kappa_2   kappa_0(=k2/Lmin^2)   p_J/kappa_pi (L-W)   p_J/kappa_pi (PROVED)   kappa_pi max for p_J<=0.05 (L-W / PROVED)   worst kappa_pi=gamma_J k2
+   0.60    0.0165                  4.235                4.444              1.18e-02 / 1.13e-02                    0.589
+   1.00    0.0275                  7.037                7.245              7.11e-03 / 6.90e-03                    0.982
+   2.00    0.0550                 14.042               14.250              3.56e-03 / 3.51e-03                    1.963
+
+  obliqueness amplification (72 Lemma P1(c)):  c_A,m <= c_Delta,m / sqrt(1-gamma_m^2)
+     m= 1: x5.257
+     m= 2: x2.687
+     m= 3: x1.581
+     m= 4: x1.414
+     m= 5: x1.354
+     m= 8: x1.291

@@ -1,0 +1,8 @@
+k=     64  scalar majorant int|grad G_lam| = 5.6055   x sqrt(nu k Om) = 5.196
+k=    128  scalar majorant int|grad G_lam| = 3.2734   x sqrt(nu k Om) = 4.291
+k=    290  scalar majorant int|grad G_lam| = 1.9211   x sqrt(nu k Om) = 3.790
+k=    600  scalar majorant int|grad G_lam| = 1.2528   x sqrt(nu k Om) = 3.556
+k=   1200  scalar majorant int|grad G_lam| = 0.8520   x sqrt(nu k Om) = 3.419
+k=   2500  scalar majorant int|grad G_lam| = 0.5744   x sqrt(nu k Om) = 3.327
+k=  10000  scalar majorant int|grad G_lam| = 0.2789   x sqrt(nu k Om) = 3.231
+k= 100000  scalar majorant int|grad G_lam| = 0.0865   x sqrt(nu k Om) = 3.169

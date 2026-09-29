@@ -1,0 +1,72 @@
+[1] f_c crude (Lemma 69-G, PROVED given J no-slip, M_e = 390, 15's slots); w-free; 82 required <= 1e-3
+   main K_E=206: kappa_0=0.0471 kappa_grad=0.8267  f_c=0.1504  (x150 over 1e-3); ell_gc^X = w+ f_c = 2.281
+   main K_E=285: kappa_0=0.0328 kappa_grad=0.6630  f_c=0.1156  (x116 over 1e-3); ell_gc^X = w+ f_c = 2.033
+   main K_E=290: kappa_0=0.0322 kappa_grad=0.6555  f_c=0.1141  (x114 over 1e-3); ell_gc^X = w+ f_c = 2.022
+   main K_E=296: kappa_0=0.0314 kappa_grad=0.6467  f_c=0.1123  (x112 over 1e-3); ell_gc^X = w+ f_c = 2.009
+   main K_E=349: kappa_0=0.0263 kappa_grad=0.5814  f_c=0.0990  (x99 over 1e-3); ell_gc^X = w+ f_c = 1.911
+   pess K_E=206: kappa_0=0.0471 kappa_grad=0.8267  f_c=0.3479  (x348 over 1e-3); ell_gc^X = w+ f_c = 5.276
+   pess K_E=285: kappa_0=0.0328 kappa_grad=0.6630  f_c=0.2641  (x264 over 1e-3); ell_gc^X = w+ f_c = 4.642
+   pess K_E=290: kappa_0=0.0322 kappa_grad=0.6555  f_c=0.2603  (x260 over 1e-3); ell_gc^X = w+ f_c = 4.613
+   pess K_E=296: kappa_0=0.0314 kappa_grad=0.6467  f_c=0.2560  (x256 over 1e-3); ell_gc^X = w+ f_c = 4.579
+   pess K_E=349: kappa_0=0.0263 kappa_grad=0.5814  f_c=0.2242  (x224 over 1e-3); ell_gc^X = w+ f_c = 4.331
+
+[2] Stokes-scale composite (c = 1: exact energy bound for (ik Om + nu A)^-1 on L2 data; 78's c_nn)
+   main K_E=206: r1=0.6538 r0=0.01315  f_c^B(c=1)=0.0949  f_c^B(c=1/2, whole-plane sup)=0.0474  -> c needed for 1e-3: 0.0105
+   main K_E=290: r1=0.5404 r0=0.00898  f_c^B(c=1)=0.0765  f_c^B(c=1/2, whole-plane sup)=0.0383  -> c needed for 1e-3: 0.0131
+   main K_E=349: r1=0.4887 r0=0.00735  f_c^B(c=1)=0.0684  f_c^B(c=1/2, whole-plane sup)=0.0342  -> c needed for 1e-3: 0.0146
+   pess K_E=206: r1=0.6538 r0=0.01315  f_c^B(c=1)=0.2029  f_c^B(c=1/2, whole-plane sup)=0.1015  -> c needed for 1e-3: 0.00493
+   pess K_E=290: r1=0.5404 r0=0.00898  f_c^B(c=1)=0.1620  f_c^B(c=1/2, whole-plane sup)=0.0810  -> c needed for 1e-3: 0.00617
+   pess K_E=349: r1=0.4887 r0=0.00735  f_c^B(c=1)=0.1442  f_c^B(c=1/2, whole-plane sup)=0.0721  -> c needed for 1e-3: 0.00693
+   exact whole-plane symbol: sup_xi |xi|/|i k Om + nu xi^2| = 1/(2 sqrt(nu k Om)), sup 1/|...| = 1/(k Om)
+
+[3] Lemma 91-T (Schur term unfolded) vs 78-T (constant kappa_P^B), main row, K = 290
+   78-T, kappa_P^B = 0.1 (placeholder): Y0..3 = 4.71, 5.11, 5.6, 6.24; m_gt=24.3 kgct=25.9 s_gc=0.00926 rho^=0.519  (78: 0.519)
+   lam_tcB sigma_ct c_nn | kappa_P^B(eff) Y0 Y1 | m_gt kgct lambda_gc s_gc | rho^
+   0.00  0.00 1.0 |  0.000  3.44  3.82 |  17.7  19.4  1.36 0.0093 | 0.256
+   0.00  0.25 1.0 |  0.000  3.44  3.82 |  17.7  19.4  1.36 0.0093 | 0.256
+   0.00  0.50 1.0 |  0.000  3.44  3.82 |  17.7  19.4  1.36 0.0093 | 0.256
+   0.00  1.00 1.0 |  0.000  3.44  3.82 |  17.7  19.4  1.36 0.0093 | 0.256
+   0.00  3.39 1.0 |  0.000  3.44  3.82 |  17.7  19.4  1.36 0.0093 | 0.256
+   0.50  0.00 0.5 |  0.311  5.21  5.82 |  26.8  14.8  0.68 0.0046 | 0.428
+   0.50  0.00 1.0 |  0.311  5.21  5.82 |  26.8  29.5  1.36 0.0093 | 0.583
+   0.50  0.00 2.0 |  0.311  5.21  5.82 |  26.8  59.1  2.71 0.0185 | 0.897
+   0.50  0.25 1.0 |  0.436  6.35  6.96 |  32.8  35.3  1.36 0.0093 | 0.704
+   0.50  0.50 1.0 |  0.561  7.26  7.88 |  37.4  40.0  1.36 0.0093 | 0.801
+   0.50  1.00 1.0 |  0.811  8.71  9.37 |  44.9  47.5  1.36 0.0093 | 0.956
+   0.50  3.39 1.0 |  2.006 13.20 13.91 |  68.1  70.6  1.36 0.0093 | 1.434  FAIL
+   1.00  0.00 1.0 |  0.621  6.95  7.74 |  35.8  39.3  1.36 0.0093 | 1.036  FAIL
+   1.00  0.25 1.0 |  0.871  8.63  9.42 |  44.5  47.8  1.36 0.0093 | 1.273  FAIL
+   1.00  0.50 1.0 |  1.121  9.94 10.73 |  51.2  54.4  1.36 0.0093 | 1.457  FAIL
+   1.00  1.00 1.0 |  1.621 11.98 12.77 |  61.8  64.8  1.36 0.0093 | 1.746  FAIL
+   1.00  3.39 1.0 |  4.011 14.27 14.27 |  73.6  72.4  1.36 0.0093 | 2.014  FAIL
+   1.11  0.00 1.0 |  0.689  7.32  8.15 |  37.8  41.3  1.36 0.0093 | 1.151  FAIL
+   1.11  0.25 1.0 |  0.967  9.09  9.91 |  46.9  50.3  1.36 0.0093 | 1.414  FAIL
+   1.11  0.50 1.0 |  1.244 10.46 11.28 |  54.0  57.2  1.36 0.0093 | 1.618  FAIL
+   1.11  1.00 1.0 |  1.799 12.59 13.34 |  64.9  67.7  1.36 0.0093 | 1.929  FAIL
+   1.11  3.39 1.0 |  4.452 14.27 14.27 |  73.6  72.4  1.36 0.0093 | 2.125  FAIL
+   1.50  0.00 1.0 |  0.932  8.61  9.53 |  44.4  48.4  1.36 0.0093 | 1.599  FAIL
+   1.50  0.25 1.0 |  1.307 10.63 11.51 |  54.8  58.4  1.36 0.0093 | 1.952  FAIL
+   1.50  0.50 1.0 |  1.682 12.16 12.97 |  62.7  65.8  1.36 0.0093 | 2.215  FAIL
+   1.50  1.00 1.0 |  2.432 14.27 14.27 |  73.6  72.4  1.36 0.0093 | 2.517  FAIL
+   1.50  3.39 1.0 |  6.017 14.27 14.27 |  73.6  72.4  1.36 0.0093 | 2.517  FAIL
+   2.00  0.00 1.0 |  1.242 10.17 11.13 |  52.4  56.5  1.36 0.0093 | 2.253  FAIL
+   2.00  0.25 1.0 |  1.742 12.36 13.16 |  63.7  66.8  1.36 0.0093 | 2.699  FAIL
+   2.00  0.50 1.0 |  2.242 13.82 14.27 |  71.3  72.4  1.36 0.0093 | 2.973  FAIL
+   2.00  1.00 1.0 |  3.242 14.27 14.27 |  73.6  72.4  1.36 0.0093 | 3.021  FAIL
+   2.00  3.39 1.0 |  8.022 14.27 14.27 |  73.6  72.4  1.36 0.0093 | 3.021  FAIL
+
+   thresholds (rho^ < 1), c_nn = 1:
+     sigma_ct=0.0: lam_tcB < 0.965
+     sigma_ct=0.5: lam_tcB < 0.662
+     sigma_ct=1.0: lam_tcB < 0.530
+     lam_tcB=0.5: sigma_ct < 1.164
+     lam_tcB=1.0: sigma_ct < 0.000
+     lam_tcB=1.11: sigma_ct < 0.000
+     lam_tcB=0.5, sigma_ct=0: c_nn < 2.324
+
+   heuristic lam_tcB (transport part only, Stokes scale at k = K_E - 50, c = 1): 1.113
+   crude sigma_ct <= K_E Om / Lam_P^2 + nu = 3.386 (IBP: <grad u_t, grad y> = <u_t, A y>)
+
+[4] per-band T<->E-hat loop (no composites) m_gt * ell^Y_tg
+   main: Y0 = 3.44  m_gt = 17.7  ell^Y_tg = 0.006832  loop = 0.121   (82 global-Lambda_P g f_t e_t: 0.96-2.6)   [pess uses main-row E-hat responses: IND]
+   pess: Y0 = 3.73  m_gt = 49.4  ell^Y_tg = 0.0148  loop = 0.731   (82 global-Lambda_P g f_t e_t: 0.96-2.6)   [pess uses main-row E-hat responses: IND]

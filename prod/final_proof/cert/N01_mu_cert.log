@@ -1,0 +1,59 @@
+# regenerated 2026-09-27 (22 §4); chunks: N0, N1, mu k=1..12, 13..22, 23..44 + crude tail k>=45
+N0 in [[1.7373224 +/- 7.79e-9], [1.7398651 +/- 9.11e-9]]
+time 42.7s
+N1 in [[2.3899894 +/- 3.27e-8], [2.3902432 +/- 1.46e-8]]
+time 25.6s
+  k=  1  mubar_k <= [1842.87 +/- 4.14e-3]  (kappa=0.006225)
+  k=  2  mubar_k <= [470.101 +/- 3.32e-4]  (kappa=0.02483)
+  k=  3  mubar_k <= [215.492 +/- 1.06e-4]  (kappa=0.0556)
+  k=  4  mubar_k <= [126.107 +/- 3.58e-4]  (kappa=0.0982)
+  k=  5  mubar_k <= [84.5406 +/- 1.26e-5]  (kappa=0.1522)
+  k=  6  mubar_k <= [61.8173 +/- 3.34e-5]  (kappa=0.217)
+  k=  7  mubar_k <= [48.0069 +/- 5.01e-6]  (kappa=0.292)
+  k=  8  mubar_k <= [38.9591 +/- 2.92e-6]  (kappa=0.3765)
+  k=  9  mubar_k <= [32.6896 +/- 2.85e-5]  (kappa=0.4699)
+  k= 10  mubar_k <= [28.1522 +/- 2.66e-5]  (kappa=0.5714)
+  k= 11  mubar_k <= [24.7522 +/- 3.94e-5]  (kappa=0.6803)
+  k= 12  mubar_k <= [22.1312 +/- 4.66e-5]  (kappa=0.7959)
+  crude tail bound not applicable at K=13 (needs sqrt(K Om/2nu) > 1/(2nu)); chunk only
+max over k=1..12 (Omega in [0.45,0.52]) <= [1842.87 +/- 4.14e-3]
+time 22.0s
+  k= 13  mubar_k <= [20.0624 +/- 4.61e-5]  (kappa=0.9175)
+  k= 14  mubar_k <= [18.3968 +/- 3.15e-5]  (kappa=1.045)
+  k= 15  mubar_k <= [17.0328 +/- 4.12e-5]  (kappa=1.176)
+  k= 16  mubar_k <= [15.8991 +/- 1.86e-6]  (kappa=1.313)
+  k= 17  mubar_k <= [14.9448 +/- 8.14e-6]  (kappa=1.452)
+  k= 18  mubar_k <= [14.1324 +/- 4.12e-5]  (kappa=1.596)
+  k= 19  mubar_k <= [13.4338 +/- 2.00e-5]  (kappa=1.742)
+  k= 20  mubar_k <= [12.8277 +/- 4.02e-5]  (kappa=1.89)
+  k= 21  mubar_k <= [12.2978 +/- 2.22e-5]  (kappa=2.041)
+  k= 22  mubar_k <= [11.8310 +/- 6.97e-6]  (kappa=2.193)
+  crude tail bound not applicable at K=23 (needs sqrt(K Om/2nu) > 1/(2nu)); chunk only
+max over k=13..22 (Omega in [0.45,0.52]) <= [20.0624 +/- 4.61e-5]
+time 14.9s
+  k= 23  mubar_k <= [11.4172 +/- 1.46e-5]  (kappa=2.347)
+  k= 24  mubar_k <= [11.0482 +/- 1.59e-5]  (kappa=2.502)
+  k= 25  mubar_k <= [10.7174 +/- 1.59e-5]  (kappa=2.659)
+  k= 26  mubar_k <= [10.4193 +/- 4.07e-6]  (kappa=2.816)
+  k= 27  mubar_k <= [10.1495 +/- 1.23e-5]  (kappa=2.974)
+  k= 28  mubar_k <= [9.90430 +/- 6.62e-7]  (kappa=3.132)
+  k= 29  mubar_k <= [9.68057 +/- 3.77e-6]  (kappa=3.291)
+  k= 30  mubar_k <= [9.47569 +/- 4.65e-6]  (kappa=3.45)
+  k= 31  mubar_k <= [9.28747 +/- 6.04e-7]  (kappa=3.609)
+  k= 32  mubar_k <= [9.11400 +/- 2.27e-7]  (kappa=3.768)
+  k= 33  mubar_k <= [8.95367 +/- 3.74e-6]  (kappa=3.927)
+  k= 34  mubar_k <= [8.80507 +/- 4.83e-7]  (kappa=4.086)
+  k= 35  mubar_k <= [8.66700 +/- 2.99e-6]  (kappa=4.244)
+  k= 36  mubar_k <= [8.53841 +/- 1.22e-6]  (kappa=4.403)
+  k= 37  mubar_k <= [8.41838 +/- 4.43e-6]  (kappa=4.561)
+  k= 38  mubar_k <= [8.30609 +/- 5.94e-7]  (kappa=4.719)
+  k= 39  mubar_k <= [8.20084 +/- 2.43e-6]  (kappa=4.876)
+  k= 40  mubar_k <= [8.10201 +/- 3.04e-6]  (kappa=5.033)
+  k= 41  mubar_k <= [8.00903 +/- 3.52e-6]  (kappa=5.189)
+  k= 42  mubar_k <= [7.92141 +/- 4.07e-6]  (kappa=5.345)
+  k= 43  mubar_k <= [7.83870 +/- 3.57e-6]  (kappa=5.5)
+  k= 44  mubar_k <= [7.76052 +/- 4.08e-6]  (kappa=5.655)
+  crude uniform bound for all k>=45: [321.506 +/- 2.75e-4]
+max over k=23..44 and crude tail k>=45 (Omega in [0.45,0.52]) <= [321.506 +/- 2.75e-4]
+time 20.8s
+SUMMARY: all 44 k=1..44 lines present; crude tail k>=45 <= 321.506; sup_{|k|>=1, Omega in [0.45,0.52]} mubar_k <= 1842.88 (k=1). Supersedes the stale log (crude-bound 160.753 bug).

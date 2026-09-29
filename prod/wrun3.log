@@ -1,0 +1,5 @@
+box: Re in (0.00, 0.15), Im in (0.40, 0.52);  Re = 58 throughout
+
+--- grid independence at R_n = 32 ---
+   Nr= 60 Nt= 48                N = 1      max|darg|=1.3194 nside=  192 CERTIFIED     C_D=1.3286
+   Nr= 90 Nt= 64                N = 1      max|darg|=0.9336 nside=  384 CERTIFIED     C_D=1.3133

@@ -1,0 +1,238 @@
+              DC: an exponential dichotomy on rescaled shells?
+       A measurement of q and K for the proposed intermediate zone (103 –108 radii)
+
+
+
+
+                                                 Abstract
+        Sources. G. van Baalen, JMFM 9 (2007) 295–342 (published numbering, p. 297). Code and
+    data in /root/cyl/dc/: dc wake.py→dc wake.json (main sweep; about 2 min; detached com-
+    mand in its header), dc neutral.py→dc neutral.json, dc elliptic.py→dc elliptic.json (about
+    3 min), and dc pencil.py→dc pencil artefact.json (a negative control). Everything is float64,
+    so the strongest status available is measured. C4.tex and ledger.json were not modified.
+        Results. (1) In the wake sector (symmetric class, lift = 0), the one-shell transfer map has
+    exactly one neutral direction. Its eigenvector has cosine 0.9996–0.99998 with the drag profile
+    f1 . Its per-shell factor is 2µn with µn = −0.101, −0.030, −0.0094, −0.0030, −0.0010, −0.0003 at
+    X = 103 , . . . , 108 radii (∝ X −1/2 ). It has no slow unstable directions. The stable spectrum
+    starts at µ = −1, so the spectral contraction is ρs = 0.494–0.500 per shell. (2) The dichotomy
+                                                                                                      2
+    constant depends on the norm. The spectral gap does not. In the Gaussian-weighted
+                                                                                   P norm       L2 (eξ /4 ),
+                                                                                            n
+    Ks = 1.003–1.000 and q = ∥T Ps ∥ = 0.495–0.500. The sum over 20 shells is n ∥T Ps ∥ = 0.98–
+    1.00, and ∥T 20 Ps ∥ ≈ 10−6 . In polynomial weights L2 (m): for m = 3, q = 0.86–0.93; for m = 4,
+    q = 2.15–2.41 and Ks = 3.5–3.8, with global constant Keff = supn ∥T n Ps ∥ρ−n    s   = 4.8–5.3. For
+    m ≤ 2 the norm fails (Keff ≥ 34, up to 9 × 103 ), and for m = 0 it also depends on the truncation.
+    (3) The results are scale-uniform over 103 –108 radii and converge like X −1/2 ; I found no scale at
+    which they degrade. Refinement (N , nt , ξmax , the Ψ boundary condition) changes q by at most
+    1.2%. (4) The elliptic, upstream-determined modes contract by at least 2−25 per shell backward,
+    so KE ρE < 10−6 even though KE = 5–46. The potential sector (y ∼ x) has integer exponents
+    ±m with orthogonal angular modes, so K = 1 and qP = 1/2. That sector is infer (analytic), not
+    measured. Verdict (measured for the wake sector, conditional overall). A usable exponential
+    dichotomy exists on rescaled shells, with one neutral direction (drag), and it is uniform in scale.
+    The decisive number is q = 0.50, not “comfortably” below 1/2: it equals 2−1 , which the Hermite
+    gap n = 1 → n = 3 enforces in any norm. It requires an adapted (Gaussian-type) norm or a single
+    global dichotomy with Keff ≈ 5. Restarting the dichotomy shell by shell in L2 (4) compounds:
+    2.420 ≈ 4 × 107 . The intermediate zone is viable in principle, on that condition. Two things are
+    open: the wake–potential coupling constants, and the lateral truncation of the full elliptic problem.
+
+
+Contents
+1 What the paper gives (Shows)                                                                                 2
+
+2 Setup (Infer)                                                                                                2
+
+3 Wake sector: results (Measured, dc wake.json)                                                                2
+
+4 Neutral direction (Measured, dc neutral.json)                                                                3
+
+5 Elliptic modes (Measured, dc elliptic.json)                                                                  4
+
+6 Verdict                                                                                                      4
+
+
+                                                     1
+Conventions
+Shows = read in the paper (page, equation, verbatim quote). Infer = my deduction. Measured =
+float64 computation, with the reproduction command given. Each claim states its argument and then,
+separately, its conclusion. Paper units: Re = 1, λ = 25, xradii = x/λ, a1 = −λCd = −35, a2 = −a1 /2,
+                                              √
+a3 = 0. Similarity variables: t = ln x, ξ = y/ x. One shell is [X, 2X], i.e. ∆t = ln 2. Exponents µ are
+stated relative to the base decay ω ∼ x−1 , so a perturbation ∝ xµ−1 has per-shell factor 2µ .
+
+
+1     What the paper gives (Shows)
+ p. 297, (1.4)–(1.6): “ũa (x, y) = √      a1
+                                               f ( √yx )+ x1 a2 g0 ( xy )−a3 g1 ( xy ) , ṽa (x, y) = 2x a1
+                                                                                                            f1 ( √yx )+ x1 a2 g1 ( xy )+
+                                                                                      
+                                             x 0
+                                                              m e−z 2 /4                         zm
+  a3 g0 ( xy ) , ωa (x, y) = 2x
+                             a1
+                                f1 ( √yx ), with fm (z) = z √             and gm (z) = π1 1+z
+              
+                                                                                                    2 .”
+                                                                  4π
+
+ p. 297: “a1 + 2a2 = 0 (mass conservation)”, and “the first order asymptotics in the wake are
+  completely determined by the net force acting on the obstacle.”
+
+ p. 297 (parabolic reduction): “as we may expect that ∂x2 ω ≪ ∂x ω as x → ∞, the vorticity satisfies
+  (to first order) ∂x ω = ∂y2 ω”.
+
+ p. 297 (two scales): “the terms on the y ∼ x scale are of smaller order than the stated correction
+                                               √
+  order” and “on the given scales (y ∼ x or y ∼ x)”.
+
+
+2     Setup (Infer)
+Argument. Linearise steady NS about e1 + (ũa , ṽa ), with u = ψy , v = −ψx , ω = −∆ψ:
+
+                                        (1 + ũ)ωx + ṽωy + u ∂x ωa + v ∂y ωa = ∆ω.
+
+With ∂x = x−1 D, D = ∂t − 2ξ ∂ξ , ∂y = x−1/2 ∂ξ and ∂x2 = x−2 (D2 − D) (exact), multiply by x. The
+x−1 (D2 − D) terms are O(x−1 ) in the wake and are dropped (the paper’s p. 297 reduction). They are
+kept in the elliptic check of §5. Set ψ = XΨ with Ψξξ = −ω, Ψ(0) = 0 and outer condition Ψξ = 0
+(N) or Ψ = 0 (D). This gives
+                                        √
+                 U − cB G ωt = U E − xṽ ∂ξ − cA ∂ξ G − cB EG + ∂ξ2 ω,      E = 2ξ ∂ξ ,
+                                                                 
+
+                                             √
+where U = 1 + a1 x−1/2 f0 + x−1 a2 g0 (ξ/ x), cA = 2a√1x (−f1 − 2ξ f1′ ), cB = 2a√1x f1′ , and G = −∂ξ−2 .
+Lift = 0 gives ω odd, so the domain is ξ ∈ (0, ξmax ] with Dirichlet conditions at both ends. The
+exact (non-frozen) shell map T comes from Crank–Nicolson in t with nt steps, and it is rescaled by
+2 (relative to the
+               p base). Projections are computed by2 ordered Schur decomposition            and a Sylvester
+                            2                                                     2 m
+solve: ∥P ∥ = 1 + ∥Y ∥ . All norms are weighted: L (m) with weight (1 + ξ ) , or Gaussian with
+  2
+eξ /4 . Conclusion. The wake-sector shell operator is a well-defined matrix. Its dichotomy data (µ,
+Ks , ∥T Ps ∥, Keff , projection drift) are computable in any chosen norm.
+
+
+3     Wake sector: results (Measured, dc wake.json)
+Defaults: N = 200, ξmax = 40, nt = 48, Ψ-BC N, neutral band |µ| < 1/4.
+
+
+
+
+                                                                   2
+                                                                                     P20
+ X (radii)       µn       µs,max     ρs       Ks [m=4]   q=∥T Ps ∥ [m=4]      Keff    1    ∥T n Ps ∥   drift ∥Ps (2X) − Ps (X)∥
+        103   −0.1014    −1.018    0.4938      3.464           2.154          4.78        4.39                     0.113
+        104   −0.0303    −1.007    0.4977      3.665           2.314          5.09        4.76                     0.030
+        105   −0.0094    −1.002    0.4992      3.721           2.362          5.19        4.87                    0.0089
+        106   −0.0030    −1.001    0.4997      3.739           2.377          5.22        4.91                    0.0028
+        107   −0.0010    −1.000    0.4999      3.744           2.382          5.23        4.92                    0.0009
+        108   −0.0003    −1.000    0.4999      3.746           2.383          5.23        4.93                    0.0003
+
+In every run there is one neutral eigenvalue and no slow unstable eigenvalue (nunstable = 0). The next
+stable exponents are −2, −3, . . . (Hermite n = 5, 7, . . . ).
+
+Norm dependence           (X = 103 / 108 radii):
+                                                                                                       P20
+    norm                                           Ks          q = ∥T Ps ∥           Keff               1    ∥T n Ps ∥
+                   2
+    Gaussian L2 (eξ /4 ) (ξmax = 20 and 24)   1.003 / 1.000   0.495 / 0.500      1.003 / 1.000         0.98 / 1.00
+    L2 (3)                                     1.68 / 1.76     0.86 / 0.93         5.2 / 4.9           2.04 / 2.17
+    L2 (4)                                     3.46 / 3.75     2.15 / 2.38         4.8 / 5.2           4.39 / 4.93
+    L2 (6)                                       26 / 29         22 / 24            61 / 67              48 / 54
+    L2 (2)                                     1.36 / 1.29     1.07 / 1.00          38 / 34             4.5 / 4.3
+    L2 (1)                                      5.5 / 3.9       5.1 / 3.9          478 / 421             30 / 26
+    L2 (0)                                       72 / 47         67 / 47       9 × 103 / 8 × 103        424 / 350
+
+Argument. The eigenvalues are the same in every norm; this is the truncated Hermite spectrum,
+µ = 0, −1, −2, . . . at leading order. The transient constants are not the same. For m ≤ 2 the
+untruncated operator has essential spectrum near the neutral line (a Gallay–Wayne-type picture;
+infer). In the truncated problem it shows up as non-normal transients: Keff ≥ 34, and for m = 0, Ks
+grows with the box (72 at ξmax = 40 versus 237 at ξmax = 80, N = 300). That growth is a truncation
+artefact, and those norms are excluded. For m = 4, Ks changes by 0.0% from ξmax = 40 to 80 and by
+1% from N = 200 to 400, so the box does not produce it. Conclusion. A dichotomy exists in the
+Gaussian norm with K ≈ 1, q = 0.50, and in L2 (3–4) with a global constant Keff ≈ 5. It does not
+exist in any useful form in L2 (m ≤ 2).
+
+Resolution and boundary robustness. At X = 103 / 108 radii, m = 4: N 200 → 400 changes q
+by +1.2% / +1.1%. nt 48 → 96 changes it by < 0.01%. ξmax 40 → 80 changes it by 0.0%. Switching
+the Ψ-BC from N to D changes it by +0.7% / 0.0%, and µn goes from −0.101 to −0.093 at 103 radii.
+The noise is ≤ 1.2% in every case, far below every distinction drawn here.
+
+
+4     Neutral direction (Measured, dc neutral.json)
+Argument. The dominant eigenvector of 2T has cosine with f1 equal to 0.99963, 0.999972 and
+0.999983 at 103 , 105 and 108 radii. Since ∂a1 ωa = f√   1 /(2x), this is the drag direction. The per-shell
+factors are 0.932, P0.9935 and 0.99978, so |µn | ≈ 3.2/ X paper . The cumulative drift over the 20 shells
+from 103 radii is 2 µn ≈ 2−0.34 ≈ 0.79, which is bounded (no compounding). The model with no base
+flow gives µn = 0 exactly. It is the only neutral direction in the symmetric class. Outside that class,
+the even (circulation/lift, a3 ) Hermite n = 0 mode would sit at µ = + 21 ; it is removed by lift = 0
+(infer, analytic). In the potential sector the source mode ψ ∝ θ (a2 ) is also neutral. It is slaved to
+a1 by the p. 297 relation a1 + 2a2 = 0, so it is not an independent unknown (infer). I saw no Jordan
+block, i.e. no ln x secular growth, at the linear level: Kneutral = Ks , finite. The a6 ln x term of (1.9) is
+
+
+                                                         3
+therefore not produced by the linearisation; it is presumably nonlinear (infer). Conclusion. There
+is one scalar Lyapunov–Schmidt unknown (drag), plus the slaved a2 .
+
+
+5    Elliptic modes (Measured, dc elliptic.json)
+Argument. I kept x−1 (D2 − D) in a frozen-X quadratic pencil on the wake box, with companion
+state (ω, Ψ, X −1/2 Dω, X −1/2 DΨ). The slow spectrum reproduces the parabolic values (µn = −0.102
+at 103 radii, −0.0095 at 105 , −0.0003 at 108 ). The upstream-determined
+                                                                     √       modes have µ ≥ 25.9 (103 ),
+≥ 167 (105 ) and ≥ 5237 (108 ), and the smallest of them scale like π X/ξmax . They are Laplace modes
+of the lateral box ; in the true geometry they are replaced by the potential-sector rm modes of the next
+paragraph. The projection norm between the fast and slow sets is KE = 5–46, and it depends on the
+box. Even so, KE 2−µmin ≤ 46 · 2−25 < 2 × 10−6 . Conclusion. The elliptic unstable part is harmless
+for q. Its only effect is to carry the box artefact, and that artefact must not be read as the physical
+weak hyperbolicity.
+
+Potential sector (Infer). In s = ln r the Laplacian r−2 (∂s2 + ∂θ2 ) is autonomous. Odd ψ gives
+ψ = r±m sin mθ with µ = ±m. These modes are orthogonal in θ, and the energy norm diagonalises
+the ± pair, so K = 1 and qP = 2−1 in both directions. Conclusion. The weakest genuine unstable
+rate is µ = +1 (a uniform-stream perturbation), again giving 1/2 per shell.
+
+Negative control
+               √     (Measured, dc pencil artefact.json). Freezing the full pencil in ξ out to
+y = x (ξmax = X) is wrong, because in the y ∼ x region the ξ-Mellin ansatz is not autonomous. The
+result was 14 (N = 60) and then 7 (N = 90) spurious “neutral” complex modes, with Ks = 7 × 105
+rising to 2 × 107 as N grows. The count and K do not converge, which is the H3-artefact / NF-tail
+signature. These numbers are discarded, and the two scales are treated separately (p. 297: “y ∼ x or
+     √
+y ∼ x”).
+
+
+6    Verdict
+RI1. The verdict rests on two quantities: q = ∥T Ps ∥ on one shell in the chosen norm, and K (or Keff ).
+In the adapted Gaussian norm, q = 0.495–0.500 and K = 1.00 (signal), with refinement noise < 0.1%.
+In L2 (4), q = 2.15–2.41 and Keff = 4.8–5.3 (noise ≤ 1.2%). Argument. (a) There is a spectral
+gap in the wake sector: neutral µn → 0, stable ≤ −1, no slow unstable modes. It is uniform across
+103 –108 radii, with X −1/2 convergence. (b) The stable contraction ρ = 1/2 per shell is fixed by the
+n=1 → n=3 Hermite gap, and no choice of norm improves it. (c) With K = 1 (Gaussian), q = 1/2 and
+the 20-shell product is 2−20 ; the Lyapunov–Perron sum is ≈ 1. With polynomial weights the per-shell
+q > 1. The global constant Keff ≈ 5 is still uniform over 20 shells, so errors compound only if the
+dichotomy is restarted shell by shell: 2.420 ≈ 4×107 . (d) Non-autonomy (projection drift 0.11 per shell
+at 103 radii, falling like X −1/2 ) is a small roughness perturbation of the Gaussian-norm dichotomy:
+0.036/(1 − ρ) ≈ 0.07. (e) The elliptic and potential parts have q ≤ 1/2. Conclusion. measured
+(wake sector): a usable dichotomy with exactly one neutral direction (drag), uniform in scale, q = 0.50
+per shell and ≈ 10−6 over 20 shells in an adapted norm. conditional (the scheme as a whole): the
+intermediate zone is viable in principle, provided that (i) the Lyapunov–Perron argument is set in
+a Gaussian-type norm, or as one global dichotomy across all shells in L2 (3–4) rather than
+                                                                                        P validated
+shell by shell, and (ii) the nonlinear and near-zone remainder constants fit under 1/ ∥T n P ∥ ≈ 1
+(Gaussian) or ≈ 1/5 (L2 (4)). q is not “comfortably” ≤ 0.5: it sits exactly at 0.5. open: the
+                                                    √
+wake↔potential coupling constants across y ∼ x . . . x (not measured; they need a genuinely 2D
+
+
+
+                                                   4
+shell computation), and whether L2 (≤ 2)-type data from the near zone can be accommodated. The
+proposal is not closed-negative.
+
+
+
+
+                                              5
+

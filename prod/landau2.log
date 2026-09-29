@@ -1,0 +1,16 @@
+MODE AT Re_c BY EIGENVECTOR CONTINUATION:
+   sigma = -4.0377e-10   Om = 0.46072378   (expected 0 and 0.46072378)
+   gate passed.
+
+null vectors: |A q| = 1.30e-10  |A^H p| = 1.30e-10   <p,Bq> = -4.0189e-02 -2.3568e-02j
+second order: |A20| = 6.833e-03  |A00| = 2.698e-02  (|q| = 1.000e+00)
+
+*** ell = -6.898585e-06 +1.706141e-04j    Re(ell) = -6.898585e-06  ->  SUPERCRITICAL ***
+sigma' = +3.302391e-03   (continuation gave 3.2018e-03)
+||q_u||_X = 3.123271e-01
+
+*** LANDAU COEFFICIENT in the mu = c a^2 normalisation:  c = +2.141471e-02 ***
+   a_required = sqrt(3.30/c) = 12.4137      [Re=50 from the physical Re_c ~ 46.7]
+   a_required = sqrt(23.10/c) = 32.8435      [Re=50 from THIS grid's Re_c = 26.9]
+   current a = 0.1448  ->  factor 85.7 short (dRe = 3.3)
+   (§75's bound-derived estimate was a >= 3.02)

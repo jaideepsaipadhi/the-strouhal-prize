@@ -1,0 +1,353 @@
+         W14: the periodic sector linearised about the mean wake
+      Resonance absorption, decay under Lmean , phase mixing, and what happens to W9
+
+
+
+
+                                                 Abstract
+         Sources. G. van Baalen, JMFM 9 (2007) 295–342 (published numbering; text via pdftotext
+     -layout, page numbers from the running heads); rp/RP.tex, rp/referee/REF RP.tex (lemmas
+     R1–R6 as corrected there, CL2 = 0.8276). Artifacts in /root/cyl/w14/: w14 model.py→w14 model.json
+     (about 8 min; run it with setsid nohup python3 /root/cyl/w14/w14 model.py &, since a 2-min
+     shell limit kills it), w14 conv.py→w14 conv.json (1 min), w14 sizing.py→w14 sizing.json (in-
+     stant). C4.tex and ledger.json were not modified.
+         Results. (a) Within the periodic sector, linearising about the mean wake absorbs the resonant
+     term u0 ∂x ωn . By Kato’s inequality the transport part of Lmean is dominated pointwise by a
+     real, positivity-preserving problem, and the imaginary (phase) potential drops out entirely. In
+                                                                        √            2
+     the parabolic far-field model the result is |ωn (x)|1 ≤ (1 − cu / x0 )−1 e−α (x−x0 ) |w|1 (Lemma M1,
+                                                                                               2 2
+     proved for the model). The factor that replaces the absolute-value resolvent ecu α /β ≈ e98 is
+     therefore 1.11 at x0 = 400 radii. For the full elliptic operator one gets pointwise domination by
+     the α = 0 mean-flow problem (M2, conditional, on a standard comparison principle); keeping
+     β there is open. The resonance is not gone everywhere. It reappears in the Lipschitz derivative
+     of the periodic solution with respect to the mean, with cu replaced by the periodic amplitude ϵp .
+     If instead the base flow is frozen at the explicit Oseen wake, it reappears in the diagonal block
+     with cu replaced by the size ρr of the mean remainder, which decays like x−1+φ (§1.4, infer).
+     The floor drops from 1.0 × 104 radii to 1.0 × 104 (ϵp /cu )2 radii or to about 140 radii, respectively
+     (unit constants). (b) Decay rate under Lmean : asymptotically β ≃ τ 2 , as for the uniform stream.
+     Phase mixing is real but of order β, not τ 2 c2u ≈ 307β. Measured extra rate: 0.9β averaged over
+                                                     over [104 , 1.1 × 104 ], decreasing with x (measured).
+     [100, 1000] radii, 0.6β over [400, 1300], 0.06β √
+     The referee’s Gaussian rate needs P = τ cu x ≲ 1, i.e. x ≲ 2 radii, where |u0 | ≥ 1.4 and the
+     linearisation does not exist. So the heuristic is closed-negative in every regime where it could
+     apply. Phase transformations are Lp -isometries, so WKB gains nothing by itself (M3, proved).
+     (c) W9 is not tamed. The feedback half of the loop, un · ∇ω0 , becomes part of Lmean only formally:
+     Kato positivity does not control it, and the α−2 in the velocity reconstruction is kinematic and
+     base-flow independent. What changes is that the coefficient ρ can be replaced by the explicit mean-
+     wake vorticity cω = sup x|ω0 | = 4.23, plus a remainder of size ρ with an extra x−1/2 . The τ -power
+     (τ −3 or τ −4 ) and the x−3/2 are unchanged. The weight mismatch shrinks to a φ-level L1 issue.
+     W9: open, as before. Remaining hardest item: a linear bound for the mean-wake spatial operator
+     including un · ∇ω0 with an O(τ −1 ) velocity constant (W9′ ). (d) At Re = 50 the steady sector still
+     binds: 1.2 × 107 –3.4 × 108 radii ×(C1 C2 )4 at κs = 14 . With W12, the periodic condition moves
+     from max(104 resonance, . . . ) to the W9 loop: 5.0 × 102 radii ×C 2/3 (explicit-coefficient, oscillation
+     route) up to 5.7×104 radii ×C 2/3 (ρ, absolute-value route). These are unit-constant lower sketches,
+     not conservative values.
+
+
+Contents
+1 Task 1: setting up W14                                                                                    2
+  1.1 What the paper gives (Shows) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          2
+  1.2 The linearised operator (Infer) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         2
+
+
+                                                     1
+     1.3    Absorption: argument . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
+     1.4    *Where the resonance goes in the full fixed point (Infer) . . . . . . . . . . . . . . . . .         4
+
+2 Task 2: decay under Lmean ; phase mixing                                                                      4
+
+3 Task 3: W9 under W14                                                                                          5
+
+4 Task 4: numerical check (summary)                                                                             5
+
+5 Task 5: verdicts                                                                                              6
+
+
+Conventions
+Status words as in RP. Shows = read in the paper (page, item, verbatim quote); Infer = my deduction.
+Each numbered claim gives its argument first and then, in a separate sentence, its conclusion. Paper
+units: Re = 1, xradii = xpaper /λ, λ = 25. α = nτ ; I use n = 1 and τ ∈ {0.0145, 0.015} (the
+REF RP range 0.0145–0.0163 changes nothing qualitatively; w14√sizing.json has all three). The
+drag coefficient a1 = −λCd = −35 is negative (deficit), cu = |a1 |/ 4π = 9.87, and |u0 | ≤ cu x−1/2 .
+
+
+1      Task 1: setting up W14
+1.1        What the paper gives (Shows)
+ Equation, p. 299, (1.11): “∂x ωn = ηn , ∂x ηn = ηn − ∂y2 ωn + inτ ωn + qn , ∂x un = −∂y vn , ∂x vn =
+  ∂y un + ωn , with q = uη + v∂y ω”. The product in q is a convolution in n (from (1.10), p. 299).
+
+ Mean-wake asymptotics, p. 297, (1.4)–(1.6): “ũa (x, y) = √
+                                                            a1
+                                                               f ( √yx ) + x1 (a2 g0 ( xy ) − a3 g1 ( xy )), ṽa =
+                                                              x 0
+                                                                            2
+    a1     √y                        a1     √y                    m e−z /4
+    2x f1 ( x ) + . . ., ωa (x, y) = 2x f1 ( x ), with fm (z) = z          ”. The refined form (1.9), p. 298, adds
+                                                                     √
+                                                                       4π
+        1                          y            y 
+    “− 2x (a4 + a6 ln(x))f1 ( x ) + a5 h( x ) ”. Cor. 1.6, p. 303: “solutions to (1.1) in Cu (ρ) satisfy . . .
+                                  √            √
+
+    |||u − ua |||∞, 9 −(1+ε)φ + |||v − va |||∞, 3 −(1+ε)φ ≤ C”. Here a1 is the output functional of Cor. 1.5,
+                    8                   R       2
+    p. 303: “a1 = (−M0 (IP0 w) − Ω+ P0 (v(x, y)ω(x, y)) dxdy, . . .)”. P. 298 (after (1.9)) shows that a1
+    is time-independent: “for some constants a1 , a4 , a5 and a6 and time periodic functions a2 and a3 ”.
+
+ The slaving mechanism, p. 304: “this quantity is slaved to an inhomogeneous nonlinear term built
+  from the n = 0 harmonic of the vorticity and the nth harmonic  of an ‘Eulerian mode’ . . . both
+  modes decaying only algebraically”. P. 308: “PP (x) = P0 ω(x) Pu(x) + . . .”.
+
+1.2        The linearised operator (Infer)
+Write u = e1 + U0 + n̸=0 einτ t Un , where U0 = (u0 , v0 ) is the time-mean and ω0 , η0 are its vorticity
+                       P
+and ∂x -vorticity. The n-th component of q splits exactly as
+                                                               P
+         qn =     u0 ηn + v0 ∂y ωn +    un η0 + vn ∂y ω0     + m̸=0,n (um ηn−m + vm ∂y ωn−m ) .
+                  |      {z      }      |      {z      }       |            {z                }
+                 Tn : transport by the mean   Fn : feedback (Biot–Savart)       Nn : osc×osc
+
+Uniform-stream scheme (paper, RP): Lunif ωn := ∂x2 ωn − ∂x ωn + ∂y2 ωn − inτ ωn = qn , with all of qn in
+Duhamel. W14: Lmean ωn := Lunif ωn − Tn − Fn = Nn , i.e.
+                                                                          
+ Lmean ωn = ∆ωn − (1 + u0 )∂x ωn − v0 ∂y ωn − inτ ωn − un ∂x ω0 + vn ∂y ω0 ,    Un = BS[ωn ] + LE νn ,
+
+
+                                                              2
+where BS is the paper’s reconstruction (Lu , Lv , K12 , K13 ) and LE νn is the Eulerian mode. It helps
+to write Lmean = Ltr − F , where the transport operator Ltr = ∆ − b · ∇ − inτ has the divergence-free
+drift b = e1 + U0 (local), and F is the nonlocal feedback.
+    Which term is resonant. On a vorticity mode, ηn ≃ Λ− ωn with Λ− (0, α) = −iα − β + O(α3 ).
+So u0 ηn ≃ −iαu0 ωn : a purely imaginary potential of size αcu x−1/2 , matched to the propagator’s own
+phase. This is REF RP F3’s resonant Picard term. v0 ∂y ωn is O(x−3/2 ) and not resonant. Fn is not
+resonant: the Eulerian velocity does not oscillate in x (its kernel K0 = e−|k|x contains no τ , p. 307:
+“K0 (x, k) = e−|k|x ”).
+
+1.3   Absorption: argument
+Lemma M1 (Kato      domination, parabolic model; proved).    Model: (1 + u0 )∂x W = ∂y2 W − v0 ∂y W −
+        2       −2
+ iα+α (1+u0 ) W on x ≥ x0 , W (x0 ) = w. Here ∂x ω is replaced by −(α/(1+u0 ))2 ω, the streamwise
+                                                     2
+
+diffusion of the transported phase; at u0 = 0 this gives the rate α2 = β(1 + O(α2 )). (u0 , v0 ) is the
+leading Oseen wake, so ∂x u0 + ∂y v0 = 0 and −cu x−1/2 ≤ u0 ≤ 0. For x0 > c2u ,
+                                          2
+                                       e−α (x−x0 )
+                         |W (x)|1 ≤           √ |w|1 ,      |W (x, y)| ≤ ϱ(x, y),
+                                      1 − cu / x0
+
+where ϱ ≥ 0 solves the same equation with iα deleted and ϱ(x0 ) = |w|.
+
+Proof. Kato’s inequality ∂y2 |W | ≥ Re(sgnW ∂y2 W ) (distributional sense) gives (1+u0 )∂x |W | ≤ ∂y2 |W |−
+v0 ∂y |W | − α2 (1 + u0 )−2 |W |. The term iαW contributes Re(iα)|W | = 0. Pointwise domination    follows
+                                                             √                1 : put E = (1+u )|W | dy.
+                                                                                         R
+by the parabolic comparison principle, since 1+u0 ≥ 1−c R u /  x 0 > 0. For L                    0
+Using ∂x u0 = −∂y v0 and integrating by parts, E ′ ≤ ∂y2 |W | − α2 (1 + u0 )−2 |W | ≤ −α2 E, because
+                                                                      R
+                                                       √
+(1 + u0 )−2 ≥ 1 ≥ 1 + u0 . Finally |W |1 ≤ E/(1 − cu / x) and E(x0 ) ≤ |w|1 . □
+
+Lemma M2 (elliptic domination; conditional). For the full transport operator, Ltr ω = 0 in x > x0
+with trace w gives ∆|ω| − b · ∇|ω| ≥ 0, again by Kato. Hence |ωn | ≤ Ω[|w|], where Ω solves the n = 0
+mean-flow problem ∆Ω − b · ∇Ω = 0 with Ω(x0 ) = |w|. This is conditional on the comparison principle
+in the half-plane within the paper’s decaying class (standard Phragmén–Lindelöf type; not written out).
+It loses β: the α-dependence disappears completely.
+
+Lemma M3 (phase transforms; proved). For every real Φ(x, y), ω = e−iαΦ v gives |v| = |ω| point-
+wise, so every Lp norm is unchanged. The transformed operator is ∆v − (b + 2iα∇Φ) · ∇v − (α2 |∇Φ|2 +
+iα∆Φ)v+iα(b·∇Φ−1)v. For every non-constant Φ it has a complex drift, so Kato’s positivity argument
+does not apply to it. In the L2 energy identity, the damping α2 |∇Φ|2 is exactly offset, by Cauchy–
+Schwarz, by the indefinite term from 2iα∇Φ · ∇. (The last sentence is an identity-level observation,
+not a sharp statement.)
+
+    Conclusion (absorbed or moved?). Within the periodic diagonal block the resonant term
+is absorbed*. After M1, no term proportional to αu0 remains in any remainder,
+                                                                        √          and the constant
+         √                                                                              2 2
+(1 − cu / x0 )−1 contains no α. The absolute-value resolvent, supz e2αcu z−βz = ecu α /β = e97.6
+(picard absolute resolvent log), is replaced by 1.25/1.11/1.02 at x0 = 100/400/104 radii. Di-
+rect versus WKB, over all phase choices: the direct linearisation is cleaner. By M3 no choice
+of Φ improves any norm, and every non-constant Φ destroys the positivity that M1 and M2 run on.
+                                                                                                 √
+WKB is useful for describing the solution (phase αΦ with ∂y Φ → −cu sgn(y)Γ( 12 , ξ 2 /4), ξ = y/ x),
+not for bounding it.
+
+
+
+
+                                                    3
+1.4   *Where the resonance goes in the full fixed point (Infer)
+The base flow is the n = 0 part of the unknown, so there are two admissible choices, and I bound both.
+(A)
+  R Base =        the current iterate’s mean. The periodic solution depends on U0 through the phase
+α (1 +   u   ) −1 . For two means that differ by δu ≤ δ x−1/2 , the difference of the periodic vorticity is
+           0                                        0
+       R                      √     √
+≈ |eiα δu0 − 1| |ωn | ≤ α 2δ( x − x0 )|ωn |. This is REF RP’s resonance computation with the mean
+replaced by the mean difference, and multiplied by the periodic amplitude ϵp (|ωn | ≲ ϵp e−θβ(x−x0 ) ).
+                                                                                   √
+The off-diagonal Lipschitz block ∂(periodic)/∂(mean) therefore carries ϵp /(eτ x0 ) relative to δ, and
+contraction needs x0 ≳ (2ϵp /(eτ ))2 , i.e. 1.0 × 104 (ϵp /cu )2 radii. (B) Base = the explicit Oseen
+wake ua1 , with a1 fixed as a parameter and closed afterwards by a scalar equation. The diagonal
+block keeps the remainder u0 − ua1 = O(ρr x−1+φ ) (Cor. 1.5/1.6 rates). Its first Picard correction has
+relative size supz αzx−1+φ
+                         0   e−βz = x−1+φ
+                                      0    /(eτ ) for x0 β ≫ 1. So x01−φ ≳ 2ρr /(eτ ), which is ≈ 3.6 × 103
+paper = 140 radii at ρr = 70, φ → 0. The (a4 + a6 ln x) terms of (1.9) should also go into the base;
+otherwise ln x/x costs an extra ln2 . Conclusion. The resonance is absorbed in the diagonal block
+and survives, in a much weaker form, in one place: the off-diagonal block for (A), the remainder for
+(B). It is not removed unconditionally. The named unknowns are ϵp (A) and ρr (B).
+
+
+2     Task 2: decay under Lmean ; phase mixing
+                                                                                     √
+Linear decay estimate. In the model it is M1: rate α2 with constant (1 − cu / x0 )−1 , both explicit
+(proved). The real part alone already beats the uniform stream slightly, since (1 + u0 )−3 > 1 in
+the wake: ϱ/uniform = 0.29–0.87 at the end of the runs (measured). For the elliptic operator: M2
+without β (conditional). Retaining β needs an x-marching factorisation (Λ− with slowly varying
+coefficients) and is open. The resonance-free absolute value of M2 combined with R5-type absorption
+would give the algebraic decay of the n = 0 propagator only.
+    Phase mixing: argument. Remove the uniform phase and use similarity variables (s = ln x,
+        √                                                                  2                          √
+ξ = y/ x). The model becomes ∂s Ω = ∂ξ2 Ω + 2ξ ∂ξ Ω + 12 Ω − iP (x) e−ξ /4 Ω + . . ., with P = αcu x.
+The referee’s rate α2 |∂y Φ|2 ∼ α2 c2u π is the Gaussian (central-limit) value of |E e−iαT |, where T is
+the random transit time: Var T ≈ (2 + Cc2u )x. It is valid only when the phase decorrelates over one
+similarity time, i.e. when P ≲ 1. For P ≫ 1 the characteristic   √ function is dominated by paths that
+avoid dephasing: near ξ = 0 (a complex harmonic well, rate ∼ P per unit s) or outside the wake (rate
+∼ 14 ln P per unit s). Both give an extra rate per unit x of order x−1 to x−3/4 , which is sub-exponential.
+RI1: the quantity this runs on is P . The Gaussian regime P ≤ 1 needs x ≤ (αcu )−2 = 1.8–2.0 radii,
+                  √
+where |u0 | ≤ cu / x gives no bound below 1.4, so 1 + u0 is not even positive. At every x where Lmean
+makes sense, P ≥ αc2u ≈ 1.4; at x ≥ 100 radii, P ≥ 7.
+    Measured (w14 model.json, CN in y, τ = 0.015; the τ = 0.0145 rows agree to 2%; convergence
+                                                                                            √
+in dx and dy to 10−5 relative, w14 conv.json). Initial data are a Gaussian of width x0 (even) and
+y times it (odd). The runs cover 5/β ≈ 890 radii.
+
+ x0 (radii), data   P (x0 )   |Wmean |1 /|Wunif |1 at end       extra rate/β    referee pred. ratio   max |W |1 /M1 bound
+                                                                                             −1400
+ 100, even / odd       7.4              0.0108 / 0.0164           0.91 / 0.82               e                        0.80
+ 400, even / odd      14.8              0.0496 / 0.0486           0.60 / 0.60               e−1400                   0.90
+ 104 , even / odd       74                0.728 / 0.771         0.064 / 0.052               e−1400                   0.98
+
+The local extra rate falls                                                                      4
+     1
+                       √ from 1.1β (at 320 radii) to 0.4β (at 970 radii) to 0.05–0.1β (at 10 radii).
+The 4 ln P/x and 0.35 P /x heuristics are within a factor 1–4 of these values; neither is fitted. M1 is
+never violated.
+   Conclusion. Phase mixing is real: it gives a factor ≈ 0.01–0.05 over the first ∼ 900 radii from x0 =
+100–400 radii. But it is O(β) and decreasing, and asymptotically the rate is β. The “large favourable
+
+                                                            4
+effect τ 2 c2u ” is closed-negative: refuted by mechanism (infer, RI1 above) and by measurement
+(measured, model level). The favourable part that is usable is M1’s resonance-free constant.
+
+
+3    Task 3: W9 under W14
+Argument. (1) The loop is Pu → Fn = un η0 + vn ∂y ω0 → ωsl → Pu. Its first arrow is linear in
+the periodic field in both schemes; W14 only relabels it as part of Lmean . (2) M1 and M2 control Ltr
+                                                                                           −1    −1 −1
+by positivity. F is nonlocal and neither skew nor positivity-preserving, so L−1
+                                                                              mean = (1 − Ltr F ) Ltr
+still needs ∥L−1
+               tr F ∥ < 1 in the chosen norm, or a genuine spectral argument. (3) The factor α
+                                                                                                    −2
+                                −2
+in Lu = ik/(Λ− + iα) ≃ −α ∂y (for |k| ≪ α, p. 307 symbol list: “Lu = (Λ− + inτ ) ik”) is      −1
+
+kinematic, the same for any base flow. The α−1 of slaving by (iα)−1 is also unchanged. The τ -powers
+of REF RP F4 therefore persist: τ −3 (oscillation route), τ −4 (absolute values). (4) What W14 does
+                   √ −1/2 In√the loop it is the mean-wake vorticity ω0 , which splits as ωa1 (explicit:
+change is the coefficient.
+sup x|ωa1 | = |a1 | 2e     /(2 4π) = cω = 4.23 paper units) plus a remainder of size ρ with an extra
+x−1/2 (Cor. 1.5 rates). So the gain becomes C cω τ −3 x−3/2 plus Cρτ −3 x−2 , instead of Cρτ −3 x−3/2 .
+(5) Weight mismatch. In the vorticity form Fn ∋ vn ∂y ω0 with |∂y ω0 | ≲ cω x−3/2 , Pu ∼ x−1+φ gives
+ωsl ∼ α−1 x−5/2+φ in L∞ , which fits ⟨x⟩2 . In L1 it gives x−2+φ , which misses ⟨x⟩2 by xφ . The fix is
+REF RP’s own: ⟨x⟩2−φ on ωsl in L1 . This is unchanged by W14 and is a φ-level issue. (6) Terms
+that remain nonlinear: Nn (osc×osc→ n ̸= 0), with gain Cϵp τ −3 x−3/2 (same powers, amplitude ϵp );
+the osc×osc→ 0 Reynolds stress in the steady sector (REF RP F4(iii), untouched by W14); and, in
+                                              √
+choice (A), the off-diagonal resonance ϵp /(eτ x0 ) of §1.4.
+     Conditions on x0 (loop gain < 1, i.e. x0 > (Cc τ −p )2/3 ; w14 sizing.json; τ = 0.0145; radii;
+C = 1):
+
+          coefficient                      p = 3 (oscillation, needs W8)   p = 4 (absolute values)
+          cω = 4.23 (W14, explicit base)                      5.0 × 102                 8.4 × 103
+          ρ = 66 / 76 (uniform scheme)             3.1 × 10 / 3.4 × 103
+                                                           3
+                                                                             5.2 × 10 / 5.7 × 104
+                                                                                     4
+
+
+                                                                      √
+My own L∞ count of the loop (point 5, followed by −α−2 ∂y on width x) gives x−2 rather than x−3/2 .
+That count is unchecked and more favourable, so I do not use it.
+    Conclusion. W14 does not remove or linearise away W9. It reduces the loop coefficient from ρ
+to cω (a factor ≈ 17, ≈ 6.6 in x0 ). It leaves the τ -powers and the x−3/2 as they were, and it leaves
+the weight mismatch at the φ level. W9 status: open (unchanged). New hardest item, W9′ : a
+linear estimate for (Ltr − F )−1 on the mean far wake, i.e. the spatial stability of the Oseen wake at
+frequency τ , with the velocity constant O(τ −1 ). Supporting infer: in local wake units the forcing
+frequency is τ x/cu , which exceeds the O(1) instability band once x ≫ cu /τ ≈ 27 radii, and the local
+wake Reynolds number ≈ cu is constant. So a non-perturbative proof is plausible, but none exists
+here.
+
+
+4    Task 4: numerical check (summary)
+                                                                                                  √
+Model and method: see M1 and w14 model.py (Crank–Nicolson, dy ≤ 1, dx = 4, box |y| ≤ 14 xend ,
+                                          2
+float64). (i) Uniform: |W |1 falls by e−α z times a spreading factor. (ii) Lmean : |W |1 stays below the
+M1 bound (max ratio 0.80–0.98), with extra decay as in the table of §2. There is no blow-up anywhere,
+whereas the absolute-value Picard resolvent is e97.6 . Nothing in the model represents F (the feedback)
+or ∂x2 beyond the −α2 (1 + u0 )−2 closure. So these runs test the resonance and phase-mixing questions
+only, not W9. measured.
+
+
+
+                                                     5
+5    Task 5: verdicts
+ (a) Does W14 remove the resonance floor?           In the periodic diagonal block, yes: proved
+                                                    (parabolic model, M1), conditional (elliptic, M2,
+                                                    without β).        In the full fixed point it reap-
+                                                                                √
+                                                    pears reduced, as ϵp /(eτ x0 ) (base = iterate) or
+                                                    ρr /(eτ x01−φ ) (base = explicit Oseen): infer. Floor
+                                                    104 radii → 104 (ϵp /cu )2 or ≈ 140 radii (C = 1).
+                                                                                        √
+  (b) Decay rate under Lmean ; phase mixing? Rate α2 with constant (1 − cu / x0 )−1 : proved
+                                                    (model). Elliptic with β: open. Phase mixing is
+                                                    real but O(β) and decreasing (measured). “Damp-
+                                                    ing τ 2 c2u ”: closed-negative. WKB gives no gain
+                                                    for any phase (M3, proved).
+  (c) W9                                            open, unchanged in its core (τ −3 /τ −4 , x−3/2 ). Co-
+                                                    efficient ρ → cω = 4.23 under W14 (infer). Mis-
+                                                    match at φ level, fixable. Hardest item: W9′ (linear
+                                                    spatial stability of the mean wake with O(τ −1 ) ve-
+                                                    locity constant).
+  (d) x0 at Re = 50                                 Steady sector binds: 1.2 × 107 –3.4 × 108 × (C1 C2 )4
+                                                    radii (κs = 41 ).           With W12:       max{7 ×
+                                                    102 –3.7 × 103 (steady), 5.0 × 102 C 2/3 –5.7 ×
+                                                    104 C 2/3 (W9 loop), (A/B residual resonance), 190 (1/β)}.
+                                                    The resonance term is no longer 104 . conditional;
+                                                    unit-constant lower sketches.
+    Named unknowns in (d). C1 , C2 (steady; enter to the power           P 1/κs = 4); C of the W9 loop
+(power 2/3); whether W8 (needed for p = 3) and W12 hold; ϵp = n̸=0 ρn for the periodic orbit; the
+mean-remainder size ρr ; ρ (66–76, conditional); ε (F ≥ 4); τ (0.0145–0.0163; all periodic thresholds
+scale like τ −2 to
+                 √τ
+                    −8/3 ); the elliptic-with-β step (M2 loses β). Every constant made explicit so far is
+
+> 1 (Carlson 2 2, R2 1.79, R3 1.19, M1 1.02–1.25), so these are optimistic, not conservative, figures.
+    Arguments that did not survive (recorded). (i) “W14 absorbs the resonance, so the periodic
+floor is gone.” It is gone only in the diagonal block (§1.4). (ii) “The W9 loop becomes linear under
+W14 and is handled exactly.” It was already linear, and positivity does not reach F (§3). (iii) “Phase
+mixing gives damping τ 2 c2u .” That is the Gaussian regime, which is empty wherever Lmean is defined
+(§2).
+
+
+
+
+                                                   6
+

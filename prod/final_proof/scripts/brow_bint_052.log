@@ -1,0 +1,7 @@
+Omega = 0.52
+S26: d1/2 (gain) t<=1 max 2.71, interior t=3: 21.39; nogain t<=1 max 26.94, t=3 21.39
+   b: [H] coef max 6.9  s coef max 38.1  (nu^-1=32.5);  bS(t)=[np.float64(0.3), np.float64(0.9), np.float64(2.7), np.float64(8.5), np.float64(15.8), np.float64(25.9), np.float64(33.6), np.float64(37.3), np.float64(37.9), np.float64(38.0), np.float64(38.1)]
+   e-sup via velocity Green (sup data only): gain [np.float64(8.1), np.float64(16.7), np.float64(22.6), np.float64(21.7), np.float64(23.6), np.float64(32.8), np.float64(47.9), np.float64(59.4), np.float64(74.0), np.float64(102.9), np.float64(133.1)] ; nogain max t<=1 207.3
+O26: d1/2 (gain) t<=1 max 21.16, interior t=3: 121.27; nogain t<=1 max 191.21, t=3 124.24
+   b: [H] coef max 20.4  s coef max 226.4  (nu^-1=32.5);  bS(t)=[np.float64(0.3), np.float64(0.9), np.float64(2.9), np.float64(10.4), np.float64(23.0), np.float64(51.9), np.float64(95.6), np.float64(134.5), np.float64(144.0), np.float64(178.1), np.float64(226.4)]
+INTERIOR O26 Omega=0.52: c_s=659.2  c_H=96.67  B_int=max(c_s,c_H/theta*)=1082.6

@@ -1,0 +1,4 @@
+[gal_bc] row-B DtN = symbol (GAL_DTN; M=48, threshold 350)
+{"x": "/root/cyl/dnsval/pol_k16.npz", "size": "16,10,48,1", "Re": 65.0, "Omega": 0.44143546555248514, "dtn": "symbol", "anchor": null, "nj": 129, "resid": 4.502064506675408}
+{"stage": "memory model k=1", "bm": null, "N": 12642, "nnz_est": 159820164, "GB_est": 6.815209104, "cap": 15.0}
+{"stage": "k1 assembled", "n": 12642, "nnz": 12657568, "drop_max": 0.0, "t": 160.32888555526733, "rss_GB": 1.1369}

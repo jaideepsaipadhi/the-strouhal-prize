@@ -1,0 +1,56 @@
+--- layout A (h=4, p=70 on [4,28]) ---
+ [  1.0,  1.5] p= 48 target 175.300  Lr  196.954  Lth  175.330  LthF  175.331  ok
+ [  1.5,  2.5] p= 24 target  36.008  Lr   47.546  Lth  241.199  LthF  241.200  ok
+ [  2.5,  4.0] p= 32 target  36.008  Lr   43.135  Lth  150.749  LthF  150.750  ok
+ [  4.0, 12.0] p= 70 target  17.640  Lr   18.025  Lth   50.250  LthF   50.250  ok
+ [ 12.0, 20.0] p= 70 target  17.640  Lr   18.037  Lth   30.150  LthF   30.150  ok
+ [ 20.0, 28.0] p= 70 target  17.640  Lr   18.039  Lth   21.536  LthF   21.536  ok
+ [ 28.0, 36.0] p= 32 target   6.025  Lr    8.090  Lth   16.750  LthF   16.750  ok
+ [ 36.0, 44.0] p= 32 target   6.025  Lr    8.090  Lth   13.704  LthF   13.705  ok
+ [ 44.0, 52.0] p= 32 target   6.025  Lr    8.090  Lth   11.596  LthF   11.596  ok
+ [ 52.0, 60.0] p= 32 target   6.025  Lr    8.090  Lth   10.050  LthF   10.050  ok
+ [ 60.0, 68.0] p= 32 target   6.025  Lr    8.090  Lth    8.868  LthF    8.868  ok
+ [ 68.0, 76.0] p= 32 target   6.025  Lr    8.090  Lth    7.934  LthF    7.934  ok
+ [ 76.0, 84.0] p= 32 target   6.025  Lr    8.091  Lth    7.179  LthF    7.179  ok
+ [ 84.0, 92.0] p= 32 target   6.025  Lr    8.091  Lth    6.554  LthF    6.554  ok
+ [ 92.0,100.0] p= 32 target   6.025  Lr    8.091  Lth    6.030  LthF    6.030  ok
+ Q = [0.1877026581 +/- 3.28e-11]  (<= 0.188: True; all elements ok: True)
+--- layout A (h=4, p=72 on [4,28]) ---
+ [  1.0,  1.5] p= 48 target 175.300  Lr  196.954  Lth  175.330  LthF  175.331  ok
+ [  1.5,  2.5] p= 24 target  36.008  Lr   47.546  Lth  241.199  LthF  241.200  ok
+ [  2.5,  4.0] p= 32 target  36.008  Lr   43.135  Lth  150.749  LthF  150.750  ok
+ [  4.0, 12.0] p= 72 target  17.640  Lr   18.544  Lth   50.250  LthF   50.250  ok
+ [ 12.0, 20.0] p= 72 target  17.640  Lr   18.555  Lth   30.150  LthF   30.150  ok
+ [ 20.0, 28.0] p= 72 target  17.640  Lr   18.557  Lth   21.536  LthF   21.536  ok
+ [ 28.0, 36.0] p= 32 target   6.025  Lr    8.090  Lth   16.750  LthF   16.750  ok
+ [ 36.0, 44.0] p= 32 target   6.025  Lr    8.090  Lth   13.704  LthF   13.705  ok
+ [ 44.0, 52.0] p= 32 target   6.025  Lr    8.090  Lth   11.596  LthF   11.596  ok
+ [ 52.0, 60.0] p= 32 target   6.025  Lr    8.090  Lth   10.050  LthF   10.050  ok
+ [ 60.0, 68.0] p= 32 target   6.025  Lr    8.090  Lth    8.868  LthF    8.868  ok
+ [ 68.0, 76.0] p= 32 target   6.025  Lr    8.090  Lth    7.934  LthF    7.934  ok
+ [ 76.0, 84.0] p= 32 target   6.025  Lr    8.091  Lth    7.179  LthF    7.179  ok
+ [ 84.0, 92.0] p= 32 target   6.025  Lr    8.091  Lth    6.554  LthF    6.554  ok
+ [ 92.0,100.0] p= 32 target   6.025  Lr    8.091  Lth    6.030  LthF    6.030  ok
+ Q = [0.1877026581 +/- 3.28e-11]  (<= 0.188: True; all elements ok: True)
+--- layout B (h=2 split, p=36 on [4,28]) ---
+ [  1.0,  1.5] p= 48 target 175.300  Lr  196.954  Lth  175.330  LthF  175.331  ok
+ [  1.5,  2.5] p= 24 target  36.008  Lr   47.546  Lth  241.199  LthF  241.200  ok
+ [  2.5,  4.0] p= 32 target  36.008  Lr   43.135  Lth  150.749  LthF  150.750  ok
+ [  4.0,  8.0] p= 36 target  17.640  Lr   18.293  Lth   75.375  LthF   75.375  ok
+ [  8.0, 12.0] p= 36 target  17.640  Lr   18.301  Lth   50.250  LthF   50.250  ok
+ [ 12.0, 16.0] p= 36 target  17.640  Lr   18.303  Lth   37.687  LthF   37.687  ok
+ [ 16.0, 20.0] p= 36 target  17.640  Lr   18.304  Lth   30.150  LthF   30.150  ok
+ [ 20.0, 24.0] p= 36 target  17.640  Lr   18.304  Lth   25.125  LthF   25.125  ok
+ [ 24.0, 28.0] p= 36 target  17.640  Lr   18.304  Lth   21.536  LthF   21.536  ok
+ [ 28.0, 36.0] p= 32 target   6.025  Lr    8.090  Lth   16.750  LthF   16.750  ok
+ [ 36.0, 44.0] p= 32 target   6.025  Lr    8.090  Lth   13.704  LthF   13.705  ok
+ [ 44.0, 52.0] p= 32 target   6.025  Lr    8.090  Lth   11.596  LthF   11.596  ok
+ [ 52.0, 60.0] p= 32 target   6.025  Lr    8.090  Lth   10.050  LthF   10.050  ok
+ [ 60.0, 68.0] p= 32 target   6.025  Lr    8.090  Lth    8.868  LthF    8.868  ok
+ [ 68.0, 76.0] p= 32 target   6.025  Lr    8.090  Lth    7.934  LthF    7.934  ok
+ [ 76.0, 84.0] p= 32 target   6.025  Lr    8.091  Lth    7.179  LthF    7.179  ok
+ [ 84.0, 92.0] p= 32 target   6.025  Lr    8.091  Lth    6.554  LthF    6.554  ok
+ [ 92.0,100.0] p= 32 target   6.025  Lr    8.091  Lth    6.030  LthF    6.030  ok
+ Q = [0.1877026581 +/- 3.28e-11]  (<= 0.188: True; all elements ok: True)
+N71-1 check: (M+1)/sqrt(c_M) vs M: [(263, '[262.994282 +/- 5.85e-8]'), (603, '[602.997510 +/- 3.18e-7]')]
+wall run, global-M alternative (M_w raised to 603): Lambda_theta,w = [401.99834 +/- 2.12e-7]  (the withdrawn '402')

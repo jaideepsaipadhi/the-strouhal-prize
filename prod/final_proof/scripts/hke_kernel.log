@@ -1,0 +1,8 @@
+k=   16  C_near=21.279 (noW 15.906, core 8.519)  C_far=0.0051  C=21.284  c*=C*sqrt(nu k Om)=9.864  L=32.113 h=1.57e-02
+k=   32  C_near=9.664 (noW 8.001, core 2.781)  C_far=0.0080  C=9.672  c*=C*sqrt(nu k Om)=6.339  L=11.073 h=5.41e-03
+k=   64  C_near=5.409 (noW 4.765, core 1.184)  C_far=0.0113  C=5.420  c*=C*sqrt(nu k Om)=5.024  L=4.797 h=2.34e-03
+k=  128  C_near=3.377 (noW 3.097, core 0.608)  C_far=0.0118  C=3.389  c*=C*sqrt(nu k Om)=4.442  L=2.479 h=1.21e-03
+k=  290  C_near=2.074 (noW 1.961, core 0.320)  C_far=0.0103  C=2.085  c*=C*sqrt(nu k Om)=4.113  L=1.308 h=6.39e-04
+k=  600  C_near=1.387 (noW 1.335, core 0.195)  C_far=0.0083  C=1.396  c*=C*sqrt(nu k Om)=3.961  L=0.800 h=3.91e-04
+k= 1200  C_near=0.959 (noW 0.933, core 0.127)  C_far=0.0064  C=0.965  c*=C*sqrt(nu k Om)=3.875  L=0.521 h=2.55e-04
+k= 2500  C_near=0.654 (noW 0.642, core 0.083)  C_far=0.0047  C=0.659  c*=C*sqrt(nu k Om)=3.818  L=0.341 h=1.66e-04

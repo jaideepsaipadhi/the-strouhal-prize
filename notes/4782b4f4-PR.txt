@@ -1,0 +1,225 @@
+          PR: choosing the target Reynolds number by measurement
+    Limit cycles, Floquet multipliers, separation from steady, and far-field cost at R ∈ [50, 150]
+
+                                 PPL 010 — Strouhal Prize working notes
+
+                                                 September 2026
+
+
+                                                      Abstract
+           We computed the limit cycle at R = 50, 55, 60, 70, 80, 100, 120, 150 (R = 2/ν, radius 1) by DNS in
+       float64. At each R we measured the period, the Strouhal number, the lift amplitude, the drag, the
+       separation from the steady flow and the Floquet multipliers. We checked two grids and two outer
+       radii, and fed the measured numbers into a stated heuristic cost model. Headline 1 (measured,
+       refutes part of the working hypothesis). The leading nontrivial Floquet multiplier is not
+       the amplitude mode. It is a real ladder µ2 , µ22 , . . . with rate − ln µ2 /T = (136 ± 4) /(R R∞2
+                                                                                                         ), i.e.
+                 2
+       ≈ 68 ν/R∞ . That rate is constant to ±3% across R = 50–150 and across R∞ = 40, 80. It is a
+       truncation mode of the continuous spectrum, so on the unbounded domain the Floquet gap is zero at
+       every R. The conditioning of the near-zone orbit proof is therefore fixed by the choice of norm and
+       cut radius, not by R − Rc . Headline 2 (measured). The amplitude-direction multiplier does scale
+       with the distance to onset. So do the amplitude and the separation from steady. At R = 50 all three
+       are small and depend strongly on the domain: CL′ = 0.065 (R∞ = 40) against 0.015 (R∞ = 80),
+       separation 21% against 8%. Verdict (infer from measured inputs and a heuristic model):
+       target R = 60, with an acceptable range 55–70. Avoid R = 50.
+
+
+1     Code, runs, commands
+All artifacts are in /root/cyl/pr/.
+
+ dns.py: ψ–ω in r = es with uniform s (7-point FD from cyl.py) and Fourier in θ (2/3 dealiased).
+  SBDF2 time stepping; ψ, ω are solved coupled for each mode. Wall: ψ = ψs = 0. Outer boundary
+  r = R∞ : ψ = r sin θ, ω = 0, plus a quadratic vorticity sponge on 0.6R∞ < r < R∞ (rate ≤ 1).
+
+ orbit.py R M N Rinf tag [floquet]. It does the following. (i) Steady flow, by symmetry-projected
+  stepping to max |∂t ω| < 10−9 (the fine-grid runs stopped at t = 1600 with ≤ 1.3 × 10−8 ). (ii) An an-
+  tisymmetric kick, then integration until successive lift peaks agree to 5 × 10−8 . (iii) Re-stepping with
+  dt = T /n so that the period map is exact. (iv) The Floquet step: ARPACK on the finite-difference
+  Jacobian of the period map (ε = 10−7 relative, 6 eigenvalues, 58–166 matvecs, period closure ≤ 10−5 ).
+
+ Production: setsid nohup bash /root/cyl/pr/run all.sh > run all.log 2>&1 &. Domain checks:
+  run dom.sh, run dom2.sh. Summaries: python3 summ.py, python3 check.py (→check.json),
+  python3 cost.py (→cost.json). Every number below comes from these JSON files.
+
+ Base grid M × N = 160 × 96 on R∞ = 40 (ds = 0.023), dt ≈ 0.01. Fine grid 240 × 128, dt = 0.008.
+  Large domain 200 × 112 on R∞ = 80.
+
+
+
+
+                                                          1
+2    Measured orbit table (base grid, R∞ = 40)
+             R         T      St     StW      CL′       C̄d   ∥ω ′ ∥/∥ωs ∥   sep    1 − |µamp |    1 − |µ2 |
+            50     15.204   .1315   .1231   .0653   1.446            .196    .212           .172     .0248
+            55     14.545   .1375   .1299   .1163   1.430            .306    .360           .339     .0218
+            60     14.025   .1426   .1358   .1579   1.423            .365    .447           .459     .0194
+            70     13.311   .1503   .1453   .2115   1.405            .427    .548           .467     .0159
+            80     12.819   .1560   .1528   .2374   1.386            .460    .610           .436     .0135
+           100     12.115   .1651   .1643   .2484   1.351            .493    .688           .396     .0104
+           120     11.557   .1731   .1731   .2503   1.330            .512    .739           .427     .0083
+           150     10.806   .1851   .1834   .3270   1.333            .544    .805           .309     .0063
+
+Definitions. St= 2/T (diameter). StW is Williamson’s fit 0.1816 − 3.3265/R + 1.6 × 10−4 R (external
+literature). CL′ is the half peak-to-peak lift. ∥ω ′ ∥ is the rms over one period of the L2 (1 < r < 20)
+norm of ω − ω̄. “sep” = mint ∥ω(t) − ωs ∥/∥ωs ∥ on 1 < r < 20, where ωs is the unstable steady flow
+at the same R and grid. µamp = eσr T , where σr is the envelope relaxation rate of the lift peaks while
+|A − A∞ |/A∞ ∈ (10−6 , 10−2 ). µ2 is the largest nontrivial Arnoldi multiplier. The trivial multiplier
+comes out as 1 ± 1.3 × 10−5 in every run.
+    Validation (measured). Against HR-benchmark (HR-benchmark, T = 11.34, Cd = 1.348 at
+R = 120) we get T = 11.557 (+1.9%) and C̄d = 1.330 (−1.3%). Against Williamson the base domain
+gives St +6.9% at R = 50, falling to < 1% for R ≥ 100. On R∞ = 80 the Strouhal number is 0.1226,
+0.1355, 0.1613 at R = 50, 60, 100, against 0.1231, 0.1358, 0.1643: within 0.4% at 50 and 60 and −1.8%
+at 100. The near-onset St excess is therefore a blockage effect of R∞ = 40.
+
+
+3    Resolution and domain checks (baseline = base run at the same R)
+             R      run                             T         CL′      C̄d    sep     −σr            |µ2 |
+             60     base 160 × 96, R∞ =40     14.0245     .1579     1.4226   .447    .0438      .980631
+             60     fine 240 × 128            14.0274     .1582     1.4247   .451    .0544      .980624
+             60     R∞ = 80                   14.7626     .0973     1.3768   .427    .0302    (running)
+             100    base                      12.1149     .2484     1.3513   .688    .0416       .98962
+             100    fine                      12.1188     .2491     1.3345   .703    .0517            –
+             100    R∞ = 80                   12.3990     .2124     1.2474   .701    .0145            –
+             50     base                      15.2038     .0653     1.4456   .212    .0124      .975153
+             50     R∞ = 80                   16.3081     .0148     1.3762   .078    .0027      .992898
+
+Shows (measured). (a) Grid. T , CL′ , sep and |µ2 | are converged to ≤ 0.03%, 0.3%, 2% and
+10−5 . C̄d is converged to 1.2%. The envelope rate σr changes by 24% between grids: it is a noisy
+fit statistic, and we carry it as ±25%. (b) Domain: this is the r = R∞ artefact again (H3-artefact,
+FW-amplitude-escapes, NF-tail-artefact). Going from R∞ = 40 to 80 changes T by 2–7% and C̄d
+by 3–8%. It changes the near-onset amplitude by a factor 4.4 at R = 50 and 1.6 at R = 60, but only
+1.17 at R = 100. The domain effect on the amplitude is thus largest near onset, because it moves the
+effective onset. Linear extrapolation of CL′2 gives Rc = 48.1 (R∞ = 40, R = 50–60) and 49.8 (R∞ = 80,
+R = 50, 60). The −σr extrapolation gives 46.0 and 49.0. None of these matches the literature/corpus
+46.9 convincingly. This is not resolved here: the fits use two or three points, and the sponge may bias
+the growth rate. What is measured is that at R = 50 the discretised problem sits within ≈ 0.2–4 units
+of its own onset, and that where exactly depends on R∞ . (c) Separation is domain-robust from R ≥ 60
+(0.447 → 0.427, 0.688 → 0.701) but not at R = 50 (0.212 → 0.078).
+
+
+
+
+                                                         2
+4    Floquet structure
+Shows (measured). In every run the Arnoldi spectrum is 1, then a real ladder µ2 , µ3 ≈ µ22 , . . . , and
+further inside a complex pair (e.g. 0.815 ± 0.499i at R = 50, R∞ = 80). The slow rate − ln |µ2 |/T times
+R R∞ 2 is 132.4, 133.2, 133.9, 135.1, 136.2, 137.8, 139.1, 140.7 for R = 50 . . . 150 (R
+                                                                                        ∞ = 40), and 139.9
+at R = 50, R∞ = 80. Doubling R∞ divides the rate by 3.79; the baseline for a diffusive ν/R∞       2 mode
+                                                 −6                                2
+is 4. The fine grid reproduces |µ2 | to 7 × 10 . Argument. A rate ∝ ν/R∞ that is independent of
+R − Rc is the slowest diffusive mode of the truncated exterior domain. On R2 \ B1 the linearisation
+has essential spectrum reaching the imaginary axis (Oseen), so these multipliers accumulate at 1 as
+R∞ → ∞. Conclusion (infer). The “Floquet gap ∼ R − Rc ” premise holds only for the amplitude
+direction. The quantity that sets the conditioning of a near-zone proof on a disc of radius L with an
+unweighted norm is ≈ 68νT /L2 : about 3 × 10−9 at L = 3 × 103 , R = 60. It is set by L and the norm,
+not by the choice of R. A near-zone proof must therefore use weights or a radiation-type condition that
+separates this continuum from the orbit, as the dichotomy plan (dc/DC.tex) already does. R enters
+only through the amplitude gap.
+    Amplitude gap 1 − |µamp | (measured, ±25% fit noise, plus domain dependence). On R∞ = 40 it
+is 0.17 at 50, rises to 0.46 by 60, then is flat at 0.31–0.47 up to 150. On R∞ = 80 it is 0.044 (50), 0.36
+(60), 0.16 (100). The part of the working hypothesis “poor near 50, improves fast, then saturates” is
+confirmed. In the larger domain it is sharper: the gap at 50 is 8× smaller than at 60.
+
+
+5    Far-field cost and near-zone extent
+Inputs. λ = R/2, measured St and C̄d . ρ = 66 λC̄d /(23.5 × 1.40), calibrated to the corpus’s ρ = 66 at
+λ = 23.5 (rp/RP.tex), which gives 72.5 at R = 50 (corpus range 66–76). τ = π St/λ; the e-fold length
+is 1/(τ 2 λ) = λ/(π 2 St2 ) radii. The near-zone extent is L = 20 e-folds. The steady x0 = (Cρ)2 /λ with
+C = 2 and κ = 12 (the RP.tex F = 2 row; at ρ = 66, λ = 25 it reproduces 697). The periodic term is
+xosc          2                             C
+  0 = (ρ/τ ) /λ (RP.tex). The variant x0 uses C = 2(λ/25)
+                                                               11/3 .
+
+
+                      R       ρ   e-fold   L (radii)   x0 steady         xosc
+                                                                          0           xC
+                                                                                       0
+
+                     50    72.5     146        2928         841     7.7 × 105         841
+                     55    78.9     147        2947         906     9.2 × 105        1822
+                     60    85.6     150        2989         977    1.10 × 106        3721
+                     70    98.7     157        3142        1112    1.53 × 106   1.3 × 104
+                     80   111.2     167        3330        1236    2.06 × 106   3.9 × 104
+                    100   135.5     186        3718        1470    3.42 × 106   2.4 × 105
+                    120   160.1     203        4060        1709    5.20 × 106   1.0 × 106
+                    150   200.6     222        4437        2146    8.93 × 106   6.8 × 106
+
+measured arithmetic on measured St and Cd . The formulas are the corpus’s (conditional). Absolute
+x0 scales like C 2 ; only ratios across R are meant. The e-fold length grows only 1.5× over 50 → 150,
+because St rises. Near-zone extent is therefore a weak discriminator.
+
+
+6    Cost model (heuristic; stated)
+                                                                √
+ Near zone: Jnear = DOF/gapamp . Here DOF = Nr Nθ , with Nr = R ln L (log-polar, boundary layer
+                        √ √
+  R−1/2 ) and Nθ = max( R, λL) (wake width x/λ at x = L). The number of time modes is taken
+                                              p
+
+  to be independent of R. That is an unmeasured assumption, and it favours large R.
+
+ Far zone: Jfar = x0 (steady, osc, or C ∝ λ11/3 variant).
+
+
+
+                                                       3
+ Totals, all normalised to R = 50 (baseline = 1): the product Jnear Jfar and the sum Jnear + Jfar .
+
+                 model         50    55     60     70     80    100     120    150   argmin
+                 Jnear only     1    .56    .45    .54    .68   1.01   1.18   2.16       60
+                 ×x0 steady     1    .60    .53    .71   1.00   1.76   2.40   5.50       60
+                 ×xosc
+                    0           1    .67    .65   1.07   1.83   4.46   7.99   25.0       60
+                 + x0 steady    2   1.64   1.62   1.86   2.15   2.75   3.21   4.71       60
+                 + xosc
+                    0           2   1.75   1.88   2.52   3.36   5.44   7.95   13.8       55
+                 xC
+                  0 alone       1   2.17   4.43   15.6     46    282   1248   8049       50
+
+Sensitivity. Taken alone, the far field always favours the smallest R. Under the C ∝ λ11/3 variant this
+preference is steep (×4.4 at 60, ×16 at 70). Taken alone, the near zone penalises R = 50 through the
+amplitude gap. With the R∞ = 80 gaps (0.044 vs 0.36) the R = 50 penalty grows from 2.2× to about
+6.8× relative to 60. The optimum is flat: every product or sum model lies within 1.25× of its minimum
+over 55–60, and within 1.7× over 55–70. R ≥ 100 is worse by ≥ 1.8× in every model. The dominant
+factor below 60 is the amplitude gap (near onset). Above 60 it is x0 .
+
+
+7    Verdict
+Argument. (1) measured: at R = 50 the orbit is weakly separated from steady (8–21%) and has lift
+amplitude 0.015–0.065. Its amplitude gap is 0.04–0.17. All of these move by factors of 3–4 when R∞
+is doubled, so “nonconstant” and the conditioning would be certified in a regime where the discretised
+onset itself is not pinned. (2) measured: from R = 60 the separation (≥ 0.43) is domain-robust, and the
+amplitude gap is ≥ 0.36 in both domains. (3) measured: the Arnoldi Floquet gap is a ν/R∞  2 truncation
+
+mode and gives no reason to prefer any R. (4) Far-field cost rises monotonically with R: xosc0 is ×1.4
+at 60, ×2.0 at 70 and ×4.4 at 100 relative to 50 (formula conditional). (5) HR-benchmark/HR.tex:
+no secondary 2D instability is reported below R ≈ 1100, so none of [55, 70] is excluded on that ground
+(literature, not re-measured).
+    Conclusion (infer). Target R = 60 (range 55–70). Do not target R = 50.
+    RI1 (what would overturn it). (i) If the far-zone constant really grows like λ11/3 and dominates
+the total effort, the optimum slides to 55, the lowest R whose amplitude gap is not onset-limited. (ii)
+Our ρ calibration and near-zone DOF model are heuristic. The number of time modes, which would push
+the optimum upward, and the dichotomy constant q(R) of dc/DC.tex were not measured as functions
+of R. (iii) If a larger domain (R∞ ≥ 160) moved the effective onset above ≈ 52, the gap at 55 would
+degrade and 60–70 would be preferred. The CL′2 extrapolations (48.1 → 49.8) move in that direction,
+and this is the key open measurement. (iv) Every orbit number here is from a single-grid-pair DNS
+with the outer boundary at 40–80 radii. None of it is a certificate.
+
+
+8    Status
+ measured: the table, the checks, the ν/R∞
+                                          2 Floquet ladder and the amplitude gaps.
+
+
+ conditional: ρ, x0 .
+ heuristic: the cost model.
+ infer: the verdict.
+
+Still running when this note was written: orbit.py 50 120 96 20 dom20 1 (third domain) and the
+R∞ = 80 Floquet at R = 60. Rerun check.py after they finish. Neither C4.tex nor ledger.json was
+modified.
+
+                                                     4
+

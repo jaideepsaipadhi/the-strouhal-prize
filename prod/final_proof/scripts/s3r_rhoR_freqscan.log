@@ -1,0 +1,6 @@
+s3r_rhoR  Ms=24 N_r=274 hmax=0.3 Rout=70.0  S1=[37.0,50.0]  chi_w: 0 at 28.9 -> 1 at 34.7  Omega=0.44143547
+ freq=0.3000 (k*Omega) U2: rho_R'(S1) = 3.485e-01
+ freq=0.4000 (k*Omega) U2: rho_R'(S1) = 1.042e+00
+ freq=0.4414 (k*Omega) U2: rho_R'(S1) = 6.558e+00
+ freq=0.4800 (k*Omega) U2: rho_R'(S1) = 6.916e-01
+ freq=0.6000 (k*Omega) U2: rho_R'(S1) = 6.552e-02

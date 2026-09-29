@@ -1,0 +1,4 @@
+R1=   30 umin=0.601 Gronwall G=0.332 C_ref=2.321 | phase proxy k=1:49.5 | d2u1<= 5.35/x (int R1..X = 5.35 ln(X/R1)) | ||ubar2||_L2x Linf_y ~ 0.020, x sqrt(C_ref/nu) = 0.172
+R1=  100 umin=0.781 Gronwall G=0.140 C_ref=1.472 | phase proxy k=1:20.9 | d2u1<= 5.35/x (int R1..X = 5.35 ln(X/R1)) | ||ubar2||_L2x Linf_y ~ 0.011, x sqrt(C_ref/nu) = 0.075
+R1=  300 umin=0.874 Gronwall G=0.072 C_ref=1.230 | phase proxy k=1:10.8 | d2u1<= 5.35/x (int R1..X = 5.35 ln(X/R1)) | ||ubar2||_L2x Linf_y ~ 0.006, x sqrt(C_ref/nu) = 0.040
+R1= 1000 umin=0.931 Gronwall G=0.037 C_ref=1.115 | phase proxy k=1:5.5 | d2u1<= 5.35/x (int R1..X = 5.35 ln(X/R1)) | ||ubar2||_L2x Linf_y ~ 0.003, x sqrt(C_ref/nu) = 0.021

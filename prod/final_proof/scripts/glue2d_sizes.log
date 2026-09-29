@@ -1,0 +1,6 @@
+q2=0.3, c_loc=1.33, G_full=2G_sym; x-bar floor Nx>=250, Np>=351.  n = 4 sum_e sum_sectors N P (ring-variable)
+S1  47 Schur-norm, ring Fourier (C6 + radial |U_r| rule) Nx=  2497 Np_max=  4062  n= 2.11e+07  (x 20.42 of E1)  cost ~n^2: x 416.88
+S2  47 Schur-norm, angular sectors                       Nx=  2497 Np_max=  8645  n= 4.37e+07  (x 42.39 of E1)  cost ~n^2: x 1796.66
+E1  62 Schur-coercivity, ring Fourier                    Nx=   467 Np_max=   954  n= 1.03e+06  (x  1.00 of E1)  cost ~n^2: x   1.00
+E2  62 Schur-coercivity, wake sectors                    Nx=   467 Np_max=   512  n= 5.16e+05  (x  0.50 of E1)  cost ~n^2: x   0.25
+47 table for reference: energy q2=0.3 (ring Fourier, no gluing rule) n_var = 7.5e5; ring Fourier + Schur rule 2.0e6

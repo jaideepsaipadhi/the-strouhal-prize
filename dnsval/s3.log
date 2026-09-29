@@ -1,0 +1,14 @@
+[dns] layout 16,10: DNS n=129 (16 elems, p 10..10) -> output n=129 (lift=False), M=48, Re=65.0, dt=0.005, SBDF3
+[gal_bc] row-B DtN = symbol (auto; M=48, threshold 350)
+[dns] factor: dt=0.005 order=3  LU nnz 9.7e+04 (1.5 MB)  capacitance 97  cond 2.42e+01  [0.1s]
+[dns] setup 0.2s  nq=416 Nth=150  rss 0.09 GB
+[dns] initialised from ck_s2.npz (M 48 -> 48, n 129 -> 129, t=1305.09)
+[dns] it 10000 t=1355.090 |c|=5.4651e+00 Cd=1.38956 Cl=-0.03962 Dbar=1.39084 amp=1.5163e-01 T=14.23461 St=0.140503 phase=transient  0.013s/step rss=0.09G
+[dns] saturated at t=1390.09
+[dns] period T=14.23460803 (St=0.14050264, Omega=0.44140206) from 5 crossings; sampling 68 pts on [1390.090, 1404.325)
+[dns] return defect |x(t_s+T) - x(t_s)| / |x(t_s)| = 7.451e-07  (removed by linear detrend before the DFT)
+[dns] fit: T=14.23460803 Omega=0.4414020600 St=0.14050264  Fix(S) defect 3.87e-07  real defect 6.52e-16  |c_k| k=0..: 3.4e+00 3.6e+00 5.1e-01 4.2e-01 9.3e-02 4.1e-02 1.5e-02 6.8e-03
+[dns] saved s3.npz: len 206401  [254.0s, rss 0.12 GB]
+[dns] residual of the OUTPUT x (basis n=129, lift=False):
+[dns] verify (K=16, M=48): |R| total 5.005e-03 (interior 3.063e-05, trace 5.005e-03) vs |R(c=0)| 1.107e+01
+[dns]   by |k|: k0-0 7.67e-06(int 7.67e-06)  k1-1 5.00e-03(int 5.82e-06)  k2-2 9.53e-05(int 2.84e-06)  k3-5 4.30e-05(int 1.71e-05)  k6-10 2.33e-05(int 2.33e-05)  k11-20 1.68e-06(int 1.68e-06)

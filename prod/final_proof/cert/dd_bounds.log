@@ -1,0 +1,93 @@
+[prim] dd_add  max rel err = 1.426 u^2   (bound 3.000)
+[prim] dd_mul  max rel err = 3.071 u^2   (bound 7.000)
+[prim] complex dd mul max |err|/(|x||y|) = 3.488 u^2   (bound 14.142)
+[prim] dd_recip max rel err = 0.487 u^2   (proved bound 2u^2(1+2u)/(1-2u) ~ 2.000 u^2, Lemma R)
+[prim] dd_const nu=2/65: rel err 2.500e-01 u^2, canonical=True
+[prim] dd_const 2pi: rel err 7.734e-02 u^2, canonical=True
+[prim] mpmath float() rounding mode: n (must be 'n'; asserted)
+  (prim: 3.4s)
+[tw] N=    2 max|w_dd - w| = 0.0000 u^2  canonical=True
+[tw] N=    4 max|w_dd - w| = 0.0000 u^2  canonical=True
+[tw] N=    8 max|w_dd - w| = 0.2374 u^2  canonical=True
+[tw] N=   16 max|w_dd - w| = 0.2374 u^2  canonical=True
+[tw] N=   32 max|w_dd - w| = 0.2374 u^2  canonical=True
+[tw] N=   64 max|w_dd - w| = 0.2374 u^2  canonical=True
+[tw] N=  128 max|w_dd - w| = 0.2374 u^2  canonical=True
+[tw] N=  256 max|w_dd - w| = 0.2374 u^2  canonical=True
+[tw] N=  512 max|w_dd - w| = 0.2374 u^2  canonical=True
+[tw] N= 1024 max|w_dd - w| = 0.3146 u^2  canonical=True
+[tw] N= 2048 max|w_dd - w| = 0.3146 u^2  canonical=True
+[tw] N= 4096 max|w_dd - w| = 0.3401 u^2  canonical=True
+[tw] eps_tw := max = 0.3401 u^2  (<= sqrt2 u^2 (1+2^-30): per-component RN of 140-bit value, Lemma T)
+  (tw: 1.7s)
+[gauss] p= 6 n=18: numpy |dx| 6.9e-17, rel dw 8.4e-14; mapped float r rel 1.9e-16 (= 1.75 u), W=w r rel 8.4e-14 (= 757.00 u);  dd-rounded arb r rel 6.0e-33 (= 0.483 u^2)
+[gauss] p= 8 n=22: numpy |dx| 6.7e-17, rel dw 6.4e-14; mapped float r rel 1.8e-16 (= 1.61 u), W=w r rel 6.4e-14 (= 574.72 u);  dd-rounded arb r rel 5.8e-33 (= 0.472 u^2)
+[gauss] p=10 n=26: numpy |dx| 7.9e-17, rel dw 3.5e-14; mapped float r rel 1.8e-16 (= 1.64 u), W=w r rel 3.5e-14 (= 316.09 u);  dd-rounded arb r rel 5.7e-33 (= 0.466 u^2)
+[gauss] p=12 n=30: numpy |dx| 5.5e-17, rel dw 3.0e-13; mapped float r rel 2.0e-16 (= 1.85 u), W=w r rel 3.0e-13 (= 2746.37 u);  dd-rounded arb r rel 6.1e-33 (= 0.493 u^2)
+  (gauss: 0.4s)
+[nodepert] split: weights part 4.77e-12, nodes part 3.65e-13
+[nodepert] K=2 M=12 E=8 p=8 n=49: max|R| 7.11e+01; max|dR_node| 4.50e-12; max T_R(|.|-pairing) 1.09e+03; ratio dR/(u T) 37.25
+[nodepert] split: weights part 9.08e-11, nodes part 2.30e-10
+[nodepert] K=2 M=24 E=12 p=10 n=97: max|R| 9.16e+02; max|dR_node| 2.10e-10; max T_R(|.|-pairing) 4.76e+04; ratio dR/(u T) 39.71
+[nodepert] split: weights part 4.51e-09, nodes part 1.96e-09
+[nodepert] K=3 M=32 E=16 p=12 n=161: max|R| 2.15e+03; max|dR_node| 5.87e-09; max T_R(|.|-pairing) 2.28e+05; ratio dR/(u T) 232.36
+  (nodepert: 106.9s)
+[ozaki] admissible slice width rho(n) = floor((53 - ceil(log2 n))/2), REAL GEMMs (complex = 4 real GEMMs):
+   fields  j-contraction (n=200 dofs)       rho <= 22  exact@rho True   exact@rho+1 (worst case) False
+   pairing q-contraction (n_q=520)          rho <= 21  exact@rho True   exact@rho+1 (worst case) False
+   pairing Fr,Ft stacked (2 n_q=1040)       rho <= 21  exact@rho True   exact@rho+1 (worst case) False
+   tail run n_q=1040                        rho <= 21  exact@rho True   exact@rho+1 (worst case) False
+   zgemm-style (2n real terms), n=520       rho <= 21  exact@rho True   exact@rho+1 (worst case) False
+[ozaki] dd x dd GEMM 12x200x9: 6x5 slices (rho=22), max err/bound = 2.59e-01; rel bound 6.1e-29
+  (ozaki: 1.3s)
+[fft] N=64: ||err||_2 = 9.56e-31, a-priori 1.25e-28 (ratio 0.01)
+[fft] N=256: ||err||_2 = 4.92e-30, a-priori 6.73e-28 (ratio 0.01)
+[fft] conv K=3 M=9 grid 16x32, q=0: ||err||_2 3.10e-30, a-priori 1.66e-26 (ratio 0.00)
+[fft] conv K=3 M=9 grid 16x32, q=1: ||err||_2 3.73e-30, a-priori 1.74e-26 (ratio 0.00)
+  (fft: 4.0s)
+[prod] K=25 M=600 n=200 n_q=520; products on 128x2048 (G2) and 256x4096 (tail, full band)
+[prod] constants: C_ADD 3.0000, C_MUL 7.0, C_CMUL 14.142; eta_stage(eps_tw=sqrt2 u^2) = 18.56 u^2
+[prod] FFT N=262144: E_N = 4.12e-30 (= 334 u^2)
+[prod] FFT N=1048576: E_N = 4.57e-30 (= 371 u^2)
+[prod] gamma_L (L=64) = 1.12e-29
+[prod] calibrated T_R = 1e-9/u = 9.0e6: arith 1.0e-22, conv 8.3e-23, ozaki_trunc 1.4e-26, total 1.8e-22
+[prod] pessimistic T_R = 1e10: arith 1.1e-19, conv 9.3e-20, ozaki_trunc 1.5e-23, total 2.0e-19
+[prod] float64 nodes/weights (nodepert ratio 40 u T_R, measured at small sizes): 4.0e-08 at calibrated T_R
+[prod] float64 nodes/weights (nodepert ratio 230 u T_R, measured at small sizes): 2.3e-07 at calibrated T_R
+[prod] VERDICT: arithmetic-only bound 1.8e-22 vs rho_stop 1e-16 and exterior slot 2.6e-12 (margin x5e+05)  -- VALID ONLY with dd nodes/weights/tables (92 §4); float64 nodes/tables contribute ~u*T_R*(r H'/H) (see nodepert).
+  (prod: 0.0s)
+[runtime] conv=direct: L=85 gamma_L=1.48e-29  max T_R 1.991e+02 (max|R| 9.20e-01); max|dd-arb| 7.40e-31; max bound 2.95e-27; max (dd-arb)/bound 5.22e-04; T_conv 0.0e+00; T_flush 0.0e+00; phase err 8.1e-35 <= 5.8e-30
+[runtime] conv=fft: L=40 gamma_L=6.97e-30  max T_R 1.991e+02 (max|R| 9.20e-01); max|dd-arb| 7.40e-31; max bound 1.39e-27; max (dd-arb)/bound 1.00e-03; T_conv 1.3e-28; T_flush 0.0e+00; phase err 8.1e-35 <= 2.7e-30
+  (runtime: 7.7s)
+  r        max rel rounding err 0.430 u^2   flushed abs 0.0e+00
+  ri       max rel rounding err 0.385 u^2   flushed abs 0.0e+00
+  W        max rel rounding err 0.443 u^2   flushed abs 0.0e+00
+  Pr       max rel rounding err 0.477 u^2   flushed abs 0.0e+00
+  P1       max rel rounding err 0.448 u^2   flushed abs 0.0e+00
+  S0       max rel rounding err 0.461 u^2   flushed abs 0.0e+00
+  S1       max rel rounding err 0.452 u^2   flushed abs 0.0e+00
+  T0       max rel rounding err 0.471 u^2   flushed abs 0.0e+00
+  T1       max rel rounding err 0.456 u^2   flushed abs 0.0e+00
+  SR0      max rel rounding err 0.475 u^2   flushed abs 0.0e+00
+  SR1      max rel rounding err 0.492 u^2   flushed abs 0.0e+00
+  base     max rel rounding err 0.427 u^2   flushed abs 0.0e+00
+  PR       max rel rounding err 0.281 u^2   flushed abs 0.0e+00
+  P3one    max rel rounding err 0.301 u^2   flushed abs 0.0e+00
+  FR       max rel rounding err 0.368 u^2   flushed abs 0.0e+00
+  pa       max rel rounding err 0.382 u^2   flushed abs 0.0e+00
+  pb       max rel rounding err 0.435 u^2   flushed abs 0.0e+00
+  Q1       max rel rounding err 0.454 u^2   flushed abs 0.0e+00
+  Q2       max rel rounding err 0.427 u^2   flushed abs 0.0e+00
+  c_nu     max rel rounding err 0.250 u^2   flushed abs 0.0e+00
+  c_nupi   max rel rounding err 0.236 u^2   flushed abs 0.0e+00
+  c_invR   max rel rounding err 0.062 u^2   flushed abs 0.0e+00
+  c_invR2  max rel rounding err 0.279 u^2   flushed abs 0.0e+00
+  c_invR3  max rel rounding err 0.050 u^2   flushed abs 0.0e+00
+  c_R      max rel rounding err 0.000 u^2   flushed abs 0.0e+00
+[dd_tables] worst rel 0.492 u^2 (bound 1 + 2^-40 per component: RN(hi), RN(lo)); worst flushed abs 0.0e+00
+  (tables: 0.6s)
+DONE (126.1s)
+
+real	2m9.796s
+user	0m12.749s
+sys	0m3.572s

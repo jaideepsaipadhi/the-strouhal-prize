@@ -1,0 +1,31 @@
+# er_budget  fits rho_R = a (rho_c/R_e)^p  on the two largest R_e
+k= 0 dip : p =  1.72, a =  0.741   (R_e 28->40: 1.73e-01 -> 9.38e-02)
+k= 0 drag: p =  1.03, a =  0.302   (R_e 28->40: 1.26e-01 -> 8.72e-02)
+k= 0 W0  : p =  2.36, a =  0.042   (R_e 28->40: 5.77e-03 -> 2.49e-03)
+k= 1 dip : p =  2.11, a =  0.768   (R_e 20->28: 2.62e-01 -> 1.29e-01)
+k= 1 W0  : p =  2.65, a =  0.045   (R_e 20->28: 1.16e-02 -> 4.76e-03)
+k= 2 dip : p =  2.24, a =  0.789   (R_e 20->28: 2.51e-01 -> 1.18e-01)
+k= 2 W0  : p =  3.36, a =  0.044   (R_e 20->28: 7.94e-03 -> 2.56e-03)
+k= 4 dip : p =  2.06, a =  0.607   (R_e 20->28: 2.12e-01 -> 1.06e-01)
+k= 4 W0  : p =  5.03, a =  0.027   (R_e 20->28: 2.07e-03 -> 3.81e-04)
+k=16 dip : p =  2.09, a =  0.601   (R_e 14->16: 4.36e-01 -> 3.30e-01)
+k=16 W0  : p = 24.99, a =  0.000   (R_e 14->16: 9.76e-06 -> 3.47e-07)
+
+# production: Dirichlet edge at R_e, ring end rho_c; Pi_k ~ G_k * max_fam rho_R  (dip law extrapolated with p=2 fixed)
+rho_c=  50 R_e=    100 | k0: rho 1.9e-01 Pi 6.9e-01 | k1: rho 1.9e-01 Pi 2.3e-01 | k2: rho 2.0e-01 Pi 9.9e-02 | k4: rho 1.5e-01 Pi 2.1e-04 | k16: rho 1.5e-01 Pi 1.5e-05 |
+rho_c=  50 R_e=    300 | k0: rho 4.8e-02 Pi 1.8e-01 | k1: rho 2.1e-02 Pi 2.6e-02 | k2: rho 2.2e-02 Pi 1.1e-02 | k4: rho 1.7e-02 Pi 2.4e-05 | k16: rho 1.7e-02 Pi 1.7e-06 |
+rho_c=  50 R_e=   1000 | k0: rho 1.4e-02 Pi 5.1e-02 | k1: rho 1.9e-03 Pi 2.3e-03 | k2: rho 2.0e-03 Pi 9.9e-04 | k4: rho 1.5e-03 Pi 2.1e-06 | k16: rho 1.5e-03 Pi 1.5e-07 |
+rho_c=  50 R_e=   3000 | k0: rho 4.4e-03 Pi 1.6e-02 | k1: rho 2.1e-04 Pi 2.6e-04 | k2: rho 2.2e-04 Pi 1.1e-04 | k4: rho 1.7e-04 Pi 2.4e-07 | k16: rho 1.7e-04 Pi 1.7e-08 |
+rho_c=  50 R_e=  10000 | k0: rho 1.3e-03 Pi 4.7e-03 | k1: rho 1.9e-05 Pi 2.3e-05 | k2: rho 2.0e-05 Pi 9.9e-06 | k4: rho 1.5e-05 Pi 2.1e-08 | k16: rho 1.5e-05 Pi 1.5e-09 |
+rho_c=  90 R_e=    100 | k0: rho 6.0e-01 Pi 2.2e+00 | k1: rho 6.2e-01 Pi 7.5e-01 | k2: rho 6.4e-01 Pi 3.2e-01 | k4: rho 4.9e-01 Pi 6.9e-04 | k16: rho 4.9e-01 Pi 4.9e-05 |
+rho_c=  90 R_e=    300 | k0: rho 8.7e-02 Pi 3.2e-01 | k1: rho 6.9e-02 Pi 8.3e-02 | k2: rho 7.1e-02 Pi 3.6e-02 | k4: rho 5.5e-02 Pi 7.7e-05 | k16: rho 5.4e-02 Pi 5.4e-06 |
+rho_c=  90 R_e=   1000 | k0: rho 2.5e-02 Pi 9.3e-02 | k1: rho 6.2e-03 Pi 7.5e-03 | k2: rho 6.4e-03 Pi 3.2e-03 | k4: rho 4.9e-03 Pi 6.9e-06 | k16: rho 4.9e-03 Pi 4.9e-07 |
+rho_c=  90 R_e=   3000 | k0: rho 8.1e-03 Pi 3.0e-02 | k1: rho 6.9e-04 Pi 8.3e-04 | k2: rho 7.1e-04 Pi 3.6e-04 | k4: rho 5.5e-04 Pi 7.7e-07 | k16: rho 5.4e-04 Pi 5.4e-08 |
+rho_c=  90 R_e=  10000 | k0: rho 2.3e-03 Pi 8.7e-03 | k1: rho 6.2e-05 Pi 7.5e-05 | k2: rho 6.4e-05 Pi 3.2e-05 | k4: rho 4.9e-05 Pi 6.9e-08 | k16: rho 4.9e-05 Pi 4.9e-09 |
+
+# required R_e/rho_c for Pi_k <= 0.1 (Dirichlet):
+k= 0: R_e/rho_c >= 10.4
+k= 1: R_e/rho_c >= 3.0
+k= 2: R_e/rho_c >= 2.0
+k= 4: R_e/rho_c >= 1.0
+k=16: R_e/rho_c >= 1.0

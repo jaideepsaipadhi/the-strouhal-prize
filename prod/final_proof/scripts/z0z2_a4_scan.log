@@ -1,0 +1,10 @@
+A1 joint, all plug-ins (kQB=1e3, kctB=2, Lam=4)  theta_g*=0.562 theta_T*=0.1 sigma_b*=0.1 Z0=71.6 [c=62.8, t=70.1, g=71.6, e=0.161] Z2=8.87e+08 target=nan FAIL
+A0 GS,    all plug-ins                           theta_g*=3.16 theta_T*=1 sigma_b*=0.1 Z0=12.6 [c=9.74, t=8.64, g=12.6, e=0.103] Z2=2.34e+08 target=nan FAIL
+B1 joint, kQB=4, Lam=10                          theta_g*=0.562 theta_T*=0.562 sigma_b*=0.1 Z0=6.4 [c=3.88, t=6.4, g=4.04, e=0.161] Z2=6.8e+07 target=nan FAIL
+C1 joint, Lam=10, kQB=4, kctB=.1, Ep=.01         theta_g*=3.16 theta_T*=1.78 sigma_b*=0.1 Z0=1.22 [c=1.22, t=1.19, g=0.929, e=0.103] Z2=1.1e+08 target=nan FAIL
+C0 GS,    Lam=10, kQB=4, kctB=.1, Ep=.01         theta_g*=3.16 theta_T*=1.78 sigma_b*=0.1 Z0=1.38 [c=1.22, t=1.38, g=1.05, e=0.103] Z2=8.31e+07 target=nan FAIL
+D1 = C1 + ||S||=0.3                              theta_g*=5.62 theta_T*=3.16 sigma_b*=0.1 Z0=1.03 [c=0.71, t=0.982, g=1.03, e=0.0971] Z2=1.73e+08 target=nan FAIL
+E1 = D1 + z_ge=0                                 theta_g*=5.62 theta_T*=3.16 sigma_b*=0.316 Z0=0.982 [c=0.71, t=0.982, g=0.738, e=0.0971] Z2=1.01e+08 target=4.58e-17 FAIL
+F1 = D1 at Lam=6.03                              theta_g*=3.16 theta_T*=1.78 sigma_b*=0.1 Z0=1.46 [c=1.22, t=1.25, g=1.46, e=0.103] Z2=1.72e+08 target=nan FAIL
+G1 = D1 with kQB=30                              theta_g*=5.62 theta_T*=1.78 sigma_b*=0.1 Z0=1.6 [c=1.31, t=1.6, g=1.37, e=0.0971] Z2=1.8e+08 target=nan FAIL
+H1 = D1, design I (E up to R1)                   theta_g*=1e+03 theta_T*=0.316 sigma_b*=0.1 Z0=1.16e+03 [c=6.38, t=0.662, g=845, e=1.16e+03] Z2=7.17e+10 target=nan FAIL

@@ -1,0 +1,18 @@
+  mode div: ||K|| = 1.9710  (32s)
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 100.0, "Xin": 400.0, "hx": 4.0, "hy": 1.0, "P": 3, "Yin": 120.0, "F_far": 1.466, "wake": "gauss", "nx": 414, "ny": 720, "max_w": 0.23118201733009713, "K_div": 1.9710252964319896, "KE_drag": 1.1547589677108288, "KE_lift": 0.3554831773942403, "time": 32.96284866333008}
+  mode div: ||K|| = 1.5927  (111s)
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 300.0, "Xin": 1200.0, "hx": 6.0, "hy": 1.2, "P": 3, "Yin": 360.0, "F_far": 1.466, "wake": "gauss", "nx": 826, "ny": 1800, "max_w": 0.134775206383255, "K_div": 1.5927260285429907, "KE_drag": 0.8895079635762095, "KE_lift": 0.2687156261900918, "time": 115.01533627510071}
+  mode div: ||K|| = 2.5522  (22s)
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 30.0, "Xin": 120.0, "hx": 1.0, "hy": 0.3, "P": 3, "Yin": 36.0, "F_far": 1.466, "wake": "gauss", "nx": 496, "ny": 720, "max_w": 0.4234380411022787, "K_div": 2.5522113050747426, "KE_drag": 1.512731199926146, "KE_lift": 0.47980871941799086, "time": 22.4875590801239}
+./k0b_queue2.sh: line 6: 13375 Killed                  python3 k0b_run.py 1000 4000 20 3 3 div 1.466 auto gauss
+./k0b_queue2.sh: line 7: 13641 Killed                  python3 k0b_run.py 3000 12000 60 6 3 div 1.466 auto gauss
+  mode div: ||K|| = 2.1175  (61s)
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 50.0, "Xin": 200.0, "hx": 1.0, "hy": 0.4, "P": 3, "Yin": 60.0, "F_far": 1.466, "wake": "real", "nx": 826, "ny": 900, "max_w": 0.23645959729323024, "K_div": 2.1174978259729866, "KE_drag": 1.2241429737459488, "KE_lift": 0.3943648869787112, "time": 63.05419898033142}

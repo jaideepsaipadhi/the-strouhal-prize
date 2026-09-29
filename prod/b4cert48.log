@@ -1,0 +1,5 @@
+|Jp|=6.20e+00 |Jpp|=3.46e+01 |cc|1=6.16e+01
+Re=47.80 lam=+2.72494664e-03+3.57308453e-01i |G|=1.4e-14 ||DG^-1||<=7.053e+05 L~1.44e+01 h=2.0e-01 radius=2.0e-08  sign(Re lam) CERTIFIED  (26s)
+|Jp|=6.20e+00 |Jpp|=3.46e+01 |cc|1=6.16e+01
+Re=47.92 lam=+2.94730862e-03+3.57362488e-01i |G|=1.8e-14 ||DG^-1||<=7.029e+05 L~1.44e+01 h=2.6e-01 radius=2.6e-08  sign(Re lam) CERTIFIED  (26s)
+Re nu' in [1.8530e-03, 1.8530e-03] (secant over the two enclosures)

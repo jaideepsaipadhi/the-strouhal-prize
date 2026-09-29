@@ -1,0 +1,15 @@
+N16 K3 r1=0.044  n=2040  build 1s  |F|inf=4.88e+04  Om=0.3320
+   exact blocks ff fb bf bb: 1.14e+05 9.75e+01 9.77e+01 1.14e+00
+current Im<w1/|w1|^2,w1>: cos(phi,t)=0.180 sigma_min(Jb')=8.810e-06 ‖Jb'^-1‖=1.135e+05 | Shat svals 1.322e+00 1.000e+00 8.789e-01 | a=1.135e+05 b=9.091e+01 ‖V Ahat^-1‖=1.134e+02 | blocks ff 1.25e+05 fb 2.98e+02 bf 1.29e+02 bb 2.28e+00 | bound ‖M^-1‖<=1.770e+05 (x1.56)
+   exact blocks ff fb bf bb: 9.96e+04 9.67e+01 9.77e+01 1.14e+00
+t/|t|^2 (all k): cos(phi,t)=1.000 sigma_min(Jb')=1.004e-05 ‖Jb'^-1‖=9.958e+04 | Shat svals 1.322e+00 1.000e+00 8.789e-01 | a=9.967e+04 b=9.051e+01 ‖V Ahat^-1‖=1.134e+02 | blocks ff 1.11e+05 fb 2.96e+02 bf 1.29e+02 bb 2.28e+00 | bound ‖M^-1‖<=1.575e+05 (x1.58)
+N20 K3 r1=0.044  n=3108  build 2s  |F|inf=3.70e+04  Om=0.3320
+   exact blocks ff fb bf bb: 3.26e+05 2.32e+02 1.23e+03 1.57e+00
+current Im<w1/|w1|^2,w1>: cos(phi,t)=0.178 sigma_min(Jb')=3.069e-06 ‖Jb'^-1‖=3.259e+05 | Shat svals 5.646e+00 1.000e+00 6.353e-01 | a=2.737e+05 b=3.526e+02 ‖V Ahat^-1‖=4.425e+03 | blocks ff 2.73e+06 fb 3.69e+03 bf 6.96e+03 bb 9.46e+00 | bound ‖M^-1‖<=3.860e+06 (x11.85)
+   exact blocks ff fb bf bb: 3.11e+05 2.02e+02 1.23e+03 1.57e+00
+t/|t|^2 (all k): cos(phi,t)=1.000 sigma_min(Jb')=3.216e-06 ‖Jb'^-1‖=3.110e+05 | Shat svals 5.646e+00 1.000e+00 6.353e-01 | a=2.529e+05 b=2.984e+02 ‖V Ahat^-1‖=4.425e+03 | blocks ff 2.33e+06 fb 3.12e+03 bf 6.96e+03 bb 9.46e+00 | bound ‖M^-1‖<=3.297e+06 (x10.60)
+N16 K3 r1=0  n=2040  build 1s  |F|inf=4.89e+04  Om=0.3320
+   exact blocks ff fb bf bb: 1.25e+05 2.28e+02 5.59e+02 1.01e+00
+current Im<w1/|w1|^2,w1>: cos(phi,t)=0.311 sigma_min(Jb')=7.983e-06 ‖Jb'^-1‖=1.253e+05 | Shat svals 1.014e+00 1.004e+00 9.893e-01 | a=1.132e+05 b=2.260e+02 ‖V Ahat^-1‖=5.637e+02 | blocks ff 2.42e+05 fb 6.83e+02 bf 5.70e+02 bb 2.02e+00 | bound ‖M^-1‖<=3.422e+05 (x2.73)
+   exact blocks ff fb bf bb: 1.24e+05 2.20e+02 5.59e+02 1.01e+00
+t/|t|^2 (all k): cos(phi,t)=1.000 sigma_min(Jb')=8.036e-06 ‖Jb'^-1‖=1.244e+05 | Shat svals 1.014e+00 1.004e+00 9.893e-01 | a=1.128e+05 b=2.202e+02 ‖V Ahat^-1‖=5.637e+02 | blocks ff 2.38e+05 fb 6.65e+02 bf 5.70e+02 bb 2.02e+00 | bound ‖M^-1‖<=3.370e+05 (x2.71)

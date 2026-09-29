@@ -1,0 +1,12 @@
+Omega = 0.42, theta* = 0.0893, NP = 1024, eps factor 1
+  k = 287 s = 62.59: kernels/FFT done 442 s; eps0 near wall 1.98e-02
+/root/cyl/prod/final_proof/scripts/brow_l1.py:185: RuntimeWarning: invalid value encountered in multiply
+  if route == 2: cS = Rm[2, 1]*hS; cH = Rm[2, 1]*hH
+     G      r_e = 1.00000: b =    321.2 (coef_S    321.2, coef_H     9.2; n=0   82.6; S by route young/CS/hold ['239', '0', '0']; N_c med near wall 16, max 256)
+     G      r_e = 1.00479: b =    287.4 (coef_S    287.4, coef_H     7.7; n=0   82.6; S by route young/CS/hold ['205', '0', '0']; N_c med near wall 32, max 256)
+     G      r_e = 1.50000: b =    145.1 (coef_S    145.1, coef_H     6.2; n=0   82.6; S by route young/CS/hold ['63', '0', '0']; N_c med near wall 64, max 256)
+=== k = 287 (s = 62.59) slot G     : b =    321.2  (coef_S    321.2, coef_H     9.2, worst r_e 1.0000)
+     mP2    r_e = 1.00000: b =   1152.0 (coef_S    706.0, coef_H   102.9; n=0  147.9; S by route young/CS/hold ['558', '0', '0']; N_c med near wall 128, max 256)
+     mP2    r_e = 1.00479: b =   1102.1 (coef_S    608.7, coef_H    98.4; n=0  147.9; S by route young/CS/hold ['461', '0', '0']; N_c med near wall 256, max 256)
+     mP2    r_e = 1.50000: b =    922.3 (coef_S    306.0, coef_H    82.4; n=0  147.9; S by route young/CS/hold ['158', '0', '0']; N_c med near wall 256, max 256)
+=== k = 287 (s = 62.59) slot mP2   : b =   1152.0  (coef_S    706.0, coef_H   102.9, worst r_e 1.0000)

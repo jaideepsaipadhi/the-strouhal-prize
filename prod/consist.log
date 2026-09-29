@@ -1,0 +1,23 @@
+
+=== eps = 1.000e-02   |F|_inf = 2.9472e-07   |F|_2 = 2.0397e-06 ===
+   WHERE F LIVES: psi_0 0.0000 | om_0 1.0000 | psi_1 0.0000 | om_1 0.0000 | D 0.0000 | ampR 0.0000 | ampI 0.0000
+   rank tol 1e-06: rank 1922   unreachable ||(I-P)F||/||F|| = 1.106297e-05
+   rank tol 1e-09: rank 1923   unreachable ||(I-P)F||/||F|| = 2.703135e-15
+   rank tol 1e-12: rank 1923   unreachable ||(I-P)F||/||F|| = 2.703135e-15
+   lstsq min ||J dX + F||/||F|| = 2.737394e-12     |dX| = 1.9012e-05
+   (Newton in practice removed only ~15%%, i.e. ratio 0.85)
+   |<p,F>|/||F|| = 1.106297e-05   (p = left null vector)
+   UNREACHABLE PART LIVES: psi_0 0.2415 | om_0 0.8198 | psi_1 0.2459 | om_1 0.4546 | D 0.0466 | ampR 0.0139 | ampI 0.0162
+
+=== eps = 5.000e-04   |F|_inf = 7.3679e-10   |F|_2 = 5.0990e-09 ===
+   WHERE F LIVES: psi_0 0.0001 | om_0 1.0000 | psi_1 0.0000 | om_1 0.0001 | D 0.0000 | ampR 0.0000 | ampI 0.0000
+   rank tol 1e-06: rank 1921   unreachable ||(I-P)F||/||F|| = 6.245271e-06
+   rank tol 1e-09: rank 1922   unreachable ||(I-P)F||/||F|| = 5.523012e-07
+   rank tol 1e-12: rank 1923   unreachable ||(I-P)F||/||F|| = 2.576356e-15
+   lstsq min ||J dX + F||/||F|| = 3.395360e-12     |dX| = 4.7470e-08
+   (Newton in practice removed only ~15%%, i.e. ratio 0.85)
+   |<p,F>|/||F|| = 5.523012e-07   (p = left null vector)
+   UNREACHABLE PART LIVES: psi_0 0.0000 | om_0 0.0000 | psi_1 0.7687 | om_1 0.6385 | D 0.0000 | ampR 0.0266 | ampI 0.0265
+
+  unreachable ~ 0.85  => NO SOLUTION near the seed: a missing unknown / wrong equation.
+  unreachable ~ 1e-8  => consistent; the stall is my Newton driver, not the mathematics.

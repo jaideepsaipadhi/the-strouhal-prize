@@ -1,0 +1,10 @@
+E  n  peak_GB(structured)  t_s   | monolithic dense would need ~6.5*8*n^2 B (measured) =
+  4   1720  0.082 GB     5.1 s  | dense 0.15 GB   bound 2.5695
+  8   3480  0.085 GB     7.6 s  | dense 0.63 GB   bound 2.8961
+ 16   7000  0.090 GB    20.0 s  | dense 2.55 GB   bound 3.088
+ 32  14040  0.116 GB    37.5 s  | dense 10.25 GB   bound 3.1901
+ 64  28120  0.166 GB    98.9 s  | dense 41.12 GB   bound 3.2425
+
+real	2m56.621s
+user	1m16.917s
+sys	0m0.996s

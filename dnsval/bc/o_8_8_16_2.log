@@ -1,0 +1,13 @@
+[gal_newton] memory cap 7.0 GB (guard at 90%; cgroup unlimited), threads 2, GAL_PC=(gal_pc.make_pc)
+[gal_newton] prolonging seed 8,8,16,4 -> 8,8,16,2
+[gal_newton] DtN Omega anchor for the final solve: 0.47200000000000003
+[gal_newton] Krylov workspace 0.02 GB (n=4019, restart 300, defl 60)
+[gal_newton] size=8,8,16,2 n=4019 Re 65 -> 65
+[gal_bc] row-B DtN = symbol (auto; M=16, threshold 350)
+[gal_pc] coupled PC 8,8,16,2: bm=32 trace=full f64 L=4018 LU nnz=1.6e+07 (model 0.629 GB) woodbury=0 build 70s
+[Re=65 it   0] |R|=8.139e-01 k0=2.2e-02 k1=9.7e-02 k2=1.6e+00 ph=0e+00 Om=0.4717306906 St=0.15015654 Cd=1.488468 pc=PackedBandedPC:0 dt=0.0s rss=0.42G mem=4.30G
+[Re=65 it   1] |R|=6.344e-02 k0=4.6e-02 k1=1.0e-01 k2=3.9e-02 ph=0e+00 Om=0.4706841523 St=0.14982342 Cd=1.483287 lam=1 gmres=1 eta=1.0e-01 defl=0 pc=PackedBandedPC:1 dt=4.5s rss=0.42G mem=4.37G
+[Re=65 it   2] |R|=2.549e-03 k0=2.6e-03 k1=2.9e-03 k2=1.9e-03 ph=6e-17 Om=0.4709190700 St=0.14989820 Cd=1.485065 lam=1 gmres=3 eta=5.5e-03 defl=2 pc=PackedBandedPC:2 dt=9.0s rss=0.42G mem=4.59G
+[Re=65 it   3] |R|=2.384e-06 k0=9.4e-07 k1=4.0e-06 k2=2.2e-06 ph=1e-16 Om=0.4709175537 St=0.14989771 Cd=1.485057 lam=1 gmres=2 eta=1.5e-03 defl=2 pc=PackedBandedPC:3 dt=7.9s rss=0.42G mem=5.05G
+[Re=65 it   4] |R|=4.604e-11 k0=4.5e-11 k1=4.8e-11 k2=4.5e-11 ph=8e-17 Om=0.4709175486 St=0.14989771 Cd=1.485057 lam=1 gmres=4 eta=2.1e-04 defl=4 pc=PackedBandedPC:4 dt=13.4s rss=0.42G mem=5.01G
+[gal_newton] done: converged=True |R|=4.604e-11 Re=65

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/root/cyl/prod/final_proof/scripts/bc_svd.py", line 174, in <module>
+    main()
+  File "/root/cyl/prod/final_proof/scripts/bc_svd.py", line 110, in main
+    x, size, meta = B.load_orbit(a.orbit, a.size)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cyl/prod/final_proof/scripts/bc_lib.py", line 22, in load_orbit
+    d = np.load(path, allow_pickle=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/cyl/dnsval/bc/o_8_8_16_8.npz'

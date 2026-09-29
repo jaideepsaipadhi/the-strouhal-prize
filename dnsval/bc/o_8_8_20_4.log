@@ -1,0 +1,16 @@
+[gal_newton] memory cap 7.0 GB (guard at 90%; cgroup unlimited), threads 2, GAL_PC=(gal_pc.make_pc)
+[gal_newton] prolonging seed 8,8,16,4 -> 8,8,20,4
+[gal_newton] DtN Omega anchor for the final solve: 0.47200000000000003
+[gal_newton] Krylov workspace 0.04 GB (n=9017, restart 300, defl 60)
+[gal_newton] size=8,8,20,4 n=9017 Re 65 -> 65
+[gal_bc] row-B DtN = symbol (auto; M=20, threshold 350)
+[gal_pc] oseen PC 8,8,20,4: bm=1 f64 LU nnz=1.59e+06 (158/unknown) woodbury ranks [42, 41].. build 18s
+[Re=65 it   0] |R|=2.055e+01 k0=2.1e+01 k1=2.2e+01 k2=1.7e+01 k3-4=7.1e+00 ph=0e+00 Om=0.4717306906 St=0.15015654 Cd=1.488468 pc=OseenPC:0 dt=0.0s rss=0.14G mem=3.52G
+[Re=65 it   1] |R|=1.822e+00 k0=2.0e+00 k1=1.5e+00 k2=1.1e+00 k3-4=1.4e+00 ph=0e+00 Om=0.4683446897 St=0.14907874 Cd=1.433708 lam=1 gmres=9 eta=1.0e-01 defl=3 pc=OseenPC:1 dt=24.1s rss=0.15G mem=3.65G
+          gmres   50 rel~5.67e-02 (eta 7.1e-03) defl=3 119s
+[Re=65 it   2] |R|=2.255e-01 k0=1.3e-01 k1=2.5e-01 k2=2.3e-01 k3-4=2.3e-01 ph=0e+00 Om=0.4651223215 St=0.14805303 Cd=1.428045 lam=1 gmres=86 eta=7.1e-03 defl=19 pc=OseenPC:2 dt=197.1s rss=0.17G mem=5.75G
+          gmres   50 rel~4.45e-02 (eta 1.4e-02) defl=19 116s
+[Re=65 it   3] |R|=4.280e-02 k0=3.1e-02 k1=4.2e-02 k2=4.3e-02 k3-4=4.2e-02 ph=6e-17 Om=0.4641216837 St=0.14773452 Cd=1.426798 lam=1 gmres=64 eta=1.4e-02 defl=28 pc=OseenPC:3 dt=146.6s rss=0.16G mem=5.27G
+[Re=65 it   4] |R|=1.369e-03 k0=7.8e-04 k1=1.8e-03 k2=1.1e-03 k3-4=1.3e-03 ph=3e-17 Om=0.4642068967 St=0.14776164 Cd=1.426947 lam=1 gmres=41 eta=3.2e-02 defl=28 pc=OseenPC:4 dt=91.0s rss=0.17G mem=3.11G
+          gmres   50 rel~1.54e-01 (eta 9.2e-04) defl=28 92s
+[gal_newton] ABORT (memory): memory 6.35 GB > 90% of cap 7.0 GB at GMRES it 5/60; last accepted iterate is in /root/cyl/dnsval/bc/o_8_8_20_4.npz

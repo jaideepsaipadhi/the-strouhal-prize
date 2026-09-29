@@ -1,0 +1,10 @@
+||K|| = 1.9710
+input: <x>=208.8  sd_x=136.5  sd_y=82.3  |u2|^2 frac=0.622  mass where |w|>1e-3: 0.428
+  on wake support: <x>=211.7 sd_y=5.48  u2 frac there=0.673
+  ||S div(T only T11)|| = 0.0439
+  ||S div(T only T12)|| = 1.9737
+  ||S div(T only T22)|| = 0.0000
+  input mass x in [100,150): 0.295
+  input mass x in [150,200): 0.067
+  input mass x in [200,300): 0.095
+  input mass x in [300,400): 0.145

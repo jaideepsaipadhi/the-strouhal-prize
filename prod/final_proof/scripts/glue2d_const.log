@@ -1,0 +1,9 @@
+grid 128x12, R=3.0, a=0.75, nu=0.0308, Jy=3 (radial tail Lam_y=16.8); closed U: Phi=G(x)(a/pi)sin(pi y/a)
+
+== CONSTANT U=(1,0): transport commutes with Fourier, not with local bases  [1s]
+ring Fourier M=12                    nx=  25 Lam_x=  4.3 Pe=  7.5 | gam/nu= 1.000  ||S||=2.16e-27  S_cert=4.09e-27  kct=3.53e-14
+ring Fourier M=24                    nx=  49 Lam_x=  8.3 Pe=  3.9 | gam/nu= 1.000  ||S||=5.16e-27  S_cert=9.33e-27  kct=5.75e-14
+uniform quintic splines K=25         nx=  25 Lam_x=  4.2 Pe=  7.8 | gam/nu= 1.000  ||S||=   7.71  S_cert=   9.78  kct=   2.97
+uniform quintic splines K=49         nx=  49 Lam_x=  8.2 Pe=  4.0 | gam/nu= 1.000  ||S||=   8.16  S_cert=   8.77  kct=   2.88
+Legendre sectors Ns=4 p=12 C2        nx=  40  | gam/nu= 1.000  ||S||=   6.17  S_cert=   7.47  kct=   2.73
+done 65s

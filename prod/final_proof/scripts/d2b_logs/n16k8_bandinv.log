@@ -1,0 +1,6 @@
+N16 K8 state=syn r1=0.044 dec=0.45  Nn=4899  build 13s
+  exact ||J^-1||_X = 1.1611e+07   (dense inv 42.7s)
+[ideal] B= 2  Z0=||I-Y_B J||_X=2.405e+05
+[ideal] B= 4  Z0=||I-Y_B J||_X=7.048e+04
+[ideal] B= 6  Z0=||I-Y_B J||_X=2.302e+04
+[ideal] B= 8  Z0=||I-Y_B J||_X=8.866e-05   ||J^-1||_X <= 1.1612e+07 (exact 1.1611e+07, ratio 1.0001)

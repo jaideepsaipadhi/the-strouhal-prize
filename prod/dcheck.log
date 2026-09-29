@@ -1,0 +1,28 @@
+Re = 38.0 throughout; listing every eigenvalue with Re>0 and 0.15 < Im < 0.95
+
+--- KNOB 1: R_n at FIXED grid resolution per unit length (Om must MOVE if artificial) ---
+  R_n=  32.0 Nr= 60 Nt=48        C_D=1.5708  ->  3 unstable in band
+        sigma=+0.020277  Om=+0.166858  St=0.0531
+        sigma=+0.043156  Om=+0.293055  St=0.0933
+        sigma=+0.031763  Om=+0.389341  St=0.1239
+  R_n=  64.0 Nr= 72 Nt=48        C_D=1.5711  ->  4 unstable in band
+        sigma=+0.015231  Om=+0.172268  St=0.0548
+        sigma=+0.021360  Om=+0.239144  St=0.0761
+        sigma=+0.015156  Om=+0.299057  St=0.0952
+        sigma=+0.001839  Om=+0.349819  St=0.1114
+  R_n= 128.0 Nr= 84 Nt=48        C_D=1.5706  ->  1 unstable in band
+        sigma=+0.003821  Om=+0.165123  St=0.0526
+
+--- KNOB 2: grid at FIXED R_n = 32 (sigma must HOLD if physical) ---
+  Nr= 60 Nt= 48 R_n=32           C_D=1.5658  ->  3 unstable in band
+        sigma=+0.020978  Om=+0.167385  St=0.0533
+        sigma=+0.043509  Om=+0.292613  St=0.0931
+        sigma=+0.031368  Om=+0.388276  St=0.1236
+  Nr= 90 Nt= 64 R_n=32           C_D=1.5503  ->  3 unstable in band
+        sigma=+0.019527  Om=+0.167389  St=0.0533
+        sigma=+0.043077  Om=+0.293876  St=0.0935
+        sigma=+0.034508  Om=+0.393721  St=0.1253
+  Nr=120 Nt= 96 R_n=32           C_D=1.5403  ->  3 unstable in band
+        sigma=+0.018482  Om=+0.166990  St=0.0532
+        sigma=+0.041803  Om=+0.294265  St=0.0937
+        sigma=+0.033947  Om=+0.395112  St=0.1258

@@ -1,0 +1,3 @@
+doc80 T*: lam_tcB=0.922 kap_c=0.047 | rho^(g_T=86)=0.861 rho^(g_T/sin)=1.894 | X* (rho^=1) = 100.0 = g_T x1.16;  1/sin=2.21
+far p x2 T*: lam_tcB=0.859 kap_c=0.032 | rho^(g_T=86)=0.796 rho^(g_T/sin)=1.190 | X* (rho^=1) = 108.4 = g_T x1.26;  1/sin=1.50
+doc80 T_B rho's, lamS=0 (91 row): lam_tcB=0.922 kap_c=0.258 | rho^(g_T=86)=1.026 rho^(g_T/sin)=1.026 | X* (rho^=1) = 83.8 = g_T x0.97;  1/sin=1.00

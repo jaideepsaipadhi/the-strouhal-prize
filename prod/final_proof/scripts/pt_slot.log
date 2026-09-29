@@ -1,0 +1,36 @@
+103 pt_slot.py -- P~ own slot. FLOAT, INDICATIVE (Perron part inherits 102's plug-ins).
+
+[1] kappa_ext(m) (exact 1-D harmonic formulas):
+   m=     1: kappa_ext = 99.0013   sqrt(1+k^2) = 99.0063
+   m=     2: kappa_ext = 49.5057   sqrt(1+k^2) = 49.5158
+   m=     3: kappa_ext = 33.0094   sqrt(1+k^2) = 33.0245
+   m=     5: kappa_ext = 19.8164   sqrt(1+k^2) = 19.8416
+   m=    10: kappa_ext = 9.93344   sqrt(1+k^2) = 9.98365
+   m=    30: kappa_ext = 3.40033   sqrt(1+k^2) = 3.54433
+   m=   100: kappa_ext = 1.30581   sqrt(1+k^2) = 1.64473
+   m=   264: kappa_ext = 1.0097   sqrt(1+k^2) = 1.42109
+   m=   603: kappa_ext = 1.00001   sqrt(1+k^2) = 1.41422
+   m=  3000: kappa_ext = 1   sqrt(1+k^2) = 1.41421
+   m=100000: kappa_ext = 1   sqrt(1+k^2) = 1.41421
+   monotone decreasing in m on [1,4000]: True;  limit m->inf = sqrt(coth-ratio) -> 1 (checked at 1e5 above)
+   factor over all m>=1: 99.006;  over m>=264: 1.4211
+
+[2] Perron (5x5 c,t,g,e,l; P~ column = 0 exactly, so P~ is a sink and drops out of the spectrum)
+    columns: case | Perron eps=1e-6/1e-5/1e-4/3e-4 | eps*
+   C_TA=681 E_x=40.2 [Q_D-equivalent (no ext. term)] (C_TA 680.8, E_x 40.2): 0.368 / 0.5078 / 0.9787 / 1.41 | eps* = 0.000107
+   C_TA=681 E_x=40.2 [Q_N, t-tail m>=264, E-hat all m] (C_TA 967.4, E_x 3980): 0.6193 / 1.212 / 2.563 / 3.706 | eps* = 5.39e-06
+   C_TA=681 E_x=40.2 [Q_N, worst: both all m] (C_TA 6.74e+04, E_x 3980): 0.9622 / 2.023 / 4.345 / 6.282 | eps* = 1.13e-06
+   C_TA=681 E_x=5.29 [Q_D-equivalent (no ext. term)] (C_TA 680.8, E_x 5.29): 0.3628 / 0.4833 / 0.9235 / 1.331 | eps* = 0.000128
+   C_TA=681 E_x=5.29 [Q_N, t-tail m>=264, E-hat all m] (C_TA 967.4, E_x 523.7): 0.429 / 0.7225 / 1.474 / 2.128 | eps* = 2.97e-05
+   C_TA=681 E_x=5.29 [Q_N, worst: both all m] (C_TA 6.74e+04, E_x 523.7): 0.907 / 1.905 / 4.093 / 5.919 | eps* = 1.37e-06
+   C_TA=300 E_x=40.2 [Q_D-equivalent (no ext. term)] (C_TA 300, E_x 40.2): 0.3594 / 0.4527 / 0.8189 / 1.172 | eps* = 0.000187
+   C_TA=300 E_x=40.2 [Q_N, t-tail m>=264, E-hat all m] (C_TA 426.3, E_x 3980): 0.6148 / 1.2 / 2.536 / 3.666 | eps* = 5.56e-06
+   C_TA=300 E_x=40.2 [Q_N, worst: both all m] (C_TA 2.97e+04, E_x 3980): 0.8031 / 1.661 / 3.558 / 5.146 | eps* = 2.05e-06
+   C_TA=300 E_x=5.29 [Q_D-equivalent (no ext. term)] (C_TA 300, E_x 5.29): 0.3539 / 0.4193 / 0.7324 / 1.047 | eps* = 0.000262
+   C_TA=300 E_x=5.29 [Q_N, t-tail m>=264, E-hat all m] (C_TA 426.3, E_x 523.7): 0.4197 / 0.6874 / 1.387 / 2 | eps* = 3.58e-05
+   C_TA=300 E_x=5.29 [Q_N, worst: both all m] (C_TA 2.97e+04, E_x 523.7): 0.7165 / 1.476 / 3.16 / 4.572 | eps* = 2.98e-06
+
+   E_x threshold (C_TA 681, eps 1e-5, P~ column 0): 2103
+   E_x threshold (C_TA 681, eps 1e-4): 54.9
+   target eps=1e-6, C_TA=967.4, E_x=3980: Z0 0.776 F* 1.69e-18 Z2 4.03e+10
+   target eps=1e-6, C_TA=426.3, E_x=523.7: Z0 0.673 F* 1.79e-16 Z2 4.94e+09

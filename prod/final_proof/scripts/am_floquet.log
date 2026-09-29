@@ -1,0 +1,1 @@
+[137] NOT RUN TO COMPLETION in the sandbox (2-core box at load 31: >7 min before the first period map). Pod command: python3 am_floquet.py 20 0.01 1e-6  (~7 min idle, 1 core)

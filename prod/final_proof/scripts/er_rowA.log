@@ -1,0 +1,5 @@
+# er_rowA: Laplace-DtN (row A) residual on exact outgoing Oseen wake families; R = closure radius
+R=    20 Nt=  1024 | k0W0 0.91 k0W1 0.89 k1W0 0.70 k1W1 0.70 k2W0 0.70 k2W1 0.70 k4W0 0.77 k4W1 0.77 k16W0 0.90 k16W1 0.90
+R=    50 Nt=  2048 | k0W0 0.94 k0W1 0.93 k1W0 0.70 k1W1 0.70 k2W0 0.74 k2W1 0.74 k4W0 0.82 k4W1 0.82 k16W0 0.94 k16W1 0.94
+R=   100 Nt=  4096 | k0W0 0.96 k0W1 0.95 k1W0 0.72 k1W1 0.72 k2W0 0.79 k2W1 0.79 k4W0 0.86 k4W1 0.86 k16W0 0.95 k16W1 0.95
+R=   200 Nt=  8192 | k0W0 0.97 k0W1 0.96 k1W0 0.75 k1W1 0.75 k2W0 0.83 k2W1 0.83 k4W0 0.90 k4W1 0.90 k16W0 0.97 k16W1 0.97

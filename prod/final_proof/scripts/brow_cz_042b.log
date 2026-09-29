@@ -1,0 +1,13 @@
+Omega = 0.42, theta* = 0.0893, NP = 2048
+  weights done 3 s; c0 = 287, c_1 = 287, c'_1 = 285; max exact/majorant: c 0.706 (n>=3s), c' 0.407 (n>=s); C' = 1.2276
+  kernels+costs done 76 s; eps0 near wall (|rho-1|<1e-2) max 3.35e-02
+=== k = 1000 (s = 116.83) slot G shell sharp: coef_S   1500.0 (Parseval  1393.8, n=0   81.2) coef_H     5.3 (r<1:    1.0) | b =   1500.0   [U1 total 84, N_c med near wall 64]
+=== k = 1000 (s = 116.83) slot m shell sharp: coef_S   7160.1 (Parseval  6310.8, n=0  804.0) coef_H    16.4 (r<1:   10.3) | b =   7160.1   [U1 total 229, N_c med near wall 64]
+=== k = 1000 (s = 116.83) slot m shell crude: coef_S   7159.9 (Parseval  6310.8, n=0  804.0) coef_H    34.5 (r<1:   28.4) | b =   7159.9   [U1 total 431, N_c med near wall 64]
+  (77 s)
+  weights done 2 s; c0 = 497, c_1 = 497, c'_1 = 495; max exact/majorant: c 0.704 (n>=3s), c' 0.407 (n>=s); C' = 1.2276
+  kernels+costs done 69 s; eps0 near wall (|rho-1|<1e-2) max 1.00e-01
+=== k = 3000 (s = 202.36) slot G shell sharp: coef_S   1998.9 (Parseval  1901.6, n=0   80.5) coef_H     3.5 (r<1:    0.7) | b =   1998.9   [U1 total 56, N_c med near wall 128]
+=== k = 3000 (s = 202.36) slot m shell sharp: coef_S   9479.6 (Parseval  8652.0, n=0  797.3) coef_H    10.9 (r<1:    6.9) | b =   9479.6   [U1 total 153, N_c med near wall 128]
+=== k = 3000 (s = 202.36) slot m shell crude: coef_S   9479.5 (Parseval  8652.0, n=0  797.3) coef_H    23.1 (r<1:   19.1) | b =   9479.5   [U1 total 289, N_c med near wall 128]
+  (70 s)

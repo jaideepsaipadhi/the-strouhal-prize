@@ -1,0 +1,44 @@
+84 r78_main.py -- chosen norm SP1 (split, s = 1), alpha = 1. FLOAT, INDICATIVE. P4 placeholders, L_lg = 0.01, c_P = 0 unless stated.
+extnorm_choice.json: {'status': 'FINAL (83_EXTERIOR_NORM.md). Norm structure PROVED; constants FLOAT/INDICATIVE unless marked', 'norm': 'SPLIT', 'definition': '||v||_X = sum_{|k|<K_E} (1+|k|) N(v_k) + ( sum_{|k|>=K_E} ((1+|k|) N(v_k))^2 )^{1/2};  N(v_k) = sup_{r>R1} W|v_k| (12); Y_ext identical weights on n(f_k); rho = 1', 's': 1.0, 'alpha': 1.0, 'K_E': 290, 'rho': 1.0, 'low_range_equals': '12 X_ext exactly (and BASIS_SPEC core l1(1+|k|)) on |k| < K_E', 'constants': {'inverse_Lext': {'value': 3820.0, 'label': 'same as 12 (sup_k per-harmonic, Lemma 83-I PROVED; constants IND per 12)'}, 'C_alg': {'value': 1.5, 'label': "PROVED for K_E >= 32 (Lemma 83-A); 12 Lemma Q' coefficient 1 -> 3/2, exterior Lip(DF) 3 -> 4.5"}, 'r_c_ext_to_core': {'value': 1.0, 'label': 'PROVED (identical weights)'}, 'f_ec_core_to_ext': {'value': 1.0, 'label': 'PROVED'}, 'e_to_t': {'value': 1.0, 'label': 'PROVED factor (l1(1+k) -> unweighted l2 contraction) times per-k constant'}, 'e_to_g': {'value': 1.0, 'label': 'PROVED factor k^alpha/(1+k)^s <= 1 at alpha = s = 1, times per-k constant'}, 'lift_inverse': {'value': 127.8, 'label': 'k-diagonal => sup_k (79, IND)'}, 'C_TA': {'K130': 6761, 'K160': 8172, 'K200': 10490.0, 'K290': 16090.0, 'K340': 18990.0, 'label': "Lambda_P = 6.025, IND; = 12's l1 aggregate"}, 'E_x': {'K160': 11160.0, 'K200': 7389, 'K290': 5290, 'K340': 4628, 'label': 'alpha = 1, IND'}, 'A_t_A_g_K290': [194.6, 1201], 'Perron_Z0_eps1e-6': {'K160': 0.983, 'K200': 0.92, 'K290': 0.916, 'K340': 0.824, 'K130': None, 'label': 'IND; z_ce = 0.05 placeholder; K160/200 borrow K290 amplifications; K130 no E-hat design'}, 'eps_star': {'K160': 1.1e-06, 'K200': 1.4e-06, 'K290': 1.4e-06, 'K340': 2.2e-06}, 'Perron_vs_z_ce_K290': {'0.01': 0.635, '0.05': 0.916, '0.1': 1.1, '0.2': 1.338}, 'Lip_rows_K290': {'(J,t)+(c,t)': '6.0e5/theta_T', '(t,t)': '5.6e8/theta_T^2', 'label': 'IND, 79 R4 scaled by W_K; Z2 assembly OPEN'}}, 'fallback': 'SPLIT s = alpha = 0.75 (Perron 0.831 at K290, eps* 1.9e-6, c_inf 2.42 vs 0.48); algebra constant not proved analytically for s<1', 'rejected': {'L1(1+|k|) (12 as is)': 'needs alpha > 3/2 -> A_g ~ 1e5, Perron 2.29', 'weighted l2 s=1': 'reverse r_c = 24.1 -> Perron 2.03', 'weighted l2 s=0.75': 'r_c 81 -> 1.89', 'Linf': 'Perron >= 7.8'}}
+
+=== K_E = 340 ===
+ E-hat design: q=0.579 lam=5.98e-05 s0=0.698 s2=0.213 Gam_E=0.309 a0=0.1 a1=5.7 a2=737.1 c_inf=0.513
+ joint block: rho=0.3648, d=1.574, Gh=0.3113, mh_gt=850.7, lY=0.0004289, ell_gcX=36.74, ell_cg=0.0014, A_c=884.8, A_t=137.5, A_g=434.9
+ collars: C_TA (e<-t) = 1.9e+04;  E_x (e<-g) = 1281 (route (i) only 4039; A0 extn_scan: {'K160': 11160.0, 'K200': 7389, 'K290': 5290, 'K340': 4628, 'label': 'alpha = 1, IND'})
+ lift: G_l = 17.21 -> g<-l = 8.435 th_g/th_l; loop condition L_lg < 0.1186
+ g<-P~ weight M_P = sup k^a/W = 1; g<-P~ = 0.4901 c_P th_g/th_e
+ Lip rows: T_gg=0.0172, T_gc=0.06141, T_gt=0.2521, T_Om_t=18.73, E_cc=2.154e+04, E_gc=41.76, E_gg=53.37, E_gt=197.3, E_tt=551.2, E_ct=650.3, S_Jt=2.201e+04, S_Om_t=9.043e+04, S_tt=3.732e+06, S_gg=8.785e+05, S_gc=572.5, S_gt=1.925e+07, S_Om_g=1304, Xi_Om=19.12, z2x_g=91.04, z2x_t=28.08, z2x_S=183.6
+ weight factors: Mt0=5130, Mt=392.5, Mg=21.22, Mg0=341, Cs=1.502, rev_c=1, rev_t=1
+
+ [derived E_x = 1281] eps*(Z0 < 1, derived collars) = 1.5714083716097456e-06
+   eps=1e-03: Z0-threshold f=0.0024089952157889806  -> C_TA < 45.761641659633966, E_x < 3.0855555249755033;  F>=1e-12 threshold f=None -> C_TA < None, E_x < None
+   eps=3e-04: Z0-threshold f=0.006701497732812741  -> C_TA < 127.30267616218023, E_x < 8.583596687766303;  F>=1e-12 threshold f=None -> C_TA < None, E_x < None
+   eps=1e-05: Z0-threshold f=0.23874247263309994  -> C_TA < 4535.188534192548, E_x < 305.7927017252751;  F>=1e-12 threshold f=None -> C_TA < None, E_x < None
+   eps=1e-07: Z0-threshold f=1  -> C_TA < 18996.152985155004, E_x < 1280.8475105107004;  F>=1e-12 threshold f=None -> C_TA < None, E_x < None
+   eps=1e-12: Z0=0.575 rows=c:0.5, t:0.562, g:0.474, e:0.575, l:0.178
+      F*=3.43e-18 Z2=3.47e+10 z2_S=2.05e+10, z2_T=3.47e+10, z2_G=1.07e+10 ||A||=7.62e+05 th(T,g,l,e)=(5623.413251903491, 562.341325190349, 10000.0, 0.1)
+      windows: theta_T (3162.2776601683795, 5623413.251903491), theta_g (177.82794100389228, 1000000.0);  Z2 needed for F = 1e-12: 1.19e+05
+      a-blocks: SS=4.5e+05, ST=273, SE=0.119, TS=7.62e+05, TT=7.61e+05, TE=327, GS=2.35e+05, GT=2.34e+05, GE=276 | Lip S/T/E: S=4.55e+04, T=31.7, E=2.15e+04
+      Lip_S terms: core (L0+L1/sb)*max(1,1/te^2)=4.54e+04, S_Jt/tT=3.91, S_Om_t/tT=16.1, S_tt/tT^2=0.118, S_gg/tg^2=2.78, S_gc/tg=1.02, S_gt/(tg tT)=6.09, S_Om_g/tg=2.32
+   eps=7.86e-07: Z0=0.837 rows=c:0.5, t:0.658, g:0.666, e:0.837, l:0.178
+      F*=1.43e-18 Z2=2.05e+10 z2_S=2.05e+10, z2_T=1.95e+10, z2_G=1.07e+10 ||A||=4.5e+05 th(T,g,l,e)=(3162.2776601683795, 562.341325190349, 10000.0, 0.1)
+      windows: theta_T (3162.2776601683795, 5623.413251903491), theta_g (562.341325190349, 1778.2794100389228);  Z2 needed for F = 1e-12: 2.93e+04
+      a-blocks: SS=4.5e+05, ST=273, SE=0.119, TS=4.28e+05, TT=4.28e+05, TE=184, GS=2.35e+05, GT=2.34e+05, GE=276 | Lip S/T/E: S=4.55e+04, T=31.7, E=2.15e+04
+      Lip_S terms: core (L0+L1/sb)*max(1,1/te^2)=4.54e+04, S_Jt/tT=6.96, S_Om_t/tT=28.6, S_tt/tT^2=0.373, S_gg/tg^2=2.78, S_gc/tg=1.02, S_gt/(tg tT)=10.8, S_Om_g/tg=2.32
+
+ [A0 E_x = 4628] eps*(Z0 < 1, derived collars) = 1.0985821026946139e-06
+   eps=1e-03: Z0-threshold f=0.001651100228482405  -> C_TA < 31.364552534076147, E_x < 7.6412918574165705;  F>=1e-12 threshold f=None -> C_TA < None, E_x < None
+   eps=3e-04: Z0-threshold f=0.003862905309361203  -> C_TA < 73.38034022379293, E_x < 17.877525771723647;  F>=1e-12 threshold f=None -> C_TA < None, E_x < None
+   eps=1e-05: Z0-threshold f=0.1636316039689035  -> C_TA < 3108.3709821995876, E_x < 757.2870631680854;  F>=1e-12 threshold f=None -> C_TA < None, E_x < None
+   eps=1e-07: Z0-threshold f=1  -> C_TA < 18996.152985155004, E_x < 4628;  F>=1e-12 threshold f=None -> C_TA < None, E_x < None
+   eps=1e-12: Z0=0.843 rows=c:0.5, t:0.562, g:0.843, e:0.81, l:0.1
+      F*=4.64e-19 Z2=3.47e+10 z2_S=2.05e+10, z2_T=3.47e+10, z2_G=1.9e+10 ||A||=7.62e+05 th(T,g,l,e)=(5623.413251903491, 1000.0, 10000.0, 0.1)
+      windows: theta_T (3162.2776601683795, 5623413.251903491), theta_g (1000.0, 1000000.0);  Z2 needed for F = 1e-12: 1.61e+04
+      a-blocks: SS=4.5e+05, ST=273, SE=0.119, TS=7.62e+05, TT=7.61e+05, TE=327, GS=4.17e+05, GT=4.17e+05, GE=490 | Lip S/T/E: S=4.55e+04, T=31.7, E=2.15e+04
+      Lip_S terms: core (L0+L1/sb)*max(1,1/te^2)=4.54e+04, S_Jt/tT=3.91, S_Om_t/tT=16.1, S_tt/tT^2=0.118, S_gg/tg^2=0.878, S_gc/tg=0.572, S_gt/(tg tT)=3.42, S_Om_g/tg=1.3
+   eps=5.49e-07: Z0=0.607 rows=c:0.5, t:0.481, g:0.575, e:0.607, l:0.562
+      F*=8.38e-20 Z2=2.05e+11 z2_S=2.05e+11, z2_T=3.47e+10, z2_G=3.38e+10 ||A||=4.5e+06 th(T,g,l,e)=(5623.413251903491, 1778.2794100389228, 100000.0, 0.1)
+      windows: theta_T (3162.2776601683795, 10000.0), theta_g (1778.2794100389228, 1778.2794100389228);  Z2 needed for F = 1e-12: 1.72e+04
+      a-blocks: SS=4.5e+06, ST=273, SE=0.119, TS=7.62e+05, TT=7.61e+05, TE=327, GS=7.42e+05, GT=7.41e+05, GE=872 | Lip S/T/E: S=4.55e+04, T=31.7, E=2.15e+04
+      Lip_S terms: core (L0+L1/sb)*max(1,1/te^2)=4.54e+04, S_Jt/tT=3.91, S_Om_t/tT=16.1, S_tt/tT^2=0.118, S_gg/tg^2=0.278, S_gc/tg=0.322, S_gt/(tg tT)=1.93, S_Om_g/tg=0.733
+wrote r78_main.json

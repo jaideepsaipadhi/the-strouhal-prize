@@ -1,0 +1,16 @@
+# er_box h0=0.4 nu=0.0308 S1=[8.39,12.0] (R1=2.0, 112 equal layout scaled)
+k= 1 R_e= 13.0 gap=  1.0 n=  17298 (  11s) | dip: 6.29e-01 W0: 1.40e-01 W1: 1.35e-01  | psi closure 1e-16
+k= 1 R_e= 14.0 gap=  2.0 n=  19208 (  14s) | dip: 5.32e-01 W0: 6.41e-02 W1: 6.20e-02  | psi closure 3e-15
+k= 1 R_e= 16.0 gap=  4.0 n=  23328 (  16s) | dip: 4.03e-01 W0: 2.91e-02 W1: 2.81e-02  | psi closure 5e-15
+k= 1 R_e= 20.0 gap=  8.0 n=  32768 (  22s) | dip: 2.62e-01 W0: 1.16e-02 W1: 1.12e-02  | psi closure 3e-15
+k= 1 R_e= 28.0 gap= 16.0 n=  56448 (  44s) | dip: 1.29e-01 W0: 4.76e-03 W1: 4.60e-03  | psi closure 3e-15
+k= 2 R_e= 13.0 gap=  1.0 n=  17298 (   5s) | dip: 6.34e-01 W0: 1.03e-01 W1: 1.03e-01  | psi closure 9e-17
+k= 2 R_e= 14.0 gap=  2.0 n=  19208 (   5s) | dip: 5.31e-01 W0: 4.65e-02 W1: 4.63e-02  | psi closure 3e-15
+k= 2 R_e= 16.0 gap=  4.0 n=  23328 (   8s) | dip: 3.97e-01 W0: 2.04e-02 W1: 2.02e-02  | psi closure 3e-15
+k= 2 R_e= 20.0 gap=  8.0 n=  32768 (  21s) | dip: 2.51e-01 W0: 7.94e-03 W1: 7.90e-03  | psi closure 3e-15
+k= 2 R_e= 28.0 gap= 16.0 n=  56448 (  38s) | dip: 1.18e-01 W0: 2.56e-03 W1: 2.55e-03  | psi closure 2e-15
+k= 4 R_e= 13.0 gap=  1.0 n=  17298 (   9s) | dip: 5.66e-01 W0: 4.44e-02 W1: 4.44e-02  | psi closure 2e-16
+k= 4 R_e= 14.0 gap=  2.0 n=  19208 (   5s) | dip: 4.66e-01 W0: 1.85e-02 W1: 1.85e-02  | psi closure 2e-15
+k= 4 R_e= 16.0 gap=  4.0 n=  23328 (   8s) | dip: 3.41e-01 W0: 7.05e-03 W1: 7.05e-03  | psi closure 3e-15
+k= 4 R_e= 20.0 gap=  8.0 n=  32768 (  24s) | dip: 2.12e-01 W0: 2.07e-03 W1: 2.07e-03  | psi closure 2e-15
+k= 4 R_e= 28.0 gap= 16.0 n=  56448 (  67s) | dip: 1.06e-01 W0: 3.81e-04 W1: 3.81e-04  | psi closure 2e-15

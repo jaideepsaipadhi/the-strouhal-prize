@@ -1,0 +1,6 @@
+REALNESS INVARIANT max|Im J(lam_e=0)| = 0.000e+00  PASS
+  Re=46, branch tracked by ST_TARGET=0.145
+   R_n=  8.0  sigma=  +0.071650  Omega=+0.450911  St=0.1435  C_D=1.4960
+   R_n= 16.0  sigma=  +0.042268  Omega=+0.458358  St=0.1459  C_D=1.4232
+   R_n= 32.0  sigma=  -0.148543  Omega=+0.455138  St=0.1449  C_D=1.3978
+   drifts -0.02938, -0.19081  ratio 6.494  -> extrapolated sigma(inf) = +nan  (physical ~ -0.005)

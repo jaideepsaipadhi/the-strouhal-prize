@@ -1,0 +1,32 @@
+K=2 Nr=32 Nt=28 R_n=12  N=5379  Re_c=26.901815  Om_c=0.479822  eps=1.0e-02
+
+analytic J: 5379 x 5379, nnz 74312, built in 0.59 s  (dense FD build was ~90 s at this size)
+
+VERIFY analytic columns against forward-difference columns:
+   col  4563  |fd| = 3.2758e+01  rel.err = 2.4969e-16
+   col    88  |fd| = 4.7413e+02  rel.err = 9.5219e-14
+   col  2743  |fd| = 3.6643e+01  rel.err = 5.4585e-15
+   col  3417  |fd| = 6.4607e+01  rel.err = 2.7715e-14
+   col  1652  |fd| = 7.5837e+01  rel.err = 2.4893e-14
+   col   941  |fd| = 2.2589e+01  rel.err = 1.5206e-10
+   col  1448  |fd| = 2.1100e+01  rel.err = 1.7951e-13
+   col   220  |fd| = 4.7411e+02  rel.err = 8.0775e-13
+   col  3490  |fd| = 8.9023e+01  rel.err = 4.0890e-15
+   col  4370  |fd| = 5.6143e+02  rel.err = 4.4163e-17
+   col  4906  |fd| = 1.1623e+01  rel.err = 9.2883e-16
+   col   404  |fd| = 3.9522e+02  rel.err = 8.1590e-11
+   col  5376  |fd| = 4.7646e+00  rel.err = 1.3867e-24
+   col  5377  |fd| = 8.8614e-03  rel.err = 5.0574e-13
+   col  5378  |fd| = 2.8069e-01  rel.err = 7.8994e-16
+   WORST relative column error = 1.5206e-10   (must be ~1e-8 or better)
+
+p by inverse iteration on the k=1 diagonal block (2n x 2n, no drag row/col):
+   converged in 50 its, ||L_1^H p|| = 1.2648e-01
+   psi_1 0.1157 | om_1 0.9933      MEASURED (nullvec.py): psi_1 0.7687 | om_1 0.6385
+
+KELLER BORDERED SPARSE NEWTON  [[J, p],[tau^H, 0]]:
+   it 0  |F| = 1.7495e-03   Om = 0.47982156  Re = 26.9018150  C_D = 1.873041
+   no descent; |dX| = 1.356e+05
+
+   RESULT |F| 1.7495e-03 -> 1.7495e-03   (orbfix TSVD reached 4.4417e-11)
+   mu = Re - Re_c = +0.000000e+00   mu/eps^2 = +0.000000e+00   Om = 0.47982156

@@ -1,0 +1,168 @@
+  REF2: hostile referee report on VB2 (van Baalen, JMFM 9 (2007)
+                               295–342)
+
+
+
+Scope. I read the published PDF (pdftotext; pp. 309 and 316 also checked against rendered images),
+VB2.tex, vb2/, VB.tex and referee/REF.tex. Artifacts: referee2/ref2 kappa.py, .json. Nothing
+else was modified.
+
+
+Item-by-item check
+1. Numbering and fixed point: CONFIRMED. P. 308, at the start of §3, reads verbatim: “Let
+   ρ > 0 and 0 < ε < 12 . If ∥(ν, Hν, w)∥ ≤ ρ and ⟨x0 ⟩ > (C1 C2 ρε−1 )1/κ , the map F is a contraction
+   in B0 ((1 + ε)C1 ρ)”. The only other x0 condition is the row ⟨τ ⟩/τ ≤ ⟨x0 ⟩φ in (1.16) (p. 302). The
+   constants are “independent of x0 , |||(u, v, ω)||| and ∥(ν, Hν, w)∥”.
+
+2. No hidden smallness: CONFIRMED. I grepped the whole text for small, sufficiently, provided
+   and assume. Every hit is either “x0 sufficiently large”, a remark about exponents, or a hypothesis
+   of Cor. 1.6, Prop. 5.7 or Prop. 7.2, which concern asymptotics or the boundary-trace step, not
+   existence. Nothing bounds the drag, the lift, ρ or the shape of the data.
+
+3. κ ≤ 1/8: CONFIRMED for the theorem as stated (the time-periodic class), and at-
+   tained. I did an independent max-min over the printed exponents: 3.8 min( φ2 , 12 − η + ξ − φ); 3.9
+   min( 14 − φ2 − η, 12 − ξ); 3.10 adds φ2 and 12 − η + ξ − 2φ; 3.11 adds 12 − (1 + 2r 1
+                                                                                         )φ and 21 − ξ + η − φr ;
+                                                     φ
+   3.12 gives 14 − η; 3.13–3.14 give min( 41 − η, 2 ). The constraints are (1.16): 1 < p ≤ q < 2, r > 2,
+   1 − p1 < φ < 1+2rr
+                        , 0 ≤ η < 41 − φ2 , min(φ, η) ≤ ξ ≤ 12 , 12 + ξ − η − 2φ > 0, 12 + η − ξ − φr > 0, plus
+   ξ ≥ φ from the proofs. The two terms φ2 and 14 − φ2 − η force κ ≤ 18 , with equality at φ = 14 , η = 0
+   and 81 ≤ ξ ≤ 38 − 4r  1
+                           , p < 34 . VB2’s script agrees with mine. However, see F1: this is not the
+   ceiling of the proof for steady data.
+
+4. Sizing: the arithmetic and units are CONFIRMED. (2 · 65.72)8 /23.5 = 3.79 × 1015 and
+   (4.5 · 65.72)8 /23.5 = 2.49 × 1018 . From p. 296, “Re = 1” makes the length unit ν/U . With ν = 1/λ
+   and radius 1, xradii = xpaper /λ is correct. On ρ: see F3. It is the right order but not the right
+   parameter set.
+
+5. The missing (1 + ε)2 : REAL. The self-map needs C1 ρ + C2 ⟨x0 ⟩−κ (1 + ε)2 C12 ρ2 ≤ (1 + ε)C1 ρ.
+   The Lipschitz step is then automatic. For the theorem it is COSMETIC, since it is absorbed by
+   redefining C2 . For sizing it is a factor 2.251/κ . Nit: the restriction ε < 12 is arbitrary, and ε = 1
+   gives the factor 4 rather than 4.5.
+
+6. Lipschitz: CONFIRMED. The data enter (2.1)–(2.3) only through uL , vL , ωL , which are linear
+   in (ν, w). The J1 , J2 and local terms do not see the data. So |||z1 − z2 ||| ≤ C1 ∥d1 − d2 ∥/(1 − θ),
+   and the trace norm is at most the W norm. This holds in the manifold coordinates (ν, w), not in
+   the physical trace; VB2 notes that.
+
+
+                                                       1
+ 7. Compatibility: CONFIRMED. The quote on p. 301 is verbatim. Def. 1.3 imposes M0 (P0 w) =
+    0, which is automatic for odd w (p. 302). a1 , a2 and a3 are functionals of the data and the solution
+    (Cors. 1.5–1.6), so the drag and lift are outputs.
+
+ 8. τ : CONFIRMED. On p. 296, τ is the “basic frequency (Strouhal number)” of the time-periodic
+    data. For n = 0-only data τ is free, so the condition is vacuous.
+
+ 9. Prop. 1.7: CONFIRMED, with one nuance. P. 331 imposes r > (2 min(η, ξ))−1 , so η > 0.
+    That excludes the corner, but the supremum is still 1/8: take η ↓ 0 and r ↑ ∞, with constants that
+    blow up. VB2’s “excludes the κ = 1/8 corner” is true but should add “sup unchanged”.
+
+10. Linear bounds: CONFIRMED. At n = 0 we have b = 0 and c = 21 (p. 307). The corpus bound
+    k 2 /(1 + |k|) dominates both branches.
+
+
+ Findings by severity
+ F1 (MATERIAL; it changes the headline by 7–10 orders). 1/8 is the ceiling of the time-
+ periodic bookkeeping, not of this proof applied to steady data. (a) Claimed: “κ ≤ 1/8
+ exactly . . . the ceiling of this proof”; x0 ∼ 4 × 1015 –2.5 × 1018 radii. (b) Found: both binding
+ exponents come from n ̸= 0 structure.
+
+     41 − φ2 − η comes from ωN,3 = −J1 [K7 , P ] (p. 315). It is estimated with the B-functions, whose
+      factor ⟨x0 ⟩2(1+s−p)φ comes from |b(τ )|−1 ≤ C⟨x0 ⟩2φ in (3.8). But K7 ∝ Im Λ− , which is 0 at
+      n = 0. So ωN,3 ≡ 0 for steady data.
+
+     φ2 in Prop. 3.8 goes through L2 , and P0 L2 = 0, P0 L1 = 1 (p. 325). For n = 0, uN,6 = S and
+      vN,6 = −R, and (3.4) then gives gains 21 and 12 − φ − η + ξ.
+
+     φ2 in Prop. 3.10 comes from vN,2 via Eq , whose ⟨x0 ⟩ factor is Lemma A.4’s bound ∥PK13 ∥ ≤
+      C|τ |−1/4 (P-projected). Redoing Lemma 3.7 without it gives 21 − φ2 from the L∞ term and 14
+      from the ∂y term.
+
+     φ2 in 3.13–3.14 again comes from PK13 (τ −1/(4s) ≤ ⟨x0 ⟩φ/(4s) , p. 318).
+
+     21 − η + ξ − 2φ comes from vN,1 and vN,3 , whose kernels K9 , K10 , K11 ∝ nτ vanish at n = 0.
+
+ What survives at n = 0 is min( 41 − η, 14 , 12 − φ, 12 − ξ, 12 − φ − η + ξ, 21 − (1 + 2r
+                                                                                       1
+                                                                                          )φ, 12 − ξ + η − φr ).
+                                       1                      1
+ With η = 0 and any 0 < φ = ξ ≤ 4 , that minimum is 4 (up to ε2 > 0 in ωN,2 ) (ref2 kappa.json:
+ general 0.125, steady 0.25). At unit constants and ρ ≈ 66–72, this gives x0 ≈ 1.3 × 107 –1.8 × 107
+ radii (stated form), or 3.3 × 108 –4.6 × 108 radii (corrected). Status: an inference about the same
+ proof. The paper states κ only for the general class, and Props. 3.12–3.14 are “easily”, so the n = 0
+ reduction is not certified line by line. (c) MATERIAL. It does not flip the verdict: 107 radii is still
+ not a buildable near zone, and the constants are unknown. But the “many orders” the owner asked
+ about are real. (d) Fix: say “κ ≤ 1/8 for the theorem as stated (time-periodic class). For n = 0 data
+ the same estimates give κ ↑ 1/4 (Infer)”. Add the κ = 1/4 row to the sizing table, and retire “1/8 is
+ the ceiling of this proof”. This also brings back REF’s κ → 1/4, ∼ 2 × 108 -radii scenario.
+
+ F2 (MATERIAL, interpretive). The “problem-level” exponent is about 1/2, not 1/8 or
+ 1/4. (a) Claimed: “A sharper proof might do better (open)”; “not conceivable”. (b) Found: in the
+                              √
+ scale-invariant wake, u ∼ a/ x and ω ∼ a/x. So q/∂x ω ∼ a x−1/2 on the parabolic scale, and the
+ Poisson (y ∼ x) feedback is weaker still. The corpus measured NL/L falling like x−1/2 . The remaining
+
+
+                                                       2
+1                                   2                                                 −3/2 in ∂ v
+4 losses in the paper come from L -based kernel bounds. For example, |∂y K13 |2 ≤ Cx           y N,2
+gives x−1/4 , while a direct local count gives x−1/2−ξ . The same happens in the ρβ and ∂y vorticity
+                                                         √
+terms. These are L2 -versus-L1 /L∞ mismatches on the x scale, i.e. bookkeeping. The only intrinsic
+obstruction I see is the ln x/x term a6 = a1 P0 a3 , which vanishes for symmetric (zero-lift) flow; logs
+cost only κ = 21 − δ. With κ ≈ 12 : x0 ≈ (2Cρ)2 /λ ≈ 7 × 102 C 2 radii (stated) or 3.7 × 103 C 2 radii
+(corrected). That matches the measured NL/L = 0.11 at 100 radii, which extrapolates to about 0.01
+at about 104 radii. (c) MATERIAL for the “new paper” judgement. A re-proof with explicit constants
+and κ near 21 plausibly lands at 103 –105 radii. That is large but not absurd. Explicit constants at this
+paper’s κ do not help. (d) Fix: replace “a sharper proof might do better (open)” with the three-tier
+statement: 1/8 (as stated), → 1/4 (same proof, steady), ≈ 1/2 (heuristic problem scale; needs new
+estimates).
+
+F3 (COSMETIC). ρ = 65.72 belongs to VB’s parameter set (η = 0.02, φ = 0.4, β = 2), not
+the κ-optimal one. At η = 0 the |||∂y u|||r,1− 1 −η term scales exactly and adds a1 ∥f0′ ∥r = 5.0 (r = 4)
+                                                 2r
+                                                                                                       −1/4
+to 7.3 (r → 2). β = 13                                                              1
+                      7 lowers the ρβ term from 28.5 to 25.1. The v-terms at φ = 4 decay like x0
+                                                                             1
+and are negligible. So ρ ≈ 67–73, which changes x0 by a factor of ≤ 2 at κ = 8 . On data norm versus
+solution norm: ωL (x0 ) = w and, at n = 0, v(x0 ) = w + Hν + vN (x0 ) and u(x0 ) = Lu w + ν + uN (x0 ).
+So the data norm equals the trace norm up to O(⟨x0 ⟩−κ ρ2 ) and bounded multipliers. That makes it
+the same order, as VB2 says, and it is not a hidden problem. Fix: quote ρ ∈ [66, 73].
+
+F4 (COSMETIC). A typo in (3.4) that VB2 missed. As printed (p. 309, checked on the
+image), |||∂y R|||r, 3 −η− 1 has a stray “+”. It is too weak to give Prop. 3.8’s 12 − η + ξ − φ. The natural
+                  2    2r
+                   1
+weight 2 − φ − η − 2r (from ∂y u · v + u ∂y v) gives exactly that. Harmless.
+
+F5 (COSMETIC). E1 and Prop. 1.7 wording. See items 5 and 9: “≥ 4.5” should be “≥ 4” if
+ε ≤ 1 is allowed, and Prop. 1.7 excludes the corner but not the supremum.
+
+
+Verdict on VB2’s verdict
+(a) No drag smallness, proved: correct. (b) Finite x0 via the constructive route, conditional:
+correct. (c) Lipschitz, conditional, C1 /(1 − θ): correct. “Qualitatively dissolved, quantitatively
+not”: correct in direction. But its numbers and its reason are overstated. κ ≤ 1/8 is a property of
+the time-periodic statement. For the steady base flow the same proof gives κ → 1/4 (∼ 107 –5 × 108
+radii at unit constants). The problem itself should allow κ ≈ 1/2, i.e. ∼ 103 –105 radii with modest
+constants.
+
+
+Bottom line
+Every textual claim in VB2 (the p. 308 contraction, no drag or data smallness, compatibility, τ ,
+Prop. 1.7, the linear bounds, the Lipschitz corollary) checks out against the published PDF, and
+κ ≤ 1/8 is exactly right for the theorem as stated. VB2’s load-bearing quantitative conclusion is
+wrong in kind. Both 1/8-binding exponents come from time-periodic (n ̸= 0) kernels, so the same
+proof restricted to steady data gives κ → 1/4 and x0 ∼ 107 –5×108 radii rather than 4×1015 –2.5×1018
+(inferred, not certified line by line). The problem’s natural scale (NL/L ∼ x−1/2 ) suggests κ ≈ 1/2
+and x0 ∼ 103 –105 radii for a re-proof with explicit constants. So “a new paper” is a conceivable route,
+not a hopeless one; this paper, as written, is not usable quantitatively.
+
+
+
+                                                      3
+

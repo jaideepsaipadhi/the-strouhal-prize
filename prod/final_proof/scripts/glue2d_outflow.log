@@ -1,0 +1,17 @@
+grid 128x12, R=3.0, a=0.75, nu=0.0308, Jy=3 (radial tail Lam_y=16.8); U=(f,-y f'), f=-sin(x/R)[+wake]
+
+== zero-mean ring  f=-sin: max|f|=1.00  max|f'|=0.33  [1s]
+ring Fourier M=6                   nx=  13 Lam_x=  2.3 Pe= 13.9 | gam/nu= 0.465  ||S||=   1.02  S_cert=    2.7  kct=   1.23
+ring Fourier M=12                  nx=  25 Lam_x=  4.3 Pe=  7.5 | gam/nu= 0.465  ||S||=   1.08  S_cert=   3.28  kct=   1.21
+ring Fourier M=24                  nx=  49 Lam_x=  8.3 Pe=  3.9 | gam/nu= 0.465  ||S||=   0.82  S_cert=   2.46  kct=   1.01
+ring Fourier M=36                  nx=  73 Lam_x= 12.3 Pe=  2.6 | gam/nu= 0.465  ||S||=  0.604  S_cert=    1.7  kct=  0.851
+ring Fourier M=48                  nx=  97 Lam_x= 16.3 Pe=  2.0 | gam/nu= 0.465  ||S||=  0.457  S_cert=   1.21  kct=  0.728
+uniform quintic splines K=13       nx=  13 Lam_x=  2.2 Pe= 15.0 | gam/nu= 0.509  ||S||=   1.39  S_cert=   3.74  kct=   1.47
+uniform quintic splines K=25       nx=  25 Lam_x=  4.2 Pe=  7.8 | gam/nu= 0.514  ||S||=   3.16  S_cert=   7.66  kct=   1.89
+uniform quintic splines K=49       nx=  49 Lam_x=  8.2 Pe=  4.0 | gam/nu= 0.528  ||S||=   4.15  S_cert=   9.19  kct=   2.04
+uniform quintic splines K=73       nx=  73 Lam_x= 12.2 Pe=  2.7 | gam/nu= 0.548  ||S||=    3.4  S_cert=   6.81  kct=   1.83
+uniform quintic splines K=97       nx=  97 Lam_x= 16.2 Pe=  2.0 | gam/nu= 0.592  ||S||=   2.54  S_cert=   4.53  kct=   1.58
+Legendre sectors Ns=4 p=12 C2      nx=  40  | gam/nu= 0.479  ||S||=   1.66  S_cert=   4.84  kct=   1.41
+Legendre sectors Ns=8 p=6 C2       nx=  32  | gam/nu= 0.467  ||S||=   3.04  S_cert=    8.6  kct=   1.86
+Legendre sectors Ns=8 p=9 C2       nx=  56  | gam/nu= 0.486  ||S||=   2.39  S_cert=   5.99  kct=    1.6
+Legendre sectors Ns=12 p=6 C2      nx=  48  | gam/nu= 0.467  ||S||=   3.36  S_cert=   8.81  kct=   1.88

@@ -1,0 +1,51 @@
+(a) k=0 row fed by an L2-normalised harmonic bump: G0 = |phi(.-x0)|^2, ||phi||_2=1, width sig=2
+   x0=(0, 100): W(x0)=    101.0   W|u0(x0)| ~      3.574   (H1 norm of phi fixed; grows ~ W(x0) -> unbounded)
+   x0=(0, 1000): W(x0)=   1001.0   W|u0(x0)| ~     35.420   (H1 norm of phi fixed; grows ~ W(x0) -> unbounded)
+   x0=(0, 10000.0): W(x0)=  10001.0   W|u0(x0)| ~    353.877   (H1 norm of phi fixed; grows ~ W(x0) -> unbounded)
+   x0=(1000.0, 0): W(x0)=     31.6   W|u0(x0)| ~      1.120   (H1 norm of phi fixed; grows ~ W(x0) -> unbounded)
+   x0=(10000.0, 0): W(x0)=    100.0   W|u0(x0)| ~      3.539   (H1 norm of phi fixed; grows ~ W(x0) -> unbounded)
+   x0=(-1000.0, 0): W(x0)=   1415.3   W|u0(x0)| ~     50.078   (H1 norm of phi fixed; grows ~ W(x0) -> unbounded)
+   => no bound sup W|u0| <= C ||u_j||_{H^s}||u_-j||_{H^s} for UNWEIGHTED Sobolev harmonics; W^1-weight on each factor is necessary.
+
+(b) scalar Oseen kernel majorant |G_l| <= (2pi nu)^-1 sqrt(pi/(2 al r)) e^{-kap r - a s} (12 Lemma M)
+  quad_r = quad(f, low, high, args=args, full_output=self.full_output,
+   k=  1: kappa=0.005851  int|G| (L2->L2 Young, unweighted) <=   170.941  [1/sigma_k exact symbol = 0->see el2_symbols]   int|G|W (W-weighted L2->L2) <=    2020.87   ratio   11.8
+   k=  2: kappa=0.02334  int|G| (L2->L2 Young, unweighted) <=    42.865  [1/sigma_k exact symbol = 0->see el2_symbols]   int|G|W (W-weighted L2->L2) <=     257.46   ratio    6.0
+   k=  4: kappa=0.09238  int|G| (L2->L2 Young, unweighted) <=    10.837  [1/sigma_k exact symbol = 0->see el2_symbols]   int|G|W (W-weighted L2->L2) <=      34.41   ratio    3.2
+   k=  8: kappa=0.3551  int|G| (L2->L2 Young, unweighted) <=     2.818  [1/sigma_k exact symbol = 0->see el2_symbols]   int|G|W (W-weighted L2->L2) <=       5.27   ratio    1.9
+   k= 16: kappa=1.246  int|G| (L2->L2 Young, unweighted) <=     0.795  [1/sigma_k exact symbol = 0->see el2_symbols]   int|G|W (W-weighted L2->L2) <=       1.06   ratio    1.3
+   k= 64: kappa=8.338  int|G| (L2->L2 Young, unweighted) <=     0.103  [1/sigma_k exact symbol = 0->see el2_symbols]   int|G|W (W-weighted L2->L2) <=       0.11   ratio    1.1
+
+(c) sup_{r>=R} |grad log W|  (|grad s|^2 = 2s/r)
+   R=   30: 0.0807   (bound 0.5/(1+R)+0.5/sqrt(2R)*... = 0.0807)
+   R=   60: 0.0538   (bound 0.5/(1+R)+0.5/sqrt(2R)*... = 0.0538)
+   R=  100: 0.0403   (bound 0.5/(1+R)+0.5/sqrt(2R)*... = 0.0403)
+   R=  300: 0.0221   (bound 0.5/(1+R)+0.5/sqrt(2R)*... = 0.0221)
+   R= 1000: 0.0117   (bound 0.5/(1+R)+0.5/sqrt(2R)*... = 0.0117)
+
+(d) ring commutator [L,C_chi]u + p grad chi with H^1 output (septic smoothstep); coefficients a|u|+b|grad u|
+   c1=2.187 c2=7.513 c3=134.896
+   rho=60 delta=30 k=1 beta=0.3: a=2.963 b=0.308  ||comm+wake||_L2 <= 9.883 ||u||_H1b  (+ pressure 0.073||G|| exact Riesz)
+   rho=60 delta=30 k=1 beta=1.0: a=2.963 b=0.308  ||comm+wake||_L2 <= 2.979 ||u||_H1b  (+ pressure 0.073||G|| exact Riesz)
+   rho=60 delta=30 k=2 beta=0.3: a=4.872 b=0.308  ||comm+wake||_L2 <= 16.244 ||u||_H1b  (+ pressure 0.073||G|| exact Riesz)
+   rho=60 delta=30 k=2 beta=1.0: a=4.872 b=0.308  ||comm+wake||_L2 <= 4.882 ||u||_H1b  (+ pressure 0.073||G|| exact Riesz)
+   rho=60 delta=30 k=4 beta=0.3: a=8.690 b=0.308  ||comm+wake||_L2 <= 28.967 ||u||_H1b  (+ pressure 0.073||G|| exact Riesz)
+   rho=60 delta=30 k=4 beta=1.0: a=8.690 b=0.308  ||comm+wake||_L2 <= 8.695 ||u||_H1b  (+ pressure 0.073||G|| exact Riesz)
+   rho=60 delta=30 k=8 beta=0.3: a=16.324 b=0.308  ||comm+wake||_L2 <= 54.415 ||u||_H1b  (+ pressure 0.073||G|| exact Riesz)
+   rho=60 delta=30 k=8 beta=1.0: a=16.324 b=0.308  ||comm+wake||_L2 <= 16.327 ||u||_H1b  (+ pressure 0.073||G|| exact Riesz)
+   rho=80 delta=20 k=1 beta=0.3: a=6.414 b=0.311  ||comm+wake||_L2 <= 21.382 ||u||_H1b  (+ pressure 0.109||G|| exact Riesz)
+   rho=80 delta=20 k=1 beta=1.0: a=6.414 b=0.311  ||comm+wake||_L2 <= 6.421 ||u||_H1b  (+ pressure 0.109||G|| exact Riesz)
+   rho=80 delta=20 k=2 beta=0.3: a=10.231 b=0.311  ||comm+wake||_L2 <= 34.105 ||u||_H1b  (+ pressure 0.109||G|| exact Riesz)
+   rho=80 delta=20 k=2 beta=1.0: a=10.231 b=0.311  ||comm+wake||_L2 <= 10.236 ||u||_H1b  (+ pressure 0.109||G|| exact Riesz)
+   rho=80 delta=20 k=4 beta=0.3: a=17.866 b=0.311  ||comm+wake||_L2 <= 59.554 ||u||_H1b  (+ pressure 0.109||G|| exact Riesz)
+   rho=80 delta=20 k=4 beta=1.0: a=17.866 b=0.311  ||comm+wake||_L2 <= 17.869 ||u||_H1b  (+ pressure 0.109||G|| exact Riesz)
+   rho=80 delta=20 k=8 beta=0.3: a=33.135 b=0.311  ||comm+wake||_L2 <= 110.452 ||u||_H1b  (+ pressure 0.109||G|| exact Riesz)
+   rho=80 delta=20 k=8 beta=1.0: a=33.135 b=0.311  ||comm+wake||_L2 <= 33.137 ||u||_H1b  (+ pressure 0.109||G|| exact Riesz)
+   rho=100 delta=50 k=1 beta=0.3: a=2.647 b=0.305  ||comm+wake||_L2 <= 8.827 ||u||_H1b  (+ pressure 0.044||G|| exact Riesz)
+   rho=100 delta=50 k=1 beta=1.0: a=2.647 b=0.305  ||comm+wake||_L2 <= 2.664 ||u||_H1b  (+ pressure 0.044||G|| exact Riesz)
+   rho=100 delta=50 k=2 beta=0.3: a=4.555 b=0.305  ||comm+wake||_L2 <= 15.188 ||u||_H1b  (+ pressure 0.044||G|| exact Riesz)
+   rho=100 delta=50 k=2 beta=1.0: a=4.555 b=0.305  ||comm+wake||_L2 <= 4.566 ||u||_H1b  (+ pressure 0.044||G|| exact Riesz)
+   rho=100 delta=50 k=4 beta=0.3: a=8.373 b=0.305  ||comm+wake||_L2 <= 27.911 ||u||_H1b  (+ pressure 0.044||G|| exact Riesz)
+   rho=100 delta=50 k=4 beta=1.0: a=8.373 b=0.305  ||comm+wake||_L2 <= 8.378 ||u||_H1b  (+ pressure 0.044||G|| exact Riesz)
+   rho=100 delta=50 k=8 beta=0.3: a=16.007 b=0.305  ||comm+wake||_L2 <= 53.359 ||u||_H1b  (+ pressure 0.044||G|| exact Riesz)
+   rho=100 delta=50 k=8 beta=1.0: a=16.007 b=0.305  ||comm+wake||_L2 <= 16.010 ||u||_H1b  (+ pressure 0.044||G|| exact Riesz)

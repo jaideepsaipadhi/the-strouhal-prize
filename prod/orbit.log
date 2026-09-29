@@ -1,0 +1,9 @@
+harmonic ladder: K=3  Nr=50 Nt=40 R_n=16  (unknowns 8 complex blocks + 3)
+  steady seed: C_D=1.430372 |res|=9.1e-13
+  Hopf seed: sigma=+0.049906 Om=+0.459782 St=0.1464
+   eps=0.0e+00   |residual| = 9.0439e-13   (D=1.4304 Om=0.4598 Re=50.00)
+   eps=1.0e-04   |residual| = 4.3518e-05   (D=1.4304 Om=0.4598 Re=50.00)
+   eps=3.0e-04   |residual| = 1.3055e-04   (D=1.4304 Om=0.4598 Re=50.00)
+
+  SEED CONSISTENCY: at eps=0 the ladder residual must equal the STEADY residual (k>=1 blocks
+  are identically zero and the k=0 block is steadyom's). That is the gate before any Newton.

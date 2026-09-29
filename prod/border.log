@@ -1,0 +1,31 @@
+re-deriving the Re_c seed by continuation (never by St proximity)
+   Re_c = 26.901815  sigma = +3.265e-10  Om_c = 0.460724
+
+PART A: the exponent p in sigma_min/sigma_max ~ eps^p
+   derivation says p = 2 (border small in a ROW and a COLUMN); Sec 9 naive reading says p = 1
+   eps = 1.250e-04   |F| = 4.604e-11   s_max = 6.9820e+02  s_min = 1.5991e-08  RATIO = 2.2903e-11
+   eps = 2.500e-04   |F| = 1.842e-10   s_max = 6.9820e+02  s_min = 3.1982e-08  RATIO = 4.5806e-11
+   eps = 5.000e-04   |F| = 7.368e-10   s_max = 6.9820e+02  s_min = 6.3964e-08  RATIO = 9.1613e-11
+   eps = 1.000e-03   |F| = 2.947e-09   s_max = 6.9820e+02  s_min = 1.2793e-07  RATIO = 1.8323e-10
+   eps = 2.000e-03   |F| = 1.179e-08   s_max = 6.9820e+02  s_min = 2.5586e-07  RATIO = 3.6645e-10
+   *** fitted exponent p = 1.0000 ***
+   p ~ 2 => derivation CONFIRMED.  p ~ 1 => one-sided, and Sec 9's scaling should have worked.
+   p ~ 0 => the near-kernel is NOT the border and this account is dead.
+
+   direct check of the corner: rows{rd,ampR,ampI} x cols{D,Om,Re} at eps = 5e-4
+      +1.0000e+00  +0.0000e+00  +7.3386e-02
+      +0.0000e+00  +0.0000e+00  +0.0000e+00
+      +0.0000e+00  +0.0000e+00  +0.0000e+00
+   predicted [[1,0,0],[0,0,0],[0,0,0]] to roundoff
+   ||dF_1/d(Om,Re)|| = 4.2440e-04   (must be O(eps) = O(5e-4), NOT O(1))
+   ||dF_1/dD||       = 0.0000e+00   (must be 0 to roundoff)
+
+PART B: apply the fix.  target: ratio -> O(sigma') ~ 1e-3, a rise of SEVEN orders
+   unscaled                      ratio = 9.1613e-11
+   (i)  two-sided row+col /eps    ratio = 1.4666e-10   gain 1.60e+00
+   (ii) om_1 = eps v_1           ratio = 2.2522e-14   gain 2.46e-04
+   (iii) (ii) + (Om,Re) cols /eps ratio = 7.3330e-14   gain 8.00e-04
+
+   sigma' = 3.2876e-03  -- the ratio a HEALTHY bordered system should show
+   ANY variant reaching ~1e-3 => the border was the whole defect and Gap 1's fix is a change
+   of variable, not a new equation.  All variants stuck near 1e-10 => a second defect exists.

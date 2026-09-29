@@ -1,0 +1,58 @@
+87 collar2_split.py -- collar edges under SPLIT (s = alpha = 1, K_E = 290). FLOAT, IND.
+
+[alpha=0.5] design q=0.744 lam=0.000105 s0=0.856 s2=0.789 Gam_E=0.583 A_g=63.86 A_t=182.6
+   k=   290: E_ii(k)=2.104 [F 1.45, ramp 0.452, circles 0.00818, laplace 0.192]  with 78 layer 34.29  | (1+k)E_ii=612.2
+   k=   564: E_ii(k)=1.08 [F 0.756, ramp 0.222, circles 0.00426, laplace 0.0986]  with 78 layer 39.57  | (1+k)E_ii=610.3
+   k=  1096: E_ii(k)=0.5007 [F 0.348, ramp 0.0989, circles 0.00274, laplace 0.0507]  with 78 layer 22.32  | (1+k)E_ii=549.3
+   k=  2130: E_ii(k)=0.1926 [F 0.129, ramp 0.0365, circles 0.00141, laplace 0.0261]  with 78 layer 11.3  | (1+k)E_ii=410.4
+   k=  4141: E_ii(k)=0.07505 [F 0.0474, ramp 0.0135, circles 0.000725, laplace 0.0134]  with 78 layer 5.746  | (1+k)E_ii=310.9
+   k=  8050: E_ii(k)=0.02975 [F 0.0175, ramp 0.00497, circles 0.000373, laplace 0.00691]  with 78 layer 2.932  | (1+k)E_ii=239.5
+   k= 15647: E_ii(k)=0.01204 [F 0.00646, ramp 0.00183, circles 0.000192, laplace 0.00355]  with 78 layer 1.499  | (1+k)E_ii=188.4
+   k= 30417: E_ii(k)=0.004986 [F 0.00238, ramp 0.000676, circles 9.87e-05, laplace 0.00183]  with 78 layer 0.7679  | (1+k)E_ii=151.7
+   k= 59128: E_ii(k)=0.00212 [F 0.000879, ramp 0.00025, circles 5.08e-05, laplace 0.000941]  with 78 layer 0.3938  | (1+k)E_ii=125.4
+   k=114939: E_ii(k)=0.0009265 [F 0.000324, ramp 9.21e-05, circles 2.61e-05, laplace 0.000484]  with 78 layer 0.2021  | (1+k)E_ii=106.5
+   SPLIT e<-g = sup_k (1+k) E(k): route (ii), no layer = 687.6;  with the (cancelled) layer = 2.751e+04;  tail slope of (1+k)E_ii: -0.204
+
+[alpha=0.75] design q=0.745 lam=0.000105 s0=0.846 s2=0.78 Gam_E=0.583 A_g=277.5 A_t=188.3
+   k=   290: E_ii(k)=0.5102 [F 0.352, ramp 0.11, circles 0.00198, laplace 0.0467]  with 78 layer 8.322  | (1+k)E_ii=148.5
+   k=   564: E_ii(k)=0.2218 [F 0.155, ramp 0.0455, circles 0.000873, laplace 0.0204]  with 78 layer 8.132  | (1+k)E_ii=125.3
+   k=  1096: E_ii(k)=0.08776 [F 0.0611, ramp 0.0173, circles 0.00048, laplace 0.00887]  with 78 layer 3.903  | (1+k)E_ii=96.28
+   k=  2130: E_ii(k)=0.02859 [F 0.0191, ramp 0.00542, circles 0.000209, laplace 0.00387]  with 78 layer 1.674  | (1+k)E_ii=60.92
+   k=  4141: E_ii(k)=0.009433 [F 0.00597, ramp 0.00169, circles 9.11e-05, laplace 0.00168]  with 78 layer 0.7207  | (1+k)E_ii=39.07
+   k=  8050: E_ii(k)=0.003166 [F 0.00186, ramp 0.000529, circles 3.97e-05, laplace 0.000734]  with 78 layer 0.3113  | (1+k)E_ii=25.49
+   k= 15647: E_ii(k)=0.001085 [F 0.000583, ramp 0.000165, circles 1.73e-05, laplace 0.00032]  with 78 layer 0.1349  | (1+k)E_ii=16.98
+   k= 30417: E_ii(k)=0.0003805 [F 0.000182, ramp 5.17e-05, circles 7.54e-06, laplace 0.000139]  with 78 layer 0.0585  | (1+k)E_ii=11.57
+   k= 59128: E_ii(k)=0.000137 [F 5.69e-05, ramp 1.61e-05, circles 3.28e-06, laplace 6.07e-05]  with 78 layer 0.02541  | (1+k)E_ii=8.099
+   k=114939: E_ii(k)=5.068e-05 [F 1.78e-05, ramp 5.04e-06, circles 1.43e-06, laplace 2.64e-05]  with 78 layer 0.01104  | (1+k)E_ii=5.825
+   SPLIT e<-g = sup_k (1+k) E(k): route (ii), no layer = 165.8;  with the (cancelled) layer = 5245;  tail slope of (1+k)E_ii: -0.455
+
+[alpha=1.0] design q=0.744 lam=0.000103 s0=0.838 s2=0.768 Gam_E=0.58 A_g=1201 A_t=194.6
+   k=   290: E_ii(k)=0.1237 [F 0.0852, ramp 0.0266, circles 0.000481, laplace 0.0114]  with 78 layer 2.024  | (1+k)E_ii=36
+   k=   564: E_ii(k)=0.04555 [F 0.0318, ramp 0.00935, circles 0.000179, laplace 0.0042]  with 78 layer 1.675  | (1+k)E_ii=25.73
+   k=  1096: E_ii(k)=0.01547 [F 0.0108, ramp 0.00305, circles 8.47e-05, laplace 0.00155]  with 78 layer 0.6863  | (1+k)E_ii=16.97
+   k=  2130: E_ii(k)=0.004266 [F 0.00285, ramp 0.000809, circles 3.13e-05, laplace 0.000572]  with 78 layer 0.2492  | (1+k)E_ii=9.091
+   k=  4141: E_ii(k)=0.001192 [F 0.000755, ramp 0.000214, circles 1.15e-05, laplace 0.000211]  with 78 layer 0.09088  | (1+k)E_ii=4.935
+   k=  8050: E_ii(k)=0.0003385 [F 0.0002, ramp 5.66e-05, circles 4.26e-06, laplace 7.78e-05]  with 78 layer 0.03325  | (1+k)E_ii=2.725
+   k= 15647: E_ii(k)=9.816e-05 [F 5.29e-05, ramp 1.5e-05, circles 1.57e-06, laplace 2.87e-05]  with 78 layer 0.0122  | (1+k)E_ii=1.536
+   k= 30417: E_ii(k)=2.913e-05 [F 1.4e-05, ramp 3.97e-06, circles 5.8e-07, laplace 1.06e-05]  with 78 layer 0.004481  | (1+k)E_ii=0.8862
+   k= 59128: E_ii(k)=8.876e-06 [F 3.7e-06, ramp 1.05e-06, circles 2.14e-07, laplace 3.91e-06]  with 78 layer 0.001648  | (1+k)E_ii=0.5248
+   k=114939: E_ii(k)=2.779e-06 [F 9.8e-07, ramp 2.78e-07, circles 7.89e-08, laplace 1.44e-06]  with 78 layer 0.0006068  | (1+k)E_ii=0.3194
+   SPLIT e<-g = sup_k (1+k) E(k): route (ii), no layer = 40.21;  with the (cancelled) layer = 1241;  tail slope of (1+k)E_ii: -0.706
+
+[C_TA] per-harmonic route (ii), transport coefficient v-bar (Lemma 87-F); Lambda_P = 6.025
+   per-harmonic sup 27.64 (k=0);  SPLIT (l1(1+|k|) on |k|<K_E): 1.068e+04
+   K_lo=  0: e_lo slot (l2->l1(1+|k|), |k|<=K_lo) =    27.64 | e_hi slot per-harmonic sup, weight (1+|k|)^s: s=1   683.3, s=3/4 (cont.)  165.6, s=0 22.86
+   K_lo=  5: e_lo slot (l2->l1(1+|k|), |k|<=K_lo) =   224.00 | e_hi slot per-harmonic sup, weight (1+|k|)^s: s=1   683.3, s=3/4 (cont.)  259.2, s=0 12.69
+   K_lo= 13: e_lo slot (l2->l1(1+|k|), |k|<=K_lo) =   463.86 | e_hi slot per-harmonic sup, weight (1+|k|)^s: s=1   683.3, s=3/4 (cont.)  320.3, s=0  7.69
+   K_lo= 26: e_lo slot (l2->l1(1+|k|), |k|<=K_lo) =   822.96 | e_hi slot per-harmonic sup, weight (1+|k|)^s: s=1   683.3, s=3/4 (cont.)  377.5, s=0  5.45
+   K_lo= 51: e_lo slot (l2->l1(1+|k|), |k|<=K_lo) =  1549.93 | e_hi slot per-harmonic sup, weight (1+|k|)^s: s=1   683.3, s=3/4 (cont.)  444.7, s=0  4.13
+
+[graph] own energy-norm slot for E-hat, alpha = 1, SPLIT weight (1+k)
+   k=  290: y=0.7862 z=0.01976 E_graph(k)=0.01818  (1+k)E=5.291
+   k=  400: y=0.5564 z=0.01103 E_graph(k)=0.007847  (1+k)E=3.147
+   k=  600: y=0.3913 z=0.006138 E_graph(k)=0.002958  (1+k)E=1.778
+   k= 1000: y=0.2693 z=0.003258 E_graph(k)=0.0009362  (1+k)E=0.937
+   k= 2000: y=0.1729 z=0.001427 E_graph(k)=0.0002095  (1+k)E=0.419
+   k= 5000: y=0.1019 z=0.0005214 E_graph(k)=3.1e-05  (1+k)E=0.155
+
+[C_TA(0) sub-collar] laplace 0.92, u_d1chi 5.04, grad_chi 1.87, u_over_r 0.00, F_transport 12.13, F_react 1.21, circles 2.33  total 23.48

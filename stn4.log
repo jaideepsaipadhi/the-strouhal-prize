@@ -1,0 +1,26 @@
+T 13.827730888333496 harmonic amplitudes [1.000e+00 5.747e-02 1.169e-02 3.670e-03 1.020e-03 5.800e-04]
+initial |F| = 4.82999325397751
+Newton 0: |F| = 4.830e+00  Omega = 0.4543901930
+   deflated eigenvalues [ 1.12 +0.288j  1.12 -0.288j -1.103+0.298j -1.103-0.298j]
+      dOmega = +4.6577e-01 (discarded Im -1.79e-12)
+      alpha 1.0: |F| = 1.110e+01
+      alpha 0.5: |F| = 3.237e+00
+   gmres info 0, iters 5, alpha 0.5, 220s
+Newton 1: |F| = 3.237e+00  Omega = 0.6872761646
+   deflated eigenvalues [ 0.001-3.344j  0.001+3.344j -0.301+0.99j  -0.301-0.99j ]
+      dOmega = -1.5856e-01 (discarded Im +1.36e-12)
+      alpha 1.0: |F| = 7.392e-01
+   gmres info 0, iters 16, alpha 1.0, 253s
+Newton 2: |F| = 7.392e-01  Omega = 0.5287127431
+   deflated eigenvalues [0.001-1.266j 0.001+1.266j 0.098+0.691j 0.098-0.691j]
+      dOmega = -1.2138e-01 (discarded Im +4.40e-12)
+      alpha 1.0: |F| = 8.763e-01
+      alpha 0.5: |F| = 3.738e-01
+   gmres info 0, iters 6, alpha 0.5, 295s
+Newton 3: |F| = 3.738e-01  Omega = 0.4680245975
+   deflated eigenvalues [ 0.022-1.322j -1.284+0.j     1.268-0.j     0.022+1.322j]
+      dOmega = -2.2108e-02 (discarded Im +6.75e-12)
+      alpha 1.0: |F| = 2.709e-01
+   gmres info 0, iters 20, alpha 1.0, 330s
+Newton 4: |F| = 2.709e-01  Omega = 0.4459161848
+   deflated eigenvalues [-1.649-4.862j -1.649+4.862j  1.57 -3.752j  1.57 +3.752j]

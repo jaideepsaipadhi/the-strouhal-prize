@@ -1,0 +1,16 @@
+# T* composites, doc80 p x2.0 on r>=28, nJ=1862, nT=232; setup 8s
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.731614931975517e-21.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+  k=240 m=  0 | T_B: sig=0.160 lamS=1.054 kapS=0.114 rho1=0.0320 rho0=0.0018 | T*: sig'=0.045 rho1'=0.0142 rho0'=0.0006 sin2=0.474 (adj-cross resid 1.6e-16) | r1=0.3923 r0=0.0144
+  k=289 m=  0 | T_B: sig=0.193 lamS=1.123 kapS=0.141 rho1=0.0326 rho0=0.0019 | T*: sig'=0.046 rho1'=0.0134 rho0'=0.0005 sin2=0.443 (adj-cross resid 7.9e-17) | r1=0.3575 r0=0.0120
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.09667567265568e-17.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+  k=240 m=100 | T_B: sig=0.160 lamS=1.055 kapS=0.114 rho1=0.0321 rho0=0.0018 | T*: sig'=0.045 rho1'=0.0142 rho0'=0.0006 sin2=0.476 (adj-cross resid 1.4e-16) | r1=0.3923 r0=0.0128
+  k=289 m=100 | T_B: sig=0.193 lamS=1.124 kapS=0.141 rho1=0.0327 rho0=0.0019 | T*: sig'=0.046 rho1'=0.0134 rho0'=0.0005 sin2=0.444 (adj-cross resid 1.6e-16) | r1=0.3575 r0=0.0111
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.424705085666535e-17.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+  k=240 m=400 | T_B: sig=0.167 lamS=1.064 kapS=0.122 rho1=0.0333 rho0=0.0019 | T*: sig'=0.044 rho1'=0.0140 rho0'=0.0005 sin2=0.491 (adj-cross resid 3.6e-16) | r1=0.3923 r0=0.0126
+  k=289 m=400 | T_B: sig=0.201 lamS=1.130 kapS=0.151 rho1=0.0338 rho0=0.0019 | T*: sig'=0.045 rho1'=0.0133 rho0'=0.0005 sin2=0.459 (adj-cross resid 2.7e-16) | r1=0.3575 r0=0.0109
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.115614096285756e-17.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+  k=240 m=603 | T_B: sig=0.172 lamS=1.071 kapS=0.130 rho1=0.0344 rho0=0.0019 | T*: sig'=0.043 rho1'=0.0139 rho0'=0.0005 sin2=0.511 (adj-cross resid 2.1e-16) | r1=0.3923 r0=0.0123

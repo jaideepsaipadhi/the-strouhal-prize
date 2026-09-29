@@ -1,0 +1,34 @@
+orbit /root/cyl/dnsval/pol_k16.npz size 16,10,48,16 Omega 0.4414354656; 1540 radial cells, grid 256x2048; 652s
+interp slack per orbit element (a, b, cheb tail, interp defect, slack):
+   [ 23.781, 31.695] 3.5e-15 7.5e-15 1.0e-09
+   [ 31.695, 42.243] 5.0e-15 1.3e-14 1.4e-09
+   [ 42.243, 56.300] 5.2e-15 1.1e-14 1.9e-09
+   [ 56.300, 75.034] 4.0e-15 1.4e-14 2.5e-09
+   [ 75.034,100.000] 6.9e-15 2.4e-14 3.1e-09
+e18 [  23.0488,  28.0000]  G_sym <= 0.12837 (grid 0.10651)   G_full <= 0.31722 (grid 0.27353)  ratio 2.47
+      binding cell [24.0650,24.0887] parts grid/ang/rad/slack = 1.07e-01 1.14e-02 1.05e-02 1.73e-12
+e19 [  28.0000,  34.1172]  G_sym <= 0.11092 (grid 0.09440)   G_full <= 0.26414 (grid 0.22896)  ratio 2.38
+      binding cell [28.7559,28.7839] parts grid/ang/rad/slack = 9.39e-02 8.40e-03 8.66e-03 1.21e-12
+e20 [  34.1172,  41.5713]  G_sym <= 0.09802 (grid 0.08187)   G_full <= 0.22483 (grid 0.19249)  ratio 2.29
+      binding cell [34.1172,34.1512] parts grid/ang/rad/slack = 8.19e-02 7.09e-03 9.05e-03 1.18e-12
+e21 [  41.5713,  49.5713]  G_sym <= 0.09868 (grid 0.08408)   G_full <= 0.19006 (grid 0.16096)  ratio 1.93
+      binding cell [42.2433,42.2854] parts grid/ang/rad/slack = 8.40e-02 6.45e-03 8.26e-03 1.05e-12
+e22 [  49.5713,  57.5713]  G_sym <= 0.07837 (grid 0.06641)   G_full <= 0.14700 (grid 0.12274)  ratio 1.88
+      binding cell [56.3004,56.3556] parts grid/ang/rad/slack = 6.64e-02 5.32e-03 6.64e-03 7.97e-13
+e23 [  57.5713,  65.5713]  G_sym <= 0.07181 (grid 0.06111)   G_full <= 0.12571 (grid 0.10429)  ratio 1.75
+      binding cell [58.5497,58.6073] parts grid/ang/rad/slack = 6.11e-02 4.35e-03 6.39e-03 7.37e-13
+e24 [  65.5713,  73.5713]  G_sym <= 0.06619 (grid 0.05656)   G_full <= 0.11745 (grid 0.09810)  ratio 1.77
+      binding cell [65.5713,65.6363] parts grid/ang/rad/slack = 5.66e-02 3.87e-03 5.76e-03 5.87e-13
+e25 [  73.5713,  81.5713]  G_sym <= 0.05959 (grid 0.05073)   G_full <= 0.10636 (grid 0.08847)  ratio 1.78
+      binding cell [73.9370,74.0101] parts grid/ang/rad/slack = 5.07e-02 3.76e-03 5.09e-03 4.62e-13
+e26 [  81.5713,  89.5713]  G_sym <= 0.05189 (grid 0.04408)   G_full <= 0.08947 (grid 0.07412)  ratio 1.72
+      binding cell [81.5713,81.6521] parts grid/ang/rad/slack = 4.41e-02 3.25e-03 4.55e-03 4.63e-13
+e27 [  89.5713,  94.7861]  G_sym <= 0.04618 (grid 0.03914)   G_full <= 0.07724 (grid 0.06342)  ratio 1.67
+      binding cell [89.5713,89.6597] parts grid/ang/rad/slack = 3.91e-02 2.92e-03 4.13e-03 3.84e-13
+e28 [  94.7861,  99.9922]  G_sym <= 0.04163 (grid 0.03555)   G_full <= 0.07222 (grid 0.06029)  ratio 1.73
+      binding cell [94.7861,94.8808] parts grid/ang/rad/slack = 3.49e-02 2.78e-03 3.95e-03 3.43e-13
+e29 [  99.9922, 100.0000]  G_sym <= 0.03863 (grid 0.03579)   G_full <= 0.06614 (grid 0.06055)  ratio 1.71
+      binding cell [99.9922,100.0000] parts grid/ang/rad/slack = 3.58e-02 2.54e-03 2.93e-04 3.08e-13
+zone (4,30]: G_sym <= 0.12837   G_full <= 0.31722
+zone (30,100]: G_sym <= 0.11052   G_full <= 0.25364
+wrote gs_sup_pol_k16_far.json 652s

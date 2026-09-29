@@ -1,0 +1,7 @@
+/root/cyl/prod/final_proof/scripts/k0b_mean.py:43: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+hx=4 hy=1 P=3: ||S div T||=59.57808  (point-sampled 251.26564)  bound nu^-1|T|2 + c_nu|T|1 = 69.002 + 107.019
+hx=4 hy=1 P=5: ||S div T||=59.57459  (point-sampled 254.98693)  bound nu^-1|T|2 + c_nu|T|1 = 69.002 + 107.005
+hx=4 hy=1 P=8: ||S div T||=59.57582  (point-sampled 257.16801)  bound nu^-1|T|2 + c_nu|T|1 = 69.002 + 107.004
+hx=2 hy=0.5 P=3: ||S div T||=59.57553  (point-sampled 251.71923)  bound nu^-1|T|2 + c_nu|T|1 = 69.002 + 107.013
+hx=2 hy=0.5 P=5: ||S div T||=59.57853  (point-sampled 255.00530)  bound nu^-1|T|2 + c_nu|T|1 = 69.002 + 107.013

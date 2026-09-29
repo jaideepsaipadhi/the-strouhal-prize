@@ -1,0 +1,36 @@
+[small] m=101 dim J_B=58 dim V(Lt=24)=106  (T_B: S2=3.415)
+   Lt_s=16 dimV_s=90  N/NB=1.00 N=58: S2=1.865 Lam_T(V_s)=13.28 cross_k290=7.07e-02
+   Lt_s=16 dimV_s=90  N/NB=1.10 N=64: S2=1.751 Lam_T(V_s)=15.25 cross_k290=1.20e-01
+   Lt_s=16 dimV_s=90  N/NB=1.20 N=70: S2=1.698 Lam_T(V_s)=18.34 cross_k290=1.70e-01
+   Lt_s=16 dimV_s=90  N/NB=1.30 N=75: S2=1.685 Lam_T(V_s)=23.09 cross_k290=1.93e-01
+   Lt_s=16 dimV_s=90  N/NB=1.50 N=87: S2=1.675 Lam_T(V_s)=88.21 cross_k290=2.14e-01
+[small] m=50 dim J_B=58 dim V(Lt=24)=106  (T_B: S2=3.965)
+   Lt_s=16 dimV_s=90  N/NB=1.00 N=58: S2=2.110 Lam_T(V_s)=12.35 cross_k290=8.58e-02
+   Lt_s=16 dimV_s=90  N/NB=1.20 N=70: S2=1.852 Lam_T(V_s)=18.06 cross_k290=1.84e-01
+   Lt_s=16 dimV_s=90  N/NB=1.40 N=81: S2=1.821 Lam_T(V_s)=35.98 cross_k290=2.30e-01
+[L80f] m=0 dim J_B=505 dim V(Lt=12)=841  (T_B: S2=0.861)
+   Lt_s= 4 dimV_s=617  N/NB=1.00 N=505: S2=9.034 Lam_T(V_s)=53.24 cross_k290=7.24e-01
+   Lt_s= 4 dimV_s=617  N/NB=1.10 N=556: S2=2.367 Lam_T(V_s)=110.50 cross_k290=7.24e-01
+   Lt_s= 4 dimV_s=617  N/NB=1.20 N=606: S2=0.716 Lam_T(V_s)=376.86 cross_k290=7.24e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.00 N=505: S2=22.379 Lam_T(V_s)=31.96 cross_k290=5.44e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.10 N=556: S2=11.766 Lam_T(V_s)=45.58 cross_k290=5.46e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.20 N=606: S2=4.539 Lam_T(V_s)=75.75 cross_k290=5.46e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.30 N=656: S2=1.504 Lam_T(V_s)=137.51 cross_k290=5.46e-01
+[L80f] m=219 dim J_B=388 dim V(Lt=12)=841  (T_B: S2=0.746)
+   Lt_s= 4 dimV_s=617  N/NB=1.00 N=388: S2=1.303 Lam_T(V_s)=31.96 cross_k290=6.18e-01
+   Lt_s= 4 dimV_s=617  N/NB=1.10 N=427: S2=1.303 Lam_T(V_s)=44.42 cross_k290=6.19e-01
+   Lt_s= 4 dimV_s=617  N/NB=1.20 N=466: S2=1.303 Lam_T(V_s)=61.90 cross_k290=6.21e-01
+   Lt_s= 4 dimV_s=617  N/NB=1.30 N=504: S2=1.303 Lam_T(V_s)=89.44 cross_k290=6.21e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.00 N=388: S2=1.303 Lam_T(V_s)=26.15 cross_k290=4.78e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.10 N=427: S2=1.303 Lam_T(V_s)=31.75 cross_k290=4.80e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.20 N=466: S2=1.303 Lam_T(V_s)=39.85 cross_k290=4.84e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.30 N=504: S2=1.303 Lam_T(V_s)=51.61 cross_k290=4.85e-01
+[L80f] m=400 dim J_B=178 dim V(Lt=12)=841  (T_B: S2=0.904)
+   Lt_s= 4 dimV_s=617  N/NB=1.00 N=178: S2=1.425 Lam_T(V_s)=12.66 cross_k290=3.91e-01
+   Lt_s= 4 dimV_s=617  N/NB=1.10 N=196: S2=1.423 Lam_T(V_s)=14.19 cross_k290=4.06e-01
+   Lt_s= 4 dimV_s=617  N/NB=1.20 N=214: S2=1.153 Lam_T(V_s)=16.25 cross_k290=4.28e-01
+   Lt_s= 4 dimV_s=617  N/NB=1.30 N=231: S2=0.940 Lam_T(V_s)=18.09 cross_k290=4.35e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.00 N=178: S2=1.425 Lam_T(V_s)=11.79 cross_k290=2.62e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.10 N=196: S2=1.425 Lam_T(V_s)=12.84 cross_k290=2.81e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.20 N=214: S2=1.424 Lam_T(V_s)=14.08 cross_k290=3.16e-01
+   Lt_s= 8 dimV_s=729  N/NB=1.30 N=231: S2=1.261 Lam_T(V_s)=15.37 cross_k290=3.31e-01

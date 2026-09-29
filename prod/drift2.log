@@ -1,0 +1,6 @@
+grid          dxi       AS-CODED     POINTWISE   
+Nr= 42 Nt= 34  0.08453  4.4701e+03   1.4044e+05
+Nr= 60 Nt= 48  0.05874  6.8522e+03   1.9535e+05
+   ratios:  1.533        1.391
+
+  h ratio = 1.440.  POINTWISE column at ~1.0 => the norm CONVERGES and the drift was the scaling.

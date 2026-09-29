@@ -1,0 +1,69 @@
+nu=0.03077 Omega=0.42  (59 ttail_KE.py; INDICATIVE, sups ASSUMED)
+
+[1] level-0 closed form, alpha=0: K0(q) = (G + CU*sqrt(Gs/nu))/(q*Om)
+  G=  2.50 Gs=  2.50 CU=1.75:  K0(1)=  43.5  K0(1/2)=  87.0
+  G=  2.50 Gs=  1.25 CU=1.75:  K0(1)=  32.5  K0(1/2)=  65.0
+  G=  2.50 Gs=  2.50 CU=2.10:  K0(1)=  51.0  K0(1/2)= 102.0
+  G=  5.50 Gs=  5.50 CU=1.75:  K0(1)=  68.8  K0(1/2)= 137.6
+  G=  5.50 Gs=  2.75 CU=1.75:  K0(1)=  52.5  K0(1/2)= 105.0
+  G=  5.50 Gs=  5.50 CU=2.10:  K0(1)=  79.9  K0(1/2)= 159.9
+  G= 11.22 Gs= 11.22 CU=1.75:  K0(1)= 106.3  K0(1/2)= 212.6
+  G= 11.22 Gs=  5.61 CU=1.75:  K0(1)=  83.0  K0(1/2)= 166.0
+  G= 11.22 Gs= 11.22 CU=2.10:  K0(1)= 122.2  K0(1/2)= 244.4
+  G= 15.00 Gs= 15.00 CU=1.75:  K0(1)= 127.7  K0(1/2)= 255.4
+  G= 15.00 Gs=  7.50 CU=1.75:  K0(1)= 100.8  K0(1/2)= 201.5
+  G= 15.00 Gs= 15.00 CU=2.10:  K0(1)= 146.1  K0(1/2)= 292.2
+  G= 20.00 Gs= 20.00 CU=1.75:  K0(1)= 153.8  K0(1/2)= 307.7
+  G= 20.00 Gs= 10.00 CU=1.75:  K0(1)= 122.7  K0(1/2)= 245.5
+  G= 20.00 Gs= 20.00 CU=2.10:  K0(1)= 175.1  K0(1/2)= 350.2
+
+[2] level 0+2, alpha=1/2, optimised (lam,s0,s2): K_E(q<=1/2), K_E(q<=3/4)
+  G=  2.50 Gs=  2.50 CU=1.75 Cosc=0.25:  K_E(1/2)=130  K_E(3/4)=75   [alpha=0: K_E(1/2)=119]
+/root/cyl/prod/final_proof/scripts/ttail_KE.py:45: RuntimeWarning: divide by zero encountered in divide
+  S = M/np.sqrt(np.outer(Dg,Dg))
+  G=  2.50 Gs=  1.25 CU=1.75 Cosc=0.25:  K_E(1/2)=102  K_E(3/4)=61   [alpha=0: K_E(1/2)=88]
+  G=  2.50 Gs=  2.50 CU=2.10 Cosc=0.50:  K_E(1/2)=158  K_E(3/4)=93   [alpha=0: K_E(1/2)=140]
+  G=  5.50 Gs=  5.50 CU=1.75 Cosc=0.25:  K_E(1/2)=193  K_E(3/4)=112   [alpha=0: K_E(1/2)=184]
+  G=  5.50 Gs=  2.75 CU=1.75 Cosc=0.25:  K_E(1/2)=150  K_E(3/4)=89   [alpha=0: K_E(1/2)=138]
+  G=  5.50 Gs=  5.50 CU=2.10 Cosc=0.50:  K_E(1/2)=230  K_E(3/4)=133   [alpha=0: K_E(1/2)=216]
+  G= 11.22 Gs= 11.22 CU=1.75 Cosc=0.25:  K_E(1/2)=287  K_E(3/4)=166   [alpha=0: K_E(1/2)=279]
+  G= 11.22 Gs=  5.61 CU=1.75 Cosc=0.25:  K_E(1/2)=224  K_E(3/4)=132   [alpha=0: K_E(1/2)=213]
+  G= 11.22 Gs= 11.22 CU=2.10 Cosc=0.50:  K_E(1/2)=336  K_E(3/4)=193   [alpha=0: K_E(1/2)=324]
+  G= 15.00 Gs= 15.00 CU=1.75 Cosc=0.25:  K_E(1/2)=340  K_E(3/4)=197   [alpha=0: K_E(1/2)=332]
+  G= 15.00 Gs=  7.50 CU=1.75 Cosc=0.25:  K_E(1/2)=266  K_E(3/4)=157   [alpha=0: K_E(1/2)=256]
+  G= 15.00 Gs= 15.00 CU=2.10 Cosc=0.50:  K_E(1/2)=395  K_E(3/4)=228   [alpha=0: K_E(1/2)=384]
+  G= 20.00 Gs= 20.00 CU=1.75 Cosc=0.25:  K_E(1/2)=403  K_E(3/4)=234   [alpha=0: K_E(1/2)=396]
+  G= 20.00 Gs= 10.00 CU=1.75 Cosc=0.25:  K_E(1/2)=318  K_E(3/4)=188   [alpha=0: K_E(1/2)=308]
+  G= 20.00 Gs= 20.00 CU=2.10 Cosc=0.50:  K_E(1/2)=467  K_E(3/4)=269   [alpha=0: K_E(1/2)=456]
+
+[3] inverse constants and gluing at K_E(1/2) (design rows)
+  G=5.5 Gs=5.5 CU=1.75 Cosc=0.25: K_E=193  x_E=43.2 y_E=1.08 z_E=0.0371  (per ||wf||);  E-side band factor e_E=C+ y+G+ z=0.186
+     T band (K_T=168, Lam= 34.5, q2=0.30): pess y=1.34 -> loop=0.0412 | kOm y=1.47 z=0.0425 -> loop=0.0449
+     T band (K_T=168, Lam= 26.7, q2=0.50): pess y=2.43 -> loop=0.0797 | kOm y=2.08 z=0.0777 -> loop=0.0681
+     core<->E Schur per unit (kappa'_c*kappa_grad): z_E*C+ = 0.00464;  per unit (kappa'_c*kappa_0): z_E*G+ = 0.0511
+     Z2 ingredients: sum_{|k|>=K_E}|k|^-3/2 = 0.2794;  l1 L4 factor c_L4 = 1.32
+     overlap decay rate beta_E = 9.87  (e^(-beta*delta): delta=1 -> 5.18e-05, delta=2 -> 2.68e-09)
+  G=5.5 Gs=2.75 CU=1.75 Cosc=0.25: K_E=150  x_E=49.3 y_E=1.42 z_E=0.0523  (per ||wf||);  E-side band factor e_E=C+ y+G+ z=0.249
+     T band (K_T=125, Lam= 34.5, q2=0.30): pess y=1.34 -> loop=0.0552 | kOm y=2.36 z=0.0685 -> loop=0.0971
+     T band (K_T=125, Lam= 26.7, q2=0.50): pess y=2.43 -> loop=0.107 | kOm y=4.09 z=0.153 -> loop=0.18
+     core<->E Schur per unit (kappa'_c*kappa_grad): z_E*C+ = 0.00654;  per unit (kappa'_c*kappa_0): z_E*G+ = 0.0719
+     Z2 ingredients: sum_{|k|>=K_E}|k|^-3/2 = 0.3182;  l1 L4 factor c_L4 = 1.41
+     overlap decay rate beta_E = 7.9  (e^(-beta*delta): delta=1 -> 3.70e-04, delta=2 -> 1.37e-07)
+  G=11.22 Gs=11.22 CU=1.75 Cosc=0.25: K_E=287  x_E=46.9 y_E=0.812 z_E=0.0199  (per ||wf||);  E-side band factor e_E=C+ y+G+ z=0.157
+     T band (K_T=262, Lam= 49.3, q2=0.30): pess y=0.942 -> loop=0.0269 | kOm y=1.01 z=0.0204 -> loop=0.0288
+     T band (K_T=262, Lam= 38.2, q2=0.50): pess y=1.7 -> loop=0.0531 | kOm y=1.37 z=0.0358 -> loop=0.0427
+     core<->E Schur per unit (kappa'_c*kappa_grad): z_E*C+ = 0.00249;  per unit (kappa'_c*kappa_0): z_E*G+ = 0.0558
+     Z2 ingredients: sum_{|k|>=K_E}|k|^-3/2 = 0.2274;  l1 L4 factor c_L4 = 1.19
+     overlap decay rate beta_E = 13.8  (e^(-beta*delta): delta=1 -> 9.68e-07, delta=2 -> 9.37e-13)
+  G=5.5 Gs=5.5 CU=2.1 Cosc=0.5: K_E=230  x_E=43 y_E=1.07 z_E=0.0324  (per ||wf||);  E-side band factor e_E=C+ y+G+ z=0.312
+     T band (K_T=205, Lam= 34.5, q2=0.30): pess y=1.34 -> loop=0.122 | kOm y=1.44 z=0.0416 -> loop=0.13
+     T band (K_T=205, Lam= 26.7, q2=0.50): pess y=2.43 -> loop=0.229 | kOm y=1.9 z=0.0712 -> loop=0.179
+     core<->E Schur per unit (kappa'_c*kappa_grad): z_E*C+ = 0.0081;  per unit (kappa'_c*kappa_0): z_E*G+ = 0.0446
+     Z2 ingredients: sum_{|k|>=K_E}|k|^-3/2 = 0.2551;  l1 L4 factor c_L4 = 1.26
+     overlap decay rate beta_E = 10  (e^(-beta*delta): delta=1 -> 4.42e-05, delta=2 -> 1.95e-09)
+  G=11.22 Gs=11.22 CU=2.1 Cosc=0.5: K_E=336  x_E=45.7 y_E=0.788 z_E=0.0189  (per ||wf||);  E-side band factor e_E=C+ y+G+ z=0.25
+     T band (K_T=311, Lam= 49.3, q2=0.30): pess y=0.942 -> loop=0.0723 | kOm y=0.976 z=0.0198 -> loop=0.0749
+     T band (K_T=311, Lam= 38.2, q2=0.50): pess y=1.7 -> loop=0.138 | kOm y=1.27 z=0.0333 -> loop=0.103
+     core<->E Schur per unit (kappa'_c*kappa_grad): z_E*C+ = 0.00472;  per unit (kappa'_c*kappa_0): z_E*G+ = 0.053
+     Z2 ingredients: sum_{|k|>=K_E}|k|^-3/2 = 0.2094;  l1 L4 factor c_L4 = 1.14
+     overlap decay rate beta_E = 13.9  (e^(-beta*delta): delta=1 -> 8.75e-07, delta=2 -> 7.66e-13)

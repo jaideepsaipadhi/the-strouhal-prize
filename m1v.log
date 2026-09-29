@@ -1,0 +1,8 @@
+T 13.827730888333496 harmonic amplitudes [1.000e+00 5.747e-02 1.169e-02 3.670e-03 1.020e-03 5.800e-04]
+dim 67201 factor time 182 s; s_min(DF) weighted = 2.477755652201175e-06
+singular value of inverse 403591.0478547909 -> s_min 2.4777556522011677e-06
+  response: omega 0.39 psi 0.61 Omega 0.00; r_peak 25.6 r_mean 21.5; downstream-sector frac 0.54; wall-row frac 0.00; harmonics [0.   0.   1.   0.08 1.   0.   0.  ]
+  forcing: omega 0.01 psi 0.99 Omega 0.00; r_peak 1.0 r_mean 1.1; downstream-sector frac 0.39; wall-row frac 0.99; harmonics [0. 0. 1. 0. 1. 0. 0.]
+singular value of inverse 42567.56037230049 -> s_min 2.3492067462966913e-05
+  response: omega 0.23 psi 0.76 Omega 0.01; r_peak 26.5 r_mean 18.7; downstream-sector frac 0.78; wall-row frac 0.00; harmonics [0.   0.01 0.67 1.   0.67 0.01 0.  ]
+  forcing: omega 0.00 psi 1.00 Omega 0.00; r_peak 1.0 r_mean 1.1; downstream-sector frac 0.44; wall-row frac 0.99; harmonics [0. 0. 1. 0. 1. 0. 0.]

@@ -1,0 +1,17 @@
+Oseen far-wake model: F=[1.36200 +/- 1e-10] nu=2/65; elements with b>30 (54 zone value G_sym=0.07, G_full=0.14 ASSUMED)
+ e19 r in [28.0000,34.1172]  G_sym in [0.09586, 0.09634]  G_full in [0.19145, 0.19240]  (G_full/G_sym 2.007; boxes 66378+9140)  185s
+ e20 r in [34.1172,41.5713]  G_sym in [0.07864, 0.07904]  G_full in [0.15709, 0.15787]  (G_full/G_sym 2.007; boxes 66856+10968)  207s
+ e21 r in [41.5713,49.5713]  G_sym in [0.06452, 0.06484]  G_full in [0.12886, 0.12950]  (G_full/G_sym 2.007; boxes 92034+11376)  258s
+ e22 r in [49.5713,57.5713]  G_sym in [0.05409, 0.05436]  G_full in [0.10806, 0.10860]  (G_full/G_sym 2.008; boxes 88138+11310)  279s
+ e23 r in [57.5713,65.5713]  G_sym in [0.04657, 0.04680]  G_full in [0.09304, 0.09351]  (G_full/G_sym 2.008; boxes 88790+11158)  303s
+ e24 r in [65.5713,73.5713]  G_sym in [0.04088, 0.04108]  G_full in [0.08169, 0.08210]  (G_full/G_sym 2.008; boxes 133002+13464)  340s
+ e25 r in [73.5713,81.5713]  G_sym in [0.03643, 0.03661]  G_full in [0.07280, 0.07317]  (G_full/G_sym 2.008; boxes 128506+13012)  390s
+ e26 r in [81.5713,89.5713]  G_sym in [0.03285, 0.03302]  G_full in [0.06566, 0.06599]  (G_full/G_sym 2.009; boxes 120438+10998)  518s
+ e27 r in [89.5713,94.7861]  G_sym in [0.02992, 0.03007]  G_full in [0.05980, 0.06010]  (G_full/G_sym 2.009; boxes 109340+8704)  744s
+ e28 r in [94.7861,99.9922]  G_sym in [0.02827, 0.02841]  G_full in [0.05651, 0.05679]  (G_full/G_sym 2.009; boxes 107894+8326)  913s
+ e29 r in [99.9922,100.0000]  G_sym in [0.02680, 0.02693]  G_full in [0.05358, 0.05384]  (G_full/G_sym 2.009; boxes 580+314)  915s
+ZONE r in [28,100]: G_sym <= 0.09634 (54 ASSUMED 0.07: EXCEEDED),  G_full <= 0.19240 (54 ASSUMED 2*0.07=0.14: EXCEEDED)
+Q [54 ASSUMED (reproduces 89)] = [0.1877026581 +/- 3.28e-11]  <=0.188: True  margin 0.158%
+Q [certified Oseen zone max on b>30] = [0.2580826908 +/- 4.33e-11]  <=0.188: False  margin -27.155%
+Q [certified Oseen per-element on b>30] = [0.1261361863 +/- 3.48e-11]  <=0.188: True  margin 49.045%
+time 914.6s

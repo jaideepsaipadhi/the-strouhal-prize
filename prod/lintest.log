@@ -1,0 +1,10 @@
+|F| = 2.0067e-06 ,  t = 1e-05
+
+   trial     |J(v)|        |J(iv) - i J(v)|     ratio  (0 = holomorphic, ~1 = fully real-linear)
+       0   7.181348e+02   3.765322e-02   0.0000
+       1   7.162877e+02   1.106505e-01   0.0001
+       2   7.163568e+02   5.916710e-02   0.0000
+
+  ratio ~ 0      => complex-linear; diagnosis dead.
+  ratio O(0.1-1) => ANTIHOLOMORPHIC PART PRESENT; GMRES in complex arithmetic was never solving
+                    the system, and the fix is to REALIFY the unknowns.

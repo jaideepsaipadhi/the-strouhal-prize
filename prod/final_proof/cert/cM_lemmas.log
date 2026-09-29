@@ -1,0 +1,5 @@
+h-table: 13823 cells, built 0.2s; max h <= 0.029827; g* = 2/pi, A = 0.043359
+table: max rho^3 h <= 0.638532 (2/pi = 0.636620);  max h/rho <= 0.034553 (A = 0.043359)
+F(eps=0) = 2 int h (Stokeslet-scale limit): [0.18796428 +/- 1.63e-9]
+far field R=20000: region A eta<=40: [7.62412 +/- 4.55e-6] (at eta~0.02); A eta>40: [0.68687 +/- 2.91e-6]; B: [0.63672 +/- 4.74e-6]
+time 0.9s

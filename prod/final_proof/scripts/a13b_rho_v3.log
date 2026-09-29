@@ -1,0 +1,18 @@
+[1] consistency: kap_c = lam*sigma reproduces 91 v2 table (lam 0.5, sigma 0 / 1): 0.583 / 0.956  (v2: 0.583 / 0.956)
+
+[2] proxy composites (Stokes Galerkin core on doc80; sup over sampled k in {240,289}, m in {0,100,400,603})
+   pfar=1.0 (k,m) points [(240, 0), (240, 100), (289, 0), (289, 400)]
+      sup: sigma_ct=0.990 r1=0.3923 r0=0.0196 r2=32.50 lamS=1.975 kapS=0.897 rho1=0.0838 rho0=0.0093
+      -> lam_tcB=2.897 kap_c=1.156 kappa_P^B(eff)=2.955 Y0=14.27 m_gt=73.6 kgct=52.6 s_gc=0.0067 rho^=3.382  FAIL
+      [L_tc Stokes cross removed (lamS = kapS = 0): rho^ = 1.026]
+   pfar=2.0 (k,m) points [(240, 0), (289, 0), (289, 400)]
+      sup: sigma_ct=0.201 r1=0.3923 r0=0.0144 r2=32.50 lamS=1.130 kapS=0.150 rho1=0.0338 rho0=0.0019
+      -> lam_tcB=1.990 kap_c=0.232 kappa_P^B(eff)=1.468 Y0=11.25 m_gt=58.0 kgct=44.9 s_gc=0.0067 rho^=2.115  FAIL
+      [L_tc Stokes cross removed (lamS = kapS = 0): rho^ = 0.840]
+
+[3] thresholds on (lam_tcB, kap_c) for rho^ < 1, main row, r1 at the energy bound
+   kap_c=0.00: lam_tcB < 0.939
+   kap_c=0.25: lam_tcB < 0.697
+   kap_c=0.50: lam_tcB < 0.520
+   kap_c=0.75: lam_tcB < 0.385
+   kap_c=1.00: lam_tcB < 0.280

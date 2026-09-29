@@ -1,0 +1,6 @@
+prediction: ||source->velocity|| ~ e^{-1/2}(lam/Om)/|lam_e| ~ 41.6, h-INDEPENDENT
+
+grid          dxi       PAIR-norm     sup W|u'| for smooth unit-W om sources
+Nr= 42 Nt= 34  0.08453  4.4701e+03    5.2561e+02 2.5051e+02 9.0807e+01 3.4860e+01
+Nr= 60 Nt= 48  0.05874  6.8522e+03    5.8683e+02 2.7598e+02 7.6589e+01 7.1550e+01
+   ratios: 1.533 | 1.116 1.102 0.843 2.052

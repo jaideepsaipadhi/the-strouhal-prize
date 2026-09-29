@@ -1,0 +1,18 @@
+seed |F| = 2.9472e-07   N = 1923   eps = 1.0e-02
+J formed (dense, ONLY for this comparison)
+
+(1) TSVD   rank 1922/1923   |dX| = 7.0940e-06
+(2) LSMR   istop 7  itn 4000   |dX| = 4.6377e-06   ||J dX + F||/||F|| = 1.4803e-01
+(3) LSMR then tau-deflate   |dX| = 4.6377e-06   tau content of LSMR step = 3.1763e-08
+
+overlaps:  |<TSVD,LSMR>| = 0.773323
+           |<TSVD,deflated>| = 0.773323
+
+resulting |F| after one step (line search off, full step):
+   TSVD      |F| = 4.4417e-11   (seed 2.9472e-07, orbfix TSVD reached 4.4417e-11)
+   LSMR      |F| = 4.5603e-08   (seed 2.9472e-07, orbfix TSVD reached 4.4417e-11)
+   deflated  |F| = 4.5603e-08   (seed 2.9472e-07, orbfix TSVD reached 4.4417e-11)
+
+LSMR matching TSVD => the production solver is SPARSE END TO END:
+  analytic block Jacobian (a.assemble per harmonic pair) + 3 FD scalar columns,
+  LSMR min-norm step, tau available analytically for the continuation predictor.

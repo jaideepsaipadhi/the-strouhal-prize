@@ -1,0 +1,11 @@
+   lin w L 2: 0.0003132 (cells 0.000313, tail 2.41e-05)
+   lin w yy None: 0.0009164 (cells 0.000916, tail 3.41e-05)
+   lin w dL inf: 0.293 (cells 0.293, tail 0.144)
+   lin w dL 1: 0.001058 (cells 0.00106, tail 9.09e-05)
+   lin u L inf: 6.896e-06 (cells 6.9e-06, tail 2.17e-07)
+   lin u L 1.05: 6.862e-06 (cells 6.86e-06, tail 2.17e-07)
+   lin u dL 3.0: 1.308e-05 (cells 1.31e-05, tail 4.1e-07)
+   lin v L inf: 0.05703 (cells 0.057, tail 0.00704)
+   lin v L 1.05: 7.545e-06 (cells 7.55e-06, tail 2.32e-07)
+   lin v dL 3.0: 0.0867 (cells 0.0867, tail 0.0214)
+n=3 x0=1.0e+14 (3.33e+12 radii): l_osc=0.439 [73s]

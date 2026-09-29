@@ -1,0 +1,16 @@
+/root/cyl/prod/final_proof/scripts/px_commutator.py:87: IntegrationWarning: The integral is probably divergent, or slowly convergent.
+  return 2*integrate.quad(f, 0, np.inf, limit=400)[0]
+   (grid x2 refinement: proxy    4.3924)
+calib k=  1  exact ||E_k||_L2 =    4.3620   proxy =    4.3930   ratio  1.007
+   (grid x2 refinement: proxy    3.1019)
+calib k=  2  exact ||E_k||_L2 =    3.0587   proxy =    3.1023   ratio  1.014
+   (grid x2 refinement: proxy    2.1886)
+calib k=  4  exact ||E_k||_L2 =    2.1266   proxy =    2.1890   ratio  1.029
+   (grid x2 refinement: proxy    1.0920)
+calib k= 16  exact ||E_k||_L2 =    0.9711   proxy =    1.0922   ratio  1.125
+/root/cyl/prod/final_proof/scripts/px_commutator.py:88: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  ex = np.sqrt(sum(integrate.quad(inner, A, B, limit=400)[0] for A, B in ((-np.inf, -2*lam), (-2*lam, -lam), (-lam, 0), (0, np.inf)))/(4*np.pi**2))
+   (grid x2 refinement: proxy    0.5784)
+calib k= 64  exact ||E_k||_L2 =    0.4235   proxy =    0.5785   ratio  1.366

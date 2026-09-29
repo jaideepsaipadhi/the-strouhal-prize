@@ -1,0 +1,4 @@
+ccert k0=4  grid 64x32 R=100  orbit Om=0.38249426 Re=50.0000 D=1.519545
+  orbit residual (field rows + drag) max = 5.22e+01
+  build k0=4: N=28674 nnz=716805  (27.4 s)
+  LINEARISATION CHECK vs orbit.resid: max err 6.16e-08 (scale 1.81e+03), drag row err 4.72e-16

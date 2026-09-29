@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/cyl/m1s.py", line 16, in <module>
+    tz = t[zc] - cl[zc] * (t[zc + 1] - t[zc]) / (cl[zc + 1] - cl[zc]); T = (tz[-1] - tz[-11]) / 10; Om = 2 * np.pi / T
+                                                                                     ~~^^^^^
+IndexError: index -11 is out of bounds for axis 0 with size 3

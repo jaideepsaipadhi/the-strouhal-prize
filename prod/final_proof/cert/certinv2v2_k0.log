@@ -1,0 +1,12 @@
+SE k=0 block (sebuild k0 0 8x6 33, n=3456, Fix(S) Lrad), w=1, near=1; certinv (38) = 4.518327e6
+SPLIT=0 UF=0 workers=1: bound 6.9152326271e+06 ratio 1.53049 cF 2.960e-03 t 1.7s
+SPLIT=0 UF=1 workers=1: bound 6.9152322448e+06 ratio 1.53049 cF 2.960e-03 t 1.9s
+SPLIT=1 UF=0 workers=1: bound 4.5325301360e+06 ratio 1.00314 cF 1.763e-05 t 2.2s
+SPLIT=1 UF=1 workers=1: bound 4.5325297785e+06 ratio 1.00314 cF 1.763e-05 t 2.3s
+SPLIT=1 UF=0 workers=2: bound 4.5325301360e+06 ratio 1.00314 cF 1.763e-05 t 2.8s
+float true 4.5183136187e+06
+Lrad x10 (2.2e-15 rel): certinv2 4.628000e+06  certinv 4.518328e+06  ratio 1.0243
+Lrad x100 (2.2e-14 rel): certinv2 5.583949e+06  certinv 4.518336e+06  ratio 1.2358
+Lrad x1: v2 bound 4.522168e+06 (mode outer, theta 5.40e-05) inner 4.532530e+06  certinv 4.518327e+06  ratio 1.00085
+Lrad x10: v2 bound 4.524367e+06 (mode outer, theta 5.40e-04) inner 4.628000e+06  certinv 4.518328e+06  ratio 1.00134
+Lrad x100: v2 bound 4.546476e+06 (mode outer, theta 5.40e-03) inner 5.583949e+06  certinv 4.518336e+06  ratio 1.00623

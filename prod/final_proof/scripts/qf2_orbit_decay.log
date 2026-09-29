@@ -1,0 +1,5 @@
+sandbox orbit: N=40 Np=49 K=3  Om=0.387955 St=0.123490 Re=50
+k=0: max|om_k|=1.270e+01  L2=1.941e+01  | phi-Fourier tail (|m|~24)/max=2.5e-01  xi-Cheb tail (n>=37)/max=1.5e-02
+k=1: max|om_k|=4.891e+00  L2=2.298e+01  | phi-Fourier tail (|m|~24)/max=2.4e-01  xi-Cheb tail (n>=37)/max=6.0e-02
+k=2: max|om_k|=5.996e+00  L2=1.011e+01  ratio=0.440  | phi-Fourier tail (|m|~24)/max=1.7e-01  xi-Cheb tail (n>=37)/max=1.0e-01
+k=3: max|om_k|=2.448e+00  L2=3.782e+00  ratio=0.374  | phi-Fourier tail (|m|~24)/max=8.5e-02  xi-Cheb tail (n>=37)/max=8.4e-02

@@ -1,0 +1,30 @@
+grid 128x12, R=3.0, a=0.75, nu=0.0308, Jy=3 (radial tail Lam_y=16.8); closed U: Phi=G(x)(a/pi)sin(pi y/a)
+
+== zero-mean ring G=-sin: max|U|=0.97  [1s]
+ring Fourier M=6                     nx=  13 Lam_x=  2.3 Pe= 13.9 | gam/nu= 0.412  ||S||=  0.281  S_cert=  0.696  S_buf=  0.409  kct=  0.897
+ring Fourier M=12                    nx=  25 Lam_x=  4.3 Pe=  7.5 | gam/nu= 0.497  ||S||=  0.419  S_cert=  0.925  S_buf=  0.678  kct=  0.922
+ring Fourier M=24                    nx=  49 Lam_x=  8.3 Pe=  3.9 | gam/nu= 0.719  ||S||=  0.385  S_cert=  0.615  S_buf=  0.658  kct=  0.723
+ring Fourier M=36                    nx=  73 Lam_x= 12.3 Pe=  2.6 | gam/nu= 0.838  ||S||=  0.341  S_cert=  0.464  S_buf=  0.583  kct=  0.603
+ring Fourier M=48                    nx=  97 Lam_x= 16.3 Pe=  2.0 | gam/nu= 0.898  ||S||=  0.301  S_cert=  0.373  S_buf=  0.516  kct=  0.559
+uniform quintic splines K=25         nx=  25 Lam_x=  4.2 Pe=  7.8 | gam/nu= 0.514  ||S||=   0.87  S_cert=   1.89  kct=   1.31
+uniform quintic splines K=49         nx=  49 Lam_x=  8.2 Pe=  4.0 | gam/nu= 0.758  ||S||=   1.29  S_cert=   1.88  kct=   1.29
+uniform quintic splines K=97         nx=  97 Lam_x= 16.2 Pe=  2.0 | gam/nu= 0.914  ||S||=    1.1  S_cert=   1.25  kct=   1.05
+Legendre sectors Ns=4 p=12 C2        nx=  40  | gam/nu= 0.652  ||S||=  0.697  S_cert=   1.25  kct=   1.01
+Legendre sectors Ns=8 p=6 C2         nx=  32  | gam/nu= 0.589  ||S||=  0.988  S_cert=   1.89  kct=   1.28
+ring Fourier M=12, LEAST-SQUARES core nx=  25 Lam_x=  4.3 Pe=  7.5 | gam/nu= 0.497  ||S||=  0.313  S_cert=  0.787  kct=  0.532
+ring Fourier M=24, LEAST-SQUARES core nx=  49 Lam_x=  8.3 Pe=  3.9 | gam/nu= 0.719  ||S||=  0.235  S_cert=  0.393  kct=  0.383
+
+== ring + wake deficit W=0.8,w=1: max|U|=0.97  [263s]
+ring Fourier M=6                     nx=  13 Lam_x=  2.3 Pe= 13.9 | gam/nu= 0.412  ||S||=   0.36  S_cert=  0.884  S_buf=  0.627  kct=   1.03
+ring Fourier M=12                    nx=  25 Lam_x=  4.3 Pe=  7.5 | gam/nu= 0.494  ||S||=  0.514  S_cert=   1.12  S_buf=  0.857  kct=   1.04
+ring Fourier M=24                    nx=  49 Lam_x=  8.3 Pe=  3.9 | gam/nu= 0.717  ||S||=  0.459  S_cert=  0.725  S_buf=  0.779  kct=  0.787
+ring Fourier M=36                    nx=  73 Lam_x= 12.3 Pe=  2.6 | gam/nu= 0.837  ||S||=  0.398  S_cert=  0.535  S_buf=  0.654  kct=  0.648
+ring Fourier M=48                    nx=  97 Lam_x= 16.3 Pe=  2.0 | gam/nu= 0.897  ||S||=  0.342  S_cert=  0.421  S_buf=  0.562  kct=  0.594
+uniform quintic splines K=25         nx=  25 Lam_x=  4.2 Pe=  7.8 | gam/nu= 0.514  ||S||=  0.954  S_cert=   2.04  kct=   1.37
+uniform quintic splines K=49         nx=  49 Lam_x=  8.2 Pe=  4.0 | gam/nu= 0.758  ||S||=   1.32  S_cert=   1.91  kct=    1.3
+uniform quintic splines K=97         nx=  97 Lam_x= 16.2 Pe=  2.0 | gam/nu= 0.914  ||S||=   1.11  S_cert=   1.25  kct=   1.05
+Legendre sectors Ns=4 p=12 C2        nx=  40  | gam/nu= 0.648  ||S||=  0.859  S_cert=   1.49  kct=   1.09
+Legendre sectors Ns=8 p=6 C2         nx=  32  | gam/nu= 0.589  ||S||=   1.08  S_cert=   2.03  kct=   1.33
+ring Fourier M=12, LEAST-SQUARES core nx=  25 Lam_x=  4.3 Pe=  7.5 | gam/nu= 0.494  ||S||=  0.305  S_cert=  0.762  kct=  0.553
+ring Fourier M=24, LEAST-SQUARES core nx=  49 Lam_x=  8.3 Pe=  3.9 | gam/nu= 0.717  ||S||=  0.232  S_cert=  0.384  kct=  0.376
+done 415s

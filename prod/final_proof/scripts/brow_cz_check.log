@@ -1,0 +1,8 @@
+in [0.99,1)     datum r : direct      8.27 | bound: Nc=None 103379.92  Nc=4     56.70  Nc=8     51.86  Nc=64    139.56  Nc=512   1176.98 | per-rho best     51.39  (direct/best 0.161)
+in [0.99,1)     datum th: direct      1.70 | bound: Nc=None 103379.92  Nc=4     56.70  Nc=8     51.86  Nc=64    139.56  Nc=512   1176.98 | per-rho best     51.39  (direct/best 0.033)
+out (1,1.01]    datum r : direct      7.26 | bound: Nc=None 448002.04  Nc=4     66.85  Nc=8     61.53  Nc=64    181.19  Nc=512   2575.03 | per-rho best     60.55  (direct/best 0.120)
+out (1,1.01]    datum th: direct      3.27 | bound: Nc=None 448002.04  Nc=4     66.85  Nc=8     61.53  Nc=64    181.19  Nc=512   2575.03 | per-rho best     60.55  (direct/best 0.054)
+out [1.05,1.3]  datum r : direct     15.14 | bound: Nc=None    713.58  Nc=4   1081.26  Nc=8    832.32  Nc=64    572.13  Nc=512    686.25 | per-rho best    493.91  (direct/best 0.031)
+out [1.05,1.3]  datum th: direct     16.08 | bound: Nc=None    713.58  Nc=4   1081.26  Nc=8    832.32  Nc=64    572.13  Nc=512    686.25 | per-rho best    493.91  (direct/best 0.033)
+in [0.8,0.95]   datum r : direct     23.44 | bound: Nc=None    124.10  Nc=4    341.57  Nc=8    254.23  Nc=64    127.69  Nc=512    123.47 | per-rho best    114.32  (direct/best 0.205)
+in [0.8,0.95]   datum th: direct      3.58 | bound: Nc=None    124.10  Nc=4    341.57  Nc=8    254.23  Nc=64    127.69  Nc=512    123.47 | per-rho best    114.32  (direct/best 0.031)

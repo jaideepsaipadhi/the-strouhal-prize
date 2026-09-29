@@ -1,0 +1,10 @@
+import sys; sys.argv=['x','1.6','1.7']
+exec(open('certify_osc.py').read().split('# ---- assembly')[0])
+print('C_',C_, beta0())
+g,L,b=gser('K1',acb(0.5)); print(g,L,b)
+print(H(b.coeffs()[0],0,C_)); print(Cw(C_))
+bb=b.coeffs()[0]; print('beta',bb)
+print('pow',(2*bb)**(-1.9), (2*bb)**(-2.9))
+print('H',H(bb,0,C_))
+print('real lower/upper', bb.real.lower(), bb.real.upper(), bb.imag)
+x=2*bb; print('exp-log', (-1.9*x.log()).exp())

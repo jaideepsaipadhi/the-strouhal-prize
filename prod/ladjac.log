@@ -1,0 +1,38 @@
+K=1 Nr=24 Nt=20 R_n=8  N=1923  Re_c=26.901815  Om_c=0.460724  eps=1.0e-02
+
+analytic J: 1923 x 1923, nnz 24428, built in 0.26 s  (dense FD build was ~90 s at this size)
+
+VERIFY analytic columns against forward-difference columns:
+   col  1623  |fd| = 7.2081e+00  rel.err = 7.9782e-13
+   col    31  |fd| = 4.6252e+02  rel.err = 9.4518e-13
+   col   976  |fd| = 1.2249e+02  rel.err = 5.0494e-15
+   col  1216  |fd| = 3.2622e+02  rel.err = 3.4557e-14
+   col   588  |fd| = 9.6818e+00  rel.err = 4.5264e-11
+   col   335  |fd| = 3.1697e+02  rel.err = 1.3761e-10
+   col   515  |fd| = 1.7768e+01  rel.err = 2.9912e-11
+   col    78  |fd| = 3.6933e+02  rel.err = 8.6126e-14
+   col  1246  |fd| = 3.1184e+02  rel.err = 2.7405e-14
+   col  1559  |fd| = 1.2400e+01  rel.err = 7.7544e-14
+   col  1752  |fd| = 1.5183e+01  rel.err = 1.2649e-13
+   col   144  |fd| = 3.2623e+02  rel.err = 1.3619e-12
+   col  1920  |fd| = 3.5133e+00  rel.err = 1.1666e-24
+   col  1921  |fd| = 8.4866e-03  rel.err = 7.6336e-19
+   col  1922  |fd| = 2.2624e-01  rel.err = 1.0323e-15
+   WORST relative column error = 1.3761e-10   (must be ~1e-8 or better)
+
+p by inverse iteration on the k=1 diagonal block (2n x 2n, no drag row/col):
+   converged in 2 its, ||L_1^H p|| = 6.7378e-10
+   psi_1 0.3293 | om_1 0.9442      MEASURED (nullvec.py): psi_1 0.7687 | om_1 0.6385
+
+KELLER BORDERED SPARSE NEWTON  [[J, p],[tau^H, 0]]:
+   it 0  |F| = 2.9472e-07   Om = 0.46072378  Re = 26.9018150  C_D = 1.974212
+   it 1  |F| = 9.7118e-11   Om = 0.46072379  Re = 26.9018149  C_D = 1.974212
+   it 2  |F| = 9.7118e-11   Om = 0.46072379  Re = 26.9018149  C_D = 1.974212
+   it 3  |F| = 9.7118e-11   Om = 0.46072379  Re = 26.9018149  C_D = 1.974212
+   it 4  |F| = 9.7118e-11   Om = 0.46072379  Re = 26.9018149  C_D = 1.974212
+   it 5  |F| = 9.7118e-11   Om = 0.46072379  Re = 26.9018149  C_D = 1.974212
+   it 6  |F| = 9.7118e-11   Om = 0.46072379  Re = 26.9018149  C_D = 1.974212
+   it 7  |F| = 9.7118e-11   Om = 0.46072379  Re = 26.9018149  C_D = 1.974212
+
+   RESULT |F| 2.9472e-07 -> 9.7118e-11   (orbfix TSVD reached 4.4417e-11)
+   mu = Re - Re_c = -1.281419e-07   mu/eps^2 = -1.281419e-03   Om = 0.46072379

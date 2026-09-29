@@ -1,0 +1,2 @@
+steady C_D=1.5218 |res|=1.9e-12
+   centre +0.072+0.450i r=0.03 -> N = 1     max|darg|=0.9211 npts= 128 CERTIFIED   expect 1  (the known eigenvalue)

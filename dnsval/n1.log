@@ -1,0 +1,9 @@
+[gal_newton] memory cap 71.0 GB (guard at 90%; cgroup unlimited), threads 1, GAL_PC=(gal_pc.make_pc)
+[gal_newton] size=16,10,48,8 n=106297 Re 65 -> 65
+[gal_bc] row-B DtN = symbol (auto; M=48, threshold 350)
+[gal_pc] oseen PC 16,10,48,8: bm=1 f64 LU nnz=4.38e+07 (389/unknown) woodbury ranks [98, 97].. build 64s
+[Re=65 it   0] |R|=1.528e-01 k0=1.7e-01 k1=8.8e-02 k2=5.2e-02 k3-5=4.5e-02 k6-8=1.6e-01 ph=0e+00 Om=0.4418608108 St=0.14064866 Cd=1.390953 pc=OseenPC:0 dt=0.0s rss=1.98G mem=2.58G
+[Re=65 it   1] |R|=1.442e-02 k0=9.7e-03 k1=1.5e-02 k2=1.1e-02 k3-5=1.5e-02 k6-8=9.8e-03 ph=0e+00 Om=0.4412482911 St=0.14045369 Cd=1.390644 lam=1 gmres=45 eta=1.0e-01 pc=OseenPC:1 dt=89.8s rss=1.99G mem=2.61G
+          GMRES over budget (its=477, rel=7.73e-03, eta=8.02e-03, pc_age=1) -> preconditioner refresh
+[gal_pc] oseen PC 16,10,48,8: bm=1 f64 LU nnz=4.38e+07 (389/unknown) woodbury ranks [98, 97].. build 60s
+[gal_newton] TERMINATED by SIGTERM; last accepted iterate is in n1.npz; rerun the same command to resume

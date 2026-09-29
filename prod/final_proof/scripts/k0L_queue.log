@@ -1,0 +1,39 @@
+== 1000 4000 25 4
+/root/cyl/prod/final_proof/scripts/k0L_run.py:25: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 1000.0, "Xin": 4000.0, "hx": 25.0, "hy": 4.0, "Yin": 1200.0, "wake": "osn", "x0": 0.0, "nu": 0.03076923076923077, "nx": 660, "ny": 1800, "hy_over_sigmaR1": 0.5099019513592784, "K_perF": 0.8163586945879657, "K_F1.364": 1.1135132594179853, "K_F1.391": 1.1355549441718604, "K_F1.466": 1.1967818462659576, "maxRSS_GB": 0.935192, "time": 92.18210697174072}
+== 1000 4000 12.5 2
+./k0L_queue.sh: line 4: 21881 Killed                  python3 k0L_run.py "$@"
+== 1000 2000 25 4
+/root/cyl/prod/final_proof/scripts/k0L_run.py:25: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 1000.0, "Xin": 2000.0, "hx": 25.0, "hy": 4.0, "Yin": 1200.0, "wake": "osn", "x0": 0.0, "nu": 0.03076923076923077, "nx": 420, "ny": 1800, "hy_over_sigmaR1": 0.5099019513592784, "K_perF": 0.8234471861241928, "K_F1.364": 1.123181961873399, "K_F1.391": 1.145415035898752, "K_F1.466": 1.2071735748580665, "maxRSS_GB": 0.877392, "time": 74.25715661048889}
+== 1000 8000 50 4
+/root/cyl/prod/final_proof/scripts/k0L_run.py:25: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 1000.0, "Xin": 8000.0, "hx": 50.0, "hy": 4.0, "Yin": 1200.0, "wake": "osn", "x0": 0.0, "nu": 0.03076923076923077, "nx": 570, "ny": 1800, "hy_over_sigmaR1": 0.5099019513592784, "K_perF": 0.7987143626130514, "K_F1.364": 1.0894463906042022, "K_F1.391": 1.1110116783947546, "K_F1.466": 1.1709152555907334, "maxRSS_GB": 0.773432, "time": 174.81420373916626}
+== 3000 12000 75 7
+./k0L_queue.sh: line 4: 22377 Killed                  python3 k0L_run.py "$@"
+== 3000 12000 50 4
+/root/cyl/prod/final_proof/scripts/k0L_run.py:25: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 3000.0, "Xin": 12000.0, "hx": 50.0, "hy": 4.0, "Yin": 3600.0, "wake": "osn", "x0": 0.0, "nu": 0.03076923076923077, "nx": 990, "ny": 5400, "hy_over_sigmaR1": 0.29439202887759486, "K_perF": 0.654134125538971, "K_F1.364": 0.8922389472351565, "K_F1.391": 0.9099005686247087, "K_F1.466": 0.9589606280401315, "maxRSS_GB": 3.34254, "time": 160.44023895263672}
+== 3000 6000 75 7
+/root/cyl/prod/final_proof/scripts/k0L_run.py:25: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 3000.0, "Xin": 6000.0, "hx": 75.0, "hy": 7.0, "Yin": 3600.0, "wake": "osn", "x0": 0.0, "nu": 0.03076923076923077, "nx": 420, "ny": 3086, "hy_over_sigmaR1": 0.515186050535791, "K_perF": 0.6431339617309544, "K_F1.364": 0.8772347238010219, "K_F1.391": 0.8945993407677576, "K_F1.466": 0.9428343878975791, "maxRSS_GB": 1.452664, "time": 77.79973220825195}
+== 3000 24000 150 7
+/root/cyl/prod/final_proof/scripts/k0L_run.py:25: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 3000.0, "Xin": 24000.0, "hx": 150.0, "hy": 7.0, "Yin": 3600.0, "wake": "osn", "x0": 0.0, "nu": 0.03076923076923077, "nx": 570, "ny": 3086, "hy_over_sigmaR1": 0.515186050535791, "K_perF": 0.6161623581547839, "K_F1.364": 0.8404454565231253, "K_F1.391": 0.8570818401933045, "K_F1.466": 0.9032940170549132, "maxRSS_GB": 1.194796, "time": 70.88996648788452}
+== 300 1200 3 0.6
+/root/cyl/prod/final_proof/scripts/k0L_run.py:25: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+./k0L_queue.sh: line 4: 23115 Killed                  python3 k0L_run.py "$@"
+== 300 2400 12 1.2
+/root/cyl/prod/final_proof/scripts/k0L_run.py:25: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)
+{"R1": 300.0, "Xin": 2400.0, "hx": 12.0, "hy": 1.2, "Yin": 360.0, "wake": "osn", "x0": 0.0, "nu": 0.03076923076923077, "nx": 714, "ny": 1800, "hy_over_sigmaR1": 0.27928480087537877, "K_perF": 1.0740110124937097, "K_F1.364": 1.46495102104142, "K_F1.391": 1.4939493183787502, "K_F1.466": 1.5745001443157784, "maxRSS_GB": 0.900436, "time": 23.976561307907104}
+== 300 1200 6 1.2 osn 50
+/root/cyl/prod/final_proof/scripts/k0L_run.py:25: RuntimeWarning: invalid value encountered in divide
+  return -d + F*X/(2*np.pi*r2), -(Y/(2*xp))*d + F*Y/(2*np.pi*r2)

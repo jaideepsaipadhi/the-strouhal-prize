@@ -1,0 +1,2 @@
+par E=8 n=1650: w1 1.3069572747666418 (0.4s)  w2 1.3069572747666418 (0.8s)  identical True  refined 18 vs 18
+par E=12 n=2568: w1 1.2297253432699284 (0.4s)  w2 1.2297253432699284 (0.8s)  identical True  refined 13 vs 13

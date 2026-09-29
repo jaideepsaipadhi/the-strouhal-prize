@@ -1,0 +1,5 @@
+N10 K8 state=syn r1=0.044 dec=0.45  Nn=2049  build 4s
+kc= 2 w=1  rho(E)=0.388  Perron|E|=7.934e+00  ||E||_2=1.94e+03 | high-high block: rho=0.090 Perron=5.294e+00  ||E_hh||_X=5.28e+03
+kc= 4 w=1  rho(E)=0.092  Perron|E|=4.550e+00  ||E||_2=3.47e+02 | high-high block: rho=0.047 Perron=2.481e+00  ||E_hh||_X=2.18e+03
+kc= 6 w=1  rho(E)=0.044  Perron|E|=2.138e+00  ||E||_2=6.01e+01 | high-high block: rho=0.021 Perron=1.396e+00  ||E_hh||_X=6.55e+02
+kc= 7 w=1  rho(E)=0.023  Perron|E|=1.064e+00  ||E||_2=1.14e+01 | high-high block: rho=0.000 Perron=5.432e-13  ||E_hh||_X=1.83e-09

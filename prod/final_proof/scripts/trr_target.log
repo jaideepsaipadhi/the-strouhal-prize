@@ -1,0 +1,45 @@
+per-k ||C_k|| (finest M): {1: (9389.178203470925, 16), 2: (31.189954616841842, 16), 4: (16.657640019008948, 12), 8: (8.196723052592573, 8), 16: (4.747203807394663, 16)}
+k=0 unweighted: (358.9826591315101, 16)  k=0 weighted a=1/2: (24.85944141856022, 16)
+coupled |k|<=2 bordered: (17221.231817491545, 6)  unbordered: (17221.232060683673, 6)
+
+Y-norm / packed|R| at pol_k16 = 0.0173  (pol_k16: packed 4.82e-11 -> Y 8.35e-13)
+
+||C||                              tau                              L                            F*=Y-budget packed |R| eq
+diag k=1 M=16 (unborde=9.39e+03    R3 (127, R2=1e4 layout)          L_c=454 (102/109 norm)         9.06e-13     5.23e-11
+diag k=1 M=16 (unborde=9.39e+03    R3 (127, R2=1e4 layout)          L<=S_inf(M=160,K=16) 140-norm   7.39e-11     4.26e-09
+diag k=1 M=16 (unborde=9.39e+03    R3 (127, R2=1e4 layout)          L_disc 140-norm (lower bd)     2.19e-08     1.27e-06
+diag k=1 M=16 (unborde=9.39e+03    sigma3=7.94 (127-Y, k=1)         L_c=454 (102/109 norm)         4.95e-14     2.86e-12
+diag k=1 M=16 (unborde=9.39e+03    sigma3=7.94 (127-Y, k=1)         L<=S_inf(M=160,K=16) 140-norm   4.04e-12     2.33e-10
+diag k=1 M=16 (unborde=9.39e+03    sigma3=7.94 (127-Y, k=1)         L_disc 140-norm (lower bd)     1.20e-09     6.92e-08
+diag k=1 M=16 (unborde=9.39e+03    sigma3=49.9 (no 127-Y, R2=100)   L_c=454 (102/109 norm)         1.25e-15     7.24e-14
+diag k=1 M=16 (unborde=9.39e+03    sigma3=49.9 (no 127-Y, R2=100)   L<=S_inf(M=160,K=16) 140-norm   1.02e-13     5.91e-12
+diag k=1 M=16 (unborde=9.39e+03    sigma3=49.9 (no 127-Y, R2=100)   L_disc 140-norm (lower bd)     3.04e-11     1.75e-09
+sup_k diag (k>=1) + k0=9.39e+03    R3 (127, R2=1e4 layout)          L_c=454 (102/109 norm)         9.06e-13     5.23e-11
+sup_k diag (k>=1) + k0=9.39e+03    R3 (127, R2=1e4 layout)          L<=S_inf(M=160,K=16) 140-norm   7.39e-11     4.26e-09
+sup_k diag (k>=1) + k0=9.39e+03    R3 (127, R2=1e4 layout)          L_disc 140-norm (lower bd)     2.19e-08     1.27e-06
+sup_k diag (k>=1) + k0=9.39e+03    sigma3=7.94 (127-Y, k=1)         L_c=454 (102/109 norm)         4.95e-14     2.86e-12
+sup_k diag (k>=1) + k0=9.39e+03    sigma3=7.94 (127-Y, k=1)         L<=S_inf(M=160,K=16) 140-norm   4.04e-12     2.33e-10
+sup_k diag (k>=1) + k0=9.39e+03    sigma3=7.94 (127-Y, k=1)         L_disc 140-norm (lower bd)     1.20e-09     6.92e-08
+sup_k diag (k>=1) + k0=9.39e+03    sigma3=49.9 (no 127-Y, R2=100)   L_c=454 (102/109 norm)         1.25e-15     7.24e-14
+sup_k diag (k>=1) + k0=9.39e+03    sigma3=49.9 (no 127-Y, R2=100)   L<=S_inf(M=160,K=16) 140-norm   1.02e-13     5.91e-12
+sup_k diag (k>=1) + k0=9.39e+03    sigma3=49.9 (no 127-Y, R2=100)   L_disc 140-norm (lower bd)     3.04e-11     1.75e-09
+coupled bordered |k|<==1.72e+04    R3 (127, R2=1e4 layout)          L_c=454 (102/109 norm)         2.69e-13     1.55e-11
+coupled bordered |k|<==1.72e+04    R3 (127, R2=1e4 layout)          L<=S_inf(M=160,K=16) 140-norm   2.20e-11     1.27e-09
+coupled bordered |k|<==1.72e+04    R3 (127, R2=1e4 layout)          L_disc 140-norm (lower bd)     6.52e-09     3.76e-07
+coupled bordered |k|<==1.72e+04    sigma3=7.94 (127-Y, k=1)         L_c=454 (102/109 norm)         1.47e-14     8.50e-13
+coupled bordered |k|<==1.72e+04    sigma3=7.94 (127-Y, k=1)         L<=S_inf(M=160,K=16) 140-norm   1.20e-12     6.93e-11
+coupled bordered |k|<==1.72e+04    sigma3=7.94 (127-Y, k=1)         L_disc 140-norm (lower bd)     3.56e-10     2.06e-08
+coupled bordered |k|<==1.72e+04    sigma3=49.9 (no 127-Y, R2=100)   L_c=454 (102/109 norm)         3.73e-16     2.15e-14
+coupled bordered |k|<==1.72e+04    sigma3=49.9 (no 127-Y, R2=100)   L<=S_inf(M=160,K=16) 140-norm   3.04e-14     1.76e-12
+coupled bordered |k|<==1.72e+04    sigma3=49.9 (no 127-Y, R2=100)   L_disc 140-norm (lower bd)     9.03e-12     5.21e-10
+placeholder 109=3e+03              R3 (127, R2=1e4 layout)          L_c=454 (102/109 norm)         8.87e-12     5.12e-10
+placeholder 109=3e+03              R3 (127, R2=1e4 layout)          L<=S_inf(M=160,K=16) 140-norm   7.24e-10     4.18e-08
+placeholder 109=3e+03              R3 (127, R2=1e4 layout)          L_disc 140-norm (lower bd)     2.15e-07     1.24e-05
+placeholder 109=3e+03              sigma3=7.94 (127-Y, k=1)         L_c=454 (102/109 norm)         4.85e-13     2.80e-11
+placeholder 109=3e+03              sigma3=7.94 (127-Y, k=1)         L<=S_inf(M=160,K=16) 140-norm   3.96e-11     2.28e-09
+placeholder 109=3e+03              sigma3=7.94 (127-Y, k=1)         L_disc 140-norm (lower bd)     1.17e-08     6.78e-07
+placeholder 109=3e+03              sigma3=49.9 (no 127-Y, R2=100)   L_c=454 (102/109 norm)         1.23e-14     7.09e-13
+placeholder 109=3e+03              sigma3=49.9 (no 127-Y, R2=100)   L<=S_inf(M=160,K=16) 140-norm   1.00e-12     5.78e-11
+placeholder 109=3e+03              sigma3=49.9 (no 127-Y, R2=100)   L_disc 140-norm (lower bd)     2.97e-10     1.72e-08
+
+S2 (16,14,160,16, |R|~1e-10): Y ~ 1.7e-12 (if same ratio);  S3 (doc80, |R|~1e-4): Y ~ 1.7e-06

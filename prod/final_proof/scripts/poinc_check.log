@@ -1,0 +1,5 @@
+(a) max ||u||Lr/||grad u|| = 0.8915, max ||grad u||Lr/||Lap u|| = 0.7570 (must be <= 1)
+(b) m=11 ||u||/||grad u|| = 0.9443  <= b/M = 1.2000
+(b) m=15 ||u||/||grad u|| = 0.7198  <= b/M = 1.2000
+(b) m=40 ||u||/||grad u|| = 0.2766  <= b/M = 1.2000
+(c) Lap psi on element (should be 0): 4.42e-16 ; ||grad u||_e > 0

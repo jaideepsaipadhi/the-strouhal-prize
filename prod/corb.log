@@ -1,0 +1,7 @@
+C1 seed: Re_c = 47.857987  lam = +3.14e-10 +0.36964779i  St = 0.117663  |J q|/|q| = 2.0e-13  (48 s)
+
+C2  eps-continuation (K=3, N=16387)
+   eps        Re          Om         St        C_D       |F|      |w2|/|w1|  |w3|/|w2|  its   t
+      newton trace |F|, |dX|/|X|: 5.7e-07/8.0e-04  5.7e-07/7.7e-04  5.7e-07/7.7e-04  5.7e-07/7.7e-04  5.7e-07/7.7e-04  5.7e-07/7.7e-04  5.7e-07/7.7e-04  5.   step to eps=0.0025 failed (|F|=1.0e+00), halving
+   step to eps      newton trace |F|, |dX|/|X|: 7.1e-08/2.0e-04  7.1e-08/1.9e-04  7.1e-08/1.9e-04  7.1e-08/1.9e-04  7.1e-08/1.9e-04  7.1e-08/1.9e-04  7.1e-08/1.9e-04  7.1e-08/1.9e-04
+   step to eps=0.0100 failed (|F|=1.0e+00), halving

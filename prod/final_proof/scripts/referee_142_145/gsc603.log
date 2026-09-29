@@ -1,0 +1,3 @@
+# gsc_cert cert N=48 J=24 variant=core pairing=D eta=2.9e-21  K_e=[92, 92, 92, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 105, 96, 90, 85, 81, 78, 67, 66, 53]
+m= 603  est=0.73882  cert_lam=0.7387  CERT  sin2>=0.738700  eps=0.360  [sig=8.3e-13 dmax=1.4e-13 lamG=2 errN=1.1e-13 tau=2.1e-13]  (1 s)
+# RESULT m in 603..603 (1 modes): certified 1, failures []; min certified sin2 >= 0.738700 at m=603  (1 s)

@@ -1,0 +1,13 @@
+R=    100.0  Lambda_R=  292.501  Lambda_G= 1190.055   (20s)
+R=    100.3  Lambda_R=  267.355  Lambda_G=  524.472   (23s)
+R=    101.0  Lambda_R=  241.924  Lambda_G=  366.513   (30s)
+R=    103.0  Lambda_R=  207.800  Lambda_G=    0.000   (31s)
+R=    110.0  Lambda_R=   65.811  Lambda_G=    0.000   (32s)
+R=    150.0  Lambda_R=   31.936  Lambda_G=    0.000   (33s)
+R=    300.0  Lambda_R=   11.924  Lambda_G=    0.000   (33s)
+R=   1000.0  Lambda_R=   11.994  Lambda_G=    0.000   (34s)
+R=  10000.0  Lambda_R=   21.498  Lambda_G=    0.000   (34s)
+R= 100000.0  Lambda_R=   41.080  Lambda_G=    0.000   (35s)
+SUP Lambda_R = 292.501 at (100, np.float64(1.41)) ;  SUP Lambda_G = 1190.055 at (100, np.float64(3.1416))
+resolution check Lambda_R: [np.float64(292.284), np.float64(292.298), np.float64(292.107)]
+done 36s

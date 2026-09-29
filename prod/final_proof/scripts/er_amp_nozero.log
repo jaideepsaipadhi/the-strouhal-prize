@@ -1,0 +1,7 @@
+# re-run with the K=0 (mean-flow) mode of every Oseen solve removed (whole-plane-like; torus artefact test)
+ k0 l=1e-2   1e-04  1.00e-02 |  7.37e-03  2.71e-02     3.68e+00  [K=0 removed]
+ k0 l=1e-2   1e-03  1.00e-01 |  6.85e-02  1.51e-01     2.20e+00  [K=0 removed]
+ k0 l=1e-3   1e-04  1.00e-01 |  6.04e-02  5.33e-01     8.81e+00  [K=0 removed]
+ k0 l=1e-3   1e-03  1.00e+00 |  3.79e-01  3.41e+00     9.01e+00  [K=0 removed]
+ k0 l=1e-4   1e-04  1.00e+00 |  2.25e-01  5.23e+00     2.33e+01  [K=0 removed]
+ k0 l=1e-4   1e-03  1.00e+01 |  7.16e-01  1.71e+01     2.39e+01  [K=0 removed]

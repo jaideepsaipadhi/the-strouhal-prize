@@ -1,0 +1,6 @@
+R1=1000.0 a=0.0 b=1.5  min r*LPsi/Psi over exterior scan = 0.3301  (theory axis, ubar=e1: 1/(2b)-a=0.333)
+ X/R1=10 x=  1010.0 eta=0.0  |grad wbar|=1.109e-03 U/Psi=4.814e+01 LPsi/Psi=3.300e-04  q=161.732
+ X/R1=10 x=  1010.0 eta=0.7  |grad wbar|=1.460e-05 U/Psi=6.393e+01 LPsi/Psi=4.378e-04  q=2.133
+ X/R1=10 x=  1010.0 eta=1.5  |grad wbar|=4.091e-04 U/Psi=1.863e+02 LPsi/Psi=8.246e-04  q=92.425
+ X/R1=10 x=  2000.0 eta=0.0  |grad wbar|=3.979e-04 U/Psi=7.900e+01 LPsi/Psi=1.667e-04  q=188.620
+ X/R1=10 x=  2000.0 eta=0.7  |grad wbar|=5.064e-06 U/Psi=1.051e+02 LPsi/Psi=2.211e-04  q=2.407

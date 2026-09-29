@@ -1,0 +1,28 @@
+[dns] layout doc80_small: DNS n=142 (28 elems, p 5..8) -> output n=145 (lift=True), M=32, Re=65.0, dt=0.01, SBDF3
+[gal_bc] row-B DtN = symbol (auto; M=32, threshold 350)
+[dns] factor: dt=0.01 order=3  LU nnz 5.96e+04 (0.9 MB)  capacitance 65  cond 2.54e+01  [0.1s]
+[dns] setup 0.2s  nq=616 Nth=100  rss 0.08 GB
+[dns] it 2000 t=20.000 |c|=1.7739e+00 Cd=1.15466 Cl=+0.00286 Dbar=0.87579 amp=2.4648e-03 T=nan St=nan phase=transient  0.015s/step rss=0.08G
+[dns] it 4000 t=40.000 |c|=2.1337e+00 Cd=1.19486 Cl=+0.00197 Dbar=1.06940 amp=2.9825e-03 T=14.58973 St=0.137083 phase=transient  0.016s/step rss=0.08G
+[dns] it 6000 t=60.000 |c|=2.4015e+00 Cd=1.21684 Cl=-0.00270 Dbar=1.15666 amp=3.8782e-03 T=15.48059 St=0.129194 phase=transient  0.017s/step rss=0.08G
+[dns] it 8000 t=80.000 |c|=2.6210e+00 Cd=1.24464 Cl=-0.01034 Dbar=1.20461 amp=5.8561e-03 T=17.45749 St=0.114564 phase=transient  0.017s/step rss=0.08G
+[dns] it 10000 t=100.000 |c|=2.8110e+00 Cd=1.27730 Cl=-0.00825 Dbar=1.24177 amp=9.3012e-03 T=17.15305 St=0.116597 phase=transient  0.018s/step rss=0.08G
+[dns] it 12000 t=120.000 |c|=3.0188e+00 Cd=1.31008 Cl=+0.02392 Dbar=1.27649 amp=2.4775e-02 T=16.87581 St=0.118513 phase=transient  0.019s/step rss=0.08G
+[dns] it 14000 t=140.000 |c|=3.2316e+00 Cd=1.34154 Cl=+0.04400 Dbar=1.30923 amp=4.0283e-02 T=16.61380 St=0.120382 phase=transient  0.020s/step rss=0.08G
+[dns] it 16000 t=160.000 |c|=3.2907e+00 Cd=1.37308 Cl=-0.08272 Dbar=1.34124 amp=6.3004e-02 T=16.20712 St=0.123403 phase=transient  0.021s/step rss=0.08G
+[dns] it 18000 t=180.000 |c|=3.4777e+00 Cd=1.40399 Cl=+0.02462 Dbar=1.37313 amp=1.1685e-01 T=15.12914 St=0.132195 phase=transient  0.021s/step rss=0.09G
+[dns] it 20000 t=200.000 |c|=3.6692e+00 Cd=1.43405 Cl=+0.05460 Dbar=1.40424 amp=1.3705e-01 T=14.64750 St=0.136542 phase=transient  0.022s/step rss=0.09G
+[dns] it 22000 t=220.000 |c|=3.7575e+00 Cd=1.45275 Cl=-0.11311 Dbar=1.43054 amp=1.5089e-01 T=14.28420 St=0.140015 phase=transient  0.023s/step rss=0.09G
+[dns] it 24000 t=240.000 |c|=3.7470e+00 Cd=1.45870 Cl=+0.15343 Dbar=1.44584 amp=1.6775e-01 T=13.90453 St=0.143838 phase=transient  0.024s/step rss=0.09G
+[dns] it 26000 t=260.000 |c|=3.7207e+00 Cd=1.46296 Cl=-0.17594 Dbar=1.45453 amp=1.7262e-01 T=13.84036 St=0.144505 phase=transient  0.025s/step rss=0.09G
+[dns] it 28000 t=280.000 |c|=3.6427e+00 Cd=1.46539 Cl=+0.18261 Dbar=1.46009 amp=1.8127e-01 T=13.77026 St=0.145241 phase=transient  0.026s/step rss=0.09G
+[dns] it 30000 t=300.000 |c|=3.6058e+00 Cd=1.46456 Cl=-0.17327 Dbar=1.46295 amp=1.8446e-01 T=13.73662 St=0.145596 phase=transient  0.027s/step rss=0.09G
+[dns] it 32000 t=320.000 |c|=3.6300e+00 Cd=1.46005 Cl=+0.15347 Dbar=1.46286 amp=1.8516e-01 T=13.68078 St=0.146191 phase=transient  0.028s/step rss=0.09G
+[dns] it 34000 t=340.000 |c|=3.6593e+00 Cd=1.45349 Cl=-0.12194 Dbar=1.45942 amp=1.8478e-01 T=13.67450 St=0.146258 phase=transient  0.029s/step rss=0.09G
+[dns] it 36000 t=360.000 |c|=3.6647e+00 Cd=1.44686 Cl=+0.07702 Dbar=1.45438 amp=1.8396e-01 T=13.72662 St=0.145702 phase=transient  0.030s/step rss=0.09G
+[dns] it 38000 t=380.000 |c|=3.6639e+00 Cd=1.44019 Cl=-0.02242 Dbar=1.44818 amp=1.8298e-01 T=13.75635 St=0.145387 phase=transient  0.031s/step rss=0.09G
+[dns] it 40000 t=400.000 |c|=3.7027e+00 Cd=1.43611 Cl=-0.03752 Dbar=1.44208 amp=1.8155e-01 T=13.78026 St=0.145135 phase=transient  0.032s/step rss=0.09G
+[dns] it 42000 t=420.000 |c|=3.7741e+00 Cd=1.43493 Cl=+0.09469 Dbar=1.43764 amp=1.7807e-01 T=13.82963 St=0.144617 phase=transient  0.033s/step rss=0.09G
+[dns] it 44000 t=440.000 |c|=3.7877e+00 Cd=1.43465 Cl=-0.14048 Dbar=1.43501 amp=1.7624e-01 T=13.85197 St=0.144384 phase=transient  0.034s/step rss=0.09G
+[dns] it 46000 t=460.000 |c|=3.7106e+00 Cd=1.43413 Cl=+0.16702 Dbar=1.43362 amp=1.7320e-01 T=13.88673 St=0.144022 phase=transient  0.035s/step rss=0.09G
+[dns] SIGTERM: checkpoint written

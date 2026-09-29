@@ -1,0 +1,10 @@
+[ 4.0, 12.0] h=4 rho=2.000 p= 72 sup<=1.817579e-04 C_P=0.97069 Lambda_r=18.5436 cert=True meets17.64=True (2.6s)
+[ 4.0, 12.0] h=4 rho=2.000 p= 80 sup<=1.471003e-04 C_P=0.97028 Lambda_r=20.6126 cert=True meets17.64=True (3.1s)
+[ 4.0, 12.0] h=4 rho=2.000 p= 96 sup<=1.021346e-04 C_P=0.97019 Lambda_r=24.7374 cert=True meets17.64=True (5.4s)
+[12.0, 20.0] h=4 rho=4.000 p= 72 sup<=1.815256e-04 C_P=0.97007 Lambda_r=18.5554 cert=True meets17.64=True (5.1s)
+[12.0, 20.0] h=4 rho=4.000 p= 80 sup<=1.469302e-04 C_P=0.96972 Lambda_r=20.6245 cert=True meets17.64=True (3.2s)
+[12.0, 20.0] h=4 rho=4.000 p= 96 sup<=1.020354e-04 C_P=0.96972 Lambda_r=24.7494 cert=True meets17.64=True (4.1s)
+[20.0, 28.0] h=4 rho=6.000 p= 72 sup<=1.814859e-04 C_P=0.96996 Lambda_r=18.5575 cert=True meets17.64=True (2.2s)
+[20.0, 28.0] h=4 rho=6.000 p= 80 sup<=1.469011e-04 C_P=0.96962 Lambda_r=20.6266 cert=True meets17.64=True (2.6s)
+[20.0, 28.0] h=4 rho=6.000 p= 96 sup<=1.020184e-04 C_P=0.96964 Lambda_r=24.7515 cert=True meets17.64=True (2.5s)
+all certified: True  time 30.8s

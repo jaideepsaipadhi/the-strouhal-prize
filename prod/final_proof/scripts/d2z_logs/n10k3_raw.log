@@ -1,0 +1,13 @@
+N10 K3 state=raw  Nn=861  build 1s
+  ||J^-1||_X = 8.698e+05   ||J||_X = 7.229e+04   cond_X = 6.29e+10
+[a] coupled LU:  ||R||bound_X=1.41e-07   RIGOROUS-shape Z0 <= ||<U>^-1<L>^-1|R| ||_X = 3.316e+169   float ||I-AJ||_X = 6.75e-08
+    growth: ||<U>^-1<L>^-1||_inf = 7.52e+179  vs ||J^-1||_inf = 8.63e+04  (ratio 8.7e+174);  max|L|=1.00  1s
+    certinv-shape (all rows): ||I - Yhat J||_X float = 4.21e-06
+[h] kc=-1  rho(E)=1.344  ||E||_X=4.95e+04  ||E^2||_X=7.77e+04  ||E^4||_X=1.16e+05  Perron(best diag)=4.66e+01  blockmaj rho=2.87e+04 colsum=4.95e+04
+[h] kc= 0  rho(E)=1.344  ||E||_X=4.95e+04  ||E^2||_X=7.77e+04  ||E^4||_X=1.16e+05  Perron(best diag)=4.66e+01  blockmaj rho=2.87e+04 colsum=4.95e+04
+[h] kc= 1  rho(E)=1.300  ||E||_X=6.79e+04  ||E^2||_X=3.65e+04  ||E^4||_X=6.38e+04  Perron(best diag)=3.53e+01  blockmaj rho=2.31e+04 colsum=6.79e+04
+[h] kc= 2  rho(E)=0.471  ||E||_X=2.28e+04  ||E^2||_X=2.14e+04  ||E^4||_X=6.86e+03  Perron(best diag)=4.45e+01  blockmaj rho=1.24e+04 colsum=2.28e+04
+[h] kc= 3  rho(E)=0.000  ||E||_X=6.78e-08  ||E^2||_X=6.04e-19  ||E^4||_X=5.21e-41  Perron(best diag)=5.40e-11  blockmaj rho=3.48e-08 colsum=6.78e-08
+[c] Galerkin rho=0.130  ||E||_X=1.06e+07  Perron(best diag)=8.94e+03  J-frame ||JEJ^-1||_X=5.18e+05 ||.||_2=3.55e+04  ||E^2||_X=4.31e+05
+[c] LSQ      rho=0.130  ||E||_X=2.25e+05  Perron(best diag)=1.56e+02  J-frame ||JEJ^-1||_X=4.45e+03 ||.||_2=1.65e+03  ||E^2||_X=2.14e+04
+done 11s

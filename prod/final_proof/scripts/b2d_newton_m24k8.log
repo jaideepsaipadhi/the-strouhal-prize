@@ -1,0 +1,9 @@
+[gal_newton] memory cap 6.0 GB (guard at 90%; cgroup unlimited), threads 1, GAL_PC=(gal_pc.make_pc)
+[gal_newton] prolonging seed 16,10,48,8 -> 16,10,24,8
+[gal_newton] DtN Omega anchor for the final solve: 0.441
+[gal_newton] Krylov workspace 0.22 GB (n=53665, restart 300, defl 60)
+[gal_newton] size=16,10,24,8 n=53665 Re 65 -> 65
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+[gal_pc] oseen PC 16,10,24,8: bm=1 f64 LU nnz=2.21e+07 (389/unknown) woodbury ranks [50, 49].. build 99s
+[Re=65 it   0] |R|=5.975e+00 k0=5.5e+00 k1=6.2e+00 k2=4.2e+00 k3-5=5.1e+00 k6-8=9.1e-01 ph=0e+00 Om=0.4414354323 St=0.14051326 Cd=1.390854 pc=OseenPC:0 dt=0.0s rss=1.03G mem=5.98G
+[gal_newton] ABORT (memory): memory 5.98 GB > 90% of cap 6.0 GB at newton it 1 start; last accepted iterate is in b2d_pol_m24k8.npz

@@ -1,0 +1,22 @@
+# 22 §2 sandbox chunks of: python3 -u extbd_arb.py full 25.01 19.51 i0 i1 [j0 j1]  (2026-09-27)
+shell  0 [100,100.25] CERTIFIED(arb): leaves 114 evals 164 max Qv 24.977201 max Qq 18.981737  7s
+shell  1 [100.25,100.5] CERTIFIED(arb): leaves 93 evals 122 max Qv 25.002056 max Qq 19.031274  5s
+shell  2 [100.5,101] CERTIFIED(arb): leaves 95 evals 126 max Qv 24.983768 max Qq 19.107736  5s
+shell  3 [101,102] CERTIFIED(arb): leaves 93 evals 122 max Qv 25.004852 max Qq 19.277007  5s
+shell  4 [102,104] CERTIFIED(arb): leaves 84 evals 104 max Qv 24.946713 max Qq 19.054475  4s
+shell  5 [104,108] CERTIFIED(arb): leaves 76 evals 88 max Qv 24.691089 max Qq 19.221215  3s
+shell  6 [108,116] CERTIFIED(arb): leaves 73 evals 82 max Qv 23.864607 max Qq 18.978116  3s
+shell  7 [116,132] CERTIFIED(arb): leaves 71 evals 78 max Qv 23.514745 max Qq 19.397513  2s
+shell  8 [132,164] CERTIFIED(arb): leaves 70 evals 76 max Qv 22.995590 max Qq 19.025255  2s
+shell  9 [164,228] CERTIFIED(arb): leaves 70 evals 76 max Qv 23.229678 max Qq 19.236673  2s
+shell 10 [228,356] CERTIFIED(arb): leaves 69 evals 74 max Qv 21.198256 max Qq 18.528554  2s
+shell 11 [356,612] CERTIFIED(arb): leaves 68 evals 72 max Qv 20.619756 max Qq 18.506655  2s
+shell 12 [612,1124] CERTIFIED(arb): leaves 68 evals 72 max Qv 21.023568 max Qq 19.214550  2s
+shell 13 [1124,2148] CERTIFIED(arb): leaves 83 evals 102 max Qv 20.922432 max Qq 19.407782  2s
+shell 14 [2148,4196] CERTIFIED(arb): leaves 96 evals 128 max Qv 20.783618 max Qq 19.407768  3s
+shell 15 [4196,8292] CERTIFIED(arb): leaves 145 evals 226 max Qv 20.749374 max Qq 19.378300  6s
+shell 16 [8292,16484] CERTIFIED(arb): leaves 183 evals 302 max Qv 20.795542 max Qq 19.494369  8s
+shell 17 [16484,32868] CERTIFIED(arb): leaves 253 evals 442 max Qv 20.631693 max Qq 19.379799  13s
+shell 18 [32868,65636] CERTIFIED(arb): leaves 461 evals 858 max Qv 20.750284 max Qq 19.492384  24s
+shell 19 [65636,131172] theta-blocks 0..63 CERTIFIED(arb): leaves 787 evals 1510 max Qv 20.737337 max Qq 19.500295  43s
+shell 20 [131172,262244] theta-blocks 1..63 CERTIFIED(arb): leaves 63 evals 63 max Qv 13.311773 max Qq 7.525447  2s
