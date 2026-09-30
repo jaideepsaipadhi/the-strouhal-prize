@@ -1,0 +1,10 @@
+nohup: ignoring input
+1539 cells on [1.0,200.0] 7s
+[    1,  100] Uinf_W=3.2364 Uinf_G=1.4295 Uinf_grid=1.2937 Lam0=1.2997 Lam1=1.9009 Lam0p=1.9905 Lam1p=3.5409 Gom=72.629 Gom_mean=65.461 U1=0.48119 UJ=1.2444e-08
+[    1,  1.2] Uinf_W=2.13 Uinf_G=1.0236 Uinf_grid=0.98486 Lam0=0.12162 Lam1=0.12618 Lam0p=0.84173 Lam1p=0.88064 Gom=72.629 Gom_mean=65.461 U1=0.058617 UJ=8.581e-14
+[  1.2,    2] Uinf_W=3.0342 Uinf_G=1.3609 Uinf_grid=1.2937 Lam0=0.32017 Lam1=0.33412 Lam0p=0.77224 Lam1p=0.82823 Gom=36.618 Gom_mean=33.658 U1=0.15373 UJ=9.841e-14
+[    2,   20] Uinf_W=3.2364 Uinf_G=1.4295 Uinf_grid=1.2842 Lam0=1.2997 Lam1=1.9009 Lam0p=1.9905 Lam1p=3.5409 Gom=10.123 Gom_mean=8.0067 U1=0.48119 UJ=1.2444e-08
+[   20,   24] Uinf_W=2.1872 Uinf_G=1.3166 Uinf_grid=1.1398 Lam0=0.89843 Lam1=1.3343 Lam0p=0.93345 Lam1p=1.7529 Gom=1.3859 Gom_mean=0.072492 U1=0.30957 UJ=5.5831e-10
+[   24,   37] Uinf_W=2.0325 Uinf_G=1.2753 Uinf_grid=1.1151 Lam0=0.77191 Lam1=1.0919 Lam0p=0.72407 Lam1p=1.2737 Gom=0.95706 Gom_mean=0.055084 U1=0.27995 UJ=7.8879e-11
+[   37,   50] Uinf_W=1.7822 Uinf_G=1.2095 Uinf_grid=1.0666 Lam0=0.55221 Lam1=0.7009 Lam0p=0.46114 Lam1p=0.74457 Gom=0.80419 Gom_mean=0.041628 U1=0.2276 UJ=2.9391e-12
+[   50,  100] Uinf_W=1.6604 Uinf_G=1.1926 Uinf_grid=1.0597 Lam0=0.43189 Lam1=0.49411 Lam0p=0.32305 Lam1p=0.42085 Gom=0.40851 Gom_mean=0.033004 U1=0.19352 UJ=7.8169e-14

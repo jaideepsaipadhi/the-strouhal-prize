@@ -1,0 +1,109 @@
+[gal_checks] DtN Omega anchor frozen at 0.457 (checkpoint meta)
+[gal_checks] /workspace/gal_run_R200/s1_k8.npz  backend=core  size=19,10,48,8  len(x)=126073
+
+(a) residual history
+  [PASS] (a) history monotone: 5 steps 1.24e-01 -> 9.96e-11
+[gal_bc] row-B DtN = symbol (auto; M=48, threshold 350)
+  [PASS] (a) final |R|: fresh |R| = 9.958e-11 (tol 1e-09), stored 9.958e-11
+
+(b) resolution probe
+[gal_bc] row-B DtN = symbol (auto; M=56, threshold 350)
+    probe 19,10,48,8 -> 19,12,56,10: fine residual in 6.2s
+    |R_c| = 1.830e-10   |R_f| = 1.837e+01   |R_f[added]| = 1.837e+01   |R_f[retained]-R_c| = 1.109e-02
+     |k|   |R_f|      retained-m   added-m    added-radial(ret m)
+       0  9.945e+00  1.109e-02  9.882e+00  1.114e+00
+       1  1.010e+01  5.604e-05  7.665e+00  6.582e+00
+       2  7.211e+00  1.170e-07  6.934e+00  1.980e+00
+       3  7.011e+00  3.879e-09  4.670e+00  5.229e+00
+       4  3.865e+00  5.689e-11  3.106e+00  2.300e+00
+       5  3.085e+00  5.242e-11  2.074e+00  2.284e+00
+       6  2.351e+00  3.730e-11  1.699e+00  1.625e+00
+       7  1.760e+00  4.735e-11  1.233e+00  1.256e+00
+       8  1.280e+00  3.484e-11  1.002e+00  7.975e-01
+       9  7.998e-01  6.572e-01  8.700e-02  4.474e-01   <- added k
+      10  1.142e-01  7.683e-02  2.572e-02  8.043e-02   <- added k
+     m-band          |R_f|
+    [   0,  11]     6.109e+00
+    [  12,  23]     4.790e+00
+    [  24,  48]     5.620e+00
+    [  49,  56]     1.567e+01   <- added m
+     radial region      retained-dofs  added-dofs
+    wall r<2            8.293e-08    1.106e+00
+    near <20            1.448e+01    3.826e+00
+    far                 5.839e+00    8.816e+00
+  [FAIL] (b) probe added-mode |R|: |R_f[added]| = 1.84e+01 vs 10 x max(|R_c|, res_tol) = 1.00e-08
+  [FAIL] (b) probe retained-mode shift: |R_f[ret] - R_c| = 1.11e-02 (coarse evaluation NOT exact: quadrature/aliasing?)
+    (no preconditioner for implied correction: GalPCMemoryError: gal_pc: preconditioner 'coupled' at size 19,12,56,10 (bm=112, trace=full, dtype=f64) needs ~888 GB > cap 4 GB.  Modelled GB [bm=1: 47.6, bm=2: 74, bm=4: 127, bm=8: 233, bm=16: 444, bm=112: 888].  No smaller configuration is substituted automatically: choose bm/dtype/size explicitly (GAL_PC_BM, GAL_PC_DTYPE) or raise the cap.)
+  [SKIP] (b) probe implied correction: no preconditioner available
+
+(c) coefficient decay
+  [FAIL] (c) decay in |k|: rho = 0.414, tail est. 4.22e-04 rel (tol 1e-10); last 3.2e-03, 1.4e-03, 6.0e-04
+  [FAIL] (c) decay in |m|: rho = 0.992, tail est. 2.93e+01 rel (tol 1e-10); last 2.4e-01, 2.7e-01, 2.3e-01
+    elem  0 [  1.000,  1.323]  rho = 0.040  tail/|c| = 8.96e-12
+    elem  1 [  1.323,  1.750]  rho = 0.127  tail/|c| = 1.33e-10
+    elem  2 [  1.750,  2.313]  rho = 0.112  tail/|c| = 3.48e-11
+    elem  3 [  2.313,  3.058]  rho = 0.098  tail/|c| = 8.87e-12
+    elem  4 [  3.058,  4.042]  rho = 0.092  tail/|c| = 5.36e-12
+    elem  5 [  4.042,  5.342]  rho = 0.112  tail/|c| = 2.91e-11
+    elem  6 [  5.342,  7.060]  rho = 0.156  tail/|c| = 6.04e-10
+    elem  7 [  7.060,  9.330]  rho = 0.238  tail/|c| = 2.16e-08
+    elem  8 [  9.330, 12.329]  rho = 0.291  tail/|c| = 2.67e-07
+    elem  9 [ 12.329, 16.292]  rho = 0.368  tail/|c| = 2.32e-06
+    elem 10 [ 16.292, 21.528]  rho = 0.391  tail/|c| = 9.74e-06
+    elem 11 [ 21.528, 28.446]  rho = 0.384  tail/|c| = 2.69e-05
+    elem 12 [ 28.446, 37.586]  rho = 0.519  tail/|c| = 1.39e-04
+    elem 13 [ 37.586, 49.663]  rho = 0.509  tail/|c| = 1.79e-04
+    elem 14 [ 49.663, 65.620]  rho = 0.733  tail/|c| = 1.00e-03
+    elem 15 [ 65.620, 86.704]  rho = 0.469  tail/|c| = 5.99e-04
+    elem 16 [ 86.704,114.561]  rho = 0.700  tail/|c| = 3.97e-03
+    elem 17 [114.561,151.368]  rho = 0.464  tail/|c| = 9.56e-04
+    elem 18 [151.368,200.000]  rho = 0.542  tail/|c| = 8.07e-04
+  [FAIL] (c) decay in bubble degree: worst elem 16: rho = 0.700, tail/|c| = 3.97e-03 (tol 1e-10)
+
+(d) wall vorticity harmonics
+     k   |omega_k|(wall)   reference   rel.diff
+     1   3.4499e-01        3.300e-01   4.54e-02 (tol 0.02)
+  [FAIL] (d) wall |omega_1|: 3.450e-01 vs ref 3.30e-01 (rel 4.5e-02, tol 0.02)
+     2   1.3473e-02        1.200e-02   1.23e-01 (tol 0.1)
+  [FAIL] (d) wall |omega_2|: 1.347e-02 vs ref 1.20e-02 (rel 1.2e-01, tol 0.1)
+     3   6.5045e-04        5.900e-04   1.02e-01 (tol 0.3)
+  [PASS] (d) wall |omega_3|: 6.505e-04 vs ref 5.90e-04 (rel 1.0e-01, tol 0.3)
+     4   1.8452e-05        2.000e-05   7.74e-02 (tol 0.5)
+  [PASS] (d) wall |omega_4|: 1.845e-05 vs ref 2.00e-05 (rel 7.7e-02, tol 0.5)
+
+(e) St, drag
+  [FAIL] (e) St: St = Omega/pi = 0.145337 vs [0.1395, 0.1415] +- 0.0005
+  [FAIL] (e) drag: C_d = 1.455706 vs [1.37, 1.41] +- 0.01
+
+(f) Fix(S)
+  [PASS] (f) Fix(S) state: |x - Sx|/|x| = 0.00e+00; realness 0.0e+00
+  [PASS] (f) Fix(S) residual: |(I-P_S) R_full| = 8.73e-12  (|R_full| = 1.83e-10); anti-symmetric part is invisible to the Fix(S)-reduced solve
+
+(g) residual by k-band
+  [INFO] (g) residual by k-band: k0=7.74e-11 k1=9.88e-11 k2=5.87e-11 k3-5=9.70e-11 k6-8=6.97e-11 trace=1.02e-14 phase=0.0e+00
+
+(h) memory
+  [INFO] (h) memory: gal_checks peak RSS 0.17 GB, cgroup 2.19 GB of 66.1 GB
+
+==============================================================================
+GAL_CHECKS SUMMARY
+  PASS  (a) history monotone         5 steps 1.24e-01 -> 9.96e-11
+  PASS  (a) final |R|                fresh |R| = 9.958e-11 (tol 1e-09), stored 9.958e-11
+  FAIL  (b) probe added-mode |R|     |R_f[added]| = 1.84e+01 vs 10 x max(|R_c|, res_tol) = 1.00e-08
+  FAIL  (b) probe retained-mode shift |R_f[ret] - R_c| = 1.11e-02 (coarse evaluation NOT exact: quadrature/aliasing?)
+  SKIP  (b) probe implied correction no preconditioner available
+  FAIL  (c) decay in |k|             rho = 0.414, tail est. 4.22e-04 rel (tol 1e-10); last 3.2e-03, 1.4e-03, 6.0e-04
+  FAIL  (c) decay in |m|             rho = 0.992, tail est. 2.93e+01 rel (tol 1e-10); last 2.4e-01, 2.7e-01, 2.3e-01
+  FAIL  (c) decay in bubble degree   worst elem 16: rho = 0.700, tail/|c| = 3.97e-03 (tol 1e-10)
+  FAIL  (d) wall |omega_1|           3.450e-01 vs ref 3.30e-01 (rel 4.5e-02, tol 0.02)
+  FAIL  (d) wall |omega_2|           1.347e-02 vs ref 1.20e-02 (rel 1.2e-01, tol 0.1)
+  PASS  (d) wall |omega_3|           6.505e-04 vs ref 5.90e-04 (rel 1.0e-01, tol 0.3)
+  PASS  (d) wall |omega_4|           1.845e-05 vs ref 2.00e-05 (rel 7.7e-02, tol 0.5)
+  FAIL  (e) St                       St = Omega/pi = 0.145337 vs [0.1395, 0.1415] +- 0.0005
+  FAIL  (e) drag                     C_d = 1.455706 vs [1.37, 1.41] +- 0.01
+  PASS  (f) Fix(S) state             |x - Sx|/|x| = 0.00e+00; realness 0.0e+00
+  PASS  (f) Fix(S) residual          |(I-P_S) R_full| = 8.73e-12  (|R_full| = 1.83e-10); anti-symmetric part is invisible to the Fix(S)-reduced solve
+  INFO  (g) residual by k-band       k0=7.74e-11 k1=9.88e-11 k2=5.87e-11 k3-5=9.70e-11 k6-8=6.97e-11 trace=1.02e-14 phase=0.0e+00
+  INFO  (h) memory                   gal_checks peak RSS 0.17 GB, cgroup 2.19 GB of 66.1 GB
+  => NO-GO: 6 pass, 9 fail, 3 skip
+==============================================================================

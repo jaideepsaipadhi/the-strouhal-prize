@@ -1,0 +1,8 @@
+[gal_newton] memory cap 20.0 GB (guard at 90%; cgroup 66.1 GB), threads 32, GAL_PC=(gal_pc.make_pc)
+[gal_newton] prolonging seed 16,10,48,8 -> 32,14,48,8
+[gal_newton] DtN Omega anchor for the final solve: 0.441
+[gal_newton] Krylov workspace 1.31 GB (n=317241, restart 300, defl 60)
+[gal_newton] size=32,14,48,8 n=317241 Re 65 -> 65
+[gal_newton] ABORT (preconditioner): gal_pc.make_pc failed (GalPCMemoryError: [gal_pc] oseen PC 32,14,48,8: bm=1 f64 LU nnz=4.04e+08 (1202/unknown) woodbury ranks [98, 97].. build 9111s
+[Re=65 it   0] |R|=4.983e+00 k0=1.6e+00 k1=3.1e+00 k2=2.9e+00 k3-5=8.2e+00 k6-8=2.4e+00 ph=6e-19 Om=0.4414354323 St=0.14051326 Cd=1.390854 pc=OseenPC:0 dt=0.0s rss=15.19G mem=18.19G
+[gal_newton] TERMINATED by SIGTERM; last accepted iterate is in /workspace/radtest_32_14_48_8.npz; rerun the same command to resume
