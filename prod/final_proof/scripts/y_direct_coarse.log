@@ -1,0 +1,11 @@
+R_D=100 n=77 Nth=96 N=7296 Om=0.44144 core r<=34.7 S1=[37.0,50.0] (data dofs 11328/14688)
+k=  0         : y_b = ||P E_c->e|| =      8.617   ||C_k||(core data) =     350.1   [1s]
+k=  1         : y_b = ||P E_c->e|| =      7.439   ||C_k||(core data) =      1780   [1s]
+k=  1 bordered: y_b = ||P E_c->e|| =      13.47   ||C_k||(core data) =     315.8   [2s]
+k=  2         : y_b = ||P E_c->e|| =     0.8362   ||C_k||(core data) =     32.02   [1s]
+k=  4         : y_b = ||P E_c->e|| =      0.698   ||C_k||(core data) =     8.019   [1s]
+k=  8         : y_b = ||P E_c->e|| =     0.6847   ||C_k||(core data) =     2.324   [1s]
+k= 16         : y_b = ||P E_c->e|| =     0.6813   ||C_k||(core data) =      0.68   [1s]
+k= 32         : y_b = ||P E_c->e|| =     0.6799   ||C_k||(core data) =    0.1824   [1s]
+k= 56         : y_b = ||P E_c->e|| =     0.6792   ||C_k||(core data) =   0.06977   [1s]
+k=120         : y_b = ||P E_c->e|| =     0.6787   ||C_k||(core data) =   0.02404   [1s]

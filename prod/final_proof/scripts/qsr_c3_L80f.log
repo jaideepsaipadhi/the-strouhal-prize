@@ -1,0 +1,10 @@
+# L80f Lt=4 Lw=2 Mq=2: nc/m=506 nV/m=112 nW/m=56 | build 24s
+#    k | T*_L: gam_tt/nu nu*g_T sin2 ||E||_a ||C||_a | T_B nu*g_T | X=86*ratio | C3: gam_W/nu nu*g_W eps_W/nu  g_Vg_We^2  two-level nu*g_T  direct nu*g_T(V+W)
+/root/cyl/prod/final_proof/scripts/qsr_c3.py:49: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1986541890395816e-18.
+  Gp = Ga[np.ix_(iV, iV)] - Ga[np.ix_(iV, ic)] @ sl.solve(Ga[np.ix_(ic, ic)], Ga[np.ix_(ic, iV)])
+    25 |   0.6374  1.1689 0.2710   1.921      1.64 |  1.0011 |  100.41 | direct nu*g_T(V+W)   1.2213  [54s]
+         W=S: gam_W/nu   0.9921 nu*g_W   1.0000 ||L_VW||/nu    1.9061 ||L_WV||/nu    1.0986  q=gV gW e1 e2      2.45  two-level nu*g_T      inf
+   100 |   0.7365  1.0000 0.2143   2.160      1.91 |  1.0008 |   85.93 | direct nu*g_T(V+W)   1.0607  [85s]
+         W=S: gam_W/nu   0.9098 nu*g_W   1.0000 ||L_VW||/nu    1.9785 ||L_WV||/nu    0.7247  q=gV gW e1 e2      1.43  two-level nu*g_T      inf
+   289 |   0.7459  0.9999 0.1733   2.401      2.18 |  0.9998 |   86.01 | direct nu*g_T(V+W)   1.0000  [117s]
+         W=S: gam_W/nu   0.8494 nu*g_W   0.9997 ||L_VW||/nu    2.0089 ||L_WV||/nu    0.5522  q=gV gW e1 e2      1.11  two-level nu*g_T      inf

@@ -1,0 +1,7 @@
+R3 loss (138 best, rho_R'=0.073, d=0) vs y; core band = k=1 (y from rc_ring_layout k=1 = 134; wide-S1 variants 76, 58)
+  y=  0.736  loss=5.071e-01
+  y=  1.030  loss=4.157e-01
+  y= 12.200  loss=1.966e-02
+  y= 58.000  loss=1.110e-03
+  y= 76.000  loss=6.573e-04
+  y=134.000  loss=2.164e-04

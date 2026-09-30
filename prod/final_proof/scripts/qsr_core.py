@@ -28,6 +28,9 @@ nu = 2/65; GAMMA_T = 1/73.1
 
 def layout(name):
     """(elems, p list) of the core layout."""
+    if name == 'L80f':                      # 97's recommended layout (28 elements, zone-target p)
+        from tailsplit_layout_defs import lay as _lay
+        E, p, _M = _lay('L80f'); return list(zip(E[:-1], E[1:])), [int(q) for q in p]
     if name.startswith('doc80'):
         b = RadialBasis.from_layout(name, delta=None)
     else:                                   # 'E,p' uniform_geometric

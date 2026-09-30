@@ -1,0 +1,5 @@
+NT 1024 r0 0.003 NA 720
+F = sup|u.n| on r=1 per G      : 1.3827 (at theta 6.277)
+sup |Hilb f| on r=1 per G      : 1.3378 (at theta 0.000)
+A = sup(|f|+|Hf|)               : 2.7205
+sup |u_wp| on r=1 (exact op) per G: 1.3922

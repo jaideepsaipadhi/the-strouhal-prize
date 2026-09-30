@@ -1,7 +1,7 @@
 # asm-wres-d3-restate (asm_wd3_) — D3_EXTERIOR and GALDI_B restated with the smoothed capped weight
 Pure math. Only asm_wd3_consts.py was run: 1-D sup evaluations, under 1 s. No MORNING_RUNS entry.
 Weight (ASM_WNORM): Ŵ² = (1+r)(1+s(t)), with s(t) = h·tanh(t/h), t = r − x₁ ≥ 0, h = 1. ℓ := log Ŵ. The domain is r ≥ 1.
-Norms (ASM_YNORM/ASM_WNORM table). X̂: Ŵ|∇ψ|, Ŵ²|∇ω|, |k|Ŵ³|ω_k| (k≠0), Ŵ|ω₀|. Ŷ: Ŵ³ on ω-rows (k≠0), Ŵ² on the k=0 flux row, Ŵ on ψ/velocity rows, and DtN rows at Ŵ(R,θ)^q.
+Norms (ASM_YNORM/ASM_WNORM table). X̂: Ŵ|∇ψ|, Ŵ²|∇ω|, |k|Ŵ³|ω_k| (k≠0), Ŵ|ω₀|. [v51, final_proof 205 §4 / 213 §3: k = 0 rows now UNCAPPED W: e = sup W|ω₀|, a₀^W = sup_{r≤R₀} W|∇ψ₀| (C_u^W ≈ 61 IND at R₀ = 200); k ≠ 0 keep Ŵ. Conversion lemma for traces delivered capped: sup W/Ŵ = sup √((1+t)/(1+tanh t)) ≤ 6.47 on the line x = R₀, |y| ≤ R₀ (t ≤ R₀(√2−1)), ≤ 14.16 on the ring r = R₀ (t ≤ 2R₀); asm_wd3_consts.py.] Ŷ: Ŵ³ on ω-rows (k≠0), Ŵ² on the k=0 flux row, Ŵ on ψ/velocity rows, and DtN rows at Ŵ(R,θ)^q.
 
 ## 1. Weight calculus. PROVED, constants hand-checked; the sups come from asm_wd3_consts.py
 (W1) Ŵ ≤ W, because s(t) ≤ min(t,h) ≤ t. So ‖·‖_{X̂} ≤ ‖·‖_{X_W} and ‖·‖_{Ŷ} ≤ ‖·‖_{Y_W}, with the same powers.

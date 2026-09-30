@@ -14,11 +14,11 @@ Labels:
 
 | slot | choice | status of the choice |
 |---|---|---|
-| Ω | Ω̄ = 0.4414354323 (pol_k16 HB root) is kept only as the **label**. Every bound is posed on **Ω ∈ I_Ω = [0.436, 0.442]**, with the worst case taken per quantity (§2). | DECISION. Evidence points to the truth sitting at the **low end** (§2.1) |
+| Ω | Ω̄ = 0.4414354323 (pol_k16 HB root) is kept only as the **label**. Working interval **I_Ω = [0.4355, 0.4375]** (v29, recentred on the M = 160 root 0.4365432). Wide fallback **I_Ω^wide = [0.4355, 0.442]** stays in force until an M ≥ 350 exact-DtN root exists. Worst case per quantity (§2). | DECISION (v29, referee 154). Truth is at the low end (§2.1); Ω_lo = 0.4355 |
 | edge | Core D₂ = {1 ≤ r ≤ R₂ = 100} with the **exact Oseen-e₁ DtN** (gal_bc rows A + B, `dtn='exact'`, Jacobi–Anger). Dirichlet at R_e = 1000 (k ≤ 1) is the fallback only (135). | DECISION. But **INCOMPATIBLE** with every current orbit and every C number (I4) |
 | core border | Lemma B (70) kernel-filling border for (Ω column, phase row), plus the amplitude direction handled by the 137-F rank-one split (column Ea, row ℓ₂ᵀ). | DECISION. The context's claim "removes the amplitude conditioning" is **INCOMPATIBLE** with 137-F(i) (I6) |
 | k = 0 exterior | X₀ = span{E_d, E_ℓ} ⊕ (L² ∩ Ḣ¹)_σ, data Y₀ = ℝ² ⊕ ∇·(L¹ ∩ L²) (130). An explicit quadratic-profile span is added (I7). | DECISION (context), sharpened. The **Oseen-e₁ reference fails** (‖K_rr‖ ≈ 2) at every R₁ this layout allows (I2) |
-| k ≥ 1 exterior | Hilbert: X_k = H¹_{β,σ}(ℝ²), Y_k = flux-L² ⊕ L² (133 unweighted). **Not** 12/83's weighted sup. | **FORCED** by the k = 0 choice (I1) |
+| k ≥ 1 exterior | Hilbert: X_k = H¹_{β,σ}(ℝ²), Y_k = flux-L² ⊕ L² (133 unweighted). **Not** 12/83's weighted sup. | DECISION (I1, v29: hybrid unrefuted) |
 | core norms | Energy pair X_c = ‖∇u‖ (= ζ-L², no-slip), **Y_c = H⁻¹(D₂)** (Riesz of the rows in the Stokes a-norm), k = 0 weighted r^{∓a}, with a re-tuned. | **FORCED change** from 140's (ζ-L², L²), because of the continuum Lip (I5) |
 | tails | Spatial: T*_L (139) in the same a-norm. Time: 83 SPLIT, with per-k H¹_β and weight (1+\|k\|). | DECISION; consistent with the above |
 | layout | R₁ = ρ₀ = 20, χ_w on [28.9, 34.7], S₁ = [37, 50], R₂ = 100 (126/138). | DECISION. Every exterior number to date was made at R₁ = 100 (I3) |
@@ -37,11 +37,11 @@ It is *consistent*, but it is **not closable with the current references**. Thre
 ### 1.1 Geometry and parametrix (105/112/117, unchanged in form)
 
 **Operator.**
-- A₃ = A(I − E + E²), with A = χ₁Cχ̃₁ + χ₂X̂χ̃₂ (Thm 105-NK, 116-1, 127 §1.1).
+- A₃ = A(I − E + E²), with A = χ₁CΠ₁ + χ₂X̂Π₂, Π_i y = ∇^⊥(χ̃_iψ_y), ψ_y|_{r=1}=0 (**v30 stream partition, 105 amendment / 182**; replaces χ̃_i) (Thm 105-NK, 116-1, 127 §1.1).
 - X̂ = L_w⁻¹ is the whole-plane inverse of L_w = L_ext + χ_wB_w (Lemma 112-W).
 - C is the bordered core inverse on D₂.
 
-**Radii (126/138).**
+**Radii (126/138).** v29 reconciliation: R₁ = ρ₀ = 20 is the parametrix radius (χ₂ starts there). The exterior reference coefficients switch on through χ_w on [28.9, 34.7], so the **effective exterior radius is R₁^eff ≈ 32**. Exterior numbers quoted "at R₁ = 30" (130: 2.13; 170: Q_ij, K_E) are R₁^eff-type values: roughly right, not bounds for the χ_w profile.
 - R₁ = ρ₀ = 20;
 - χ_w: 0 at ρ_a = 28.9 → 1 at ρ_b = 34.7;
 - S₂ = [ρ₀, ρ₀′], inside [20, 28.9];
@@ -58,7 +58,7 @@ It is *consistent*, but it is **not closable with the current references**. Thre
 
 Ω enters as an unknown of the NK ball. For certification, every Ω-dependent constant is evaluated on I_Ω (arb ball) or at its worst endpoint (§2).
 
-The DtN Ω-anchor grid (1e-3) crosses about 6 anchors on I_Ω. The certified run freezes one anchor at the production Ω* (`meta.dtn_anchor`), and the defect evaluation must reuse it (API v26).
+The DtN Ω-anchor grid (1e-3) crosses 2 anchors on I_Ω (0.436, 0.437), 7 on I_Ω^wide (v29). The certified run freezes one anchor at the production Ω* (`meta.dtn_anchor`), and the defect evaluation must reuse it (API v26).
 
 ### 1.3 Edge
 
@@ -94,11 +94,12 @@ Unknowns are (c, Ω), and the phase condition is the extra row.
 
 **Data.** Y₀ = ℝ² ⊕ {∇·G : G ∈ L¹ ∩ L²}.
 
-**Quadratic profiles (I7).** Add the explicit data directions ∇·(E_i⊗E_j), with i, j ∈ {d, ℓ}. These are 3 profiles Q_ij := S∇·(E_i⊗E_j) in X₀'s explicit part.
-- Their responses are degree −2 (130 §6) and not in L¹-data class, so without this the Z₂ row a²E⊗E has no home.
-- The cross term a·∇·(E⊗ũ + ũ⊗E) is not in L¹ either (E ∉ L²). It needs a K-type bound with coefficient E in place of w̄: the same Stein–Weiss argument as 130 §3, with a computable constant.
+**Quadratic terms (I7, v29 — superseded by 170 §B).** No profile span. Q_ij := S_A P∇·(χE_i⊗E_j) ∈ H_σ by Lemma R⁺ (IND norms 1.26 / 0.51 / 0.007, ; in u⊗u the a_d a_ℓ coefficient is 1.06 = 2·0.51 + 0.043 ring, 170 §B). Cross term a∇·(E⊗ũ): K_rr class, conditional on the Stein–Weiss input as for K_rr.
+> *v28 record (superseded, not spec):*
+> ~~- Their responses are degree −2 (130 §6) and not in L¹-data class, so without this the Z₂ row a²E⊗E has no home.~~
+> ~~- The cross term a·∇·(E⊗ũ + ũ⊗E) is not in L¹ either (E ∉ L²). It needs a K-type bound with coefficient E in place of w̄: the same Stein–Weiss argument as 130 §3, with a computable constant.~~
 
-**Reference (I2).** S_A (Oseen-e₁) gives ‖K_rr‖ = 2.13 / 2.12 / 1.98 at R₁ = 30 / 50 / 100 (130, IND). The layout forces R₁ ≈ 30. **Spec: the k = 0 reference is S_P := (∂₁ + ū₁∂₁ + u₂∂_yū₁ − νΔ + ∇p)⁻¹ on ℝ²**, with the mean flow of the production orbit, i.e. 130 option (ii). Its Oseenlets replace E_d and E_ℓ.
+**Reference (I2).** S_A (Oseen-e₁) gives ‖K_rr‖ = 2.13 / 2.12 / 1.98 at R₁ = 30 / 50 / 100 (130, IND). The layout forces R₁^eff ≈ 30–32. **Spec: the k = 0 reference is S_P := (∂₁ + ū₁∂₁ + u₂∂_yū₁ − νΔ + ∇p)⁻¹ on ℝ²**, with the mean flow of the production orbit, i.e. 130 option (ii). Its Oseenlets replace E_d and E_ℓ.
 - Lemma Z (no border generation) carries over verbatim, because the remainder B is still in divergence form.
 - Lemma R's explicit constants do **not** carry over. A whole-plane L² bound for S_P is OPEN; it is the single hardest new item.
 - Option (iii) (anisotropic weight) is kept as the alternative. It breaks Lemma R's Plancherel constants, so it is not preferred.
@@ -175,23 +176,23 @@ This is a monotone decrease with M. The exact DtN, which is required for M ≥ 3
 | bordered quantities (135 κ₁ = 2.6, 137 λ₂) | through the orbit, not through Ω directly | unknown; recompute on the production orbit | — |
 | F / Cd-linear quantities (130 K_rr ∝ F; 105/131 A = F/√(4πν); 132 wake plug-ins) | ∝ deficit | S2 Cd is 1.9 % below pol_k16 ⇒ K_rr ≈ 1.94 vs 1.98 (if F scales with Cd; F_far = 1.466 includes Reynolds stress, so not guaranteed) | pol_k16 (higher F) |
 | 132 coupling rows | ∝ \|w₁\|(x ≳ 100) | S2 street amplitude not yet extracted | unknown |
-| exact DtN X(k, Ω) | anchor-gridded | about 6 anchors on I_Ω; off-anchor error ~3e-8 per 0.04 | freeze at Ω* |
+| exact DtN X(k, Ω) | anchor-gridded | 2 anchors on I_Ω, 7 on I_Ω^wide; off-anchor error ~3e-8 per 0.04 | freeze at Ω* |
 | 134 ρ_R^wake(k = 1) | ~ e^{−R/ℓ₁} | ℓ₁ +2.5 % at Ω_lo ⇒ a slight increase, still ≤ 1e-3 | Ω_lo |
 
-**Rule.** Every certificate that uses a gap in kΩ uses Ω_lo = 0.436. Every certificate near a resonance uses the arb interval. No published *verdict* flips on I_Ω. The one exception is unknown: bordered k = 1 quantities, which have no numbers yet.
+**Rule.** Every certificate that uses a gap in kΩ uses Ω_lo = 0.4355 (v29; the 0.436 column below differs by 0.1 %, and no verdict flips). The anchor count on I_Ω (grid 1e-3) is 2 (0.436, 0.437); it is 7 on I_Ω^wide. Every certificate near a resonance uses the arb interval. No published *verdict* flips on I_Ω. The one exception is unknown: bordered k = 1 quantities, which have no numbers yet.
 
 ## 3. Genuine incompatibilities (these force choices or retract claims)
 
 | # | conflict | consequence |
 |---|---|---|
-| **I1** | X₀ (Hilbert k = 0) vs 12/83 W-sup harmonics. 130 §6: W-sup ⊄ X₀ and X₀ ⊄ W-sup. W-sup Reynolds stress \|G\| ~ W⁻² is not L¹ (∫W⁻² diverges along the wake). | **FORCED:** the whole exterior, hence the whole NK frame, goes Hilbert (§1.5–1.8). Every W-sup exterior row (12 Thm N, 83 Z₀ Perron 0.916, K_E = 290 constants, 99, 102 L_c = 454, 122 k₁, 132 rows, 142 staircase) is void as a proof ingredient (§5). 133's "bridge REFUTED" is reversed (referee "130–133"). |
+| **I1** | X₀ (Hilbert k = 0) vs 12/83 W-sup harmonics. 130 §6: W-sup ⊄ X₀ and X₀ ⊄ W-sup. v29 correction: the k ≠ 0 Reynolds stresses decay exponentially downstream (130 §6), so the Reynolds-stress argument does NOT refute a hybrid. The real obstruction is the reverse coupling ũ⊗v_k and aE⊗v_k into W-sup data (ũ has no W-decay), which is unchecked. | **DECISION (downgraded from FORCED, v29): hybrid unrefuted, all-Hilbert chosen.** Under all-Hilbert, the whole exterior, hence the whole NK frame, goes Hilbert (§1.5–1.8). Every W-sup exterior row (12 Thm N, 83 Z₀ Perron 0.916, K_E = 290 constants, 99, 102 L_c = 454, 122 k₁, 132 rows, 142 staircase) is void as a proof ingredient under the all-Hilbert DECISION (i.e. only if the hybrid is abandoned) (§5). 133's "bridge REFUTED" is reversed (referee "130–133"). |
 | **I2** | k = 0 reference S_A with R₂ = 100. ‖K_rr‖ < 1 needs R₁ ≳ 2–3·10³ (130, extrapolated), but the parametrix needs R₁ < ρ_c < R₂ = 100. | Option (i) of 130 is **impossible** in this layout. Raising R₂ to ≳ 5·10³ would be needed (cost ≫ 135's 24 core-harmonics at 3000). **FORCED:** production-term reference S_P (130 (ii)), OPEN. The k = 0 exterior has no candidate contraction today. |
 | **I3** | Exterior evidence (113, 124, 130, 132, 133) is at R₁ = R_w = 100. Under R₂ = 100 the coefficient region starts at ρ_a ≈ 29. | Every exterior number must be redone at R₁ ≈ 30. Known direction: **worse**. 130: 2.13 at R₁ = 30. 132: \|w₁\| ×2.1 at R₁ = 50, high-k majorant k ≳ 350. 113: k = 1 needs m = 6. 131: k_* = 6 at ρ₀ = 20. |
-| **I4** | The "exact DtN" edge requires M ≥ 350 (gal_bc `DTN_EXACT_MIN`; the exact X is rank-starved below). pol_k16 (M = 48) and S2 (M = 160) use **symbol** row B (3.9e-4 relative at k = 0). 134/138 used private model edges (FD HYBRID; Laplace DtN at R_out = 70). 140 used Dirichlet. | No x̄ and no ‖C‖ exists with the chosen edge. **FORCED:** the production orbit at M ≥ 350 (doc80 M = 603 is exact mode) — consistent with 140/141's M ≈ 300 angular requirement, so no extra cost in M, but it inherits the unsolved Newton-pc problem (148). |
+| **I4** | The "exact DtN" edge requires M ≥ 350 (gal_bc `DTN_EXACT_MIN`; the exact X is rank-starved below). pol_k16 (M = 48) and S2 (M = 160) use **symbol** row B (3.9e-4 relative at k = 0). 134/138 used private model edges (FD HYBRID; Laplace DtN at R_out = 70). 140 used Dirichlet. | No x̄ and no ‖C‖ exists with the chosen edge. v29: 161's defect-driven M = 257–299 is superseded by M ≥ 350 wherever the exact DtN is used, so the binding size is max(350, defect M). **FORCED:** the production orbit at M ≥ 350 (doc80 M = 603 is exact mode) — consistent with 140/141's M ≈ 300 angular requirement, so no extra cost in M, but it inherits the unsolved Newton-pc problem (148). |
 | **I5** | 140's core pair (ζ-L², L²) has an infinite continuum Lip (140 R3); the exterior uses flux data. | **FORCED:** Y_c = H⁻¹ (§1.7), or X_c = H^{1+} (which raises ‖C‖ more). All 140 ‖C_k‖ and targets are RECOMPUTE. |
 | **I6** | Context: "2-D border (phase + amplitude)", and 137 §4(3) "removes the 1/\|λ₂\| exactly". But 137-F(i) gives ‖M⁻¹‖ ≥ ‖a_φ‖/(\|λ₂\|‖Ea‖) for **any** exact inverse. | A border without an extra equation cannot remove it. **Retract "removes"**: the 2-D border is a certification/deflation device (the 1/λ₂ piece is carried exactly and M′ is well conditioned). The budget must book ‖C‖ ⊇ 75·κ̂₂ (range 60–130). Escape: 137 row 6. If λ₂ ∝ 1/R (a far-wake transport mode), then it is a discretised piece of continuous spectrum. On the continuum with the DtN edge it may not exist in C at all (the edge exports the transport), which is testable: λ₂ on the M ≥ 350 exact-DtN orbit vs the symbol one. |
-| **I7** | k = 0 Z₂ rows: a²∇·(E⊗E) and a∇·(E⊗ũ) are not in Y₀ (not L¹; 130 §6, Lemma R caveat). | **FORCED addition:** the 3 quadratic profiles Q_ij in X₀'s explicit part, plus a Stein–Weiss-type constant for the E-coefficient bilinear map (§1.5). |
-| **I8** | 108 Thm 1-D₂ (K_E on the core) and 127-P's edge term are Dirichlet-edge statements. | For the DtN edge, 138-P replaces 127-P (done). **108 Thm 1 must be re-proved** with the DtN boundary form. It needs the sign of Re⟨DtN u, u⟩ (outgoing Oseen: expected dissipative at k = 0, unproved), or K_E must be measured directly. |
+| **I7** | k = 0 Z₂ rows: a²∇·(E⊗E) and a∇·(E⊗ũ) are not in Y₀ (not L¹; 130 §6, Lemma R caveat). | **v29 (170 §B): the profile span is WITHDRAWN.** Lemma R⁺ plus Bernoulli removal give Q_ij ∈ H_σ (relative to S_A). The cross term a∇·(E⊗ũ) is in the K_rr class (conditional on the Stein–Weiss input, as for K_rr) (‖K_{E_d}‖ ≈ 1.74 and ‖K_{E_ℓ}‖ ≈ 0.12 at R₁ ≈ 30, IND). Under S_P: OPEN. |
+| **I8** | 108 Thm 1-D₂ (K_E on the core) and 127-P's edge term are Dirichlet-edge statements. | For the DtN edge, 138-P replaces 127-P (done). **v29: DONE in 170 §A.** Thm 1 holds for all \|k\| ≥ K_E with the velocity traction DtN (E′) and unchanged constants; the edge mismatch Ū ≠ e₁ costs +0.67 (plug-in; w_R → #15). Open: (E′) rows in the pipeline; c_A for the DtN BC. |
 | **I9** | 131 (T3) was posed in Z₀ (sup-type); 138/127 R3 used P₀ rows from (20, 10⁴) (138 S4). | Compatible after restatement. X₀ ⊂ D-class (§1.5) and Z_k = H¹₀ for k ≠ 0 already match. P₀ must be re-measured at (20, 50, 100). |
 | **I10** | 126's DtN budget used κ₁ ≤ 18 and required ε₁ ≤ 1e-3; 135 gives bordered κ₁ = 2.6, but per-harmonic (blind to λ₂; referee 135(a)). | With 135/134 inputs (IND arithmetic): Π₀ = 3.7·1.07·(8e-3 + 2e-3 + ε₀) ≤ 0.1 ⇒ **ε₀ ≤ 1.5e-2**; Π₁ = 1.2·2.6·(7e-3 + 4e-4 + ε₁) ≤ 0.1 ⇒ **ε₁ ≤ 2.5e-2**. If the harmonic-coupled κ₁ carries 75κ̂₂, then Π₁ > 1 already at ε = 0. **So I6 decides k = 1.** |
 
@@ -243,7 +244,7 @@ Directions: ↑ / ↓ = expected change of the number; "?" = unknown. Scripts ar
 |---|---|---|
 | 130 ‖K_rr‖ at R₁ ≈ 30 with the **S_P** reference | `k0b_ops.py` / `k0b_run.py` + NEW S_P symbol (non-constant, needs a solver, not FFT) | ↓ from 2.13 is the hope; OPEN |
 | 130 ‖K E_d‖, ‖K E_ℓ‖ (E_ℓ unconverged) and NEW K with the E-coefficient | `k0b_run.py` (fix the E_ℓ O(x⁻¹) wake part) | ‖K E_ℓ‖ ↑ (still rising) |
-| NEW Q_ij profiles + K Q_ij | `k0b_vec.py`-type | — |
+| Q_ij norms (DONE, IND: 170 k0q_lemma.py) and ‖K_{E}‖ (DONE, IND: k0q_cross.py); certify both | `k0q_*.py` | 1.26 / 0.51 / 0.007; 1.74 / 0.12 |
 | NEW Lemma R′ (Ḣ¹ part) and "X₀ ⊂ D-class" | proof (one line each) | — |
 | 113 ‖K^m‖ in H¹_β, whole exterior, R₁ ≈ 30, with w_{±1} coupling, k = 1..16 | `wknp_ops.py` + ek1 coupling fields (NEW L² port) | k = 1 ↑ (R₁ 100 → 30, coupling added); k ≥ 4 ? |
 | 132 all rows (sup) | void; replaced by the line above | — |
@@ -273,8 +274,8 @@ Directions: ↑ / ↓ = expected change of the number; "?" = unknown. Scripts ar
 | One Ω convention (interval, worst-endpoint rule) | **CLOSED (DECISION)**; truth likely at Ω_lo | §2 |
 | Ω sensitivity of published verdicts | **CLOSED (IND arithmetic)**: no verdict flips; gap quantities worst at Ω_lo | §2.2 |
 | One edge | **CLOSED (DECISION: exact DtN at 100)**; **INCOMPATIBLE** with every existing x̄ and C (M < 350 or Dirichlet) | §1.3, I4 |
-| One k = 0 space | **CLOSED (DECISION: X₀ + Ḣ¹ + quadratic profiles)**; new lemmas R′, D-class, Q_ij OPEN (easy) | §1.5, I7 |
-| k ≥ 1 exterior norm | **FORCED: Hilbert H¹_β / flux-L²** | I1 |
+| One k = 0 space | **CLOSED (DECISION: X₀ + Ḣ¹; no profile span, v29)**; Lemma R⁺ and Q_ij ∈ H_σ PROVED (170); cross term conditional (Stein–Weiss); lemmas R′ and D-class OPEN (easy) | §1.5, I7 |
+| k ≥ 1 exterior norm | **DECISION (v29): Hilbert H¹_β / flux-L²** | I1 |
 | Core norm pair | **FORCED: H¹ / H⁻¹** (k = 0 weighted, a re-tuned) | I5 |
 | Border | **CLOSED (DECISION)**; the "removes 1/\|λ₂\|" claim **RETRACTED** | I6 |
 | k = 0 exterior contraction | **OPEN, no candidate**: S_A fails ×2; the only in-layout route is S_P | I2 |
@@ -283,10 +284,13 @@ Directions: ↑ / ↓ = expected change of the number; "?" = unknown. Scripts ar
 
 ## 7. Self-referee
 
-1. **Is forcing the whole frame to Hilbert overreach?** The alternative is to keep W-sup for k ≥ 1 with k = 0 in X₀. The referee has already recorded "X₀ ↔ W-sup negative both ways" (130 §6, referee 133). A hybrid would need the W-sup Reynolds stress to land in L¹, and it does not (∫W⁻² = ∞ along the wake). So the only way out would be to drop X₀, which the context forbids. The forcing is sound. What is *not* shown is that H¹_β (unweighted) is enough for EXT-XBAR: x̄'s k ≠ 0 exterior harmonics must be in L² (they decay like e^{−κ_kx}, but κ₁ = 0.0059 makes the norm large, 133 row 8).
+1. **Hybrid vs all-Hilbert (v29 rewrite).** The hybrid keeps W-sup for k ≥ 1 and X₀ at k = 0. It is NOT refuted by the Reynolds stress, since the k ≠ 0 stresses decay exponentially (130 §6). It needs the reverse coupling ũ⊗v_k and aE⊗v_k to land in W-sup data. ũ ∈ H_σ has no W-decay, so a weight must be exhibited, and that is unchecked. Until then all-Hilbert is a DECISION, not forced.
 2. **I2's "impossible".** It assumes the parametrix needs R₁ < ρ_c < R₂. That is 105's support structure (χ₂ supported in r ≥ ρ₀, the overlap inside D₂). A layout with the exterior starting beyond R₂ has no overlap, and the gluing is undefined. The 2–3·10³ figure is itself an extrapolation from a Gaussian wake (130 SR5), but it would have to be wrong by ×30 to fit.
 3. **I6 relies on 137-F(i), which is finite-dimensional.** If λ₂ is a discretised continuum-spectrum mode (137 row 6), the finite-dimensional lower bound still applies to every Galerkin C that contains it. So the question is empirical (does C contain it?), and §5.4 tests it. I did not assume the answer.
 4. **The Y_c = H⁻¹ switch** raises ‖C‖ by an amount I cannot estimate without the run. The Poincaré-type factor quoted is an upper-type heuristic (k = 0, R₂ = 100). I mark the net direction of the target "?", not "↓".
 5. **The I10 arithmetic** multiplies IND numbers (κ from a coarse per-harmonic model, ρ_R^rowA from a Dirichlet proxy, G₀ unconverged). It is a re-combination, not evidence.
 6. **The Ω "truth at low end"** is inferred from three DNS sizes, one of them not saturated. Only the S2 Newton root and the production root settle it. The interval rule protects against either outcome.
 7. **Not checked.** 70 Lemma B with G = [u, Ea] requires e_φᵀC = 0 and Ce = 0 for the new column (70 R3). This holds for the phase/Ω pair. For the Ea column it must be checked on the production operator.
+
+
+## v35 amendment — I1 DECIDED (doc 187): hybrid k = 0 norm. k = 0 data norm ‖r ψ_f‖ (weighted H⁻¹) on r ≤ R₀ = 200, group-A similarity-weighted norm and far-wake OU inverse beyond R₀. k ≠ 0 unchanged. Lemmas H1–H6 (187 §3) open.

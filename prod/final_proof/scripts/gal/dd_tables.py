@@ -6,7 +6,7 @@ Every quantity the dd residual (defect_dd.py) consumes that is not the unknown (
 HERE in arb (python-flint, `prec` bits, default 200) and then rounded to double-double:
 
     to_dd(v):  hi = RN(mid v),  lo = RN(mid(v - hi))  ;  stored bound  |hi + lo - v| <= err  (arb upper,
-               includes the arb radius).   Entries with |v| < FLUSH = 2^-500 are flushed to 0 and their
+               includes the arb radius).   Entries with |v| < FLUSH = 2^-448 (v29) are flushed to 0 and their
                |v| is booked separately as an ABSOLUTE error (err_abs) -- this keeps every dd product in the
                normal range (defect_dd asserts it at run time), see 92 §6.4.
 
@@ -49,7 +49,7 @@ from flint import arb, acb                      # noqa: E402
 
 VERSION = "v22-1"
 U2 = 2.0 ** -106
-FLUSH = 2.0 ** -500
+FLUSH = 2.0 ** -448          # v29: was 2^-500; products of two unflushed components must stay >= 2^-900 (defect_dd._chk); S2 (M=160) hit 2^-994
 CACHE_DIR = os.environ.get("GAL_DD_CACHE", os.path.join(HERE, "_ddcache"))
 I = acb(0, 1)
 

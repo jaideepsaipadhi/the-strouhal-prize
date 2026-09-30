@@ -1691,3 +1691,190 @@ Verdict: ACCEPT script with SIDE_GB=8 pinned as default; fix runbook.
 Read local cert/int_inv_arb.py run_OS. (1) rlo>=L (rlo>0, so no small-disc piece): rg=[rlo], `while rg[-1]<top` false, zip empty, area exactly 0; nothing else added. Inf chunk rlo=8>L adds only the tail from L (independent of rlo). OK. (2) [1,3] clipped to [1,L]; [0,1] covers to 1; [3,5.5],[5.5,8] zero; tail from L once. No gap/double count. (3) small-disc piece only if rlo==0, once. (4) no other term. Zero chunks print fup(0)=5e-324 < 1e-300 threshold: passes. NIT: log prints L to 2 decimals, so Lf is rounded; only a chunk starting inside [L_true, L_print) could skip the zero-check (harmless, area still 0). Conversely rlo slightly < true L is just clipped. Merge change ACCEPTED.
 POD: confirm with grep -n "top = min(rhi, L)\|while rg\[-1\] < top\|if rlo == 0\|if rhi == float('inf')" cert/int_inv_arb.py and md5sum vs local; run_OS line numbers differing is fine only if these four hold.
 ZA: wrapper is rigorous for any ZA (certified region test, DLMF 10.40.10 remainder, valid at |ph z|<=pi/2); larger ZA only shrinks the remainder, arb enclosures are rigorous whenever finite, and Kball asserts |v|<1e3. So ZA=50 chunk is legitimate (arb dead zone reported ~60+). NaN source NOT identified from code: BK/fup assert finiteness (would raise, not print NaN), so NaN likely came via float(up(rad)) in orig Kball/Kbox on a ball straddling ZA=20 (Hankel at center, arb real BK(1,xmin) at xmin<20) or arb acb bessel_k at 20<|z|<60 phase 0.47. Rerun ZA=20 with traceback to pin; not needed for acceptance.
+
+## 2026-09-29 — DNS saturation criterion (item 36)
+Verdict: ACCEPT with caveats. saturated(): nper+2 crossings -> nper+1 periods -> nper diffs, no off-by-one; units consistent (time); crossings() O(window) every 50 its, negligible. pytest tests/test_dns.py 18 passed; bash -n OK. Amp tol 1e-4 is a modest seed change (Newton converged from residual 0.19 before); risk low but verify S1/S2 Newton on first real run. sat_T_tol=1e-6 (~1.4e-5 abs on T=14.39) is marginal: linear-interp error is smooth so cancels in period differences, but any residual drift or lift noise near 1e-6 could stall it until t_end. Recommend SAT_T_TOL=1e-5 default fallback; T_ok is required only when >0, so SAT_T_TOL=0 disables. Note: amp_ok uses the first flag only after last[-1]>=1e-3.
+  - Amendment applied: SAT_T_TOL default 1e-5. CLOSED.
+
+## 2026-09-29 — 154/161
+
+Hostile referee, reading-focused (about 15 min). Reran `bud_budget.py` and `bud_levers.py`: every number in 161 §0 reproduces (Y_core 2.06e-14, M 299/276/270, lever gains ×58.6/148/32.9/1339/10). I also hand-checked the 154 §3 I10 arithmetic (ε₀ ≤ 1.53e-2, ε₁ ≤ 2.46e-2) and the Ω ratios in §2.2 (1.0124, 1.025).
+
+**154 — AMEND.**
+- **I1 ("forces all-Hilbert").** The conclusion is probably right, but the stated reason is incomplete and contradicts 130.
+  - 130 §6 says k ≠ 0 Reynolds stresses "decay exponentially downstream, so fine". 154 says W⁻² is not L¹. Both cannot stand. The hybrid (k = 0 in X₀, k ≥ 1 in W-sup) is not refuted by the Reynolds-stress argument alone.
+  - The real obstruction is the reverse coupling. ũ ∈ L² ∩ L^∞ has no W-decay (130 §6, first bullet). So the data ũ⊗v_k and aE⊗v_k land in W-sup data only if a weight is available, and none is shown. 154 never checks this. It must do so, or downgrade "FORCED" to "DECISION, hybrid unrefuted". Coupling bounded across norms is not excluded, only unchecked.
+  - The list of "void" constants (83, 102, 122, 132, 142) is void only if the hybrid fails.
+- **r ≈ 29.** Consistent with 138 (ρ_a = 28.9, ρ_b = 34.7) and with 130's R₁ = 30 (2.13). But 154 §1.1 also writes R₁ = ρ₀ = 20, and the two values need reconciling. The exterior coefficients are active only from 28.9, while the parametrix χ₂ starts at 20. The smooth χ_w gives an effective R₁ of about 32, so the 2.13 value is roughly right. State it.
+- **2-D border.** CORRECT. 137-F(i) is an exact identity M(a_φ, 0) = (−λ₂Ea, 0). Adding an unknown σ along Ea plus the row ℓ₂ᵀ does bound the inverse, but σ = 0 is not automatic, unlike the phase case. Recovering σ = 0 brings the 1/λ₂ back. Deflation only.
+- **Ω.** The new pod root at M = 160, Ω = 0.4365432 (St 0.138956), sits at the low end. The trend is monotone in M and not converged. Recentre to about [0.4355, 0.4375] (or keep Ω_lo = 0.436) and re-derive the anchor count, which drops to about 2. Keep the wide interval until the M ≥ 350 root exists.
+- **I4 vs 161.** 161 needs M = 257–299, but the exact DtN needs M ≥ 350. The docs must agree.
+- **I8 (108 Thm 1)** must be re-proved for the DtN edge: agreed.
+
+**161 — AMEND.**
+- **Formula.** Correct as a re-derivation. It is 105's condition in AF form, (1−Z)² > 2Z₂Y_A with Z₂ = L‖A‖. Then Σ(G_bY_b)² ≤ T² and G_bY_b = w_bT give 161's Y_b^max, which reproduces 2.06e-14. It does not literally follow from 105's Y₀ = ‖F‖ (Z₂ = L‖A‖²).
+- **Missing factor.** It needs ‖A₃‖ ≤ ‖A‖(1+‖E‖), i.e. Z₂ ×(1+‖E‖)² for A₂, which is unbooked (105 §5.3).
+- **Z = 0.5 is assumed.** Z is not derived from σ₃.
+- **Norm.** ℓ²-across-bands conflicts with 154 §1.8, which keeps the ℓ¹(1+|k|) time norm below K_E. With ℓ¹ the shares are linear, not squared.
+- **Void inputs.** It was run without 154 (X = ζ-L², Y = L², Dirichlet-edge ‖C_k‖, L = S_∞ = 5.56 discrete). Under 154's H⁻¹ core norm, L, ‖C‖ and the 0.0173 conversion are all void. C_core = 1.72e4 is a placeholder.
+- **K = 19–22.** This is below 141's 28 and 154's 25–28. It rests on the low gain of the k > K bands, which is unsupported for the exterior.
+- **Lever.** σ₃(k = 1) is confirmed as a lever only within this model.
+
+## 2026-09-29 — ozaki rescale
+Verdict: CONDITIONAL. test_defect_dd 37/37 pass.
+OK: ldexp scaling exact where it matters (entries that underflow are <2^-1074 < 2^-420 and are flushed, counted in the flush bound); flush bound per component 4n*2^-420*2^(ex_i+ey_j) valid (dropped <= t(1+2^-53), other operand <=1); unscale bound 2^-1073 valid; emin check still guards slice exactness (computed post-flush).
+GAP: the flush error is relative to rowmax_i(X)*rowmax_j(Y), not to T_R = sum|x||y| propagated abs-sum. If maxima sit at different k, T_R << rowmax product, so T_R*1e-110 is NOT a proof-level cover. stats.flush_abs is computed but never added to the bound. Also the 2^-1070 term is not scaled by 2^(ex+ey) propagation through later linear ops.
+FIX: add oz.flush_abs (times downstream linear gain/ chain count) to `up`, or bound flush via rowmax scale. Until then cert is conservative-heuristic, not rigorous.
+
+## 2026-09-29 — ozaki exact split
+**VERDICT: ACCEPT with one AMEND.** tests/test_defect_dd.py: 37/37 passed.
+1. Exact. big/small are complementary masks per component, so X=Xb+Xs, Y=Yb+Ys, and Xb Yb^T + Xs Y^T + Xb Ys^T = X Y^T identically. The pieces partition the product terms, so sum|piece| <= sum|x||y|.
+2. Terminates. Each tiny part has rowmax <= 2^-420 rowmax(parent), and the depth cap (5) raises rather than dropping mass, so it is fail-safe. Both operands can shrink, so the range 2^2098 may need up to ~10 interleaved levels; a spurious raise is possible but never unsound. The docstring "depth <= 4" is inaccurate.
+3. Sound. nterms is a global max plus one increment per recursive add, and the increment lands after the inner rec(), so it is never lost. Piece errors are relative to their own abs values, which sum to <= the total, so coef_u2 is valid (overcounting is conservative).
+4. AMEND. The 2^-1070*nterms term is absolute on the ozaki OUTPUT. contract/pair outputs are multiplied afterwards by m, m^2, nu, ri, W and by the test fields Ar/At (r^|m|-type growth), so the absolute error is amplified. Book 2^-1070*nterms*G, with G an explicit bound on those downstream factors. Numerically G << 2^500, so the effect is negligible, but the current statement is not proven as written. Also note that sub-2^-1022 results are recorded only in unscale_abs, which is not used in the bound; the always-added term does the covering.
+  - Amendments applied: absolute term 2^-570·nterms (G≤2^500); depth cap 12. CLOSED.
+
+## 2026-09-29 — 154 v29 edits (item 40)
+AMEND, 8 fixes, all applied:
+- anchor count is 2 on I_Ω and 7 on the wide interval (lines 61, 178, 181);
+- leftover "FORCED" changed to DECISION (lines 21, 277);
+- I1 "void" clause reworded;
+- open question 1 rewritten around the reverse coupling;
+- Stein–Weiss condition added on the cross term (I7 row, status row);
+- dℓ coefficient 1.06 vs ring 0.043 explained;
+- v28 profile text struck through as a record block;
+- R₁^eff ≈ 30–32 in line 101.
+ACCEPT: Ω recentre, R₁ reconciliation, I4, I8. Backup: 154_ARCH_SPEC.md.bak_v28.
+
+## 2026-09-29 — 171 (c_A under the DtN edge, item 10)
+Maths ACCEPT. AMENDs applied:
+- the m = 1 rate is O(L⁻²);
+- analytic proofs added for m = 1, 2;
+- results scoped to the H-DtN/Ω_e frame;
+- (E′)-D₂ c_A left OPEN;
+- the Oseen-class claim marked as a conjecture;
+- 170's (E′) route suspended for |k| ≥ K_E.
+
+## 2026-09-29 — dd_tables FLUSH 2^-500 → 2^-448 (fixes side stage C RangeError on S2, M=160)
+ACCEPT. The bound stays rigorous: the flush error is booked as abs in T_flush, and caches are keyed on FLUSH.
+The referee's hardening note on conv_fft_dd's `p = fa*fb` is already covered: fa and fb are CD, so CD.__mul__ runs _chk.
+Tests 37/37. Side bundle rebuilt, sha256 prefix 90f0c6d8ad19890b.
+
+## 2026-09-29 — 172 (items 9 + 18)
+- Edge split: ACCEPT.
+- Full-D(A) Dirichlet c_A = 5.693: ACCEPT.
+- Π_S table: ACCEPT.
+- AMENDs, all applied: κ₁ labelled IND; ε₁ recomputed to 1.0e-2 at R_e = 1000; left-inverse wording; item 9 downgraded to DECIDED (the Π_c recheck is open); c_A 5.69 marked as a directive.
+
+## 2026-09-29 — 173 (item 9 recheck)
+- Item 9: CLOSED (IND). The edge split changes a_k by ≤ 1.8 %, so item 11 is not needed.
+- NEW GAP confirmed: y must cover |k| ≥ 120. There, 119-U gives 9.7–48.9, against the 1.03 floor 138 used.
+- AMENDs applied: IND labels; stated conventions; script/log fixed; the ψ-piece caveat.
+
+## 2026-09-29 — 174 (route a, ring decay)
+- Lemma 174-A ACCEPT: A = 2.34 at [37, 50], 1.08 at [37, 90], recomputed independently.
+- AMEND:
+  - Lemma V's advective decay was wrong (phase, not amplitude); corrected to diffusion of the phase along the wake.
+  - Lemma V′ (transport of the potential field) added.
+  - The headline y includes Π_S: y ≈ 3.5, loss ≈ 0.14.
+  - The 1.03 floor is IND only.
+  - Scope limited to Dirichlet-edged harmonics.
+  All applied.
+
+## 2026-09-29 — 175 (Lemmas V, V′; high-k assembly), two rounds
+- Round 1 REJECTed V_k (the ψ_harm gap) and flagged the missing outer q_N.
+- v2 introduced the exact identity λu = ∇Φ + E.
+- Round 2 AMENDed that identity (q_N non-harmonic; moved q_N^out to E), REJECTed the 3‖E‖ model (now a plateau weight to R_F = 90 plus a far term), required Gaffney √2 and nested absorption, and asked for the logged route (c) table.
+- All applied in v3. Outcome: route (a) fails at k ≲ 150. With route (c), k₁ = 200 / 300 / 10³ gives y = 11.4 / 7.5 / 4.5 and R3 loss 0.022 / 0.043 / 0.093 (vs the 0.42 assumed in 138).
+
+## 2026-09-29 — 176 (divergence-form transport)
+- (1) ACCEPT.
+- (2) AMEND: sum over m via Γ-projection; pointwise Hessian; m-tail.
+- (4) REJECT the sharp core/outer split, which is replaced by a smooth cut inside the divergence with the G∇χ term charged.
+- All applied in v2; not re-refereed. Provisional result: y = 4.3 (k₁ = 300), loss 0.097; y = 2.9 (k₁ = 10³), loss 0.164.
+
+## 2026-09-29 — 177 (items 9, 10, 11)
+- A1 REJECTED as proved. A₃ is not banded (E², coupled C_core), and ζ enters first-order (ρ_R·y at k ≥ 120).
+- Items 9 and 11 DOWNGRADED to REDUCED.
+- Item 10 CLOSED after amend (all E uses take 5.693).
+- A5 sharpened: 161's σ₃ plug-ins rest on the floor y = 1.03, so 161's budgets are not upper bounds.
+
+## 2026-09-29 — 178 (low-k y at R₂ = 100)
+- Gap CONFIRMED: 138/161 had no upper bound on y at R₂ = 100; the proxy Schur upper bounds are 40–150 at k ≤ 2.
+- AMENDs applied: history; logs; the ζ majorant wording; options E and F added; VOID changed to UNSUPPORTED.
+- Recommendation: (A) a direct measurement with the real mean-flow core.
+
+## 2026-09-29 — 179 (direct y measurement)
+- Method ACCEPT: the curl identity and adjoint are verified.
+- AMEND: the solenoidal-vs-full norm (ζ words, the X₀ border); L² vs H⁻¹ data biases y low; the grid claims; k = 1 is a lower value only.
+- Items 9 and 11 stay OPEN (the ζ(k ≥ 120) majorant is 0.69 > 0.5 with the proxy x).
+- The new gap is sized at ≥ ×28 on Y_core.
+
+## 2026-09-29 — 180 (items 27, 28)
+- 27a ACCEPT/AMEND.
+- C3 "fails" REJECTED: q < 1 is only sufficient, and k = 289/Lt 8 gives 0.905 (a ×10 loss). Now OPEN.
+- 28: ρ̂(L80f) = 0.879 at ratio 1; the L80f threshold ratio is ≈ 1.14; the measured ratios 1.00–1.18 are unconverged and taken at mismatched k. Now MARGINAL.
+- All amendments applied.
+
+## 2026-09-29 — 181 (ρ̂ on L80f, follow-up)
+- The K-scan is REJECTED: a13b_rho_v3 had frozen K = 290, so only the K = 290 row is valid (ρ̂ ≈ 0.81–0.96, marginal).
+- The tail ratio is not converged in Lt or Mq.
+- Whether 154 keeps the joint T⊕Ê block is OPEN.
+- All amendments applied.
+
+## v30 — doc 182 (items 4–8)
+- Q-quotient implementation + adjoint: ACCEPT (code read). Stream-function partition exact: ACCEPT; normalisation ψ(1)=0 required: AMEND.
+- c_χ ≈ 1.95: REJECT (m=0 worst: 2.40 R_D=100, 3.06 R_D=400, ≈4.3 whole plane). Majorant 9/11 still ≈2e-4 (conditional). y₁ under partition 35–62.
+- Item 5 PARTIAL, item 7 measured IND: ACCEPT.
+## v30b — stream-partition adoption (105 amendment, 154 §1.1, 182 §7)
+- SP implementation/adjoint ACCEPT. 105 body updated to Π_i. New OPEN lemma: X on non-decaying m=0 data. Kernel claim only mod single-valued gradients.
+- 9/11: conditional (rigorous k=16 bounds, monotone k≥120, R_D truncation). x(k=2,3) grid-sensitive (N96 vs N192) — open.
+## v31 — doc 183 (c_χ, X on Π₂, δΩ, items 4/6/7 final)
+- §1 c_χ ≤ 5.8239 ACCEPT (recomputed). §2 AMEND: Φ(·) nonlinear; admissibility via inf-decomposition. §3 δΩ adjoint + /‖b‖ ACCEPT, value 0.125 FLOAT (N96 check pending). §4 AMEND scope (tested borders only). §5 ACCEPT (IND). §6 AMEND: closed for k≥16 only; k=0,2,3 → I2/29.
+## v32 — doc 184 (gluing spectrum, budget) — two referee rounds
+- 184-1: loop2 model/adjoint ACCEPT; ρ(E)≳1 claim REJECTED (ρ(E₀)≈0.32; ρ(E₁,bordered)≈0.998 = missing ζ column); k=0 diagnosis REJECTED; FILT = discarded modes; TB 'stale' → 'not established'.
+- 184-2: ZETA column formula + adjoint ACCEPT (ρ(E₁)≈0.25 with ζ). σ₇ use AMEND (116-1 for odd m; σ_core ≤ 24). Residual-gap wording AMEND. BM sign vs 105 §4 unchecked.
+## v33 — doc 185 (residual measure, I2 H⁻¹ data)
+- strongres3.py ACCEPT (matches Core.momentum; weak pairing correct; nested-hat lower bound, NS=500 check 0.1124/0.2708/6.98e-8). Fixes: √(2π) factor, r^a weight, m=0 harmonic, r=100 closure not included (check r≤50 tail).
+- 140/161 Y blind to truncation: true by construction (AMEND wording). 'K≈20 dissolved' REJECTED → untested at budget level. I2: grid non-convergence first (AMEND). Certified value = lower bound only.
+## v34 — doc 186 (residual bracket, I2 box)
+- Upper-bound LS math ACCEPT; Gap A (m=0 harmonic e_θ/r between lower/upper), Gap B (no extension beyond RMAX) → 'certifiable in principle; not certified'. Factor fix ACCEPT. RMAX=50 '90%' claim WITHDRAWN (nonlocal projection). I2: box argument AMEND — +4/log r growth may be genuine Stokes-paradox divergence, i.e. evidence AGAINST X̂₀ bounded in this norm pair.
+## v35 — doc 187 (I2 hybrid design)
+- Code ACCEPT. §1 saturation REJECTED as evidence (trivial for any α>0). §2 cost REJECTED (≈1e4–1e5, not 85; drag flux ⇒ physical k=0 data likely NOT in r¹ class without an explicit drag/flux border). Lemma list AMEND (+H8 X^{(0)}/C¹, H9 drag mode, H10 α, H11 certificate). Status 're-posed, not closed' ACCEPT.
+## v36 — doc 188 (I2: H9/H10/H4/H6)
+- H9 REJECTED as closed: ψ(1)=0 leaves m=0 constant and m=±1 r^{-1} tails ⇒ 3-mode border needed for any α; quadrupole count 2 (trace has no tail). H10 AMEND. H4 exact weighted-Riesz constant 1.6963 ACCEPT (structural). H6 ACCEPT (adjoint 6e-12), comparison to unweighted WITHDRAWN. H1 blocks R₀=200 (mean flow ≤100) → EXT-XBAR first.
+## v37 — doc 189 (EXT-XBAR code path, I2 reduction)
+- GAL_R code ACCEPT; defect_dd hard-coded 100 in the m=±1 source FIXED (T["R"]), tests 37/37. Weights not cosmetic (×14–200 on quadratic terms; trace/cutoff terms). H9 parity ACCEPT but sinθ/r is the doublet, not the flux mode → H9 OPEN (1-mode doublet border). M=160 fine for H1 linearisation; production at R=200 needs M≈380.
+## v38 — doc 190 (H9 doublet border)
+- Green's function, c(f), constant 0.50463 ACCEPT; IBP boundary-term reasons AMEND; decay needs G=o(r^-1), ∇G=o(r^-2). |m|≥2 correction constants ACCEPT (√6 conservative; distributional reading AMEND). 'CLOSED' REJECTED → REDUCED (m=1 1-D bound, citation, X̂₀f_b open). Wall: lab-frame flux required (ũ₀ = −e₁ on wall).
+## v39 — doc 191
+- m=1 Hardy bound ACCEPT (constants 1 + 0.8 = 1.8); combined tail-free map √(4.48²+1.8²)=4.83 on G̃ (carry border factor). §2 'α=0 inside removes losses' REJECTED: losses moved (log growth inherited through the R₀ edge, Poincaré constants); weighted route stays live; measure inner-inverse R₀-dependence on the R=200 orbit.
+## v41 — doc 192 (tier-2 close-out)
+- §1 AMEND (inequalities fixed; uniform m=7 is a choice; S7 border-commutation unverified). §2 ACCEPT w/ amend (assumptions + OM1 convention). §3 ACCEPT. §4 AMEND: not closed; k=120 grid ‖E‖ 0.008/0.013/0.014 converging but Stokes layer unresolved; 119-F lower bound applies to field partition only. §5 REJECTED: v∉L² at k=0 (Oseen wake), near-field sup open.
+## v42 — doc 193
+- S7 kernel invariance ACCEPT (+ E maps Y→Y, no ∇θ, to state). Stein–Weiss: Oseenlet formula verified, sup ≤ A=2.4927 reproduced (IND); downgraded to IND+deferred (grid sup, kernel u vs ∇u, group-A tail, √log R₀ norm match). High-k resolution merged into 9/11 ACCEPT. k=0 σ PENDING ACCEPT.
+## v43 — doc 194 (high-k decay lemma)
+- Steps 1–3 structure ACCEPT/AMEND (wall term, f∈H¹). Step 4 REJECTED: c_eq=∞ in the solenoidal dual norm (harmonic kernel) ⇒ no decay proved; ζ≤9e-3 claim rejected; exterior version hits Stokes paradox. Gaps G1′,G2 (norm change),G4,G5,G6 added. Status: decay rate UNPROVEN.
+## v45 — doc 195
+- Literature: no 2-D exterior large-data decay theorem (ACCEPT, wording of 2312.10878 Thm 1.5 fixed). Lemma 195-I (integrability ⇒ boundary terms vanish on a common sequence) ACCEPT; ∇ bound part of H4′ → reduced, not closed. Trace/extension Ladyzhenskaya ACCEPT, tightened to 2.828 + 7.348/R₀. Group-A summary AMEND: Theorem A conditional; Biot–Savart 0.80 conditional; Γ₁-dependent b0_A/Z2_00 flagged.
+## v46 — doc 196 (H4′)
+- Product/decay estimates AMEND: wall extension of ∇v missing (Gap 1), ū⊗v terms missing (Gap 2) → REDUCED. Price estimate ×≈6–12 order-of-magnitude (×2 uncertain); R=200 pins k=2 not k=1. Honest blocker table ACCEPT.
+## v47 — doc 197 (H4′ gaps, A-i)
+- Gap 1 (wall reflection) CLOSED, C_L ≤ 3.89. Gap 2 AMEND: need sup r^{1/2}|∇u₁| (ω₁ not a proxy), r ≤ 100 only → OPEN. A-i REJECTED as closed: margin must pay similarity cost p (m≈0.21 for φ, M-factor≈4.8; p=½: 0.71/1.44); Re=50 constants (f₀, C_τ, C_mv, η_b, skew weight) must be redone at Re=65; BS loop to redo → A-i OPEN (structure accepted).
+
+## 198 (A-i)@Re65 with p, BS loop, sup r^½|∇u₁|
+ν = 2/65 confirmed. f0/φ0/C_τ/C_mv at Re65 = 1.931/2.007/2.04/10.0 (drift 0.94 carried over). Margin with p = 1: m = 0.163, M-factor 6.13 at
+η_b = 5.48. η_b = 6.5 REJECTED because it worsens b0 ~3×. (A-i): margin positive, constants open. BS loop 0.734 (conditional on LkJ).
+sup r^½|∇u₁| ≈ 0.66 IND, r ≤ 100; far wake unconverged.
+
+## 199–204 (two referees)
+199 ACCEPTED (C_mv 8.465; loop ≤0.71; η_b REDUCED). 200: uncapped W ACCEPTED; E_int 7.9e-4 REJECTED for b0 (trace part), 0.176 ACCEPTED_WITH_NOTES; A-ii OPEN; A-iv REDUCED; A-v CLOSED IND. 201: Hardy CLOSED; C_Y 11.1 IND; SW REDUCED; H9 trick ACCEPTED_WITH_NOTES. 202 ACCEPTED (1.69950 arb). 203 ACCEPTED_WITH_NOTES (lemma REDUCED; 9/11 OPEN). 204 ACCEPTED_WITH_NOTES (gap 3.7–8.7 orders; tail gain 66 vs 135 depends on Y norm; row claim overstated).
+
+## 205–210 (two referees)
+205: Grönwall lever ACCEPTED_WITH_NOTES; ε_ell ACCEPTED_WITH_NOTES; δ_p row REJECTED (wrong D_p); uncapped-W spec ACCEPTED. 206: loop 0.6943 ACCEPTED (conditional on inputs); slice lemma ACCEPTED (analytic). 207: C_free IND; E_int binding ACCEPTED; Fix(S) ACCEPTED; cancellation scope k=0/even only. 208: Ladyzhenskaya 198.1 CLOSED; m=1 CLOSED; Y L² ⇒ 66 CLOSED; C_Y REDUCED. 209: G3 PROVED; constants CERTIFIED (pol_k16); Lemma P large m downgraded REDUCED. 210: identity PROVED; band [120,~156] OPEN under certified g_f 8.26; free-flux gauge correct; pod210.sh shift bug.
+
+## 212–215
+212: D_p ACCEPTED; δ_p OPEN; C_τ chain REDUCED; ε_ell REDUCED; C_T̃/Z2 2.66e3 ACCEPTED (overturns 205). 213: k=1 E_int conditional; C_free 0.0327 IND; m₂ parity slip ACCEPTED; C_u^W 61 IND; assembly edits ACCEPTED_WITH_NOTES; w_c ACCEPTED. 214: Lemma P + constants CLOSED; exterior REDUCED; 105 diff ACCEPTED. 215: CLOSED.
+
+## overnight 211, 216–224 (3 referees)
+211 ACCEPTED (band [120,156] CLOSED IND; beats 216). 216 lemmas ACCEPTED; Lemma M gap for N_U. 217 ACCEPTED. 218 REDUCED (×4.7 PLAUSIBLE). 219 ACCEPTED (trace lemma). 220 C_free CLOSED arb. 221 c_r ACCEPTED, BINDING; BX conditional; β/exponent flag (β=10 vs 13 to reconcile). 222 ACCEPTED (thresholds IND; Π₂ leakage OPEN). 223 CLOSED (gradient cert). 224 selftest reproduced with omissions; pod-command bug fixed; k=1 BINDING stands.

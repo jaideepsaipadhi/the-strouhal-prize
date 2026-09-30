@@ -1,0 +1,11 @@
+=== R0 200  eps0 0.155052
+ 2-phase lam0 0.12<-0.15 R 6.5 t1 0.040 C_T 3.2567/3.1252 Gamma*s 10447.3 Z2par 1477
+ 2-phase lam0 0.12<-0.20 R 6.5 t1 0.040 C_T 3.2567/2.9726 Gamma*s 10447.3 Z2par 1477
+ 2-phase lam0 0.12<-0.30 R 6.5 t1 0.040 C_T 3.2567/2.7810 Gamma*s 10447.3 Z2par 1477
+ 2-phase lam0 0.12<-0.37 R 6.5 t1 0.040 C_T 3.2567/2.6896 Gamma*s 10447.3 Z2par 1477
+ single  lam0 0.12 R 6.75 g 0.10796 C_T 2.9778 e0C 0.4617 Gamma 12.513 norm 844.2 Z2par 1494
+ single  lam0 0.15 R 6.5 g 0.13916 C_T 3.1252 e0C 0.4846 Gamma 9.708 norm 1031.9 Z2par 1417
+ single  lam0 0.15 R 6.75 g 0.13796 C_T 2.8821 e0C 0.4469 Gamma 9.792 norm 1031.9 Z2par 1429
+ single  lam0 0.20 R 6.5 g 0.18916 C_T 2.9726 e0C 0.4609 Gamma 7.142 norm 1447.9 Z2par 1462
+ single  lam0 0.20 R 6.75 g 0.18796 C_T 2.7695 e0C 0.4294 Gamma 7.187 norm 1447.9 Z2par 1472
+BEST R0 200: Z2par 1417 (single 0.15 R6.5)  Z2=+23 -> Y(DtN b260) 6.679e-07(1-Z1)^2(1-eta)  Y(b69) 2.517e-06(1-Z1)^2

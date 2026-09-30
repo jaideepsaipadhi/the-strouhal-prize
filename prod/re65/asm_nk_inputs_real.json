@@ -7,6 +7,9 @@
  "Om_weight": "1",
  "St_scale": "2",
  "r_max_request": "MISSING",
+ "C_uW": "MISSING (IND 60.9 at R0=200, whole-plane kernel, final_proof 213 sec 3; not certified)",
+ "line_conv": 6.47,
+ "ring_conv": 14.16,
  "_sources": {
   "residual_F": "leaf N2 (N2a finite part, N2b Theta_phi^-1 tail, N2c Jacobi-Anger n=25 [PROVED], N2d harmonic truncation |j+l|>8, N2e DtN Bessel rows, N2f weight); k=0 row in flux form inf sup W^2|g| + |mass| (ASM_THEOREM 9.2/10.2, ASM_NORM_RB 2). Suppliers spec_/nk_/ff_. Upper bound of ||F(xbar)||_Y in the R-b Y-norm. STATUS MISSING (orbit-resid-audit accepted only with caveats; no certified number).",
   "A_norm": "leaf N5 (N5.0 bordering, N5.1 coupled LU certificate, N5.2 spectral-not-FD, N5.3 time tail, N5.4 spatial tail, N5.5 Schur/band closure [G9: scalar Schur cannot close], N5.6 exterior coupled, N5.7 k=0 inverse). ||A||_{Y->X} in the R-b X/Y norms, including the Omega-output row times Om_weight. Supplier ccert_/tail_/asm_. STATUS MISSING.",
@@ -18,7 +21,7 @@
   "r_max_request": "uniqueness radius r* : F exactly quadratic (ASM_THEOREM 8.1) so r*=infinity; any value >= r0 is admissible. Set once r0 known, and check T5 non-triviality r < ||vbar_1||_X (MISSING)."
  },
  "_X_norm_convention": {
-  "X": "R-b (ASM_NORM_RB 1, supersedes ASM_THEOREM 10.1-10.4): sum of seminorms a + a1 + c + d + e + local C^alpha (theta_H) parts, weighted Wiener algebra in harmonic index with rho >= 1, smoothed weight W_hat throughout, V=(1+r)^sigma with sigma=1/4; e = sup W_hat|omega_0| primary, b_0 dropped; plus |Omega-Omega_bar|*Om_weight and |D| component.",
+  "X": "R-b (ASM_NORM_RB 1, supersedes ASM_THEOREM 10.1-10.4): sum of seminorms a + a1 + c + d + e + local C^alpha (theta_H) parts, weighted Wiener algebra in harmonic index with rho >= 1, smoothed weight W_hat throughout, V=(1+r)^sigma with sigma=1/4; k=0: e = sup W|omega_0|, a0W = sup_{r<=R0} W|u_0-e1| (uncapped, Fix(S), truncated domain; v51) ; k!=0 R-b W_hat; b_0 dropped; plus |Omega-Omega_bar|*Om_weight and |D| component.",
   "Y": "k != 0 rows pointwise sup W_hat^3 V (+ C^alpha part); k=0 row flux form inf{sup W_hat^2|g| : f = div g} + |mass|; phase row p = Im sum conj(phi_j) omega_hat_1(z_j); D row.",
   "Om_weight": "1",
   "Omega_enclosure": "|Omega* - Om_bar| <= r0/Om_weight; St* in St_scale*(Om_bar +- r0/Om_weight)/(2 pi) = (Om_bar +- r0)/pi",

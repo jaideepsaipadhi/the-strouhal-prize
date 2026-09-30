@@ -1,0 +1,4 @@
+k=  1         : y_b = ||P E_c->e|| =      53.89   ||C_k||(core data) =      2451   [3s]
+k=  1 bordered: y_b = ||P E_c->e|| =      14.39   ||C_k||(core data) =     426.1   [10s]
+   nearest mean-flow eigenvalue: -0.00538+0.43948j
+k=  1 2D-border: y_b = ||P E_c->e|| =      31.52   ||C_k||(core data) =     632.5   [21s]

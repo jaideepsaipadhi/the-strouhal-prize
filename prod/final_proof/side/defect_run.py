@@ -52,9 +52,10 @@ rA = np.zeros(Rd.shape, bool); rA[:, np.arange(2 * M + 1) != M, ti[0]] = True
 rB = np.zeros(Rd.shape, bool); rB[:, :, ti[1]] = True
 res = {"checkpoint": ck, "size": size, "Omega": Om, "dtn": Dd.dtn, "ssrc": Dd.ssrc_mode, "meta_res": meta.get("res"),
        "depth": {k: (list(v) if isinstance(v, tuple) else v) for k, v in b["depth"].items()}, "gammaL": b["gammaL"],
-       "Tconv_max": float(b["Tconv"].max()), "Tflush_max": float(b["Tflush"].max()), "rows": {}}
+       "Tconv_max": float(b["Tconv"].max()), "Tflush_max": float(b["Tflush"].max()),
+       "oz_unscale_abs": float(getattr(Dd.oz, "unscale_abs", 0.0)), "rows": {}}
 for nm, msk in (("all", np.ones(Rd.shape, bool)), ("galerkin", ~(rA | rB)), ("rowA", rA), ("rowB", rB)):
-    up = np.abs(Rd[msk]) + b["R"][msk]
+    up = np.abs(Rd[msk]) + b["R"][msk] + 2.0 ** -570 * max(1, Dd.oz.nterms)   # v28: Ozaki exact; subnormal-unscale 2^-1070 per term times downstream gain G<=2^500 (m, m^2, nu, W, test fields)
     res["rows"][nm] = {"dd_max": float(np.abs(Rd[msk]).max()), "float_max": float(np.abs(Rf[msk]).max()),
                        "dd_minus_float_max": float(np.abs(Rd - Rf)[msk].max()), "bound_max": float(b["R"][msk].max()),
                        "TR_max": float(b["T"][msk].max()), "cert_sup_upper": float(up.max() * (1 + 1e-15)),

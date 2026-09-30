@@ -91,9 +91,9 @@ def make_basis(layout, lift=None):
     if lift is None:
         lift = os.environ.get('GAL_LIFT', '0') != '0'
     if lift:
-        el = uniform_geometric(E, 100.0 - LIFT_DELTA) + [(100.0 - LIFT_DELTA, 100.0)]
+        _R = float(os.environ.get('GAL_R', '100')); el = uniform_geometric(E, _R - LIFT_DELTA) + [(_R - LIFT_DELTA, _R)]
         return RadialBasis(el, [p] * E + [5])
-    return RadialBasis(uniform_geometric(E), p)
+    return RadialBasis(uniform_geometric(E, float(os.environ.get('GAL_R', '100'))), p)
 
 
 def hermite_transfer(B1, B2, npts=None):

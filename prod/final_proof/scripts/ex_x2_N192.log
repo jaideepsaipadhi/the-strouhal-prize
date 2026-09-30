@@ -1,0 +1,3 @@
+block=x R=100 N=29376 Om=0.436543 data=SP out=L2 rho0/rho0'=20.0/24.0 rho_a/b=28.9/34.7 S1=[37.0,50.0]
+   EXACT discrete norm = 0.00027399  (Lanczos 0.000274; ring nodes 2304; off-ring leak 4.2e-05)
+k= 90 border=none : x =   0.000274  [1697s]

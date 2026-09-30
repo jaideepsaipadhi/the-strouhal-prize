@@ -1,0 +1,20 @@
+/root/cyl/prod/final_proof/scripts/k0q_fields.py:13: RuntimeWarning: invalid value encountered in divide
+  ad = np.array([-X/(2*np.pi*r2), -Y/(2*np.pi*r2)]); al = np.array([-Y/(2*np.pi*r2), X/(2*np.pi*r2)])
+/root/cyl/prod/final_proof/scripts/k0q_fields.py:14: RuntimeWarning: invalid value encountered in divide
+  wd = np.array([k*(c0 + X/r*c1), k*(Y/r*c1)]);      wl = np.array([k*(Y/r*c1), k*(c0 - X/r*c1)])
+/root/cyl/prod/final_proof/scripts/k0q_fields.py:13: RuntimeWarning: invalid value encountered in divide
+  ad = np.array([-X/(2*np.pi*r2), -Y/(2*np.pi*r2)]); al = np.array([-Y/(2*np.pi*r2), X/(2*np.pi*r2)])
+/root/cyl/prod/final_proof/scripts/k0q_fields.py:14: RuntimeWarning: invalid value encountered in divide
+  wd = np.array([k*(c0 + X/r*c1), k*(Y/r*c1)]);      wl = np.array([k*(Y/r*c1), k*(c0 - X/r*c1)])
+/root/cyl/prod/final_proof/scripts/k0q_fields.py:13: RuntimeWarning: invalid value encountered in divide
+  ad = np.array([-X/(2*np.pi*r2), -Y/(2*np.pi*r2)]); al = np.array([-Y/(2*np.pi*r2), X/(2*np.pi*r2)])
+/root/cyl/prod/final_proof/scripts/k0q_fields.py:14: RuntimeWarning: invalid value encountered in divide
+  wd = np.array([k*(c0 + X/r*c1), k*(Y/r*c1)]);      wl = np.array([k*(Y/r*c1), k*(c0 - X/r*c1)])
+/root/cyl/prod/final_proof/scripts/k0q_fields.py:13: RuntimeWarning: invalid value encountered in divide
+  ad = np.array([-X/(2*np.pi*r2), -Y/(2*np.pi*r2)]); al = np.array([-Y/(2*np.pi*r2), X/(2*np.pi*r2)])
+/root/cyl/prod/final_proof/scripts/k0q_fields.py:14: RuntimeWarning: invalid value encountered in divide
+  wd = np.array([k*(c0 + X/r*c1), k*(Y/r*c1)]);      wl = np.array([k*(Y/r*c1), k*(c0 - X/r*c1)])
+{"R1": 100.0, "Xin": 200.0, "hx": 4.0, "hy": 1.0, "KE_drag": 1.315062022521772, "KE_lift": 0.056119738286967924}
+{"R1": 30.0, "Xin": 240.0, "hx": 2.0, "hy": 0.3, "KE_drag": 1.7423326006904762, "KE_lift": 0.12147385706693122}
+{"R1": 30.0, "Xin": 120.0, "hx": 1.0, "hy": 0.3, "KE_drag": 1.704715130649828, "KE_lift": 0.1149710000484247}
+{"R1": 100.0, "Xin": 800.0, "hx": 4.0, "hy": 1.0, "KE_drag": 1.356775405184872, "KE_lift": 0.06730032947246206}

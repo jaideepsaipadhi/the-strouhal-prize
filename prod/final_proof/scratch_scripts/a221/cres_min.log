@@ -1,0 +1,8 @@
+s    10  W 0.012  intrE 0.002  M-only int 0.000  rv-int 0.012
+s    30  W 0.021  intrE 0.005  M-only int 0.000  rv-int 0.021
+s   100  W 0.036  intrE 0.014  M-only int 0.000  rv-int 0.036
+s   170  W 0.045  intrE 0.021  M-only int 0.000  rv-int 0.044
+s   300  W 0.055  intrE 0.029  M-only int 0.000  rv-int 0.054
+s  1000  W 0.077  intrE 0.046  M-only int 0.000  rv-int 0.075
+c_r(x)=||M||x/eps at R0..:  [21.0, 23.2, 27.0]
+theta 0  C_inc 1.0979e-01  C_res(c_r=1, 213) 1.8940e-03  C_res(derived) 1.6119e-03

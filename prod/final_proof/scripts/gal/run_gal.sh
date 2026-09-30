@@ -159,7 +159,7 @@ dns() {  # name layout M K dt t_end t_min sat workers threads init verify
   [ "$wk" -gt 0 ] && args+=(--workers "$wk")
   say "$name: gal_dns --size $lay --M $M --K $K dt=$dt t_end=$tend t_min=$tmin sat_tol=$sat workers=$wk threads=$th${init:+ init=${init##*/}}  (log $log)"
   run_py "$log" $PY gal_dns.py --size "$lay" --M "$M" --K "$K" --Re "$GAL_RE" --dt "$dt" --tend "$tend" \
-      --t_min "$tmin" --sat_tol "$sat" --sat_T_tol "${SAT_T_TOL:-1e-6}" --nper "$NPER" --rowb-dt --threads "$th" "${args[@]}" \
+      --t_min "$tmin" --sat_tol "$sat" --sat_T_tol "${SAT_T_TOL:-1e-5}" --nper "$NPER" --rowb-dt --threads "$th" "${args[@]}" \
       --resume "$WORK/${name}_ck.npz" --out "$WORK/$name.npz" --verify "$ver"
   local rc=$?
   grep -E "fit: T=|\|R\| total" "$log" | tail -3 | sed 's/^/    /' | tee -a "$LOG"

@@ -1,0 +1,24 @@
+# T* composites, doc80 p x80.5 on r>=28, nJ=509, nT=232; setup 0s
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.8413581160006732e-21.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+  k=240 m=  0 | T_B: sig=0.857 lamS=2.058 kapS=0.766 rho1=0.0848 rho0=0.0108 | T*: sig'=0.055 rho1'=0.0191 rho0'=0.0012 sin2=0.191 (adj-cross resid 1.9e-16) | r1=0.3923 r0=0.0212
+  k=289 m=  0 | T_B: sig=1.032 lamS=2.128 kapS=0.930 rho1=0.0852 rho0=0.0109 | T*: sig'=0.056 rho1'=0.0169 rho0'=0.0010 sin2=0.181 (adj-cross resid 4.3e-16) | r1=0.3575 r0=0.0182
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.605064071993374e-17.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+  k=240 m=100 | T_B: sig=0.894 lamS=2.040 kapS=0.797 rho1=0.0864 rho0=0.0109 | T*: sig'=0.055 rho1'=0.0191 rho0'=0.0012 sin2=0.196 (adj-cross resid 6.2e-17) | r1=0.3923 r0=0.0209
+  k=289 m=100 | T_B: sig=1.076 lamS=2.111 kapS=0.973 rho1=0.0871 rho0=0.0109 | T*: sig'=0.056 rho1'=0.0169 rho0'=0.0010 sin2=0.185 (adj-cross resid 1.6e-16) | r1=0.3575 r0=0.0180
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.8118024836297823e-16.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+  k=240 m=400 | T_B: sig=0.942 lamS=1.789 kapS=0.883 rho1=0.0912 rho0=0.0106 | T*: sig'=0.053 rho1'=0.0183 rho0'=0.0010 sin2=0.248 (adj-cross resid 1.2e-14) | r1=0.3923 r0=0.0185
+  k=289 m=400 | T_B: sig=1.134 lamS=1.843 kapS=1.069 rho1=0.0915 rho0=0.0106 | T*: sig'=0.054 rho1'=0.0161 rho0'=0.0009 sin2=0.235 (adj-cross resid 1.8e-14) | r1=0.3575 r0=0.0159
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1237063840303075e-16.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+  k=240 m=603 | T_B: sig=0.879 lamS=1.531 kapS=0.850 rho1=0.0896 rho0=0.0093 | T*: sig'=0.051 rho1'=0.0175 rho0'=0.0009 sin2=0.301 (adj-cross resid 3.0e-14) | r1=0.3923 r0=0.0168
+  k=289 m=603 | T_B: sig=1.058 lamS=1.560 kapS=1.026 rho1=0.0897 rho0=0.0093 | T*: sig'=0.052 rho1'=0.0153 rho0'=0.0007 sin2=0.288 (adj-cross resid 3.6e-14) | r1=0.3575 r0=0.0144
+
+# sup: r1=0.3923 r0=0.0212 | T*: rho1'=0.0191 rho0'=0.0012 sig'=0.056 min sin2=0.181
+# lam_tcB (T*: lamS=0) = 0.941;  kap_c(T*) = 0.048  [91's 0.84 row used T_B's rho: kap_c = 0.291]
+   rho^ [g_T (as 91's 0.84 row), X=86.0] = 0.879   (with T_B rho's: 1.066)
+   rho^ [g_T/sin, X=202.3] = 2.053   (with T_B rho's: 2.496)
+   rho^ [g_T/sin^2, X=475.9] = 4.814   (with T_B rho's: 5.860)
+# total 18s

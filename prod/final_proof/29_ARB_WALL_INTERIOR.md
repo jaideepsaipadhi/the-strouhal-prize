@@ -110,3 +110,20 @@ for i in 0 1 2 3 4 5 6 7; do python3 -u int_inv_arb.py D $((i*192)) $(((i+1)*192
 - **Rounding of printed values.** The arb values in §2.2 were printed to 5 significant digits with radius=False, and were then summed. The 3e-4 slack covers the rounding error: at most 6 terms × 5e-5.
 - **c₁ box at h = 0.** On [0, 1e-12] the cutoff 1/h is infinite. The loop runs to V₁ = 400, and the analytic tail covers (V₁, ∞) with h_lo^{1/4} = 0. The bound stays valid.
 - **D-integrals.** The script uses W ≥ 1 and drops cells that lie outside 1 ≤ |x| ≤ R. It uses one-sided enclosures. The sup over x₀ comes from the x₀-box enclosure itself, so no Lipschitz-in-x₀ bound is needed.
+
+## Addendum v28 (2026-09-29): Oseen masses CERTIFIED (p29 closed)
+Pod /workspace/p29, p29fix_bessel.py (Hankel K_n for |z|>=ZA with DLMF 10.40.10 remainder; FIX_ZA=50 for the Ω=0.52,k=100,[0,1] chunk and all first-run chunks; OS_PREC=256), outward-rounded upper bounds (marker P29FIX_UPPER=v27), merged by p29fix_merge.py v28 (chunks past L clipped; run_OS integrates to min(rhi,L), tail from L added once). All full families OK:
+| Ω | k | L | 1: mass / grad | W: mass / grad | W2: mass / grad |
+|---|---|---|---|---|---|
+| 0.42 | 26 | 25.71 | 3.957 / 3.6856 | 4.7224 / 4.2439 | 5.7329 / 4.9643 |
+| 0.42 | 60 | 9.44 | 2.611 / 3.0263 | 2.8309 / 3.2383 | 3.0808 / 3.4769 |
+| 0.42 | 100 | 5.88 | 2.2592 / 2.8283 | 2.3907 / 2.9687 | 2.5345 / 3.1215 |
+| 0.42 | 300 | 2.59 | 1.9395 / 2.6316 | 2.0008 / 2.7037 | 2.0652 / 2.7794 |
+| 0.42 | 600 | 1.67 | 1.8635 / 2.5805 | 1.9055 / 2.6309 | 1.9491 / 2.6831 |
+| 0.52 | 26 | 19.27 | 3.4716 / 3.4614 | 3.9982 / 3.8788 | 4.6567 / 4.3908 |
+| 0.52 | 60 | 7.67 | 2.4378 / 2.9307 | 2.612 / 3.107 | 2.8062 / 3.3021 |
+| 0.52 | 100 | 4.93 | 2.1638 / 2.7716 | 2.274 / 2.8929 | 2.3932 / 3.0236 |
+| 0.52 | 300 | 2.26 | 1.9102 / 2.6122 | 1.9645 / 2.6766 | 2.0213 / 2.7439 |
+| 0.52 | 600 | 1.47 | 1.8488 / 2.5703 | 1.8864 / 2.6156 | 1.9254 / 2.6624 |
+Partial family o26_outer (Ω=0.42,k=26,L=4 from ρ=2.8): 1: 0.017465/0.030369, W: 0.11919/0.22766, W2: 0.91225/1.792 (by design partial).
+Caveat: sums are bounds at the tabulated (Ω,k) nodes; covering intermediate Ω/k uses §2's endpoint/monotonicity argument (Ω=0.42 worst endpoint); true Ω≈0.4365 lies in [0.42,0.52]. Referees: "2026-09-29 — p29 merge clipping + ZA".

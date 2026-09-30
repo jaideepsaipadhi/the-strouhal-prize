@@ -1,0 +1,24 @@
+# L80f T* composites, nJ=509 nT=232
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.8413581160006732e-21.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1268415677593878e-21.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1028030501860513e-18.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.605064071993374e-17.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.8118024836297823e-16.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1237063840303075e-16.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+k= 25: r1=1.2154 r0=0.1381 rho1'=0.0430 rho0'=0.0042 -> lam_tcB=3.784 kap_c=0.126 | rho^(X=86)=7.895  rho^(X=98)=8.996  rho^(X=101)=9.272
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.126841567759388e-21.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.605064071993375e-17.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+k= 50: r1=0.8594 r0=0.0691 rho1'=0.0371 rho0'=0.0031 -> lam_tcB=2.334 kap_c=0.102 | rho^(X=86)=3.717  rho^(X=98)=4.234  rho^(X=101)=4.363
+/root/cyl/prod/final_proof/scripts/px13_tstar.py:31: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.841358116000673e-21.
+  Sch = GT - V @ sl.solve(G, V.T); Sch = (Sch + Sch.T)/2
+k=100: r1=0.6077 r0=0.0410 rho1'=0.0287 rho0'=0.0021 -> lam_tcB=1.555 kap_c=0.076 | rho^(X=86)=1.864  rho^(X=98)=2.122  rho^(X=101)=2.187
+k=200: r1=0.4297 r0=0.0245 rho1'=0.0212 rho0'=0.0013 -> lam_tcB=1.045 kap_c=0.053 | rho^(X=86)=1.017  rho^(X=98)=1.157  rho^(X=101)=1.192
+k=289: r1=0.3575 r0=0.0182 rho1'=0.0169 rho0'=0.0010 -> lam_tcB=0.844 kap_c=0.042 | rho^(X=86)=0.761  rho^(X=98)=0.866  rho^(X=101)=0.892

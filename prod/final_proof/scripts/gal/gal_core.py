@@ -309,12 +309,15 @@ def size_meta(size):
     return d
 
 
+RDOM = float(os.environ.get("GAL_R", "100"))   # v37 (188/189): outer radius; default 100 = unchanged behaviour
+
+
 def make_elems(E, lift=None):
-    """The gal mesh: E geometric elements on [1, 100 - delta] (+ the thin lift element, BASIS_SPEC)."""
+    """The gal mesh: E geometric elements on [1, RDOM - delta] (+ the thin lift element, BASIS_SPEC). RDOM = env GAL_R (default 100)."""
     lift = LIFT if lift is None else lift
     if not lift:
-        return uniform_geometric(E)
-    return uniform_geometric(E, 100.0 - LIFT_DELTA) + [(100.0 - LIFT_DELTA, 100.0)]
+        return uniform_geometric(E, RDOM)
+    return uniform_geometric(E, RDOM - LIFT_DELTA) + [(RDOM - LIFT_DELTA, RDOM)]
 
 
 def make_basis(E, p=None, lift=None):

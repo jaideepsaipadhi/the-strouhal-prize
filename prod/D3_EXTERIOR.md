@@ -10,7 +10,7 @@
 - **Data norm Y.** ‖g‖_Y = sup W⁴|g| on vorticity rows.
 - **Output norm X_k.**
   - k ≥ 1: ‖v‖ = sup |ψ|/r + sup W²|ω|
-  - k = 0: ‖v‖ = sup |ψ|/r + sup W|ω|
+  - k = 0: ‖v‖ = sup |ψ|/r + sup W|ω| [v51: + sup_{r≤R₀} W|∇ψ₀| (velocity row a₀^W, uncapped, Fix(S); C_u^W ≈ 61 IND, final_proof 213 §3)]
 
   The steady Oseen wake only decays like r^{−1/2}, so for k = 0 the right weight is W, not W². This was checked numerically: with W² the k = 0 bound grows like R^{1.6} (1863 → 5767 from R100 to R200).
 

@@ -1,0 +1,17 @@
+ m   gamma^2          c_A^e
+   3             3/5  1.5811
+   4             1/2  1.4142
+   5            5/11  1.3540
+   6             3/7  1.3229
+   8             2/5  1.2910
+  12             3/8  1.2649
+  20            5/14  1.2472
+  50           25/73  1.2332
+ 100           25/74  1.2289
+ 300          75/224  1.2261
+m=1 L=1e+02: E = 1.000088 (inf target 1), gamma^2 >= 0.999912, constraint residual 2.5e-31
+m=1 L=1e+04: E = 1.000000 (inf target 1), gamma^2 >= 1.000000, constraint residual -8.0e-31
+m=1 L=1e+08: E = 1.000000 (inf target 1), gamma^2 >= 1.000000, constraint residual 1.2e-30
+m=2 L=1e+02: E = 2.241801 (inf target 2), gamma^2 >= 0.892140, constraint residual 5.6e-32
+m=2 L=1e+04: E = 2.114734 (inf target 2), gamma^2 >= 0.945745, constraint residual -4.7e-32
+m=2 L=1e+08: E = 2.055827 (inf target 2), gamma^2 >= 0.972845, constraint residual -4.5e-32

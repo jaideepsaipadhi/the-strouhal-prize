@@ -1,0 +1,15 @@
+=== R0 250  eps0 0.138683
+ single  lam0 0.12 R 7.0 g 0.10911 C_T 2.8072 e0C 0.3893 Gamma 11.938 norm 943.9 Z2par 1425
+ single  lam0 0.15 R 7.0 g 0.13911 C_T 2.7349 e0C 0.3793 Gamma 9.364 norm 1153.7 Z2par 1366
+ single  lam0 0.20 R 7.0 g 0.18911 C_T 2.6483 e0C 0.3673 Gamma 6.888 norm 1618.8 Z2par 1410
+BEST R0 250: Z2par 1366 (single 0.15 R7.0)  Z2=+23 -> Y(DtN b260) 6.920e-07(1-Z1)^2(1-eta)  Y(b69) 2.608e-06(1-Z1)^2
+=== R0 300  eps0 0.126599
+ single  lam0 0.12 R 7.0 g 0.11090 C_T 2.8072 e0C 0.3554 Gamma 11.444 norm 1034.0 Z2par 1366
+ single  lam0 0.15 R 7.0 g 0.14090 C_T 2.7349 e0C 0.3462 Gamma 9.007 norm 1263.8 Z2par 1314
+ single  lam0 0.20 R 7.0 g 0.19090 C_T 2.6483 e0C 0.3353 Gamma 6.648 norm 1773.3 Z2par 1361
+BEST R0 300: Z2par 1314 (single 0.15 R7.0)  Z2=+23 -> Y(DtN b260) 7.189e-07(1-Z1)^2(1-eta)  Y(b69) 2.709e-06(1-Z1)^2
+=== R0 400  eps0 0.109638
+ single  lam0 0.12 R 7.0 g 0.11314 C_T 2.8072 e0C 0.3078 Gamma 10.827 norm 1193.9 Z2par 1293
+ single  lam0 0.15 R 7.0 g 0.14314 C_T 2.7349 e0C 0.2999 Gamma 8.558 norm 1459.3 Z2par 1249
+ single  lam0 0.20 R 7.0 g 0.19314 C_T 2.6483 e0C 0.2904 Gamma 6.342 norm 2047.6 Z2par 1299
+BEST R0 400: Z2par 1249 (single 0.15 R7.0)  Z2=+23 -> Y(DtN b260) 7.560e-07(1-Z1)^2(1-eta)  Y(b69) 2.849e-06(1-Z1)^2

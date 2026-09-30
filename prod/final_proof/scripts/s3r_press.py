@@ -65,14 +65,14 @@ out['wake_dev_R'] = float(dev.max())
 _src = open(os.path.join(HERE, 'hk_bound.py')).read().split('for (ell,gap,lab)')[0]
 _ns = {}; exec(_src, _ns); rho, Om_, nu_, Cbar, Gbar = (_ns[k] for k in ('rho', 'Om', 'nu', 'Cbar', 'Gbar'))
 print(f"\nPart B: Pi_S(k) = nu*gam/rc' * Tr (edge term 0 under the DtN edge);  S1 = [{RCP},{RC}], R2 = {R2}")
-print("   k   | rho0     rho1     N_k   | Tr(cA=5.26) | Pi_S(DtN)  | 127 formulas at this layout: Pi_wall   Pi_edge(Dirichlet R_D=R2)  sum")
+print("   k   | rho0     rho1     N_k   | Tr(cA=5.693) | Pi_S(DtN)  | 127 formulas at this layout: Pi_wall   Pi_edge(Dirichlet R_D=R2)  sum")
 out['PiS'] = {}
 for k in (120, 200, 400, 1000, 1e4):
     best = None
     for i in range(1, 4000):
         s = i*0.01; rr = rho(k, s)
         if rr is None: continue
-        r0, r1 = rr; N = 1 + k*Om_*r0 + Cbar*r1 + Gbar*r0; T5 = math.sqrt(2*r1*5.26*N/nu_ + r1*r1)
+        r0, r1 = rr; N = 1 + k*Om_*r0 + Cbar*r1 + Gbar*r0; T5 = math.sqrt(2*r1*5.693*N/nu_ + r1*r1)
         if best is None or T5 < best[-1]: best = (r0, r1, N, T5)
     r0, r1, N, T5 = best
     Pi = nu*gam/RCP*T5

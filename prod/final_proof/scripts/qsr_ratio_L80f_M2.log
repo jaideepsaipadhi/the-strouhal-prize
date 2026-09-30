@@ -1,0 +1,30 @@
+/root/cyl/prod/final_proof/scripts/qsr_core.py:179: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1986541923053912e-18.
+  Gp = Ga[np.ix_(it, it)] - Ga[np.ix_(it, ic)] @ sl.solve(Ga[np.ix_(ic, ic)], Ga[np.ix_(ic, it)]); Gp = (Gp + Gp.conj().T)/2
+L80f Mq=2 Lt= 2 k= 25 | nu*gT(T*_L)=1.0000 nu*gT(T_B)=1.0011 ratio=0.9989 gam_tt/nu=0.637 sin2=0.271  [37s]
+L80f Mq=2 Lt= 2 k= 50 | nu*gT(T*_L)=1.0000 nu*gT(T_B)=1.0011 ratio=0.9989 gam_tt/nu=0.706 sin2=0.209  [48s]
+L80f Mq=2 Lt= 2 k=100 | nu*gT(T*_L)=1.0000 nu*gT(T_B)=1.0008 ratio=0.9992 gam_tt/nu=0.737 sin2=0.214  [59s]
+L80f Mq=2 Lt= 2 k=200 | nu*gT(T*_L)=0.9998 nu*gT(T_B)=1.0000 ratio=0.9998 gam_tt/nu=0.745 sin2=0.193  [71s]
+/root/cyl/prod/final_proof/scripts/qsr_core.py:179: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1986541905262587e-18.
+  Gp = Ga[np.ix_(it, it)] - Ga[np.ix_(it, ic)] @ sl.solve(Ga[np.ix_(ic, ic)], Ga[np.ix_(ic, it)]); Gp = (Gp + Gp.conj().T)/2
+L80f Mq=2 Lt= 4 k= 25 | nu*gT(T*_L)=1.1689 nu*gT(T_B)=1.0011 ratio=1.1676 gam_tt/nu=0.637 sin2=0.271  [51s]
+L80f Mq=2 Lt= 4 k= 50 | nu*gT(T*_L)=1.0975 nu*gT(T_B)=1.0010 ratio=1.0963 gam_tt/nu=0.706 sin2=0.209  [71s]
+L80f Mq=2 Lt= 4 k=100 | nu*gT(T*_L)=1.0000 nu*gT(T_B)=1.0008 ratio=0.9992 gam_tt/nu=0.737 sin2=0.214  [91s]
+L80f Mq=2 Lt= 4 k=200 | nu*gT(T*_L)=1.0000 nu*gT(T_B)=1.0001 ratio=0.9999 gam_tt/nu=0.745 sin2=0.193  [112s]
+/root/cyl/prod/final_proof/scripts/qsr_core.py:179: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1986541863937252e-18.
+  Gp = Ga[np.ix_(it, it)] - Ga[np.ix_(it, ic)] @ sl.solve(Ga[np.ix_(ic, ic)], Ga[np.ix_(ic, it)]); Gp = (Gp + Gp.conj().T)/2
+L80f Mq=2 Lt= 8 k= 25 | nu*gT(T*_L)=1.1850 nu*gT(T_B)=1.0011 ratio=1.1836 gam_tt/nu=0.637 sin2=0.271  [139s]
+L80f Mq=2 Lt= 8 k= 50 | nu*gT(T*_L)=1.2210 nu*gT(T_B)=1.0010 ratio=1.2197 gam_tt/nu=0.706 sin2=0.209  [250s]
+L80f Mq=2 Lt= 8 k=100 | nu*gT(T*_L)=1.1473 nu*gT(T_B)=1.0008 ratio=1.1464 gam_tt/nu=0.737 sin2=0.214  [363s]
+L80f Mq=2 Lt= 8 k=200 | nu*gT(T*_L)=1.0000 nu*gT(T_B)=1.0001 ratio=0.9999 gam_tt/nu=0.745 sin2=0.193  [476s]
+/root/cyl/prod/final_proof/scripts/qsr_core.py:179: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1986541888490259e-18.
+  Gp = Ga[np.ix_(it, it)] - Ga[np.ix_(it, ic)] @ sl.solve(Ga[np.ix_(ic, ic)], Ga[np.ix_(ic, it)]); Gp = (Gp + Gp.conj().T)/2
+L80f Mq=2 Lt=12 k= 25 | nu*gT(T*_L)=1.1866 nu*gT(T_B)=1.0011 ratio=1.1852 gam_tt/nu=0.637 sin2=0.271  [320s]
+L80f Mq=2 Lt=12 k= 50 | nu*gT(T*_L)=1.1928 nu*gT(T_B)=1.0010 ratio=1.1915 gam_tt/nu=0.706 sin2=0.209  [387s]
+L80f Mq=2 Lt=12 k=100 | nu*gT(T*_L)=1.1695 nu*gT(T_B)=1.0008 ratio=1.1686 gam_tt/nu=0.737 sin2=0.214  [455s]
+L80f Mq=2 Lt=12 k=200 | nu*gT(T*_L)=1.1072 nu*gT(T_B)=1.0001 ratio=1.1071 gam_tt/nu=0.745 sin2=0.193  [522s]
+/root/cyl/prod/final_proof/scripts/qsr_core.py:179: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1986541881400595e-18.
+  Gp = Ga[np.ix_(it, it)] - Ga[np.ix_(it, ic)] @ sl.solve(Ga[np.ix_(ic, ic)], Ga[np.ix_(ic, it)]); Gp = (Gp + Gp.conj().T)/2
+L80f Mq=2 Lt=16 k= 25 | nu*gT(T*_L)=1.1861 nu*gT(T_B)=1.0011 ratio=1.1848 gam_tt/nu=0.637 sin2=0.271  [166s]
+L80f Mq=2 Lt=16 k= 50 | nu*gT(T*_L)=1.1907 nu*gT(T_B)=1.0010 ratio=1.1894 gam_tt/nu=0.706 sin2=0.209  [291s]
+L80f Mq=2 Lt=16 k=100 | nu*gT(T*_L)=1.1527 nu*gT(T_B)=1.0008 ratio=1.1518 gam_tt/nu=0.737 sin2=0.214  [415s]
+L80f Mq=2 Lt=16 k=200 | nu*gT(T*_L)=1.1255 nu*gT(T_B)=1.0001 ratio=1.1254 gam_tt/nu=0.745 sin2=0.193  [537s]

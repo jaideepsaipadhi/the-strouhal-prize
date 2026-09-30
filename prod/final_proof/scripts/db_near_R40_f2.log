@@ -1,0 +1,2 @@
+R_D=40 hx=0.0150 Nth=384 N=94080 k= 1 Om=0.44144: ||C_mean||=     1472 ||C_prox||=     52.2 kappa=    28.2 | bordered ||C||=    357.3 kappa_b=   6.84 | nearest eig dist=0.0106 eigs=['-0.0472+0.4147i', '-0.0100+0.4450i'] [40s]
+R_D=40 hx=0.0150 Nth=384 N=94080 k= 0 Om=0.44144: ||C_mean||=    64.95 ||C_prox||=    61.08 kappa=    1.06 | nearest eig dist=0.1116 eigs=['-0.0987-0.1019i', '-0.1116+0.0000i'] [40s]

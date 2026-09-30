@@ -40,6 +40,11 @@ The request was an explicit constant C_u with sup W|u| ≤ C_u G. No finite C_u 
 - V-b: weaken the k = 0 velocity norm to sup|∇ψ₀|. By the §1 bound it is finite, but the constant is not yet derived. Then re-derive Lip: the ω₀u₀ flux in the k = 0 row needs W²|ω₀u₀|, and (W|ω₀|)·sup|u₀| is one W short. So V-b alone does NOT close the quadratic term; the background terms ω̄₀u₀ close only if sup W²|ω̄₀| < ∞.
 - V-a looks necessary.
 
+## 4′. [v51, final_proof 213 §3] Decision and corrections
+- **Parity correction.** In Fix(S) (ω₀ odd in y) the vorticity flux g = −ũω₀ has g₁ odd and g₂ EVEN in y₂. So m₁ ≡ 0 and ∫g₁ = 0 (kills (b), (c) as constructed with g₁), but **m₂ ≢ 0**: failure (a) is not killed by Fix(S). (205 §4.1 took g₂ = ω₀u₁, which is the momentum-forcing component f₂, not the vorticity-flux g₂.)
+- **V-a is insufficient.** Even with m₂ ≡ 0 imposed, sup_{|g₂|≤W⁻², ∫g₂(y₁,·)=0} W|Φ*g₂|(L,0) = 6.4, 14.9, 31.1, 56.5, 105.6, 185.1 at L = 10 … 3000 (≈ 3.4√L; scratchpad a213/zm.py, exact Φ, ν = 2/65, IND). The zero-mean part oscillates inside the Φ-width, so the moment seminorm does not help. V-a: **NOT ADOPTED**.
+- **Truncated domain (adopted route).** On 1 ≤ r ≤ R with data in 1 ≤ r ≤ R: C_u^W(R) := sup W(x)∫|H(x−y)|W(y)⁻²dy ≈ 60.9 at R = 200 (IND; §1 kernel at ν = 2/65: 1/(2πr) + 0.7278e^{−ad/2}/r + 1.6081e^{−ad}/√r; split pot 2.9 / ν∇Φ 3.1 / Φ 54.9; sup at x = (R,0); a213/cuw.py).
+
 ## Status
 | piece | status |
 |---|---|

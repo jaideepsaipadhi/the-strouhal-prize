@@ -1,0 +1,26 @@
+=== R0 200  eps0 0.155052
+ single  lam0 0.05 R 7 g 0.03643 C_T 3.1725 e0C 0.4919 Gamma 37.078 norm 532.7 Z2par 2793
+ single  lam0 0.05 R 7.5 g 0.03260 C_T 2.8573 e0C 0.4430 Gamma 41.441 norm 532.7 Z2par 3122
+ single  lam0 0.05 R 8 g 0.02784 C_T 2.7357 e0C 0.4242 Gamma 48.520 norm 532.7 Z2par 3655
+ single  lam0 0.08 R 7 g 0.06643 C_T 2.9558 e0C 0.4583 Gamma 20.335 norm 648.0 Z2par 1864
+ single  lam0 0.08 R 7.5 g 0.06260 C_T 2.7326 e0C 0.4237 Gamma 21.580 norm 648.0 Z2par 1978
+ single  lam0 0.08 R 8 g 0.05784 C_T 2.6502 e0C 0.4109 Gamma 23.355 norm 648.0 Z2par 2140
+ single  lam0 0.10 R 7 g 0.08643 C_T 2.8707 e0C 0.4451 Gamma 15.630 norm 739.3 Z2par 1634
+ single  lam0 0.10 R 7.5 g 0.08260 C_T 2.6811 e0C 0.4157 Gamma 16.355 norm 739.3 Z2par 1710
+ single  lam0 0.10 R 8 g 0.07784 C_T 2.6132 e0C 0.4052 Gamma 17.354 norm 739.3 Z2par 1814
+ single  lam0 0.12 R 7 g 0.10643 C_T 2.8072 e0C 0.4353 Gamma 12.693 norm 844.2 Z2par 1515
+ single  lam0 0.12 R 7.5 g 0.10260 C_T 2.6413 e0C 0.4095 Gamma 13.167 norm 844.2 Z2par 1572
+ single  lam0 0.12 R 8 g 0.09784 C_T 2.5838 e0C 0.4006 Gamma 13.807 norm 844.2 Z2par 1648
+ single  lam0 0.15 R 7 g 0.13643 C_T 2.7349 e0C 0.4241 Gamma 9.902 norm 1031.9 Z2par 1445
+ single  lam0 0.15 R 7.5 g 0.13260 C_T 2.5945 e0C 0.4023 Gamma 10.188 norm 1031.9 Z2par 1487
+ single  lam0 0.15 R 8 g 0.12784 C_T 2.5482 e0C 0.3951 Gamma 10.567 norm 1031.9 Z2par 1542
+ single  lam0 0.20 R 7 g 0.18643 C_T 2.6483 e0C 0.4106 Gamma 7.246 norm 1447.9 Z2par 1484
+ single  lam0 0.20 R 7.5 g 0.18260 C_T 2.5360 e0C 0.3932 Gamma 7.398 norm 1447.9 Z2par 1515
+ single  lam0 0.20 R 8 g 0.17784 C_T 2.5021 e0C 0.3880 Gamma 7.596 norm 1447.9 Z2par 1555
+ single  lam0 0.25 R 7 g 0.23642 C_T 2.5847 e0C 0.4008 Gamma 5.714 norm 2041.5 Z2par 1650
+ single  lam0 0.25 R 7.5 g 0.23260 C_T 2.4911 e0C 0.3863 Gamma 5.808 norm 2041.5 Z2par 1677
+ single  lam0 0.25 R 8 g 0.22784 C_T 2.4656 e0C 0.3823 Gamma 5.929 norm 2041.5 Z2par 1712
+ single  lam0 0.30 R 7 g 0.28642 C_T 2.5341 e0C 0.3929 Gamma 4.744 norm 2891.2 Z2par 1940
+ single  lam0 0.30 R 7.5 g 0.28259 C_T 2.4543 e0C 0.3806 Gamma 4.801 norm 2891.2 Z2par 1963
+ single  lam0 0.30 R 8 g 0.27784 C_T 2.4350 e0C 0.3776 Gamma 4.876 norm 2891.2 Z2par 1994
+BEST R0 200: Z2par 1445 (single 0.15 R7)  Z2=+23 -> Y(DtN b260) 6.550e-07(1-Z1)^2(1-eta)  Y(b69) 2.468e-06(1-Z1)^2

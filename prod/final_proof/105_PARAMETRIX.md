@@ -53,11 +53,11 @@ Labels: PROVED / IND (float, indicative) / OPEN / REQUIREMENT.
 
   C returns velocity only. Its data norm Y_c is the Stokes-pairing residual ‖P_{D₂}·‖ with the 72/75/78 harmonic weights. By Thm 103-1 (applied on D₂), the pressure drops out of every C row.
 - **X** is the exact per-harmonic inverse of the linear Oseen operator about e₁, L_ext,k = ikΩ̄ + ∂₁ − νΔ (+∇p). It is whole-plane: 12 Thm N for k ≠ 0 and 07 for k = 0, on the SPLIT harmonic norm of 83. Data are taken on r ≥ ρ₀ and extended by 0 (whole-plane data), and X's output is used only on supp χ₂.
-- **Cut of a solution** (div-free): for u = ∇^⊥ψ, set 𝒞_χu := ∇^⊥(χψ) = χu + ψ∇^⊥χ. The gauge is chosen so that the circle mean of ψ_m at mid-ring is 0 for m ≠ 0, and ψ₀(mid-ring) = 0 for m = 0. Then |ψ_m| ≤ (ρ/|m|)|u_{r,m}| for m ≠ 0, and |ψ₀| ≤ δ sup|u_θ,0| on the ring.
+- **Cut of a solution** (div-free): for u = ∇^⊥ψ, set 𝒞_χu := ∇^⊥(χψ) = χu + ψ∇^⊥χ. **Gauge [v51, doc 214]: ψ|_{r=1} = 0** (the only freedom is the m = 0 constant; ψ_m, m ≠ 0, is fixed by u_{r,m} = imψ_m/r). This is the pipeline convention (gal_core basis, v30 stream partition ψ_y|_{r=1} = 0, 203/209 Lemma P). In the core the m = 0 flux dof ψ₀(R₂) is **free** (0F; 72 P3 / BASIS_SPEC, single-valued pressure) — the physical parametrix is the free-flux one, not y_direct2's clamped ψ₀(R₂) = 0 (0Z, 209 §4 (ii) / 210). For X (whole-plane) the same constant ψ₀(1) = 0 is imposed on its output before 𝒞_{χ₂}. The time tail Ê (|k| ≥ K_E) returns velocity only; its output must be cut with the same ψ(1) = 0 stream function (and free flux) — 203/209's k-decay bound is proved in exactly this gauge. [Superseded v≤50 text: "circle mean of ψ_m at mid-ring 0, ψ₀(mid-ring) = 0"; never measured, and its bound |ψ₀| ≤ δ sup|u_θ,0| has no k-decay.]
 
 **The parametrix.**
 
-  A y := 𝒞_{χ₁}C(χ̃₁y) + 𝒞_{χ₂}X(χ̃₂y) − δΩ(y)·𝒞_{χ₂}ζ,  δΩ(y) := the Ω output of C(χ̃₁y),
+  A y := 𝒞_{χ₁}C(Π₁y) + 𝒞_{χ₂}X(Π₂y) − δΩ(y)·𝒞_{χ₂}ζ,  δΩ(y) := the Ω output of C(Π₁y)  [v30: Π_i replaces χ̃_i, see amendment],
 
 where **ζ := X((1 − χ₁)c)** is the exterior response to the part of the Ω column outside the core cut. ζ is one fixed field per harmonic, computable from x̄ (§4, term E_Ω).
 
@@ -133,7 +133,7 @@ Claim. If ‖F(x*)‖_Ŷ = 0, then F(x*) = ∇q for a single-valued q on 𝔇, a
 
 ## 4. The error, exactly: Lemma 105-E [PROVED]
 
-**Notation.** Write u₁ := C(χ̃₁y), with Ω output δΩ; u₂ := X(χ̃₂y); and B_w := L − L_ext on r ≥ ρ₀. So B_w v = ((Ū − e₁)·∇)v + (v·∇)Ū (Ω̄ is the same in L and L_ext). It includes the time coupling through ū_j, j ≠ 0. Let R_G := L_{D₂}C − I be C's certified defect on D₂ (Galerkin, rounding, Schur; 75 row c). Then, mod single-valued gradients,
+**Notation.** Write u₁ := C(Π₁y), with Ω output δΩ; u₂ := X(Π₂y); and B_w := L − L_ext on r ≥ ρ₀. So B_w v = ((Ū − e₁)·∇)v + (v·∇)Ū (Ω̄ is the same in L and L_ext). It includes the time coupling through ū_j, j ≠ 0. Let R_G := L_{D₂}C − I be C's certified defect on D₂ (Galerkin, rounding, Schur; 75 row c). Then, mod single-valued gradients,
 
   DF(x̄)Ay = y + E_cc y + E_ec y + E_ce y + E_ee y + E_Ω y,
 
@@ -148,8 +148,8 @@ with:
 | E_Ω | δΩ·[χ₂B_wζ + [L, χ₂]^ψζ + p_ζ∇χ₂] | as E_ee + E_ce | both |
 
 *Proof.*
-1. L𝒞_{χ₁}u₁ = χ₁L u₁ + [L, χ₁]^ψu₁. On supp χ₁ ⊂ D₂, L u₁ = χ̃₁y − δΩc + R_Gχ̃₁y + ∇p₁.
-2. L𝒞_{χ₂}u₂ = χ₂(L_ext u₂ + B_wu₂) + [L, χ₂]^ψu₂, with L_ext u₂ = χ̃₂y − ∇p₂.
+1. L𝒞_{χ₁}u₁ = χ₁L u₁ + [L, χ₁]^ψu₁. On supp χ₁ ⊂ D₂, L u₁ = Π₁y − δΩc + R_Gχ̃₁y + ∇p₁.
+2. L𝒞_{χ₂}u₂ = χ₂(L_ext u₂ + B_wu₂) + [L, χ₂]^ψu₂, with L_ext u₂ = Π₂y − ∇p₂.
 3. The Ω column contributes +δΩc. Using χ_iχ̃_i = χ̃_i, the δΩ terms combine as δΩ(1 − χ₁)c − δΩ·L𝒞_{χ₂}ζ.
 4. By 2 applied to ζ, L𝒞_{χ₂}ζ = χ₂(1 − χ₁)c + χ₂B_wζ + [L, χ₂]^ψζ. Since χ₂ = 1 on supp(1 − χ₁) (because ρ_c′ > ρ₀′), χ₂(1 − χ₁) = 1 − χ₁. So the δΩ(1 − χ₁)c terms cancel exactly.
 5. The pressures are handled by 105-P. Collect terms. ∎
@@ -311,3 +311,13 @@ This saturates, and it is per monomial. For k ≠ 0 the scale κ_k breaks invari
   - (iii) FORCE and REG-𝒪 are new, though standard.
   - Net: it trades five coupled, poorly-conditioned slots (t, g, ℓ, P̃, e) and two amplification factors (κ_ext, trace/Agmon) for one 2×2 loop and one honest wake inverse.
 - **R8 (did I use any number I did not check?)** From other docs (not rechecked): K_E ranges (85), κ_k (12, 79), Λ_R (79), 3.82e3 / 2.49e3 (12, 07), C_alg 3/2 (83), drag 1.362 (02 v10). Mine: p105_wake.log (float), the phase proxy, and the R₂ − ρ_c ≈ 45–50 scaling (heat-kernel estimate, IND).
+
+## v30 amendment (doc 182, user-approved): stream-function data partition
+Replace χ̃_i y by the **stream partition** Π_i y := ∇^⊥(χ̃_i ψ_y), where ∇^⊥ψ_y = P y on the exterior domain D, ψ_y|_{r=1} = 0
+(no-slip/no-flux wall), ∇ψ_y ∈ L². Then
+  A y := 𝒞_{χ₁}C(Π₁y) + 𝒞_{χ₂}X(Π₂y) − δΩ(y)·𝒞_{χ₂}ζ.
+- Exactness: Π₁y + Π₂y = P y, so L A = I + E with the same E-table (§ Notation); no new term. Single-valued gradient data give ψ_y = 0, so R3's kernel issue disappears modulo single-valued gradients; the ∇θ (circulation) mode is excluded by Y's definition, not by construction.
+- Supports: Π₁y is solenoidal and supported in r ≤ ρ_b; Π₂y solenoidal, supported in r ≥ ρ_a Π₂y ∈ L². **Lemma needed (OPEN):** X is defined and bounded on m=0 data whose ψ tends to a constant or grows like √log r.
+- Norm: ‖y‖_Ŷ := ‖Π₁y‖_{Y_c} + θ‖Π₂y‖_{Y_e}, with Y = L² mod gradients. Partition constant ‖Π_i‖ ≤ c_χ: m ≥ 1 exact 1-D values (m=1: 1.95), m = 0 bounded by √(log ρ_a / log(ρ_b/ρ_a)) ≈ 4.3 (182 §2; to be made rigorous, interval 1-D).
+- The ring blocks are measured directly on the partitioned data (182 §7), so c_χ never multiplies them; it enters only the Ŷ ↔ Y equivalence.
+- Still to re-measure on Π-data: δΩ row / E_Ω (ζ column), bordered Π₁y, c_χ(m=0) rigorous.

@@ -1,0 +1,10 @@
+layout rho_b=34.7 S1=[37.0,90.0] R2=100.0: ell=0.8889, (1.5/l)=1.687
+  m=  1  A_m = 1.0789   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 2.2381
+  m=  2  A_m = 0.4720   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 2.0990
+  m=  3  A_m = 0.2627   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 1.9685
+  m=  4  A_m = 0.1625   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 1.8462
+  m=  6  A_m = 0.0748   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 1.6238
+  m= 10  A_m = 0.0237   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 1.2561
+  m= 20  A_m = 0.0034   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 0.6612
+  m= 50  A_m = 0.0001   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 0.0964
+  sup_m A_m = 1.0789   (119-U potential limit (1.5/l)(1 + e^-gap) = 3.270)

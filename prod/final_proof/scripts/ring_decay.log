@@ -1,0 +1,17 @@
+layout rho_b=34.7000000000000028421709430404 S1=[37.0,50.0] R2=100.0: ell=0.3011, (1.5/l)=4.982
+  m=  1  A_m = 2.3409   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 6.6072
+  m=  2  A_m = 1.3171   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 6.1965
+  m=  3  A_m = 0.8811   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 5.8113
+  m=  4  A_m = 0.6294   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 5.4500
+  m=  6  A_m = 0.3561   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 4.7935
+  m= 10  A_m = 0.1413   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 3.7082
+  m= 20  A_m = 0.0248   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 1.9518
+  m= 50  A_m = 0.0007   116 crude sqrt2(1.5/l)(rho_b/rho_c')^m = 0.2846
+  sup_m A_m = 2.3409   (119-U potential limit (1.5/l)(1 + e^-gap) = 9.654)
+1.03 0.4157
+1.5 0.3135
+2.0 0.2413
+2.33 0.2065
+3.0 0.1556
+  all m=1..200: max A_m = 2.3409 at m = 1; monotone decreasing: True
+  tail majorant m>200: A_m <= 1.36e-06

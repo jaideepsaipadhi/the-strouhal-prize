@@ -444,10 +444,32 @@ class OzStats:
         return g / (1 - g) * 4 * self.ns_x * self.ns_y / 2.0 ** -106
 
 
-def ozaki_matmul(X, Y, stats=None):
+def _ozaki_core(X, Y, stats=None):
     """X: CD (P, n), Y: CD (Q, n)  ->  CD (P, Q) = X @ Y^T (error-free slices + dd accumulation)."""
     n = X.shape[1]
     rho = _oz_rho(n)
+    # v28: exact power-of-two row rescaling (fixes 'slice-unit product below 2^-1074' on orbits whose coefficients
+    # span >1000 binades, e.g. S2 M=160).  Row i of X and row j of Y are scaled by 2^-ex_i, 2^-ey_j (np.ldexp is
+    # exact for normal numbers); the product entry is unscaled by 2^(ex_i+ey_j).  Unscaling is exact unless the
+    # result is subnormal, in which case its absolute error is <= 2^-1074 per dd component (booked in
+    # stats.unscale_abs; ~1e-323, far below any bound of interest).
+    def _rowexp(h1, h2, l1, l2):   # v41: row max over hi AND lo (a recursive tiny piece may have zero hi parts)
+        mx = np.max(np.stack([np.max(np.abs(a), axis=1) for a in (h1, h2, l1, l2)]), axis=0)
+        e = np.zeros(mx.shape, int); nzr = mx > 0
+        e[nzr] = np.frexp(mx[nzr])[1]
+        return e
+    ex = _rowexp(X.rh, X.ih, X.rl, X.il); ey = _rowexp(Y.rh, Y.ih, Y.rl, Y.il)
+    sx = (-ex)[:, None]; sy = (-ey)[:, None]
+    X = CD(np.ldexp(X.rh, sx), np.ldexp(X.rl, sx), np.ldexp(X.ih, sx), np.ldexp(X.il, sx))
+    Y = CD(np.ldexp(Y.rh, sy), np.ldexp(Y.rl, sy), np.ldexp(Y.ih, sy), np.ldexp(Y.il, sy))
+    # within-row dynamic range: after scaling every row max is in [1/2,1); entries below 2^-FL are flushed to 0
+    # (so slice units stay >= 2^-(FL+~110) and products >= 2^-1074).  Dropped mass per entry <= 2^-FL, so the
+    # absolute error of entry (i,j) is <= 4 n 2^-FL 2^(ex_i+ey_j)  (complex: 4 cross terms; |other operand| <= 1).
+    FL = 420
+    tiny = 2.0 ** -FL
+    def _fl(a): return np.where(np.abs(a) < tiny, 0.0, a)
+    assert all(np.all((a == 0) | (np.abs(a) >= tiny)) for a in (X.rh, X.rl, X.ih, X.il, Y.rh, Y.rl, Y.ih, Y.il)), \
+        "ozaki core: tiny entries must be split off by ozaki_matmul"
     parts, emin = {}, {}
     for nm, a in (("xr", (X.rh, X.rl)), ("xi", (X.ih, X.il)), ("yr", (Y.rh, Y.rl)), ("yi", (Y.ih, Y.il))):
         sl, ns, mn = _oz_split_dd(a[0], a[1], rho)
@@ -475,7 +497,42 @@ def ozaki_matmul(X, Y, stats=None):
                     nt[comp] += 1
     if stats is not None:
         stats.rec(max(parts["xr"][1], parts["xi"][1]), max(parts["yr"][1], parts["yi"][1]), max(nt.values()))
-    return CD(acc["re"][0], acc["re"][1], acc["im"][0], acc["im"][1])
+    sc = ex[:, None] + ey[None, :]
+    out = [np.ldexp(acc["re"][0], sc), np.ldexp(acc["re"][1], sc), np.ldexp(acc["im"][0], sc), np.ldexp(acc["im"][1], sc)]
+    if stats is not None:
+        sub = any(np.any((o != 0) & (np.abs(o) < 2.0 ** -1022)) for o in out)
+        # subnormal results: unscaling rounds with absolute error <= 2^-1074 per dd component (booked by the
+        # caller as 2^-1070 * nterms, see side/defect_run.py)
+        stats.unscale_abs = max(getattr(stats, "unscale_abs", 0.0), 2.0 ** -1073 if sub else 0.0)
+    return CD(*out)
+
+
+def ozaki_matmul(X, Y, stats=None, _depth=0):
+    """X: CD (P, n), Y: CD (Q, n) -> CD (P, Q) = X @ Y^T EXACTLY up to dd accumulation (v28).
+    Entries are split by magnitude relative to their row max: X = X_big + X_tiny with X_tiny = entries below
+    2^-420 * rowmax(X) (same for Y).  X@Y^T = X_big@Y_big^T + X_tiny@Y^T + X_big@Y_tiny^T; the tiny parts are
+    handled recursively (their own row rescaling brings them to O(1)), so nothing is dropped.  Depth <= 12 (both operands may recurse) covers
+    the full 2^-1074..2^1024 double range."""
+    if _depth > 12:
+        raise FloatingPointError("ozaki: dynamic-range recursion too deep")
+    def split(A):
+        # v41 fix: per-COMPONENT split (the core needs every nonzero hi AND lo component >= 2^-420*rowmax); row max over all
+        # four components, so rows whose remaining hi parts are zero still shrink the threshold (v28: hi only -> stuck recursion).
+        mx = np.max(np.stack([np.max(np.abs(a), axis=1) for a in (A.rh, A.rl, A.ih, A.il)]), axis=0)
+        thr = (np.ldexp(1.0, np.frexp(np.where(mx > 0, mx, 1.0))[1] - 420))[:, None]
+        big = lambda a: np.where(np.abs(a) >= thr, a, 0.0)
+        sm = lambda a: np.where(np.abs(a) >= thr, 0.0, a)
+        Ab = CD(big(A.rh), big(A.rl), big(A.ih), big(A.il))
+        As = CD(sm(A.rh), sm(A.rl), sm(A.ih), sm(A.il))
+        return Ab, As, any(np.any(a != 0) for a in (As.rh, As.rl, As.ih, As.il))
+    Xb, Xs, hx = split(X); Yb, Ys, hy = split(Y)
+    Z = _ozaki_core(Xb, Yb, stats)
+    for flag, (A, B) in ((hx, (Xs, Y)), (hy, (Xb, Ys))):
+        if flag:
+            Z = Z + ozaki_matmul(A, B, stats, _depth + 1)
+            if stats is not None:
+                stats.nterms += 1          # one extra dd accumulation per recursive piece (counted in coef_u2)
+    return Z
 
 
 class DDB:
@@ -829,12 +886,13 @@ def closure_rows(B, T, c, K, M, ssrc):
     Rx = T["R"]
     am = B.ex(np.abs(mv)[None, :])
     rowA = B.add(B.mul(Rx, T1), B.mul(am, T0))
-    src = np.zeros(N, complex)
-    src[M + 1], src[M - 1] = -1j * 100.0, 1j * 100.0          # 2 R sinhat
+    unit = np.zeros(N, complex)
+    unit[M + 1], unit[M - 1] = -1j, 1j                           # 2 sinhat; v37: scaled by the TABLE R (was hard-coded 100)
+    srcB = B.mul(Rx, B.ex(unit))
     # v27 B12: the Oseen wake source is the ARB-ENCLOSED s_m (dd_tables.ssrc_dd / ssrc_arb) whenever the closure
     # tables carry "ssrc" (default); the float gal_bc ssrc (scipy quad, no error bound) only for float-sync tests.
     sB = T["ssrc"] if "ssrc" in T else B.ex(ssrc)
-    rowA[K] = B.sub(rowA[K], B.add(B.ex(src), B.mul(B.mul(Rx, sB), D)))
+    rowA[K] = B.sub(rowA[K], B.add(srcB, B.mul(B.mul(Rx, sB), D)))
     m2 = B.ex((mv ** 2)[None, :])
     om = B.neg(B.sub(B.add(T2, B.mul(T["invR"], T1)), B.mul(m2, B.mul(T["invR2"], T0))))
     omr = B.neg(B.add(B.sub(B.sub(B.add(T3, B.mul(T["invR"], T2)), B.mul(T["invR2"], T1)),
