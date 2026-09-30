@@ -1878,3 +1878,12 @@ sup r^½|∇u₁| ≈ 0.66 IND, r ≤ 100; far wake unconverged.
 
 ## overnight 211, 216–224 (3 referees)
 211 ACCEPTED (band [120,156] CLOSED IND; beats 216). 216 lemmas ACCEPTED; Lemma M gap for N_U. 217 ACCEPTED. 218 REDUCED (×4.7 PLAUSIBLE). 219 ACCEPTED (trace lemma). 220 C_free CLOSED arb. 221 c_r ACCEPTED, BINDING; BX conditional; β/exponent flag (β=10 vs 13 to reconcile). 222 ACCEPTED (thresholds IND; Π₂ leakage OPEN). 223 CLOSED (gradient cert). 224 selftest reproduced with omissions; pod-command bug fixed; k=1 BINDING stands.
+
+## 225–232
+225 Lemma PROVED; band R200 3-zone OPEN to K≈143. 226 CLOSED at grid pts (x·y ≈1.43 in 225 framework). 227 numbers ACCEPTED; headline REJECTED — Neumann step fails/marginal at all t (normalisation settled). 228 ACCEPTED_WITH_NOTES (ln B < 57.76). 229 math ACCEPTED; cuw_pod.py 4 fixes before run. 230 REDUCED; c1 depends on 0F convention (1.342 vs 5.52). 231 REDUCED; add leakage. 232 Lemmas CONFIRMED for production centre only; relabel q1; pod cmd needs [100,200].
+
+## 234–243
+234 finding ACCEPTED, REDUCED (IB fix doubtful; signed remainder needed). 235 REDUCED (use (C); completion needed). 236 CLOSED (relative to inputs). 237 REDUCED; drift error CONFIRMED in 205/212/228. 238 Lemma PROVED; C¹-cut finding CONFIRMED ⇒ mid-k chain OPEN until C² cut or Y_c pairing. 239 CLOSED (conditional on CUT=3 inputs + cut caveat). 240 c₁ CLOSED; 105 edit incomplete (z_K). 241 REDUCED; K* = 3.11e6 applies. 242 linear REDUCED; M′ downgraded; Θ OPEN (b₁ guess). 243 a₀^W CLOSED formula; e_α/G REDUCED; σ=0 headline unjustified.
+
+## 244–252
+244 Lemma PROVED, m=0 CLOSED; band B REDUCED (thin), D OPEN ≤142. 245 CLOSED m≥1 + lifting; m=0 superseded. 246 REDUCED; t at R₀ unmeasured. 247 ACCEPTED (Z2 ≈1780). 248 Z1=0 downgraded REDUCED; C_mv defect confirmed. 249 c_z CLOSED; 105 markup fix. 250 M″ CLOSED as lemma; negative-finding reason corrected. 251 bookkeeping answered (Reynolds stress in group-A data; N0 ~ A₁²). 252 window ACCEPTED; D point-value flag CONFIRMED (blocking).

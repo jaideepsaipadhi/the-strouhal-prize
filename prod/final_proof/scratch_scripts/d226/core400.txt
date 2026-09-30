@@ -1,0 +1,1 @@
+# arb226 LAY=core OM=0.4355 NG=400 prec=1856 (galerkin setup 24.7s)  gS=0.3378 US=1.2031 gf=8.2633 Uf=1.3895  V1=1.9412 VL2=14.997

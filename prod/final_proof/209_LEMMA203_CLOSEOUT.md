@@ -200,3 +200,6 @@ m-tail ratios 6.1e-9 / 1.0e-9, 1.1e-16 / 2.0e-15, (m+1)/m ≤ 0.267 / 0.043); gs
 | §4 gauge | (i) and (iii) agree. (ii): confirmed — ψ₀(R) = 0 imposes zero flux (multivalued pressure); the physical/basis problem (72 P3) has ψ₀(R) free. Measured E(120) ≈ 0.014 is for the wrong m = 0 problem | agree; **0F is the correct gauge** (see Referee on 210) |
 Final: G3 **PROVED** (structure); constants CERTIFIED (pol_k16, 164 label); C_χ/Λ_S RIGOROUS; Lemma P m ≥ 13 **REDUCED** (δ-sampling);
 decay lemma REDUCED; items 9/11 OPEN.
+
+## Erratum (v53, per doc 217)
+The "measured" E(120) ≈ 0.014 quoted here is loop2's pair-space value with weight θ = 0.3 (0.014 = θ·y), measured in the zero-flux (0Z) gauge. The unweighted coupling in the correct free-flux (0F) gauge is y ≈ 0.254 (frozen y_S = 0.2529, arb). Every "×3900 over measured" ratio therefore reads **≈ ×215** (0F; ×1130 in 0Z). The x·y bounds themselves are unaffected (θ cancels in x·y).

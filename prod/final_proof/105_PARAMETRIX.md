@@ -53,6 +53,14 @@ Labels: PROVED / IND (float, indicative) / OPEN / REQUIREMENT.
 
   C returns velocity only. Its data norm Y_c is the Stokes-pairing residual ‖P_{D₂}·‖ with the 72/75/78 harmonic weights. By Thm 103-1 (applied on D₂), the pressure drops out of every C row.
 - **X** is the exact per-harmonic inverse of the linear Oseen operator about e₁, L_ext,k = ikΩ̄ + ∂₁ − νΔ (+∇p). It is whole-plane: 12 Thm N for k ≠ 0 and 07 for k = 0, on the SPLIT harmonic norm of 83. Data are taken on r ≥ ρ₀ and extended by 0 (whole-plane data), and X's output is used only on supp χ₂.
+  **[v54, docs 231/240] On the time tail |k| ≥ K, X is replaced by X_A := the G3 tail inverse (209 §1 Steps 1_w/3_w, run on R²) of
+  L_A = Q[Ω∂_τ + (U♭·∇) + (·∇)U♭ − νΔ + ∇p], U♭ := the time-periodic base flow U on r ≥ 1 (orbit on [1, 200], far-wake extension beyond),
+  **extended by 0 in the cylinder r < 1**. No-slip gives U|_{r=1} = 0, so U♭ ∈ W^{1,∞}(R²) and div U♭ = 0 in 𝒟′ (normal trace continuous);
+  Steps 1_w/3_w use only sup|U♭|, sup|∇U♭| (231 §2.1, PROVED). Below K, X stays the Oseen-about-e₁ inverse above. The split at K is the
+  Q-projection leakage object of 209's Ê (tail ↔ |k| < K through the harmonics j of U) — status unchanged, carried there.**
+  **[v55, docs 241/249] K-split parametrix, stated.** X_K := X_A∘Q ⊕ X∘(1−Q), Q = projection on |k| ≥ K (X = Oseen-e₁ inverse on |k| < K).
+  For u₂ = X_A(QΠ₂y): L u₂ = QΠ₂y − ∇p₂ + (1−Q)[(Ũ·∇)u₂ + (u₂·∇)Ũ] on r ≥ 1, Ũ := U − U₀ (U₀ and ∇p do not leak, 241 §2.1). The last
+  term is **not** zero: it is the K-split leakage and enters §4 as z_K (below).
 - **Cut of a solution** (div-free): for u = ∇^⊥ψ, set 𝒞_χu := ∇^⊥(χψ) = χu + ψ∇^⊥χ. **Gauge [v51, doc 214]: ψ|_{r=1} = 0** (the only freedom is the m = 0 constant; ψ_m, m ≠ 0, is fixed by u_{r,m} = imψ_m/r). This is the pipeline convention (gal_core basis, v30 stream partition ψ_y|_{r=1} = 0, 203/209 Lemma P). In the core the m = 0 flux dof ψ₀(R₂) is **free** (0F; 72 P3 / BASIS_SPEC, single-valued pressure) — the physical parametrix is the free-flux one, not y_direct2's clamped ψ₀(R₂) = 0 (0Z, 209 §4 (ii) / 210). For X (whole-plane) the same constant ψ₀(1) = 0 is imposed on its output before 𝒞_{χ₂}. The time tail Ê (|k| ≥ K_E) returns velocity only; its output must be cut with the same ψ(1) = 0 stream function (and free flux) — 203/209's k-decay bound is proved in exactly this gauge. [Superseded v≤50 text: "circle mean of ψ_m at mid-ring 0, ψ₀(mid-ring) = 0"; never measured, and its bound |ψ₀| ≤ δ sup|u_θ,0| has no k-decay.]
 
 **The parametrix.**
@@ -133,7 +141,18 @@ Claim. If ‖F(x*)‖_Ŷ = 0, then F(x*) = ∇q for a single-valued q on 𝔇, a
 
 ## 4. The error, exactly: Lemma 105-E [PROVED]
 
-**Notation.** Write u₁ := C(Π₁y), with Ω output δΩ; u₂ := X(Π₂y); and B_w := L − L_ext on r ≥ ρ₀. So B_w v = ((Ū − e₁)·∇)v + (v·∇)Ū (Ω̄ is the same in L and L_ext). It includes the time coupling through ū_j, j ≠ 0. Let R_G := L_{D₂}C − I be C's certified defect on D₂ (Galerkin, rounding, Schur; 75 row c). Then, mod single-valued gradients,
+**Notation.** Write u₁ := C(Π₁y), with Ω output δΩ; u₂ := X(Π₂y); and B_w := L − L_ext on r ≥ ρ₀. So B_w v = ((Ū − e₁)·∇)v + (v·∇)Ū (Ω̄ is the same in L and L_ext). It includes the time coupling through ū_j, j ≠ 0. **[v54] On |k| ≥ K, L_ext is replaced by L_A (§1), so there B_w := L − L_A ≡ 0 on
+r ≥ 1 ⊃ supp χ₂ (231 §2.1): the B_w terms of E_ce, E_ee and E_Ω vanish identically on the tail; the table below is then read with B_w
+restricted to |k| < K.** **[v55, 241 §2 / 249] On the tail the B_w entries are REPLACED (not deleted) by the K-split leakage
+  z_K := χ₂(1−Q)[(Ũ·∇)u₂ + (u₂·∇)Ũ],   Ũ = Σ_{j≠0}U_je^{ijτ},  output harmonics in [K−J, K) (low band),
+so, for the tail column (u₂ = X_A QΠ₂y):
+  E_ce^tail = [L, χ₂]^ψu₂ + p₂∇χ₂ + z_K·1_{r<ρ_b}   (supp S₂ ∪ [ρ₀, ρ_b]),
+  E_ee^tail = z_K·1_{r≥ρ_a}                          (r ≥ ρ_a; **not 0**),
+  E_Ω^tail  = δΩ·[χ₂(1−Q)((Ũ·∇)ζ + (ζ·∇)Ũ) + [L, χ₂]^ψζ + p_ζ∇χ₂].
+Size (241 §2.2, Lemma W′ Schur): ‖z_K‖_{L²([ρ₀,ρ_b])} ≤ Λ₀‖∇u₂‖ + Λ₀′‖u₂‖ ≤ Λ₀K^{−1/2}Y + Λ₀′T/K, Λ₀ = sup Σ_{j≠0}|U_j| ≤ 0.8837,
+Λ₀′ = sup Σ_{j≠0}|∇U_j| ≤ 0.9070 on [20, 34.7] (pol_k16 stand-in; POD for the production orbit). Π-split, c-row (249, arb):
+  ‖Π₁(z_K·1_{r<ρ_b})‖_{Y_c} ≤ c_z‖z_K‖_{L²},  c_z = 12.8852 (C² cut; 12.8348 C¹ cut)   [replaces 241's Λ(1,ρ_b)c_χ = 249.5].
+The e-row/Y_e slots of z_K (Π₂ part of E_ce^tail, and E_ee^tail) are not yet bounded (REDUCED, 241 §2.3).** Let R_G := L_{D₂}C − I be C's certified defect on D₂ (Galerkin, rounding, Schur; 75 row c). Then, mod single-valued gradients,
 
   DF(x̄)Ay = y + E_cc y + E_ec y + E_ce y + E_ee y + E_Ω y,
 
@@ -321,3 +340,24 @@ Replace χ̃_i y by the **stream partition** Π_i y := ∇^⊥(χ̃_i ψ_y), whe
 - Norm: ‖y‖_Ŷ := ‖Π₁y‖_{Y_c} + θ‖Π₂y‖_{Y_e}, with Y = L² mod gradients. Partition constant ‖Π_i‖ ≤ c_χ: m ≥ 1 exact 1-D values (m=1: 1.95), m = 0 bounded by √(log ρ_a / log(ρ_b/ρ_a)) ≈ 4.3 (182 §2; to be made rigorous, interval 1-D).
 - The ring blocks are measured directly on the partitioned data (182 §7), so c_χ never multiplies them; it enters only the Ŷ ↔ Y equivalence.
 - Still to re-measure on Π-data: δΩ row / E_Ω (ζ column), bordered Π₁y, c_χ(m=0) rigorous.
+
+## v54 amendment (docs 231, 240): exterior tail operator X_A; Y_c convention and c₁
+- **Tail operator.** For |k| ≥ K the exterior piece is X_A = G3 inverse of L_A (U♭ = U on r ≥ 1, 0 on r < 1; §1). Consequences (231 §2, PROVED
+  as algebra of Lemma 105-E with L_X = L_A): B_w ≡ 0 on |k| ≥ K, hence on the tail E_ce = [L, χ₂]^ψu₂ + p₂∇χ₂ (ring part only, supp S₂),
+  E_ee = 0 (the wake block w_ee survives only for |k| < K), E_Ω loses its χ₂B_wζ term. **[v55: SUPERSEDED — over-stated (Referee 240).
+  On the tail E_ce also carries z_K on [ρ₀, ρ_b] and E_ee = z_K·1_{r≥ρ_a}, E_Ω carries the ζ-analogue; see §4 notation and the v55 amendment.]** Coefficient sups of U♭ = regional max (Lemma W′);
+  constants REDUCED (231 §2.3). Cost moved to the K-split Q-leakage (209 Ê), unchanged status.
+- **Y_c convention (240 §1).** Y_c = dual of V(D₂) = closure of the core Galerkin test space (ψ = ψ_r = 0 at r = 1, all m; ψ₀(R₂) free = 0F;
+  Dirichlet velocity edge v(R₂) = 0). The net-flux field f(r)e_θ (∫f ≠ 0) is a test field, so Y_c does not kill ∇θ.
+- **Leakage factor.** On S₂-supported data ‖Π₁z‖_{Y_c} ≤ c₁‖z‖_{Y_c}, **c₁ = 1.342359153 ± 3·10⁻¹² (m = 0 attains; arb, 240 §2)**;
+  sup_{m≥1} ≤ 1.0464. This, not 182's c_χ = 5.824, multiplies the tail E_{e→c} (the ring part is the whole E_ce there, since B_w ≡ 0).
+- Edits in v54: §1 X bullet (X_A on |k| ≥ K); §4 notation (B_w ≡ 0 on the tail); this amendment. Nothing else changed; backup `105_PARAMETRIX.md.bak_v54`.
+
+## v55 amendment (docs 241, 249): K-split parametrix and the leakage z_K
+- **Parametrix.** A uses X_K = X_A∘Q ⊕ X∘(1−Q) (§1 X bullet). Gluing at K leaves z_K = χ₂(1−Q)[(Ũ·∇)u₂ + (u₂·∇)Ũ] (241 §2.1, PROVED algebra).
+- **Tail blocks.** E_ce^tail = ring part + z_K·1_{r<ρ_b}; E_ee^tail = z_K·1_{r≥ρ_a}; E_Ω^tail as in §4 (v55). The v54 phrases "E_ce = ring part only",
+  "E_ee = 0" and "c₁ is the whole tail E_{e→c} factor" are withdrawn: the tail x is **x = c₁·‖ring‖_{Y_c} + c_z‖z_K‖_{L²}**, c₁ = 1.342359, c_z = 12.8852.
+- **Status.** c_z: CLOSED (arb, 249 §1). Λ₀, Λ₀′: pol_k16 stand-in (POD). Exterior threshold x·y ≤ 2.5: K ≥ 7.86·10⁵ (W2) / 1.22·10⁶ (W0), float
+  sweep (249 §2) — REDUCED. z_K in Y_e (e-row of E_ce^tail, E_ee^tail, flux/Ω slots) and the street beyond r = 200: OPEN/REDUCED as in 241 §2.3.
+- Edits in v55: §1 X bullet (K-split parametrix paragraph); §4 notation (z_K replaces B_w on the tail, with E_ce^tail/E_ee^tail/E_Ω^tail and sizes);
+  v54 amendment tail-operator bullet (superseded note); this amendment. Backup `105_PARAMETRIX.md.bak_v55`.

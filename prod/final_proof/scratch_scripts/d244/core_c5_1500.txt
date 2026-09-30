@@ -1,0 +1,1 @@
+# arb244 CUT=5 LAY=core OM=0.4355 NG=200 prec=1056 (galerkin setup 5.7s)  gS=0.3378 US=1.2031 gf=8.2633 Uf=1.3895  V1=2.1277 VL2=18.256

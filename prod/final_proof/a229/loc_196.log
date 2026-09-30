@@ -1,0 +1,5 @@
+F bound 2.094101 (14.8s)
+round 1: accepted 0, frontier 4, max accepted total 0.0000, 57s
+round 2: accepted 0, frontier 8, max accepted total 0.0000, 86s
+round 3: accepted 0, frontier 16, max accepted total 0.0000, 138s
+round 4: accepted 4, frontier 24, max accepted total 62.9913, 243s

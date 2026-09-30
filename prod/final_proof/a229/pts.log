@@ -1,0 +1,8 @@
+x=(r=170,th=0.000) WI_up 58.028  est 56.387  cells 35000  8.0s
+x=(r=120,th=0.000) WI_up 48.597  est 46.948  cells 35000  5.4s
+x=(r=60,th=0.000) WI_up 33.585  est 32.171  cells 35000  4.8s
+x=(r=20,th=0.000) WI_up 18.346  est 17.272  cells 35000  4.0s
+x=(r=199,th=3.142) WI_up 20.632  est 13.676  cells 35000  2.6s
+x=(r=199,th=0.100) WI_up 19.633  est 19.045  cells 35000  8.3s
+x=(r=1,th=0.000) WI_up 2.489  est 1.928  cells 35000  2.8s
+x=(r=1,th=3.142) WI_up 3.553  est 2.844  cells 35000  2.5s

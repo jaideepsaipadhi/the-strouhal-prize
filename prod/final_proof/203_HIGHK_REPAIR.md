@@ -98,7 +98,7 @@ commutator in divergence form.
 | ext ‖E_{e→c}‖ ≤ (W2 inner wall) | 71.9 | 32.8 | 12.5 | 4.82 | 2.02 | 1.15 | 0.64 |
 | T1 share (core) | 99 % | 99 % | 99.6 % | ~100 % | | | |
 T1 dominates, with rate k^{−1/4} (×0.56 per decade), because Ψ = O(√(εb)·) = O(k^{−5/4}). The measured value at k = 120 is
-‖E_c‖ ≈ 0.014 (N384 extrapolated, 193 §3), so the bound is **×3900** too large.
+‖E_c‖ ≈ 0.014 (N384 extrapolated, 193 §3), so the bound is **×3900** too large [ERRATUM v53: 0.014 = θ·y at θ=0.3, 0Z; the correct 0F comparison gives ≈ ×215 — see end of doc].
 
 **Items 9/11.** ζ(k ≥ 120) ≤ ρ_R·x·y ≤ 0.5 with ρ_R = 0.2 (0.25) needs x·y ≤ 2.5 (2.0). The bound product x·y is 3900 at k = 120
 and 4.7 at k = 1.2e5. **The threshold is k* ≈ 4·10⁵ (7·10⁵).** The lemma is uniform and monotone beyond k*, but the band 120 ≤ k < k*
@@ -150,3 +150,6 @@ Where the ×3900 goes:
 | Stokes paradox k=0 only | ACCEPTED_WITH_NOTES | symbol iΩk+iξ₁+ν|ξ|² ≠ 0 for k ≠ 0 ✓; energy Steps 1/3 have no Poincaré ⇒ R_e-uniform ✓; m≥1 Green function R_e-independent checked only numerically at m=1, δ=0.1. "potential parts ~ r⁻²" is asserted, not needed |
 | numbers / items 9/11 | ACCEPTED | honest: bound ×3900 over measured at k=120; k* ≈ 4–7·10⁵ |
 **Final: Step-1 correction CLOSED (algebra; U∞,g IND). G1/G1′ CLOSED. Lemma P PROVED (analytic), constants IND. Decay lemma REDUCED (G3, certified U∞/g/C_χ/Λ_S, m-tail of a_m, β_m, gauge check). Items 9/11 OPEN.**
+
+## Erratum (v53, per doc 217)
+The "measured" E(120) ≈ 0.014 quoted here is loop2's pair-space value with weight θ = 0.3 (0.014 = θ·y), measured in the zero-flux (0Z) gauge. The unweighted coupling in the correct free-flux (0F) gauge is y ≈ 0.254 (frozen y_S = 0.2529, arb). Every "×3900 over measured" ratio therefore reads **≈ ×215** (0F; ×1130 in 0Z). The x·y bounds themselves are unaffected (θ cancels in x·y).
