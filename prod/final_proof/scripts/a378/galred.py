@@ -51,8 +51,10 @@ class Reduced:
             else: key = tuple(sorted(sup[j] & set(outer)))               # (zone convention: r_d node dofs carry M_in)
             if key not in cache:
                 fl = band if key == 'band' else [v for e in key for v in Hcols[e]]
-                U, sv, _ = np.linalg.svd(np.array(fl).T, full_matrices=False)
-                cache[key] = (orth(packcols(fl)), U[:, sv > tol*sv.max()])
+                if key == 'band': Wk = np.array(fl).T                     # v101: exact selection (keeps Wm sparse)
+                else:
+                    U, sv, _ = np.linalg.svd(np.array(fl).T, full_matrices=False); Wk = U[:, sv > tol*sv.max()]
+                cache[key] = (orth(packcols(fl)), Wk)
                 log(f"[galred] basis set {key if key == 'band' else key[:3]} built ({len(cache)} sets, dof {j}/{C.n})")
             self.Q.append(cache[key][0]); self.W.append(cache[key][1])
         self.dims = [q.shape[1] for q in self.Q]; self.N = sum(self.dims) + 1
