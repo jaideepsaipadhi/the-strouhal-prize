@@ -1,0 +1,4 @@
+nohup: ignoring input
+24,14,48,8: UPPER ||P F|| in-space <= 3.9691e-02  tails <= 1.1154e-01  total <= 1.1840e-01   (RMAX=100)
+24,14,48,8: LOWER ||P F|| in-space = 2.3907e-03  tail|k|>K = 4.8965e-04  tail|m|>M = 1.1147e-01  (Ns=1000)
+in-space by |k| (lower, upper): k0:1.4e-03/2.4e-02 k1:1.3e-03/2.2e-02 k2:4.1e-04/2.0e-02 k3:1.1e-03/6.9e-03 k4:6.9e-04/7.6e-03 k5:5.7e-04/2.9e-03 k6:1.8e-04/1.5e-03 k7:1.4e-04/5.6e-04 k8:5.1e-05/2.5e-04

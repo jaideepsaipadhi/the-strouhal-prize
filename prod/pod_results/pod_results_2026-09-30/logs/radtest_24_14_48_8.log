@@ -1,0 +1,24 @@
+[gal_newton] memory cap 20.0 GB (guard at 90%; cgroup 66.1 GB), threads 32, GAL_PC=(gal_pc.make_pc)
+[gal_newton] prolonging seed 16,10,48,8 -> 24,14,48,8
+[gal_newton] DtN Omega anchor for the final solve: 0.441
+[gal_newton] Krylov workspace 0.98 GB (n=238137, restart 300, defl 60)
+[gal_newton] size=24,14,48,8 n=238137 Re 65 -> 65
+[gal_bc] row-B DtN = symbol (auto; M=48, threshold 350)
+[gal_pc] oseen PC 24,14,48,8: bm=1 f64 LU nnz=2.27e+08 (900/unknown) woodbury ranks [98, 97].. build 2973s
+[Re=65 it   0] |R|=6.024e+00 k0=1.8e+00 k1=3.6e+00 k2=3.3e+00 k3-5=9.8e+00 k6-8=3.8e+00 ph=3e-19 Om=0.4414354323 St=0.14051326 Cd=1.390852 pc=OseenPC:0 dt=0.0s rss=8.76G mem=9.13G
+[Re=65 it   1] |R|=6.025e-01 k0=1.1e-01 k1=1.8e-01 k2=2.6e-01 k3-5=1.0e+00 k6-8=5.4e-01 ph=4e-19 Om=0.4417560844 St=0.14061533 Cd=1.390428 lam=1 gmres=14 eta=1.0e-01 defl=6 pc=OseenPC:1 dt=200.8s rss=8.83G mem=9.20G
+          gmres   50 rel~5.54e-02 (eta 9.0e-03) defl=6 633s
+          gmres  100 rel~1.08e-02 (eta 9.0e-03) defl=6 1273s
+[Re=65 it   2] |R|=7.329e-03 k0=2.9e-03 k1=5.6e-03 k2=4.0e-03 k3-5=1.0e-02 k6-8=7.1e-03 ph=6e-18 Om=0.4414285134 St=0.14051106 Cd=1.391110 lam=1 gmres=115 eta=9.0e-03 defl=21 pc=OseenPC:2 dt=1493.0s rss=8.99G mem=9.36G
+          gmres   50 rel~4.97e-01 (eta 1.3e-04) defl=21 628s
+          gmres  100 rel~5.24e-02 (eta 1.3e-04) defl=21 1259s
+          gmres  150 rel~1.39e-03 (eta 1.3e-04) defl=21 1905s
+[Re=65 it   3] |R|=1.973e-03 k0=7.5e-04 k1=1.1e-03 k2=1.5e-03 k3-5=3.0e-03 k6-8=1.6e-03 ph=4e-18 Om=0.4415317559 St=0.14054392 Cd=1.391190 lam=1 gmres=178 eta=1.3e-04 defl=27 pc=OseenPC:3 dt=2293.8s rss=9.07G mem=11.08G
+          gmres   50 rel~2.85e-01 (eta 6.5e-02) defl=27 658s
+[Re=65 it   4] |R|=1.241e-04 k0=6.5e-05 k1=1.2e-04 k2=8.8e-05 k3-5=1.4e-04 k6-8=1.1e-04 ph=3e-18 Om=0.4415343990 St=0.14054476 Cd=1.391196 lam=1 gmres=88 eta=6.5e-02 defl=31 pc=OseenPC:4 dt=1240.4s rss=9.12G mem=12.91G
+          gmres   50 rel~7.17e-01 (eta 3.6e-03) defl=31 654s
+          gmres  100 rel~3.42e-01 (eta 3.6e-03) defl=31 1364s
+          gmres  150 rel~1.55e-02 (eta 3.6e-03) defl=31 2067s
+[Re=65 it   5] |R|=5.094e-07 k0=2.9e-07 k1=4.5e-07 k2=3.4e-07 k3-5=6.4e-07 k6-8=3.8e-07 ph=2e-18 Om=0.4415327145 St=0.14054423 Cd=1.391193 lam=1 gmres=165 eta=3.6e-03 defl=32 pc=OseenPC:5 dt=2294.0s rss=9.14G mem=17.05G
+          gmres   50 rel~5.31e-01 (eta 9.8e-04) defl=32 661s
+[gal_newton] ABORT (memory): memory 18.25 GB > 90% of cap 20.0 GB at GMRES it 6/80; last accepted iterate is in /workspace/radtest_24_14_48_8.npz

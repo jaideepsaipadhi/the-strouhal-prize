@@ -1,0 +1,19 @@
+### 2026-09-30 01:40:36 python3 gal_newton.py --seed /workspace/gal_run_R200/s0_dns.npz --size 19,10,48,8 --out /workspace/gal_run_R200/s1_k8.npz --maxit 30 --tol 1e-10 --memcap 55 --threads 64 --gmres-restart 300 --defl-k 60
+[gal_newton] memory cap 55.0 GB (guard at 90%; cgroup 66.1 GB), threads 64, GAL_PC=(gal_pc.make_pc)
+[gal_newton] DtN Omega anchor for the final solve: 0.457
+[gal_newton] Krylov workspace 0.52 GB (n=126073, restart 300, defl 60)
+[gal_newton] size=19,10,48,8 n=126073 Re 65 -> 65
+[gal_bc] row-B DtN = symbol (auto; M=48, threshold 350)
+[gal_pc] oseen PC 19,10,48,8: bm=1 f64 LU nnz=6.09e+07 (456/unknown) woodbury ranks [98, 97].. build 456s
+[Re=65 it   0] |R|=1.240e-01 k0=1.2e-04 k1=7.5e-05 k2=1.2e-04 k3-5=1.9e-03 k6-8=2.5e-01 ph=2e-19 Om=0.4565873057 St=0.14533625 Cd=1.455691 pc=OseenPC:0 dt=0.0s rss=2.53G mem=17.56G
+[Re=65 it   1] |R|=9.804e-03 k0=2.3e-03 k1=4.1e-03 k2=2.4e-03 k3-5=9.1e-03 k6-8=1.6e-02 ph=4e-18 Om=0.4565884211 St=0.14533661 Cd=1.455706 lam=1 gmres=8 eta=1.0e-01 defl=4 pc=OseenPC:1 dt=68.3s rss=2.55G mem=17.60G
+          gmres   50 rel~9.13e-03 (eta 5.6e-03) defl=4 360s
+[Re=65 it   2] |R|=5.501e-05 k0=2.4e-05 k1=5.3e-05 k2=4.0e-05 k3-5=6.6e-05 k6-8=4.7e-05 ph=1e-18 Om=0.4565896878 St=0.14533701 Cd=1.455705 lam=1 gmres=74 eta=5.6e-03 defl=20 pc=OseenPC:2 dt=545.2s rss=2.71G mem=18.01G
+          gmres   50 rel~5.99e-01 (eta 2.8e-05) defl=20 381s
+          gmres  100 rel~2.01e-02 (eta 2.8e-05) defl=20 759s
+          gmres  150 rel~1.05e-04 (eta 2.8e-05) defl=20 1271s
+[Re=65 it   3] |R|=7.208e-07 k0=2.9e-07 k1=4.1e-07 k2=5.2e-07 k3-5=1.0e-06 k6-8=6.3e-07 ph=3e-18 Om=0.4565906003 St=0.14533730 Cd=1.455706 lam=1 gmres=161 eta=2.8e-05 defl=27 pc=OseenPC:3 dt=1402.1s rss=2.81G mem=18.29G
+          gmres   50 rel~9.02e-02 (eta 1.5e-04) defl=27 516s
+          gmres  100 rel~1.49e-03 (eta 1.5e-04) defl=27 1033s
+[Re=65 it   4] |R|=9.958e-11 k0=7.7e-11 k1=9.9e-11 k2=5.9e-11 k3-5=9.7e-11 k6-8=7.0e-11 ph=4e-18 Om=0.4565906003 St=0.14533730 Cd=1.455706 lam=1 gmres=122 eta=1.5e-04 defl=32 pc=OseenPC:4 dt=1224.4s rss=2.86G mem=4.89G
+[gal_newton] done: converged=True |R|=9.958e-11 Re=65
