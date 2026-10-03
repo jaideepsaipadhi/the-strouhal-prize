@@ -1,0 +1,24 @@
+[328] TNORM=global CLOSE=drop MODEBLIND=0 KC=4 NC=48 NETA=4 INNER=0 LIN=280.0 amps=trace A1=0.4975 cN=0.146 blocks=33
+[7s] N=1584
+[10s] kap0=0.01507  quad terms=2042
+   s0: lam=0.01692 (A1=0.00842) its=3 ds=0.05 dlam/ds=+3.384e-01
+   s1: lam=0.04062 (A1=0.02021) its=3 ds=0.07 dlam/ds=+3.388e-01
+   s2: lam=0.07388 (A1=0.03676) its=3 ds=0.098 dlam/ds=+3.398e-01
+   s3: lam=0.12064 (A1=0.06002) its=4 ds=0.137 dlam/ds=+3.415e-01
+   s4: lam=0.18657 (A1=0.09282) its=4 ds=0.192 dlam/ds=+3.442e-01
+   s5: lam=0.25577 (A1=0.12724) its=4 ds=0.2 dlam/ds=+3.470e-01
+   s6: lam=0.32551 (A1=0.16194) its=4 ds=0.2 dlam/ds=+3.495e-01
+   s7: lam=0.39574 (A1=0.19688) its=4 ds=0.2 dlam/ds=+3.518e-01
+   s8: lam=0.46638 (A1=0.23203) its=4 ds=0.2 dlam/ds=+3.538e-01
+   == at A1=0.2228 (lam 0.44784): ||J^-1||_inf = 578  |F|=1.6e-16
+   s9: lam=0.53740 (A1=0.26736) its=4 ds=0.2 dlam/ds=+3.556e-01
+   s10: lam=0.60878 (A1=0.30287) its=4 ds=0.2 dlam/ds=+3.574e-01
+   s11: lam=0.68051 (A1=0.33855) its=3 ds=0.2 dlam/ds=+3.593e-01
+   s12: lam=0.75260 (A1=0.37442) its=3 ds=0.2 dlam/ds=+3.610e-01
+   s13: lam=0.82505 (A1=0.41046) its=3 ds=0.2 dlam/ds=+3.628e-01
+   s14: lam=0.89783 (A1=0.44667) its=3 ds=0.2 dlam/ds=+3.645e-01
+   s15: lam=0.97094 (A1=0.48304) its=3 ds=0.2 dlam/ds=+3.661e-01
+   s16: lam=1.04436 (A1=0.51957) its=3 ds=0.2 dlam/ds=+3.676e-01
+[49s] no fold up to lam=1.0444 (A1=0.5196)
+   at lam=1.0444: |J v_null|=3.088e-03 (||J||_2 6.769e+02); null vector weight by block: -1,0:0.11, -1,2:0.19, -1,4:0.18, -1,6:0.13, 1,0:0.18, 1,2:0.59, 1,4:0.64, 1,6:0.31, 2,1:0.06, 2,3:0.07, 2,5:0.06
+[53s] wrote f328_K4_n48_e4_drop.json

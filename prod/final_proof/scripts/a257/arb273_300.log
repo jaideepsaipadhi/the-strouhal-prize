@@ -1,0 +1,36 @@
+cell Lb 0.1 hf 0.12 rho 0.09 fb 0.95 fy 0.9 beta 13 ay 1 tau 2 NR 300 NT 1200
+UPPER  I1 90.92252  I2 145.84021  I3 2.76189
+  Om 0.00 delta 0.000  T <= 236.763   S-coef <= 2.7619
+  Om 0.00 delta 0.090  T <= 315.083   S-coef <= 3.6755
+  Om 0.00 delta 0.155  T <= 413.988   S-coef <= 4.8293
+  Om 0.00 delta 0.167  T <= 439.455   S-coef <= 5.1264
+  Om 0.00 delta 0.200  T <= 528.935   S-coef <= 6.1702
+  Om 0.50 delta 0.000  T <= 238.144   S-coef <= 2.7619
+  Om 0.50 delta 0.090  T <= 316.921   S-coef <= 3.6755
+  Om 0.50 delta 0.155  T <= 416.403   S-coef <= 4.8293
+  Om 0.50 delta 0.167  T <= 442.019   S-coef <= 5.1264
+  Om 0.50 delta 0.200  T <= 532.020   S-coef <= 6.1702
+cell Lb 0.1 hf 0.3 rho 0.09 fb 0.95 fy 0.9 beta 13 ay 1 tau 0 NR 300 NT 1200
+UPPER  I1 56.16394  I2 93.67803  I3 2.22572
+  Om 0.00 delta 0.000  T <= 149.842   S-coef <= 2.2257
+  Om 0.00 delta 0.090  T <= 187.376   S-coef <= 2.7832
+  Om 0.00 delta 0.155  T <= 228.762   S-coef <= 3.3980
+  Om 0.00 delta 0.167  T <= 238.486   S-coef <= 3.5424
+  Om 0.00 delta 0.200  T <= 270.055   S-coef <= 4.0113
+  Om 0.50 delta 0.000  T <= 150.955   S-coef <= 2.2257
+  Om 0.50 delta 0.090  T <= 188.768   S-coef <= 2.7832
+  Om 0.50 delta 0.155  T <= 230.460   S-coef <= 3.3980
+  Om 0.50 delta 0.167  T <= 240.257   S-coef <= 3.5424
+  Om 0.50 delta 0.200  T <= 272.061   S-coef <= 4.0113
+cell Lb 0.1 hf 0.12 rho 0.09 fb 0.95 fy 0.9 beta 13 ay 1 tau 1 NR 300 NT 1200
+UPPER  I1 71.32285  I2 109.61803  I3 2.28178
+  Om 0.00 delta 0.000  T <= 180.941   S-coef <= 2.2818
+  Om 0.00 delta 0.090  T <= 227.702   S-coef <= 2.8715
+  Om 0.00 delta 0.155  T <= 279.954   S-coef <= 3.5304
+  Om 0.00 delta 0.167  T <= 292.338   S-coef <= 3.6866
+  Om 0.00 delta 0.200  T <= 332.829   S-coef <= 4.1972
+  Om 0.50 delta 0.000  T <= 182.082   S-coef <= 2.2818
+  Om 0.50 delta 0.090  T <= 229.137   S-coef <= 2.8715
+  Om 0.50 delta 0.155  T <= 281.719   S-coef <= 3.5304
+  Om 0.50 delta 0.167  T <= 294.182   S-coef <= 3.6866
+  Om 0.50 delta 0.200  T <= 334.928   S-coef <= 4.1972

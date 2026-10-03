@@ -1,0 +1,11 @@
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+GAL_DTN_KNZ=off  |R| 5.3833e-03   |k!=0 trace rows of R| 3.6347e-07
+random field   k!=0 trace rows: rel err h=1e-4 2.14e-16  h=1e-6 9.96e-15   |J v|_rows 3.397780e+00
+Omega          k!=0 trace rows: rel err h=1e-4 9.23e-07  h=1e-6 1.74e-09   |J v|_rows 1.317093e-06
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+[gal_bc] row-B DtN at k != 0 = exact arb tables at Omega* = 0.4791847999 (GAL_DTN_KNZ=arb, doc 326)
+GAL_DTN_KNZ=arb  |R| 5.4883e-03   |k!=0 trace rows of R| 1.7922e-03
+random field   k!=0 trace rows: rel err h=1e-4 2.99e-16  h=1e-6 2.16e-14   |J v|_rows 5.263509e+00
+Omega          k!=0 trace rows: rel err h=1e-4 2.28e-10  h=1e-6 2.20e-10   |J v|_rows 2.880656e-04

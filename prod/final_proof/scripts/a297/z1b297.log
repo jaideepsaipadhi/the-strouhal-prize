@@ -1,0 +1,6 @@
+[UNFOLD (consistent: kappa=1 everywhere)] C_dtau = m2 = 11.1728 | Z2 [1650.943 +/- 9.29e-5] | threshold [0.640698 +/- 4.55e-9] K_tr | Z1 budget (K_tr=1, eta=0) = [0.199564 +/- 1.29e-7]
+   f_r row (IND, 263 x kappa 282)     eps_f = e0 F0 = [0.0279335 +/- 4.82e-8]  Z1_b' = [0.312096 +/- 5.35e-8]  ([1.564 +/- 1.11e-4] of budget)  ; F0 needed for whole budget <= [0.30937 +/- 1.66e-6]
+   all-f0 row E (248, x kappa)        eps_f = e0 F0 = [0.200361 +/- 5.21e-8]  Z1_b' = [2.23859 +/- 3.97e-6]  ([11.22 +/- 2.57e-3] of budget)  ; F0 needed for whole budget <= [0.30937 +/- 1.66e-6]
+[FOLD m2 (for comparison)] C_dtau = m2 = 12.2383 | Z2 [1656.925 +/- 3.01e-4] | threshold [0.643020 +/- 4.30e-7] K_tr | Z1 budget (K_tr=1, eta=0) = [0.198115 +/- 1.10e-8]
+   f_r row (IND, 263 x kappa 282)     eps_f = e0 F0 = [0.0279335 +/- 4.82e-8]  Z1_b' = [0.341859 +/- 1.43e-7]  ([1.726 +/- 4.41e-4] of budget)  ; F0 needed for whole budget <= [0.28039 +/- 3.66e-6]
+   all-f0 row E (248, x kappa)        eps_f = e0 F0 = [0.200361 +/- 5.21e-8]  Z1_b' = [2.45208 +/- 1.34e-6]  ([12.38 +/- 2.96e-3] of budget)  ; F0 needed for whole budget <= [0.28039 +/- 3.66e-6]

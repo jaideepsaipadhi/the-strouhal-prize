@@ -1,0 +1,30 @@
+{
+ "orbit": "R300_23_14_128_8_ledger_v69",
+ "R": 300.0,
+ "Omega": 0.4392314457,
+ "D": 1.37,
+ "ETA": 6,
+ "per_k": [
+  {
+   "k": 1,
+   "A": 0.2228,
+   "gamma": 0.003962
+  },
+  {
+   "k": 2,
+   "A": 0.001445,
+   "gamma": 1.0
+  },
+  {
+   "k": 3,
+   "A": 3.05e-05,
+   "gamma": 1.0
+  },
+  {
+   "k": 4,
+   "A": 3.8e-07,
+   "gamma": 1.0
+  }
+ ],
+ "note": "ledger v69/v70 scalars; gamma_k>=2 unused by street312 (uses -Re lam_k)"
+}

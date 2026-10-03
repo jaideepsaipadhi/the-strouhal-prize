@@ -1,0 +1,99 @@
+== inputs ==
+Z2_A             1938.25        [float-on-arb]  <a341/chain341_lam341.log (Lambda_w transferred)>
+Z2_A_342band     1881.17        [float-on-arb]  <a342/chain342_xv29.9_band.log>
+Z2_A_r280        1846.91        [float-on-arb (Lambda not recomputed)]  <a342/chain342_r280_xv37.2_rf.log>
+loop_A           0.889          [planning float on arb]  <341 sec.3 (N3 loop, Lambda_w)>
+b                294            [IND (log-extrap Re 47.86; d3cert65 POD)]  <291 sec.3>
+Y_int            3.3e-07        [stand-in]  <291 sec.4 (C3 stand-in Y_A = K_tr*Y_int)>
+lnB_margin       0.075          [arb, conditional on a_U]  <291 sec.1>
+T_exact          0.0026         [arb consts / IND c_N]  <ledger v81 (au315 at A1 0.1127)>
+T_mod            0.0237         [arb consts / IND c_N]  <ledger v81>
+T_target         0.0633         [margin choice (cap 0.0911)]  <292/318>
+A1               0.113          [IND (POD orbit, clean r=280)]  <ledger v80, 343>
+A1_305           0.4975         [provisional (305 task input)]  <305 header>
+cN_exact         0.544          [IND]  <ledger v81 (r=280 exact-phase chain)>
+cN_mod           5.43           [IND]  <ledger v81 (modulus chain)>
+cN_model         0.146          [MODEL]  <305/324>
+Lip0S_305        0.193          [IND]  <305 sec.4.1 at A1 .4975, c_N .146>
+LS0_diag_305     3.1            [IND]  <305 sec.4.2 (diagonal D^-1 only)>
+LS0_true_305     18.6           [IND]  <305 sec.4.2 (true core inverse, x6)>
+G_core           2.86           [IND]  <343 (resolved core K<=3, n240)>
+Jinv             276            [IND]  <343>
+B_omega          9.1            [IND]  <343 (fac 3.35)>
+Z2_omega         43.1           [IND]  <343>
+Y_omega          5.9e-10        [IND (pipeline k<=3)]  <343>
+r_S_low          0.7            [IND lower bound (plain W-sup split)]  <343 sec.2 (z_Kr .433, z_rK 1.10)>
+q_r              0.02           [IND]  <343 (tail quadratic)>
+Z_K              1.93           [IND, NOT converged (n_c 160/320)]  <343>
+c1               1.4126         [arb]  <309/105 v67>
+c_z              12.8852        [arb]  <249/295>
+NA               1153.7         [IND (coarse ckpt, Fix(S))]  <326 (d)>
+cS2              12             [placeholder (closed form, arb owed)]  <326 sec.3>
+eps_K0           0.05           [allocation (326 choice)]  <326 sec.3>
+sym_rel_k1       0.000104       [IND]  <326 (a) symbol remainder k=1 (removed by exact rows)>
+Z1c_target       0.003          [requirement (75)]  <105 sec.5.4>
+item6            0.006621       [arb (structural)]  <327 item 6>
+xy_bandD         1.6802         [arb inputs (m=0 DTN) + 286 cells]  <344>
+xy_gate          2              [gate]  <286/344>
+Kstar_W2         1.5175e+06     [REDUCED float sweep]  <309/295/316>
+Kstar_W0         2.3658e+06     [REDUCED float sweep]  <309/295/316>
+dwee_tail_W2     0.1476         [REDUCED]  <294 O15 [v68 DTN]>
+dwee_tail_W0     0.1296         [REDUCED]  <294 O15 [v68 DTN]>
+Gc               302.574        [arb]  <302 lomega.py>
+Ge               553.647        [arb]  <302 lomega.py>
+
+== Z1 budget (group-A normalisation) ==
+341 Lambda_w   Z2  1938.25 thr 0.7522  Z1_max(Ktr1,eta0) 0.1327  (eta .05: 0.1102; Ktr 1.1: 0.0904; Ktr_max 1.329)
+342 band       Z2  1881.17 thr 0.7300  Z1_max(Ktr1,eta0) 0.1456  (eta .05: 0.1234; Ktr 1.1: 0.1039; Ktr_max 1.370)
+342 r280 rf    Z2  1846.91 thr 0.7167  Z1_max(Ktr1,eta0) 0.1534  (eta .05: 0.1314; Ktr 1.1: 0.1121; Ktr_max 1.395)
+user lo 1817   Z2  1817.00 thr 0.7051  Z1_max(Ktr1,eta0) 0.1603  (eta .05: 0.1385; Ktr 1.1: 0.1193; Ktr_max 1.418)
+user hi 2092   Z2  2092.00 thr 0.8119  Z1_max(Ktr1,eta0) 0.0990  (eta .05: 0.0756; Ktr 1.1: 0.0550; Ktr_max 1.232)
+
+== street <-> A loop (O16 x O17), rescaled from 305 (linear in A1 and c_N) ==
+Lip_0S[model  ] = 0.0438
+Lip_0S[exact  ] = 0.1633
+Lip_0S[modulus] = 1.6304
+L_S0 [diag   ] = 0.7041
+L_S0 [Gcore  ] = 2.0138
+L_S0 [x6(305)] = 4.2247
+Schur term z_AS = Lip_0S * L_S0 / (1 - r_S):
+  [plain split r>=.70                    ] c_N model  : diag:0.103  Gcore:0.294  x6(305):0.617
+  [plain split r>=.70                    ] c_N exact  : diag:0.383  Gcore:1.096  x6(305):2.300
+  [plain split r>=.70                    ] c_N modulus: diag:3.827  Gcore:10.944  x6(305):22.960
+  [interface folded, r=q_r+Z_K(.10 hyp)  ] c_N model  : diag:0.035  Gcore:0.100  x6(305):0.210
+  [interface folded, r=q_r+Z_K(.10 hyp)  ] c_N exact  : diag:0.131  Gcore:0.374  x6(305):0.784
+  [interface folded, r=q_r+Z_K(.10 hyp)  ] c_N modulus: diag:1.305  Gcore:3.731  x6(305):7.827
+
+== street block NK (343 form: 4 B^2 Z2 Y < 1) ==
+threshold Y_omega <= 7.005e-05; pipeline Y_omega 5.9e-10; margin x1.19e+05  (valid only if r_S < 1; Z_K+r_S >= 2.63 now)
+
+== core <-> exterior ring loop (117-T / 306 transparency) ==
+Pi_c(k) <= c_S2 * N_A * ||rho_h,k||_N ; amplification c_S2*N_A = 1.384e+04
+requirement for allocation eps_K0=0.05: ||rho_h,0||_N <= 3.61e-06  (edge share /4: 9.03e-07; 326: 8.7e-7)
+symbol rows (k!=0, rel 1e-4) would give Pi ~ 7.20 per unit ||omega|| (FAILS) -> exact k!=0 tables mandatory
+
+== high-k / exterior gates (separate block conditions) ==
+band D x*y(120) = 1.6802 <= 2.0  margin s = 1.0910 (344 quotes 1.1052 on scale)
+Delta w_ee^tail = 0.1476 (W2) / 0.1296 (W0) at K* 1.5175e+06/2.3658e+06
+
+== Omega column ==
+L_Omega = theta*max(242.06, 442.92/theta_X)  (lambda_Omega=0.4 => 242.06/442.92, matches 302)
+
+== item 5 (a_U, feeds ln B) ==
+T exact 0.0026 / modulus 0.0237 vs target 0.0633: PASS x2.67 worst route
+
+== Z1 assembly vs budget ==
+budget Z1_max = 0.1327 (341, Ktr 1, eta 0)
+  Z1_Mr folded (O1)                                    0.0000  [REDUCED]
+  item 6 (b') C_ag/C_mv -> ln B, not Z1                0.0000  [arb structural]
+  O4 row mismatch (rows certified 342; s=0 bin float)  0.0000  [POD]
+  Z1^c core certified defect (requirement 75)          0.0030  [MISSING (certinv2 pod)]
+  k=0 transparency loop (allocation)                   0.0500  [MISSING (orbit rho_h, N_A prod)]
+  k>=1 transparency loops (allocation, 1/4 of eps)     0.0125  [MISSING (exact tables, orbit)]
+  Omega remainder chi2 B_w zeta (into w_ee/A)          0.0000  [MISSING (zeta per k)]
+  subtotal without street = 0.0655; room left for z_AS = 0.0672
+  + z_AS('interface folded, r=q_r+Z_K(.10 hyp)', 'exact', 'diag'): 0.131 -> Z1 0.196 vs 0.1327: FAIL  (NK lhs (1-Z1)^2 = 0.6461 vs thr 0.7522)
+  + z_AS('interface folded, r=q_r+Z_K(.10 hyp)', 'exact', 'Gcore'): 0.374 -> Z1 0.439 vs 0.1327: FAIL  (NK lhs (1-Z1)^2 = 0.3144 vs thr 0.7522)
+  + z_AS('plain split r>=.70', 'exact', 'Gcore'): 1.096 -> Z1 1.162 vs 0.1327: FAIL  (NK lhs (1-Z1)^2 = nan vs thr 0.7522)
+  + z_AS('plain split r>=.70', 'modulus', 'x6(305)'): 22.960 -> Z1 23.025 vs 0.1327: FAIL  (NK lhs (1-Z1)^2 = nan vs thr 0.7522)
+best-case z_AS over all scenarios = 0.0351

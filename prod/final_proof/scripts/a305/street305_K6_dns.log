@@ -1,0 +1,11 @@
+R0=300.0 KC=6 n_x=310 (H0=3.0, S1=600.0, SMAX=6000.0) unknowns=3720; A_j(R0)={1: 0.49751, 2: 0.06292, 3: 0.04536, 4: 0.00922, 5: 0.0038, 6: 0.00146, 7: 0.00069}
+[67s] nonlocal blocks built
+[67s] assembled 3720x3720
+[245s] Gamma_core=52.27  G_core=1985  G_diag=219.1  Ghat=||(I-T)^-1||=118.4
+   ||D^-1 N||=1.37 (nonlocal BS alone, exact-minus-local)  ||D^-1 E||=3.729 (street couplings)  ||T||=3.904  Z0=||I-A_N L_N||=2.24e-12
+   BS truncation beyond SMAX (relative to local M, W-weighted): {1: np.float64(0.008517800087759483), 2: np.float64(9.071410942959919e-07), 3: np.float64(0.00023347298592294545), 4: np.float64(1.1432396244370041e-07), 5: np.float64(5.13869020663931e-05), 6: np.float64(3.465942431088634e-08)}
+   z12 = ||L_K^-1 E_KT|| direct = 2.956  (product bound Ghat*cout = 45.57); r_direct = 1.415, r_product = 4.663
+   tail @K_c=6: qT=0.499 cin=0.39 cout=0.385 nT=0.0331 -> small-gain r = 1.41
+   O17 LS0 = 16.07 (diag-only inverse 3.105); O16 L0S / loop: cN 0.146: 0.2232 / 1.894, cN 7.47: 11.42 / 13.55
+   Z2_S (street rows, v=1) = 51.69; B_S = inf; NK closes iff ||Y||_S < 0
+[297s] wrote /root/cyl/prod/final_proof/scripts/a305/street305_K6_dns.json

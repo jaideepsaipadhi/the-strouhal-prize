@@ -1,0 +1,838 @@
+"""gal_pc.py -- preconditioner for the Galerkin periodic-orbit Newton system  (v23, owner: pc).
+
+CONTRACT.  Every matrix entry comes from gal_jac (gal_jac.block / gal_jac._trace_rows_c / gal_jac.border):
+the SAME code path as the Jacobian action (block == jac_array to ~1e-16, tests/test_pc.py).  The only
+modification is DROPPING Galerkin entries with |m - m'| > bm (angular band); it is recorded in P.report.
+Nothing is ever degraded silently: if the chosen configuration does not fit the memory cap, make_pc
+raises GalPCMemoryError (a MemoryError) BEFORE assembling anything; gal_newton turns that into
+PCUnavailable (no identity fallback).
+
+DEFAULT = mode 'coupled'  (PackedBandedPC).  P^{-1} is the REAL Fix(S)-packed Jacobian that gal_newton
+sees -- all harmonics k = -K..K coupled INCLUDING the conjugate couplings c_k <-> conj c_{-k}, the Fix(S)
+fold m <-> -m -- with the Galerkin couplings |m-m'| > bm dropped:
+    A_pk = Pr Re(J_C U) + Pi Im(J_C U),     J_C = [gal_jac.block(k, kp, bm)]_{k=0..K, kp=-K..K}
+(U = gf.unpack, Pr/Pi = gf.pack as sparse maps).  The outer-boundary closure rows (Oseen DtN, DENSE in m)
+are kept EXACTLY (trace='full'): their off-band part is a low-rank row update handled by a Woodbury
+capacitance (rank = number of closure rows, ~2 per packed (k,m) slot).  A_pk is equilibrated (row, col)
+and factorized by a banded real LU (m-major order, NATURAL => fill confined to the band, predictable).
+Omega column u = dR/dOmega and phase row phi (gal_jac.border): exact 1x1 Schur complement.
+bm >= 2M (bm='full') makes P = J^{-1} exactly (1 GMRES iteration; verified).
+
+WHY NOT the time-mean (k-block-diagonal) PC any more (measured, 6,8,8,2 at the Re=65 N40 spec seed,
+right-preconditioned GMRES to 1e-8): time-mean exact per k (full m band) 174 its; + k-coupling |k|<=1
+94 its (stalls at 1.5e-4); all k coupled 1 it.  The k = 1 fluctuation is ~70% of the free-stream
+coefficient, so harmonic coupling is O(1).  Legacy time-mean PC: make_pc(..., mode='timemean').
+WHY NOT per-m (block-diagonal in m) solvers: the free stream couples m <-> m+-1 at O(U r/(nu m)) >> 1
+in the far field: bm = 0 stalls (rel.res 0.86 after 400 its); block Gauss-Seidel / SGS sweeps in m
+DIVERGE (amplification 1e5); a p-two-level (exact m-coupled coarse radial space + per-m bubbles) stalls
+at 0.96.  The m-coupled far-field (Oseen) operator must be factorized.
+
+MEMORY (pc_memory_gb): banded LU of a real L x L matrix, L = gf.fixS_dim(K,M)*nj, slab width
+w = (2K+1)*nj reals per angular index; NATURAL-order fill nnz ~ L*w*(A0 + A1*min(bm,M)) (LU_FILL, an
+upper bound of every measured case, ratio 0.79-0.99) capped by L*(3bw+1) and L^2.  Modelled GB
+(f64, trace=full):  stage 1 16,10,48,8: bm=1 13, bm=4 35, bm=8 64, full 220;  stage 2 16,14,160,16:
+bm=1 400;  PRODUCTION 28,64,603,25 (nj=1737, L=5.3e7, w=8.9e4): bm=1 2.3e5 GB.  The legacy time-mean PC
+(k-block-diagonal) is 7.2e3 GB at production (bm=1) and does not converge at orbit amplitude anyway.
+No factorization-based PC fits production under 35 GB (4 orders of magnitude); see API.md gal_pc.
+Run  python3 gal_pc.py memory E,p,M,K [bm]  for the table (first line = GB; exit 4 if > cap).
+
+v24 MODE 'oseen' (OseenPC, the polishing PC; see API.md gal_pc): per k the time-mean linearisation with
+|m-m'| <= bm (default 1) and the closure rows exact (Woodbury, rank 86+1 per k at M = 603).  On a synthetic
+Karman state (tests/test_pc.py::wake_state) bm=1 needs 31-42 GMRES its (sizes to 8,8,24,3 / 6,8,48,2);
+bm = 0 (per-(k,m) radial blocks = candidate (a)), coarse-space and radially/m-restricted couplings, and block
+ILU all stall or blow up: the free-stream m <-> m+-1 advection is needed at every r, radial dof and m.
+Fits stage 2 (16,14,160,16: 22 GB) but NOT production: doc80,603,25 (nj = 1452) bm=1 5.3e3 GB, bm=0 332 GB.
+Sizes 'doc80,M,K' use gal_basis.RadialBasis.from_layout('doc80').
+"""
+import os
+import sys
+import time
+import numpy as np
+import scipy.sparse as sp
+import scipy.sparse.linalg as spla
+import scipy.linalg as sla
+
+try:
+    import gal_jac as J
+    STANDIN = False
+except ImportError:          # STAND-IN (tests only)
+    import gal_jac_standin as J
+    STANDIN = True
+
+if os.environ.get("GAL_FAST_EVAL", "") == "1" and not STANDIN:    # v61, default OFF: memoised basis/test fields
+    import gal_pc_par as _gpp
+    _gpp.install_fast_eval()
+
+
+class GalPCMemoryError(MemoryError):
+    """Raised by make_pc BEFORE any assembly when the modelled PC memory exceeds the cap."""
+
+
+DEFAULT_MEMCAP_GB = 35.0    # PC budget; gal_newton passes memcap_gb (min(GAL_PC_CAP_GB, guard headroom))
+DEFAULT_BM = "full"         # angular band |m-m'| <= bm of the kept Galerkin couplings; 'full' = 2M = exact J^{-1}.
+                            # Measured on seed states: bm < ~M does not converge (6,8,16,2: bm=8 95 its, 16: 2).
+DEFAULT_TRACE = "full"      # closure rows kept exactly (Woodbury); 'band' = truncate them like the rest
+DEFAULT_DTYPE = "f64"       # LU storage: 'f64' | 'f32' (half memory; PC-only accuracy loss)
+DEFAULT_MODE = "coupled"    # 'coupled' (PackedBandedPC) | 'timemean' (legacy PackedPC)
+
+# LU fill calibration (NATURAL order, m-major, real packed, equilibrated), nnz(L+U)/(L*w) = A0 + A1*bm,
+# measured on real gal_jac operators (see tests/test_pc.py::test_fill_model; max over sizes, +10%).
+LU_FILL = (1.4, 2.1)
+BYTES = {"f64": 11, "f32": 7}   # resident bytes per LU nnz (SuperLU, measured VmRSS 10.1 / 6.2, +10%)
+
+
+# ======================================================================= sizes / memory model
+def _parse(size):
+    """Size -> (spec, p, M, K) via gal_core.parse_size / size_str (API.md SIZE SPEC): 'E,p,M,K[,Lx]',
+    'doc80[_small],M,K[,Lx]' (bare doc80 = L1).  spec = canonical gal_core.size_str; p = (max) degree."""
+    import gal_core as gc
+    d = gc.parse_size(size)
+    return gc.size_str(size), int(d["p"]), int(d["M"]), int(d["K"])
+
+
+def _nj(spec, p=None):
+    """Radial dimension of the size's basis (gal_core.make_basis(spec).n: doc80 L1 1452, L0 1449, doc80_small 145/142)."""
+    import gal_core as gc
+    return gc.make_basis(spec).n
+
+
+def _resolve_bm(bm, M, allow0=False):
+    if bm is None:
+        bm = os.environ.get("GAL_PC_BM", DEFAULT_BM)
+    if isinstance(bm, str):
+        bm = 2 * M if bm.strip().lower() in ("full", "none", "all") else int(bm)
+    bm = int(bm)
+    if bm < 0 or (bm < 1 and not allow0):
+        raise ValueError("gal_pc: bm < 1 drops the free-stream m+-1 coupling (PC stalls); refusing")
+    return min(bm, 2 * M)
+
+
+def pc_memory_gb(size, bm=None, trace=None, dtype=None, mode=None, detail=False):
+    """Modelled peak memory (GB, 1e9 B) of make_pc(x, size, ...) incl. assembly transients.
+    detail=True returns a dict of parts.  Used by make_pc (refusal) and by run_gal.sh (python3 gal_pc.py memory)."""
+    E, p, M, K = _parse(size)
+    nj = _nj(E, p)
+    mode = mode or os.environ.get("GAL_PC_MODE", DEFAULT_MODE)
+    trace = trace or os.environ.get("GAL_PC_TRACE", DEFAULT_TRACE)
+    dtype = dtype or os.environ.get("GAL_PC_DTYPE", DEFAULT_DTYPE)
+    if mode == "oseen" and bm is None and "GAL_PC_BM" not in os.environ:
+        bm = OSEEN_DEFAULT_BM
+    bm = _resolve_bm(bm, M, allow0=(mode == "oseen"))
+    nm = 2 * M + 1
+    import gal_fourier as gf
+    L0 = gf.fixS_dim(K, M, -1)
+    L = L0 * nj
+    if mode == "timemean":
+        n = nm * nj
+        lu = (K + 1) * min(lu_nnz_model(nm, nj, bm), n * n) * 24
+        d = dict(lu=lu, work=4 * (K + 1) * n * 16, assembly=(2 * bm + 1) * nm * nj * nj * 16 * 2)
+    elif mode == "oseen":
+        d = _oseen_memory(size, E, p, M, K, nj, bm, dtype)
+    else:
+        w = (2 * K + 1) * nj
+        be = min(bm, M)                                         # folded (|m|) band: saturates at M
+        bw = min(L - 1, (be + 1) * w - 1)
+        nnz = min(L * w * (LU_FILL[0] + LU_FILL[1] * be), L * (3 * bw + 1), L * L)
+        lu = nnz * BYTES[dtype]
+        radial = min(nj, 2 * (p + 3) + 8)                       # nonzeros of a radial block row
+        a_nnz = 0.6 * L * (2 * be + 1) * (2 * K + 1) * radial  # assembled A_pk (measured ratio <= 0.49)
+        s = 2 * L0 if (trace == "full" and bm < 2 * M) else 0  # Woodbury rank (closure rows)
+        wood = 8.0 * L * s + 8.0 * s * s * 2
+        asm = (2 * bm + 1) * nm * nj * nj * 16 * 2 + 2 * (K + 1) * nm * nj * L0 * 0  # gal_jac.block dense tmp
+        d = dict(lu=lu, A=a_nnz * 12 * 2, woodbury=wood, assembly=asm, work=6 * 8.0 * L)
+    d = {k: v / 1e9 for k, v in d.items()}
+    tot = sum(d.values())
+    if detail:
+        return dict(d, total=tot, L=L, nj=nj, bm=bm, mode=mode, dtype=dtype, trace=trace)
+    return tot
+
+
+def memory_table(size, bms=(1, 2, 4, 8, 16, "full"), **kw):
+    E, p, M, K = _parse(size)
+    rows = []
+    osn = (kw.get("mode") or os.environ.get("GAL_PC_MODE", DEFAULT_MODE)) == "oseen"
+    if osn and bms == (1, 2, 4, 8, 16, "full"):
+        bms = (0, 1, 2)
+    for b in bms:
+        try:
+            rows.append((_resolve_bm(b, M, allow0=osn), pc_memory_gb(size, bm=b, **kw)))
+        except ValueError:
+            pass
+    return rows
+
+
+# ======================================================================= packed maps
+def _pack_maps(K, M):
+    """U0 ((2K+1)(2M+1) x L0, complex): gf.unpack per trailing index;  pack = Pr0 Re + Pi0 Im (L0 x N0 real)."""
+    import gal_fourier as gf
+    L0 = gf.fixS_dim(K, M, -1)
+    N0 = (2 * K + 1) * (2 * M + 1)
+    rows, cols, vals = [], [], []
+    for i in range(L0):
+        e = np.zeros((L0, 1))
+        e[i] = 1.0
+        col = gf.unpack(e, K, M, -1).reshape(-1)
+        nz = np.nonzero(col)[0]
+        rows.append(nz); cols.append(np.full(len(nz), i)); vals.append(col[nz])
+    U0 = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(N0, L0))
+    idx = (np.arange(N0) + 1.0).reshape(2 * K + 1, 2 * M + 1, 1)
+    re = np.rint(gf.pack(idx + 0j, -1)[:, 0]).astype(int)          # q+1 where pack takes Re c_q
+    im = np.rint(gf.pack(1j * idx, -1)[:, 0]).astype(int)          # q+1 where pack takes Im c_q
+    def sel(t):
+        r = np.nonzero(t)[0]
+        return sp.csr_matrix((np.ones(len(r)), (r, t[r] - 1)), shape=(L0, N0))
+    return U0, sel(re), sel(im)
+
+
+def _slot_order(U0, K, M):
+    """|m|, |k| of every packed slot i (for the m-major band ordering)."""
+    nm = 2 * M + 1
+    U = U0.tocsc()
+    am, ak = np.zeros(U.shape[1], int), np.zeros(U.shape[1], int)
+    for i in range(U.shape[1]):
+        q = U.indices[U.indptr[i]]
+        ak[i], am[i] = abs(q // nm - K), abs(q % nm - M)
+    return am, ak
+
+
+class _ProbeMemo:
+    """Memoize gal_jac._probe_R (depends on (core, Omega) only; called by every gal_jac.block)."""
+    def __enter__(self):
+        self.orig = getattr(J, "_probe_R", None)
+        if self.orig is not None:
+            memo = {}
+            def f(core, Om, _o=self.orig):
+                key = (id(core), float(Om))
+                if key not in memo:
+                    memo[key] = _o(core, Om)
+                return memo[key]
+            J._probe_R = f
+        return self
+
+    def __exit__(self, *a):
+        if self.orig is not None:
+            J._probe_R = self.orig
+
+
+# ======================================================================= the default PC
+class PackedBandedPC:
+    """See module doc.  P.apply(v) ~ J(x)^{-1} v on gal_newton's packed vectors [pack(c,-1).ravel(), Omega];
+    P.refresh(x) rebuilds at a new iterate (same options).  P.report: options, sizes, nnz, timings."""
+
+    def __init__(self, x, size, bm=None, trace=None, dtype=None, verbose=True):
+        import gal_core as gc
+        self.size = gc.size_str(size)
+        E, p, M, K = _parse(self.size)
+        self.bm = _resolve_bm(bm, M)
+        self.trace = trace or os.environ.get("GAL_PC_TRACE", DEFAULT_TRACE)
+        self.dtype = dtype or os.environ.get("GAL_PC_DTYPE", DEFAULT_DTYPE)
+        self.verbose = verbose
+        self.refresh(x)
+
+    # -------------------------------------------------------------- assembly
+    def _assemble(self, C, c, Om):
+        K, M, n = C.K, C.M, C.n
+        nm = 2 * M + 1
+        bm = self.bm
+        U0, Pr0, Pi0 = self._maps
+        In = sp.identity(n, format="csr")
+        Uf = sp.kron(U0, In, format="csr")
+        L = U0.shape[1] * n
+        A = sp.csr_matrix((L, L))
+        Aoff = sp.csr_matrix((L, L))
+        sl = nm * n
+        full_tr = self.trace == "full" and bm < 2 * M and C.use_bc_rows
+        ti = np.asarray(C.basis.trace_idx)
+        with _ProbeMemo():
+            for k in range(K + 1):
+                Yk = None
+                for kp in range(-K, K + 1):
+                    B = J.block(C, c, Om, k, kp, bm)
+                    Y = B @ Uf[(kp + K) * sl:(kp + K + 1) * sl]
+                    Yk = Y if Yk is None else Yk + Y
+                colsl = slice((k + K) * nm, (k + K + 1) * nm)
+                Pr = sp.kron(Pr0[:, colsl], In, format="csr")
+                Pi = sp.kron(Pi0[:, colsl], In, format="csr")
+                A = A + Pr @ sp.csr_matrix(Yk.real) + Pi @ sp.csr_matrix(Yk.imag)
+                if full_tr:     # closure rows: the |mo - mi| > bm part (block() keeps only the band)
+                    Tc = J._trace_rows_c(C, Om, k, k, 2 * M)
+                    r_, c_, v_ = [], [], []
+                    for (mo, mi), T in Tc.items():
+                        if abs(mo - mi) <= bm:
+                            continue
+                        tt, jj = np.nonzero(T)
+                        r_.append(mo * n + ti[tt]); c_.append(mi * n + jj); v_.append(T[tt, jj])
+                    if r_:
+                        W = sp.csr_matrix((np.concatenate(v_), (np.concatenate(r_), np.concatenate(c_))),
+                                          shape=(sl, sl))
+                        Yw = W @ Uf[(k + K) * sl:(k + K + 1) * sl]
+                        Aoff = Aoff + Pr @ sp.csr_matrix(Yw.real) + Pi @ sp.csr_matrix(Yw.imag)
+        A.eliminate_zeros(); Aoff.eliminate_zeros()
+        return A.tocsr(), Aoff.tocsr()
+
+    # -------------------------------------------------------------- build
+    def refresh(self, x):
+        import gal_core as gc
+        import gal_fourier as gf
+        t0 = time.time()
+        x = np.asarray(x, float)
+        if self.size not in gc.PHASE_REF:              # no phase row yet: pin to this iterate
+            gc.set_phase_ref(self.size, gc.unpack_x(x, self.size)[0])
+        C = gc._core_for(self.size)
+        c, Om = gc.unpack_x(x, self.size)
+        K, M, n = C.K, C.M, C.n
+        if getattr(self, "_maps", None) is None:
+            self._maps = _pack_maps(K, M)
+            am, ak = _slot_order(self._maps[0], K, M)
+            L0 = len(am)
+            key = np.lexsort((np.arange(L0), ak, am))           # slot order: |m|, then |k|
+            self.perm = (key[:, None] * n + np.arange(n)[None, :]).ravel()
+        A, Aoff = self._assemble(C, c, Om)
+        t1 = time.time()
+        L = A.shape[0]
+        p = self.perm
+        Ap = A[p][:, p].tocsr()
+        # equilibration (exact: A^{-1} = Dc (Dr A Dc)^{-1} Dr)
+        dr = 1.0 / np.maximum(abs(Ap).max(axis=1).toarray().ravel(), 1e-300)
+        Ap = sp.diags(dr) @ Ap
+        dc = 1.0 / np.maximum(abs(Ap).max(axis=0).toarray().ravel(), 1e-300)
+        Ap = (Ap @ sp.diags(dc)).tocsc()
+        self.dr, self.dc = dr, dc
+        if self.dtype == "f32":
+            Ap = Ap.astype(np.float32)
+        self.lu = spla.splu(Ap, permc_spec="NATURAL", diag_pivot_thresh=1.0,
+                            options=dict(SymmetricMode=False))
+        nnz = self.lu.nnz if hasattr(self.lu, "nnz") else (self.lu.L.nnz + self.lu.U.nnz)
+        del Ap
+        # Woodbury for the off-band closure rows: A = A_b + E_R W
+        self.wood = None
+        if Aoff.nnz:
+            Ao = Aoff[p][:, p].tocsr()
+            R = np.nonzero(np.diff(Ao.indptr))[0]
+            W = Ao[R]                                             # s x L
+            Z = np.empty((L, len(R)))
+            for s0 in range(0, len(R), 256):
+                cols = R[s0:s0 + 256]
+                E = np.zeros((L, len(cols)))
+                E[cols, np.arange(len(cols))] = 1.0
+                Z[:, s0:s0 + len(cols)] = self._solve_b(E)
+            Cap = np.eye(len(R)) + W @ Z
+            self.wood = (R, W, Z, sla.lu_factor(Cap))
+        u, phi = J.border(x, self.size)
+        self.phi = phi
+        self.z = self._field(u)
+        self.schur = float(phi @ self.z)
+        if not abs(self.schur) > 1e-14 * np.linalg.norm(phi) * np.linalg.norm(self.z):
+            raise ArithmeticError("gal_pc: bordered Schur complement phi.A^-1 u ~ 0 (phase ref unset / Omega "
+                                  "column zero at a steady state?)")
+        E_, p_, M_, K_ = _parse(self.size)
+        self.report = dict(mode="coupled", size=self.size, bm=self.bm, trace=self.trace, dtype=self.dtype,
+                           L=L, A_nnz=int(A.nnz), lu_nnz=int(nnz), woodbury_rank=0 if self.wood is None else
+                           len(self.wood[0]), fill_per_Lw=nnz / (L * (2 * K + 1) * n),
+                           model_gb=pc_memory_gb(self.size, self.bm, self.trace, self.dtype, "coupled"),
+                           t_assemble=t1 - t0, t_total=time.time() - t0, standin=STANDIN)
+        if self.verbose:
+            r = self.report
+            print(f"[gal_pc] coupled PC {self.size}: bm={self.bm} trace={self.trace} {self.dtype} L={L} "
+                  f"LU nnz={nnz:.3g} (model {r['model_gb']:.3g} GB) woodbury={r['woodbury_rank']} "
+                  f"build {r['t_total']:.0f}s", flush=True)
+        return self
+
+    # -------------------------------------------------------------- solves
+    def _solve_b(self, b):
+        """A_b^{-1} b in the permuted order (b (L,) or (L, r))."""
+        sh = b.shape
+        B = b.reshape(sh[0], -1) * self.dr[:, None]
+        if self.dtype == "f32":
+            Y = self.lu.solve(B.astype(np.float32)).astype(float)
+        else:
+            Y = self.lu.solve(np.ascontiguousarray(B))
+        return (Y * self.dc[:, None]).reshape(sh)
+
+    def _field(self, f):
+        p = self.perm
+        b = np.asarray(f, float)[p]
+        y = self._solve_b(b)
+        if self.wood is not None:
+            R, W, Z, cf = self.wood
+            y = y - Z @ sla.lu_solve(cf, W @ y)
+        out = np.empty_like(y)
+        out[p] = y
+        return out
+
+    def apply(self, v):
+        v = np.asarray(v, float)
+        y = self._field(v[:-1])
+        w = (self.phi @ y - v[-1]) / self.schur
+        return np.concatenate([y - self.z * w, [w]])
+
+    solve = apply
+
+
+# ======================================================================= mode 'oseen' (v24)
+OSEEN_DEFAULT_BM = 1
+OSEEN_ORDER = "NATURAL"     # per-k LU ordering (m-major); NATURAL => fill confined to the m band (predictable)
+
+
+def _oseen_memory(size, E, p, M, K, nj, bm, dtype):
+    """Bytes of OseenPC (dict of parts).  Per k: complex LU of N_k = (2M+1) nj unknowns, m-major NATURAL order:
+    bm = 0 -> independent radial blocks, nnz <= nm * nj * min(nj, 2 w_r + 1) (w_r = radial half-bandwidth);
+    bm >= 1 -> band of half-width (bm+1) nj - 1 fills densely: nnz = N_k nj (OSEEN_FILL[0] + OSEEN_FILL[1] bm)
+    (calibrated, tests/test_pc.py::test_oseen_fill).  + Woodbury Z (N_k x r, r = closure rank) per k,
+    + the gal_jac.block dense assembly transient (2bm+1) nm nj^2 complex."""
+    nm = 2 * M + 1
+    Nk = nm * nj
+    cb = 8 if dtype == "f32" else 16
+    if bm == 0:
+        nnz = Nk * min(nj, OSEEN_RADIAL_W * (p + 3))
+    else:
+        nnz = min(Nk * nj * (OSEEN_FILL[0] + OSEEN_FILL[1] * bm), float(Nk) * Nk)
+    lu = (K + 1) * nnz * (cb + 4) * 1.1                   # values + row indices, +10 %
+    r = OSEEN_RANK(M)
+    wood = (K + 1) * (Nk * r * 16 + r * r * 16 + nm * 3 * r * 16)
+    asm = (2 * bm + 1) * nm * nj * nj * 16 * 1.5          # gal_jac.block dense (nm, n, n) per band diagonal
+    return dict(lu=lu, woodbury=wood, assembly=asm, work=8 * (K + 1) * Nk * 16)
+
+
+OSEEN_FILL = (1.5, 2.0)     # nnz/(N_k nj) = 1.5 + 2.0 bm; measured 3.37-3.70 (bm=1), 5.29-5.50 (bm=2)
+OSEEN_RADIAL_W = 3          # bm = 0 (COLAMD per k): nnz/N_k = min(nj, 3 (p+3)); measured 0.89-0.98 nj (small E)
+
+
+def OSEEN_RANK(M):
+    """Woodbury rank per k: exact DtN (M >= 350) -> 86 (+1 drag); symbol mode (small M) -> off-band SVD rank <= 2M+1."""
+    return 87 if M >= 350 else 2 * M + 2
+
+
+def _closure_parts(C, Om, k, bm):
+    """Split the r = R closure rows' c-part of harmonic k into (kept, band, low-rank).
+      row A : kept = its m-diagonal part (row A is diagonal in m); the k = 0 drag bordering (U_D V_D^T,
+              dense in m) -> low-rank (rank 1).
+      row B : dtn 'exact': kept = the om_r part R*om_r (diagonal in m); low-rank = the -R X om part
+              (X = L Ur^T, rank 86 at M = 603).  dtn 'symbol': kept = its |m-m'| <= bm band; low-rank = SVD
+              of the off-band remainder (rtol 1e-13; <= 2M+1).
+    Returns kept {(mo, mi): (nt, n)}, band = gal_jac._trace_rows_c(C, Om, k, k, bm) (what block(k,k,bm)
+    already contains), and (rows, U, Vc): low-rank term on packed-complex rows `rows` (mo*n + ti[q]),
+    U (len(rows), r), Vc csr (r, nm*n)."""
+    import gal_core as gc
+    bc = gc._bc
+    M, n = C.M, C.n
+    nm = 2 * M + 1
+    ti = np.asarray(C.basis.trace_idx)
+    if not J._is_galbc(C):
+        raise NotImplementedError("gal_pc mode 'oseen' needs gal_bc closure rows")
+    band = J._trace_rows_c(C, Om, k, k, bm)
+    Omh = getattr(C, "Omega_current", None) if not J._rows_use_omega() else Om
+    Omh = float(Om if Omh is None else Omh)
+    b = C.basis
+    cl = bc.closure_for(M, b.nodes[-1], 2.0 / C.nu)
+    Ad, Bd = cl.dense_blocks(k, Omh)
+    E = np.stack([b.eval(np.array([b.nodes[-1]]), d)[0] for d in range(4)], 0)      # (4, n)
+    mm = np.arange(nm)
+    inb = np.abs(mm[:, None] - mm[None, :]) <= bm
+    if cl.dtn == "exact" and os.environ.get("GAL_PC_OSEEN_SPLIT", "local") == "local":
+        Bk = []
+        for d in range(4):
+            T = np.zeros((4, nm), complex); T[d] = 1.0
+            _, b_ = bc.omega_from_psi(T, cl.R, M)
+            Bk.append(cl.rows_from_omega(k, Omh, np.zeros((nm, nm), complex), np.diag(b_)).T.copy())
+    else:
+        Bk = [np.where(inb, B, 0) for B in Bd]
+    Ak = [np.diag(np.diag(A)) for A in Ad]
+    GAk = np.einsum("dab,dj->abj", np.array(Ak), E); GAk[M] = 0
+    GBk = np.einsum("dab,dj->abj", np.array(Bk), E)
+    kept = {}
+    for mo in range(nm):
+        for mi in range(max(0, mo - bm), min(nm, mo + bm + 1)):
+            blk = np.zeros((len(ti), n), complex)
+            blk[0], blk[1] = GAk[mo, mi], GBk[mo, mi]
+            if np.any(blk):
+                kept[(mo, mi)] = blk
+    rows, Us, Vs = [], [], []
+    Rd = np.hstack([Bd[d] - Bk[d] for d in range(4)])                                 # (nm, 4 nm)
+    if np.any(Rd):
+        u, s, vh = np.linalg.svd(Rd, full_matrices=False)
+        r = int(np.sum(s > 1e-13 * s[0]))
+        Us.append(u[:, :r] * s[:r])
+        Vs.append(np.einsum("sdm,dj->smj", vh[:r].reshape(r, 4, nm), E).reshape(r, nm * n))
+        rows.append(mm * n + ti[1])
+    if k == 0:                                     # drag bordering (row A, dense in m, rank 1)
+        Ud, Vd0 = bc.bordered_k0(C)
+        u = Ud[:, ti[0]].copy(); u[M] = 0
+        Us.append(u[:, None]); Vs.append(Vd0.reshape(1, nm * n)); rows.append(mm * n + ti[0])
+    if not Us:
+        return kept, band, None
+    allrows = np.concatenate(rows)
+    U = np.zeros((len(allrows), sum(x.shape[1] for x in Us)), complex)
+    o_r = o_c = 0
+    for x in Us:
+        U[o_r:o_r + x.shape[0], o_c:o_c + x.shape[1]] = x
+        o_r += x.shape[0]; o_c += x.shape[1]
+    Vc = sp.csr_matrix(np.vstack(Vs))
+    Vc.eliminate_zeros()
+    return kept, band, (allrows, U, Vc)
+
+
+class OseenPC:
+    """mode 'oseen' (v24).  Per harmonic k = 0..K the complex linearisation about the TIME-MEAN flow
+    (c_0 + base; Oseen-type ikOmega(-Delta) + U_mean.grad + nu Delta^2 in the Stokes pairing), Galerkin
+    couplings |m - m'| <= bm (bm = 1 keeps the free-stream m <-> m+-1 advection -- indispensable, see
+    module doc), r = R closure rows EXACT (m-local part in the factor + low-rank Woodbury, _closure_parts),
+    equilibrated complex LU per k (m-major NATURAL order), k < 0 by conjugation, P_S + pack, exact 1x1 Schur
+    for the Omega column / phase row.  Harmonic couplings k <-> k' dropped.  bm = 0 = candidate (a)."""
+
+    def __init__(self, x, size, bm=OSEEN_DEFAULT_BM, dtype="f64", verbose=True, order=None):
+        import gal_core as gc
+        self.size = gc.size_str(size)
+        self.bm, self.dtype, self.verbose = int(bm), dtype, verbose
+        self.order = order or ("COLAMD" if self.bm == 0 else OSEEN_ORDER)
+        self.refresh(x)
+
+    def refresh(self, x):
+        import gal_core as gc
+        import gal_fourier as gf
+        self.gc, self.gf = gc, gf
+        t0 = time.time()
+        x = np.asarray(x, float)
+        if self.size not in gc.PHASE_REF:
+            gc.set_phase_ref(self.size, gc.unpack_x(x, self.size)[0])
+        C = self.C = gc._core_for(self.size)
+        c, Om = gc.unpack_x(x, self.size)
+        K, M, n = C.K, C.M, C.n
+        nm = 2 * M + 1
+        ti = np.asarray(C.basis.trace_idx)
+        cdt = np.complex64 if self.dtype == "f32" else np.complex128
+        self.close()                         # v61: shut down a previous worker pool (GAL_PC_PROCS) first
+        self.fac, nnz, rank = [], 0, []
+        procs = int(os.environ.get("GAL_PC_PROCS", "") or 1)      # v61 flags, default OFF: 280_SPEEDUP_PC.md
+        cache = os.environ.get("GAL_PC_CACHE", "")
+        with _ProbeMemo():
+            if procs > 1 or cache:
+                import gal_pc_par
+                nnz, rank = gal_pc_par.build_oseen(self, C, c, Om, x, procs, cache, cdt)
+            else:
+                for k in range(K + 1):
+                    f, nk, rk = self._build_k(C, c, Om, k, cdt)
+                    nnz += nk
+                    self.fac.append(f)
+                    if rk is not None:
+                        rank.append(rk)
+        u, phi = J.border(x, self.size)
+        self.phi = phi
+        self.z = self._field(u)
+        self.schur = float(phi @ self.z)
+        if not abs(self.schur) > 1e-14 * np.linalg.norm(phi) * np.linalg.norm(self.z):
+            raise ArithmeticError("gal_pc(oseen): bordered Schur complement ~ 0")
+        Nk = nm * n
+        self.report = dict(mode="oseen", size=self.size, bm=self.bm, dtype=self.dtype, order=self.order, N_k=Nk,
+                           lu_nnz=int(nnz), fill_per_unknown=nnz / ((K + 1) * Nk), woodbury_rank=rank,
+                           model_gb=pc_memory_gb(self.size, self.bm, dtype=self.dtype, mode="oseen"),
+                           t_total=time.time() - t0, standin=STANDIN)
+        if self.verbose:
+            print(f"[gal_pc] oseen PC {self.size}: bm={self.bm} {self.dtype} LU nnz={nnz:.3g} "
+                  f"({self.report['fill_per_unknown']:.0f}/unknown) woodbury ranks {rank[:2]}.. "
+                  f"build {self.report['t_total']:.0f}s", flush=True)
+        return self
+
+    def _build_k(self, C, c, Om, k, cdt, want_B=False):
+        """Harmonic k: assemble, equilibrate, factor, Woodbury -> (f, nnz_k, woodbury rank or None).
+        v61: body moved verbatim out of refresh (same operations, same order) so the sequential, the pooled
+        (GAL_PC_PROCS) and the cached (GAL_PC_CACHE) paths share one code path."""
+        n, nm = C.n, 2 * C.M + 1
+        ti = np.asarray(C.basis.trace_idx)
+        B = J.block(C, c, Om, k, k, self.bm).tocsr()
+        lr = None
+        if C.use_bc_rows:
+            kept, band, lr = _closure_parts(C, Om, k, self.bm)
+            r_, c_, v_ = [], [], []
+            for key in set(kept) | set(band):
+                D = kept.get(key, 0) - band.get(key, 0)
+                if np.any(D):
+                    tt, jj = np.nonzero(D)
+                    r_.append(key[0] * n + ti[tt]); c_.append(key[1] * n + jj); v_.append(D[tt, jj])
+            if r_:
+                B = B + sp.csr_matrix((np.concatenate(v_), (np.concatenate(r_), np.concatenate(c_))),
+                                      shape=B.shape)
+        dr = 1.0 / np.maximum(abs(B).max(axis=1).toarray().ravel(), 1e-300)
+        B = sp.diags(dr) @ B
+        dc = 1.0 / np.maximum(abs(B).max(axis=0).toarray().ravel(), 1e-300)
+        B = (B @ sp.diags(dc)).tocsc().astype(cdt)
+        lu = self._factor(B)
+        if want_B:
+            keep = B
+        del B
+        nnz_k = lu.L.nnz + lu.U.nnz
+        f = dict(lu=lu, dr=dr, dc=dc, wood=None)
+        if want_B:
+            f["B"] = keep
+        rk = None
+        if lr is not None:
+            rows, U, Vc = lr
+            rk = U.shape[1]
+            PU = np.zeros((nm * n, U.shape[1]), complex); PU[rows] = U
+            Z = self._sb(f, PU)
+            f["wood"] = (Z, Vc, sla.lu_factor(np.eye(U.shape[1]) + Vc @ Z))
+        return f, nnz_k, rk
+
+    def _factor(self, B):
+        return spla.splu(B, permc_spec=self.order, diag_pivot_thresh=1.0 if self.order == "NATURAL" else 0.1,
+                         options=dict(SymmetricMode=False))
+
+    def close(self):
+        """v61: stop the GAL_PC_PROCS worker pool (no-op otherwise)."""
+        pool = getattr(self, "pool", None)
+        self.pool = None
+        if pool is not None:
+            pool.close()
+
+    @staticmethod
+    def _sb(f, b):
+        lu = f["lu"]
+        sh = b.shape
+        B = (b.reshape(sh[0], -1) * f["dr"][:, None]).astype(lu.L.dtype)
+        Y = lu.solve(np.ascontiguousarray(B)).astype(complex)
+        return (Y * f["dc"][:, None]).reshape(sh)
+
+    def _solve_k(self, k, b):
+        f = self.fac[k]
+        y = self._sb(f, b)
+        if f["wood"] is not None:
+            Z, Vc, cf = f["wood"]
+            y = y - Z @ sla.lu_solve(cf, Vc @ y)
+        return y
+
+    def _field(self, fv):
+        gf, C = self.gf, self.C
+        K, M, n = C.K, C.M, C.n
+        R = gf.unpack(np.asarray(fv, float).reshape(-1, n), K, M, -1)
+        out = np.zeros_like(R)
+        if getattr(self, "pool", None) is not None:            # v61 GAL_PC_PROCS: solves run in the workers
+            ys = self.pool.solve({k: R[K + k].ravel() for k in range(K + 1)})
+            for k in range(K + 1):
+                out[K + k] = ys[k].reshape(2 * M + 1, n)
+        else:
+            for k in range(K + 1):
+                out[K + k] = self._solve_k(k, R[K + k].ravel()).reshape(2 * M + 1, n)
+        out[:K] = np.conj(out[K + 1:][::-1, ::-1])
+        out = gf.P_S(gf.make_real(out), -1)
+        return gf.pack(out, -1).real.ravel()
+
+    def apply(self, v):
+        v = np.asarray(v, float)
+        y = self._field(v[:-1])
+        w = (self.phi @ y - v[-1]) / self.schur
+        return np.concatenate([y - self.z * w, [w]])
+
+    solve = apply
+
+
+# ======================================================================= make_pc (gal_newton hook)
+def make_pc(x, size, memcap_gb=None, memcap=None, bm=None, trace=None, dtype=None, mode=None, **kw):
+    """gal_newton hook.  Returns P with .apply(v) ~ J(x)^{-1} v and .refresh(x).
+    memcap_gb (else memcap in bytes, else env GAL_PC_MEMCAP_GB / GAL_PC_CAP_GB, else 35): the PC budget.
+    Options (else env GAL_PC_BM / GAL_PC_TRACE / GAL_PC_DTYPE / GAL_PC_MODE, else module defaults):
+      bm     angular band |m-m'| <= bm of the kept Galerkin couplings (int >= 1 or 'full' = exact J^{-1})
+      trace  'full' (closure rows exact, Woodbury) | 'band'
+      dtype  'f64' | 'f32'
+      mode   'coupled' (default) | 'timemean' (legacy per-k time-mean PC; kc=, see PackedPC)
+             | 'oseen' (v24 OseenPC: per-k time-mean, |m-m'| <= bm (default 1, 0 allowed), exact closure)
+    Raises GalPCMemoryError BEFORE any assembly if pc_memory_gb(...) > cap; the message lists the modelled
+    GB for other bands.  NO automatic lowering of bm and NO identity fallback."""
+    import gal_core as gc
+    size = gc.size_str(size)
+    if memcap_gb is None:
+        if memcap is not None:
+            memcap_gb = memcap / 1e9
+        else:
+            memcap_gb = float(os.environ.get("GAL_PC_MEMCAP_GB", os.environ.get("GAL_PC_CAP_GB",
+                                                                                  DEFAULT_MEMCAP_GB)))
+    mode = mode or os.environ.get("GAL_PC_MODE", DEFAULT_MODE)
+    E, p, M, K = _parse(size)
+    if mode == "oseen" and bm is None and "GAL_PC_BM" not in os.environ:
+        bm = OSEEN_DEFAULT_BM
+    bmr = _resolve_bm(bm, M, allow0=(mode == "oseen"))
+    need = pc_memory_gb(size, bmr, trace, dtype, mode)
+    if need > memcap_gb:
+        tab = ", ".join(f"bm={b}: {g:.3g}" for b, g in memory_table(size, trace=trace, dtype=dtype, mode=mode))
+        raise GalPCMemoryError(
+            f"gal_pc: preconditioner '{mode}' at size {size} (bm={bmr}, trace={trace or DEFAULT_TRACE}, "
+            f"dtype={dtype or DEFAULT_DTYPE}) needs ~{need:.3g} GB > cap {memcap_gb:.3g} GB.  Modelled GB "
+            f"[{tab}].  No smaller configuration is substituted automatically: choose bm/dtype/size "
+            f"explicitly (GAL_PC_BM, GAL_PC_DTYPE) or raise the cap.")
+    if mode == "timemean":
+        kc = kw.pop("kc", int(os.environ.get("GAL_PC_KC", "0")))
+        return PackedPC(x, size, bm=bmr, cap_bytes=memcap_gb * 1e9, kc=kc)
+    if mode == "oseen":
+        return OseenPC(x, size, bm=bmr, dtype=dtype or os.environ.get("GAL_PC_DTYPE", DEFAULT_DTYPE),
+                       verbose=kw.get("verbose", True))
+    if mode != "coupled":
+        raise ValueError(f"gal_pc: unknown mode {mode!r}")
+    return PackedBandedPC(x, size, bm=bmr, trace=trace, dtype=dtype, verbose=kw.get("verbose", True))
+
+
+# ======================================================================= LEGACY (v22) time-mean PC
+# Kept for comparison (mode='timemean') and the State-layout tests.  Blocks come from gal_jac.
+BYTES_PER_NNZ = 16 + 4 + 4
+
+
+def lu_nnz_bound(n, nj, bm):
+    bw = min(n - 1, nj * (bm + 1) - 1)
+    return n * (3 * bw + 1)
+
+
+def lu_nnz_model(nm, nj, bm):
+    """Calibrated LU nnz of one complex time-mean block (NATURAL, m-major): n*nj*(0.85 | 1.2+1.8 bm)."""
+    return nm * nj * nj * (0.85 if bm == 0 else 1.2 + 1.8 * bm)
+
+
+def band_truncate(A, nj, bm):
+    if bm is None:
+        return A.tocsc()
+    A = A.tocoo()
+    keep = np.abs(A.row // nj - A.col // nj) <= bm
+    return sp.csc_matrix((A.data[keep], (A.row[keep], A.col[keep])), shape=A.shape)
+
+
+class GalPC:
+    """Time-mean block PC on the gal_jac State layout (complex, k >= 0; tests)."""
+
+    def __init__(self, state, bm=1, cap_bytes=40e9, bordered=True, kskip=-1):
+        self.bm, self.cap, self.bordered, self.kskip = bm, cap_bytes, bordered, kskip
+        self.refresh(state)
+
+    def refresh(self, state):
+        self.st = st = state
+        nk, nm, nj = st.nk, st.nm, st.nj
+        n = nm * nj
+        self.n, self.nk = n, nk
+        need = nk * lu_nnz_bound(n, nj, self.bm if self.bm is not None else nm) * BYTES_PER_NNZ
+        if need > self.cap:
+            raise GalPCMemoryError(f"GalPC: bound {need/1e9:.3g} GB > cap {self.cap/1e9:.3g} GB")
+        self.lus = {}
+        nnz = 0
+        for k in range(self.kskip + 1, nk):
+            A = band_truncate(J.time_mean_block(st, k), nj, self.bm)
+            lu = spla.splu(A, permc_spec="NATURAL", diag_pivot_thresh=1.0)
+            self.lus[k] = lu
+            nnz += lu.L.nnz + lu.U.nnz
+        self.report = dict(bm=self.bm, lu_nnz=nnz, lu_bytes=nnz * BYTES_PER_NNZ, standin=STANDIN)
+        if self.bordered:
+            b, p = J.border(st)
+            self.z = self._solveA(b)
+            self.p = p
+            self.schur = p @ self.z
+            if abs(self.schur) < 1e-14 * np.linalg.norm(p) * np.linalg.norm(self.z):
+                raise ArithmeticError("bordered Schur complement singular")
+        return self
+
+    def _solveA(self, r):
+        r = r.reshape(self.nk, self.n)
+        y = np.zeros_like(r, dtype=complex)
+        for k, lu in self.lus.items():
+            y[k] = lu.solve(r[k].astype(complex))
+        return y.ravel()
+
+    def solve(self, v):
+        if not self.bordered:
+            return self._solveA(v)
+        y = self._solveA(v[:-1])
+        w = (self.p @ y - v[-1]) / self.schur
+        return np.concatenate([y - self.z * w, [w]])
+
+    def as_linear_operator(self):
+        N = self.nk * self.n + (1 if self.bordered else 0)
+        return spla.LinearOperator((N, N), matvec=self.solve, dtype=complex)
+
+
+class PackedPC:
+    """LEGACY time-mean PC on the packed layout (mode='timemean'): per k = 0..K the complex time-mean block
+    (gal_jac.block(k,k) about c_0 + base, m-band bm INCLUDING the closure rows), k<0 by conjugation, P_S,
+    pack; |k| <= kc solved coupled (k = -kc..kc, exact blocks); bordered 1x1 Schur."""
+
+    def __init__(self, x, size, bm=1, cap_bytes=40e9, kc=0):
+        self.size, self.kc, self.bm, self.cap = size, kc, bm, cap_bytes
+        self.refresh(x)
+
+    def refresh(self, x):
+        import gal_core as gc
+        import gal_fourier as gf
+        self.gc, self.gf = gc, gf
+        if gc.size_str(self.size) not in gc.PHASE_REF:
+            gc.set_phase_ref(self.size, gc.unpack_x(np.asarray(x, float), self.size)[0])
+        st = J.State.from_x(np.asarray(x, float), self.size)
+        self.C = C = st.core
+        kc = min(self.kc, C.K)
+        nm, nj = st.nm, st.nj
+        with _ProbeMemo():
+            self.pc = GalPC(st, bm=self.bm, cap_bytes=self.cap, bordered=False, kskip=kc if kc > 0 else -1)
+            self.report = dict(self.pc.report, kc=kc, mode="timemean")
+            if kc > 0:
+                ks = range(-kc, kc + 1)
+                Cb = sp.bmat([[band_truncate(J.block(C, st.c_full, st.Omega, k, kp, self.bm), nj, self.bm)
+                               for kp in ks] for k in ks], format="csc")
+                kk, mm, jj = np.meshgrid(np.arange(2 * kc + 1), np.arange(nm), np.arange(nj), indexing="ij")
+                self.cperm = np.argsort((mm * (2 * kc + 1) + kk) * nj + jj, axis=None, kind="stable")
+                self.clu = spla.splu(Cb[self.cperm][:, self.cperm].tocsc(), permc_spec="NATURAL",
+                                     diag_pivot_thresh=1.0)
+        self.kcu = kc
+        u, phi = J.border(np.asarray(x, float), self.size)
+        self.phi = phi
+        self.z = self._field(u)
+        self.schur = float(phi @ self.z)
+        if not abs(self.schur) > 1e-14 * np.linalg.norm(phi) * np.linalg.norm(self.z):
+            raise ArithmeticError("PackedPC: bordered Schur complement ~ 0")
+        return self
+
+    def _field(self, f):
+        gf, C = self.gf, self.C
+        K, M, n = C.K, C.M, C.n
+        R = gf.unpack(np.asarray(f, float).reshape(-1, n), K, M, -1)
+        y = self.pc._solveA(R[K:].ravel()).reshape(K + 1, 2 * M + 1, n)
+        out = np.zeros_like(R)
+        out[K:] = y
+        out[:K] = np.conj(y[1:][::-1, ::-1])
+        kc = self.kcu
+        if kc > 0:
+            rc = R[K - kc:K + kc + 1].ravel().astype(complex)
+            yc = np.empty_like(rc)
+            yc[self.cperm] = self.clu.solve(rc[self.cperm])
+            out[K - kc:K + kc + 1] = yc.reshape(2 * kc + 1, 2 * M + 1, n)
+        out = gf.P_S(gf.make_real(out), -1)
+        return gf.pack(out, -1).real.ravel()
+
+    def apply(self, v):
+        f, g = v[:-1], v[-1]
+        y = self._field(f)
+        w = (self.phi @ y - g) / self.schur
+        return np.concatenate([y - self.z * w, [w]])
+
+    solve = apply
+
+
+# ======================================================================= CLI
+def _main(argv):
+    """python3 gal_pc.py memory E,p,M,K [bm|full] [--cap GB] [--dtype f32] [--mode timemean]
+    prints 'GB' on the first line (for run_gal.sh), then the table; exit 0 if <= cap, 4 otherwise."""
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["memory"])
+    ap.add_argument("size")
+    ap.add_argument("bm", nargs="?", default=None)
+    ap.add_argument("--cap", type=float, default=None)
+    ap.add_argument("--dtype", default=None)
+    ap.add_argument("--trace", default=None)
+    ap.add_argument("--mode", default=None)
+    a = ap.parse_args(argv)
+    cap = a.cap if a.cap is not None else float(os.environ.get("GAL_PC_MEMCAP_GB", os.environ.get(
+        "GAL_PC_CAP_GB", DEFAULT_MEMCAP_GB)))
+    d = pc_memory_gb(a.size, a.bm, a.trace, a.dtype, a.mode, detail=True)
+    print("%.3f" % d["total"])
+    print("  parts: " + ", ".join(f"{k}={v:.3g}" for k, v in d.items() if isinstance(v, float) and k != "total"),
+          f"L={d['L']} nj={d['nj']} bm={d['bm']} mode={d['mode']} dtype={d['dtype']} trace={d['trace']}")
+    print("  table: " + ", ".join(f"bm={b}: {g:.3g} GB" for b, g in memory_table(
+        a.size, trace=a.trace, dtype=a.dtype, mode=a.mode)))
+    return 0 if d["total"] <= cap else 4
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.exit(_main(sys.argv[1:]))

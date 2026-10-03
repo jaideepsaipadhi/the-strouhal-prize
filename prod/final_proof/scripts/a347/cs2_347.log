@@ -1,0 +1,13 @@
+nu = [0.030769230769230769230769230769230769231 +/- 3.29e-40]   U = sup_S2|Ubar| = [1.2000000000000000000000000000000000000 +/- 4.72e-39] (326 value, orbit input)
+
+S2=[20,25]: P2 (306, C-S) = [18.721705 +/- 6.56e-8]   P* (sharp) in [[18.61157707 +/- 3.27e-9], [18.61157707 +/- 3.30e-9]]
+  [P2] c_S2: 326-booking quintic [15.612 +/- 3.19e-4] | consistent quintic [165.18 +/- 1.32e-3] | consistent Lipschitz [88.095 +/- 3.00e-4]
+  [P*] c_S2: 326-booking quintic [15.521 +/- 3.84e-4] | consistent quintic [163.28 +/- 4.70e-3] | consistent Lipschitz [87.085 +/- 1.74e-4]
+
+S2=[20,30]: P2 (306, C-S) = [28.397049 +/- 4.38e-7]   P* (sharp) in [[28.11054232 +/- 2.62e-9], [28.11054232 +/- 2.68e-9]]
+  [P2] c_S2: 326-booking quintic [11.784 +/- 4.13e-5] | consistent quintic [187.09 +/- 3.88e-4] | consistent Lipschitz [99.782 +/- 4.61e-4]
+  [P*] c_S2: 326-booking quintic [11.665 +/- 1.84e-4] | consistent quintic [183.39 +/- 6.62e-4] | consistent Lipschitz [97.808 +/- 3.54e-4]
+
+S2=[20,40]: P2 (306, C-S) = [45.298533 +/- 1.84e-7]   P* (sharp) in [[44.60090865 +/- 2.23e-10], [44.60090865 +/- 3.12e-10]]
+  [P2] c_S2: 326-booking quintic [9.3752 +/- 4.30e-5] | consistent quintic [235.35 +/- 3.25e-3] | consistent Lipschitz [125.52 +/- 1.74e-3]
+  [P*] c_S2: 326-booking quintic [9.2309 +/- 4.75e-5] | consistent quintic [228.23 +/- 1.74e-3] | consistent Lipschitz [121.72 +/- 1.75e-3]

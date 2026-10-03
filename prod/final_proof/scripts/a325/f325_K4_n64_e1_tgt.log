@@ -1,0 +1,9 @@
+[325] MODEBLIND=0 KC=4 NC=64 NETA=1 INNER=0 LIN=280.0 amps=trace A1=0.4975 cN=0.146 blocks=9
+[21s] N=576
+[32s] kap0=0.01511  quad terms=60
+   lam=0.1000 (A1=0.0498): 4 its |F|=1.6e-17, ||J^-1||=448.1 smin=2.210e-03
+   lam=0.2500 (A1=0.1244): 4 its |F|=1.9e-15, ||J^-1||=502.4 smin=2.162e-03
+   lam=0.4478 (A1=0.2228): 5 its |F|=2.4e-14, ||J^-1||=1013 smin=1.741e-03
+[38s] reached lam=0.4478  A1*=0.2228
+   at lam=0.4478: smin(J)=1.741e-03 (smax 1.203e+03); null vector weight by block: -2,1:0.16, -1,0:0.69, 1,0:0.69, 2,1:0.16
+[40s] wrote f325_K4_n64_e1_tgt.json

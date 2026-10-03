@@ -214,6 +214,20 @@ def fixS_dim(K, M, parity=-1):
     return fixS_layout(K, M, parity)['n']
 
 
+def fixS_mrows(K, M, parity=-1):
+    """|m| of each packed row of pack(c, parity), in pack order (ZONE P4).  len == fixS_dim(K, M, parity)."""
+    lay = fixS_layout(K, M, parity)
+    parts = []
+    if lay['k0m0']:
+        parts.append(np.zeros(1, int))
+    parts.append(np.arange(1, M + 1))
+    nm = len(lay['m0'])
+    parts += [np.zeros(nm, int)] * 2
+    q = np.tile(np.arange(1, M + 1), K)
+    parts += [q, q]
+    return np.concatenate(parts).astype(int)
+
+
 def pack(c, parity=-1):
     """Real vector(s) of minimal size parametrising a real c in Fix(S).
     Output shape (n, *rest).  Assumes c real & S-invariant (apply P_S / make_real

@@ -1,0 +1,3 @@
+[calib] A1=1.0 theta=0.25 R0=200.0: per-unit-s block norms at s=0 (graded l2, v=1)
+   1<-0 : skeleton 0.0704   majorant e_10 = (|lam1|+|M|/eps) s_w A1 = 0.05613   ratio 1.25
+   0<-1 : skeleton 0.06052   modulus C11*A1 = 0.08314 (per unit s, before Theorem-A gain)

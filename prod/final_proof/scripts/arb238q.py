@@ -31,6 +31,7 @@ X = R.log(); s0 = r1.log(); s2 = r2.log(); L = s2 - s0
 # ---------------- weights (per-cell certified sups; r > 100: stand-ins as 211/226/233)
 if WS == 'D': GSJ, USJ, FARG, FARU = SP + '/d233/gs_D.json', SP + '/d225/us_3zone.json', 0.089, 1.43
 else: GSJ, USJ, FARG, FARU = os.path.join(HERE, 'gs_sup_pol_k16.json'), os.path.join(HERE, 'usup209_pol_k16_1_100.json'), 8.2634, 1.3895
+if WS == 'file': GSJ, USJ = os.environ['GSJ'], os.environ['USJ']   # doc 286: any weight file (final R0 = 300 rerun); FARG/FARU from env
 FARG = float(os.environ.get('FARG', FARG)); FARU = float(os.environ.get('FARU', FARU))
 GC = sorted([(c['r0'], c['r1'], c['Gfull']) for c in json.load(open(GSJ))['cells']])
 UC = sorted([(c['r0'], c['r1'], c['Uinf_G']) for c in json.load(open(USJ))['cells']])

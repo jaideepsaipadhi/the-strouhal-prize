@@ -1,0 +1,10 @@
+[gal_bc] row-B DtN = symbol (auto; M=6, threshold 350)
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+[gal_bc] building exact k=0 DtN table M=6 R=4 Re=65 (313) ...
+PASS arb k=0 table vs independent PDE reference (R=4)  rel 9.35e-14
+PASS table radius tiny  8.49e-16
+PASS row B vanishes on exact band-limited exterior data  1.42e-14
+PASS dense_blocks == rows at k=0 (arb)  1.42e-14
+PASS k=0 row Omega-free
+PASS k=1 row unchanged by GAL_DTN_K0 (symbol)
+ALL PASS

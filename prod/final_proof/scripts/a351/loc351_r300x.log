@@ -1,0 +1,75 @@
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+[gal_bc] row-B DtN at k != 0 = exact arb tables at Omega* = 0.4791847999 (GAL_DTN_KNZ=arb, doc 326)
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+[na347] /tmp/claude-0/sd/r300_exact326.npz: size 12,6,24,2 R=300 Om=0.4788349872 bc_m0=DTN dtn_k0=arb dtn_knz=arb rowB(k!=0)=symbol
+[na347] packed J0 (Fix(S)) n = 1176 dense=True  [20.3s]
+[na347] Grams built  [32.4s]
+[na347] N_A^h,S = 1.151195e+03   (next: );  1/nu = 32.5000  [32.7s]
+[na347] top singular vector: energy share by m (largest): m=1 0.216, m=2 0.188, m=3 0.065, m=4 0.065, m=6 0.052
+[351] elements: 0:[1,1.61] 1:[1.61,2.59] 2:[2.59,4.17] 3:[4.17,6.71] 4:[6.71,10.8] 5:[10.8,17.3] 6:[17.3,27.9] 7:[27.9,44.9] 8:[44.9,72.1] 9:[72.1,116] 10:[116,187] 11:[187,300]
+[351] S2=[20,30] P2=28.357 g=0.100 beta_min=0.1141 beta_1..4=[0.1141, 0.2223, 0.3199, 0.4041]  G_global(uniform beta)=1.9246e+05 (+gP/beta 24.85)  G_global(per-m beta)=1.9183e+05
+[351]    input elems 0-0 r[1,1.61]  G_j(per-m beta) = 2.4174e+04
+[351]    input elems 1-1 r[1.61,2.59]  G_j(per-m beta) = 8.1275e+04
+[351]    input elems 2-2 r[2.59,4.17]  G_j(per-m beta) = 1.1758e+05
+[351]    input elems 3-3 r[4.17,6.71]  G_j(per-m beta) = 1.0733e+05
+[351]    input elems 4-4 r[6.71,10.8]  G_j(per-m beta) = 7.7191e+04
+[351]    input elems 5-5 r[10.8,17.3]  G_j(per-m beta) = 4.8527e+04
+[351]    input elems 6-6 r[17.3,27.9]  G_j(per-m beta) = 2.8043e+04
+[351]    input elems 7-7 r[27.9,44.9]  G_j(per-m beta) = 1.5503e+04
+[351]    input elems 8-8 r[44.9,72.1]  G_j(per-m beta) = 9.0312e+03
+[351]    input elems 9-9 r[72.1,116]  G_j(per-m beta) = 7.0151e+03
+[351]    input elems 10-10 r[116,187]  G_j(per-m beta) = 8.9559e+03
+[351]    input elems 11-11 r[187,300]  G_j(per-m beta) = 2.7055e+04
+[351] S2=[10,20] P2=20.275 g=0.100 beta_min=0.1866 beta_1..4=[0.1866, 0.3493, 0.475, 0.563]  G_global(uniform beta)=8.9663e+04 (+gP/beta 10.87)  G_global(per-m beta)=8.8805e+04
+[351]    input elems 0-0 r[1,1.61]  G_j(per-m beta) = 1.1893e+04
+[351]    input elems 1-1 r[1.61,2.59]  G_j(per-m beta) = 3.8223e+04
+[351]    input elems 2-2 r[2.59,4.17]  G_j(per-m beta) = 5.4916e+04
+[351]    input elems 3-3 r[4.17,6.71]  G_j(per-m beta) = 5.0197e+04
+[351]    input elems 4-4 r[6.71,10.8]  G_j(per-m beta) = 3.6206e+04
+[351]    input elems 5-5 r[10.8,17.3]  G_j(per-m beta) = 2.2822e+04
+[351]    input elems 6-6 r[17.3,27.9]  G_j(per-m beta) = 1.3212e+04
+[351]    input elems 7-7 r[27.9,44.9]  G_j(per-m beta) = 7.3074e+03
+[351]    input elems 8-8 r[44.9,72.1]  G_j(per-m beta) = 4.2444e+03
+[351]    input elems 9-9 r[72.1,116]  G_j(per-m beta) = 3.3502e+03
+[351]    input elems 10-10 r[116,187]  G_j(per-m beta) = 4.4948e+03
+[351]    input elems 11-11 r[187,300]  G_j(per-m beta) = 1.3515e+04
+[351] S2=[5,10] P2=8.763 g=0.200 beta_min=0.1866 beta_1..4=[0.1866, 0.3493, 0.475, 0.563]  G_global(uniform beta)=4.1366e+04 (+gP/beta 9.39)  G_global(per-m beta)=3.9836e+04
+[351]    input elems 0-0 r[1,1.61]  G_j(per-m beta) = 5.4880e+03
+[351]    input elems 1-1 r[1.61,2.59]  G_j(per-m beta) = 1.7267e+04
+[351]    input elems 2-2 r[2.59,4.17]  G_j(per-m beta) = 2.4730e+04
+[351]    input elems 3-3 r[4.17,6.71]  G_j(per-m beta) = 2.2630e+04
+[351]    input elems 4-4 r[6.71,10.8]  G_j(per-m beta) = 1.6355e+04
+[351]    input elems 5-5 r[10.8,17.3]  G_j(per-m beta) = 1.0333e+04
+[351]    input elems 6-6 r[17.3,27.9]  G_j(per-m beta) = 5.9927e+03
+[351]    input elems 7-7 r[27.9,44.9]  G_j(per-m beta) = 3.3168e+03
+[351]    input elems 8-8 r[44.9,72.1]  G_j(per-m beta) = 1.9230e+03
+[351]    input elems 9-9 r[72.1,116]  G_j(per-m beta) = 1.5384e+03
+[351]    input elems 10-10 r[116,187]  G_j(per-m beta) = 2.1395e+03
+[351]    input elems 11-11 r[187,300]  G_j(per-m beta) = 6.4258e+03
+[351] S2=[3,6] P2=4.603 g=0.333 beta_min=0.1866 beta_1..4=[0.1866, 0.3493, 0.475, 0.563]  G_global(uniform beta)=2.3448e+04 (+gP/beta 8.22)  G_global(per-m beta)=2.1840e+04
+[351]    input elems 0-0 r[1,1.61]  G_j(per-m beta) = 3.0278e+03
+[351]    input elems 1-1 r[1.61,2.59]  G_j(per-m beta) = 9.4789e+03
+[351]    input elems 2-2 r[2.59,4.17]  G_j(per-m beta) = 1.3567e+04
+[351]    input elems 3-3 r[4.17,6.71]  G_j(per-m beta) = 1.2419e+04
+[351]    input elems 4-4 r[6.71,10.8]  G_j(per-m beta) = 8.9811e+03
+[351]    input elems 5-5 r[10.8,17.3]  G_j(per-m beta) = 5.6762e+03
+[351]    input elems 6-6 r[17.3,27.9]  G_j(per-m beta) = 3.2940e+03
+[351]    input elems 7-7 r[27.9,44.9]  G_j(per-m beta) = 1.8237e+03
+[351]    input elems 8-8 r[44.9,72.1]  G_j(per-m beta) = 1.0598e+03
+[351]    input elems 9-9 r[72.1,116]  G_j(per-m beta) = 8.4893e+02
+[351]    input elems 10-10 r[116,187]  G_j(per-m beta) = 1.1891e+03
+[351]    input elems 11-11 r[187,300]  G_j(per-m beta) = 3.5717e+03
+[351] S2=[2,4] P2=2.555 g=0.500 beta_min=0.1866 beta_1..4=[0.1866, 0.3493, 0.475, 0.563]  G_global(uniform beta)=1.3714e+04 (+gP/beta 6.85)  G_global(per-m beta)=1.2563e+04
+[351]    input elems 0-0 r[1,1.61]  G_j(per-m beta) = 1.7469e+03
+[351]    input elems 1-1 r[1.61,2.59]  G_j(per-m beta) = 5.4535e+03
+[351]    input elems 2-2 r[2.59,4.17]  G_j(per-m beta) = 7.8040e+03
+[351]    input elems 3-3 r[4.17,6.71]  G_j(per-m beta) = 7.1453e+03
+[351]    input elems 4-4 r[6.71,10.8]  G_j(per-m beta) = 5.1671e+03
+[351]    input elems 5-5 r[10.8,17.3]  G_j(per-m beta) = 3.2676e+03
+[351]    input elems 6-6 r[17.3,27.9]  G_j(per-m beta) = 1.8980e+03
+[351]    input elems 7-7 r[27.9,44.9]  G_j(per-m beta) = 1.0536e+03
+[351]    input elems 8-8 r[44.9,72.1]  G_j(per-m beta) = 6.1236e+02
+[351]    input elems 9-9 r[72.1,116]  G_j(per-m beta) = 4.8957e+02
+[351]    input elems 10-10 r[116,187]  G_j(per-m beta) = 6.8659e+02
+[351]    input elems 11-11 r[187,300]  G_j(per-m beta) = 2.0622e+03
+[351] done [82.3s]

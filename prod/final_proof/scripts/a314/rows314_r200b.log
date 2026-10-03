@@ -1,0 +1,31 @@
+=== PART A: orbit rows (float; IND on the orbit band, POD for x >= R0) | /tmp/claude-0/sd/r200b.npz
+  x  110.00  D_eff 1.5165 A_eff 2.4388 | F0..3 1.610 0.996 1.183 1.186 F0t 0.630 F1t 0.255 B0 1.137 | tail: c 1.582 c' 0.728 c'' 0.225 b 5.931 c_t 4.432 | f 0.828 f' 0.119 | d_eta(mode) 7.83 spec-tail 3.2e-01 UNRESOLVED
+  x  120.50  D_eff 1.5389 A_eff 2.4749 | F0..3 1.663 1.017 1.205 1.205 F0t 0.444 F1t 0.189 B0 0.768 | tail: c 1.770 c' 0.728 c'' 0.214 b 3.806 c_t 2.843 | f 0.812 f' 0.112 | d_eta(mode) 8.19 spec-tail 3.1e-01 UNRESOLVED
+  x  131.00  D_eff 1.5582 A_eff 2.5060 | F0..3 1.702 1.033 1.223 1.220 F0t 0.559 F1t 0.228 B0 1.006 | tail: c 1.891 c' 0.731 c'' 0.206 b 3.600 c_t 2.799 | f 0.804 f' 0.108 | d_eta(mode) 8.54 spec-tail 3.5e-01 UNRESOLVED
+  x  141.50  D_eff 1.5816 A_eff 2.5435 | F0..3 1.752 1.053 1.244 1.239 F0t 0.693 F1t 0.268 B0 1.306 | tail: c 2.026 c' 0.731 c'' 0.195 b 5.628 c_t 2.563 | f 0.792 f' 0.103 | d_eta(mode) 8.88 spec-tail 3.5e-01 UNRESOLVED
+  x  152.00  D_eff 1.6021 A_eff 2.5765 | F0..3 1.797 1.070 1.263 1.255 F0t 0.518 F1t 0.202 B0 0.965 | tail: c 2.145 c' 0.736 c'' 0.192 b 3.981 c_t 2.078 | f 0.780 f' 0.099 | d_eta(mode) 9.20 spec-tail 3.1e-01 UNRESOLVED
+  x  162.50  D_eff 1.6142 A_eff 2.5959 | F0..3 1.822 1.080 1.274 1.265 F0t 0.248 F1t 0.109 B0 0.416 | tail: c 2.217 c' 0.747 c'' 0.195 b 2.213 c_t 1.793 | f 0.774 f' 0.098 | d_eta(mode) 9.51 spec-tail 3.1e-01 UNRESOLVED
+  x  173.00  D_eff 1.6220 A_eff 2.6085 | F0..3 1.836 1.086 1.281 1.271 F0t 0.259 F1t 0.116 B0 0.428 | tail: c 2.259 c' 0.758 c'' 0.198 b 1.489 c_t 1.404 | f 0.773 f' 0.097 | d_eta(mode) 9.82 spec-tail 3.5e-01 UNRESOLVED
+  x  183.50  D_eff 1.6345 A_eff 2.6285 | F0..3 1.859 1.096 1.291 1.281 F0t 0.532 F1t 0.212 B0 0.981 | tail: c 2.309 c' 0.764 c'' 0.196 b 4.904 c_t 1.604 | f 0.770 f' 0.096 | d_eta(mode) 10.11 spec-tail 3.6e-01 UNRESOLVED
+  x  194.00  D_eff 1.6481 A_eff 2.6505 | F0..3 1.885 1.107 1.303 1.292 F0t 0.369 F1t 0.104 B0 0.750 | tail: c 2.375 c' 0.778 c'' 0.199 b 7.842 c_t 5.102 | f 0.766 f' 0.095 | d_eta(mode) 10.39 spec-tail 3.1e-01 UNRESOLVED
+wrote /root/cyl/prod/final_proof/scripts/a314/rows314_r200b.json
+ROWS F0 1.8847 F1 1.1067 F2 1.3035 F3 1.2919 F0t 0.6927 F1t 0.2677 B0 1.3058 Tc0 2.3751 Tc1 0.7779 Tc2 0.2251 Tb 7.8415 Tft 5.1020 f0 0.8285 f1 0.1189 f1t 0.1376 Tf1 0.7779
+
+=== PART B (formulas: 314 sec 3) | rows: r200b.npz (10,6,24,2, K 2 M 24, R 200; slices [110.0, 120.5, 131.0, 141.5, 152.0, 162.5, 173.0, 183.5, 194.0]; |eta| <= 14)
+rows: F0 1.8847 F1 1.1067 F2 1.3035 F3 1.2919 F0t 0.6927 F1t 0.2677 B0 1.3058 Tc0 2.3751 Tc1 0.7779 Tc2 0.2251 Tb 7.8415 Tft 5.1020 f0 0.8285 f1 0.1189 f1t 0.1376 Tf1 0.7779
+WARNING: some slices UNRESOLVED (see Part A) -- rows are NOT meaningful for this orbit
+readouts per sqrt(Q): ||w|| 1.01488 ||w'|| 1.42477 ||k|| 1.04529 ||k'|| 1.46747 ||k''||,||2sk'||_t <= 2.30674
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 9.7694 + c' k 6.1278 + b k' 20.6628 = 36.5599 ; kappa-fold at e(tau0) 0.6303  =>  Delta a3(tau0) = 2.74110
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 2.74110 = 3.17622 FAIL ; M budget for a3(tau0) < 1: 0.5649 (= 0.206 x these rows)
+theta_S = N3(S)/||S|| (Gaussian data, max over G-family x {f0, f0_tau}) = 4.0484 [G^(3) x f0_tau]
+loop kernels in N3: MU 0.6779 -> 3.7641, MV 0.5730 -> 2.6171 (THD 1.00, OPEN input); entrainment theta_u 3.2864 theta_v 3.0352
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=2.387082 1.401667 0.692668 1.305849 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.8825 Gamma_g 5.5802 | a_g 0.4488 Da 0.5237 d2 0.02775 a(tau0) 3.17622 
+  FAIL a(tau0) >= 1
+  CHAIN FAIL (KeyError: 'sup') -- a3 >= 1 upstream?
+--- chain304 [readouts: TH theta_S] (planning float on arb inputs; CD=1.837782 ROWS=2.387082 1.401667 0.692668 1.305849 A3K=2.98463 TH=4.048431 KAP=1.19171) ---
+  R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.8825 Gamma_g 5.5802 | a_g 0.4488 Da 0.5237 d2 0.02775 a(tau0) 3.17622 
+  FAIL a(tau0) >= 1
+  CHAIN FAIL (KeyError: 'sup') -- a3 >= 1 upstream?
+threshold: chain output not parsed (list index out of range) -- chain FAILED upstream?
+ITEM 6: N1/N0 = g s1g = [1.40389 +/- 2.55e-6] ; C_ag [0.0626188 +/- 1.26e-8] / C_mv(4.85) [9.45756 +/- 1.50e-6] = [0.0066210 +/- 3.10e-8]  (< 1: comparison holds independently of sup X)

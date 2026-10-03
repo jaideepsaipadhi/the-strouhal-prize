@@ -1,0 +1,77 @@
+[346 traceprop] trace at r=280 propagated to R0=300: A1 0.113->0.1062 A2 0.00025->0.0001585 A3 3.98e-06->1.403e-06 A4 2.51e-08->3.926e-09
+[312] R0=300.0 KC=3 NC=64 L=300.0 SMAX=20000.0 amps=trace_json(r=280->R0) {1:0.1062, 2:0.0001585, 3:1.403e-06} g1=0.003962 cN=0.146 mu0=1.0 A0=0.0
+[     0s] [329] KC=3 MCH=3 N=64 S=1200.0 (X=1500) A=30.0 MSER=4 H=0.25 D1=12000 DMAX=200000 QOFF=0 KAP0=0.01511 Om=0.4392314457 g1=0.003962 amps 1:0.1062 2:0.0001585 3:1.403e-06  dropped-label products: 432
+[    25s] interior built: n=64 S=1200.0 a=30.0 blocks=49 N=3185 channels/harm=7
+[    30s] exterior mesh: 51662 pts (H=0.25 to 12000, geometric to 200000)
+[    38s]    interior Newton lam=0.5: 6 its, ok=True, |F| 5.3e-02 1.9e-03 6.7e-06 1.1e-10 7.4e-13 5.0e-13
+[    45s]    interior Newton lam=0.8: 5 its, ok=True, |F| 3.2e-02 6.9e-04 8.8e-07 1.1e-11 8.0e-13
+[    52s]    interior Newton lam=1.0: 5 its, ok=True, |F| 2.1e-02 3.1e-04 1.8e-07 1.3e-12 8.8e-13
+[    74s]    Schwarz 0 Born/Picard sweep 1: sup|dw| = 1.556e-05
+[    99s]    Schwarz 0 Born/Picard sweep 2: sup|dw| = 1.196e-06
+[   133s]    Schwarz 0 Born/Picard sweep 3: sup|dw| = 5.168e-08
+[   168s]    Schwarz 0 Born/Picard sweep 4: sup|dw| = 2.152e-09
+[   210s]    Schwarz 0 Born/Picard sweep 5: sup|dw| = 1.590e-10
+[   254s]    Schwarz 0 Born/Picard sweep 6: sup|dw| = 9.107e-12
+[   296s]    Schwarz 0 Born/Picard sweep 7: sup|dw| = 6.207e-13
+[   331s]    Schwarz 0 Born/Picard sweep 8: sup|dw| = 4.148e-14
+[   331s] Schwarz 0: |dn| = 2.036e-04  local P(S) mismatch 3.36e-09
+[   340s]    interior Newton (warm): 4 its, ok=True, |F| 2.9e-06 2.5e-11 1.7e-12 8.8e-13
+[   389s]    Schwarz 1 Born/Picard sweep 1: sup|dw| = 1.235e-05
+[   441s]    Schwarz 1 Born/Picard sweep 2: sup|dw| = 1.430e-06
+[   492s]    Schwarz 1 Born/Picard sweep 3: sup|dw| = 7.668e-08
+[   531s]    Schwarz 1 Born/Picard sweep 4: sup|dw| = 2.139e-09
+[   570s]    Schwarz 1 Born/Picard sweep 5: sup|dw| = 1.613e-10
+[   614s]    Schwarz 1 Born/Picard sweep 6: sup|dw| = 8.222e-12
+[   657s]    Schwarz 1 Born/Picard sweep 7: sup|dw| = 5.583e-13
+[   693s]    Schwarz 1 Born/Picard sweep 8: sup|dw| = 3.499e-14
+[   693s] Schwarz 1: |dn| = 2.100e-07  local P(S) mismatch 2.88e-09
+[   700s]    interior Newton (warm): 3 its, ok=True, |F| 2.0e-08 1.5e-12 8.1e-13
+[   723s]    Schwarz 2 Born/Picard sweep 1: sup|dw| = 8.669e-08
+[   744s]    Schwarz 2 Born/Picard sweep 2: sup|dw| = 1.005e-08
+[   765s]    Schwarz 2 Born/Picard sweep 3: sup|dw| = 5.389e-10
+[   785s]    Schwarz 2 Born/Picard sweep 4: sup|dw| = 1.501e-11
+[   807s]    Schwarz 2 Born/Picard sweep 5: sup|dw| = 1.132e-12
+[   829s]    Schwarz 2 Born/Picard sweep 6: sup|dw| = 5.768e-14
+[   850s]    Schwarz 2 Born/Picard sweep 7: sup|dw| = 3.917e-15
+[   850s] Schwarz 2: |dn| = 2.708e-09  local P(S) mismatch 2.84e-09
+[   857s]    interior Newton (warm): 5 its, ok=True, |F| 1.5e-10 1.6e-12 1.1e-12 8.2e-13 6.3e-13
+[   877s]    Schwarz 3 Born/Picard sweep 1: sup|dw| = 6.527e-10
+[   898s]    Schwarz 3 Born/Picard sweep 2: sup|dw| = 7.566e-11
+[   919s]    Schwarz 3 Born/Picard sweep 3: sup|dw| = 4.058e-12
+[   940s]    Schwarz 3 Born/Picard sweep 4: sup|dw| = 1.130e-13
+[   961s]    Schwarz 3 Born/Picard sweep 5: sup|dw| = 8.523e-15
+[   961s] Schwarz 3: |dn| = 2.223e-11  local P(S) mismatch 2.85e-09
+[   961s] saved sol329_K3_N64_H0.25_Q0_eta_r280prop.npz
+[   961s] channel sups (k>=0): (0,-3):5.9e-16 (0,-2):5.7e-12 (0,-1):6.6e-07 (0,0):1.6e-03 (0,1):6.6e-07 (0,2):5.7e-12 (0,3):5.9e-16 (1,-3):2.5e-16 (1,-2):4.7e-13 (1,-1):3.5e-07 (1,0):1.1e-01 (1,1):1.5e-03 (1,2):1.2e-08 (1,3):3.0e-13 (2,-3):2.0e-17 (2,-2):3.0e-14 (2,-1):4.4e-08 (2,0):1.6e-02 (2,1):3.5e-05 (2,2):2.2e-06 (2,3):5.7e-11 (3,-3):2.2e-19 (3,-2):9.0e-16 (3,-1):9.0e-10 (3,0):1.2e-03 (3,1):3.5e-07 (3,2):1.1e-08 (3,3):5.5e-09
+[  1067s] TRUE residual (independent evaluator, 106s): per k: r_int / r_ifc / r_ext ; Y_int / Y_ifc / Y_ext ; Y_all@s
+[  1067s]    k=-3: r 4.36e-12 / 4.65e-13 / 5.03e-14 ;  Y 2.11e-11 / 7.48e-13 / 2.20e-13 ; Y_all 2.11e-11 @ s=43
+[  1067s]    k=-2: r 2.03e-11 / 1.49e-13 / 1.16e-14 ;  Y 1.57e-10 / 4.91e-13 / 4.91e-13 ; Y_all 1.57e-10 @ s=77
+[  1067s]    k=-1: r 3.99e-12 / 9.97e-13 / 6.91e-13 ;  Y 1.44e-11 / 2.95e-11 / 6.98e-11 ; Y_all 6.98e-11 @ s=1454
+[  1067s]    k= 0: r 8.78e-14 / 2.76e-12 / 2.89e-12 ;  Y 1.29e-15 / 8.51e-14 / 5.76e-13 ; Y_all 5.76e-13 @ s=2323
+[  1067s]    k= 1: r 3.86e-12 / 9.98e-13 / 6.93e-13 ;  Y 1.50e-11 / 2.97e-11 / 6.99e-11 ; Y_all 6.99e-11 @ s=1455
+[  1067s]    k= 2: r 2.03e-11 / 1.49e-13 / 1.16e-14 ;  Y 1.57e-10 / 4.91e-13 / 4.91e-13 ; Y_all 1.57e-10 @ s=77
+[  1067s]    k= 3: r 4.36e-12 / 4.65e-13 / 5.03e-14 ;  Y 2.11e-11 / 7.48e-13 / 2.20e-13 ; Y_all 2.11e-11 @ s=43
+[  1067s]    [343] fit321: tail321.beta x exact Galerkin eta-factors (all k)
+[  1070s]    321 constants k=1:  s: A_k(s) | B_k(s)
+[  1070s]       s=    50.0  A=(1.0107398658811082-0.007895468488123364j)  B=0.99133-0.00335j   |yE|=8.45e-02 |u|=8.54e-02 |h|=1.27e-04 |v|=1.26e-04
+[  1070s]       s=   300.0  A=(1.0090293182452434-0.008006061872699928j)  B=0.98883-0.01874j   |yE|=2.80e-02 |u|=2.82e-02 |h|=2.55e-05 |v|=2.52e-05
+[  1070s]       s=   800.0  A=(1.0095377692647047-0.008038150801122329j)  B=0.98842-0.02751j   |yE|=3.79e-03 |u|=3.83e-03 |h|=1.19e-05 |v|=1.18e-05
+[  1070s]       s=  1150.0  A=(1.0099330955121133-0.008041747417030714j)  B=0.98821-0.03113j   |yE|=9.44e-04 |u|=9.53e-04 |h|=9.07e-06 |v|=8.97e-06
+[  1070s]       s=  1400.0  A=(1.0101642135396984-0.008043599855211924j)  B=0.98808-0.03319j   |yE|=3.49e-04 |u|=3.53e-04 |h|=7.84e-06 |v|=7.75e-06
+[  1070s]       s=  2000.0  A=(1.0106082129025034-0.008047258398292036j)  B=0.98781-0.03718j   |yE|=3.21e-05 |u|=3.25e-05 |h|=5.98e-06 |v|=5.91e-06
+[  1070s]       s=  3000.0  A=(1.011139129818339-0.008051982973206575j)  B=0.98741-0.04221j   |yE|=6.01e-07 |u|=6.08e-07 |h|=4.31e-06 |v|=4.26e-06
+[  1070s]       s=  5200.0  A=(1.011949181355882-0.008075335887198694j)  B=0.98668-0.05028j   |yE|=9.49e-11 |u|=9.61e-11 |h|=2.59e-06 |v|=2.56e-06
+[  1070s]       s=  9200.0  A=None  B=0.98561-0.06048j   |yE|=1.17e-17 |u|=1.91e-15 |h|=1.31e-06 |v|=1.29e-06
+[  1070s]       s= 16199.5  A=None  B=0.98427-0.07099j   |yE|=9.63e-30 |u|=1.75e-16 |h|=5.06e-07 |v|=5.00e-07
+[  1070s]    321 constants k=3:  s: A_k(s) | B_k(s)
+[  1070s]       s=    50.0  A=(1.0319511372934307-0.02510074641954265j)  B=0.97757+0.00270j   |yE|=1.00e-03 |u|=1.04e-03 |h|=4.20e-10 |v|=4.11e-10
+[  1070s]       s=   300.0  A=(1.0277064511703835-0.024320593006224814j)  B=0.97707-0.00112j   |yE|=1.04e-04 |u|=1.07e-04 |h|=8.74e-11 |v|=8.54e-11
+[  1070s]       s=   800.0  A=(1.028642551599256-0.02453124678075987j)  B=0.97707-0.00286j   |yE|=2.52e-07 |u|=2.59e-07 |h|=4.21e-11 |v|=4.12e-11
+[  1070s]       s=  1150.0  A=(1.0298488589652193-0.02456813191193995j)  B=0.97708-0.00367j   |yE|=3.89e-09 |u|=4.00e-09 |h|=3.25e-11 |v|=3.18e-11
+[  1070s]       s=  1400.0  A=(1.030566703182623-0.024584450683055793j)  B=0.97709-0.00421j   |yE|=1.97e-10 |u|=2.03e-10 |h|=2.82e-11 |v|=2.76e-11
+[  1070s]       s=  2000.0  A=None  B=0.97711-0.00527j   |yE|=1.53e-13 |u|=1.58e-13 |h|=2.17e-11 |v|=2.12e-11
+[  1070s]       s=  3000.0  A=None  B=0.97713-0.00671j   |yE|=1.00e-18 |u|=1.49e-16 |h|=1.58e-11 |v|=1.54e-11
+[  1070s]       s=  5200.0  A=None  B=0.97716-0.00918j   |yE|=1.98e-28 |u|=9.01e-17 |h|=9.53e-12 |v|=9.31e-12
+[  1070s]       s=  9200.0  A=None  B=0.97720-0.01247j   |yE|=4.47e-19 |u|=4.57e-17 |h|=4.83e-12 |v|=4.72e-12
+[  1070s]       s= 16199.5  A=None  B=0.97720-0.01594j   |yE|=2.90e-20 |u|=5.11e-17 |h|=1.88e-12 |v|=1.83e-12
+[  1070s] wrote /root/cyl/prod/final_proof/scripts/a346/street329_K3_N64_H0.25_Q0_eta_r280prop.json

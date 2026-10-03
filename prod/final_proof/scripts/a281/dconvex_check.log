@@ -1,0 +1,1 @@
+checked 200000 max(d(p)-d(q)-grad.z) = -8.7146e-16 (must be <= 0)

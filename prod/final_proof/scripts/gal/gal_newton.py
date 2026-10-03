@@ -145,33 +145,170 @@ def prolong(x, src, dst):
         c[:, :, :pp, :mm, src["K"] - kk:src["K"] + kk + 1]
     return np.concatenate([out.ravel(), np.asarray(x[-1:], dtype=c.dtype)])
 
-def radial_transfer(b1, b2, npts=None):
-    """Matrix T (b2.n x b1.n): radial coefficients on basis b1 -> basis b2.
+def _n_enr(b):
+    """v90 (ENRICH_SPEC X token): number of k-dependent enrichment slots (0 for poly / v89 bases)."""
+    return int(getattr(b, "n_enr", 0) or 0)
+
+def _n_poly(b):
+    return int(getattr(b, "n_poly", b.n)) if _n_enr(b) else b.n
+
+def _poly_keymap(b1, b2):
+    """(src, dst) index arrays of polynomial dofs common to b1, b2 (same nodes): vertex (node, q), bubble (e, n)."""
+    n1, n2 = _n_poly(b1), _n_poly(b2)
+    k1 = {("v",) + k: j for k, j in b1.vertex_idx.items() if j < n1}
+    k1.update({("b",) + k: j for k, j in b1.bubble_idx.items() if j < n1})
+    k2 = {("v",) + k: j for k, j in b2.vertex_idx.items() if j < n2}
+    k2.update({("b",) + k: j for k, j in b2.bubble_idx.items() if j < n2})
+    common = [k for k in k1 if k in k2]
+    return np.array([k1[k] for k in common], int), np.array([k2[k] for k in common], int)
+
+def _evalk(b, r, d, k):
+    return b.eval(r, d, k) if _n_enr(b) else b.eval(r, d)
+
+def radial_transfer(b1, b2, npts=None, k=None):
+    """Matrix T (b2.n x b1.n): radial coefficients on basis b1 -> basis b2, for harmonic k (v90 enrichment:
+    enriched functions are k-dependent, so T is; k=None/0 -> enrichment columns are zero functions).
     Same nodes (p changes, incl. per-element p, e.g. doc80_small -> doc80): exact hierarchical embedding
-    (vertex dofs + Jacobi bubbles matched by key; pad is exact, restrict truncates).  Different partitions:
-    weighted least squares on b2's Gauss points (weight sqrt(r w)) matching psi, psi', psi'' (C^2/H^2 fit)."""
-    if len(b1.nodes) == len(b2.nodes) and np.allclose(b1.nodes, b2.nodes):
-        import gal_checks as gk
-        s, d = gk.radial_map(b1, np.arange(b1.n), b2, np.arange(b2.n))
-        T = np.zeros((b2.n, b1.n)); T[d, s] = 1.0
-        return T
+    (vertex dofs + Jacobi bubbles matched by key; pad is exact, restrict truncates).  v90: poly -> X-enriched
+    on the same nodes/p is the exact embedding with enrichment coefficients 0 (k-independent).
+    Otherwise (different partitions, e.g. GAL_GRADE layouts, or any enriched source): weighted least squares on
+    b2's Gauss points (weight sqrt(r w)) matching psi, psi', psi'' (C^2/H^2 fit), evaluated with b.eval(., ., k);
+    inactive (k=0) enrichment slots of b2 are excluded (their coefficients stay 0)."""
+    x1, x2 = _n_enr(b1), _n_enr(b2)
+    e1, e2 = getattr(b1, "enrich", None), getattr(b2, "enrich", None)
+    if x1 == 0 and x2 == 0:                                                     # pre-v90 path, bit-identical
+        keymap_ok = e1 is None or e1 == e2                                    # v89: dst span contains src span
+        if keymap_ok and len(b1.nodes) == len(b2.nodes) and np.allclose(b1.nodes, b2.nodes) and \
+                (e2 is None or all(b1.p[i] == b2.p[i] for i in range(len(b1.p)))):
+            import gal_checks as gk
+            s, d = gk.radial_map(b1, np.arange(b1.n), b2, np.arange(b2.n))
+            T = np.zeros((b2.n, b1.n)); T[d, s] = 1.0
+            return T
+        rq, wq = b2.quad(npts or (max(b1.deg, b2.deg) + 4))
+        w = np.sqrt(wq * rq)[:, None]
+        A = np.vstack([w * b2.eval(rq, d) for d in range(3)])
+        B = np.vstack([w * b1.eval(rq, d) for d in range(3)])
+        return np.linalg.lstsq(A, B, rcond=None)[0]
+    same = len(b1.nodes) == len(b2.nodes) and np.allclose(b1.nodes, b2.nodes)
+    if x1 == 0 and same and all(b1.p[i] <= b2.p[i] for i in range(len(b1.p))):  # exact embedding, enr = 0
+        s, d = _poly_keymap(b1, b2)
+        if len(s) == b1.n:
+            T = np.zeros((b2.n, b1.n)); T[d, s] = 1.0
+            return T
+    kk = 0 if k is None else int(k)
     rq, wq = b2.quad(npts or (max(b1.deg, b2.deg) + 4))
     w = np.sqrt(wq * rq)[:, None]
-    A = np.vstack([w * b2.eval(rq, d) for d in range(3)])
-    B = np.vstack([w * b1.eval(rq, d) for d in range(3)])
-    return np.linalg.lstsq(A, B, rcond=None)[0]
+    A = np.vstack([w * _evalk(b2, rq, d, kk) for d in range(3)])
+    B = np.vstack([w * _evalk(b1, rq, d, kk) for d in range(3)])
+    act = np.ones(b2.n, bool)
+    if x2 and kk == 0:
+        act[b2.enr_slice] = False
+    T = np.zeros((b2.n, b1.n), complex)
+    T[act] = np.linalg.lstsq(A[:, act], B, rcond=None)[0]
+    return T
 
-def prolong_gal(x, src, dst):
+LAST_TRANSFER = {}          # v90: per-k relative H^2(r dr) projection error of the last enriched prolong_gal
+
+def transfer_error(b1, b2, c1, T, k, npts=None):
+    """Relative weighted (psi, psi', psi'') LSQ error of the image T c1 vs c1, harmonic k; c1 (..., b1.n)."""
+    rq, wq = b2.quad(npts or (max(b1.deg, b2.deg) + 4))
+    w = np.sqrt(wq * rq)[:, None]
+    c1 = np.asarray(c1).reshape(-1, b1.n).T
+    num = den = 0.0
+    for d in range(3):
+        f1 = w * (_evalk(b1, rq, d, k) @ c1)
+        f2 = w * (_evalk(b2, rq, d, k) @ (T @ c1))
+        num += np.sum(np.abs(f1 - f2) ** 2); den += np.sum(np.abs(f1) ** 2)
+    return float(np.sqrt(num / den)) if den > 0 else 0.0
+
+def prolong_gal(x, src, dst, log=None):
     """Prolongation/restriction on the gal_core layout x = [gf.pack(c,-1).ravel(), Omega]:
     unpack at src -> gf.resize in (K, M) (zero-pad / truncate) -> radial_transfer -> P_S/make_real -> pack
-    at dst.  Omega kept."""
+    at dst.  Omega kept.  v90: with enrichment on either side the radial map is per harmonic (T_{-k} =
+    conj T_k, so reality is preserved); k=0 enrichment slots are forced to 0; errors in LAST_TRANSFER.
+    v93 (ZONE_SPEC sec.6): unpack_x returns the dense c (zeros on inactive entries) for a zone src, so
+    zone->single(M_out) is the exact embedding; a zone dst is cut by zone_cut (removed norm in LAST_ZCUT)."""
     import gal_core as gc, gal_fourier as gf
     Cs, Cd = gc._core_for(gc.size_str(src)), gc._core_for(gc.size_str(dst))
     c, Om = gc.unpack_x(np.asarray(x, float), gc.size_str(src))
     c = gf.resize(c, Cd.K, Cd.M)
-    c = c @ radial_transfer(Cs.basis, Cd.basis).T
+    b1, b2 = Cs.basis, Cd.basis
+    if not (_n_enr(b1) or _n_enr(b2)):
+        c = c @ radial_transfer(b1, b2).T
+    else:
+        K = Cd.K
+        out = np.zeros(c.shape[:2] + (b2.n,), complex)
+        LAST_TRANSFER.clear()
+        for k in range(K + 1):
+            T = radial_transfer(b1, b2, k=k)
+            out[K + k] = c[K + k] @ T.T
+            if k:
+                out[K - k] = c[K - k] @ np.conj(T).T
+            LAST_TRANSFER[k] = transfer_error(b1, b2, c[K + k], T, k) if np.any(c[K + k]) else 0.0
+        c = out
     c = gf.P_S(gf.make_real(c), -1)
-    return gc.pack_x(c, Om).real
+    if _n_enr(b2):
+        c[Cd.K, :, b2.enr_slice] = 0.0                     # inactive k=0 slots
+    zl = getattr(Cd, "zone", None)
+    if zl is not None:                                     # ZONE_SPEC sec.6: cut to the active set of dst
+        c = zone_cut(c, zl, log=log)
+    return gc.pack_x(c, Om, gc.size_str(dst)).real         # v93 integration: zone-packed when dst is zoned
+
+ZONE_GMRES_RESTART, ZONE_DEFL_K = 40, 2    # Fix A (A1; was 60/10) -- == gal_pc ZONE_KRYLOV_RESTART/ZONE_DEFL_K; v93 integration: zone-mode Krylov defaults (memory, see main())
+LAST_ZCUT = {}              # ZONE_SPEC sec.6: abs/rel norm removed by the last zone cut
+
+def zone_cut(c, zl, log=None, tol=1e-6):
+    """Zero the inactive dofs (M_in<|m|: inner + r_d-node functions) of a dense c (2K+1, 2M_out+1, n).
+    Records LAST_ZCUT = {abs, rel}; WARN (via log, default print) if rel > tol.  Independent of where c came
+    from, so single->zone, zone->zone (other r_d / M_in, via the dense single(M_out) array) and radial
+    changes all reduce to: dense transfer, then this cut."""
+    act = np.asarray(zl.act, bool)
+    if c.shape[1:] != act.shape:
+        raise ValueError("zone_cut: c %s vs act %s" % (c.shape, act.shape))
+    c = np.array(c, copy=True)
+    tot = float(np.linalg.norm(c))
+    cut = float(np.linalg.norm(c[:, ~act]))
+    c[:, ~act] = 0.0
+    LAST_ZCUT.clear(); LAST_ZCUT.update(abs=cut, rel=cut / tot if tot > 0 else 0.0)
+    if LAST_ZCUT["rel"] > tol:
+        (log or print)("WARNING: zone cut removed rel %.3e (abs %.3e) > %.0e of the seed (ZONE_SPEC sec.6)"
+                       % (LAST_ZCUT["rel"], cut, tol))
+    return c
+
+def zone_tok(size):
+    """(r_d, M_in) of a size spec / meta dict, or None (absent, 'Z0', None)."""
+    import gal_core as gc
+    if isinstance(size, dict) and "spec" not in size:   # v93 integration: meta dicts carry 'zone' directly
+        z = size.get("zone")                            # (partial/legacy dicts must not be parsed: KeyError)
+    else:
+        z = gc.parse_size(size).get("zone") if size is not None else None
+    if z in (None, "", "Z0", 0) or (isinstance(z, (tuple, list)) and len(z) == 0):
+        return None
+    if isinstance(z, str):
+        return tuple(gc.zone_args(z))
+    return (float(z[0]), int(z[1]))
+
+def check_zone_meta(meta, size):
+    """Refuse a checkpoint/x whose zone (meta['size']['zone']) differs from size's (ZONE_SPEC sec.6)."""
+    ms = meta.get("size") if isinstance(meta, dict) else None
+    have = zone_tok(ms) if isinstance(ms, (dict, str)) else None
+    want = zone_tok(size)
+    if have != want:
+        raise ValueError("zone mismatch: x has %r, requested %r" % (have, want))
+
+def check_enrich_meta(meta, size):
+    """v90: refuse a packed x whose enrichment token (meta['size']['enrich'] / 'spec') differs from size's.
+    Absent / 'X0' / None all mean off.  (Complements gal_core.check_meta, which compares canonical specs.)"""
+    import gal_core as gc
+    def tok(d):
+        t = d.get("enrich") if isinstance(d, dict) else None
+        return None if t in (None, "", "X0", "W0") else str(t)
+    ms = meta.get("size") if isinstance(meta, dict) else None
+    want = tok(gc.parse_size(size))
+    have = tok(gc.parse_size(ms)) if isinstance(ms, dict) and ("spec" in ms or "enrich" in ms) else \
+        (tok(ms) if isinstance(ms, dict) else None)
+    if have != want:
+        raise ValueError("enrichment token mismatch: x has %r, requested %r" % (have, want))
 
 # ----------------------------------------------------------------- Reynolds number (continuation)
 def set_re(Re):
@@ -293,7 +430,11 @@ def load_galerkin_problem(size, memguard=None, gmres_restart=300, defl_k=60):
             if "r" not in r0:
                 r0["r"] = gal_core.residual(xs, size)
             return gal_core.residual(x, size) - r0["r"]
-    return Problem(res, lambda x, v: gal_jac.jac_action(x, v, size), pc,
+    jac = lambda x, v: gal_jac.jac_action(x, v, size)
+    import gal_newton_ext as _ext                    # v61 opt-in extensions (env flags, default OFF)
+    if _ext.omega_col_on():
+        jac = _ext.wrap_jac_omega_col(res, jac)
+    return Problem(res, jac, pc,
                    getattr(gal_core, "diagnostics", None) and (lambda r: gal_core.diagnostics(r, size)),
                    getattr(gal_core, "drag", None) and (lambda x: gal_core.drag(x, size)))
 
@@ -481,7 +622,7 @@ class WallTime(RuntimeError):
     pass
 
 def newton_krylov(prob, x0, *, tol=1e-10, maxit=50, gmres_restart=300, gmres_maxiter=1200, defl_k=60,
-                  eta0=0.1, eta_max=0.5, eta_min=1e-10, ew_gamma=0.9, ew_alpha=2.0,
+                  eta0=float(os.environ.get("GAL_ETA0", "0.1")), eta_max=float(os.environ.get("GAL_ETA_MAX", "0.5")), eta_min=1e-10, ew_gamma=0.9, ew_alpha=2.0,
                   pc_budget_it=None, pc_max_age=8, ls_max=12, max_step_rel=None, stall_steps=4, stall_ratio=0.95,
                   checkpoint=None, meta=None, ck_arrays=None, memguard=None, log=print, start_it=0,
                   deadline=None, tag="", status_file=None, verbose_diag=False):
@@ -495,6 +636,10 @@ def newton_krylov(prob, x0, *, tol=1e-10, maxit=50, gmres_restart=300, gmres_max
     n = x.size
     pc = prob.make_pc(x) if prob.make_pc else _IdentityPC()
     defl = Deflation(defl_k)
+    import gal_newton_ext as _ext                    # v61: GAL_DEFL_SAVE / GAL_DEFL_LOAD (default OFF)
+    _dsave, _dload = os.environ.get("GAL_DEFL_SAVE"), os.environ.get("GAL_DEFL_LOAD")
+    if _dload:
+        _ext.defl_load(_dload, defl, n, dict(meta or {}), lambda y: prob.jac(x, pc.apply(y)), log=log)
     if pc_budget_it is None:
         pc_budget_it = gmres_maxiter
     pc_age, t_start = 0, time.time()
@@ -561,6 +706,9 @@ def newton_krylov(prob, x0, *, tol=1e-10, maxit=50, gmres_restart=300, gmres_max
                 log(f"          GMRES over budget (its={cnt[0]}, rel={lres:.2e}, eta={eta:.2e}, "
                     f"pc_age={pc_age}) -> preconditioner refresh")
                 mg.check('before PC refresh'); pc.refresh(x); pc_age = 0; pcs = "refresh(gmres)"; defl.reset()
+            if _dsave:
+                try: _ext.defl_save(_dsave, defl, n, dict(meta, it=it), x)
+                except OSError as e: log(f"          GAL_DEFL_SAVE failed: {e}")
             if lres > 0.99:
                 if checkpoint: ck(checkpoint + ".stall.npz", it)
                 raise NewtonStall(f"it {it}: GMRES made no progress (rel lin res {lres:.2e}, "
@@ -690,9 +838,10 @@ def main(argv=None):
     ap.add_argument("--pc-max-age", type=int, default=8)
     ap.add_argument("--max-step-rel", type=float, default=None, help="trust cap |step| <= f*max(|x|,1)")
     ap.add_argument("--ls-max", type=int, default=12, help="max backtracking halvings")
-    ap.add_argument("--gmres-restart", type=int, default=300)
+    ap.add_argument("--gmres-restart", type=int, default=None,
+                    help="default 300; zone sizes 40 (Fix A) -- production zone memory 53 GB needs the Krylov space cut")
     ap.add_argument("--gmres-maxiter", type=int, default=1200)
-    ap.add_argument("--defl-k", type=int, default=60, help="recycled deflation space size (0 = off)")
+    ap.add_argument("--defl-k", type=int, default=None, help="recycled deflation space size (0 = off); default 60, zone 2 (Fix A)")
     ap.add_argument("--dtn-anchor", default="auto",
                     help="exact-DtN Omega anchor for the FINAL-Re solve: 'auto' (freeze at the grid anchor of the "
                          "seed's Omega; on resume the checkpoint's), 'grid' (unfrozen: jumps at cell edges), or a float")
@@ -723,6 +872,16 @@ def main(argv=None):
     try:
         if resumed:
             x, meta, arrays = load_checkpoint(a.out, arrays=True)
+            if meta.get("R") is not None and abs(float(meta["R"]) - gal_core.RDOM) > 1e-9:   # v63
+                say(f"checkpoint {a.out} has R {meta['R']} != GAL_R {gal_core.RDOM:g}; refuse to resume"); return EXIT["input"]
+            if (meta.get("gal_grade") or None) != (os.environ.get("GAL_GRADE", "") or None):   # v86
+                say(f"checkpoint {a.out} has GAL_GRADE {meta.get('gal_grade')!r} != env {os.environ.get('GAL_GRADE')!r}; refuse to resume"); return EXIT["input"]
+            if (meta.get("gal_enrich") or None) != (gal_core._env_enrich() or None):   # v89
+                say(f"checkpoint {a.out} has GAL_ENRICH {meta.get('gal_enrich')!r} != env {gal_core._env_enrich()!r}; refuse to resume"); return EXIT["input"]
+            try:
+                check_zone_meta(meta, dst)                                        # v93 ZONE_SPEC sec.6
+            except ValueError as e:
+                say(f"checkpoint {a.out}: {e}; refuse to resume"); return EXIT["input"]
             if not meta.get("size") or not same_size(meta["size"], dst):
                 say(f"checkpoint {a.out} has size {meta.get('size')} != {dst}; refuse to resume"); return EXIT["input"]
             tgt = float(meta.get("Re_target", meta.get("Re", re1)))
@@ -743,13 +902,24 @@ def main(argv=None):
         else:
             z = np.load(a.seed)
             x, meta = load_checkpoint(a.seed) if "meta" in z.files else (z["x"], {})
+            if meta.get("R") is not None and abs(float(meta["R"]) - gal_core.RDOM) > 1e-9:   # v63
+                raise ValueError(f"seed {a.seed} was solved on [1,{float(meta['R']):g}] but GAL_R = {gal_core.RDOM:g}; "
+                                 f"prolong_gal cannot change the outer radius -- convert first: python3 seed_domain.py "
+                                 f"{a.seed} {float(meta['R']):g} OUT.npz {gal_core.RDOM:g} {sz}")
+            if meta.get("R") is None:
+                say(f"WARNING: seed meta has no R; assuming it was solved at GAL_R = {gal_core.RDOM:g} (v63)")
             src = meta.get("size")
             if src and not same_size(src, dst):
                 gal_core.check_meta(meta, src)          # B1: the seed's own spec / n_radial must be consistent
+                check_enrich_meta(meta, src)            # v90
                 say(f"prolonging seed {gal_core.size_str(src)} -> {sz}")
-                x = prolong_gal(x, src, dst)
+                x = prolong_gal(x, src, dst, log=say)
+                if zone_tok(dst) is not None:
+                    say(f"zone cut: removed |dc| = {LAST_ZCUT.get('abs', 0):.3e} (rel {LAST_ZCUT.get('rel', 0):.3e})")
             elif src:
                 gal_core.check_meta(meta, dst)          # B1: refuse n_radial != Core.n
+                check_enrich_meta(meta, dst)            # v90: X token must match
+                check_zone_meta(meta, dst)              # v93: Z token must match
             if len(x) != gal_core.x_len(dst):
                 raise ValueError(f"seed length {len(x)} != x_len({sz}) = {gal_core.x_len(dst)}")
             re0 = a.re_start if a.re_start is not None else float(meta.get("Re", re1))
@@ -774,14 +944,30 @@ def main(argv=None):
         except (ImportError, AttributeError) as e:
             say(f"WARNING: cannot freeze the DtN Omega anchor ({e}); residual uses the Omega grid"); anchor["val"] = None
     say(f"DtN Omega anchor for the final solve: {anchor['val'] if anchor['val'] is not None else 'grid (unfrozen)'}")
+    # v93 integration (ZONE_SPEC sec.4): zone sizes default to a small Krylov space.  krylov_bytes = 8 n (restart+13+4k):
+    # production x_len 2 464 905 -> 300/60: 10.9 GB, 150/30: 5.6 GB (total 58 GB > 55), 60/10: 2.07 GB (total 54.5 GB).
+    # Fix A: r_d=61.67 x_len 2 507 337 -> 40/2: 1.22 GB; with the implicit Woodbury the total is 52.9 GB (gal_pc memory).
+    _zon = zone_tok(sz) is not None
+    if a.gmres_restart is None:
+        a.gmres_restart = ZONE_GMRES_RESTART if _zon else 300
+    if a.defl_k is None:
+        a.defl_k = ZONE_DEFL_K if _zon else 60
     # pre-flight: Krylov workspace alone must fit (B2); the PC gets what is left (make_pc_hook)
     kb = krylov_bytes(len(x), a.gmres_restart, a.defl_k)
     if mg.headroom() is not None and kb > mg.headroom():
         say(f"ABORT (memory pre-flight): Krylov workspace {kb/2**30:.1f} GB (n={len(x)}, restart "
             f"{a.gmres_restart}, defl {a.defl_k}) > headroom {mg.headroom()/2**30:.1f} GB"); return EXIT["memory"]
     say(f"Krylov workspace {kb/2**30:.2f} GB (n={len(x)}, restart {a.gmres_restart}, defl {a.defl_k})")
-    meta0 = dict(size=gal_core.size_meta(sz), size_spec=sz, n_radial=int(gal_core._core_for(sz).n),
-                 seed=a.seed, Re_start=re0, Re_target=re1)
+    meta0 = dict(size=gal_core.size_meta(sz), size_spec=sz, n_radial=int(gal_core._core_for(sz).n), R=float(gal_core.RDOM),
+                 seed=a.seed, Re_start=re0, Re_target=re1, gal_grade=os.environ.get("GAL_GRADE", "") or None)   # v86
+    if zone_tok(sz) is not None:
+        meta0["zone"] = list(zone_tok(sz)); meta0["gal_zone"] = gal_core.zone_env(sz)          # v93
+        if LAST_ZCUT and not resumed: meta0["zcut"] = dict(LAST_ZCUT)
+    if gal_core._env_enrich():
+        meta0["gal_enrich"] = gal_core._env_enrich()                                       # v89
+    import gal_bc as _gb                                    # v67b (313 / 309 sec.1.4): record the BC convention
+    meta0.update(bc_m0=_gb.m0_edge(), dtn_k0=_gb.k0_dtn_mode(), dtn_knz=_gb.knz_dtn_mode())
+    if meta0['dtn_knz'] == 'arb': meta0.update(dtn_knz_omega=_gb.knz_omega(), dtn_knz_omega_hex=float(_gb.knz_omega()).hex())   # v69 (326)
     status_file = a.out + ".status"
     stem = a.out[:-4] if a.out.endswith(".npz") else a.out
     say(f"size={sz} n={len(x)} Re {re0:g} -> {re1:g}" + (f" (continuation, step {a.re_step:g})" if cont else ""))

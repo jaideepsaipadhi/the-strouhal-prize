@@ -1,0 +1,11 @@
+R0=300.0 KC=2 n_x=480 (H0=3.0, S1=900.0, SMAX=6000.0) unknowns=1920; A_j(R0)={1: 0.49751, 2: 0.00313, 3: 0.00051}
+[50s] nonlocal blocks built
+[50s] assembled 1920x1920
+[74s] Gamma_core=11.17  G_core=803.5  G_diag=219.1  Ghat=||(I-T)^-1||=20.57
+   ||D^-1 N||=1.704 (nonlocal BS alone, exact-minus-local)  ||D^-1 E||=3.306 (street couplings)  ||T||=3.485  Z0=||I-A_N L_N||=1.14e-12
+   BS truncation beyond SMAX (relative to local M, W-weighted): {1: np.float64(0.010502661270596665), 2: np.float64(1.5692902966406215e-06)}
+   z12 = ||L_K^-1 E_KT|| direct = 12.35  (product bound Ghat*cout = 30.4); r_direct = 4.397, r_product = 6.453
+   tail @K_c=2: qT=0.887 cin=0.602 cout=1.48 nT=0.478 -> small-gain r = 4.4
+   O17 LS0 = 11.68 (diag-only inverse 3.105); O16 L0S / loop: cN 0.146: 0.193 / 1.501, cN 7.47: 9.875 / 10.74
+   Z2_S (street rows, v=1) = 64.48; B_S = inf; NK closes iff ||Y||_S < 0
+[107s] wrote /root/cyl/prod/final_proof/scripts/a305/street305_K2.json

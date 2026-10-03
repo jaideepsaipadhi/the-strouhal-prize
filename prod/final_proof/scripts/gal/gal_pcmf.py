@@ -87,8 +87,12 @@ class OseenK:
 
 
 def element_dofs(basis):
-    """dofs supported on each radial element (vertex dofs shared by the two neighbours -> overlap)."""
-    return [np.array(sorted({j for j, _ in basis._pieces[e]})) for e in range(len(basis.elems))]
+    """dofs supported on each radial element (vertex dofs shared by the two neighbours -> overlap).
+    v90 (P6): enrichment slots j = basis.enrich_idx[(e, n)] (supported on element e only) join element e."""
+    out = [set(j for j, _ in basis._pieces[e]) for e in range(len(basis.elems))]
+    for (e, _n), j in (getattr(basis, "enrich_idx", None) or {}).items():
+        out[e].add(int(j))
+    return [np.array(sorted(s)) for s in out]
 
 
 # ============================================================ inner preconditioners
@@ -243,6 +247,9 @@ class OseenMFPC:
         if self.size not in gc.PHASE_REF:
             gc.set_phase_ref(self.size, gc.unpack_x(x, self.size)[0])
         C = self.C = gc._core_for(self.size)
+        if getattr(C, "zone", None) is not None:     # v93 ZONE (P6): the matrix-free ring PC is single-zone only
+            raise NotImplementedError("zone: gal_pcmf is single-zone only; use gal_pc mode 'oseen' "
+                                      "(GAL_PC_DTYPE=f32, ZONE_SPEC §4)")
         c, Om = gc.unpack_x(x, self.size)
         self.ops, self.pcs = [], []
         with gal_pc._ProbeMemo():
@@ -292,6 +299,8 @@ def mf_memory_gb(size, K=None, store="f32", krylov_inner=40, rank=None, overlap=
       (4 derivs x n_q x (p+1)) -- negligible; + closure low-rank (N_k x r) and the inner Krylov basis
       krylov_inner x N_k (one k at a time; k loop sequential)."""
     import gal_core as gc
+    if gal_pc._zone_split(size)[1] is not None:
+        raise NotImplementedError("zone: gal_pcmf is single-zone only (use gal_pc.pc_memory_gb, mode 'oseen')")
     meta = gc.parse_size(size)
     B = gc.make_basis(size)
     M = meta["M"]; K = meta["K"] if K is None else K

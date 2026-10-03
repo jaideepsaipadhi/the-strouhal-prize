@@ -1,0 +1,30 @@
+== ../a327/trace_R300_ledger.json RES rf RF 1.08
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.18577 = 0.62089 ok ; M budget for a3(tau0) < 1: 0.5649 (= 3.041 x these rows)
+  LOOP unified 0.7690 
+  LOOP unified 0.9140 
+THRESHOLD (291 form, b 294): Z2_00 5.506 + Z2_def 90.271 -> Z2 [1847.7551 +/- 3.00e-5] ; (1-Z1)^2(1-eta) >= [0.717077 +/- 1.90e-7] K_tr ; Z1_max [0.15320 +/- 3.89e-6]
+== ../a327/trace_R300_ledger.json RES band RF 0.01
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.06523 = 0.50035 ok ; M budget for a3(tau0) < 1: 0.5649 (= 8.660 x these rows)
+  CHAIN FAIL (IndexError: tuple index out of range) -- a3 >= 1 upstream?
+  CHAIN FAIL (IndexError: tuple index out of range) -- a3 >= 1 upstream?
+threshold: chain output not parsed (list index out of range) -- chain FAILED upstream?
+== ../a327/trace_R300_ledger.json RES band RF 0.1
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.07537 = 0.51049 ok ; M budget for a3(tau0) < 1: 0.5649 (= 7.495 x these rows)
+  CHAIN FAIL (IndexError: tuple index out of range) -- a3 >= 1 upstream?
+  CHAIN FAIL (IndexError: tuple index out of range) -- a3 >= 1 upstream?
+threshold: chain output not parsed (list index out of range) -- chain FAILED upstream?
+== ../a343/trace343_r280.json RES rf RF 1.08
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.17570 = 0.61082 ok ; M budget for a3(tau0) < 1: 0.5649 (= 3.215 x these rows)
+  LOOP unified 0.7600 
+  LOOP unified 0.7437 
+THRESHOLD (291 form, b 294): Z2_00 4.746 + Z2_def 63.659 -> Z2 [1783.0082 +/- 3.19e-6] ; (1-Z1)^2(1-eta) >= [0.691950 +/- 1.79e-7] K_tr ; Z1_max [0.16816 +/- 4.79e-6]
+== ../a343/trace343_r280.json RES band RF 0.01
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.05516 = 0.49028 ok ; M budget for a3(tau0) < 1: 0.5649 (= 10.241 x these rows)
+  CHAIN FAIL (IndexError: tuple index out of range) -- a3 >= 1 upstream?
+  CHAIN FAIL (IndexError: tuple index out of range) -- a3 >= 1 upstream?
+threshold: chain output not parsed (list index out of range) -- chain FAILED upstream?
+== ../a343/trace343_r280.json RES band RF 0.1
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.06530 = 0.50042 ok ; M budget for a3(tau0) < 1: 0.5649 (= 8.651 x these rows)
+  CHAIN FAIL (IndexError: tuple index out of range) -- a3 >= 1 upstream?
+  CHAIN FAIL (IndexError: tuple index out of range) -- a3 >= 1 upstream?
+threshold: chain output not parsed (list index out of range) -- chain FAILED upstream?

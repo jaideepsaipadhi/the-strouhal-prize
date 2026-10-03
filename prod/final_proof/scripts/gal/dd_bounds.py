@@ -24,6 +24,11 @@ sys.path.insert(0, HERE)
 import flint                                   # noqa: E402
 from flint import arb, acb                     # noqa: E402
 
+# v62b: outer radius of the r-domain, same env as gal_core.RDOM (GAL_R, default 100 = unchanged behaviour).
+# Every r-range in this file (dd_recip sample range, the test meshes of gauss/nodepert/tables/runtime) uses RDOM;
+# runtime-prod already takes the mesh from gal_core._core_for (GAL_R).  prod_bound's b2 = 100 is a
+# coefficient-norm parameter, not a radius.
+RDOM = float(os.environ.get("GAL_R", "100"))
 U = 2.0 ** -53
 U2 = 2.0 ** -106
 # per-operation constants (relative, real double-word ops), JMP 2017 (Joldes-Muller-Popescu, TOMS 44(2)):
@@ -86,8 +91,9 @@ def sec_prim():
         rc = max(rc, float((abs(z - x * y) / (abs(x) * abs(y))).upper()))
     print(f"[prim] complex dd mul max |err|/(|x||y|) = {rc/U2:.3f} u^2   (bound {C_CMUL:.3f})")
     assert rc / U2 <= C_CMUL
-    # dd_recip on float r in [1,100] (all production nodes are there)
-    r = np.concatenate([rng.uniform(1, 100, 20000), 1 + np.arange(1, 2000) * U, np.nextafter(100.0, 0) - np.arange(200) * 1e-14])
+    # dd_recip on float r in [1, RDOM] (all production nodes are there; RDOM = GAL_R, v62b)
+    r = np.concatenate([rng.uniform(1, RDOM, 20000), 1 + np.arange(1, 2000) * U,
+                        np.nextafter(RDOM, 0) - np.arange(200) * RDOM * 1e-16, [RDOM]])
     qh, ql = D.dd_recip(r)
     rr = 0.0
     for i in range(0, len(r), 7):
@@ -155,7 +161,7 @@ def to_dd(x):
 
 def sec_gauss(ps=(6, 8, 10, 12), elems=None):
     from gal_basis import uniform_geometric
-    elems = elems or uniform_geometric(26, R=100.0)
+    elems = elems or uniform_geometric(26, R=RDOM)
     res = {}
     for p in ps:
         n = 2 * p + 6
@@ -192,7 +198,7 @@ def sec_nodepert(K=2, M=12, E=8, p=8, seed=1):
     from gal_core import Core
     import gal_fourier as gf
     import defect_dd as D
-    core = Core(RadialBasis(uniform_geometric(E, R=100.0), p), K, M, use_bc_rows=False)
+    core = Core(RadialBasis(uniform_geometric(E, R=RDOM), p), K, M, use_bc_rows=False)
     ch, _ = D.make_state(core, seed=seed)
     Om = 0.42
     n = 2 * p + 6
@@ -497,7 +503,7 @@ def depth_count(n, nq, N, K, M, conv="fft"):
     return {"gal": L_gal, "closure": L_cl, "phase": L_ph, "L": max(L_gal, L_cl, L_ph) + 4}
 
 
-LINEAR_FLUSH = ("Q1", "Q2", "pa", "pb", "E", "Einv", "q2", "tsin", "rs", "Rm", "ssrc")   # each enters every monomial at most once
+LINEAR_FLUSH = ("Q1", "Q2", "pa", "pb", "E", "Einv", "q2", "tsin", "rs", "Rm", "ssrc", "X0")   # each enters every monomial at most once
 
 
 def runtime_bound(Dd, c, Om, ref=None, mchunk=None):
@@ -556,9 +562,16 @@ def runtime_bound(Dd, c, Om, ref=None, mchunk=None):
         # P is affine in t (t enters each monomial at most once): P(t + d) - P(t) = L(d) <= |d|_max * P(t := 1)
         Tx, _, _ = Dd.abs_residual(c, Om, ref, eps=eps, replace=(name, 1.0), mchunk=mchunk)
         Tfl = Tfl + ea * Tx
+    zone = DD.zone_of(core)                                  # ZONE_SPEC §8: inactive rows are not equations
+    if zone is not None:
+        DD.assert_inactive_zero(c, zone)
+        Tconv = DD.zone_mask_rows(Tconv, zone)
     Rb = infl * (gL * T + (1 + gL) * Tconv + Tfl)
     out = {"R": Rb, "T": T * infl, "Tconv": Tconv * infl, "Tflush": Tfl * infl, "gammaL": gL, "depth": dc,
            "infl": infl, "eps_flush": eps}
+    if zone is not None:
+        out["zone"] = dict(r_d=float(zone.r_d), M_in=int(zone.M_in), M_out=int(zone.M_out),
+                           elem_M=[int(v) for v in zone.elem_M], n_out=int(zone.n_out))
     if ref is not None:
         out["ph"] = infl * gL * float(Tph)
         out["Tph"] = infl * float(Tph)
@@ -569,7 +582,7 @@ def sec_tables(E=3, p=8, M=6):
     import dd_tables as DT
     from gal_core import Core
     from gal_basis import RadialBasis, uniform_geometric
-    core = Core(RadialBasis(uniform_geometric(E, R=100.0), p), 1, M)
+    core = Core(RadialBasis(uniform_geometric(E, R=RDOM), p), 1, M)
     D = DT.load_or_build(core, cache=False)
     DT.report(D)
 
@@ -580,7 +593,7 @@ def sec_runtime(K=2, M=4, E=2, p=6):
     import gal_fourier as gf
     from gal_core import Core
     from gal_basis import RadialBasis, uniform_geometric
-    core = Core(RadialBasis(uniform_geometric(E, R=100.0), p), K, M)
+    core = Core(RadialBasis(uniform_geometric(E, R=RDOM), p), K, M)
     ch, cl = DD.make_state(core)
     Om = (0.42, 0.42 * 2.0 ** -55)
     t = gf.d_tau(ch)
@@ -659,5 +672,169 @@ def main():
     print(f"DONE ({time.time()-t0:.1f}s)")
 
 
+# ------------------------------------------------------------------ v90 enrichment sup bounds (ENRICH_SPEC §3 P10)
+def _bubble_dsup(n, j):
+    """rigorous sup_{|xi|<=1} |B_n^{(j)}(xi)|: B_n^{(j)} is a polynomial of degree n+6-j; its Chebyshev
+    coefficients are computed in mpmath (exact interpolation at deg+1 Chebyshev points, 60 digits) and
+    sup <= sum |c_i| (|T_i| <= 1).  Float bubble values feed mpmath only through the exact polynomial below."""
+    import mpmath as mp
+    from math import comb
+    mp.mp.dps = 60
+    deg = n + 6 - j
+    if deg < 0:
+        return 0.0
+    # exact B_n = (1-xi^2)^3 * Phat_n, Phat_n normalised Jacobi P^{(3,3)} (as gal_basis._dP)
+    lognorm = 7 * mp.log(2) - mp.log(2 * n + 7) + 2 * mp.loggamma(n + 4) - mp.loggamma(n + 7) - mp.loggamma(n + 1)
+    s = mp.exp(-lognorm / 2)
+    def B(x):
+        return (1 - x ** 2) ** 3 * s * mp.jacobi(n, 3, 3, x)
+    N = deg + 1
+    xs = [mp.cos(mp.pi * (i + mp.mpf(1) / 2) / N) for i in range(N)]
+    vals = [mp.diff(B, x, j) for x in xs]
+    tot = mp.mpf(0)
+    for i in range(N):
+        ci = mp.fsum(vals[q] * mp.cos(i * mp.pi * (q + mp.mpf(1) / 2) / N) for q in range(N)) * (2 if i else 1) / N
+        tot += abs(ci)
+    return float(tot) * (1 + 1e-12) + 1e-300
+
+
+_BSUP = {}
+
+
+def bubble_dsup(n, j):
+    if (n, j) not in _BSUP:
+        _BSUP[(n, j)] = _bubble_dsup(n, j)
+    return _BSUP[(n, j)]
+
+
+def _poly_dsup(cf, j):
+    """rigorous sup_{|xi|<=1} |L^{(j)}(xi)| for a float monomial-coefficient polynomial L (v91 Hermite pieces):
+    exact mpmath arithmetic on the float coefficients, sup <= sum |c_i| of the Chebyshev expansion."""
+    import mpmath as mp
+    mp.mp.dps = 60
+    c = [mp.mpf(float(v)) for v in cf]
+    for _ in range(j):
+        c = [c[i] * i for i in range(1, len(c))]
+    if not c:
+        return 0.0
+    N = len(c)
+    xs = [mp.cos(mp.pi * (i + mp.mpf(1) / 2) / N) for i in range(N)]
+    vals = [mp.fsum(c[q] * x ** q for q in range(N)) for x in xs]
+    tot = mp.fsum(abs(mp.fsum(vals[q] * mp.cos(i * mp.pi * (q + mp.mpf(1) / 2) / N) for q in range(N)) * (2 if i else 1) / N)
+                  for i in range(N))
+    return float(tot) * (1 + 1e-12) + 1e-300
+
+
+def _spec_dsup(spec, j):
+    if isinstance(spec, (int, np.integer)):
+        return bubble_dsup(int(spec), j)
+    if spec[0] == 'B':
+        return bubble_dsup(int(spec[1]), j)
+    return _poly_dsup(spec[1], j)
+
+
+def enrich_sup(a, b, n, kappa, d, r0=None):
+    """sup_{a<=r<=b} |d^d/dr^d [exp(i kappa (r-r0)) L(xi)]|  (Leibniz, triangle inequality); L = bubble n (int or
+    ('B', n)) or a v91 Hermite piece ('H', coeffs); r0 default a (v90 per-element phase), v91 global r0 = r_e."""
+    from math import comb
+    h = b - a
+    r0 = a if r0 is None else r0
+    g = max(1.0 if a <= r0 <= b else 0.0, math.exp(-np.imag(kappa) * (a - r0)), math.exp(-np.imag(kappa) * (b - r0)))
+    ak = abs(kappa)
+    if not isinstance(n, (int, np.integer)) and n[0] == 'R':
+        # v91 ramp: G = g - T2_ri[g], ri an endpoint of [a, b]; |G^{(m)}| <= sup|g| |kappa|^3 t^{3-m}/(3-m)! (m <= 2,
+        # Taylor remainder), = |kappa|^m sup|g| (m >= 3); t = max |r - ri| = h.
+        Gm = [g * ak ** 3 * h ** (3 - m) / math.factorial(3 - m) if m <= 2 else g * ak ** m for m in range(d + 1)]
+        tot = sum(comb(d, k) * Gm[k] * (2.0 / h) ** (d - k) * _spec_dsup(('H', n[1]), d - k) for k in range(d + 1))
+        return tot * (1 + 1e-12)
+    tot = sum(comb(d, k) * ak ** k * (2.0 / h) ** (d - k) * _spec_dsup(n, d - k) for k in range(d + 1))
+    return g * tot * (1 + 1e-12)
+
+
+def _enr_layout(basis):
+    """(elems, kap_dict) from a v90 basis (enr_elems + enrich=(r_e, kap_dict, minw))."""
+    ee = getattr(basis, "enr_elems", None)
+    if ee is None:
+        ee = sorted({key[0] for key in basis.enrich_idx})
+    kd = basis.enrich[1]
+    if not isinstance(kd, dict):                               # v89 legacy tuple
+        kd = {q + 1: complex(v) for q, v in enumerate(kd)}
+    return list(ee), {int(k): complex(v) for k, v in kd.items()}
+
+
+def _enr_specs(basis, e):
+    """[(spec, r0)] local enrichment shape functions on element e: v91 PU layout (basis.enr_local, global r0) or the
+    v90 bubble-only layout (bubbles n, per-element phase r0 = a_e)."""
+    loc = getattr(basis, "enr_local", None)
+    if loc is not None:
+        return [(spec, basis.enr_r0) for _, spec in loc[e]]
+    return [(n, basis.elems[e][0]) for n in range(basis.p[e] - 5)]
+
+
+def cert_enrich_bounds(basis, per_k=False):
+    """hook (ENRICH_SPEC §3 P10): dict e -> (sup|W^{(d)}| for d = 0..4), max over the element's enrichment functions
+    and over harmonics k (|W_{-k}| = |W_k|).  per_k=True: dict e -> {k: tuple}."""
+    if getattr(basis, "enrich", None) is None:
+        return {}
+    ee, kd = _enr_layout(basis)
+    out = {}
+    for e in ee:
+        a, b = basis.elems[e]
+        sp_ = _enr_specs(basis, e)
+        pk = {}
+        for k, kap in kd.items():
+            pk[k] = tuple(max(enrich_sup(a, b, n, kap, d, r0) for n, r0 in sp_) for d in range(5))
+        out[e] = pk if per_k else tuple(max(v[d] for v in pk.values()) for d in range(5))
+    return out
+
+
+def sec_enrich(basis=None, nsamp=10000):
+    """check: bounds dominate sampled |W^{(d)}| (ENRICH_SPEC §5 test 13)."""
+    from defect_dd import dd_enrich_W
+    if basis is None:
+        return "sec_enrich: no enriched basis"
+    ee, kd = _enr_layout(basis)
+    B = cert_enrich_bounds(basis, per_k=True); worst = 0.0
+    for e in ee:
+        a, b = basis.elems[e]
+        r = np.linspace(a, b, nsamp)
+        for k, kap in kd.items():
+            for n, r0 in _enr_specs(basis, e):
+                for d in range(5):
+                    W = dd_enrich_W(r, a, b, n, kap, d, r0=r0)
+                    v = np.max(np.hypot(W.rh, W.ih))
+                    worst = max(worst, v / B[e][k][d]); assert v <= B[e][k][d], (e, k, n, d, v, B[e][k][d])
+    return "sec_enrich: max sampled/bound = %.3f" % worst
+
+
+
 if __name__ == "__main__":
     main()
+
+
+def elem_bands(core):
+    """ZONE_SPEC §8 (P10): per-element angular band M_e for tail/Hardy bounds (E,) int.  Single zone: core.M
+    everywhere.  Tail bounds on element e use |m| > M_e; the interior band edge is M_e < |m| <= 2 M_e."""
+    z = getattr(core, "zone", None)
+    E = len(core.basis.elems)
+    return np.full(E, int(core.M)) if z is None else np.asarray(z.elem_M, int)
+
+
+def zone_tail_bounds(core, c, decay=None):
+    """(E,) per-element l1 mass of the coefficients in modes |m| > M_e on dofs supported on element e (callers scale
+    by sup_e|phi_j^(d)|).  For a zone xbar the inactive entries are exactly 0, so this is 0 on every element; a
+    nonzero value flags a violated interface condition."""
+    Me = elem_bands(core)
+    M = core.M
+    ms = np.abs(np.arange(-M, M + 1))
+    sup = [[] for _ in Me]
+    for e, pcs in enumerate(core.basis._pieces):
+        for j, _ in pcs:
+            sup[e].append(j)
+    out = np.zeros(len(Me))
+    for e, js in enumerate(sup):
+        if not js:
+            continue
+        sel = ms > Me[e]
+        out[e] = float(np.abs(np.asarray(c)[:, sel][:, :, js]).sum())
+    return out

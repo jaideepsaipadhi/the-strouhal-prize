@@ -30,6 +30,10 @@ psi_tot = psi_base + sum c[k+K, m+M, j] e^{ik tau} e^{im th} phi_j(r).
         R (om_r - X om) = 0 with X = Phi' Phi^+ from the Jacobi-Anger exterior trace pairs, applied factored
         X = L(k, Omega) U_r^T (rank r = 57 at M = 384, 86 at M = 603).  Error on exact exterior solutions
         1.6e-12 (k = 0), ~4e-14 (k != 0) at a grid anchor, <= 3e-10 off-anchor (M = 384, R = 100).
+     row B at k = 0, GAL_DTN_K0=arb (v67b, doc 313): R (om_r - X0 om) with X0 = P_M X P_M the EXACT k = 0 Oseen DtN
+        on band-limited traces (closed form lam cos + T+ diag(lam K_n'/K_n) T-, Jacobi-Anger, arb-enclosed table built by
+        scripts/a313/dtnk0_313.py, cached as dtnK0arb_v1_*.npz in CACHE_DIR).  Overrides the symbol/exact row at k = 0
+        only; k != 0 unchanged.  Omega-free.  Frozen per process (k0_dtn_mode); default 'off' = previous behaviour.
      MODE (v23, resolve_dtn): explicit dtn > env GAL_DTN (symbol|exact|auto) > auto = exact iff M >= 350
         (production M = 603 -> exact; pipeline test sizes -> symbol).  Logged once to stderr; the env/auto
         choice is frozen per M per process (a mid-run GAL_DTN change raises), and gal_core's hook, gal_jac's
@@ -111,6 +115,22 @@ def omega_from_psi(T, r0, M):
     return om, omr
 
 
+# ------------------------------------------------------------------ m = 0 swirl edge (v62, docs 240/241)
+# v67 (2026-10-01): DEFAULT IS NOW "DTN" (production BC, doc 309; c1 = 1.41259776637 C2 edge N). 0F superseded.
+# "0F" (default v62-v66): m = 0 test/trial space of the walled core -- flux dof psi_0(R) free (its own Stokes row,
+#   never written), swirl V(R) = -psi_0'(R) = 0 (Dirichlet velocity edge).  This is the Y_c convention
+#   SETTLED in 240 sec.1 / 241 (c1 = 1.34235915305, c1_240_arb.py edge 'D').
+# "DTN": pre-v62 behaviour -- row B (Oseen omega closure) in the m = 0 q = 1 slot = free/DtN swirl edge
+#   (c1 = 1.40899391969, edge 'N'; BASIS_SPEC sec.3 'LIFT q = 1, m = 0').
+# Row A is never imposed at m = 0 in either mode.  Read per call (env GAL_BC_M0), so residual, gal_jac
+# (dense_blocks), gal_dns and (v62b) defect_dd.closure_rows see the same convention.
+def m0_edge():
+    v = os.environ.get("GAL_BC_M0", "DTN").strip().upper() or "DTN"   # v67: default DTN (309)
+    if v not in ("0F", "DTN"):
+        raise ValueError("GAL_BC_M0 must be '0F' or 'DTN' (got %r)" % v)
+    return v
+
+
 class Closure:
     """r = R exterior rows for harmonics |k| <= K, modes |m| <= M."""
 
@@ -128,6 +148,11 @@ class Closure:
         self.ssrc = self._ssrc() if wake_source else np.zeros(self.N, complex)
         self._sym = {}
         self._xb = None                      # exact-DtN Omega-free factor (_ExactBasis), built lazily
+        self.k0 = k0_dtn_mode()               # v67b (313): 'arb' -> exact k = 0 row from the arb table
+        self._X0 = None
+        self._X0rad = None
+        self.knz = knz_dtn_mode()             # v69 (326): 'arb' -> exact k != 0 rows from arb tables at Omega* (+ dX Taylor)
+        self._XK = {}
 
     # --- omann.border's Oseen wake source s_src (per m), exact quadrature, cached on disk-free memo
     _SS = {}
@@ -203,6 +228,72 @@ class Closure:
         L = self.exact_factor(k, Omega, rcond)
         return L @ self.exact_basis(rcond).Ur.T
 
+    def k0_table(self):
+        """X0 (2M+1)^2 float: exact k = 0 DtN on |m| <= M (313).  Loaded from CACHE_DIR; built in-process only if
+        M <= K0_BUILD_MAX (cheap test sizes) or GAL_DTN_K0_BUILD=1, otherwise a missing table raises with the command."""
+        if self._X0 is None:
+            fn = os.path.join(CACHE_DIR, "dtnK0arb_v1_M%d_R%r_Re%r.npz" % (self.M, float(self.R), float(self.Re)))
+            d = _cache_load(fn, ("X", "Xrad"))
+            if d is None:
+                a313 = os.path.join(HERE, "..", "a313")
+                if self.M <= K0_BUILD_MAX or os.environ.get("GAL_DTN_K0_BUILD", "") == "1":
+                    sys.path.insert(0, a313)
+                    import dtnk0_313
+                    print("[gal_bc] building exact k=0 DtN table M=%d R=%g Re=%g (313) ..." % (self.M, self.R, self.Re),
+                          file=sys.stderr, flush=True)
+                    Xm, Xr, meta, _ = dtnk0_313.build(self.M, self.R, self.Re, procs=int(os.environ.get("GAL_DTN_K0_PROCS", "1")),
+                                                     verbose=False)
+                    dtnk0_313.save(fn, Xm, Xr, meta)
+                    d = dict(X=Xm, Xrad=Xr)
+                else:
+                    raise FileNotFoundError("GAL_DTN_K0=arb: no table %s; build it with  python3 %s/dtnk0_313.py build %d %r %r "
+                                            "--procs=N --out=%s" % (fn, a313, self.M, float(self.R), float(self.Re), fn))
+            if d["X"].shape != (self.N, self.N):
+                raise ValueError("k=0 DtN table %s has shape %s != (%d, %d)" % (fn, d["X"].shape, self.N, self.N))
+            self._X0, self.k0_rad = np.asarray(d["X"], float), float(np.max(d["Xrad"]))
+            self._X0rad = np.asarray(d["Xrad"], float)             # v68 (317): entrywise arb radius, for defect_dd
+            self.k0_file = fn
+        return self._X0
+
+    def k0_table_rad(self):
+        """(X0 mid, X0 entrywise radius) of the arb k = 0 table (v68, doc 317): |X0_true - X0_mid| <= rad."""
+        X = self.k0_table()
+        return X, self._X0rad
+
+    def k_table(self, k):
+        """(X, dX, Xrad, dXrad, Omega*) for |k| >= 1 under GAL_DTN_KNZ=arb (doc 326): X_k(Omega*) exact band-limited Oseen
+        DtN and dX_k/dOmega at the frozen anchor Omega* = knz_omega(); X_{-k} = conj(X_k) (T+- real, G_{-k} = conj G_k).
+        Loaded from CACHE_DIR (a326/dtnk_326.table_name); built in-process only if M <= K0_BUILD_MAX or
+        GAL_DTN_K0_BUILD=1, otherwise a missing table raises with the build command."""
+        ak = abs(int(k))
+        if ak not in self._XK:
+            a326 = os.path.join(HERE, "..", "a326")
+            sys.path.insert(0, a326)
+            import dtnk_326
+            Os = knz_omega()
+            fn = os.path.join(CACHE_DIR, dtnk_326.table_name(self.M, self.R, self.Re, ak, Os))
+            d = _cache_load(fn, ("X", "Xrad", "dX", "dXrad"))
+            if d is None:
+                if self.M <= K0_BUILD_MAX or os.environ.get("GAL_DTN_K0_BUILD", "") == "1":
+                    print("[gal_bc] building exact k=%d DtN table M=%d R=%g Re=%g Omega*=%r (326) ..." % (
+                        ak, self.M, self.R, self.Re, Os), file=sys.stderr, flush=True)
+                    out, meta, _ = dtnk_326.build(self.M, self.R, ak, Os, self.Re, deriv=True, verbose=False,
+                                                  procs=int(os.environ.get("GAL_DTN_K0_PROCS", "1")))
+                    dtnk_326.save(fn, out, meta)
+                    d = out
+                else:
+                    raise FileNotFoundError("GAL_DTN_KNZ=arb: no table %s; build it with  python3 %s/dtnk_326.py build %d %r %d "
+                                            "%r %r --deriv --procs=N --out=%s" % (fn, a326, self.M, float(self.R), ak, Os,
+                                                                                   float(self.Re), fn))
+            if d["X"].shape != (self.N, self.N):
+                raise ValueError("k=%d DtN table %s has wrong shape %s" % (ak, fn, d["X"].shape))
+            self._XK[ak] = (np.asarray(d["X"], complex), np.asarray(d["dX"], complex), np.asarray(d["Xrad"], float),
+                            np.asarray(d["dXrad"], float), Os, fn)
+        X, dX, Xr, dXr, Os, _ = self._XK[ak]
+        if k < 0:
+            return X.conj(), dX.conj(), Xr, dXr, Os
+        return X, dX, Xr, dXr, Os
+
     def to_ring(self, a):
         return self.N * np.fft.ifft(np.fft.ifftshift(a, axes=-1), axis=-1)
 
@@ -211,7 +302,13 @@ class Closure:
 
     def rows_from_omega(self, k, Omega, om, omr):
         """row B in m-coefficients from om, om_r coefficients (..., 2M+1) at R (batched over leading axes).
-        dtn='exact': R (om_r - X om), X = exact_dtn(k, Omega) applied in factored form L (Ur^T om)."""
+        dtn='exact': R (om_r - X om), X = exact_dtn(k, Omega) applied in factored form L (Ur^T om).
+        k = 0 with GAL_DTN_K0=arb (313): R (om_r - X0 om), X0 the exact band-limited k = 0 DtN table."""
+        if k == 0 and self.k0 == "arb":
+            return self.R * (omr - om @ self.k0_table().T)
+        if k != 0 and self.knz == "arb":         # v69 (326): R (om_r - [X_k(O*) + (Omega - O*) dX_k(O*)] om)
+            X, dX, _, _, Os = self.k_table(k)
+            return self.R * (omr - om @ X.T - (Omega - Os) * (om @ dX.T))
         if self.dtn == "exact":
             xb = self.exact_basis()
             return self.R * (omr - (om @ xb.Ur) @ self.exact_factor(k, Omega).T)
@@ -226,6 +323,9 @@ class Closure:
         Omega-free om_r coefficient in both modes, so om_r drops out."""
         if k == 0:
             return np.zeros_like(om, dtype=complex)
+        if self.knz == "arb":                     # v69 (326): the Taylor row is affine in Omega
+            _, dX, _, _, _ = self.k_table(k)
+            return -self.R * (om @ dX.T)
         if self.dtn == "exact":
             _, dL = self.exact_factor(k, Omega, deriv=True)
             return -self.R * ((om @ self.exact_basis().Ur) @ dL.T)
@@ -239,7 +339,11 @@ class Closure:
         if k == 0:
             A = A - (2 * self.R * self.sin_hat + self.R * self.ssrc * D)
         om, omr = omega_from_psi(T, self.R, self.M)
-        return A, self.rows_from_omega(k, Omega, om, omr)
+        Bw = self.rows_from_omega(k, Omega, om, omr)
+        if m0_edge() == "0F":                    # v62: m = 0 swirl edge is Dirichlet, V(R) = -psi_0'(R) = 0
+            Bw = np.array(Bw, dtype=complex, copy=True)
+            Bw[self.M] = self.R * T[1][self.M]
+        return A, Bw
 
     def dense_blocks(self, k, Omega):
         """Linear maps (2M+1)x(2M+1) of the rows w.r.t. psi^(d)(R) coefficients, d = 0..3:
@@ -254,6 +358,10 @@ class Closure:
             T[d] = 1.0
             a, b = omega_from_psi(T, self.R, M)
             B.append(self.rows_from_omega(k, Omega, np.diag(a), np.diag(b)).T.copy())
+        if m0_edge() == "0F":                    # v62: row m = 0 of B is R * psi_0'(R) (d = 1 only)
+            for d in range(4):
+                B[d][self.M, :] = 0.0
+            B[1][self.M, self.M] = self.R
         return A, B
 
 # ------------------------------------------------------------------ DtN mode selection (v23)
@@ -298,6 +406,74 @@ def resolve_dtn(M, dtn=None, _src=False):
         print("[gal_bc] row-B DtN = %s (%s; M=%d, threshold %d)%s" % (mode, src, M, DTN_EXACT_MIN, note),
               file=sys.stderr, flush=True)
     return (mode, src) if _src else mode
+
+
+# ------------------------------------------------------------------ k = 0 exact DtN switch (v67b, doc 313)
+K0_BUILD_MAX = 32
+_K0_FROZEN = []
+
+
+def k0_dtn_mode():
+    """GAL_DTN_K0 = 'off' (default: k = 0 row B follows resolve_dtn) | 'arb' (exact k = 0 table, doc 313).
+    Frozen on first use per process (residual, Jacobian, PC and DNS all construct Closures through here)."""
+    v = os.environ.get("GAL_DTN_K0", "off").strip().lower() or "off"
+    if v not in ("off", "arb"):
+        raise ValueError("GAL_DTN_K0 must be 'off' or 'arb' (got %r)" % v)
+    if not _K0_FROZEN:
+        _K0_FROZEN.append(v)
+        if v == "arb":
+            print("[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)", file=sys.stderr, flush=True)
+    elif _K0_FROZEN[0] != v:
+        raise RuntimeError("gal_bc: GAL_DTN_K0 changed from %r to %r within the process" % (_K0_FROZEN[0], v))
+    return v
+
+
+_KNZ_FROZEN = []
+
+
+def knz_dtn_mode():
+    """GAL_DTN_KNZ = 'off' (default: k != 0 row B follows resolve_dtn) | 'arb' (exact k != 0 tables at the frozen anchor
+    Omega* = GAL_DTN_KNZ_OMEGA, first-order Taylor in Omega with the arb dX/dOmega table; doc 326).  Frozen per process."""
+    v = os.environ.get("GAL_DTN_KNZ", "off").strip().lower() or "off"
+    if v not in ("off", "arb"):
+        raise ValueError("GAL_DTN_KNZ must be 'off' or 'arb' (got %r)" % v)
+    if not _KNZ_FROZEN:
+        _KNZ_FROZEN.append(v)
+        if v == "arb":
+            print("[gal_bc] row-B DtN at k != 0 = exact arb tables at Omega* = %r (GAL_DTN_KNZ=arb, doc 326)" % knz_omega(),
+                  file=sys.stderr, flush=True)
+    elif _KNZ_FROZEN[0] != v:
+        raise RuntimeError("gal_bc: GAL_DTN_KNZ changed from %r to %r within the process" % (_KNZ_FROZEN[0], v))
+    return v
+
+
+def knz_omega():
+    """the frozen table anchor Omega* (env GAL_DTN_KNZ_OMEGA, a float literal; float.hex accepted).  Required in arb mode."""
+    v = os.environ.get("GAL_DTN_KNZ_OMEGA", "").strip()
+    if not v:
+        raise RuntimeError("GAL_DTN_KNZ=arb needs GAL_DTN_KNZ_OMEGA (the Omega* the k != 0 tables were built at)")
+    return float.fromhex(v) if v.lower().startswith(("0x", "-0x")) else float(v)
+
+
+def check_meta_convention(meta, who="consumer"):
+    """v69 (326; owed since 309 sec.1.4 / 313 / 317 S3): refuse a checkpoint whose recorded row conventions differ from this
+    process's.  Checks bc_m0, dtn_k0, dtn_knz (+ the k != 0 anchor Omega*).  A key missing from meta is a WARNING (old ckpt)."""
+    cur = dict(bc_m0=m0_edge(), dtn_k0=k0_dtn_mode(), dtn_knz=knz_dtn_mode())
+    bad, miss = [], []
+    for kk, v in cur.items():
+        if kk not in meta:
+            miss.append(kk)
+        elif str(meta[kk]) != v:
+            bad.append("%s: ckpt %s vs process %s" % (kk, meta[kk], v))
+    if cur["dtn_knz"] == "arb" and meta.get("dtn_knz") == "arb":
+        if float(meta.get("dtn_knz_omega", float("nan"))) != knz_omega():
+            bad.append("dtn_knz_omega: ckpt %r vs process %r" % (meta.get("dtn_knz_omega"), knz_omega()))
+    if bad:
+        raise RuntimeError("%s: checkpoint row convention != process env (%s); set the env to match the checkpoint" % (who, "; ".join(bad)))
+    if miss:
+        print("[gal_bc] WARNING (%s): checkpoint meta lacks %s; convention NOT verifiable from the npz" % (who, ",".join(miss)),
+              file=sys.stderr, flush=True)
+    return cur
 
 
 # ------------------------------------------------------------------ disk cache (v23)
@@ -545,13 +721,52 @@ def boundary_rows_dOmega(core, c, Omega):
             Tk = Tk + T0
         om, _ = omega_from_psi(Tk, cl.R, M)
         out[K + kk, :, ti[1]] = cl.rows_from_omega_dOmega(kk, float(Omega), om)
+    if m0_edge() == "0F":                        # v62: m = 0 swirl row R psi_0'(R) is Omega-free
+        out[:, M, ti[1]] = 0.0
     return out
 
 
+def _enr_slice(basis):
+    """ENRICH_SPEC sec.2/P7: enrichment slot slice (None when off / legacy basis)."""
+    if int(getattr(basis, "n_enr", 0) or 0) == 0:
+        return None
+    return getattr(basis, "enr_slice", slice(basis.n_poly, basis.n))
+
+
+def _node_row(basis, r0, d, k=None, tol=1e-12):
+    """eval row at a NODE radius; enrichment columns asserted ~0 (bubbles vanish C^2 at nodes; d=3 at the
+    trace/edge node also 0 since the edge element is never enriched) and then set EXACTLY 0."""
+    es = _enr_slice(basis)
+    r = np.array([float(r0)])
+    if es is None:
+        return basis.eval(r, d)[0]
+    row = np.array(basis.eval(r, d, k=k)[0], complex)
+    scale = max(1.0, float(np.max(np.abs(row[:es.start]))) if es.start else 1.0)
+    big = float(np.max(np.abs(row[es]))) if row[es].size else 0.0
+    assert big <= tol * scale, "gal_bc: enrichment column nonzero at node r=%g d=%d k=%s (%.3e)" % (r0, d, k, big)
+    row[es] = 0.0
+    return row
+
+
 def trace_coeffs(basis, c, r0):
-    """(2K+1, 2M+1, 4) perturbation derivatives 0..3 at radius r0."""
-    E = np.stack([basis.eval(np.array([float(r0)]), d)[0] for d in range(4)], 0)  # (4, n)
-    return np.einsum("kmj,dj->kmd", c, E)
+    """(2K+1, 2M+1, 4) perturbation derivatives 0..3 at radius r0.  Enriched basis: per-k rows, enrichment
+    columns exactly 0 (asserted) -> identical to the poly-only trace (ENRICH_SPEC P7)."""
+    if _enr_slice(basis) is None:
+        E = np.stack([basis.eval(np.array([float(r0)]), d)[0] for d in range(4)], 0)  # (4, n)
+        return np.einsum("kmj,dj->kmd", c, E)
+    K = (c.shape[0] - 1) // 2
+    out = np.zeros(c.shape[:2] + (4,), complex)
+    for kk in range(-K, K + 1):
+        E = np.stack([_node_row(basis, r0, d, k=kk) for d in range(4)], 0)
+        out[K + kk] = c[K + kk] @ E.T
+    return out
+
+
+def assert_border_enr_zero(U, basis):
+    """P7 acceptance 10: enrichment columns of border rows/vectors are exactly 0."""
+    es = _enr_slice(basis)
+    if es is not None:
+        assert not np.any(np.asarray(U)[..., es]), "gal_bc: border row has nonzero enrichment column"
 
 
 def drag_functional(basis, c, nu=NU, total=True):
@@ -580,12 +795,157 @@ def drag_parts(basis, c, nu=NU):
     return nu * I(omr), -nu * I(om)
 
 
+# =============================================================== ZONE (ZONE_SPEC sec.5, P7)
+def assert_trace_active(core):
+    """Zone mode: the trace/lift dofs at R are outer-zone and active for EVERY |m| <= M_out (act[:, trace_idx]),
+    and the closure works on the M_out band (core.M == zone M_out).  No-op when core.zone is None."""
+    z = getattr(core, "zone", None)
+    if z is None:
+        return
+    act = np.asarray(z.act, bool)
+    M = core.M
+    assert act.shape[0] == 2 * M + 1, "zone act has %d m-rows, closure band M_out=%d needs %d" % (act.shape[0], M, 2 * M + 1)
+    ti = np.atleast_1d(np.asarray(core.basis.trace_idx)).ravel()
+    bad = [(m - M, int(j)) for j in ti for m in np.nonzero(~act[:, j])[0]]
+    assert not bad, "gal_bc zone: trace dofs inactive at (m, j) %s (must be active for all |m| <= M_out)" % bad[:8]
+
+
+def assert_tables_cover(cl, M_out, K=0):
+    """Exact DtN tables in use by Closure cl cover |m| <= M_out: shapes (2M_out+1)^2 for k = 0 (313) and
+    |k| = 1..K (326) when those modes are active.  Returns the list of checked files."""
+    N = 2 * int(M_out) + 1
+    assert cl.M == int(M_out) and cl.N == N, "closure band M=%d != M_out=%d" % (cl.M, M_out)
+    out = []
+    if cl.k0 == "arb":
+        X = cl.k0_table()
+        assert X.shape == (N, N), "k=0 table %s does not cover M_out=%d" % (X.shape, M_out)
+        out.append(cl.k0_file)
+    if cl.knz == "arb":
+        for k in range(1, int(K) + 1):
+            X, dX = cl.k_table(k)[:2]
+            assert X.shape == (N, N) and dX.shape == (N, N), "k=%d table does not cover M_out=%d" % (k, M_out)
+            out.append(cl._XK[k][5])
+    return out
+
+
+TBL_EXP = 1.4             # build time ~ M^1.4 (measured 313: M=24 110 s, M=128 1184 s, 2 procs)
+TBL_DERIV = 1.6           # k != 0 with --deriv vs a k = 0 build
+
+
+def table_plan(M, K, R, Re, Os):
+    """[(k, file, exists)] for the k = 0..K exact tables at band M."""
+    sys.path.insert(0, os.path.join(HERE, "..", "a326"))
+    sys.path.insert(0, os.path.join(HERE, "..", "a313"))
+    import dtnk_326
+    plan = [(0, os.path.join(CACHE_DIR, "dtnK0arb_v1_M%d_R%r_Re%r.npz" % (M, float(R), float(Re))))]
+    plan += [(k, os.path.join(CACHE_DIR, dtnk_326.table_name(M, R, Re, k, Os))) for k in range(1, K + 1)]
+    return [(k, f, os.path.exists(f)) for k, f in plan]
+
+
+def table_estimate(M, K, t_meas, M_meas, procs_meas=2, todo=None):
+    """core-seconds per table and total for k = 0..K (or only the ks in todo): t(M) = t_meas (M/M_meas)^1.4 * procs_meas,
+    x1.6 for k != 0 (--deriv)."""
+    t0 = float(t_meas) * procs_meas * (float(M) / M_meas) ** TBL_EXP
+    ks = list(range(K + 1)) if todo is None else list(todo)
+    per = {k: t0 * (1.0 if k == 0 else TBL_DERIV) for k in ks}
+    return per, sum(per.values())
+
+
+def tables_cli(argv):
+    """gal_bc.py tables --M 400 --K 8 --Omega Os [--R 300] [--Re 65] [--procs 14] [--measure-M 200] [--t-meas SEC]
+    [--dry].  Prints the time estimate from a measured k = 0 build at --measure-M (timed now, into a scratch
+    file, unless --t-meas gives the seconds at 2 procs), then (without --dry) builds every missing k = 0..K table."""
+    import argparse, time, tempfile
+    ap = argparse.ArgumentParser(prog="gal_bc.py tables")
+    ap.add_argument("--M", type=int, required=True)
+    ap.add_argument("--K", type=int, required=True)
+    ap.add_argument("--Omega", required=True, help="anchor Omega* (float or hex); 'Os' = knz_omega()")
+    ap.add_argument("--R", type=float, default=float(os.environ.get("GAL_R", "300")))
+    ap.add_argument("--Re", type=float, default=65.0)
+    ap.add_argument("--procs", type=int, default=2)
+    ap.add_argument("--measure-M", type=int, default=200)
+    ap.add_argument("--t-meas", type=float, default=None)
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--par-eff", type=float, default=None,
+                    help="Fix A2: parallel efficiency of ONE build at --procs (default: report the 0.8..0.5 range)")
+    ap.add_argument("--remeasure", action="store_true", help="ignore the cached k=0 measurement")
+    a = ap.parse_args(argv)
+    Os = knz_omega() if a.Omega == "Os" else (float.fromhex(a.Omega) if a.Omega.lower().lstrip("-").startswith("0x")
+                                              else float(a.Omega))
+    plan = table_plan(a.M, a.K, a.R, a.Re, Os)
+    todo = [k for k, _, ex in plan if not ex]
+    import json
+    mcache = os.path.join(HERE, "_dtncache", "tables_measure.json")     # Fix A2: cached k=0 measurement
+    mkey = "M%d_R%r_Re%r" % (a.measure_M, a.R, a.Re)
+    if a.t_meas is None and not a.remeasure:
+        try:
+            with open(mcache) as fh:
+                a.t_meas = float(json.load(fh)[mkey])
+            print("[tables] cached k=0 measurement M=%d R=%g: %.1f s (2 procs; %s; --remeasure to redo)"
+                  % (a.measure_M, a.R, a.t_meas, mcache), flush=True)
+        except (OSError, KeyError, ValueError, TypeError):
+            pass
+    if a.t_meas is None:
+        sys.path.insert(0, os.path.join(HERE, "..", "a313"))
+        import dtnk0_313
+        t = time.time()
+        dtnk0_313.build(a.measure_M, a.R, a.Re, procs=2, verbose=False)
+        a.t_meas = time.time() - t
+        print("[tables] measured k=0 build M=%d R=%g: %.1f s (2 procs)" % (a.measure_M, a.R, a.t_meas), flush=True)
+        try:
+            os.makedirs(os.path.dirname(mcache), exist_ok=True)
+            try:
+                with open(mcache) as fh:
+                    mc = json.load(fh)
+            except (OSError, ValueError):
+                mc = {}
+            mc[mkey] = a.t_meas
+            with open(mcache + ".tmp", "w") as fh:
+                json.dump(mc, fh, indent=1)
+            os.replace(mcache + ".tmp", mcache)
+        except OSError:
+            pass
+    per, tot = table_estimate(a.M, a.K, a.t_meas, a.measure_M, 2, todo)
+    for k, f, ex in plan:
+        print("[tables] k=%d %s %s%s" % (k, "HAVE" if ex else "MISSING", os.path.basename(f),
+                                          "" if ex else "  ~%.1f core-h" % (per[k] / 3600)), flush=True)
+    # Fix A2: the builds run SEQUENTIALLY, each at --procs: wall = core-s / (procs * eff), eff = strong-scaling
+    # efficiency of one build (not 1).  Without --par-eff report the eff 0.8..0.5 range; 'wall' = the pessimistic end.
+    P = max(1, a.procs)
+    effs = (a.par_eff,) if a.par_eff else (0.8, 0.5)
+    walls = [tot / (P * min(1.0, e)) if P > 1 else tot for e in effs]
+    wall = max(walls)
+    wtxt = ("~%.1f h" % (walls[0] / 3600)) if len(walls) == 1 else ("~%.1f-%.1f h" % (min(walls) / 3600, wall / 3600))
+    print("[tables] M=%d K=%d R=%g Re=%g Omega*=%r: %d to build, ~%.1f core-h, %s wall on %d procs "
+          "(sequential builds, parallel efficiency %s)"
+          % (a.M, a.K, a.R, a.Re, Os, len(todo), tot / 3600, wtxt, a.procs,
+             "/".join("%.2g" % e for e in effs)), flush=True)
+    if a.dry:
+        return dict(per=per, total=tot, wall=wall, todo=todo, plan=plan)
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    sys.path.insert(0, os.path.join(HERE, "..", "a313"))
+    sys.path.insert(0, os.path.join(HERE, "..", "a326"))
+    import dtnk0_313, dtnk_326
+    for k, f, ex in plan:
+        if ex:
+            continue
+        if k == 0:
+            Xm, Xr, meta, _ = dtnk0_313.build(a.M, a.R, a.Re, procs=a.procs, verbose=False)
+            dtnk0_313.save(f, Xm, Xr, meta)
+        else:
+            out, meta, _ = dtnk_326.build(a.M, a.R, k, Os, a.Re, procs=a.procs, deriv=True, verbose=False)
+            dtnk_326.save(f, out, meta)
+        print("[tables] wrote", f, flush=True)
+    return dict(per=per, total=tot, wall=wall, todo=todo, plan=plan)
+
+
 def boundary_rows(core, c, Rres, Omega=None):
     """gal_core hook: replace the trace-dof rows for all k:
       q = 0 (psi trace):  row A for m != 0.  At m = 0 the q = 0 dof is the free FLUX dof psi_0(100)
                           (BASIS_SPEC sec.2.2/3, 72 P3): its Galerkin (Stokes-pairing) row is left
                           untouched and row A is NOT imposed there (it would pin the exterior m = 0 swirl).
-      q = 1 (psi_r trace): row B for every m (at m = 0 this is the single swirl closure row).
+      q = 1 (psi_r trace): row B for m != 0; at m = 0 the single swirl row = R psi_0'(R) = 0 (GAL_BC_M0=0F,
+                          v62-v66) or row B (GAL_BC_M0=DTN, default since v67 / doc 309).
     D eliminated by the drag row (k = 0 bordered by drag).  Omega MUST come from the core: the explicit
     argument, else core.Omega_current (set by gal_core.Core.residual to the unknown Omega).  No default."""
     b, K, M = core.basis, core.K, core.M
@@ -599,6 +959,10 @@ def boundary_rows(core, c, Rres, Omega=None):
     T = trace_coeffs(b, c, b.nodes[-1])                       # (2K+1, 2M+1, 4)
     D = float(np.real(drag_functional(b, c, 2.0 / Re)[0][K]))
     ti = b.trace_idx
+    if _enr_slice(b) is not None:                             # trace dofs are poly dofs (ENRICH_SPEC P7)
+        assert np.all(np.asarray(ti) < b.n_poly)
+    if getattr(core, "zone", None) is not None:               # ZONE_SPEC sec.5 (P7): never taken when zone off
+        assert_trace_active(core)
     T0 = _base_trace(b.nodes[-1], M)
     nz = np.arange(2 * M + 1) != M                            # m != 0
     for kk in range(-K, K + 1):
@@ -632,10 +996,12 @@ def bordered_k0(core, eps=1.0):
     n = b.n
     U = np.zeros((2 * M + 1, n), complex)
     U[:, b.trace_idx[0]] = -cl.R * cl.ssrc
-    E3 = b.eval(np.array([b.nodes[0]]), 3)[0]
+    E3 = _node_row(b, b.nodes[0], 3, k=0)
     V = np.zeros((2 * M + 1, n), complex)       # D = sum V * c[k=0]  (perturbation part)
     V[M + 1] = -core.nu * 1j * np.pi * E3
     V[M - 1] = core.nu * 1j * np.pi * E3
+    assert_border_enr_zero(U, b)
+    assert_border_enr_zero(V, b)
     return U, V
 
 
@@ -705,7 +1071,7 @@ def seed_to_x(seed_npz, size, out):
         raise SystemExit("seed %s has no Omega (no silent 0.44 default)" % seed_npz)
     Om = float(d["Omega"])
     import gal_newton
-    np.savez(out, x=gal_core.pack_x(c, Om), meta=json.dumps({"size": gal_newton.parse_size(size), "it": 0}))
+    np.savez(out, x=gal_core.pack_x(c * (gal_core._core_for(size).zone.act[None] if gal_core._core_for(size).zone is not None else 1), Om, size), meta=json.dumps({"size": gal_newton.parse_size(size), "it": 0}))
 
 
 def mr_study(Ms=(128, 256, 512, 1024, 2048), Rs=(25.0, 50.0, 100.0, 200.0), ks=(0, 1), Omega=0.44):
@@ -732,6 +1098,9 @@ def mr_study(Ms=(128, 256, 512, 1024, 2048), Rs=(25.0, 50.0, 100.0, 200.0), ks=(
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 2 and sys.argv[1] == "tables":
+        tables_cli(sys.argv[2:])
+        sys.exit(0)
     if len(sys.argv) == 2 and sys.argv[1] == "mrstudy":
         mr_study()
         sys.exit(0)
@@ -739,5 +1108,5 @@ if __name__ == "__main__":
         seed_to_x(sys.argv[2], sys.argv[3], sys.argv[4])
         print("[gal_bc] seed -> %s" % sys.argv[4])
     else:
-        print("usage: gal_bc.py seed2x SEED.npz SIZE OUT.npz | gal_bc.py mrstudy")
+        print("usage: gal_bc.py seed2x SEED.npz SIZE OUT.npz | gal_bc.py mrstudy | gal_bc.py tables --M M --K K --Omega Os [--dry]")
         sys.exit(2)

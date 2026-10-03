@@ -1,0 +1,24 @@
+N 15 eps 0.136488 : a3_AG (sharp, H, IND) = 0.01145 | level-2 check sup||f||/||w|| = 0.16425
+   gen-eig range of -<Lambda f,w>/Q(w): min -0.19746 max 0.01145
+   norm-type sup sqrt(Q(f)/Q(w)) = 0.22374
+   grid check: <Lf,w>/Q(w) = -0.060074
+N 25 eps 0.136488 : a3_AG (sharp, H, IND) = 0.01146 | level-2 check sup||f||/||w|| = 0.16788
+   gen-eig range of -<Lambda f,w>/Q(w): min -0.20369 max 0.01146
+   norm-type sup sqrt(Q(f)/Q(w)) = 0.22497
+   grid check: <Lf,w>/Q(w) = -0.060074
+N 35 eps 0.136488 : a3_AG (sharp, H, IND) = 0.01146 | level-2 check sup||f||/||w|| = 0.16904
+   gen-eig range of -<Lambda f,w>/Q(w): min -0.20489 max 0.01146
+   norm-type sup sqrt(Q(f)/Q(w)) = 0.22513
+   grid check: <Lf,w>/Q(w) = -0.060074
+N 25 eps 0.102366 : a3_AG (sharp, H, IND) = 0.00841 | level-2 check sup||f||/||w|| = 0.12199
+   gen-eig range of -<Lambda f,w>/Q(w): min -0.14796 max 0.00841
+   norm-type sup sqrt(Q(f)/Q(w)) = 0.16344
+   grid check: <Lf,w>/Q(w) = -0.046480
+N 25 eps 0.068244 : a3_AG (sharp, H, IND) = 0.00549 | level-2 check sup||f||/||w|| = 0.07889
+   gen-eig range of -<Lambda f,w>/Q(w): min -0.09564 max 0.00549
+   norm-type sup sqrt(Q(f)/Q(w)) = 0.10569
+   grid check: <Lf,w>/Q(w) = -0.031874
+N 25 eps 0.034122 : a3_AG (sharp, H, IND) = 0.00269 | level-2 check sup||f||/||w|| = 0.03831
+   gen-eig range of -<Lambda f,w>/Q(w): min -0.04642 max 0.00269
+   norm-type sup sqrt(Q(f)/Q(w)) = 0.05133
+   grid check: <Lf,w>/Q(w) = -0.016349

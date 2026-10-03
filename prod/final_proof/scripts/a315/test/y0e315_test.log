@@ -1,0 +1,8 @@
+k=  1 ||r_w,k||_in=2.340e-01 n0_out<=2.785e-01 n1/2_out<=4.781e+01  O1=3.638e-01 O2a=2.867e-02+1.25e+00 O2b=1.554e-03+1.50e+00  cost=2.174e+02
+k=  2 ||r_w,k||_in=3.814e-02 n0_out<=9.817e-03 n1/2_out<=1.609e+00  O1=1.969e-02 O2a=3.891e-03+2.09e-02 O2b=1.376e-04+2.52e-02  cost=3.732e+00
+k=  3 ||r_w,k||_in=1.437e-03 n0_out<=2.482e-05 n1/2_out<=4.667e-04  O1=4.790e-04 O2a=1.245e-04+4.05e-06 O2b=1.493e-05+4.87e-06  cost=4.914e-03
+k=  4 ||r_w,k||_in=4.742e-05 n0_out<=2.655e-07 n1/2_out<=4.733e-06  O1=1.185e-05 O2a=3.338e-06+3.08e-08 O2b=1.578e-07+3.70e-08  cost=8.498e-05
+orbit r300.npz size 12,6,24,2 R_G=300.0 Om=0.47918480 ring [28.9,34.7] lam_Om=0.4  harmonics k<=2K=4, |m|<=2M=48
+exterior traces: E_j = ||grad zeta_j||_L2(r>R_G) = 3.583e-02 6.498e-05 1.022e-06 | E^1/2_j = 6.152e+00 1.251e-03 1.821e-05
+exterior inputs: dbar_ext = 0.20002 (default: Oseenlet + 0.0633 budget); ||zeta_0|| = 1.5184 (default: Oseen-wake IND); S_l = [7.771495507114357, 0.2598639174175213]
+Y0e_Omega/theta: pipeline part (r<=R_G, whole-plane rep., k<=2K) <= 1.5823e+00;  FULL (incl. r>R_G) <= 3.5676e+02   [FLOAT/IND residual; S_l, dbar_ext: OPEN/IND inputs]

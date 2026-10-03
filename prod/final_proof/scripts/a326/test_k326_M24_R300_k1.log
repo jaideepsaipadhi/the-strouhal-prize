@@ -1,0 +1,2 @@
+[326 test] M=24 R=300 k=1 Omega=0.4392314457: max rad 8.74e-16  drad 1.13e-16 | X vs PDE ref rel 2.34e-12 | dX/dOmega vs ref FD(h=1e-4) rel 2.65e-09 | max|X| 10.61 max|dX| 1.886 | 1095.6s
+PASS

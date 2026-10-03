@@ -1,0 +1,5 @@
+LEVEL2 Gamma_1 1.3315 (frozen 2.9454) a_eff 0.2378 | sup: Gw 2.1670 n0 4.0926 n1 6.2630 LkJ 4.1044 m2 11.1728 (argmax Gw 1.000 LkJ 0.000 m2 0.000) tail-ok True | b0_A 18.256 (joint-in-t 16.041)
+LOOP unified 0.2941 (r 0.3281, r0 0.3281; argmax tau-tau0 0.50: lin 0.1876 ent 0.1065; tail(tau>TAUMAX) 0.0000)
+    Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+[unified fold (270)] a 0.6554 n0 4.093 n1 6.263 LkJ 4.104 m2 11.173 | c_h 0.93124  m3 = 14.681 D + 10.105 D_tau (=24.79) | eps_ell = 5.5052e-03 D_tau + 7.7934e-03 D + 9.4436e-04 D_L + nu/R0 T_x
+    Z2_def 10.589  Z2_00 1.985  (slot Z2_00+Z2_def 12.57; 270 carried 23)

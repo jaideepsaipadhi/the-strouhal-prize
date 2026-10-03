@@ -1,0 +1,8 @@
+[313 build] M=24 R=300.0 Re=65.0 z=4875  N=7407 J=7433 top prec=14291 bits  tail <= 7.302e-33   [0.7s]
+[313 build] 29 chunks, prec 861..14205 bits, 2 procs
+[313 build] done: max|X| = 10.3989  max rad = 8.310e-16  [109.4s]
+[313 build] wrote /tmp/claude-0/k0cache/M24_R300.npz
+
+real	1m49.682s
+user	1m9.455s
+sys	0m0.282s

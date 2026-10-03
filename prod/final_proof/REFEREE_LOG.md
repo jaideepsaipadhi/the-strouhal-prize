@@ -1887,3 +1887,57 @@ sup r^½|∇u₁| ≈ 0.66 IND, r ≤ 100; far wake unconverged.
 
 ## 244–252
 244 Lemma PROVED, m=0 CLOSED; band B REDUCED (thin), D OPEN ≤142. 245 CLOSED m≥1 + lifting; m=0 superseded. 246 REDUCED; t at R₀ unmeasured. 247 ACCEPTED (Z2 ≈1780). 248 Z1=0 downgraded REDUCED; C_mv defect confirmed. 249 c_z CLOSED; 105 markup fix. 250 M″ CLOSED as lemma; negative-finding reason corrected. 251 bookkeeping answered (Reynolds stress in group-A data; N0 ~ A₁²). 252 window ACCEPTED; D point-value flag CONFIRMED (blocking).
+
+## 253–262
+253 ACCEPTED (loop R=7 rescue 0.941 after T/Zn fix; R=7 consumers OPEN). 254 REDUCED. 255 δ_skew-only verified; loop scaling REFUTED (direct 1.150); Z1_Mr likely fatal (OPEN). 256 E0_D CLOSED, DL ACCEPTED, c0 needs a line. 257 C_g/G_V REDUCED; u_*=0.80 right. 258 CLOSED; combined band B 1.544 / D OPEN ≤137. 259 CLOSED (ext m≥1 now binds). 260 constants CLOSED; flux slot r≥50 OPEN blocking. 261 dipole CLOSED; a_U needs N0 ≲ 0.018. 262 edits verified.
+
+## 263–265
+263/264: Neumann route for core Z1 FATAL at R0=200 (IND); (b) R0≈400 reproduced; (c) rejected. 265: Grönwall fold ACCEPTED in structure (REDUCED); conditions: rigorous c_d ≲ 1.8, POD f_r rows, sup|ηb| row, honest frozen-a loop rerun, Z-reassembly.
+
+## 266–268
+266 c_d 1.451 CLOSED; X convention PLAUSIBLE. 267 frozen fail confirmed; grid sup slightly low. 268 Schur-rate correction CONFIRMED; table reproduced (0.681/0.356/0.170 finer grid). Verdict: min safe R0 300, robust 400; R0=200 needs real rows ≤ 0.45× stand-ins.
+
+## 269–271
+269 L3 PROVED (conditional). 270 CONFIRMED; label "float/monotone"; QT REDUCED; R0=300 robust, R0=200 OPEN. 271 REDUCED: G2/U/P CLOSED; model-operator scope; c_N 7.47 row missing; U′ pod enclosure required.
+
+## 272–278
+272 ACCEPTED (R0=200 ε_ell fails with planning quad row; φ→k factor IND). 273 CLOSED items C_g/G_V/c0/H1 (new: convexity of d). 274 REDUCED; Lemma NL OPEN; U′ skeleton calibration blocking. 275 ACCEPTED (script scale-factor bug). 276 REDUCED (276.2(b)). 277 ACCEPTED (w̃ transfer; exponent −1/18). 278 CLOSED.
+
+## 281–287 (v62)
+- 281 ACCEPTED: d = r − x is convex, so 273 R1 is PROVED.
+- 282 ACCEPTED_WITH_NOTES: κ ≤ 1.2666 and Lemma M are proved. The flux flag is real: d₂'s ‖k′‖ ≤ s1g‖Lk‖ applies the gap bound to the non-flux-free k, so it is OPEN (repair via ‖k′‖ ≤ ‖φ′‖ + ε‖(T₀φ)′‖). Loop 0.302 is REDUCED.
+- 283 ACCEPTED_WITH_NOTES: the refutations of R4 and of Lemma NL (ball form) are confirmed. NL′ is correct. N1 is confirmed: 271 C_{j,l} uses |λ_l| for ∂ₓ on unknowns. U′/U′-NK are CLOSED abstractly. c_nl, N1 and C_reg are OPEN, and Route 1 is the next item.
+- 284 ACCEPTED_WITH_NOTES: the double /(x√ν) is confirmed in the code (bs() l.56 vs l.84); selftest PASS. c_J,eff exceeds 0.15, so 274's A₁* rows are unconfirmed. IND.
+- 285 ACCEPTED_WITH_NOTES: θ_𝒪 = νλ_𝒪M₀ is a valid definition. REG-𝒪 still needs an upper bound on M. Proviso P is to be carried explicitly in z_ce.
+- 286 ACCEPTED_WITH_NOTES: Lemma 286.1 is correct. The (∇U)ᵀ term is the one paired, the boundary term vanishes by div u = 0 and u·n = 0, and N_g drops out. bound286 rerun reproduces 1.3243 / 0.8170 / 0.4702. D is REDUCED.
+- 287 ACCEPTED (bookkeeping).
+
+## 288–295 (v63)
+- 288 ACCEPTED: Lemma F is correct. It is superseded by 293 for (G1)–(G3).
+- 289 ACCEPTED_WITH_NOTES: Lemma C and N1′ are accepted as structure. n′₁ = 6.2 is lossy: the a_nd·G_W(=1/γ₁) term charges the gaugeable deficit phase and the 1/x term. The gauged estimate is ≈1.3, which is still not < 1. The non-causal core is a real structural blocker. K_c ≈ 10 is IND.
+- 290 ACCEPTED: (A)/(B) are PROVED arb. The flux-class counterexample is correct (divergence-form data only reach H¹), so REG-𝒪 as posed is FALSE. Check whether an H¹ slot suffices before adopting the ‖∇·G‖ repair. Z₂ ×39.4 is an upper bound. BLOCKED pending the repair.
+- 291 ACCEPTED_WITH_NOTES: the a_U figure is 0.0633 (292) and b0_A is 19.37 (293), so a rerun is owed.
+- 292 ACCEPTED_WITH_NOTES: the glue decision is CLOSED. a_U ≤ 0.0633 is NOT PROVED. ε_ell is REDUCED (t* ≈ 25).
+- 293 ACCEPTED_WITH_NOTES: L is w-symmetric iff w′ = (η/2)w, i.e. w = e^{η²/4}. The cross term vanishes on the Gaussian part unconditionally, since ⟨v, G′⟩_w = −½f(v) and f(Lu) = 0. Only the r8c outer-tail (|η| > 7) correction is owed. Loop 0.3216.
+- 294 ACCEPTED_WITH_NOTES: O7/O8 are stale. 117-T gives XY ≡ 0, so they should read OPEN (117-R reflection), not FAILS. The A₃ σ₃² price is known from 116 (k = 1 σ₃² 3.1e3). New: arb e ≤ 0.2071 against 291's 0.640. The structural blockers are the street q′ and σ₃/YX.
+- 295 ACCEPTED: the lever was already spent in 249. K* is reproduced.
+- Pod: the jcheck Jacobian is consistent at (23,14,48,2), R = 300, to ≤ 1e-9. The stall persists at η = 1e-3. The leading hypothesis is angular under-resolution (M = 48 vs R100's M = 160). Quota is 15.3 cores.
+- v64 296 ACCEPTED_WITH_NOTES (B1 mis-sized, B5 reroute fails → REQUIRED, B2 conditional on U′); 297 ACCEPTED_WITH_NOTES (item 3 REDUCED, k=0 loc tightened 76.51→5.771 M₀ via rego_k0_ref.py, Ω-class OPEN; item 4 ε=0.0196 confirmed, Q′ flag real/OPEN; item 6 OPEN, window-only sup not valid w/o hybrid fold).
+- v65 298 ACCEPTED_WITH_NOTES: Lemma 298-1 is correct, and omega_h1.py reproduces μ_Ω 171.43 and 5.275 M₀ (rigorous B&B and tail). Route (b) failing is confirmed. The claim "μ non-increasing in k" is unproved (unused; reword). 105 is still stale at l.192 (H¹(𝒪)) and l.210 (z_ce "Ω-class OPEN"). The L-entry, the Y₀^e recertification and Theorem N uniqueness are owed.
+- v65 300 ACCEPTED_WITH_NOTES (CONDITIONAL): the weighted Agmon inequality is correct (w nondecreasing, H¹_w ⊂ H¹ gives decay, oddness gives the factor ½), and agmon300 is reproduced. n₀ and n₁ are b0A outputs of the level-2 chain that 299 refutes, so the numbers are conditional on 301 (n₁ is Q-type; margin ×4800). C_mv entered only through K₀, but 255 row (a)'s F₀ʳC_∂τ in Z1_Mr is still unaccounted for. "All Z1 budget free" is PLAUSIBLE.
+- v66 305 ACCEPTED_WITH_NOTES: summary305 reproduced byte for byte. r = 0.576 at K_c 8 EXCLUDES Z₁^{proj} (≈5) and Z₁^{∞} (≈1.1), so it is not a closure; §0 "CLOSES" must be qualified. The amplitudes are provisional and everything is IND. The NK gap (Y_w ≲ 4e-6) and the loop 1.9–13.6 FAIL stand. Theorem 305 is accepted as a template.
+- v66 307 ACCEPTED_WITH_NOTES: ag307 N21 arb reproduced, symchk exact, check307 reproduced. A3K ≤ 2.98477 and κ ≤ 1.19172 are CERTIFIED conditional on the r8c-C2 H→w template (not re-derived). The η > 60 TINY is asserted, not enclosed; that is a one-line arb fix and is owed. Stale κ label in check307.log; misleading float K1 line in chkform. Item 4 OPEN.
+- v66 309 ACCEPTED_WITH_NOTES: all cheap reruns match. Lemma 309-1 and c₁ 1.41260 accepted. Production symbol row-B k=0 defect is confirmed NOT small, so certify with exact M ≥ 603. The θ_Ê ≤ 0.0334 grid is IND, and the quoted Q_∞ (0.027789) exceeds all computed Q, so the closed-form limit or the monotonicity claim is wrong. N_A is coarse IND. The provenance flag (ladder300 0F, no meta bc_m0) is OWED.
+- v66 310 (gal_dns resume) ACCEPTED_WITH_NOTES: functionally tested on a small case. Caveat: when t_resume ≥ t_min, saturation re-fires immediately and T uses pre-resume crossings (about 1 period of extension), so the "re-measured after resume" comment is false. orbit300 is safe while t_min > the previous stop. Meta still lacks bc_m0.
+- v67 311 ACCEPTED_WITH_NOTES: sweep260 DTN row reproduced (K* 1.5175e6/2.3658e6). Downstream K* docs not rescaled; m=0 free-edge constants (211/239/244) are owed; 249 m=0 c_z is unverified under DTN.
+- v67 312 ACCEPTED_WITH_NOTES: summary reproduced. The fold is genuine for the MODEL: Ĝ goes 8 → 1e3–6e3 at λ*, and the fold persists with k=0 off (A₁* 0.29). B̂ does not enter the solve, and the s=0 log affects Y/Z₁ rather than the fold. The cause is most likely the quadratic e_kl / n_η=1 model. Owed: the fold location at n=96 and with the inner source.
+- v67 313 ACCEPTED: ref 1.7–3.1e-12, tests ALL PASS, jcheck 1.5e-15. Re-polish under GAL_DTN_K0=arb required. r_trunc,0 near the band edge is the live orbit term.
+- v67 314 ACCEPTED_WITH_NOTES: arb parts accepted. The FAIL rests on R=100 stand-ins with 7× tail guesses, so read it as planning-grade only. The 0.257× requirement is borderline-plausible at x≥300 (x^{-1/2}..x^{-1} scaling gives 0.58..0.33). The finding that M≳610 / exterior rows are required stands.
+- v67 315 ACCEPTED: the 308 vorticity/velocity mixup is confirmed. The verdict reproduces κ(1)=0.33597, T=0.08149 (FAIL vs 0.0633), and C_S(1)=0.1323.
+- v74 321 ACCEPTED_WITH_NOTES: the mechanism matches 322/323. Only the leading Watson amplitude is arb. R_SI is heuristic. The matching constants 𝒜_k/𝔅_k are unused downstream.
+- v74 322 ACCEPTED_WITH_NOTES: 322 and 323 are two unreconciled interior schemes. The 4e-9 interface figure is against 322's own interior. A single pipeline is owed.
+- v74 323 ACCEPTED_WITH_NOTES: "1e-12" is self-convergence. TRUE is 4e-10, the tail-closure error is 3–7e-9 (k=1) and 1e-4 relative (k=3), and the closure ignores 321's 𝔅_k. The period is 14.31.
+- v74 324 ACCEPTED_WITH_NOTES: 4.7e-6 is conditional on the guessed B̂_ω=44.5. Weighting can inflate B̂ by up to 1/a₀≈11, which would give a ~4e-8 target. Measured weighted block norms are owed.
+- v74 325 ACCEPTED_WITH_NOTES / fold-as-physics REJECTED: the null vector sits on the top retained mode at every n_η, the renormalised T-ratios grow like √m against m/(2x) damping, and n_η=1 is not n-converged (0.295 vs 0.260). It is a closure/truncation artefact. Owed: un-renormalised triples, a top-mode sink, n=96.
+- v74 326 ACCEPTED_WITH_NOTES: logs reproduce. N_A is coarse. c_S₂ arb, defect_dd KNZ and the pod runs are owed.
+- v74 327 THD ACCEPTED; LOOP 0.6247 REJECTED: ext327 ignores k0.rel=0.50, which is ≈ an x_v≈430 equivalent. The rerun gives a₃ 1.27 FAIL (proxy). Owed: an unweighted / ETA-wider rel and higher-mode carry.

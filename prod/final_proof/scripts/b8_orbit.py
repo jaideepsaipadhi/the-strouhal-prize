@@ -24,13 +24,15 @@ if a.dtn: os.environ['GAL_DTN'] = a.dtn              # before any gal_bc row is 
 import certinv2 as C
 import gal_core as gc, gal_jac as J, gal_bc as bc, gal_fourier as gf
 z = np.load(a.x, allow_pickle=True); meta = json.loads(str(z['meta'])) if 'meta' in z.files else {}
-size = a.size or ','.join(str(meta['size'][k]) for k in ('elems', 'p', 'M', 'K'))
+size = a.size or (meta.get('size_spec') if isinstance(meta.get('size_spec'), str) and ',Z' in meta.get('size_spec', '') else None) \
+    or ','.join(str(meta['size'][k]) for k in ('elems', 'p', 'M', 'K'))    # P10: a zone x carries its Z token in size_spec
 Re = float(meta.get('Re', 65.0)); gc.set_re(Re)
 if meta.get('dtn_anchor') is not None: bc.set_dtn_anchor(meta['dtn_anchor'])
 x = np.asarray(z['x'], float); xref = np.asarray(z['xref'], float) if 'xref' in z.files else x
 if a.prolong:
     import gal_newton as gn
     x = gn.prolong_gal(x, size, a.prolong); xref = gn.prolong_gal(xref, size, a.prolong); size = a.prolong
+bc.check_meta_convention(meta, 'b8_orbit')                  # v69 (326): refuse a convention mismatch
 core = gc._core_for(size); c, Om = gc.unpack_x(x, size); cref, _ = gc.unpack_x(xref, size)
 gc.set_phase_ref(size, cref)
 K, M, nj = core.K, core.M, core.n; nm = 2*M + 1
@@ -42,11 +44,20 @@ kw = dict(near=0, workers=a.workers, store=a.store)
 if a.store: os.makedirs(a.store, exist_ok=True)
 
 
-def parts_of(n, per):          # v27: one element per RADIAL element (its bubbles, all m) | one dense interface = vertex+trace
+ZONE = getattr(core, 'zone', None)    # ZONE_SPEC §8 (P10): restrict packed blocks to act (zone Jacobian = restriction)
+
+
+def zone_keep(k):
+    """packed positions kept in zone mode: k=0 rows (|m|-1)*nj+j, m=1..M; k=1 rows m*nj+j, m=0..M."""
+    ms = range(1, M + 1) if k == 0 else range(0, M + 1)
+    return np.concatenate([i*nj + np.nonzero(ZONE.act[M + m])[0] for i, m in enumerate(ms)])
+
+
+def parts_of(n, per, jr=None):          # v27: one element per RADIAL element (its bubbles, all m) | one dense interface = vertex+trace
     isv = np.zeros(nj, bool)      # (S1) "interiors of different elements do not couple" is ASSERTED by certify2 on L's pattern;
     for (_, _), j in core.basis.vertex_idx.items(): isv[j] = True     # on failure (--parts one) the 90 single-element
     isv[np.asarray(core.basis.trace_idx)] = True                       # partition is used (always valid, m = 1)
-    jr = np.arange(n) % nj
+    jr = np.arange(n) % nj if jr is None else jr
     if a.parts == 'one':
         return dict(elems=[np.where(~isv[jr])[0]], iface=[np.where(isv[jr])[0]])
     eo = np.array([core.basis.elem_of(j) for j in range(nj)])
@@ -167,7 +178,11 @@ if 0 in ks:     # ---------------- k = 0, drag border
         os.makedirs(a.cache, exist_ok=True)
         np.savez(cf, d=L0p.data, i=L0p.indices, p=L0p.indptr, sh=np.array(L0p.shape), UB=UB, VB=VB, drop0=drop0, dcol=ex0['dcol'],
                  bm=np.array(a.bm, dtype=object), D_imag=D_imag, lostU=lostU, elim=elim)
-    r = both(L0p, parts_of(L0p.shape[0], nj), UB, VB, CB, 4*C.U*np.abs(UB), 4*C.U*np.abs(VB), 'k=0 drag',
+    jr0 = None
+    if ZONE is not None:
+        kp = zone_keep(0); jr0 = kp % nj
+        L0p = L0p[kp][:, kp]; UB = UB[kp]; VB = VB[:, kp]; drop0 = drop0[kp]; ex0 = dict(ex0, dcol=np.asarray(ex0['dcol'])[kp])
+    r = both(L0p, parts_of(L0p.shape[0], nj, jr0), UB, VB, CB, 4*C.U*np.abs(UB), 4*C.U*np.abs(VB), 'k=0 drag',
              rho_inf=float(drop0.max()), rho_1=float(ex0['dcol'].max()))
     r.update(elim_check=elim, fixS_invariance=inv_def, drag_imag_rel=D_imag, U_outside_fixS=lostU, bm=a.bm, drop_rowsum_max=float(drop0.max()))
     out.append(report(r, L0p, UB, VB, CB))
@@ -192,9 +207,13 @@ if 1 in ks:     # ---------------- k = 1, phase border (gamma)
     u1s = u1[sel]; lostU = float(np.abs(u1 - Q1 @ u1s).max()/np.abs(u1).max())
     ref = gc.PHASE_REF[gc.size_str(size)][K + 1].ravel()          # phase = Im vdot(ref_1, c_1)
     aco = np.asarray(Q1.T @ np.conj(ref)).ravel()                  # sum conj(ref) c = a . z
+    jr1 = None
+    if ZONE is not None:
+        kp = zone_keep(1); jr1 = np.concatenate([kp % nj]*2)
+        L1s = L1s[kp][:, kp]; u1s = u1s[kp]; aco = aco[kp]
     Lr = C.realify(L1s)
     UB = np.concatenate([u1s.real, u1s.imag])[:, None]; VB = -np.concatenate([aco.imag, aco.real])[None, :]
-    r = both(Lr, parts_of(Lr.shape[0], nj), UB, VB, np.eye(1), 4*C.U*np.abs(UB), 4*C.U*np.abs(VB), 'k=1 phase (gamma)',
+    r = both(Lr, parts_of(Lr.shape[0], nj, jr1), UB, VB, np.eye(1), 4*C.U*np.abs(UB), 4*C.U*np.abs(VB), 'k=1 phase (gamma)',
              rho_inf=float(C.up(2*drop1.max(), 2)), rho_1=float(C.up(2*ex1['dcol'].max(), 2)))
     r.update(fixS_invariance=float(inv_def), U_outside_fixS=lostU)
     out.append(report(r, Lr, UB, VB, np.eye(1)))

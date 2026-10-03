@@ -1,0 +1,24 @@
+[346 joint] K=3 n_c=80 CN=0.146 OSCALE=1.0 ISCALE=1.0: ell_0S=0.04931 ell_S0=0.677 loop_norm=0.03338 loop_rho=0.001134  ||K_AA^-1||=1 ||K_SS^-1||=2.097 ||Sigma^-1||=2.081 ||K^-1||=2.761  L_S0^Sigma=0.6848  kappa=0.02141 (bound ell_0S*L_S0^Sig=0.03377)  [1s]
+[346 joint] iterated Sloan n_c=80/n_f=160: Z_it=0.5291 (A rows 0.00613, S rows 0.529; AA 0.000423 AS 0.00572 SA 0.0824 SS 0.452)
+[346 joint] Sloan n_c=80/n_f=160: Z_J=1.812 (A rows 0.0802, S rows 1.81; blocks AA 0.0217 AS 0.0587 SA 0.706 SS 1.12)  Z_Sigma=1.119  Z_SS(street-only, k=0 frozen)=1.134  [9s]
+[346 joint] K=3 n_c=80 CN=0.544 OSCALE=1.0 ISCALE=1.0: ell_0S=0.1837 ell_S0=0.677 loop_norm=0.1244 loop_rho=0.004224  ||K_AA^-1||=1 ||K_SS^-1||=2.097 ||Sigma^-1||=2.047 ||K^-1||=2.745  L_S0^Sigma=0.7064  kappa=0.08147 (bound ell_0S*L_S0^Sig=0.1298)  [1s]
+[346 joint] iterated Sloan n_c=80/n_f=160: Z_it=0.529 (A rows 0.0229, S rows 0.529; AA 0.00159 AS 0.0214 SA 0.0824 SS 0.452)
+[346 joint] Sloan n_c=80/n_f=160: Z_J=1.796 (A rows 0.307, S rows 1.8; blocks AA 0.0826 AS 0.225 SA 0.728 SS 1.1)  Z_Sigma=1.096  Z_SS(street-only, k=0 frozen)=1.134  [8s]
+[346 joint] K=3 n_c=160 CN=0.146 OSCALE=1.0 ISCALE=1.0: ell_0S=0.04909 ell_S0=0.6677 loop_norm=0.03278 loop_rho=0.000761  ||K_AA^-1||=1 ||K_SS^-1||=2.111 ||Sigma^-1||=2.095 ||K^-1||=2.761  L_S0^Sigma=0.6755  kappa=0.02137 (bound ell_0S*L_S0^Sig=0.03316)  [7s]
+[346 joint] iterated Sloan n_c=160/n_f=320: Z_it=0.5759 (A rows 0.0036, S rows 0.576; AA 0.000206 AS 0.0034 SA 0.049 SS 0.529)
+[346 joint] Sloan n_c=160/n_f=320: Z_J=1.933 (A rows 0.0803, S rows 1.93; blocks AA 0.0215 AS 0.0589 SA 0.687 SS 1.25)  Z_Sigma=1.254  Z_SS(street-only, k=0 frozen)=1.269  [53s]
+[346 joint] K=3 n_c=160 CN=0.544 OSCALE=1.0 ISCALE=1.0: ell_0S=0.1829 ell_S0=0.6677 loop_norm=0.1221 loop_rho=0.002836  ||K_AA^-1||=1 ||K_SS^-1||=2.111 ||Sigma^-1||=2.061 ||K^-1||=2.745  L_S0^Sigma=0.6975  kappa=0.0813 (bound ell_0S*L_S0^Sig=0.1276)  [7s]
+[346 joint] iterated Sloan n_c=160/n_f=320: Z_it=0.5755 (A rows 0.0135, S rows 0.576; AA 0.000778 AS 0.0127 SA 0.0491 SS 0.528)
+[346 joint] Sloan n_c=160/n_f=320: Z_J=1.918 (A rows 0.307, S rows 1.92; blocks AA 0.0819 AS 0.226 SA 0.709 SS 1.22)  Z_Sigma=1.221  Z_SS(street-only, k=0 frozen)=1.269  [49s]
+[346 joint] K=3 n_c=240 CN=0.146 OSCALE=1.0 ISCALE=1.0: ell_0S=0.04899 ell_S0=0.6642 loop_norm=0.03254 loop_rho=0.000464  ||K_AA^-1||=1 ||K_SS^-1||=2.211 ||Sigma^-1||=2.196 ||K^-1||=2.856  L_S0^Sigma=0.6719  kappa=0.02135 (bound ell_0S*L_S0^Sig=0.03291)  [13s]
+[346 joint] iterated Sloan n_c=240/n_f=480: Z_it=0.5128 (A rows 0.00254, S rows 0.513; AA 0.000136 AS 0.0024 SA 0.0351 SS 0.494)
+[346 joint] Sloan n_c=240/n_f=480: Z_J=1.927 (A rows 0.0797, S rows 1.93; blocks AA 0.0215 AS 0.0584 SA 0.68 SS 1.26)  Z_Sigma=1.257  Z_SS(street-only, k=0 frozen)=1.272  [157s]
+[346 joint] K=3 n_c=240 CN=0.544 OSCALE=1.0 ISCALE=1.0: ell_0S=0.1825 ell_S0=0.6642 loop_norm=0.1212 loop_rho=0.001729  ||K_AA^-1||=1 ||K_SS^-1||=2.211 ||Sigma^-1||=2.165 ||K^-1||=2.842  L_S0^Sigma=0.6939  kappa=0.08124 (bound ell_0S*L_S0^Sig=0.1266)  [22s]
+[346 joint] iterated Sloan n_c=240/n_f=480: Z_it=0.5124 (A rows 0.00949, S rows 0.512; AA 0.000514 AS 0.00898 SA 0.0351 SS 0.494)
+[346 joint] Sloan n_c=240/n_f=480: Z_J=1.914 (A rows 0.305, S rows 1.91; blocks AA 0.0816 AS 0.224 SA 0.702 SS 1.23)  Z_Sigma=1.226  Z_SS(street-only, k=0 frozen)=1.272  [152s]
+[346 joint] K=3 n_c=320 CN=0.146 OSCALE=1.0 ISCALE=1.0: ell_0S=0.04894 ell_S0=0.6621 loop_norm=0.0324 loop_rho=0.0006515  ||K_AA^-1||=1 ||K_SS^-1||=2.217 ||Sigma^-1||=2.201 ||K^-1||=2.865  L_S0^Sigma=0.6699  kappa=0.02135 (bound ell_0S*L_S0^Sig=0.03278)  [39s]
+[346 joint] iterated Sloan n_c=320/n_f=640: Z_it=0.231 (A rows 0.00196, S rows 0.231; AA 0.000102 AS 0.00186 SA 0.0277 SS 0.216)
+[346 joint] Sloan n_c=320/n_f=640: Z_J=1.907 (A rows 0.0794, S rows 1.91; blocks AA 0.0214 AS 0.0582 SA 0.676 SS 1.24)  Z_Sigma=1.236  Z_SS(street-only, k=0 frozen)=1.252  [215s]
+[346 joint] K=3 n_c=320 CN=0.544 OSCALE=1.0 ISCALE=1.0: ell_0S=0.1823 ell_S0=0.6621 loop_norm=0.1207 loop_rho=0.002427  ||K_AA^-1||=1 ||K_SS^-1||=2.217 ||Sigma^-1||=2.168 ||K^-1||=2.851  L_S0^Sigma=0.6918  kappa=0.08121 (bound ell_0S*L_S0^Sig=0.1261)  [19s]
+[346 joint] iterated Sloan n_c=320/n_f=640: Z_it=0.2308 (A rows 0.00731, S rows 0.231; AA 0.000384 AS 0.00693 SA 0.0278 SS 0.216)
+[346 joint] Sloan n_c=320/n_f=640: Z_J=1.893 (A rows 0.304, S rows 1.89; blocks AA 0.0815 AS 0.223 SA 0.698 SS 1.2)  Z_Sigma=1.203  Z_SS(street-only, k=0 frozen)=1.252  [173s]

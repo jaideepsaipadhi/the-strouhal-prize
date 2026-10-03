@@ -1,0 +1,15 @@
+  cell tau 0.49 done (33s) F0 0.0793 F2 0.1147 B0 0.0668
+  cell tau 0.99 done (67s) F0 0.0491 F2 0.0721 B0 0.0417
+  cell tau 1.49 done (100s) F0 0.0302 F2 0.0447 B0 0.0257
+  cell tau 1.99 done (128s) F0 0.0185 F2 0.0275 B0 0.0158
+  cell tau 2.49 done (148s) F0 0.0113 F2 0.0168 B0 0.0096
+  cell tau 2.99 done (168s) F0 0.0068 F2 0.0102 B0 0.0059
+  cell tau 3.49 done (187s) F0 0.0042 F2 0.0062 B0 0.0036
+  cell tau 3.99 done (203s) F0 0.0025 F2 0.0038 B0 0.0022
+s=0 c_tr upper rows: F0 0.1253 F1 0.1188 F2 0.1774 F3 0.2351 F0t 0.1148 F1t 0.1057 B0 0.1044 Tc0 0.0002 Tc1 0.0006 Tc2 0.0016 Tb 0.0001 Tft 0.0003 f0 2.2033 f1 0.9450 f1t 0.1057 Tf1 0.0008 f0t 0.1148 Tf0t 0.0003
+band rows s=0.05: F0 3.88e-01 F1 1.60e+00 F2 7.25e+00 F0t 8.80e+00 B0 3.53e+00 Tft 1.72e+01
+band rows s=0.10: F0 3.32e-01 F1 9.76e-01 F2 3.16e+00 F0t 4.15e+00 B0 2.23e+00 Tft 8.31e+00
+band rows s=0.25: F0 2.76e-01 F1 5.27e-01 F2 1.12e+00 F0t 1.69e+00 B0 1.27e+00 Tft 3.41e+00
+band rows s=0.50: F0 2.49e-01 F1 3.51e-01 F2 5.60e-01 F0t 9.54e-01 B0 8.82e-01 Tft 1.87e+00
+band rows s=1.00: F0 2.38e-01 F1 2.56e-01 F2 3.22e-01 F0t 6.23e-01 B0 6.61e-01 Tft 1.12e+00
+total 203s

@@ -1,0 +1,20 @@
+307 ag: R0 300 D 1.47 | eps0 0.136488 g 0.970900 | beta 0.01042 kap* 0.04229 ub 1.04008 JR 4.836e-06 J2R 3.411e-04 | NP 21
+314 transfer constants (independent): JR 4.836422e-06 (r8c 4.836422e-06) J2R 3.411119e-04 (r8c 3.411119e-04) | bh 0.010420 (r8c beta 0.010420) kh 0.041846 (r8c kap 0.042287) ubh 1.040075 (r8c ub 1.040075) |G'|_H 0.941396
+  [H] FV0  Galerkin ||O P|| = 0.75543 (n <= 21) | Q-block: sup|m_psi| 0.94997, dQ 1.61970 ; theta 4.757  =>  c_H <= 1.68335
+  [w314] FV0  core |Y| kap 0.0497 beta 1.1608 co 2.3658 Io 2.3684 -> D1 0.04131 ; tail T_b 3.00e-04 T_1 1.99e-03  =>  c^w <= 1.68386 (theta-scan) | template form 1.68391
+  [w] FV0  core |Y| kap 0.0497 beta 1.1661 co 2.3658 Io 2.3684 -> core 0.02487 ; tail 2.31e-03 ; D 0.04370  =>  c^w <= 1.68391
+  [H] FVe  Galerkin ||O P|| = 0.75904 (n <= 21) | Q-block: sup|m_psi| 0.98437, dQ 1.74178 ; theta 4.757  =>  c_H <= 1.80112
+  [w314] FVe  core |Y| kap 0.2223 beta 1.3195 co 2.4219 Io 2.5329 -> D1 0.05184 ; tail T_b 3.00e-04 T_1 1.99e-03  =>  c^w <= 1.80187 (theta-scan) | template form 1.80193
+  [w] FVe  core |Y| kap 0.2223 beta 1.3210 co 2.4219 Io 2.5329 -> core 0.03428 ; tail 2.31e-03 ; D 0.05427  =>  c^w <= 1.80193
+  [H] K    Galerkin ||O P|| = 0.83396 (n <= 21) | Q-block: sup|m_psi| 1.00001, dQ 1.23432 ; theta 4.000  =>  c_H <= 1.33174
+  [w314] K    core |Y| kap 0.9014 beta 2.3331 co 3.0038 Io 3.6201 -> D1 0.08998 ; tail T_b 9.83e-05 T_1 2.64e-04  =>  c^w <= 1.33478 (theta-scan) | template form 1.33480
+  [w] K    core |Y| kap 0.9014 beta 2.3331 co 3.0038 Io 3.6201 -> core 0.07731 ; tail 3.66e-04 ; D 0.09074  =>  c^w <= 1.33483
+  [H] rho  Galerkin ||O P|| = 0.21813 (n <= 21) | Q-block: sup|m_psi| 0.00000, dQ 0.70697 ; theta 107.635  =>  c_H <= 0.71351
+  [w314] rho  core |Y| kap 0.6731 beta 1.4513 co 0.3942 Io 1.2244 -> D1 0.05395 ; tail T_b 3.96e-15 T_1 2.49e-14  =>  c^w <= 0.71555 (theta-scan) | template form 0.71555
+  [w] rho  core |Y| kap 0.6731 beta 1.4363 co 0.3942 Io 1.2244 -> core 0.04710 ; tail 2.92e-14 ; D 0.05410  =>  c^w <= 0.71556
+TAILS (enclosed, Lemmas T1-T3): max sup over [60,inf) of any multiplier <= [2.23e-385 +/- 4.81e-388] ; max int_{R+40}^inf h^2 w <= [3.77e-232 +/- 3.20e-235]
+kappa: Lemma K 1.26655 | Neumann 1/(1 - eps0 cK^w) 1.22277 -> used 1.22277
+sigma_S = sup mS^2/Gt = 3.56346 ; c_FV^w = 1.80187 ; c_rho^w = 0.71555
+a3_AG(eps0) <= (eps/4) sigS kap^2/g 0.18725 + eps cFV kap/g 0.30973 + rho 3.73e-03 + tails 1.74e-03 = 0.50245
+A3K = a3_AG(eps0)/eps0 = 3.68127  (a3_AG(eps)/eps is nondecreasing on (0, eps0]: every factor is, cFV by convexity)
+total 69.4s

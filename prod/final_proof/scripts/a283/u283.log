@@ -1,0 +1,97 @@
+W=(x/R0)^0.25, local model, K=40
+model-twist cJ.15 cN.146 A1=0.3
+   Kc=1: qT=0.293 cin=0.325 cout=0.946 G*=2.3 qK=0.467
+   Kc=2: qT=0.212 cin=0.167 cout=0.392 G*=12 qK=0.659
+   Kc=3: qT=0.167 cin=0.124 cout=0.24 G*=28 qK=0.691
+   Kc=4: qT=0.138 cin=0.106 cout=0.159 G*=50.8 qK=0.695
+   Kc=6: qT=0.105 cin=0.0846 cout=0.0897 G*=118 qK=0.695
+   Kc=10: qT=0.074 cin=0.0636 cout=0.0451 G*=323 qK=0.695
+   Kc=15: qT=0.059 cin=0.0588 cout=0.0251 G*=638 qK=0.695
+model-twist cJ.15 cN.146 A1=0.86
+   Kc=1: qT=1.036 cin=1.64 cout=3.67 G*=nan qK=1.63
+   Kc=2: qT=0.760 cin=0.786 cout=1.52 G*=0.201 qK=2.36
+   Kc=3: qT=0.608 cin=0.501 cout=0.983 G*=0.797 qK=2.55
+   Kc=4: qT=0.510 cin=0.393 cout=0.699 G*=1.78 qK=2.59
+   Kc=6: qT=0.392 cin=0.309 cout=0.41 G*=4.81 qK=2.6
+   Kc=10: qT=0.284 cin=0.241 cout=0.208 G*=14.3 qK=2.6
+   Kc=15: qT=0.231 cin=0.225 cout=0.118 G*=28.9 qK=2.6
+model-twist cJ.15 cN.146 A1=1.63
+   Kc=1: qT=2.896 cin=5.2 cout=10.9 G*=nan qK=3.97
+   Kc=2: qT=2.097 cin=3.02 cout=7.72 G*=nan qK=6.1
+   Kc=3: qT=1.705 cin=1.83 cout=3.96 G*=nan qK=6.9
+   Kc=4: qT=1.452 cin=1.27 cout=2.23 G*=nan qK=7.19
+   Kc=6: qT=1.141 cin=0.857 cout=1.44 G*=nan qK=7.32
+   Kc=10: qT=0.850 cin=0.674 cout=0.759 G*=0.292 qK=7.33
+   Kc=15: qT=0.713 cin=0.652 cout=0.437 G*=1.01 qK=7.33
+model cJ.21 cN.146 A1=0.3
+   Kc=1: qT=0.427 cin=0.461 cout=1.41 G*=0.882 qK=0.517
+   Kc=2: qT=0.310 cin=0.251 cout=0.585 G*=4.69 qK=0.847
+   Kc=3: qT=0.245 cin=0.183 cout=0.367 G*=11.3 qK=0.914
+   Kc=4: qT=0.204 cin=0.157 cout=0.245 G*=20.8 qK=0.925
+   Kc=6: qT=0.155 cin=0.125 cout=0.139 G*=48.8 qK=0.926
+   Kc=10: qT=0.110 cin=0.0946 cout=0.0699 G*=135 qK=0.926
+   Kc=15: qT=0.088 cin=0.0868 cout=0.0395 G*=266 qK=0.926
+model cJ.21 cN.146 A1=0.86
+   Kc=1: qT=1.699 cin=2.42 cout=6.27 G*=nan qK=2.13
+   Kc=2: qT=1.247 cin=1.36 cout=3.46 G*=nan qK=3.44
+   Kc=3: qT=1.005 cin=0.882 cout=1.68 G*=nan qK=3.85
+   Kc=4: qT=0.849 cin=0.667 cout=1.24 G*=0.183 qK=3.98
+   Kc=6: qT=0.660 cin=0.508 cout=0.758 G*=0.885 qK=4.02
+   Kc=10: qT=0.484 cin=0.4 cout=0.389 G*=3.32 qK=4.02
+   Kc=15: qT=0.399 cin=0.377 cout=0.224 G*=7.11 qK=4.02
+model cJ.21 cN.146 A1=1.63
+   Kc=1: qT=6.190 cin=8.24 cout=22.1 G*=nan qK=6.08
+   Kc=2: qT=4.299 cin=6.12 cout=20.6 G*=nan qK=10.4
+   Kc=3: qT=3.509 cin=4.14 cout=14 G*=nan qK=12.5
+   Kc=4: qT=3.019 cin=2.94 cout=7.57 G*=nan qK=13.5
+   Kc=6: qT=2.414 cin=1.9 cout=3.38 G*=nan qK=14.1
+   Kc=10: qT=1.843 cin=1.37 cout=1.86 G*=nan qK=14.2
+   Kc=15: qT=1.578 cin=1.36 cout=1.08 G*=nan qK=14.2
+cJ.15 cN7.47 A1=0.3
+   Kc=1: qT=0.293 cin=0.325 cout=0.946 G*=2.3 qK=3.05
+   Kc=2: qT=0.212 cin=0.167 cout=0.392 G*=12 qK=3.13
+   Kc=3: qT=0.167 cin=0.124 cout=0.24 G*=28 qK=3.13
+   Kc=4: qT=0.138 cin=0.106 cout=0.159 G*=50.8 qK=3.13
+   Kc=6: qT=0.105 cin=0.0846 cout=0.0897 G*=118 qK=3.13
+   Kc=10: qT=0.074 cin=0.0636 cout=0.0451 G*=323 qK=3.13
+   Kc=15: qT=0.059 cin=0.0588 cout=0.0251 G*=638 qK=3.13
+cJ.15 cN7.47 A1=0.86
+   Kc=1: qT=1.036 cin=1.64 cout=6.96 G*=nan qK=8.99
+   Kc=2: qT=0.760 cin=0.786 cout=1.76 G*=0.174 qK=9.71
+   Kc=3: qT=0.608 cin=0.501 cout=0.983 G*=0.797 qK=9.78
+   Kc=4: qT=0.510 cin=0.393 cout=0.699 G*=1.78 qK=9.79
+   Kc=6: qT=0.392 cin=0.309 cout=0.41 G*=4.81 qK=9.79
+   Kc=10: qT=0.284 cin=0.241 cout=0.208 G*=14.3 qK=9.79
+   Kc=15: qT=0.231 cin=0.225 cout=0.118 G*=28.9 qK=9.79
+cJ.15 cN7.47 A1=1.63
+   Kc=1: qT=2.896 cin=5.2 cout=29 G*=nan qK=17.7
+   Kc=2: qT=2.097 cin=3.02 cout=13.9 G*=nan qK=21
+   Kc=3: qT=1.705 cin=1.83 cout=5.19 G*=nan qK=21.9
+   Kc=4: qT=1.452 cin=1.27 cout=2.23 G*=nan qK=22.1
+   Kc=6: qT=1.141 cin=0.857 cout=1.44 G*=nan qK=22.1
+   Kc=10: qT=0.850 cin=0.674 cout=0.759 G*=0.292 qK=22.1
+   Kc=15: qT=0.713 cin=0.652 cout=0.437 G*=1.01 qK=22.1
+modulus cJ1 cN.97 A1=0.3
+   Kc=1: qT=4.472 cin=3.35 cout=16.5 G*=nan qK=4.28
+   Kc=2: qT=3.171 cin=2.83 cout=13.9 G*=nan qK=7.62
+   Kc=3: qT=2.588 cin=2.21 cout=8.41 G*=nan qK=9.07
+   Kc=4: qT=2.217 cin=1.8 cout=4.08 G*=nan qK=9.7
+   Kc=6: qT=1.761 cin=1.33 cout=2.29 G*=nan qK=10.1
+   Kc=10: qT=1.330 cin=1.01 cout=1.28 G*=nan qK=10.1
+   Kc=15: qT=1.130 cin=0.997 cout=0.74 G*=nan qK=10.1
+modulus cJ1 cN.97 A1=0.86
+   Kc=1: qT=296.886 cin=204 cout=605 G*=nan qK=33.2
+   Kc=2: qT=202.798 cin=259 cout=758 G*=nan qK=99.2
+   Kc=3: qT=144.605 cin=221 cout=949 G*=nan qK=177
+   Kc=4: qT=118.114 cin=158 cout=1.1e+03 G*=nan qK=245
+   Kc=6: qT=97.857 cin=97.1 cout=950 G*=nan qK=336
+   Kc=10: qT=81.074 cin=60.1 cout=209 G*=nan qK=408
+   Kc=15: qT=69.662 cin=45.2 cout=86.1 G*=nan qK=423
+modulus cJ1 cN.97 A1=1.63
+   Kc=1: qT=106580.402 cin=4.69e+04 cout=1.66e+05 G*=nan qK=119
+   Kc=2: qT=92356.698 cin=7.32e+04 cout=2e+05 G*=nan qK=845
+   Kc=3: qT=79224.266 cin=9.69e+04 cout=2.28e+05 G*=nan qK=3.44e+03
+   Kc=4: qT=66612.350 cin=1.14e+05 cout=2.57e+05 G*=nan qK=9.19e+03
+   Kc=6: qT=45699.793 cin=1.04e+05 cout=3.55e+05 G*=nan qK=2.94e+04
+   Kc=10: qT=29362.458 cin=4.28e+04 cout=5.92e+05 G*=nan qK=7.06e+04
+   Kc=15: qT=21693.640 cin=2.91e+04 cout=3.54e+05 G*=nan qK=1.03e+05

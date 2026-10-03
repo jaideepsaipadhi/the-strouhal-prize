@@ -1,0 +1,25 @@
+=== XF 1
+LOOP unified 0.3230 (r 0.3007, r0 0.3007; argmax tau-tau0 0.50: lin 0.2052 ent 0.1178; tail(tau>TAUMAX) 0.0000)
+    Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+=== XF 1.5
+LOOP unified 0.4768 (r 0.3007, r0 0.3007; argmax tau-tau0 0.50: lin 0.3009 ent 0.1759; tail(tau>TAUMAX) 0.0000)
+    Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+=== XF 2
+LOOP unified 0.6465 (r 0.3007, r0 0.3007; argmax tau-tau0 0.50: lin 0.4066 ent 0.2400; tail(tau>TAUMAX) 0.0000)
+    Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+=== XF 3
+LOOP unified 1.0335 (r 0.3007, r0 0.3007; argmax tau-tau0 0.50: lin 0.6479 ent 0.3856; tail(tau>TAUMAX) 0.0000)
+    Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+=== XF 4
+LOOP unified 1.4836 (r 0.3007, r0 0.3007; argmax tau-tau0 0.50: lin 0.9291 ent 0.5545; tail(tau>TAUMAX) 0.0000)
+    Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+LOOP unified 0.6465 (r 0.3007, r0 0.3007; argmax tau-tau0 0.50: lin 0.4066 ent 0.2400; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 2.962 Z2 1735.8 | Y <= 5.539e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286
+--
+[unified fold (270)] a 0.6842 n0 4.292 n1 6.569 LkJ 8.956 m2 23.180 | c_h 1.62165  m3 = 44.435 D + 20.850 D_tau (=65.29) | eps_ell = 1.0733e-02 D_tau + 2.2676e-02 D + 9.4436e-04 D_L + nu/R0 T_x
+    Z2_def 40.700  Z2_00 2.962  (slot Z2_00+Z2_def 43.66; 270 carried 23)
+LOOP unified 0.9919 (r 0.3007, r0 0.3007; argmax tau-tau0 0.50: lin 0.6220 ent 0.3699; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 3.719 Z2 1736.5 | Y <= 5.537e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286
+--
+[unified fold (270)] a 0.6842 n0 4.292 n1 6.569 LkJ 12.986 m2 33.028 | c_h 2.18050  m3 = 79.652 D + 29.649 D_tau (=109.30) | eps_ell = 1.5013e-02 D_tau + 4.0138e-02 D + 9.4436e-04 D_L + nu/R0 T_x
+    Z2_def 81.838  Z2_00 3.719  (slot Z2_00+Z2_def 85.56; 270 carried 23)

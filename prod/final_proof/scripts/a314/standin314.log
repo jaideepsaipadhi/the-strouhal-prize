@@ -1,0 +1,46 @@
+
+=== PART B (formulas: 314 sec 3) | rows: STANDIN (246/234/265, R=100; tail rows = RC x base, planning)
+rows: F0 0.3820 F1 0.4250 F2 0.6210 F3 0.6410 F0t 0.7400 F1t 0.3760 B0 1.3340 Tc0 2.6740 Tc1 2.9750 Tc2 4.3470 Tb 9.3380 Tft 5.1800 f0 2.7200 f1 1.4300 f1t 0.3760 Tf1 10.0100
+readouts per sqrt(Q): ||w|| 1.01488 ||w'|| 1.42477 ||k|| 1.04529 ||k'|| 1.46747 ||k''||,||2sk'||_t <= 2.30674
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 4.3092 + c' k 5.5650 + b k' 22.7059 = 32.5801 ; kappa-fold at e(tau0) 0.3127  =>  Delta a3(tau0) = 2.19374
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 2.19374 = 2.62886 FAIL ; M budget for a3(tau0) < 1: 0.5649 (= 0.257 x these rows)
+theta_S = N3(S)/||S|| (Gaussian data, max over G-family x {f0, f0_tau}) = 4.1268 [G^(3) x f0_tau]
+loop kernels in N3: MU 0.6779 -> 3.7641, MV 0.5730 -> 2.6171 (THD 1.00, OPEN input); entrainment theta_u 3.2864 theta_v 3.0352
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.483823 0.538285 0.740000 1.334000 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6379 Gamma_g 4.1787 | a_g 0.4488 Da 0.2311 d2 0.02775 a(tau0) 2.62886 
+  FAIL a(tau0) >= 1
+  CHAIN FAIL (KeyError: 'sup') -- a3 >= 1 upstream?
+--- chain304 [readouts: TH theta_S] (planning float on arb inputs; CD=1.837782 ROWS=0.483823 0.538285 0.740000 1.334000 A3K=2.98463 TH=4.126810 KAP=1.19171) ---
+  R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6379 Gamma_g 4.1787 | a_g 0.4488 Da 0.2311 d2 0.02775 a(tau0) 2.62886 
+  FAIL a(tau0) >= 1
+  CHAIN FAIL (KeyError: 'sup') -- a3 >= 1 upstream?
+threshold: chain output not parsed (list index out of range) -- chain FAILED upstream?
+ITEM 6: N1/N0 = g s1g = [1.40389 +/- 2.55e-6] ; C_ag [0.0626188 +/- 1.26e-8] / C_mv(4.85) [9.45756 +/- 1.50e-6] = [0.0066210 +/- 3.10e-8]  (< 1: comparison holds independently of sup X)
+=== TAILZERO=1
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.80005 = 1.23516 FAIL ; M budget for a3(tau0) < 1: 0.5649 (= 0.706 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.483823 0.538285 0.740000 1.334000 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+=== MSCALE=0.1 THD=0
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.21850 = 0.65362 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.585 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.048382 0.053829 0.074000 0.133400 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 2.1679 n0 2.6609 n1 3.7356 LkJ 2.1679 m2 5.3808 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 10.201 (joint-in-t 10.201)
+  LOOP unified 0.4914 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.3382 ent 0.1533; tail(tau>TAUMAX) 0.0000)
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 8.9465 n0 10.9812 n1 15.4163 LkJ 8.9465 m2 18.1518 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 39.233 (joint-in-t 39.233)
+  LOOP unified 0.6861 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.4566 ent 0.2295; tail(tau>TAUMAX) 0.0000)
+THRESHOLD (291 form, b 294): Z2_00 4.265 + Z2_def 51.980 -> Z2 [1754.2444 +/- 2.23e-6] ; (1-Z1)^2(1-eta) >= [0.680787 +/- 1.66e-7] K_tr ; Z1_max [0.17490 +/- 1.73e-6]
+=== MSCALE=0.1 THD=1
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.21850 = 0.65362 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.585 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.048382 0.053829 0.074000 0.133400 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 2.1679 n0 2.6609 n1 3.7356 LkJ 2.1679 m2 5.3808 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 10.201 (joint-in-t 10.201)
+  LOOP unified 0.6546 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.5013 ent 0.1533; tail(tau>TAUMAX) 0.0000)
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 8.9465 n0 10.9812 n1 15.4163 LkJ 8.9465 m2 18.1518 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 39.233 (joint-in-t 39.233)
+  LOOP unified 0.6861 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.4566 ent 0.2295; tail(tau>TAUMAX) 0.0000)
+THRESHOLD (291 form, b 294): Z2_00 4.265 + Z2_def 51.980 -> Z2 [1754.2444 +/- 2.23e-6] ; (1-Z1)^2(1-eta) >= [0.680787 +/- 1.66e-7] K_tr ; Z1_max [0.17490 +/- 1.73e-6]
+=== MSCALE=0.1 THD=3
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.21850 = 0.65362 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.585 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.048382 0.053829 0.074000 0.133400 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 2.1679 n0 2.6609 n1 3.7356 LkJ 2.1679 m2 5.3808 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 10.201 (joint-in-t 10.201)
+  LOOP unified 0.9808 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.8275 ent 0.1533; tail(tau>TAUMAX) 0.0000)
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 8.9465 n0 10.9812 n1 15.4163 LkJ 8.9465 m2 18.1518 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 39.233 (joint-in-t 39.233)
+  LOOP unified 0.6861 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.4566 ent 0.2295; tail(tau>TAUMAX) 0.0000)
+THRESHOLD (291 form, b 294): Z2_00 4.265 + Z2_def 51.980 -> Z2 [1754.2444 +/- 2.23e-6] ; (1-Z1)^2(1-eta) >= [0.680787 +/- 1.66e-7] K_tr ; Z1_max [0.17490 +/- 1.73e-6]
+=== MSCALE=0.2 THD=1

@@ -1,0 +1,7 @@
+r280 rho split 0.7516255397575313
+R0 prop rho split 0.7100874173210917
+k!=0: z_fc=0.151 z_cf=1.037 product=0.156
+k=0 far->core amplification L2 1.38e+04, flux 390
+Z1 split p1/p2 0.140/0.203 vs joint 0.108/0.147; slack 0.1327-0.108=0.0247; split cost 0.032
+pert A-row increment k!=0 = 0.0032
+k=0 pert. increment (flux class) ~ z_A-scale x 1115.3999999999999

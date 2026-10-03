@@ -1,0 +1,7 @@
+[326 build] M=24 R=300.0 Re=65.0 k=1 Omega=0.4791847999 (0x1.eaaf6b913e437p-2) z=4875 |w|=4879.23 N=7425 top=14331 bits tail<=1.10e-51 dtail<=1.26e-48 [63.8s]
+[326 build]   X.re: 30 chunks prec 160..14263, 1 procs [644.8s]
+[326 build]   X.im: 30 chunks prec 160..14263, 1 procs [399.7s]
+[326 build]   dX.re: 30 chunks prec 160..14263, 1 procs [415.2s]
+[326 build]   dX.im: 30 chunks prec 160..14263, 1 procs [314.1s]
+[326 build] done: max|X| 10.6415  max rad 8.857e-16  max|dX| 1.857 max drad 1.108e-16  [1837.9s]
+[326 build] wrote /tmp/claude-0/knz326cache/dtnKarb_v1_M24_R300.0_Re65.0_k1_Om0x1.eaaf6b913e437p-2.npz

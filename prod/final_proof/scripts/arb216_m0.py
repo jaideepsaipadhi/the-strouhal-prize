@@ -44,7 +44,7 @@ def ys(k):
     F2 = lambda t, lm: lm*chi(t)[0] - nu*chi(t)[3]
     M22 = integ(lambda t: F2(t, lam)*F2(t, lam.conjugate())*t, r1, r2).real
     iF2 = -lam - nu*(chi(acb(r2))[2] - chi(acb(r1))[2])
-    Mt = M22 - abs(iF2)**2/R.log()
+    Mt = M22 - (0 if os.environ.get('EDGE', 'D') == 'N' else abs(iF2)**2/R.log())   # doc 344: EDGE=N drops the mean (free outer edge)
     K1a = K(1, kap)
     def lommel(s):  # s (f'g - f g') / (kap^2 - kc^2), f = K1(kap s), g = K1(kc s)
         f, g = K(1, kap*s), K(1, kc*s)

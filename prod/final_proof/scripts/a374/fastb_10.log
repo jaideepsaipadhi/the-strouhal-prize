@@ -1,0 +1,4 @@
+n=20 m0=8 FM=0 Nb=38 unknowns(real)=1520  one F eval 0.128s  |F0| 1.519e+01
+check batched F vs F: 8.65e-18
+ GN it 0: |F| 3.571e-03 lam 1.0 (229.5s)
+ GN it 1: |F| 3.491e-03 lam 1.0 (655.9s)

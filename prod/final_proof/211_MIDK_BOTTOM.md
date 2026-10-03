@@ -1,5 +1,7 @@
 # 211 — Items 9/11, band bottom K ∈ [120, 156]: localised remainder (Lemma 211), 0F constants, G3 ‖u‖ ≤ T/K
 
+**v68 (316): m = 0 constants here are 0F (Dirichlet edge, OUT=D). Under the production DTN/free edge (OUT=N) they rise by ≤ 2.9 % (mid211 FD, k 120…1e5, core and ext). Band D gate rerun with all m = 0 inputs ×1.03: x·y(120) = 1.4049 ≤ 2.0 (margin ×1.22). Arb recompute with an N-edge kernel is still owed; see 316.**
+
 Inputs: 210 (Lemma 210 + Referee: g_f = 8.2634, U∞ = 1.3895 certified, 0F is the right gauge, band [120, ~156] OPEN), 209 (Step 1_w,
 ‖u‖ ≤ T/K; usup209; gs_sup 164 label), 203 (Step 1, Lemma P), 214 (0F in 105). ν = 2/65, Ω_lo = 0.4355, core D = (1, 100), S₁ = [37, 50],
 data ψ_f ∈ H¹₀(1, 34.7); exterior (walled variant as in 210) R_e = 1000, S₂ = [20, 24]. Orbit constants: pol_k16 (production s2_k16: POD).

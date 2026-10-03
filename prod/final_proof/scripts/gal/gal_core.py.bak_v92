@@ -1,0 +1,695 @@
+"""gal_core.py -- Galerkin residual of the time-periodic 2D NS problem past the unit
+cylinder, in the Stokes pairing of 72_PAIRING.md.
+
+Unknown  psi(tau,theta,r) = sum c[k,m,j] e^{ik tau} e^{im theta} phi_j(r),  tau = Omega t,
+total stream function psi_tot = psi_base + psi (psi_base from gal_bc hook; stand-in:
+potential flow U(r - 1/r) sin(theta)).  Velocity u = (psi_y, -psi_x):
+    u_r = (1/r) psi_theta,  u_theta = -psi_r,  zeta = curl u = -Delta psi  (contract: omega = -Delta psi).
+
+Residual rows (72 sec.1.1, b(x,y) = <Lx, A y>, A = -P Delta, Stokes operator):
+    R[k,m,j] = < F(psi), A y_{k,m,j} >,   y_{k,m,j} = velocity of e^{ik tau}e^{im theta}phi_j(r)
+    F = Omega d_tau u + zeta_tot z^ x u_tot + nu curl(zeta z^) - f            (velocity form)
+          [(u.grad)u = grad|u|^2/2 + zeta z^ x u; -Delta u = curl(zeta z^) for div-free u;
+           every gradient (pressure, |u|^2/2) is annihilated exactly because A y in H.]
+    <F, G> = 2 pi * sum over (k,m) coefficient,  int_1^R (F_r conj G_r + F_th conj G_th) r dr
+             (i.e. (1/2pi) int dtau int int ... r dr dtheta per Fourier coefficient).
+    A y  = -Delta u_y + grad pi_y,  pi_y harmonic, pi_m = a (r/R)^|m| + b r^-|m| with
+           d_r pi = (Delta u_y)_r = -(im/r) zeta_y at r = 1 and r = R  (72 P0), pi_0 = 0.
+    Components per mode m:  (A y)_r = (im/r) zeta_j + pi',  (A y)_th = -zeta_j' + (im/r) pi.
+No integration by parts is performed: all terms are volume integrals needing psi in
+H^3 elementwise (C^2 basis, gal_basis) -- hence NO boundary terms at r=1 or r=R arise
+from the pairing itself; the viscous term equals nu<Ax, Ay> exactly (<grad pi_x, Ay> = 0).
+The r = R trace rows (dofs basis.trace_idx) are replaced by gal_bc.boundary_rows if
+available (R-100: traces belong to the lift L); stand-in below.
+
+Quadrature: Gauss-Legendre per element with npts (default 2p+6), exact for the
+polynomial part (degree <= 4p); 1/r factors are over-integrated (spectral).
+Products in (tau, theta): gal_fourier.product (exact, alias-free, truncated to K, M).
+Radial points processed in chunks (memory ~ (2K+1)(2M+1)(chunk)(n) complex for tests).
+"""
+import numpy as np
+import gal_fourier as gf
+from gal_basis import RadialBasis, uniform_geometric
+
+import os
+RE = float(os.environ.get("GAL_RE", "65"))   # integration: Re selectable (GAL_RE env) for continuation
+NU = 2.0 / RE
+TWO_PI = 2 * np.pi
+LIFT_DELTA = 1.0 / 128.0                      # BASIS_SPEC sec.1: thin lift element [100 - 1/128, 100], p = 5
+LIFT = os.environ.get("GAL_LIFT", "0") != "0"   # OFF by default: with delta = 1/128 the Jacobian has cond ~1e20 (77 sec.2.6)
+
+try:  # boundary / base-flow hooks (other agent)
+    import gal_bc as _bc
+except Exception:  # pragma: no cover
+    _bc = None
+
+
+# ---------------------------------------------------------------- STAND-INS (gal_bc)
+def _standin_base_modes(r, U=1.0):
+    """STAND-IN for gal_bc: psi_base = U (r - 1/r) sin(theta), k = 0.
+    Returns {m: array (4, nr) of d^0..3/dr^0..3 of the complex coefficient of e^{im theta}}."""
+    g = np.array([r - 1 / r, 1 + r ** -2, -2 * r ** -3, 6 * r ** -4]) * U
+    return {1: g / 2j, -1: -g / 2j}
+
+
+def base_modes(r):
+    if _bc is not None and hasattr(_bc, "base_modes"):
+        return _bc.base_modes(r)
+    return _standin_base_modes(r)
+
+
+def _standin_boundary_rows(core, c, R):
+    """STAND-IN (clearly not physics): trace rows := trace dof values (psi, psi', psi''
+    at R pinned to 0), except m = 0 psi(R) (flux dof, 72 P3) keeps its Galerkin row."""
+    K, M = core.K, core.M
+    ti = core.basis.trace_idx
+    for q, j in enumerate(ti):
+        if q == 0:
+            keep = R[:, M, j].copy()
+            R[:, :, j] = c[:, :, j]
+            R[:, M, j] = keep
+        else:
+            R[:, :, j] = c[:, :, j]
+    return R
+
+
+# ---------------------------------------------------------------- core
+class Core:
+    """Galerkin core.  v90 enrichment (ENRICH_SPEC sec.2/3, P4): when basis.n_enr > 0 the radial functions are
+    k-dependent (slot j >= n_poly is W_{k,e,n}); every radial evaluation goes through basis.eval_all(r, d)
+    (k = 0..K, k = 0 enr cols zero) with harmonic -k = conj(harmonic k).  Rows (k,m,i) are tested with
+    conj(A y_{k,m,i}).  k = 0 enrichment slots are inactive: R[K,:,enr] := c[K,:,enr].  With n_enr == 0 the
+    code path (and every floating-point operation) is the pre-v90 one."""
+
+    def __init__(self, basis, K, M, nu=NU, npts=None, chunk=None, base=True, use_bc_rows=True):
+        self.basis, self.K, self.M, self.nu = basis, K, M, nu
+        self.n = basis.n
+        self.R = basis.nodes[-1]
+        self.npts = npts or (2 * basis.deg + 6)
+        self.rq, self.wq = basis.quad(self.npts)
+        self.chunk = chunk or max(8, self.npts)
+        self.base = base
+        self.use_bc_rows = use_bc_rows
+        self.mv = gf.mvec(M).astype(float)
+        self.n_enr = int(getattr(basis, "n_enr", 0) or 0)
+        self.enriched = self.n_enr > 0
+        if self.enriched:
+            sl = basis.enr_slice
+            self.enr_slice = sl if isinstance(sl, slice) else slice(int(sl[0]), int(sl[-1]) + 1)
+            self.n_poly = int(basis.n_poly)
+            assert self.enr_slice == slice(self.n_poly, self.n_poly + self.n_enr) and self.n == self.n_poly + self.n_enr
+        else:
+            self.enr_slice, self.n_poly = slice(self.n, self.n), self.n
+        self._pi_coef()
+
+    @property
+    def enr_mask(self):
+        """(K+1, n) bool: True on the enrichment slots j in enr_slice, row k = harmonic |k| (all rows equal; the
+        k = 0 row marks the INACTIVE slots, whose residual rows are the identity c[K, :, enr])."""
+        mk = np.zeros((self.K + 1, self.n), bool)
+        mk[:, self.enr_slice] = True
+        return mk
+
+    def eval_all(self, r, d):
+        """(2K+1, nr, n) complex: radial functions of harmonic k = -K..K (index K+k), d-th derivative."""
+        E = np.asarray(self.basis.eval_all(r, d))          # (K+1, nr, n), k = 0..K
+        assert E.shape == (self.K + 1, len(r), self.n), E.shape
+        return np.concatenate([E[:0:-1].conj(), E], axis=0)
+
+    # pressure harmonic of each test function (72 P0), per (m, j)
+    def _pi_coef(self):
+        b, R, m = self.basis, self.R, self.mv
+        if self.enriched:   # enrichment slots: phi, phi', phi'' = 0 at r = 1, R (all k) -> pa = pb = 0 (assert only)
+            rb = np.array([1.0, R])
+            for kk in range(1, self.K + 1):
+                for d in range(3):
+                    v = b.eval(rb, d, kk)[:, self.enr_slice]
+                    assert np.all(np.abs(v) <= 1e-12), "enrichment slot nonzero at r=1/R"
+            E = tuple(np.asarray(b.eval(rb, d, 0)) for d in range(3))   # k=0: enr cols are 0 -> pa = pb = 0 there
+        else:
+            E = b.eval(np.array([1.0, R]), 0), b.eval(np.array([1.0, R]), 1), b.eval(np.array([1.0, R]), 2)
+        rr = np.array([1.0, R])[:, None]
+        # zeta_j at r=1,R for each m: -(phi'' + phi'/r - m^2 phi/r^2)
+        z = -(E[2][None] + E[1][None] / rr[None] - (m ** 2)[:, None, None] * E[0][None] / rr[None] ** 2)
+        g1 = -1j * m[:, None] * z[:, 0, :]                  # d_r pi at r=1
+        gR = -1j * m[:, None] * z[:, 1, :] / R              # d_r pi at r=R
+        mu = np.abs(m)[:, None]
+        with np.errstate(divide="ignore", invalid="ignore", over="ignore", under="ignore"):
+            eps = R ** (-mu)                                # R^-|m|
+            det = mu ** 2 / R * (1 - eps ** 2)
+            # [[mu eps, -mu],[mu/R, -mu eps/R]] (a,b) = (g1, gR)
+            a = (g1 * (-mu * eps / R) + mu * gR) / det
+            bb = (mu * eps * gR - mu / R * g1) / det
+        a[mu[:, 0] == 0] = 0
+        bb[mu[:, 0] == 0] = 0
+        if self.enriched:
+            a[:, self.enr_slice] = 0
+            bb[:, self.enr_slice] = 0
+        self.pa, self.pb = a, bb                            # (2M+1, n)
+
+    def _test_from(self, P, r):
+        """(A y)_r, (A y)_th from radial derivative arrays P = (P0..P3), each (nr, n)."""
+        m = self.mv[:, None, None]
+        P0, P1, P2, P3 = (p[None] for p in P)
+        ri = (1 / r)[None, :, None]
+        z = -(P2 + P1 * ri - m ** 2 * P0 * ri ** 2)
+        z1 = -(P3 + P2 * ri - P1 * ri ** 2 - m ** 2 * P1 * ri ** 2 + 2 * m ** 2 * P0 * ri ** 3)
+        mu = np.abs(m)
+        with np.errstate(under="ignore"):
+            q1 = (r[None, :, None] / self.R) ** mu
+            q2 = r[None, :, None] ** (-mu)
+        pa, pb = self.pa[:, None, :], self.pb[:, None, :]
+        pi = pa * q1 + pb * q2
+        dpi = mu * (pa * q1 - pb * q2) * ri
+        Ar = 1j * m * z * ri + dpi
+        At = -z1 + 1j * m * ri * pi
+        return Ar, At
+
+    def test_fields(self, r, k=None):
+        """(A y)_r, (A y)_th for all (m, j) of harmonic k at radii r: arrays (2M+1, nr, n).
+        k is ignored without enrichment; with enrichment k=None means k=0 (enr cols zero)."""
+        b = self.basis
+        if not self.enriched:
+            return self._test_from([b.eval(r, d) for d in range(4)], r)
+        kk = 0 if k is None else int(k)
+        return self._test_from([np.asarray(b.eval(r, d, kk)) for d in range(4)], r)
+
+    def fields(self, c, r, E=None):
+        """Spectral coefficient fields at radii r: u_r, u_th, zeta, zeta' (perturbation only).
+        Enriched: psi_d[k,m,q] = sum_j c[k,m,j] phi^{(d)}_{k,j}(r_q) (per-k evaluation; E = [eval_all...] reusable)."""
+        b = self.basis
+        if not self.enriched:
+            ps = [np.tensordot(c, b.eval(r, d), axes=([2], [1])) for d in range(4)]
+        else:
+            E = E if E is not None else [self.eval_all(r, d) for d in range(4)]
+            ps = [np.einsum("kmj,kqj->kmq", c, E[d], optimize=True) for d in range(4)]
+        return self._derive(ps, r)
+
+    def _derive(self, ps, r):
+        p0, p1, p2, p3 = ps
+        m = self.mv[None, :, None]
+        ri = (1 / r)[None, None, :]
+        ur = 1j * m * p0 * ri
+        ut = -p1
+        z = -(p2 + p1 * ri - m ** 2 * p0 * ri ** 2)
+        z1 = -(p3 + p2 * ri - p1 * ri ** 2 - m ** 2 * p1 * ri ** 2 + 2 * m ** 2 * p0 * ri ** 3)
+        return ur, ut, z, z1
+
+    def base_fields(self, r):
+        K, M = self.K, self.M
+        ps = [np.zeros((2 * K + 1, 2 * M + 1, len(r)), complex) for _ in range(4)]
+        if self.base:
+            for mm, g in base_modes(r).items():
+                if abs(mm) <= M:
+                    for d in range(4):
+                        ps[d][K, M + mm] += g[d]
+        return self._derive(ps, r)
+
+    def forcing_coeffs(self, f, r, grid=None):
+        """f(tau, theta, r) -> (f_r, f_th) physical (broadcast arrays); returns coeffs (2K+1,2M+1,nr)."""
+        Nt, Nth = grid or (4 * self.K + 4, 4 * self.M + 4)
+        tau = TWO_PI * np.arange(Nt) / Nt
+        th = TWO_PI * np.arange(Nth) / Nth
+        T, TH, RR = np.meshgrid(tau, th, r, indexing="ij")
+        fr, ft = f(T, TH, RR)
+        return gf.from_grid(np.asarray(fr, float), self.K, self.M), gf.from_grid(np.asarray(ft, float), self.K, self.M)
+
+    def momentum(self, c, Omega, r, f=None, fgrid=None, parts=False, E=None):
+        """Velocity-form coefficients F_r, F_th at radii r (gradients dropped).  Enriched: per-k fields (E optional
+        precomputed [eval_all(r, d) for d < 4])."""
+        K = self.K
+        ur, ut, z, z1 = self.fields(c, r, E) if self.enriched else self.fields(c, r)
+        kk = 1j * Omega * gf.kvec(K)[:, None, None]
+        m = self.mv[None, :, None]
+        ri = (1 / r)[None, None, :]
+        br, bt, bz, bz1 = self.base_fields(r)
+        Ur, Ut = ur + br, ut + bt
+        Z, Z1 = z + bz, z1 + bz1            # INTEGRATION FIX: TOTAL vorticity (psi_base = (r-2+1/r) sin th
+        Nr = -gf.product(Z, Ut, K, self.M)  # has zeta_base = -2 sin th / r^2 != 0, and it is not viscous-
+        Nt = gf.product(Z, Ur, K, self.M)   # stationary: nu curl(zeta_base z^) != 0 -> both terms kept)
+        Fr = kk * ur + self.nu * 1j * m * Z * ri + Nr
+        Ft = kk * ut - self.nu * Z1 + Nt
+        if f is not None:
+            fr, ft = self.forcing_coeffs(f, r, fgrid)
+            Fr = Fr - fr
+            Ft = Ft - ft
+        return Fr, Ft
+
+    def _accum(self, R, Fr, Ft, r, w, E=None):
+        """R += <F, A y> on one quadrature chunk (per-k test functions when enriched)."""
+        W = (TWO_PI * w * r)[None, None, :]
+        if not self.enriched:
+            Ar, At = self.test_fields(r)
+            R += np.einsum("kmq,mqj->kmj", Fr * W, Ar.conj(), optimize=True)
+            R += np.einsum("kmq,mqj->kmj", Ft * W, At.conj(), optimize=True)
+            return R
+        E = E if E is not None else [self.eval_all(r, d) for d in range(4)]
+        for i in range(2 * self.K + 1):
+            Ar, At = self._test_from([E[d][i] for d in range(4)], r)
+            R[i] += np.einsum("mq,mqj->mj", Fr[i] * W[0], Ar.conj(), optimize=True)
+            R[i] += np.einsum("mq,mqj->mj", Ft[i] * W[0], At.conj(), optimize=True)
+        return R
+
+    def residual(self, c, Omega, f=None, fgrid=None, bc_rows=None):
+        """Galerkin residual array (2K+1, 2M+1, n).  Enriched: k = 0 enrichment rows := c[K, :, enr] (identity)."""
+        K, M, n = self.K, self.M, self.n
+        R = np.zeros((2 * K + 1, 2 * M + 1, n), complex)
+        rq, wq = self.rq, self.wq
+        for s in range(0, len(rq), self.chunk):
+            r, w = rq[s:s + self.chunk], wq[s:s + self.chunk]
+            E = [self.eval_all(r, d) for d in range(4)] if self.enriched else None
+            Fr, Ft = self.momentum(c, Omega, r, f, fgrid, E=E)
+            R = self._accum(R, Fr, Ft, r, w, E)
+        use = self.use_bc_rows if bc_rows is None else bc_rows
+        if use:
+            hook = getattr(_bc, "boundary_rows", None) if _bc is not None else None
+            self.Omega_current = Omega      # INTEGRATION FIX: far-field rows use the unknown Omega
+            if hook is not None:
+                R = hook(self, c, R, Omega=Omega)
+            else:
+                R = _standin_boundary_rows(self, c, R)
+        if self.enriched:
+            R[K, :, self.enr_slice] = c[K, :, self.enr_slice]
+        return R
+
+    def pairing(self, Fr_fun, Ft_fun):
+        """<G, A y> for a given velocity field in coefficient form: Fr_fun(r), Ft_fun(r) -> (2K+1,2M+1,nr).
+        (Enriched: k = 0 enrichment rows are 0 -- inactive test functions.)"""
+        K, M, n = self.K, self.M, self.n
+        R = np.zeros((2 * K + 1, 2 * M + 1, n), complex)
+        for s in range(0, len(self.rq), self.chunk):
+            r, w = self.rq[s:s + self.chunk], self.wq[s:s + self.chunk]
+            R = self._accum(R, Fr_fun(r), Ft_fun(r), r, w)
+        return R
+
+
+# ---------------------------------------------------------------- border rows
+def phase_row(c, ref, K):
+    """Im <ref, c> on the k = 1 harmonic (70 sec.1).  Recommended ref: Riesz dual of
+    t = d_tau c_ref, i.e. phase_ref(c_ref) (l2 stand-in for the X-norm dual)."""
+    return float(np.imag(np.vdot(ref[K + 1], c[K + 1])))
+
+
+def phase_ref(c_ref, K):
+    t = gf.d_tau(c_ref)
+    return t / max(np.vdot(t, t).real, 1e-300)
+
+
+def drag(x, size):  # hook for gal_newton; drag needs the pressure -> gal_bc
+    if _bc is not None and hasattr(_bc, "drag"):
+        return _bc.drag(x, size)
+    return float("nan")
+
+
+# ---------------------------------------------------------------- gal_newton wrapper
+_CACHE = {}
+PHASE_REF = {}   # size string -> ref array; set via set_phase_ref
+
+
+# ---------------------------------------------------------------- SIZE SPEC (canonical, shared by all modules)
+LAYOUTS = ("doc80", "doc80_small")
+
+
+def _env_lift():
+    return os.environ.get("GAL_LIFT", "0") != "0"
+
+
+def _env_grade():
+    """GAL_GRADE='r_switch,h' (v86): graded layout = E geometric elements on [1, r_switch], then
+    ceil((Rend - r_switch)/h) equal elements (width <= h) out to Rend = RDOM [- delta, then the lift element]."""
+    g = os.environ.get("GAL_GRADE", "").strip()
+    if not g:
+        return None
+    a, b = g.replace(":", ",").split(",")
+    return (float(a), float(b))
+
+
+def _grade_tok(g):
+    return "G%g:%g" % g
+
+
+def _fk(k):
+    """canonical repr of a (complex) kappa: real -> repr(float); complex -> 're+imj' with repr floats."""
+    k = complex(k)
+    if k.imag == 0:
+        return "%r" % k.real
+    return "%r%s%rj" % (k.real, "+" if k.imag >= 0 else "-", abs(k.imag))
+
+
+def _env_enrich():
+    """GAL_ENRICH='r_e,kappa1[,k:kappa_k ...][,w=minw]' (v90, ENRICH_SPEC.md); unset/'0' = off.  Returns the canonical
+    size token 'Xr_e:k1[:k@kappa...][:wminw]' or None."""
+    g = os.environ.get("GAL_ENRICH", "").strip()
+    if not g or g == "0":
+        return None
+    return _enrich_tok(g.split(","))
+
+
+def _enrich_tok(parts):
+    """Canonical 'X' token from parts [r_e, kappa1, 'k:kappa_k' | 'k@kappa_k' ..., 'w=minw' | 'wminw'].
+    Entries k:kappa equal to the default k*kappa1 are dropped (one token per enrichment); k sorted ascending."""
+    parts = [t.strip().replace(" ", "") for t in parts if t.strip()]
+    isw = lambda t: t[:1] in "wW"                                          # noqa: E731
+    isb = lambda t: t[:1] in "bB"                                          # noqa: E731  v91 bubble cap b=N|all
+    w = [t for t in parts if isw(t)]
+    bb = [t for t in parts if isb(t)]
+    rest = [t for t in parts[1:] if not isw(t) and not isb(t)]
+    if len(parts) < 2 or not rest or ":" in rest[0] or "@" in rest[0]:
+        raise ValueError("GAL_ENRICH needs r_e,kappa1[,k:kappa_k][,w=minw]: %r" % (parts,))
+    r_e = float(parts[0]); k1 = complex(rest[0])
+    minw = float(w[-1][1:].lstrip("=")) if w else 1.0
+    if not (r_e > 0 and k1.real != 0 and minw > 0):   # v91 (c): Re kappa < 0 is the street sign (e^{ik tau})
+        raise ValueError("GAL_ENRICH: need r_e > 0, Re kappa1 != 0, minw > 0: %r" % (parts,))
+    kk = {}
+    for t in rest[1:]:
+        k, _, v = t.replace("@", ":").partition(":")
+        if not v or int(k) < 2:
+            raise ValueError("GAL_ENRICH entry %r: want k:kappa_k with k >= 2" % t)
+        kk[int(k)] = complex(v)
+    s = "X%r:%s" % (r_e, _fk(k1))
+    for k in sorted(kk):
+        if kk[k] != k * k1:
+            s += ":%d@%s" % (k, _fk(kk[k]))
+    s += "" if minw == 1.0 else ":w%r" % minw
+    if bb:
+        v = bb[-1][1:].lstrip("=").lower()
+        nb = None if v == "all" else int(v)
+        if nb is not None and nb < 0:
+            raise ValueError("GAL_ENRICH b=%r: need N >= 0 or all" % v)
+        from gal_basis import ENRICH_NB_DEFAULT
+        if nb != ENRICH_NB_DEFAULT:
+            s += ":ball" if nb is None else ":b%d" % nb
+    return s
+
+
+def enrich_nb(tok):
+    """v91: bubble cap of an 'X' token (':bN' / ':ball'; omitted = gal_basis.ENRICH_NB_DEFAULT)."""
+    from gal_basis import ENRICH_NB_DEFAULT
+    for x in tok[1:].split(":")[2:]:
+        if x[:1] == "b":
+            return None if x[1:] == "all" else int(x[1:])
+    return ENRICH_NB_DEFAULT
+
+
+def enrich_env(tok):
+    """v91: GAL_ENRICH string that reproduces the canonical 'X' token tok (def350 adopts checkpoint meta with it)."""
+    r_e, kd, minw = enrich_args(tok)
+    out = [repr(r_e), _fk(kd[1])] + ["%d:%s" % (k, _fk(v)) for k, v in sorted(kd.items()) if k >= 2] + ["w=%r" % minw]
+    nb = enrich_nb(tok)
+    out.append("b=%s" % ("all" if nb is None else nb))
+    assert _enrich_tok(out) == tok, (out, tok)
+    return ",".join(out)
+
+
+def _legacy_w_tok(body):
+    """v89 'W' token body (frozen, readable for old caches) -> canonical 'W...' string."""
+    t = body.split(":")
+    ks = [complex(x) for x in t[1:] if x[:1] != "w"]
+    w = [x for x in t[1:] if x[:1] == "w"]
+    minw = float(w[0][1:]) if w else 1.0
+    return "W%r:" % float(t[0]) + ":".join(_fk(k) for k in ks) + ("" if minw == 1.0 else ":w%r" % minw)
+
+
+def enrich_args(tok, K=None):
+    """'X' token -> (r_e, kap_dict, minw) for RadialBasis(enrich=...); kap_dict = {k: kappa_k}, filled for k = 1..K
+    (default kappa_k = k*kappa1) when K is given, else only k = 1 and the explicit entries.
+    Legacy v89 'W' token -> (r_e, [kappa...], minw) (tuple-list form, frozen)."""
+    if tok[:1] == "W":
+        t = tok[1:].split(":")
+        w = [x for x in t[1:] if x[:1] == "w"]
+        return float(t[0]), [complex(x) for x in t[1:] if x[:1] != "w"], float(w[0][1:]) if w else 1.0
+    if tok[:1] != "X":
+        raise ValueError("enrichment token %r" % tok)
+    t = tok[1:].split(":")
+    r_e, k1, minw, kap = float(t[0]), complex(t[1]), 1.0, {}
+    for x in t[2:]:
+        if x[:1] == "w":
+            minw = float(x[1:])
+        elif x[:1] == "b":                       # v91 bubble cap: see enrich_nb
+            continue
+        else:
+            k, v = x.split("@"); kap[int(k)] = complex(v)
+    out = {1: k1}
+    for k in (range(2, int(K) + 1) if K is not None else sorted(kap)):
+        out[k] = kap.get(k, k * k1)
+    return r_e, out, minw
+
+
+def parse_size(size, _env_default=True):
+    """Canonical size spec -> dict(layout, elems, p, M, K, lift, nf).  Accepted forms:
+      'E,p,M,K'            uniform_geometric(E), degree p; lift = GAL_LIFT env (legacy, unchanged)
+      'E,p,M,K,L0' / ',L1' uniform, explicit lift flag
+      '...,Gr:h'           (v86) graded: E geometric elements on [1,r], then elements of width ~h to RDOM[-delta]
+                           (total count = E + ceil((RDOM[-delta]-r)/h)); a string spec without a G token takes
+                           GAL_GRADE env (unset = plain geometric); meta dicts never take the env default
+      'doc80,M,K[,L0|L1]'  RadialBasis.from_layout('doc80') (production nodes, p 5..64); bare = L1 (the layout
+      'doc80_small,M,K[,Lx]'  definition incl. the lift element, as gal_pc 'doc80,M,K'); same nodes, p 5..8
+      a 5th plain integer (gal_newton nf) is accepted and ignored; dicts from parse_size / gal_newton.parse_size
+      (keys elems,p,M,K[,layout,lift]) and JSON strings of them are accepted.
+    For the doc80 layouts elems = -1 (flag) and p = max degree."""
+    if isinstance(size, str) and size.strip().startswith("{"):
+        import json
+        size = json.loads(size)
+    if isinstance(size, dict):
+        if "spec" in size:
+            return parse_size(size["spec"], _env_default=False)
+        lay = size.get("layout", "uniform")
+        if lay in LAYOUTS:
+            return parse_size("%s,%d,%d,L%d" % (lay, size["M"], size["K"], int(bool(size.get("lift", True)))))
+        L = size.get("lift")
+        L = _env_lift() if L is None else bool(L)
+        g = size.get("grade")
+        out = dict(layout="uniform", elems=int(size["elems"]), p=int(size["p"]), M=int(size["M"]),
+                   K=int(size["K"]), lift=L, nf=int(size.get("nf", 3)), grade=tuple(g) if g else None)
+        if size.get("enrich"):
+            e = str(size["enrich"])
+            out["enrich"] = _legacy_w_tok(e[1:]) if e[:1] == "W" else _enrich_tok(
+                e[1:].split(":")[:2] + ["w=" + x[1:] if x[:1] == "w" else x for x in e[1:].split(":")[2:]])
+        return out
+    tok = [t for t in str(size).replace(" ", "").split(",") if t]
+    lift = None
+    grade = _env_grade() if _env_default else None
+    enr = _env_enrich() if _env_default else None              # v89
+    et = [t for t in tok if t[:1] in "XxWw"]
+    if et:
+        e = et[0]; body = e[1:]
+        if body in ("0", ""):
+            enr = None
+        elif e[:1] in "Ww":                                    # legacy v89 token (frozen)
+            enr = _legacy_w_tok(body)
+        else:
+            b = body.split(":")
+            enr = _enrich_tok(b[:2] + ["w=" + x[1:] if x[:1] == "w" else x for x in b[2:]])
+        tok = [t for t in tok if t[:1] not in "XxWw"]
+    gt = [t for t in tok if t[:1] in "Gg"]
+    if gt:
+        grade = None if gt[0][1:] in ("0", "") else tuple(float(t) for t in gt[0][1:].split(":")); tok = [t for t in tok if t[:1] not in "Gg"]
+    if tok and tok[-1][:1] in "Ll" and tok[-1][1:] in ("0", "1"):
+        lift = tok.pop()[1:] == "1"
+    try:
+        if tok and tok[0] in LAYOUTS:
+            if len(tok) != 3:
+                raise ValueError
+            if enr:
+                raise ValueError("GAL_ENRICH is not supported for the doc80 layouts")
+            M, K = int(tok[1]), int(tok[2])
+            from gal_basis import DOC80_P_SMALL_MAX, DOC80_P_MAX
+            return dict(layout=tok[0], elems=-1, p=DOC80_P_MAX if tok[0] == "doc80" else DOC80_P_SMALL_MAX,
+                        M=M, K=K, lift=True if lift is None else lift, nf=3, grade=None)
+        if len(tok) not in (4, 5):
+            raise ValueError
+        v = [int(t) for t in tok]
+    except ValueError:
+        raise ValueError("size %r: want 'E,p,M,K[,L0|L1]' or 'doc80[_small],M,K[,L0|L1]' (API.md SIZE SPEC)" % (size,))
+    out = dict(layout="uniform", elems=v[0], p=v[1], M=v[2], K=v[3], lift=_env_lift() if lift is None else lift,
+               nf=v[4] if len(v) > 4 else 3, grade=grade)
+    if enr:
+        out["enrich"] = enr
+    return out
+
+
+def size_str(size):
+    """Canonical string of a size spec (cache / PHASE_REF key; written to output meta).
+    uniform with lift == GAL_LIFT env -> 'E,p,M,K' (legacy form, unchanged); uniform otherwise -> 'E,p,M,K,Lx';
+    doc80 layouts -> always 'doc80[_small],M,K,Lx'."""
+    d = parse_size(size)
+    if d["layout"] in LAYOUTS:
+        return "%s,%d,%d,L%d" % (d["layout"], d["M"], d["K"], d["lift"])
+    s = "%d,%d,%d,%d" % (d["elems"], d["p"], d["M"], d["K"])
+    s = s if d["lift"] == _env_lift() else s + ",L%d" % d["lift"]
+    if d.get("grade"):
+        s = s + "," + _grade_tok(d["grade"])
+    else:
+        s = s + ",G0" if _env_grade() else s     # explicit 'not graded' when the env would otherwise grade it
+    if d.get("enrich"):                          # v89
+        return s + "," + d["enrich"]
+    return s + ",X0" if _env_enrich() else s     # explicit 'not enriched' when the env would enrich it
+
+
+def size_meta(size):
+    """JSON-able dict for output meta['size']: parse_size + 'spec' (canonical string).  Old readers that do
+    meta['size']['elems'] see elems = -1 for doc80 (never a valid uniform mesh), so they cannot mislabel it."""
+    d = parse_size(size)
+    d = {k: (bool(v) if k == "lift" else v) for k, v in d.items()}
+    d["spec"] = size_str(size)
+    return d
+
+
+RDOM = float(os.environ.get("GAL_R", "100"))   # v37 (188/189): outer radius; default 100 = unchanged behaviour
+
+
+def make_elems(E, lift=None, grade=None):
+    """grade=(r_switch, h): E geometric elements on [1, r_switch] + equal elements of width <= h to RDOM[-delta].
+    The gal mesh: E geometric elements on [1, RDOM - delta] (+ the thin lift element, BASIS_SPEC). RDOM = env GAL_R (default 100)."""
+    lift = LIFT if lift is None else lift
+    Rend = RDOM - LIFT_DELTA if lift else RDOM
+    if grade:
+        rs, h = float(grade[0]), float(grade[1])
+        if not 1 < rs < Rend or h <= 0:
+            raise ValueError("GAL_GRADE %r invalid for R=%g" % (grade, RDOM))
+        nu = int(np.ceil((Rend - rs) / h - 1e-9))
+        x = np.linspace(rs, Rend, nu + 1); x[-1] = Rend
+        el = uniform_geometric(E, rs) + list(zip(x[:-1], x[1:]))
+    else:
+        el = uniform_geometric(E, Rend)
+    return el + [(RDOM - LIFT_DELTA, RDOM)] if lift else el
+
+
+def make_basis(E, p=None, lift=None):
+    """RadialBasis of a size.  make_basis(E, p[, lift]) (uniform; lift default GAL_LIFT) or make_basis(size_spec)."""
+    if p is None:
+        d = parse_size(E)
+        if d["layout"] in LAYOUTS:
+            return RadialBasis.from_layout(d["layout"], delta=LIFT_DELTA if d["lift"] else None)
+        E, p, lift, grade, enr = d["elems"], d["p"], d["lift"], d.get("grade"), d.get("enrich")
+    else:
+        d, grade, enr = None, None, None
+    lift = LIFT if lift is None else lift
+    el = make_elems(E, lift, grade)
+    pp = [p] * (len(el) - 1) + [5] if lift else p
+    if enr:
+        if enr[:1] == "X":                       # v91: (r_e, kap_dict, minw, nb)
+            return RadialBasis(el, pp, enrich=enrich_args(enr, K=d["K"]) + (enrich_nb(enr),))
+        return RadialBasis(el, pp, enrich=enrich_args(enr))
+    return RadialBasis(el, pp)
+
+
+def _core_for(size):
+    key = size_str(size) + "|Re=%g|env_lift=%d" % (RE, _env_lift())
+    if key not in _CACHE:
+        d = parse_size(size)
+        _CACHE[key] = Core(make_basis(size), d["K"], d["M"], nu=NU)     # NU read at call time (set_re)
+        _CACHE[key].size_spec = size_str(size)
+        _CACHE[key].enrich_tok = d.get("enrich")                       # None unless enriched (P3)
+    return _CACHE[key]
+
+
+def set_re(Re):
+    """Set the Reynolds number used by _core_for (continuation; gal_newton calls this).  Cores cached for other
+    Re stay keyed by their Re and are not reused."""
+    global RE, NU
+    RE, NU = float(Re), 2.0 / float(Re)
+    tag = "|Re=%g|" % RE
+    for k in [k for k in _CACHE if tag not in k]:     # drop Cores built for any other Re
+        del _CACHE[k]
+    return RE
+
+
+def reset_state():
+    """Clear all module-level mutable state (Core cache and phase references); RE/NU are left as set."""
+    _CACHE.clear()
+    PHASE_REF.clear()
+
+
+def x_len(size):
+    """Expected len(x) = fixS_dim(K, M) * basis.n + 1."""
+    C = _core_for(size)
+    return gf.fixS_dim(C.K, C.M, -1) * C.n + 1
+
+
+def check_meta(meta, size):
+    """Raise ValueError unless a packed-x meta (gal_dns / gal_seed_* / gal_newton) matches size: same canonical
+    spec when meta carries one, and meta['n_radial'] == Core.n when present."""
+    C = _core_for(size)
+    ms = meta.get("size") if isinstance(meta, dict) else None
+    if isinstance(ms, dict) and "spec" in ms and size_str(ms) != size_str(size):
+        raise ValueError("size mismatch: x is %s, requested %s" % (size_str(ms), size_str(size)))
+    if isinstance(ms, dict) and "spec" not in ms and "enrich" in ms \
+            and parse_size(ms).get("enrich") != parse_size(size).get("enrich"):
+        raise ValueError("enrichment mismatch: x has %s, requested %s" % (ms.get("enrich"), parse_size(size).get("enrich")))
+    if isinstance(meta, dict) and "n_radial" in meta and int(meta["n_radial"]) != C.n:
+        raise ValueError("n_radial %d in meta != Core(%s).n = %d" % (meta["n_radial"], size_str(size), C.n))
+
+
+def set_phase_ref(size, c_ref):
+    """INTEGRATION FIX.  Phase row = Im<ref_1, c_1> with ref = i t/|t|^2, t = d_tau c_ref:
+    Im vdot(i t, c) = -Re<t, c>/|t|^2, the standard transversality Re<d_tau c_ref, c - c_ref> = 0
+    (Re<t, c_ref> = 0 identically), so the SEED satisfies the phase row exactly and the Newton
+    iterate is pinned transversally to the time-translation orbit of c_ref."""
+    PHASE_REF[size_str(size)] = 1j * phase_ref(c_ref, _core_for(size).K)
+
+
+def unpack_x(x, size):
+    C = _core_for(size)
+    nx = gf.fixS_dim(C.K, C.M, -1) * C.n + 1
+    if len(x) != nx:
+        raise ValueError("unpack_x: len(x) = %d but size %s needs fixS_dim*n+1 = %d (n = %d)"
+                         % (len(x), size_str(size), nx, C.n))
+    c = gf.unpack(np.asarray(x[:-1]).reshape(-1, C.n), C.K, C.M, parity=-1)
+    return c, float(x[-1])
+
+
+def pack_x(c, Omega):
+    return np.concatenate([gf.pack(c, -1).ravel(), [Omega]])
+
+
+def residual(x, size, f=None):
+    """x = [gf.pack(c, parity=-1).ravel(), Omega] -> [gf.pack(R, -1).ravel(), phase]."""
+    C = _core_for(size)
+    c, Om = unpack_x(x, size)
+    R = C.residual(c, Om, f=f)
+    ref = PHASE_REF.get(size_str(size))
+    ph = phase_row(c, ref, C.K) if ref is not None else 0.0
+    return np.concatenate([gf.pack(R, -1).ravel(), [ph]])
+
+
+def diagnostics(r, size):
+    """Named sub-norms of a residual vector r (from residual(x, size)) or of a state x
+    (detected by length? no: always pass a RESIDUAL).  Keys: 'k=K' (harmonic |k|, +-k combined),
+    'm<=a' m-bands, 'el=i' radial element (dofs whose support starts in element i; trace rows
+    reported as 'trace'), 'phase'."""
+    C = _core_for(size)
+    R = gf.unpack(np.asarray(r[:-1]).reshape(-1, C.n), C.K, C.M, -1)
+    K, M = C.K, C.M
+    out = {}
+    for k in range(K + 1):
+        out[f"k={k}"] = float(np.sqrt(np.sum(abs(R[K + k]) ** 2) + (k > 0) * np.sum(abs(R[K - k]) ** 2)))
+    am = abs(C.mv)
+    edges = sorted(set([min(M, e) for e in (2, 5, 10, 20, 40, M)]))
+    lo = 0
+    for e in edges:
+        sel = (am >= lo) & (am <= e)
+        if sel.any():
+            out[f"m={lo}..{e}"] = float(np.linalg.norm(R[:, sel]))
+        lo = e + 1
+    b = C.basis
+    ti = set(np.atleast_1d(getattr(b, "trace_idx", [])).tolist())
+    owner = getattr(b, "dof_elem", None)
+    if owner is None:   # fallback: element of the dof's leftmost support via eval at element midpoints
+        nodes = np.asarray(b.nodes)
+        mids = 0.5 * (nodes[:-1] + nodes[1:])
+        V = abs(b.eval(mids, 0)) > 0          # (n_elem, n)
+        owner = np.argmax(V, axis=0)
+    npoly = int(getattr(b, "n_poly", C.n))   # v90: enrichment slots (j >= n_poly) excluded from per-element keys
+    owner = np.asarray(owner)[:npoly]
+    for e in range(int(np.max(owner)) + 1):
+        js = [j for j in range(npoly) if owner[j] == e and j not in ti]
+        if js:
+            out[f"el={e}"] = float(np.linalg.norm(R[:, :, js]))
+    if ti:
+        out["trace"] = float(np.linalg.norm(R[:, :, sorted(ti)]))
+    if getattr(b, "n_enr", 0):               # v90: sub-norm on enrichment rows (k=0 rows are the identity rows c)
+        out["enr"] = float(np.linalg.norm(R[:, :, b.enr_slice]))
+    out["total"] = float(np.linalg.norm(R))
+    out["phase"] = float(abs(r[-1]))
+    return out

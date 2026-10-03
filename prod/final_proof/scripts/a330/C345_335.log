@@ -1,0 +1,9 @@
+== x1 345
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 0.7685 + c' k 1.1794 + b k' 1.8176 = 3.7655 ; kappa-fold at e(tau0) 0.0435  =>  Delta a3(tau0) = 0.26092
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.26092 = 0.69604 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.165 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.156657 0.234357 0.264307 0.195889 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  LEVEL2 Gamma_1 1.2425 (frozen 3.3388) a_eff 0.1832 | sup: Gw 2.2812 n0 2.8001 n1 3.9310 LkJ 2.2812 m2 5.6483 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 10.725 (joint-in-t 10.725)
+  LOOP unified 0.8556 (r 0.2951, r0 0.2951; argmax tau-tau0 0.50: lin 0.6974 ent 0.1581; tail(tau>TAUMAX) 0.0000)
+  LEVEL2 Gamma_1 1.2425 (frozen 3.3388) a_eff 0.1832 | sup: Gw 12.0127 n0 14.7447 n1 20.6999 LkJ 12.0127 m2 24.2130 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 52.566 (joint-in-t 52.566)
+  LOOP unified 0.9813 (r 0.2951, r0 0.2951; argmax tau-tau0 0.50: lin 0.6569 ent 0.3243; tail(tau>TAUMAX) 0.0000)
+THRESHOLD (291 form, b 294): Z2_00 5.714 + Z2_def 107.711 -> Z2 [1889.5005 +/- 1.44e-5] ; (1-Z1)^2(1-eta) >= [0.733277 +/- 3.49e-7] K_tr ; Z1_max [0.14368 +/- 3.86e-6]

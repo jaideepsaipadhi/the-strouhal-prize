@@ -1,0 +1,26 @@
+[gal_bc] row-B DtN = symbol (explicit; M=128, threshold 350)
+[313 sym] M=128 R=300: symbol row B (k=0) on exact band-limited exterior data, ||rowB|| / (R ||om_r||) per m':
+   m'=   0  1.366e-04
+   m'=   1  1.366e-04
+   m'=   2  1.366e-04
+   m'=   4  1.366e-04
+   m'=   8  1.365e-04
+   m'=  16  1.364e-04
+   m'=  32  1.358e-04
+   m'=  64  1.346e-04
+   m'= 127  4.364e-02
+   m'= 128  9.876e-02
+   max over |m'|<=M: 9.876e-02   (in the m-space operator norm: ||rows||_2/(R ||X||_2) = 6.524e-02)
+[313 sym] reference (L=8 Nr=96 Mref=1024): max|Xref - Xtab| = 1.474e-12 (rel 1.395e-13)
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=   0: 3.284e-11
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=   1: 2.769e-11
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=   4: 3.949e-11
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  16: 1.446e-10
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  32: 9.039e-10
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  64: 7.247e-08
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  96: 1.564e-05
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'= 124: 1.561e-02
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'= 127: 2.070e-01
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'= 128: 7.005e-01
+   c(m') = ||(I-P_M) X e_m'|| saved (r_trunc <= sum_m' c(m') |om_h,m'|);  c(0) = 5.339e-10, c(M/2) = 1.180e-06, c(M) = 9.366e+00
+   operator: ||(I-P_M) X P_M||_2 / ||P_M X P_M||_2 = 3.032e-01

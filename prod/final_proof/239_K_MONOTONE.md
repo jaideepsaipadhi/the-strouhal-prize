@@ -1,5 +1,9 @@
 # 239: k-uniform bounds for N₀, N_g, N_U (m = 0 0F frozen Stokes): Olver majorants, Abel summation, elementary k-cover
 
+**v68 (316): m = 0 constants here are 0F (Dirichlet edge, OUT=D). Under the production DTN/free edge (OUT=N) they rise by ≤ 2.9 % (mid211 FD, k 120…1e5, core and ext). Band D gate rerun with all m = 0 inputs ×1.03: x·y(120) = 1.4049 ≤ 2.0 (margin ×1.22). Arb recompute with an N-edge kernel is still owed; see 316.**
+
+> **2026-10-01 — v67: production BC is DTN (309); 0F statements superseded.**
+
 Inputs:
 - 226: Lemma 226 (exact m = 0 structure) and arb226 (bound formulas, k = ∞ main values).
 - 225: Lemma K and the y_S cover.

@@ -1,0 +1,13 @@
+[gal_newton] memory cap 7.8 GB (guard at 90%; cgroup unlimited), threads 1, GAL_PC=(gal_pc.make_pc)
+[gal_newton] DtN Omega anchor for the final solve: 0.47900000000000004
+[gal_newton] Krylov workspace 0.02 GB (n=5979, restart 300, defl 60)
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+[gal_bc] row-B DtN at k != 0 = exact arb tables at Omega* = 0.4791847999 (GAL_DTN_KNZ=arb, doc 326)
+[gal_newton] size=12,6,24,2 n=5979 Re 65 -> 65
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+[gal_pc] coupled PC 12,6,24,2: bm=48 trace=full f64 L=5978 LU nnz=3.53e+07 (model 1.31 GB) woodbury=0 build 79s
+[Re=65 it   0] |R|=5.488e-03 k0=7.6e-03 k1=1.8e-03 k2=8.2e-07 ph=1e-17 Om=0.4791847999 St=0.15252926 Cd=1.550202 pc=PackedBandedPC:0 dt=0.0s rss=0.76G mem=2.77G
+[Re=65 it   1] |R|=8.548e-05 k0=9.6e-05 k1=9.6e-05 k2=4.1e-05 ph=1e-13 Om=0.4788349184 St=0.15241789 Cd=1.548464 lam=1 gmres=1 eta=1.0e-01 defl=0 pc=PackedBandedPC:1 dt=0.6s rss=0.76G mem=2.77G
+[Re=65 it   2] |R|=7.489e-09 k0=5.5e-09 k1=1.2e-08 k2=2.7e-09 ph=3e-17 Om=0.4788349874 St=0.15241791 Cd=1.548464 lam=1 gmres=2 eta=2.2e-04 defl=2 pc=PackedBandedPC:2 dt=0.8s rss=0.76G mem=2.77G
+[Re=65 it   3] |R|=1.162e-12 k0=7.0e-13 k1=1.9e-12 k2=7.9e-13 ph=3e-17 Om=0.4788349872 St=0.15241791 Cd=1.548464 lam=1 gmres=2 eta=6.7e-03 defl=2 pc=PackedBandedPC:3 dt=1.1s rss=0.76G mem=2.77G
+[gal_newton] done: converged=True |R|=1.162e-12 Re=65

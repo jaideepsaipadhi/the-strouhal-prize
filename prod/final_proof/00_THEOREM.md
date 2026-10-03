@@ -23,7 +23,7 @@ Let ν = 2/65. There exist Ω* ∈ [Ω̄ ± r_Ω] and a smooth solution (u, p) o
 4. St* = Ω*/π ∈ [(Ω̄ − r_Ω)/π, (Ω̄ + r_Ω)/π].
 5. (Corollary) The time-mean drag coefficient satisfies C_d ∈ [D̄ ± r_D].
 
-Expected values, INDICATIVE, to be replaced by FreeFEM runs A and D and then by the certificate: St ≈ 0.14 and C_d ≈ 1.3–1.5.
+Expected values, INDICATIVE, not part of the theorem (the prize imposes no St range): St ∈ [0.139, 0.146] (R=100 orbit 0.1405; R=200 degree-14 orbit ⟨FINAL⟩; FreeFEM 0.1442; Williamson fits 0.139–0.141), C_d ∈ [1.38, 1.47]. The domain/resolution split of the R=100/200 gap is open (252). Items 4 and 5 are whatever the certificate encloses.
 
 ## Referee note (2026-09-26)
 The Re = 50 → 65 change touches the statement only through ν. None of the structural lemmas (the NK theorem, F exactly quadratic, Lip(DF) ≤ 1, Fix(S) invariance, decay) used Re = 50, and I checked them for ν-dependence.

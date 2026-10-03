@@ -1,0 +1,11 @@
+R0=300.0 KC=2 n_x=310 (H0=3.0, S1=600.0, SMAX=6000.0) unknowns=1240; A_j(R0)={1: 0.49751, 2: 0.00313, 3: 0.00051}
+[25s] nonlocal blocks built
+[25s] assembled 1240x1240
+[34s] Gamma_core=11.17  G_core=803.5  G_diag=219.1  Ghat=||(I-T)^-1||=20.55
+   ||D^-1 N||=1.37 (nonlocal BS alone, exact-minus-local)  ||D^-1 E||=3.306 (street couplings)  ||T||=3.48  Z0=||I-A_N L_N||=1.12e-12
+   BS truncation beyond SMAX (relative to local M, W-weighted): {1: np.float64(0.008517800087759483), 2: np.float64(9.071410942959919e-07)}
+   z12 = ||L_K^-1 E_KT|| direct = 12.35  (product bound Ghat*cout = 30.37); r_direct = 4.397, r_product = 6.45
+   tail @K_c=2: qT=0.887 cin=0.602 cout=1.48 nT=0.478 -> small-gain r = 4.4
+   O17 LS0 = 11.68 (diag-only inverse 3.105); O16 L0S / loop: cN 0.146: 0.193 / 1.501, cN 7.47: 9.875 / 10.74
+   Z2_S (street rows, v=1) = 64.48; B_S = inf; NK closes iff ||Y||_S < 0
+[60s] wrote street305_K2_m2.json

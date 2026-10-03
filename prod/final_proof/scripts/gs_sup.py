@@ -50,10 +50,10 @@ out = outs[0] if outs else os.path.join(d0, 'gs_sup_' + os.path.basename(orb).re
 S = gc.parse_size(size); K, M = S['K'], S['M']
 Bs = gc.make_basis(size)
 x = Z['x']
-nx = gf.fixS_dim(K, M, -1)*Bs.n + 1
+nx = gc.x_len(size)          # Fix B (v93 zone): zone-aware length/unpack; the Z token comes from the meta size
 if len(x) != nx: sys.exit("gs_sup: len(x) %d != %d for size %s" % (len(x), nx, size))
 if 'n_radial' in meta and int(meta['n_radial']) != Bs.n: sys.exit("gs_sup: n_radial mismatch")
-c = gf.unpack(np.asarray(x[:-1]).reshape(-1, Bs.n), K, M, parity=-1); Om = float(x[-1])
+c, Om = gc.unpack_x(np.asarray(x), size); c = np.asarray(c)
 p2 = lambda n: 1 << max(0, math.ceil(math.log2(n)))
 NTH = int(os.environ.get('GS_NTH', max(1024, p2(8*M)))); NTAU = int(os.environ.get('GS_NTAU', max(128, p2(8*K))))
 SUB = float(os.environ.get('GS_SUB', 0.004)); RMIN = float(os.environ.get('GS_RMIN', 1)); PROCS = int(os.environ.get('GS_PROCS', 1))

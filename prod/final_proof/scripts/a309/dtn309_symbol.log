@@ -1,0 +1,15 @@
+[tables] M=128 R=300 k=0 Om=0.472: max|I^_j(arb) - float| <= 4.331e-19 (j<=2M+2);  max rel|G_n(arb) - float| <= 3.065e-16 (n<=M)   [1.8s]
+[visible] rank(tau=1e-06) = 9 of N=257; S_0=8.113e-01, S_r=2.765e-06   [3.1s]
+[symbol] max |symbol(arb) - float| <= 4.546e-12
+[symbol] eps_vis := ||E V_r S_r^-1||_F <= 6.9417e-02   (row-B defect per unit visible trace = R*eps = 2.0825e+01);  ||Delta||_F <= 6.371e-11;  relative to ||om_r||_F (>= 9.979e-02): 6.956e-01   [5.2s]
+  largest visible-direction defects |E w_j| (j = singular index): j=8: 4.491e-02, j=6: 3.820e-02, j=4: 3.004e-02, j=2: 1.967e-02, j=0: 6.889e-03
+[tables] M=128 R=300 k=1 Om=0.472: max|I^_j(arb) - float| <= 4.331e-19 (j<=2M+2);  max rel|G_n(arb) - float| <= 3.149e-16 (n<=M)   [0.2s]
+[visible] rank(tau=1e-06) = 9 of N=257; S_0=8.113e-01, S_r=2.765e-06   [2.5s]
+[symbol] max |symbol(arb) - float| <= 4.879e-12
+[symbol] eps_vis := ||E V_r S_r^-1||_F <= 1.6055e-03   (row-B defect per unit visible trace = R*eps = 4.8164e-01);  ||Delta||_F <= 6.371e-11;  relative to ||om_r||_F (>= 1.419e+00): 1.131e-03   [3.8s]
+  largest visible-direction defects |E w_j| (j = singular index): j=7: 9.172e-04, j=5: 7.584e-04, j=3: 5.560e-04, j=8: 5.385e-04, j=6: 4.834e-04
+[tables] M=128 R=100 k=0 Om=0.472: max|I^_j(arb) - float| <= 8.152e-19 (j<=2M+2);  max rel|G_n(arb) - float| <= 3.678e-16 (n<=M)   [1.9s]
+[visible] rank(tau=1e-06) = 14 of N=257; S_0=9.170e-01, S_r=9.311e-07   [4.0s]
+[symbol] max |symbol(arb) - float| <= 1.527e-12
+[symbol] eps_vis := ||E V_r S_r^-1||_F <= 2.9075e-01   (row-B defect per unit visible trace = R*eps = 2.9075e+01);  ||Delta||_F <= 1.317e-10;  relative to ||om_r||_F (>= 5.989e-01): 4.854e-01   [6.6s]
+  largest visible-direction defects |E w_j| (j = singular index): j=12: 1.653e-01, j=10: 1.476e-01, j=8: 1.271e-01, j=6: 1.037e-01, j=4: 7.706e-02

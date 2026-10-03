@@ -1,0 +1,35 @@
+=== TAILZERO=1
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.80005 = 1.23516 FAIL ; M budget for a3(tau0) < 1: 0.5649 (= 0.706 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.483823 0.538285 0.740000 1.334000 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+=== MSCALE=0.1 THD=0
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.21850 = 0.65362 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.585 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.048382 0.053829 0.074000 0.133400 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 2.1679 n0 2.6609 n1 3.7356 LkJ 2.1679 m2 5.3808 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 10.201 (joint-in-t 10.201)
+  LOOP unified 0.4914 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.3382 ent 0.1533; tail(tau>TAUMAX) 0.0000)
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 8.9465 n0 10.9812 n1 15.4163 LkJ 8.9465 m2 18.1518 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 39.233 (joint-in-t 39.233)
+  LOOP unified 0.6861 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.4566 ent 0.2295; tail(tau>TAUMAX) 0.0000)
+THRESHOLD (291 form, b 294): Z2_00 4.265 + Z2_def 51.980 -> Z2 [1754.2444 +/- 2.23e-6] ; (1-Z1)^2(1-eta) >= [0.680787 +/- 1.66e-7] K_tr ; Z1_max [0.17490 +/- 1.73e-6]
+=== MSCALE=0.1 THD=1
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.21850 = 0.65362 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.585 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.048382 0.053829 0.074000 0.133400 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 2.1679 n0 2.6609 n1 3.7356 LkJ 2.1679 m2 5.3808 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 10.201 (joint-in-t 10.201)
+  LOOP unified 0.6546 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.5013 ent 0.1533; tail(tau>TAUMAX) 0.0000)
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 8.9465 n0 10.9812 n1 15.4163 LkJ 8.9465 m2 18.1518 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 39.233 (joint-in-t 39.233)
+  LOOP unified 0.6861 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.4566 ent 0.2295; tail(tau>TAUMAX) 0.0000)
+THRESHOLD (291 form, b 294): Z2_00 4.265 + Z2_def 51.980 -> Z2 [1754.2444 +/- 2.23e-6] ; (1-Z1)^2(1-eta) >= [0.680787 +/- 1.66e-7] K_tr ; Z1_max [0.17490 +/- 1.73e-6]
+=== MSCALE=0.1 THD=3
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.21850 = 0.65362 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.585 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.048382 0.053829 0.074000 0.133400 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 2.1679 n0 2.6609 n1 3.7356 LkJ 2.1679 m2 5.3808 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 10.201 (joint-in-t 10.201)
+  LOOP unified 0.9808 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.8275 ent 0.1533; tail(tau>TAUMAX) 0.0000)
+  LEVEL2 Gamma_1 1.3872 (frozen 2.9299) a_eff 0.2684 | sup: Gw 8.9465 n0 10.9812 n1 15.4163 LkJ 8.9465 m2 18.1518 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 39.233 (joint-in-t 39.233)
+  LOOP unified 0.6861 (r 0.3363, r0 0.3363; argmax tau-tau0 0.50: lin 0.4566 ent 0.2295; tail(tau>TAUMAX) 0.0000)
+THRESHOLD (291 form, b 294): Z2_00 4.265 + Z2_def 51.980 -> Z2 [1754.2444 +/- 2.23e-6] ; (1-Z1)^2(1-eta) >= [0.680787 +/- 1.66e-7] K_tr ; Z1_max [0.17490 +/- 1.73e-6]
+=== MSCALE=0.2 THD=1
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.43719 = 0.87230 ok ; M budget for a3(tau0) < 1: 0.5649 (= 1.292 x these rows)
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.096765 0.107657 0.148000 0.266800 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  LEVEL2 Gamma_1 1.7831 (frozen 7.9476) a_eff 0.4308 | sup: Gw 3.6934 n0 4.5334 n1 6.3644 LkJ 3.6934 m2 8.3219 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 16.782 (joint-in-t 16.782)
+  LOOP unified 1.2040 (r 0.1240, r0 0.1240; argmax tau-tau0 0.50: lin 0.9403 ent 0.2637; tail(tau>TAUMAX) 0.0000)
+  LEVEL2 Gamma_1 1.7831 (frozen 7.9476) a_eff 0.4308 | sup: Gw 15.2421 n0 18.7086 n1 26.2648 LkJ 15.2421 m2 30.2892 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 66.391 (joint-in-t 66.391)
+  LOOP unified 1.5203 (r 0.1240, r0 0.1240; argmax tau-tau0 0.50: lin 1.0269 ent 0.4934; tail(tau>TAUMAX) 0.0000)
+THRESHOLD (291 form, b 294): Z2_00 7.217 + Z2_def 292.408 -> Z2 [2329.9462 +/- 4.16e-5] ; (1-Z1)^2(1-eta) >= [0.904206 +/- 4.95e-7] K_tr ; Z1_max [0.049103 +/- 2.11e-7]

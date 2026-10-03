@@ -1,0 +1,29 @@
+== joint (A x S) block, assemble346 ==
+budget Z1_max = 0.1327 (v82, thr 0.7522); z_A (A-internal, v82 subtotal) = 0.0655
+measured (joint346 K3 n160 c_N .544): ell_0S 0.1829 ell_S0 0.6677 loop_norm 0.1221 loop_rho 2.84e-03 kappa 0.0813 (bound 0.1276) s_Sigma 1.0446 direct/bound 0.637 eAS 0.0695 eSA 0.0735 gAS 1.2079
+
+Z1_eff = 1-(1-Z1_A^J)/(1+kappa_t)^(p/2) vs budget 0.1327;  kappa = direct (= 0.637 x product bound); S-row target 0.95
+O16 x O17 source                                 Z_Sigma                      t  Z1_A^J kappa_t  Z1eff p1  Z1eff p2
+measured pipeline (ell_0S, ell_S0 at c_N .544)   K3 n240 (unconv.)        0.195  0.0686  0.1124    0.1169     0.1627*
+measured pipeline (ell_0S, ell_S0 at c_N .544)   K3 n320 (converging)     0.121  0.0677  0.0970    0.1099     0.1502*
+measured pipeline (ell_0S, ell_S0 at c_N .544)   K1 n480 (converging)     0.105  0.0675  0.0935    0.1083     0.1473*
+measured pipeline (ell_0S, ell_S0 at c_N .544)   K1 n480 + SPLIT ifc      0.446  0.0716  0.1645    0.1397*    0.2027*
+v82 T1 exact x T2 diag                           K3 n240 (unconv.)        0.206  0.0685  0.1058    0.1142     0.1576*
+v82 T1 exact x T2 diag                           K3 n320 (converging)     0.128  0.0676  0.0914    0.1075     0.1457*
+v82 T1 exact x T2 diag                           K1 n480 (converging)     0.110  0.0675  0.0881    0.1060     0.1429*
+v82 T1 exact x T2 diag                           K1 n480 + SPLIT ifc      0.471  0.0713  0.1549    0.1358*    0.1959*
+v82 T1 exact x T2 Gcore                          K3 n240 (unconv.)        0.589  0.0726  0.3027    0.1874*    0.2880*
+v82 T1 exact x T2 Gcore                          K3 n320 (converging)     0.366  0.0702  0.2613    0.1721*    0.2628*
+v82 T1 exact x T2 Gcore                          K1 n480 (converging)     0.315  0.0696  0.2519    0.1685*    0.2569*
+v82 T1 exact x T2 Gcore                          K1 n480 + SPLIT ifc      1.346  0.0806  0.4430    0.2347*    0.3629*
+v82 T1 exact x T2 x6(305)                        K3 n240 (unconv.)        1.236  0.0795  0.6350    0.2801*    0.4370*
+v82 T1 exact x T2 x6(305)                        K3 n320 (converging)     0.768  0.0745  0.5482    0.2562*    0.4022*
+v82 T1 exact x T2 x6(305)                        K1 n480 (converging)     0.662  0.0733  0.5285    0.2505*    0.3937*
+v82 T1 exact x T2 x6(305)                        K1 n480 + SPLIT ifc      2.823  0.0964  0.9294    0.3495*    0.5316*
+v82 T1 model x T2 diag                           K3 n240 (unconv.)        0.206  0.0669  0.0284    0.0798     0.0926 
+v82 T1 model x T2 diag                           K3 n320 (converging)     0.128  0.0666  0.0245    0.0779     0.0890 
+v82 T1 model x T2 diag                           K1 n480 (converging)     0.110  0.0666  0.0236    0.0774     0.0882 
+v82 T1 model x T2 diag                           K1 n480 + SPLIT ifc      0.471  0.0676  0.0416    0.0864     0.1048 
+(* = FAIL vs budget)
+
+v82 small-gain comparison (folded, exact c_N, diag): z_AS = 0.131 -> Z1 0.196 FAIL

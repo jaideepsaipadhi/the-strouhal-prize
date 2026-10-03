@@ -1,0 +1,35 @@
+[gal_bc] row-B DtN = symbol (auto; M=4, threshold 350)
+PASS [K0=off M0=DTN] float gal_core vs arb defect_dd, all rows  max err/(u T) 17.84
+PASS [K0=off M0=DTN] k=0 row B: defect_dd == gal_bc  max diff 3.07e-19
+PASS [K0=off M0=DTN] dd vs arb all rows rel <= 1e-29  rel 2.1e-31
+PASS [K0=off M0=DTN] |R_dd - R_arb| <= runtime bound (all rows)  worst ratio 1.85e-03
+PASS [K0=off M0=DTN] no X0 table / flush term
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+[gal_bc] row-B DtN = symbol (auto; M=4, threshold 350)
+PASS [K0=arb M0=DTN] float gal_core vs arb defect_dd, all rows  max err/(u T) 17.84
+PASS [K0=arb M0=DTN] k=0 row B: defect_dd == gal_bc  max diff 2.37e-16
+PASS [K0=arb M0=DTN] |R_dd - R_arb| <= runtime bound (all rows)  worst ratio 1.04e-02
+PASS [K0=arb M0=DTN] closure tables carry X0 == gal_bc table
+PASS [K0=arb M0=DTN] eps_flush[X0] = max Xrad > 0  7.93e-16
+PASS [K0=arb M0=DTN] X0 error eps_X0 * P(X0:=1) included in T_flush on k=0 row B  min k0 1.6e-15
+PASS [K0=arb M0=DTN] arb row B at k=0 radius >= Xrad contribution  max arb rad 1.7e-17
+PASS [K0=arb M0=DTN] dd vs arb rel (mid X0 vs X0 balls: within Xrad)  rel 1.8e-17
+[gal_bc] row-B DtN = symbol (auto; M=4, threshold 350)
+PASS [K0=off M0=0F] float gal_core vs arb defect_dd, all rows  max err/(u T) 51.02
+PASS [K0=off M0=0F] k=0 row B: defect_dd == gal_bc  max diff 1.39e-17
+PASS [K0=off M0=0F] dd vs arb all rows rel <= 1e-29  rel 2.1e-31
+PASS [K0=off M0=0F] |R_dd - R_arb| <= runtime bound (all rows)  worst ratio 1.85e-03
+PASS [K0=off M0=0F] no X0 table / flush term
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+[gal_bc] row-B DtN = symbol (auto; M=4, threshold 350)
+PASS [K0=arb M0=0F] float gal_core vs arb defect_dd, all rows  max err/(u T) 51.02
+PASS [K0=arb M0=0F] k=0 row B: defect_dd == gal_bc  max diff 2.37e-16
+PASS [K0=arb M0=0F] |R_dd - R_arb| <= runtime bound (all rows)  worst ratio 5.16e-03
+PASS [K0=arb M0=0F] closure tables carry X0 == gal_bc table
+PASS [K0=arb M0=0F] eps_flush[X0] = max Xrad > 0  7.93e-16
+PASS [K0=arb M0=0F] X0 error eps_X0 * P(X0:=1) included in T_flush on k=0 row B  min k0 1.6e-15
+PASS [K0=arb M0=0F] arb row B at k=0 radius >= Xrad contribution  max arb rad 8.9e-18
+PASS [K0=arb M0=0F] dd vs arb rel (mid X0 vs X0 balls: within Xrad)  rel 9.1e-18
+PASS [M0=DTN] off vs arb differ only in the k=0 row B (n=9, max 8.33e-02)
+PASS [M0=0F] off vs arb differ only in the k=0 row B (n=8, max 8.33e-02)
+ALL PASS

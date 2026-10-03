@@ -1,0 +1,19 @@
+R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6379 Gamma_g 4.1787 | a_g 0.4488 Da 0.2311 d2 0.02775 a(tau0) 0.48378 | levers QT 0 EPSOUT 1 ENTW 1 D2DEC 0
+LEVEL2 Gamma_1 1.2300 (frozen 1.9660) a_eff 0.1749 | sup: Gw 2.0968 n0 2.7352 n1 3.8400 LkJ 2.0968 m2 4.8458 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 10.002 (joint-in-t 9.800)
+LOOP unified 0.1324 (r 0.4000, r0 0.5012; argmax tau-tau0 0.50: lin 0.0898 ent 0.0426; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 1.087 Z2 1733.9 | Y <= 5.545e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286
+
+==== 272 chain | R0 300 D 1.47 QT 0 | e0 0.136488 T 1.67512 C 2.49829 Z 1.00000 CL 1.35149 g 0.970900
+Gamma_win exact-Gronwall: fold 2.2333 (205-convention prefactor 1/(1-e0T) only: 1.7676) | no-fold 1.9405 (205-conv 1.5794) | crude gamma-shift bound 3.996 | 205 ref 1.8364
+[frozen r8c (253 conv.)] a 0.4521 n0 2.767 n1 4.224 LkJ 3.377 m2 8.321 | c_h 0.71309  m3 = 9.362 D + 7.653 D_tau (=17.02) | eps_ell = 4.3124e-03 D_tau + 5.0774e-03 D + 9.4436e-04 D_L + nu/R0 T_x
+    Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+    t  1.0: lam 50.7 eps_ell/Dhat 0.0574 Neumann 0.1283 | quad dropped: lam 6.7 eps 0.0160 Neumann 0.0356
+    t  2.0: lam 59.9 eps_ell/Dhat 0.0706 Neumann 0.1576 | quad dropped: lam 8.4 eps 0.0219 Neumann 0.0490
+    t  8.5: lam 119.2 eps_ell/Dhat 0.1547 Neumann 0.3455 | quad dropped: lam 19.6 eps 0.0607 Neumann 0.1355
+    Neumann < 1 iff t < 31.50 (quad, planning C_q, ||q||_e=1) ; 73.66 (quad dropped)
+[unified fold (270)] a 0.4838 n0 2.735 n1 3.840 LkJ 2.097 m2 4.846 | c_h 0.53275  m3 = 5.197 D + 5.330 D_tau (=10.53) | eps_ell = 3.1820e-03 D_tau + 2.9445e-03 D + 9.4436e-04 D_L + nu/R0 T_x
+    Z2_def 2.517  Z2_00 1.087  (slot Z2_00+Z2_def 3.60; 270 carried 23)
+    t  1.0: lam 32.9 eps_ell/Dhat 0.0374 Neumann 0.0835 | quad dropped: lam 5.2 eps 0.0113 Neumann 0.0251
+    t  2.0: lam 39.7 eps_ell/Dhat 0.0470 Neumann 0.1050 | quad dropped: lam 6.5 eps 0.0157 Neumann 0.0350
+    t  8.5: lam 82.9 eps_ell/Dhat 0.1087 Neumann 0.2428 | quad dropped: lam 14.6 eps 0.0442 Neumann 0.0988
+    Neumann < 1 iff t < 44.90 (quad, planning C_q, ||q||_e=1) ; 100.74 (quad dropped)

@@ -1,0 +1,8 @@
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+REFUSED: test: checkpoint row convention != process env (dtn_knz: ckpt arb vs process off); set the env to match the checkpoint
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+[gal_bc] row-B DtN at k != 0 = exact arb tables at Omega* = 0.4791847999 (GAL_DTN_KNZ=arb, doc 326)
+MATCH accepted arb
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+[gal_bc] row-B DtN at k != 0 = exact arb tables at Omega* = 0.48 (GAL_DTN_KNZ=arb, doc 326)
+REFUSED: test: checkpoint row convention != process env (dtn_knz_omega: ckpt 0.4791847999 vs process 0.48); set the env to match the checkpoint

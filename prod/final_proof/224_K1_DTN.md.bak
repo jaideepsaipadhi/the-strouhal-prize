@@ -1,0 +1,142 @@
+# 224 — Deficit-coupled k = 1 exterior operator at r = R (row-B correction + row-A exterior-vorticity source)
+
+Parameters: ν = 2/65, R = 200, D = 1.3635 (v29; R = 200 pod orbit: C_d 1.4557), Ω = 0.4365432 (v29; R = 200 pod orbit: π·0.14534 = 0.45660).
+Inputs: 213 §1 + Ref. (C_coh 0.0211, C_err 0.0917, C_res 1.89e-3 at c_r = 1, decay 170.7), 207 §1, A_ROUND4 l.2680–2760 (rounds 23–25:
+"odd-k DtN_model must include the deficit coupling; k = 1 moment row STANDS"), gal_bc.py (row A / row B, exact X), gal_core hook.
+Code (new; production files untouched): `scripts/gal/gal_dtn_k1.py` (operator + self-test), `scripts/gal/gal_bc_k1patch.py` (monkeypatch
+of gal_bc.Closure + runner + orbit report). Scratch: `a224/cres.py` (C_res functional, 213 k1res.py with 224 weights). All float, **IND**.
+
+## 0. Finding about the production closure (read first). Status: **CONFIRMED (code read)**
+gal_bc row A is `R ψ_r + |m|ψ = δ_{k0}[2R sinhat + R ssrc D]`: **for k ≠ 0 it has no source**, i.e. it assumes the exterior ψ is harmonic.
+The exterior k = 1 vorticity (which row B's X itself describes: ω = e^{λx}W) is therefore NOT fed back into the interior ψ. So today the whole
+k = 1 exterior back-reaction (213's C_coh = 0.0211 per ‖h‖_H, not only the deficit part) is a Δ_R term, not "inside T_R" as 213 §1 assumed.
+The operator below supplies it (row-A source S), with the deficit coupling.
+
+## 1. Model exterior problem. Status: **DEFINED**
+Harmonic e^{ikΩt}, x > R, wake strip; mean flow = Oseenlet similarity wake (ε(R₀) = D/(2√(πνR₀)) = 0.155052 = ε₀ of 213):
+  ν(ω_xx + ω_yy) − Uω_x − Vω_y − ikΩω − u_k∂ₓΩ̄ − v_k∂_yΩ̄ = 0,
+  U = 1 − εG, V = −ε√(νx)ηG/(2x) (continuity), Ω̄ = εG′(η)/√(νx), G = e^{−η²/4}, η = y/√(νx), ε = D/(2√(πνx)),
+  (u_k, v_k) = (∂_yψ, −∂ₓψ), ψ = G_α ∗_y ω, G_α(y) = e^{−α|y|}/(2α), α = |Im λ_k| = 0.43639 (local-wavenumber Biot–Savart closure).
+vs 213: 213's model = uniform Oseen (C_coh) and "true − model" = the convective deficit (C_err); here the deficit convection, V (entrainment)
+and the mean-vorticity terms u_k·∇Ω̄ (the wake-flapping driver, even class) are IN the model.
+**One-way factorisation** (frozen per x): ω_x = Λ(x)ω with
+  νΛ² − (U − Ω̄_y G_α)Λ + (νD_yy − VD_y − ikΩ − Ω̄_x D_yG_α) = 0,
+Λ = V₂V₁⁻¹ from the companion pencil, choosing the n eigenvalues of smallest real part (the other n ≈ U/ν: upstream branch).
+Spectral gap measured: 32.5 (ε = 0), 27.9 (deficit) — clean. Λ₀ (ε = 0) top eigenvalue −0.005942 − 0.436384i vs exact flux root
+−0.005858 − 0.436386i (difference = the lowest Dirichlet transverse mode νπ²/(2L)²; L = 12√(νR)).
+Marching in similarity variables: ω_x|_η = Λω + (η/2x)D_ηω, exact exponential per step (e^{B dx}, φ₁(B dx) for the source integral),
+steps 0.05·1.08ʲ → 0.02x, to e^{Re λ s} = 1e-9 (s ≈ 3500).
+Discretisation: η ∈ [−12, 12], n = 161, 4th-order FD, Dirichlet; window χ = 1 (|η| ≤ 8), cos-taper to 0 at |η| = 11.
+
+## 2. Representation in the pipeline basis (m-coefficients |m| ≤ M on r = R). Status: **IMPLEMENTED**
+With θ_j = arcsin(y_j/R), y_j = √(νR)η_j:
+| symbol | size | definition |
+|---|---|---|
+| E | n × N | E_jm = χ_j e^{imθ_j} (ring coefficients → strip samples) |
+| F | N × n | F_mj = e^{−imθ_j} χ_j √(νR)h/(2πR cos θ_j) (quadrature, dθ = dy/(R cos θ)) |
+| dB | N × N | F · diag(cos θ_j) · (Λ_def(R) − Λ₀(R)) · E  (ω_r = cos θ ω_x + sin θ ω_y; the ω_y part cancels in the difference) |
+| Q | N × n | Q_mj = (1/2π)∫_{x>R}∫ (R/ρ)^{\|m\|} e^{−imφ} [P(x)e_j](y) dy dx, P = marched propagator; Q_{m=0} = 0 |
+| S | N × N | Q · E |
+Rows (k = ±1; k = −1 = conjugate with m → −m):
+  **row B:** R(ω_r − Xω) − R·dB·ω = 0   (X = production exact/symbol uniform-Oseen DtN; Λ₀ ≈ X on the strip, T0 below, so this swaps
+  uniform for deficit-coupled inside the wake and leaves X elsewhere);
+  **row A:** Rψ_r + |m|ψ − S·ω = 0      (Green expansion: for ρ > r, G_m = (1/4π|m|)(r/ρ)^{|m|}e^{−imφ}, so (r∂_r + |m|) gives 2|m|G_m;
+  m = 0: log mode is r-constant, no source). S contains the uniform part (the missing C_coh functional, §0) and the deficit shift.
+Linear in ω; ω = omega_from_psi(T) so the rows stay linear in the ψ-trace T (dense_blocks patched consistently; test: dense-vs-rows 2e-16).
+Ω-dependence: evaluated at gal_bc.dtn_anchor(Ω) (grid 1e-3 or the frozen anchor): Ω-constant inside a cell; ∂/∂Ω of the correction is NOT
+in rows_from_omega_dOmega (freeze the anchor for the final solve, as for X).
+
+## 3. Self-test (python3 gal_dtn_k1.py --selftest; < 5 min, 1 thread). Status: **PASS (IND)**
+T0 — Λ₀ vs EXACT uniform-Oseen exterior fields e^{λx}K_n(μr)cos nθ, n = 0..3, on x = R: max|Λ₀ω − ω_x|/(|λ₁| max|ω|) = **2.7e-7** (all n).
+T1/T2 — model vs a DIRECT 2-D elliptic solve of the same model PDE (no one-way, no frozen coefficients; central FD, Dirichlet trace,
+ω_xx = 0 outflow), inputs h = G and h = (η²/2 − 1)G + 0.3e^{−η²/8}, R = 200, |y| ≤ 24:
+| quantity | dx = 0.5 (Lx 60) | dx = 0.25 (Lx 60) | trend | dx = 0.5 (Lx 120) |
+|---|---|---|---|---|
+| ω_x(R): \|Λ_def h − direct\| / \|direct\| | 9.4e-3 / 9.9e-3 | **2.4e-3 / 2.6e-3** | ×3.9 (2nd order: direct-FD error) | 9.4e-3 |
+| deficit correction: \|dΛ h − (ω_x^def − ω_x^0)_direct\| / \|·\| | 2.5e-2 | **6.5e-3 / 6.6e-3** | ×3.8 | 2.5e-2 |
+| size of the correction \|dΛh\|/\|ω_x^0\| | 0.117 / 0.152 | 0.116 / 0.150 | — | — |
+| source S_m, m = 1, 2, 5: rel. error | 5.9e-2, 5.0e-2, 3.2e-2 | 1.7e-2, 1.4e-2, 7.4e-3 | ×2–4 | 1.8e-2, 5.5e-3, 1.0e-2 |
+| deficit shift of S (model vs direct), m = 1, 2, 5 | 0.130, 0.131, 0.133 | **0.068, 0.070, 0.079** | ×1.9 | 0.085, 0.071, 0.029 |
+| deficit shift / uniform S | 0.85 (m = 1) | 0.92 | — | 0.28 / 0.22 / 0.13 |
+Reading: the Riccati operator at x = R converges to the direct solve at 2nd order (≤ 1e-3 extrapolated). The source functional agrees to
+≤ 2% and its deficit shift to ≤ 8% at dx = 0.25, still halving with dx — the residual discrepancy is not yet separated into direct-FD vs
+frozen-coefficient/march error (IND, not converged). **The deficit shift of S is O(1) (13–92% of the uniform source)**: this is 213's
+"phase error O(1) over 170", now measured directly on the row-A functional.
+Patch test (python3 gal_bc_k1patch.py --selftest, M = 40): patched rows vs patched dense_blocks 2.5e-16 / 5.3e-16; unpatch restores exactly.
+
+## 4. Error of the new DtN relative to the true exterior (C_res with c_r). Status: **REDUCED (IND); dominant term = mean-profile error, OPEN**
+Same functional as 213 (incoherent per-slice Duhamel, θ = 0, weight min(2, κ_i(x)), κ_i = ∫_{R₀}^x rate_i); check: C_inc 0.1103 (213: 0.1098),
+ε/x at c_r = 1: **1.894e-3 (213: 1.89e-3)** — reproduced. Residual rates of the 224 model:
+| residual (true − 224 model) | rate per unit x | C_· (per ‖h‖_H) | status |
+|---|---|---|---|
+| (a) mean profile: Oseenlet vs true Ū (nonlinear O(ε), virtual origin, k ≠ 0 Reynolds stress), rel. error δ | δ·kΩε(x) | **0.0105 (δ = 0.05), 0.0206 (0.1), 0.0373 (0.2)** ≈ 0.21δ | δ **OPEN** (orbit k = 0 trace at R vs εG: POD) |
+| (b) local-α ψ closure (Re λ/α + envelope 1/(2xα)) | (max\|Ω̄_y\|/α)·(0.0134 + 1/(2xα)) | 1.28e-3 | rate IND (bound on ‖G_α‖ = 1/α², no proof of the closure error) |
+| (c) remaining O(ε/x) (ν∂ₓₓ cross terms, lens between ring and x = R, strip cut \|η\| > 11) | ε/x, c_r = 1 | 1.89e-3 | c_r = 1 NOT derived (as 213) |
+| (d) one-way/frozen/march discretisation | — | ≤ 6.5e-3 × \|dΛ\| (row B); ≤ 8% of the deficit shift (row A) | IND, not converged (§3) |
+| (e) harmonic coupling k = 1 ↔ k = 0, 2 through u_{k′}·∇ω_{k−k′} beyond Ω̄ | O(\|ω₂\|/\|ω₁\|) | not estimated | OPEN |
+**C_res(224) ≈ 0.21δ + 1.3e-3 + 1.9e-3 (+ (d), (e))**. Note κ_A(R₀ + 170) = 9.75 (213 wrote "≈ 7"; the C_err table used the correct formula).
+Consequence for η₁ ⊇ b₁·Lip_int‖γ₁‖·C_res (b₁ ∈ [44, 260], unmeasured):
+| δ | C_res | η₁ coefficient |
+|---|---|---|
+| 0.15 (≈ ε₀, Oseenlet as is) | ≈ 0.032 | 1.4 – 8.3 · Lip‖γ₁‖ — **binding** |
+| 0.05 | ≈ 0.014 | 0.6 – 3.5 · Lip‖γ₁‖ |
+| 0.01 | ≈ 5.3e-3 | 0.23 – 1.4 · Lip‖γ₁‖ |
+| 0 | ≈ 3.2e-3 | 0.14 – 0.83 · Lip‖γ₁‖ |
+**213's "C_res ≈ 1.9e-3" was optimistic**: it priced only the generic ε/x rate and assumed the deficit profile exact. With the Oseenlet
+profile the gain over uniform Oseen (0.0917) is ×2.9 (δ ≈ ε₀), not ×48. To reach the 213 level the model must be fed the orbit's own mean
+wake at R (δ ≲ 1%): replace εG by the k = 0 trace profile at r = R, continued by the similarity law (the K1Wake.mean hook is the one place
+to change). Not done.
+
+## 5. Pod commands (R = 200 orbit). Status: **POD**
+```
+cd /root/cyl/prod/final_proof/scripts/gal
+export OMP_NUM_THREADS=8 GAL_K1_D=1.4557            # orbit C_d; GAL_K1_KSET=1 (default); GAL_K1_ROWA=1 (default)
+python3 gal_dtn_k1.py --selftest                     # ~2 min; expect §3 numbers
+python3 gal_dtn_k1.py --build 603 200 1.4557 0.45660 # dB, S at M = 603 (≈ 5–8 min; n = 161, ~250 march steps); prints norms, gap
+python3 gal_bc_k1patch.py --orbit $XBAR_R200 $SIZE   # |dRowA|, |R dB om| vs |rowA|, |rowB| on the converged orbit (no Newton)
+python3 gal_bc_k1patch.py gal_newton.py --seed $XBAR_R200 --size $SIZE --out k1dtn_R200.npz \
+        --dtn-anchor <anchor of the seed run> --maxit 15 --tol 1e-10 --memcap 60
+python3 gal_bc_k1patch.py gal_checks.py k1dtn_R200.npz --size $SIZE
+GAL_K1_ROWA=0 python3 gal_bc_k1patch.py gal_newton.py ... --out k1dtnB_R200.npz   # row-B-only split
+```
+($XBAR_R200 / $SIZE = the converged R = 200 checkpoint and its E,p,M,K, pod-only.) Report: ΔSt, ΔC_d vs the unpatched orbit
+(St 0.14534, C_d 1.4557), the orbit_report ratios, and the Newton residual. Expect row-A |dA|/|A| at k = ±1 to be O(10%) (the §0 omission).
+
+## 6. What is NOT covered
+- defect_dd.closure_rows (certificate/arb tables) builds rows A/B from its own tables: the patch does not reach it; a certificate with this
+  operator needs dB, S as (enclosed) table entries. **OPEN.**
+- Ω-derivative of the correction (Newton Ω column) omitted; fine with a frozen anchor, not otherwise.
+- k = 3: supported (GAL_K1_KSET=1,3), untested (213: C_err 0.048 at k = 3).
+- No rigorous error bound anywhere in §4: all C_· are IND functionals with model rates; b₁, Lip_int‖γ₁‖ unmeasured.
+
+## Summary
+| item | status | key numbers |
+|---|---|---|
+| 0 production row A at k ≠ 0 has no exterior-vorticity source | CONFIRMED | whole C_coh (0.0211) is currently a Δ_R term |
+| 1 model (deficit convection + entrainment V + u_k·∇Ω̄ with local-α ψ), one-way Riccati | DEFINED | gap 27.9; Λ₀ flux eig matches λ₁ to 8e-5 |
+| 2 matrices dB (row B), S = QE (row A) in m-basis; module + patch | IMPLEMENTED | gal_dtn_k1.py, gal_bc_k1patch.py; gal_bc.py untouched |
+| 3 self-test | PASS (IND) | T0 2.7e-7; Λ vs direct 2.4e-3 (2nd order); dΛ 6.5e-3; S ≤ 1.7e-2, deficit shift ≤ 8% (not converged); deficit shift of S 13–92% |
+| 4 C_res | REDUCED (IND) | ≈ 0.21δ_prof + 3.2e-3; Oseenlet profile (δ ~ 0.15) ⇒ ≈ 0.032, η₁ 1.4–8.3·Lip‖γ₁‖ (binding); needs orbit mean profile (δ ≲ 1%) |
+| 5 R = 200 orbit test | POD | commands above |
+| 6 certificate tables (defect_dd), Ω-column, rigorous bounds | OPEN | — |
+
+## Referee 222/223/224 (hostile; 2026-09-30; one section, appended identically to 222, 223, 224)
+Reruns: sweep222.py 0.4355 (3.4 s), cert_oseen_grad223.py 100 1.3635 / 200 1.4557 (6 s each), gal_dtn_k1.py --selftest (24 s, 1 thread),
+gal_bc_k1patch.py --selftest (44 s). Independent check: scratchpad fd223.py (mpmath, 30 digits, finite differences of u_D).
+| item | verdict |
+|---|---|
+| 222 1a test space = core V(D₂) | **AGREE.** Y_c = H⁻¹(D₂) is the dual of the core Galerkin test space (154 I5); a sup over the Galerkin subspace ≤ sup over V(D₂), and tail209's C_χ/Λ_S use only v(1) = 0 with v(R) free, so both edge variants are covered |
+| 222 1b C_χ 4.130, Λ_S 16.497 | **AGREE** (209 §2e closed forms; same numbers in 209 l.26). Fallback 9.062/24 correctly irrelevant |
+| 222 1c two dualities | **AGREE, with a caveat**: the argument is correct only if Step 3's ε is measured with X's own whole-plane Stokes inverse — that is a statement about the Step-3 write-up (214 §4), not proved in 222; either way A* = a₀, B* = β₀ per 214 ext rows, so the constants do not depend on it |
+| 222 2 thresholds | **REPRODUCED** exactly: 4.110e5 / 6.370e5 (≤ 2.5), 6.251e5 / 9.752e5 (≤ 2.0); fallback 1.835e6 / 2.898e6. Label IND (float δ₀-grid min, root bisection) is right; the "monotone beyond 1e9" step is a hand argument (δ₀ is re-optimised per K, so "fixed powers" needs δ₀ fixed at its K* value — true since any δ₀ ≤ 0.1 is admissible; accept) |
+| 222 Π₂-leakage flag | **AGREE it is real and OPEN**; it can only raise E_{e→c}, so the thresholds are conditional on c ≈ 1 |
+| 223 Oseenlet gradient | **CONFIRMED.** Script rerun reproduces 3.966618 / 3.966566, S0 1.004340 / 1.002317. Closed-form r\|∇u_D\|_F agrees with mpmath FD of u_D to 10 digits at 5 points (incl. 3.93258 near the flank, x = 150), div u_D = 0 to 1e-37. Limit (a/π)√(π/2)e^{−½} = 3.9320 checked. NaN guard: `up()` asserts finite; sqrt(0) avoided by clamping w ∈ [0, 2], sig² ≥ 0 before sqrt — correct. DLMF 10.40 two/three-term enclosures p0, p1 have the right signs (ν = 0, 1; real z). Tail y ≥ 30: sig ≤ √(2y), sig·v³ ≤ v² — valid. B&B returns the max remaining upper bound at the box cap: valid. **CLOSED** (DLMF citation caveat as 215) |
+| 223 mean-flow sups / POD list | AGREE (mean part harmless; k ≠ 0 exterior OPEN is the real gap; w_A and ∇w_A correctly REDUCED/OPEN). POD rows: plausible, not run |
+| 224 §0 row A has no k ≠ 0 source | **CONFIRMED** (gal_bc.py l.20, l.227–240: source only under k == 0) |
+| 224 §1–2 model | DEFINED as stated; one-way Riccati with smallest-Re branch, gap 27.9 plausible |
+| 224 §3 selftest | **REPRODUCED** (default run = dx 0.5, Lx 120: T0 2.66e-7, wx 9.4e-3, dΛ 2.5e-2, S_rel(G) 1.8e-2/5.5e-3/1.0e-2). **Omission:** the second input (η²/2−1)G at Lx 120 gives S_rel 6.7e-2 and dS_rel 0.15 (m = 1, 2, 5) — not in the §3 table; and the "deficit shift of S" is 0.85–0.92 at Lx 60 but 0.28/0.43 at Lx 120. The shift is NOT converged in the domain length (×2–3), so "13–92 %" is a domain-dependent range, not a measurement. Downgrade §3 row A to **IND, unconverged (Lx)** |
+| patch selftest | REPRODUCED: dense-vs-rows 2.45e-16 / 5.30e-16, unpatch 0; \|dA\|/\|A\| 6.8e-2 at M = 40 |
+| 224 §4 C_res ≈ 0.21δ + 3.2e-3 | **REDUCED (IND), accept with one addition**: the profile error δ also enters the u_k·∇Ω̄ term (rate δ·‖M‖, ‖M‖(200) = 1.6e-2 from 221 vs kΩε = 6.8e-2), so ≈ 0.26δ, not 0.21δ. Term (c) keeps 213's c_r = 1 without citing 221, where the transport part (a) is the only ε/x residual — numerically consistent (221: 1.61e-3) |
+| 221 vs 224 consistency | **CONSISTENT.** 221 C_res = 4.67e-2 is for Oseen + deficit convection WITHOUT u_k·∇Ω̄; 224's model includes it (221's third row, 1.6e-3 at exact profile). 224 at δ = 0: 3.2e-3 ≈ 221's 1.6e-3 + 224's closure term 1.3e-3. Both agree 213's 1.9e-3 was optimistic. 224 does not cite 221 — it should |
+| k = 1 verdict | **BINDING stands** for everything implemented: production (uniform X, no row-A source) 0.0917; 224 with Oseenlet profile ≈ 0.032–0.04 (η₁ 1.4–10·Lip‖γ₁‖). Marginal only if the orbit's own mean profile is used (δ ≲ 1 %), not done |
+| 224 §5 pod commands | **BUG:** no `GAL_R=200` exported; gal_core.RDOM defaults to 100 (gal_core l.312), so the Newton/checks runs would build the R = 100 mesh against the R = 200 checkpoint. Add `export GAL_R=200` (and the gal_R200_patch_v2 path check of 223 §3(a)). `--build` argv matches the parser; GAL_K1_D/KSET/ROWA are read |

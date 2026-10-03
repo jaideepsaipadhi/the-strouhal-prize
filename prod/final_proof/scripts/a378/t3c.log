@@ -1,0 +1,6 @@
+== bm1 for k<=999
+reduced PC built 35.8s, LU nnz [866596, 867754, 871303, 875012, 876113]
+GMRES reduced-Oseen PC: 75 its, info 0, true rel res 9.7e-09 (81s)
+== bm1 for k<=1
+reduced PC built 32.6s, LU nnz [866596, 867754, 632939, 632938, 632937]
+GMRES reduced-Oseen PC: 300 its, info 2, true rel res 2.0e+05 (315s)

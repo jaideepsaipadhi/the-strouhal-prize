@@ -1,0 +1,69 @@
+[328] TNORM=global CLOSE=none MODEBLIND=0 KC=4 NC=64 NETA=2 INNER=0 LIN=280.0 amps=trace A1=0.4975 cN=0.146 blocks=17
+[9s] N=1088
+[13s] kap0=0.01511  quad terms=384
+   s0: lam=0.01498 (A1=0.00745) its=3 ds=0.05 dlam/ds=+2.996e-01
+   s1: lam=0.03596 (A1=0.01789) its=3 ds=0.07 dlam/ds=+2.998e-01
+   s2: lam=0.06538 (A1=0.03253) its=3 ds=0.098 dlam/ds=+3.006e-01
+   s3: lam=0.10673 (A1=0.05310) its=3 ds=0.137 dlam/ds=+3.020e-01
+   s4: lam=0.16500 (A1=0.08209) its=4 ds=0.192 dlam/ds=+3.042e-01
+   s5: lam=0.22612 (A1=0.11249) its=4 ds=0.2 dlam/ds=+3.064e-01
+   s6: lam=0.28765 (A1=0.14311) its=4 ds=0.2 dlam/ds=+3.084e-01
+   s7: lam=0.34958 (A1=0.17392) its=4 ds=0.2 dlam/ds=+3.104e-01
+   s8: lam=0.41193 (A1=0.20493) its=4 ds=0.2 dlam/ds=+3.126e-01
+   s9: lam=0.47470 (A1=0.23616) its=4 ds=0.2 dlam/ds=+3.147e-01
+   == at A1=0.2228 (lam 0.44784): ||J^-1||_inf = 507.9  |F|=2.7e-16
+   s10: lam=0.53790 (A1=0.26760) its=3 ds=0.2 dlam/ds=+3.169e-01
+   s11: lam=0.60153 (A1=0.29926) its=3 ds=0.2 dlam/ds=+3.191e-01
+   s12: lam=0.66559 (A1=0.33113) its=3 ds=0.2 dlam/ds=+3.212e-01
+   s13: lam=0.73008 (A1=0.36321) its=3 ds=0.2 dlam/ds=+3.234e-01
+   s14: lam=0.79499 (A1=0.39551) its=3 ds=0.2 dlam/ds=+3.255e-01
+   s15: lam=0.86032 (A1=0.42801) its=3 ds=0.2 dlam/ds=+3.276e-01
+   s16: lam=0.92606 (A1=0.46071) its=3 ds=0.2 dlam/ds=+3.296e-01
+   s17: lam=0.99220 (A1=0.49362) its=3 ds=0.2 dlam/ds=+3.316e-01
+   s18: lam=1.05872 (A1=0.52671) its=3 ds=0.2 dlam/ds=+3.335e-01
+   s19: lam=1.12562 (A1=0.56000) its=3 ds=0.2 dlam/ds=+3.353e-01
+   s20: lam=1.19288 (A1=0.59346) its=3 ds=0.2 dlam/ds=+3.371e-01
+   s21: lam=1.26048 (A1=0.62709) its=3 ds=0.2 dlam/ds=+3.388e-01
+   s22: lam=1.32841 (A1=0.66089) its=3 ds=0.2 dlam/ds=+3.404e-01
+   s23: lam=1.39666 (A1=0.69484) its=3 ds=0.2 dlam/ds=+3.419e-01
+   s24: lam=1.46520 (A1=0.72894) its=3 ds=0.2 dlam/ds=+3.433e-01
+   s25: lam=1.53402 (A1=0.76317) its=3 ds=0.2 dlam/ds=+3.447e-01
+   s26: lam=1.60310 (A1=0.79754) its=3 ds=0.2 dlam/ds=+3.460e-01
+   s27: lam=1.67244 (A1=0.83204) its=3 ds=0.2 dlam/ds=+3.472e-01
+   s28: lam=1.74201 (A1=0.86665) its=3 ds=0.2 dlam/ds=+3.483e-01
+   s29: lam=1.81179 (A1=0.90137) its=3 ds=0.2 dlam/ds=+3.494e-01
+   s30: lam=1.88178 (A1=0.93619) its=3 ds=0.2 dlam/ds=+3.504e-01
+   s31: lam=1.95197 (A1=0.97110) its=3 ds=0.2 dlam/ds=+3.513e-01
+   s32: lam=2.02232 (A1=1.00611) its=3 ds=0.2 dlam/ds=+3.521e-01
+   s33: lam=2.09285 (A1=1.04119) its=3 ds=0.2 dlam/ds=+3.529e-01
+   s34: lam=2.16352 (A1=1.07635) its=3 ds=0.2 dlam/ds=+3.536e-01
+   s35: lam=2.23433 (A1=1.11158) its=3 ds=0.2 dlam/ds=+3.543e-01
+   s36: lam=2.30526 (A1=1.14687) its=3 ds=0.2 dlam/ds=+3.549e-01
+   s37: lam=2.37631 (A1=1.18222) its=3 ds=0.2 dlam/ds=+3.554e-01
+   s38: lam=2.44746 (A1=1.21761) its=3 ds=0.2 dlam/ds=+3.559e-01
+   s39: lam=2.51870 (A1=1.25305) its=3 ds=0.2 dlam/ds=+3.563e-01
+   s40: lam=2.59002 (A1=1.28853) its=3 ds=0.2 dlam/ds=+3.567e-01
+   s41: lam=2.66140 (A1=1.32404) its=3 ds=0.2 dlam/ds=+3.570e-01
+   s42: lam=2.73283 (A1=1.35958) its=3 ds=0.2 dlam/ds=+3.572e-01
+   s43: lam=2.80430 (A1=1.39514) its=3 ds=0.2 dlam/ds=+3.574e-01
+   s44: lam=2.87579 (A1=1.43071) its=3 ds=0.2 dlam/ds=+3.574e-01
+   s45: lam=2.94729 (A1=1.46628) its=3 ds=0.2 dlam/ds=+3.574e-01
+   s46: lam=3.01878 (A1=1.50184) its=3 ds=0.2 dlam/ds=+3.573e-01
+   s47: lam=3.09025 (A1=1.53740) its=3 ds=0.2 dlam/ds=+3.572e-01
+   s48: lam=3.16166 (A1=1.57293) its=3 ds=0.2 dlam/ds=+3.568e-01
+   s49: lam=3.23300 (A1=1.60842) its=3 ds=0.2 dlam/ds=+3.564e-01
+   s50: lam=3.30424 (A1=1.64386) its=3 ds=0.2 dlam/ds=+3.558e-01
+   s51: lam=3.37533 (A1=1.67923) its=3 ds=0.2 dlam/ds=+3.550e-01
+   s52: lam=3.44625 (A1=1.71451) its=3 ds=0.2 dlam/ds=+3.540e-01
+   s53: lam=3.51694 (A1=1.74968) its=3 ds=0.2 dlam/ds=+3.527e-01
+   s54: lam=3.58734 (A1=1.78470) its=3 ds=0.2 dlam/ds=+3.511e-01
+   s55: lam=3.65738 (A1=1.81955) its=3 ds=0.2 dlam/ds=+3.491e-01
+   s56: lam=3.72697 (A1=1.85417) its=3 ds=0.2 dlam/ds=+3.465e-01
+   s57: lam=3.79598 (A1=1.88850) its=3 ds=0.2 dlam/ds=+3.433e-01
+   s58: lam=3.86427 (A1=1.92248) its=3 ds=0.2 dlam/ds=+3.392e-01
+   s59: lam=3.93166 (A1=1.95600) its=4 ds=0.2 dlam/ds=+3.341e-01
+   s60: lam=3.99791 (A1=1.98896) its=4 ds=0.2 dlam/ds=+3.277e-01
+   s61: lam=4.06272 (A1=2.02121) its=4 ds=0.2 dlam/ds=+3.196e-01
+[90s] no fold up to lam=4.0627 (A1=2.0212)
+   at lam=4.0627: |J v_null|=4.668e-03 (||J||_2 1.203e+03); null vector weight by block: -2,1:0.07, -2,3:0.07, -1,0:0.50, -1,2:0.23, 1,0:0.65, 1,2:0.46, 2,1:0.11, 2,3:0.10, 3,0:0.06, 3,2:0.06, 4,1:0.06, 4,3:0.08
+[93s] wrote f328_K4_n64_e2_globL4.json

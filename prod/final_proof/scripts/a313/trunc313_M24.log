@@ -1,0 +1,6 @@
+ckpt /tmp/claude-0/sd/r300.npz (meta dtn_k0=None bc_m0=None): |om_0|_2 2.0610e-04  |om_r,0|_2 1.2034e-05  |row B (arb)| 7.613e-03  |om_M|,|om_M-1| 8.11e-06 2.23e-05
+  table-defect bound  R ||Xrad||_2 |om| <= 1.120e-16
+  r_trunc,0 <= sum c(m')|om_m'| = 5.274e-04   (relative to |om_r,0|: 4.383e+01)
+ckpt /tmp/claude-0/r300_k0arb.npz (meta dtn_k0=arb bc_m0=DTN): |om_0|_2 2.2514e-04  |om_r,0|_2 1.1006e-05  |row B (arb)| 8.843e-16  |om_M|,|om_M-1| 1.57e-05 3.85e-05
+  table-defect bound  R ||Xrad||_2 |om| <= 1.224e-16
+  r_trunc,0 <= sum c(m')|om_m'| = 8.231e-04   (relative to |om_r,0|: 7.478e+01)

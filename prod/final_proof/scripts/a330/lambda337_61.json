@@ -1,0 +1,78 @@
+{
+ "NTOP": 61,
+ "KC": 200,
+ "grid": {
+  "0.0": {
+   "Lam": 0.28023893410168,
+   "Da3": 0.01617960240410187,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.05": {
+   "Lam": 0.25256843954294084,
+   "Da3": 0.01458204565589206,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.0953": {
+   "Lam": 0.2264930771916809,
+   "Da3": 0.013076583908620364,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.15": {
+   "Lam": 0.203541014720108,
+   "Da3": 0.011751445963978391,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.2": {
+   "Lam": 0.18419824300591983,
+   "Da3": 0.01063469051837239,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.3": {
+   "Lam": 0.152493628200991,
+   "Da3": 0.008804223729154485,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.5": {
+   "Lam": 0.09865571916822109,
+   "Da3": 0.005695890601886857,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.75": {
+   "Lam": 0.053406188669923124,
+   "Da3": 0.0030834077404972055,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "1.0": {
+   "Lam": 0.02876883846604965,
+   "Da3": 0.0016609696632646626,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "1.5": {
+   "Lam": 0.011578768772289656,
+   "Da3": 0.0006685005267565864,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "2.0": {
+   "Lam": 0.007148808235870401,
+   "Da3": 0.0004127366359364789,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "3.0": {
+   "Lam": 0.003929074942097217,
+   "Da3": 0.00022684524754860416,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "4.0": {
+   "Lam": 0.0023836286029507597,
+   "Da3": 0.00013761886155617126,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "6.0": {
+   "Lam": 0.0013387251029380954,
+   "Da3": 7.729132985522187e-05,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  }
+ },
+ "weight": "H (e^{eta^2/4}); H->w transfer NOT included",
+ "certified": "arb"
+}

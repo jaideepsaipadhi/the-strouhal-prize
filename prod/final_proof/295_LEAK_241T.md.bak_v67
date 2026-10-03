@@ -1,0 +1,44 @@
+# 295. The 241 split-factor lever: already pulled (249); re-certified, K* sensitivity, orbit dependence
+
+Inputs: 241 §2.3/§3, 230, 231, 240, 249 (c_z), 260 (C² constants + c_ee, sweep260), 276, 285, ledger v54/v60.
+Scripts (scripts/a295/): `pi1zk249_arb.py` (copy of 249's certificate; `OMP_NUM_THREADS=1 python3 pi1zk249_arb.py 5 600`, 8 s),
+`sweep295.py` (imports ../sweep260.py unchanged; varies c_z only; `OMP_NUM_THREADS=1 python3 sweep295.py`, < 5 s).
+
+## 0. Verdict
+| item | status |
+|---|---|
+| Lever named in 241 (per-mode L²→Y_c Π₁ constant for z_K data on [20, 34.7]) | **Already done in 249**. It replaced 249.5 by c_z = 12.8852 (C² cut). 260 carried it into the current K*. The v60 value 1.39e6/2.17e6 **already contains it**. Nothing new is gained by redoing it |
+| c_z re-certified (arb, this run) | m=0 7.87641, **m=1 12.885114 ± 1.4e-5**, m=2 8.10334, m=3 6.05943; tail m≥4 ≤ ρ_b/m ≤ 8.675 (PROVED, 249 §1.3). **CLOSED** |
+| K* (x·y ≤ 2.5), current chain (C² all + c_ee) | **1.3942·10⁶ (W2) / 2.1702·10⁶ (W0)**, reproduced. **REDUCED** |
+| Residual lever in c_z | 12.885 → 10.749 (the exact dist quotient at m=1, IND) moves K* by −1.1 % only. Even c_z = 0 moves it by just −6.6 %. **Not worth certifying** |
+| Does K* need orbit input? | **Yes.** See §2 |
+
+## 1. Sensitivity (sweep295 = sweep260, ring/core/c₁/c_ee/Λ held fixed)
+| c_z | K* W2 | K* W0 |
+|---|---|---|
+| 249.5 (241's lossy route, under today's C² constants) | 3.139·10⁶ | 4.642·10⁶ |
+| **12.8852 (249, arb) — current** | **1.394·10⁶** | **2.170·10⁶** |
+| 10.7488 (exact-dist, IND) | 1.379·10⁶ | 2.149·10⁶ |
+| 0 (floor) | 1.302·10⁶ | 2.039·10⁶ |
+
+Note on the 241 → v60 numbers: 241's 2.13e6/3.11e6 used C¹ ring constants. The drop to 7.86e5/1.22e6 came from c_z (249). The rise to 1.39e6/2.17e6 came from the C² cut (C_χ +16 %/+14 %) plus c_ee (260). The z_K c-row is now ≈ 5 % of x at K*. **The binding cost is the ring term T1 ∝ C_χ, not the split.**
+
+## 2. Orbit dependence of K*
+K* is not geometry-only. sweep260 takes the following orbit sups:
+- CORE/EXTA: sup|U|, g_f, g_s, Λ₁/Λ₁′, U_r, g_S, G_w.
+- Λ₀/Λ₀′ on [20, 34.7]: 0.8837/0.9070.
+- Λ₀/Λ₀′ on r ≥ ρ_b: 0.6507/0.5520.
+
+All of these are **pol_k16 stand-ins (164 label)**, not the production R200 orbit. The constants c₁, c_z, c_ee and C_χ are orbit-free (CLOSED arb). Certifying K* therefore needs these runs:
+- **POD:** `cd scripts; GAL_R=200 OMP_NUM_THREADS=1 ORBIT=<R200.npz> python3 usup209.py 20 34.7` and `… 34.7 200`, plus the CORE/EXTA sups for the production orbit.
+- **S1 assumption:** the street beyond r = 200, which enters through finiteness.
+
+The K* threshold also stays conditional on the OPEN E_ee^tail flux slot (260/276/285).
+
+## 3. Status
+- Lever: **CLOSED (in 249, re-certified here)**. No further gain is available from Π₁-splitting.
+- Exterior K*: **1.394·10⁶ / 2.170·10⁶, REDUCED**. It is a float sweep on pol_k16 orbit sups (POD for the production orbit) and is conditional on S1 and the flux slot.
+
+
+## Referee (v63, 2026-10-01)
+ACCEPTED. c_z m=1 12.885 is re-certified, and K* 1.394e6/2.170e6 is reproduced. It is correct that the 241 lever is already spent (249). The sensitivity analysis (c_z → 0 gives −6.6 %) settles it. The orbit dependence (pol_k16 stand-ins for Λ₀, CORE/EXTA) is correctly flagged as POD.

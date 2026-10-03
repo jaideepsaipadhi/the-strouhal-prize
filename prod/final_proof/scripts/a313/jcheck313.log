@@ -1,0 +1,27 @@
+=== GAL_DTN_K0=off
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+ckpt /tmp/claude-0/sd/r300.npz size 12,6,24,2 |R| 2.5701e-07 |x| 4.935e+00 Om 0.4791847999
+Omega                        rel err h=1e-4 2.13e-13  1e-6 1.96e-11  1e-8 2.01e-09  |Jv| 3.455e+01
+random field 0               rel err h=1e-4 1.62e-15  1e-6 1.65e-13  1e-8 1.43e-11  |Jv| 3.508e+05
+random field 1               rel err h=1e-4 1.76e-15  1e-6 1.53e-13  1e-8 1.82e-11  |Jv| 3.239e+05
+residual dir                 rel err h=1e-4 6.66e-12  1e-6 7.45e-10  1e-8 6.82e-08  |Jv| 7.349e+01
+coef shape (5, 49, 49) harmonic axis guess [0]
+harmonic slot 0              (zero direction, skipped)
+harmonic slot 1              (zero direction, skipped)
+harmonic slot 2              rel err h=1e-4 1.54e-15  1e-6 1.35e-13  1e-8 1.27e-11  |Jv| 3.827e+05
+harmonic slot 3              rel err h=1e-4 1.65e-15  1e-6 1.69e-13  1e-8 1.44e-11  |Jv| 3.156e+05
+harmonic slot 4              rel err h=1e-4 1.84e-15  1e-6 1.63e-13  1e-8 1.72e-11  |Jv| 3.380e+05
+=== GAL_DTN_K0=arb
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+ckpt /tmp/claude-0/sd/r300.npz size 12,6,24,2 |R| 5.3833e-03 |x| 4.935e+00 Om 0.4791847999
+Omega                        rel err h=1e-4 2.13e-13  1e-6 1.96e-11  1e-8 2.01e-09  |Jv| 3.455e+01
+random field 0               rel err h=1e-4 1.62e-15  1e-6 1.65e-13  1e-8 1.43e-11  |Jv| 3.508e+05
+random field 1               rel err h=1e-4 1.76e-15  1e-6 1.53e-13  1e-8 1.82e-11  |Jv| 3.239e+05
+residual dir                 rel err h=1e-4 2.07e-10  1e-6 1.91e-08  1e-8 1.92e-06  |Jv| 2.651e+00
+coef shape (5, 49, 49) harmonic axis guess [0]
+harmonic slot 0              (zero direction, skipped)
+harmonic slot 1              (zero direction, skipped)
+harmonic slot 2              rel err h=1e-4 1.54e-15  1e-6 1.35e-13  1e-8 1.27e-11  |Jv| 3.827e+05
+harmonic slot 3              rel err h=1e-4 1.65e-15  1e-6 1.69e-13  1e-8 1.44e-11  |Jv| 3.156e+05
+harmonic slot 4              rel err h=1e-4 1.84e-15  1e-6 1.63e-13  1e-8 1.72e-11  |Jv| 3.380e+05

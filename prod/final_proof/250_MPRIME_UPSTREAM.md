@@ -12,7 +12,7 @@ C² cut convention: not involved (no cut-off in this doc).
 | 2 | Lemma M″ (resolvent barrier, replaces monotone majorant) | **CLOSED as a lemma** (hypothesis inf_D Ū_x ≥ u_* as in 242) | sup\|ω\| ≤ max_{r=R}\|ω\| + u_*⁻¹∫_ℝσ, no majorant |
 | 3 | upstream source ∫_{−∞}^{x₀}σ | REDUCED (gradient form of Lemma V, constant G_V not computed) | ≤ U_up·G_V·e^{−65}/13 at x₀ = R − 5 |
 | 4 | Prop U: upstream exponential weight with TRUE drift on {x ≤ 0} | CLOSED given sup_{x≤0, r≥R}\|Ū − e₁\| ≤ 0.09 (REDUCED to base-flow sup) | \|ω_k\| ≤ (S_* + K)e^{−β′(r−x−R)} |
-| 5 | global 2-D exponential barrier with true drift | **NEGATIVE** (fails in the wake) | needs \|w\|²r ≤ 2(1−2νβ′)ν; wake has D²/(4πν) = 4.81 ≫ 0.0615 |
+| 5 | global 2-D exponential barrier e^{−β′(r−x)} with true drift (rewritten v56, §5; row fixed v60 by 277) | drift: **NOT an obstruction** (v55 "NEGATIVE" retracted — sign of w₁ was lost); barrier **OPEN** — obstruction is the boundary trace on r = R (needs \|ω_k\| ≤ Me^{−2β′R} at θ = π) | condition r·w₂² ≤ 2ν(a − sup\|w₁\|): β′ = 8 passes (Oseen ×30, bootstrap ×4.4); β′ = 13 Oseen only |
 | 6 | k = 1 factor | 3.40 → **3.48** (constant-G, lens incl.) ; **1.42** if sup\|∇Ω̄\| ∝ x^{−3/2} incl. w_A row (IND) | was 3.4 (242 §3 also prints 0.27 — inconsistent, see §5) |
 
 ## 1. Kato (complex case)
@@ -53,25 +53,39 @@ Status: CLOSED given (i) |w|_∞ ≤ 0.09 on D_up (REDUCED to base-flow sup, Lem
 With 1 − x₀/R replaced by t₀ for a line x = x₁ > 0 the same holds with bracket ≥ a t₀ − 2|w|: at x₁ = R − 5, t₀ = 0.025, a t₀ = 5e-3 vs
 2|w| ≈ 2.2e-3 off-wake — valid only off-wake, so x₁ = 0 is the stated version.
 
-## 5. Negative finding: no global exponential barrier with the true drift
-min_t [a t − |w|√(2t)] + ν/r = ν/r − |w|²/(2a) < 0 unless |w|²r ≤ 2aν. In the wake |w| ≈ ε(x) = D/(2√(πνx)) ⇒ |w|²r ≈ D²/(4πν) = **4.81**
-vs 2aν ≤ 2ν = 0.0615. Absorbing the negative part into the M″ source gives ∫ β′M|w|²/(2a)dx ~ ∫dx/x — **log-divergent**. So the downstream
-bound stays unweighted (B non-decreasing in x); decay downstream must come from Lemma E/S (energy, H_β), not from a maximum principle.
+## 5. Global 2-D exponential barrier with the true drift — REWRITTEN v56 (Referee 250 R4; 257 §4)
+The v55 text bounded w·∇d by |w||∇d| and lost the sign of w₁; its "negative finding" (|w|²r ≤ 2aν, fails 4.81 vs 0.0615) is **RETRACTED**.
+Supersedes row 5 of §0 (row 5 now reads: "NEGATIVE for the stated reason: retracted. Obstruction = boundary trace (OPEN)").
+Exact: −w·∇d = w₁t − w₂y/r, t = d/r = 1 − x/r, |y/r| = √(t(2−t)) ≤ √(2t). Hence
+  (Ū·∇ − νΔ)e^{−β′d} ≥ β′e^{−β′d}[(a − |w₁|)t − |w₂|√(2t) + ν/r],  min_t ⇒ **condition r·w₂² ≤ 2ν(a − sup|w₁|)**, a = 1 − 2νβ′.
+| β′ | a | 2ν(a − 0.155) / (a − 0.167, D = 1.47) | r w₂² Oseen (r\|w₂\| ≤ 0.38, r = 200) | with bootstrap r\|w_{A,2}\| ≤ 0.6 |
+|---|---|---|---|---|
+| 8 | 0.508 | 2.17e-2 / 2.10e-2 | 7.2e-4 ✓ (×30) | 4.8e-3 ✓ (×4.4) |
+| 13 | 0.200 | 2.8e-3 / 2.0e-3 | 7.2e-4 ✓ | 4.8e-3 ✗ |
+(sup|w₁| ≤ 0.1129·D + a_U, 257 §3; the D-rows use a_U = 0.) **The drift does NOT obstruct the global barrier e^{−β′(r−x)}** (β′ ≈ 8, w in the
+Oseen + bootstrap class). In the wake r − x ≈ νη²/2, so it would give |ω_k|² ≲ e^{−β′νη²} with β′ν = 0.246 > β_H = ⅛ — exactly the Gaussian
+η-decay of the true ω_k that the H_β tail needs (any β′ > β_H/ν = 4.06 suffices in the exponent).
+**The real obstruction is the boundary trace** (251 §2.2): comparison needs |ω_k| ≤ M e^{−β′(R−x)} on r = R, i.e. ≤ M e^{−2β′R} = e^{−3200} at θ = π
+(β′ = 8, R = 200; still e^{−1624} at β′ = 4.06). A uniform NK-ball sup on the circle cannot certify this; the source s_k must also be e^{−β′d}-weighted.
+Trace-localised variant (exponential barrier on a parabolic wake region {s ≤ s₀}, 251's polynomial barrier outside, M ≥ e^{β′s₀}×(poly bound)
+on s = s₀): not done; it would give Gaussian decay only for |η| ≤ √(2s₀/ν), and the H_β tail beyond still needs a decaying bound. **OPEN.**
 Lemma V (Oseen drift, w = 0) is unaffected.
 
 ## 6. k = 1 factor (recomputed)
 σ(x) ≤ sup|U₁|(x)·G(x) (+σ_N), sup|U₁| ≤ C_β x^{−½}A₁(R)e^{−γ₁(x−R)} (Lemma S, IND closure), G(200) = 1.345e-2.
-| variant | ∫σ / (C_βR^{−½}A₁(R)) | factor = /u_* | status |
-|---|---|---|---|
-| 242 (G constant, 1/γ₁) | 2.832 | 3.395 | structure now valid via M″ |
-| + lens x ∈ [R−5, R] (crude: full G, full sup\|U₁\|) | +0.071 | **3.48** | lens velocity REDUCED (common gap) |
-| + upstream x < R − 5 | +O(e^{−65}) | 3.48 | REDUCED (G_V) |
-| G(x) = 1.345e-2 (R/x)^{3/2} (Oseenlet ε/(2νx) ∝ x^{−3/2}; w_A row assumed ≤ same rate) | 1.112 (∫(R/x)²e^{−γ₁(x−R)} = 82.71) | 1.334 (+0.085 lens) = **1.42** | IND (w_A-row decay unproved) |
-| γ₁ = 4.77e-3 / 3.83e-3 (β ¼ / v29) | — | 1.33 / 1.47 (+0.085) | IND |
-Resolvent smoothing costs nothing in ∫ (∫g = ∫σ). Note: 242 §3 line "sup|ω₁| ≤ W₁ + 0.27·C_βR^{−½}A₁(R)" is inconsistent with its own
-table (3.4); 0.27 is not reproducible from the stated inputs — use 3.48 (safe) / 1.42 (IND).
-**Tail certification of 242 §4** (|ω_k| ≤ W_k controls ∫_{|η|>ETA}|φ|²e^{βη²}): M″ gives the unweighted sup only; the Gaussian η-decay of the
-true |ω_k| is still **not proved** (§5 shows a max-principle weight cannot supply it in the wake). That item stays REDUCED.
+| variant | ∫σ / (C_βR^{−½}A₁(R)) | factor = /u_* (u_* = 0.834) | factor at u_* = 0.80 | status |
+|---|---|---|---|---|
+| 242 (G constant, 1/γ₁) | 2.832 | 3.395 | 3.540 | structure valid via M″ |
+| + lens x ∈ [R−5, R] (crude: full G, full sup\|U₁\|) | +0.071 | **3.48** | **3.63** | lens velocity REDUCED (common gap) |
+| + upstream x < R − 5 | +O(e^{−65}) (G_V ≤ 283, 257 §2) | 3.48 | 3.63 | REDUCED (Lemma V′ inputs) |
+| G(x) = 1.345e-2 (R/x)^{3/2} (w_A row assumed ≤ same rate) | 1.112 | **1.42** | **1.48** | IND (w_A-row decay unproved) |
+| γ₁ = 4.77e-3 / 3.83e-3 (β ¼ / v29) | — | 1.33 / 1.47 (+0.085) | — | IND |
+u_* = 0.834 is not attainable at D = 1.47 (257 §3: inf Ū_x ≥ 1 − 0.11293·D − a_U = 0.8340 − a_U); the u_* = 0.80 column needs a_U ≤ 0.046 / 0.034 (D = 1.3635 / 1.47).
+Resolvent smoothing costs nothing in ∫ (∫g = ∫σ). 242 §3's "0.27" is inconsistent with its own table (Referee R5 confirms) — use 3.48 (safe) / 1.42 (IND).
+**Tail certification of 242 §4** (|ω_k| ≤ W_k controls ∫_{|η|>ETA}|φ|²e^{βη²}): M″ gives the unweighted sup only. Corrected reason (v56): the
+maximum principle CAN supply the Gaussian η-decay as far as the drift is concerned (§5: r w₂² ≤ 2ν(a − |w₁|) holds in the wake with margin ×4–30
+at β′ = 8); what it cannot supply is the weighted boundary datum e^{−β′(R−x)} on r = R (e^{−2β′R} at θ = π), plus an e^{−β′d}-weighted source.
+Item stays **REDUCED/OPEN** — obstruction = boundary trace, not the drift.
 
 ## 7. What remains
 1. inf_D Ū_x ≥ u_* over all of D (IND via w_A row).

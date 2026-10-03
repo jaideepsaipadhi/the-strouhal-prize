@@ -1,0 +1,131 @@
+# 249. Per-mode L²→Y_c constant of Π₁ on z_K data (supp [20, 34.7]); split factor 249.5 → 12.885; K* recomputed; 105 edited (z_K)
+
+Inputs: 241 §2 (z_K, Λ₀/Λ₀′, sweep241) + Referee 240/241, 230 §1–2 (Π_i, Y_c per mode), 240 §1 (Y_c = V(D₂)′, 0F), 105 v54.
+Cut: χ̃₂ with C² smootherstep (v55 convention) as primary; C¹ cubic also certified (both reported, max used).
+New scripts (scripts/): `pi1zk249_arb.py` (arb certificate, m = 0..3; `OMP_NUM_THREADS=1 python3 pi1zk249_arb.py 5 600`, 17 s; `… 3 600` for C¹),
+`pi1zk249_ritz.py` (FEM Rayleigh–Ritz lower bounds, exact-dist and no-dist; `python3 pi1zk249_ritz.py 400 5`, 5 s, IND),
+`sweep249.py` (= sweep241 + the new factor; `OMP_NUM_THREADS=1 python3 sweep249.py 0.4355`, 20 s).
+
+## 0. Verdict
+| item | status |
+|---|---|
+| (1) c_z := sup_m sup_z ‖Π₁z‖_{Y_c,m}/‖z‖_{L²}, supp z ⊂ [20, 34.7] | **c_z ≤ 12.8852 (C²) / 12.8348 (C¹), CLOSED (arb m ≤ 3 + proved tail m ≥ 4)**; attained at m = 1. Ritz lower bound (same majorant) 12.696; exact per-mode value (with the Y_c harmonic quotient) 10.75 (IND) |
+| split factor | **249.5 → 12.885** (×19.4). Below 241's "no-split reference" 36.5 — the reference was not a lower bound, only Λ_A |
+| (2) exterior K*, x·y ≤ 2.5 | **7.86·10⁵ (W2) / 1.219·10⁶ (W0)** (was 2.13·10⁶ / 3.11·10⁶); x·y ≤ 2.0: 1.19·10⁶ / 1.86·10⁶. **REDUCED** (float sweep, pol_k16 Λ₀/Λ₀′ and core, S1–S3, z_K Y_e slots) |
+| (3) 105 edit (Referee 240) | **DONE**: K-split parametrix stated, z_K explicit in E_ce^tail / E_ee^tail / E_Ω^tail with sizes and c_z; v54 "E_ee = 0" marked superseded |
+
+## 1. The constant
+### 1.1 Reduction (PROVED)
+z ∈ L², supp z ⊂ [ρ₀, ρ_b] = [20, 34.7]. Pz = ∇^⊥ψ, ψ(1) = 0, ‖Pz‖ ≤ ‖z‖ (Leray is L²-orthogonal). Off the support curl Pz = 0 and Pz = −∇q, so per mode:
+- m ≥ 1: ψ_m = ψ(20)·h_m on [1, 20], h_m = (r^m − r^{−m})/(20^m − 20^{−m}); ψ_m = ψ(ρ_b)(ρ_b/r)^m for r ≥ ρ_b.
+- m = 0: u_{θ,0} of a gradient is 0, so ψ₀ ≡ 0 on [1, 20] and ψ₀ ≡ const on r ≥ ρ_b.
+- Energy (per 2π): ‖∇ψ‖² = E := ∫_{20}^{ρ_b}(rψ′² + m²ψ²/r) + a_mψ(20)² + mψ(ρ_b)², a_m = m coth(m ln 20) (inner/outer harmonic pieces exact); m = 0: ψ(20) = 0, no ψ(ρ_b) term.
+- Y_c side, φ := χ̃₁ψ (φ = 0 for r ≥ ρ_b):
+  - m ≥ 1 (clamped test η, ‖∇v‖ = ‖Δη‖): ‖∇^⊥φ‖_{Y_c,m} = dist_{L²(D₂)}(φ, span{r^{±m}}) ≤ ‖φ‖.
+  - m = 0, 0F (v = Ve_θ, V(1) = V(R₂) = 0): ⟨φ′, V⟩ = −⟨φ, V′ + V/r⟩, and ‖V′ + V/r‖ = ‖∇v‖ exactly (boundary term [V²] = 0), so ‖·‖_{Y_c,0} = dist(φ, 1) ≤ ‖φ‖.
+- Hence **c_m² ≤ sup N/E, N := ∫_{20}^{ρ_b}χ̃₁²ψ²r dr + I_mψ(20)², I_m = ∫_1^{20}h_m²r dr** (I₀ = 0). Rigorous upper majorant; drops the harmonic quotient (which gives the IND 10.75).
+- (Free edge at m = 0 is not covered by this Y_c identity; 0F is the settled convention, 241.)
+
+### 1.2 Certificate m = 0..3 (ground-state substitution, arb)
+For u > 0, C¹ and piecewise C² on [20, ρ_b], ψ = uf gives
+  E − μN = ∫ru²f′² + ∫f²·u·F/r + f(ρ_b)²u(ρ_b)[mu(ρ_b) + ρ_bu′(ρ_b)] + f(20)²u(20)[a_mu(20) − 20u′(20) − μI_mu(20)],
+  F := −ru′ − r²u″ + m²u − μχ̃₁²r²u.
+So F ≥ 0, both brackets ≥ 0 ⇒ c_m ≤ μ^{−1/2} (m = 0: the 20-bracket is multiplied by ψ(20)² = 0).
+- u: float shooting of −(ru′)′ + m²u/r = μ(χ̃₁² + 0.02)ru (margin δ = 0.02), μ = 0.995 × the bisected largest admissible value; then **C¹ cubic Hermite** on 600 cells.
+- arb (120 bits): F > 0 and u > 0 on every cell with ball r (adaptive bisection), χ̃₁ enclosed by monotonicity of S; brackets at 20, ρ_b; I_m in closed form.
+
+| m | μ | c_m ≤ (C²) | min F (lb) | brackets 20 / ρ_b | c_m ≤ (C¹) | Ritz (no-dist) | exact incl. dist (IND) |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.016119 | 7.8764 | 1.5e-6 | — / 0.081 | 7.8000 | 7.7215 | 7.4933 |
+| **1** | 0.0060231 | **12.8851** | 0.041 | 0.012 / 0.014 | **12.8347** | 12.6961 | **10.7488** |
+| 2 | 0.015229 | 8.1033 | 0.099 | 0.020 / 0.040 | 8.0689 | 7.9861 | 7.9625 |
+| 3 | 0.027236 | 6.0594 | 0.168 | 0.027 / 0.085 | 6.0321 | 5.9729 | 5.9726 |
+Ball radii ≤ 2e-5. Upper bounds sit 1.5 % above the Ritz lower bounds of the same majorant (margin δ + 0.5 %).
+
+### 1.3 Tail m ≥ 4 (PROVED)
+r ≤ ρ_b ⇒ ∫χ̃₁²ψ²r ≤ (ρ_b²/m²)∫m²ψ²/r; h_m ≤ (r/20)^m on [1, 20] ⇒ I_m ≤ 400/(2m+2); a_m ≥ m ⇒ I_mψ(20)² ≤ (200/(m(m+1)))a_mψ(20)² ≤ (ρ_b²/m²)a_mψ(20)².
+So **c_m ≤ ρ_b/m ≤ 8.675 for m ≥ 4** (and ≤ 34.7 for every m ≥ 1). Ritz: m = 8 / 20 / 40 give 2.78 / 1.26 / 0.67.
+
+**Result: c_z = sup_m c_m ≤ 12.8852 (C²) / 12.8348 (C¹), CLOSED, m = 1 attains.**
+Use: ‖Π₁(z_K1_{r<ρ_b})‖_{Y_c} ≤ c_z‖z_K‖_{L²} replaces 241 §2.3's Λ(1, ρ_b)c_χ = 249.5.
+Lever left: 12.885 → 10.749 (the dist quotient at m = 1). Certifying it needs a rank-2 extension of §1.2; changes K* by 1.5 % only (§2), not worth it.
+
+## 2. Exterior threshold (sweep249.py; case A, Ω = 0.4355, pol_k16 core, Λ₀ 0.8837 / Λ₀′ 0.9070; float, IND)
+x = c₁(T1+T2+T3) + c_z‖z_K‖_{L²}, c₁ = 1.3424.
+
+| K | 120 | 7680 | 1.23·10⁵ | 10⁶ | 10⁷ | 10⁸ |
+|---|---|---|---|---|---|---|
+| ring | 153.7 | 8.99 | 3.687 | 2.092 | 1.158 | 0.648 |
+| z_K, c_z = 12.885 | 23.9 | 1.21 | 0.286 | 0.099 | 0.031 | 0.0098 |
+| z_K share | 13.5 % | 11.9 % | 7.2 % | 4.5 % | 2.6 % | 1.5 % |
+| (241: z_K at 249.5) | 463 | 23.4 | 5.53 | 1.92 | 0.603 | 0.191 |
+
+| variant | x·y ≤ 2.5: W2 / W0 | x·y ≤ 2.0: W2 / W0 |
+|---|---|---|
+| c₁ only (no z_K) | 7.165·10⁵ / 1.120·10⁶ | 1.096·10⁶ / 1.722·10⁶ |
+| **c₁ + z_K, c_z = 12.8852 (rigorous constant, C²)** | **7.863·10⁵ / 1.219·10⁶** | **1.194·10⁶ / 1.861·10⁶** |
+| c₁ + z_K, c_z = 12.8348 (C¹) | 7.860·10⁵ / 1.218·10⁶ | 1.193·10⁶ / 1.860·10⁶ |
+| c₁ + z_K, 10.75 (exact-dist, IND) | 7.746·10⁵ / 1.202·10⁶ | 1.177·10⁶ / 1.838·10⁶ |
+| 241 (c_z = 249.5) | 2.126·10⁶ / 3.113·10⁶ | 3.051·10⁶ / 4.491·10⁶ |
+x·y monotone decreasing on [K*, 10¹⁰] in every row. z_K now costs +10 % in K* over c₁ alone (was ×3).
+Caveat: the ring constants of sweep241 (T1–T3, c₁ = 1.3424) are the C¹-cut values; the v55 C² cut changes them (not redone here).
+
+## 3. 105 edit (backup 105_PARAMETRIX.md.bak_v55)
+1. §1 X bullet: new paragraph "[v55] K-split parametrix, stated": X_K = X_A∘Q ⊕ X∘(1−Q); L u₂ = QΠ₂y − ∇p₂ + (1−Q)[(Ũ·∇)u₂ + (u₂·∇)Ũ].
+2. §4 Notation: after "B_w restricted to |k| < K", the tail blocks are written out:
+   E_ce^tail = [L, χ₂]^ψu₂ + p₂∇χ₂ + z_K1_{r<ρ_b}; E_ee^tail = z_K1_{r≥ρ_a} (not 0); E_Ω^tail with the ζ-analogue; size Λ₀K^{−1/2}Y + Λ₀′T/K; c-row split c_z = 12.8852; Y_e slots REDUCED.
+3. v54 amendment, tail-operator bullet: "E_ee = 0 … " marked SUPERSEDED (Referee 240).
+4. New "v55 amendment": parametrix, tail blocks, x = c₁‖ring‖ + c_z‖z_K‖, statuses, edit list.
+No other text changed (diff: 32 lines).
+
+## 4. What remains
+- Λ₀/Λ₀′ for the production orbit: **POD** (`cd scripts; GAL_R=200 OMP_NUM_THREADS=1 ORBIT=<R200.npz> python3 usup209.py 20 34.7`).
+- z_K in Y_e: Π₂ part of E_ce^tail (e-row) and E_ee^tail (r ≥ ρ_a; street beyond 200) — OPEN/REDUCED as in 241 §2.3. A per-mode L²→Y_e Π₂ constant is the analogue of §1 and would follow the same certificate.
+- Ring T1–T3 and c₁ under the C² cut (v55) — not redone here; c_z itself is certified for both cuts.
+- Low band |k| < K keeps full B_w (items 9/11 OPEN on 120 ≤ K < K*).
+
+## 5. Status summary
+- c_z (L²→Y_c, Π₁, supp [20, 34.7], 0F): **≤ 12.8852 (C²) / 12.8348 (C¹), CLOSED (arb m ≤ 3; tail ρ_b/m PROVED)**; exact 10.75 IND.
+- Split factor 249.5 → 12.885. K* (x·y ≤ 2.5): **7.86·10⁵ (W2) / 1.22·10⁶ (W0), REDUCED**.
+- 105: K-split parametrix + z_K stated in E_ce/E_ee/E_Ω on the tail: **DONE** (Referee 240 required fix).
+
+## Referee 247/248/249
+Checks: arithmetic re-done by hand; `pi1zk249_arb.py 5 600` rerun (all four modes certified, c₁ ≤ 12.885114 ± 1.4e-5, tail 8.675: reproduced); `comp247.py` read (ramp slope 15/8·q(R₀)/ℓ_r does enter the window sup, line 26).
+
+**247.**
+- (a) Completion: div U = 0 and (∂ₓ−νΔ)∇ψ + ∇p_σ = 0 are correct. "Exact Oseen" holds only relative to the equation u_σ itself satisfies. If u_σ is the parabolic (∂ₓ−ν∂_y²) column, the ν∂ₓ²u_σ defect is 227's ε_ell. The doc says so; the label "no Z1 defect" should read "no NEW Z1 defect". ACCEPT.
+- (b) Endpoint log: the finding is correct. The reroute is correct: c_r = q(R₀)ℓ_r/2 = Sm′/2 = 0.0713, and Q̄ = 2Sm + c_r = 0.4514 checks. A C¹ ramp would already suffice, so C² is harmless.
+- (c) Lemma §1.2: the window split and the IBP constant 2Q̄/(πL) (Q̄/πL from the boundary terms + Q̄/πL from the bulk) check out.
+  - Gap: ψ_loc is defined via slice mass, and the slice mass is only matched for x ≥ R₀. Exterior points with x < R₀ (|y| large) are not covered by the "zero slice mass" statement. Minor: add it to the ψ_loc REDUCED item.
+- (d) Z2 = 1440 + 302.9 + 36.7 = 1779.6 and Y = 6.68e-7·1440/1780 = 5.40e-7: both check. The 4.7× rise over 235 is plausible (m-driven far flux). Status CLOSED (IND) given (t, t₂) is fair.
+- (e) Riesz slice identity: I checked the sign and the symbol. p̂_q(ξ,0) = −T̂₁₁(ξ,0), so ∫(T₁₁+p_q)dy has x-FT supported at 0. This is **correct**, and it does not contradict 218/235.
+  - The Lamb-form identity holds for the TRUE pressure. Its extra ∂ₓ∫yT₁₂ / η-moment is balanced by the linear y-momentum terms; it is not a genuine quadratic source.
+  - Two points must be stated:
+    - (i) ∫ c₀ log r dy diverges. So the "∂ₓ∫ = 2πc₀" statement needs a regularised (differenced) slice. c₀ = 0 must be imposed or subtracted **before** slicing.
+    - (ii) The decay lemma is correctly marked OPEN. ΔZ2_μq = 0 stays REDUCED; keep the fallback.
+- Verdict 247: accepted as REDUCED/IND as labelled.
+
+**248.**
+- (a) Putting M[f₀[x̄]] in A†'s tail block is legitimate: A† is any injective bounded operator. But "Z1 contribution 0 by construction" holds for the **diagonal tail block only**. The following are Z1 terms and are not accounted:
+  - core↔tail coupling of M[f₀] across the η_b interface;
+  - the cut-off commutator with the drift b∂_η;
+  - the boundary datum at |η| = η_b fed by the core.
+  Demand: an off-diagonal row. Status: REDUCED, not FIXED.
+- (b) Numbers check:
+  - B_tail/B_lin = 3.40;
+  - skew −117.1 + 2·9.49 = −98.1 and −117.1 + 2·34.08 = −48.9;
+  - κ_d = e₀B₀ (0.0943; 1.64 with 6.42·3.62 = 23.24);
+  - εβ∂_τd ≤ 1.140·E₀.
+  The missed ∂_τΨ term is real. The E₀ row is correctly OPEN.
+- (c) C_mv = (1.70854 + 0.44664·(4/3)·1.68241)e^{1.25} = 9.460 checks. The 3.0 value reproduces 8.465. The latent defect is **confirmed**: 199's plateau |η| ≤ 3 does not reach η_b = 5.58, so 199's b0 used 8.465 where 9.851 was needed. It is still covered by 2.03e4.
+- (d) B_lin scales linearly with C_mv (1.1176 = 3882.5/3474), which is consistent. The C_g threshold (2 lnB < 133.9 − 1 − ln 58.6 → 64.41) checks. C_g is IND.
+
+**249.**
+- The reduction is correct:
+  - the Leray single-valued q gives ψ₀ ≡ 0 on [1,20];
+  - the tail bound h_m ≤ (r/20)^m and 200/(m+1) ≤ ρ_b²/m both verified;
+  - modes are orthogonal, so sup_m is legitimate.
+- c_z = 12.8852 is **CLOSED** (arb reproduced).
+- K*: the float sweep is REDUCED, and the doc correctly flags that c₁/T1–T3 are C¹-cut values.
+- 105 diff: consistent with the doc. Cosmetic issue: the §4 insert splices into a bold sentence (the "**…restricted to |k| < K.** **[v55 …**" run-on); fix the markup.
+- The Y_e slots of z_K remain OPEN, as stated.

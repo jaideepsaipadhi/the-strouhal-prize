@@ -1,0 +1,30 @@
+=== A3K 2.98477 Mscale 1 TH 1
+R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6379 Gamma_g 4.1787 | a_g 0.4488 Da 0.2311 d2 0.02775 a(tau0) 0.66619 
+LEVEL2 Gamma_1 1.4017 (frozen 3.0403) a_eff 0.2760 | sup: Gw 2.2124 n0 2.8861 n1 4.0518 LkJ 2.2124 m2 5.8260 tail-ok True | b0_A 11.058 (joint-in-t 11.058)
+LOOP unified 0.1634 (r 0.3241, r0 0.3241; argmax tau-tau0 0.50: lin 0.1099 ent 0.0535; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 1.202 Z2 1734.0 | Y <= 5.545e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286
+=== A3K 2.98477 Mscale 2 TH 1
+R0 300 D 1.47 cd 3.6756 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6869 Gamma_g 4.5482 | a_g 0.4488 Da 0.4638 d2 0.02775 a(tau0) 0.89895 
+LEVEL2 Gamma_1 1.8713 (frozen 10.0437) a_eff 0.4577 | sup: Gw 4.1697 n0 5.4395 n1 7.6364 LkJ 4.1697 m2 10.5931 tail-ok True | b0_A 20.566 (joint-in-t 20.566)
+LOOP unified 0.3491 (r 0.0981, r0 0.0981; argmax tau-tau0 0.50: lin 0.2421 ent 0.1069; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 2.236 Z2 1735.1 | Y <= 5.542e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286
+=== A3K 2.98477 Mscale 1 TH 2
+R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6379 Gamma_g 4.1787 | a_g 0.4488 Da 0.2311 d2 0.02775 a(tau0) 0.66619 
+LEVEL2 Gamma_1 1.4017 (frozen 3.0403) a_eff 0.2760 | sup: Gw 4.4248 n0 5.7723 n1 8.1036 LkJ 4.4248 m2 10.3556 tail-ok True | b0_A 21.198 (joint-in-t 21.198)
+LOOP unified 0.3208 (r 0.3241, r0 0.3241; argmax tau-tau0 0.50: lin 0.2145 ent 0.1063; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 2.304 Z2 1735.1 | Y <= 5.542e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286
+=== A3K 2.98477 Mscale 1 TH 3
+R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6379 Gamma_g 4.1787 | a_g 0.4488 Da 0.2311 d2 0.02775 a(tau0) 0.66619 
+LEVEL2 Gamma_1 1.4017 (frozen 3.0403) a_eff 0.2760 | sup: Gw 6.6373 n0 8.6584 n1 12.1554 LkJ 6.6373 m2 14.8852 tail-ok True | b0_A 31.339 (joint-in-t 31.339)
+LOOP unified 0.5037 (r 0.3241, r0 0.3241; argmax tau-tau0 0.50: lin 0.3359 ent 0.1678; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 3.407 Z2 1736.2 | Y <= 5.538e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286
+=== A3K 2.98477 Mscale 1 TH 4
+R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6379 Gamma_g 4.1787 | a_g 0.4488 Da 0.2311 d2 0.02775 a(tau0) 0.66619 
+LEVEL2 Gamma_1 1.4017 (frozen 3.0403) a_eff 0.2760 | sup: Gw 8.8497 n0 11.5445 n1 16.2072 LkJ 8.8497 m2 19.4148 tail-ok True | b0_A 41.480 (joint-in-t 41.480)
+LOOP unified 0.7121 (r 0.3241, r0 0.3241; argmax tau-tau0 0.50: lin 0.4739 ent 0.2382; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 4.509 Z2 1737.3 | Y <= 5.535e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286
+=== A3K 2.98477 Mscale 1.5 TH 2
+R0 300 D 1.47 cd 2.7567 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6610 Gamma_g 4.3598 | a_g 0.4488 Da 0.3472 d2 0.02775 a(tau0) 0.78235 
+LEVEL2 Gamma_1 1.5724 (frozen 4.6629) a_eff 0.3546 | sup: Gw 5.5773 n0 7.2757 n1 10.2143 LkJ 5.5773 m2 13.2228 tail-ok True | b0_A 26.840 (joint-in-t 26.840)
+LOOP unified 0.4377 (r 0.2113, r0 0.2113; argmax tau-tau0 0.50: lin 0.2953 ent 0.1424; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 2.918 Z2 1735.7 | Y <= 5.540e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286

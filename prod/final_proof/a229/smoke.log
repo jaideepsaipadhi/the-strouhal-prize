@@ -1,0 +1,9 @@
+SMOKE point (200,0): W*I upper 61.4992  est 60.8719  cells 150000  32.7s  [doc 61.495 / 60.872] -> PASS
+F bound 2.094101 (22.1s)
+round 1: accepted 3, frontier 0, max accepted total 62.9473, 62s
+DONE {'status': 'OK', 'msg': None, 'T': 63.0, 'F': 2.0941009182636527, 'R_W': 1.01, 'region': None, 'margin': 1e-12, 'nbox': 3, 'frontier_left': 0, 'max_total_outer': 62.94731573178671, 'max_wp_outer': 62.94626078234338, 'max_strip_wp': 5.317930126214447, 'strip_total_IND': 9.707678559777444, 'A_IND': 2.72, 't': 62.408549547195435}
+SMOKE PASS
+
+real	1m2.640s
+user	0m42.127s
+sys	0m0.289s

@@ -1,0 +1,196 @@
+# 244 — C² cut at m = 0: finiteness of the frozen-ring constants, arb226/k239 redone at CUT = 5, band x·y
+
+Inputs: 226 (Lemma 226, arb226), 238 (finding 1, Riccati Q, arb238 CUT = 5; Referee 238), 239 (Olver majorants, k239), 233/238 (bound233/bound238), 211 (midk211).
+Convention (round v55): χ = 1 − s(τ), τ = ln(t/r₁)/L, **s(τ) = 6τ⁵ − 15τ⁴ + 10τ³** (smootherstep), with the same supports: core (1, 100), S = [37, 50]; ext walled (1, 1000), S = [20, 24].
+ν = 2/65 and Ω_lo = 0.4355. Weights are pol_k16 (gs_sup, usup209), with the r > 100 stand-ins FARG/FARU in the E/Δ terms only (as in 226).
+
+New scripts (all in `scripts/`):
+- `arb244.py`: arb226 with a general polynomial cut. `CUT=5` is the default; `CUT=3` reproduces 226.
+- `k244.py`: k239 on top of arb244.
+- `midk244.py`: midk211 with `CUT` (FD cross-check).
+- `ricq244.py` and `arb238q.py`: the Riccati-Q fix for arb238.
+- `bound244.py`: bound238 with the CUT = 5 m = 0 constants.
+- `pod244.sh`: POD grid.
+
+Data: scratchpad/d244/.
+
+Run commands (OMP_NUM_THREADS=1):
+- `LAY=core|ext CUT=5 NG=200 python3 arb244.py 120 140 160 240 960 7680 30720 123000 497000 inf`: about 5–10 s per k.
+- `LAY=… CUT=5 python3 k244.py 120`: about 110 s alone.
+- `ARB=1 CERT=1 python3 bound244.py D|B 120 … 160`.
+
+## 0. Verdict
+| item | status |
+|---|---|
+| Lemma 244.1: with a C² cut (χ ∈ W^{3,∞}), the m = 0 output flux function F is in L² and has **no** singular part. All four constants are finite, and 226's formulas bound the **whole** output, not only the regular part | **PROVED** (§1) |
+| N₀, N_g, N₁, N_U, m = 0 0F, CUT = 5, core + ext, at k = 120, 140, 160, 240, 960, 7680, 30720, 1.23e5, 4.97e5 and ∞ | **CLOSED (rigorous)** at those points (§2). The LDLᵀ certificate passes at the first margin (1e-9, 200 bits) everywhere, so **m = 0 has no certificate failure**. The 11th point of 226, k = 1500, was not run: its process was killed at the 290 s timeout, which is consistent with 226's ≈ 270 s (Bessel precision escalation). It is covered by §3 and is in POD |
+| FD cross-check (midk244, hx = 1e-3, CUT = 5, k = 120) | **IND.** Core: N₀ 4.2006 against Gal 4.2009; N_g 6.2520 (bound 6.2922); N₁ 11.390 (bound 11.756); N_U 3.163 (bound 3.943). Ext: N₀ 4.892, N_g 8.092, N₁ 14.86, N_U 4.222 (bound 9.575, loss ×2.27) |
+| Riccati Q certificate (arb238, m ≥ 1, CUT = 5): cause found and fixed (§2.3) | **FIXED.** Core m = 1..9 are now certified (Q₁ ≤ 17.63, against the analytic 26.86). Core m ≥ 1 N_U(120) drops from 3.010 to **2.658**. The ext rerun hit the 295 s timeout, so it is **POD** |
+| k-uniform m = 0 (k244: Lemmas 239.1–239.3 plus Theorems 239.A/B at CUT = 5) | **CLOSED (rigorous)** under the hypotheses of 239 (H1–H4), with H3 replaced by the arb244 k = ∞ values. N₀ ≤ **4.2361 / 4.9547** and N_g ≤ **6.7344 / 8.8996** for all k ≥ 120. sup_{k≥120} N_U ≤ **4.1502 / 9.7361** (core / ext) |
+| Band, model B (pol_k16; m = 0 is now rigorous and cut-correct) | x·y(120) = **1.858**. It **passes 2.0**, but only with ×1.043 margin on the remainder constants (it was 1.439 at CUT = 3). This is **REDUCED**, not closed: y_S (216) and m ≥ 1 for pol are still CUT = 3 inputs (§4) |
+| Band, model D (R200 8-zone; m = 0 heuristically scaled as in 233) | x·y(120) = **3.985 (FAILS)**. It reaches 2.0 only at **K ≥ 143** (it was 134) and 2.5 at K ≥ 135. **OPEN for K ∈ [120, 142]** |
+
+## 1. Lemma 244.1 (what regularity the cut needs)
+Lemma 226(ii) gives the H⁻¹ output as the flux function F = F₀ + F₁, with ‖s‖²_{H⁻¹} = ‖F‖² − |∫F dσ|²/ln R, where
+F₀ = Q/t, Q = 2pΦ̃ + ∫_τ¹p′Φ̃, p = tχ′ = −s′(τ)/L, and **F₁ = −ν[2χ′u′ + (2χ″ + Δχ)u + (Δχ)′ψ]**, with ψ = ∫₁^r u.
+In 𝒟′, (Δχ)′ = {(Δχ)′} + Σ_{i=1,2} [Δχ]_{r_i}δ_{r_i}, where Δχ = s″-type term = −s″(τ)/(L²t²).
+
+**(a) C¹ cut.** s = 3τ² − 2τ³ gives s″(0) = 6 and s″(1) = −6. So [Δχ]_{r₁} = −6/(L²r₁²) ≠ 0, and F₁ contains νψ(r_i)[Δχ]δ_{r_i} ∉ L².
+Since ψ(r_i) = ⟨f, k_{r_i}⟩-type functionals are nonzero on the data space, sup‖F‖ = +∞ for N₀, N_g, N₁ and N_U. This is 238's finding 1, now at m = 0.
+
+**(b) C² cut.** s = 6τ⁵ − 15τ⁴ + 10τ³ gives s′ = 30τ²(1 − τ)² and s″ = 60τ(1 − τ)(1 − 2τ), so s″(0) = s″(1) = 0.
+Hence χ ∈ C² and [Δχ]_{r_i} = 0: **the δ term vanishes**. s‴ = 60(1 − 6τ + 6τ²) jumps (by ∓60 at the ends), so (Δχ)′ has only bounded jumps and lies in L^∞(S).
+Every term of F₁ is then an L^∞(S) coefficient times u′, u or ψ, and ‖ψ‖_{L^∞(S)} ≤ √(ln r₂)‖u‖. So F₁ ∈ L², and 226 §2.3's energy bound, which uses C_A = sup|χ′|, C_{C2} = sup|χ″|, C_LP = sup|Δχ| and C_DL = sup|(Δχ)′| over the open interval, is now a bound on the **whole** F₁. The ess-sup is exactly the open-interval sup.
+
+**Exact regularity needed:**
+- χ ∈ C¹ with χ″ ∈ L^∞ (W^{2,∞}) is enough for the main part F₀ (it uses p′ ∈ L²) and for the ν∇ω cancellation of 226(ii).
+- The F₁ term needs **Δχ ∈ W^{1,∞}(1, R)**, i.e. [χ″] = 0 at r₁, r₂ and χ‴ ∈ L^∞ (χ ∈ W^{3,∞}).
+- The minimal condition is Δχ ∈ H¹, i.e. (Δχ)′ ∈ L²(S), because ψ ∈ L^∞(S). The bound used here needs L^∞.
+- No condition on χ‴ continuity is needed.
+
+This holds for all four data classes (L², gL², φ′, ∇*(UΞ)), because ψ is always a continuous function of the data (u ∈ L² in every case, by 226 §2.3).
+
+Consequence: 226's reduction, Galerkin and tail stay valid verbatim with ph := −s′. Only the cut constants change:
+- sup|ph|: 3/2 → **15/8** (the code uses the rigorous ball enclosure 1.8806)
+- ∫ph²: 6/5 → **10/7**
+- ∫ph′²: 12 → **120/7**, with the τ-moments computed exactly (fmpq)
+- Tail (§2.1): TAILC = 2 sup|ph| + ‖ph′‖₂, which gives 7.902 (CUT = 5, as computed) against 6.464 (CUT = 3). The Q(0) = 0 step now needs n ≥ 5, which holds at n = 200.
+
+The c(k) quantities (Lemmas 239.1–239.3) live on (1, r₁) and are **cut-independent**. k244 reproduces them to all digits: x(c₀ − σ₀) ≤ −0.44675, max integrands −0.57447 / −0.34273, Abel term −0.021981 + 2.2e-15. ∎
+
+## 2. arb244 results (CUT = 5, NG = 200; "≤" is a rigorous upper bound, "Gal" the certified Galerkin λ_max^{1/2})
+Check: CUT = 3 reproduces 226. At core k = 120: N₀ 3.86743, N₁ 10.6620, N_g 5.72945, N_U 3.47734 (226 printed 3.8675, 10.663, 5.7296, 3.4787). At k = ∞: N₀ 3.87130, N_g 6.09632 ✓.
+
+**Core** (V₁ = 2.1277 [1.9412], VL2 = 18.256 [15.003]; CUT = 3 values in brackets)
+| k | 120 | 140 | 160 | 240 | 960 | 7680 | 30720 | 1.23e5 | 4.97e5 | ∞ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| N₀ ≤ | 4.2270 | 4.2271 | 4.2272 | 4.2275 | 4.2285 | 4.2293 | 4.2295 | 4.2297 | 4.2297 | **4.2298** |
+| N₀ Gal | 4.2009 | | | | 4.2068 | | | | | 4.2100 |
+| N_g ≤ | 6.2922 | 6.3203 | 6.3433 | 6.4056 | 6.5467 | 6.6358 | 6.6594 | 6.6709 | 6.6765 | **6.6820** |
+| N₁ ≤ | 11.756 | 12.207 | 12.612 | 13.928 | 19.588 | 32.765 | 46.226 | 65.276 | 92.432 | ∞ |
+| N_U ≤ | **3.9434** | 3.9091 | 3.8802 | 3.7970 | 3.5805 | 3.3408 | 3.2457 | 3.1962 | 3.1722 | |
+
+**Ext** (V₁ = 2.7732, VL2 = 38.479)
+| k | 120 | 140 | 160 | 240 | 960 | 7680 | 30720 | 1.23e5 | 4.97e5 | ∞ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| N₀ ≤ | 4.9415 | 4.9394 | 4.9379 | 4.9341 | 4.9282 | 4.9260 | 4.9257 | 4.9255 | 4.9255 | 4.9254 |
+| N_g ≤ | 8.3194 | 8.3372 | 8.3526 | 8.3984 | 8.5202 | 8.6086 | 8.6334 | 8.6458 | 8.6518 | **8.6577** |
+| N₁ ≤ | 16.842 | 17.382 | 17.871 | 19.480 | 26.589 | 43.538 | 60.997 | 85.770 | 121.13 | ∞ |
+| N_U ≤ | **9.5748** | 9.5128 | 9.4619 | 9.3226 | 8.9930 | 8.7147 | 8.6205 | 8.5726 | 8.5493 | |
+
+Ratios CUT5/CUT3 at k = 120:
+| | N₀ | N_g(∞) | N₁ | N_U |
+|---|---|---|---|---|
+| core | ×1.093 | ×1.096 | ×1.103 | ×1.134 |
+| ext | ×1.095 | ×1.093 | ×1.127 | ×1.223 |
+
+The steeper cut (sup|p| ×1.25) costs about 10 % on the main parts. The crude S-local parts of N_U cost more:
+- ext TUS + TUB rises from 5.41 to 6.50;
+- the F₁ term E_U rises from 1.21 to 1.85 (ext).
+
+**2.1 Certificate.** The certificate is the arb LDLᵀ of γI − M, with γ = λ_f(1 + 1e-9) + 1e-12 at 200 bits. It passed on the first try at every k and in both layouts. The escalation ladder (1e-7, 1e-5; 400–600 bits), newly added to arb244, was never used.
+
+**2.2 FD agreement (IND).**
+- The Galerkin values reproduce FD N₀ to 4 digits.
+- FD N_g is +0.3 % over Gal because FD uses node-max weights (as in 226).
+- N₁ equals ‖w₁‖V₁ + 0.37.
+- The N_U loss vs FD is ×1.25 (core) and **×2.27 (ext)**. This is the same crude S-local term as 226 §2.4, and it is now the dominant cost in ext.
+
+**2.3 Riccati Q (arb238, m ≥ 1): fixed.**
+- **Cause.** arb238 `cert()` evaluates p and V = −(p_x² + 2pp_xx) on cell balls by naive monomial sums. At CUT = 5, V has coefficients up to ≈ 10⁴/L⁴, so the dependency overestimate on a ball of radius 1/(2n) (tens to hundreds) is larger than the Riccati slack η = ½(μ − μ*)m² (≈ 0.7 at tol 2e-3). Every m ≤ 3 failed, and the analytic Q was used instead.
+- **Fix.** Use centered (mean-value) enclosures, f(ball) ⊂ f(mid) + [−rad, rad]·sup|f′|(ball), for the exact polynomials 4p² and V. The Riccati shot and the cell inequality are unchanged. This is `arb238q.py` and `ricq244.py`.
+- **Result (core, D, CUT = 5).** Q₁ ≤ 17.627, Q₂ ≤ 14.535 and Q₃ ≤ 13.262 are certified (analytic values: 26.86, 22.04, 19.63). Riccati Q now certifies m = 1..9. At k = 120 and 140: N_U(m ≥ 1) ≤ 2.6581 and 2.6984 (was 3.0101 and 3.0504), and N₁ ≤ 2.2583 (was 2.5036). N₀ and N_g are unchanged (they do not use Q).
+- **Ext** did not finish within 295 s (MMAX 440): POD.
+- Core m ≥ 1 is **not binding** at m = 0 for N_U in any model: core 2.66 against m = 0's 4.15 (B) / 4.59 (D).
+
+## 3. k-uniform (k244 = k239 with arb244 constants; rigorous, no Bessel evaluations)
+k244 changes only the cut constants and NINF, which are the arb244 k = ∞ uppers (4.22980 / 6.68204 core; 4.92542 / 8.65775 ext). The Olver lemmas are identical.
+
+| for all k ≥ 120 | core | ext | CUT = 3 (239) |
+|---|---|---|---|
+| N₀ ≤ | **4.23613** | **4.95468** | 3.8758 / 4.5261 |
+| N_g ≤ | **6.73435** | **8.89956** | 6.1330 / 8.0580 |
+| N₁(120) ≤ (Bessel-free majorant) | 12.055 | 17.216 | 10.936 / – |
+
+sup_{k ≥ K′} N_U (geometric cover of [120, 3·10⁴] at ratio 1.01, plus a monotone envelope beyond):
+| K′ | 120 | 125 | 130 | 134 | 140 | 143 | 150 | 160 | 200 | 1000 | 10⁴ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| core | **4.1502** | 4.1347 | 4.1195 | 4.1134 | 4.0985 | 4.0912 | 4.0732 | 4.0570 | 3.9852 | 3.6449 | 3.5906 |
+| ext | **9.7361** | 9.7144 | 9.6930 | 9.6813 | 9.6606 | 9.6504 | 9.6254 | 9.6000 | 9.4988 | 9.0360 | 8.8595 |
+
+The cover costs +5.2 % (core) and +1.7 % (ext) over the arb244 point value at 120. For k ≥ 3·10⁴ the crude envelope is 3.248 (core) / 8.623 (ext).
+The ext cover's B term is 1.307 against the true ≈ 1.03, the same looseness as in 239.
+
+## 4. Band (bound244 = bound238 CERT = 1, ARB = 1; Lemma 225 pairing, θ-term included)
+m = 0 inputs:
+- NU^ is the §3 cover value at the table k ≤ K (it is a sup over k ≥ K′, so it is valid).
+- Ng^ and N0^ are the §3 k-uniform values.
+- N1^ is the arb244 grid value at the table k ≤ K.
+- In model D these are multiplied by FD_D(CUT3)/FD_pol(CUT3). This is the 233 **heuristic** scaling, now also applied to N₀ and N₁.
+
+m ≥ 1 inputs:
+- D: arb238 CUT = 5, from the partial grid d244/{core,ext}_D_cut5.txt (core k ≤ 160, ext k ≤ 140). Where the grid ends, the value at the largest computed k < K is used (IND).
+- B: CUT = 3 d238 pol × the D ratio CUT5/CUT3 at k = 120 (N_g ×1.66/1.49, N_U ×1.49/1.70). This is **heuristic**.
+- m ≥ 1 is not binding anywhere (see the "max m ≥ 1" columns in the run), so these heuristics do not move x·y.
+
+| K | 120 | 125 | 130 | 135 | 140 | 145 | 150 | 155 | 160 |
+|---|---|---|---|---|---|---|---|---|---|
+| **B (pol_k16)** x·y | **1.858** | 1.582 | 1.363 | 1.187 | 1.035 | 0.917 | 0.818 | 0.734 | 0.659 |
+| B at CUT = 3 (238) | 1.439 | | | | | | | | |
+| **D (R200, arb-scaled)** x·y | **3.985** | 3.355 | 2.861 | 2.467 | 2.134 | 1.874 | 1.659 | 1.478 | 1.318 |
+| D at CUT = 3 (238) | 3.116 | | | | 1.682 | | | | |
+
+B at K = 120 uses: core N_U 4.150, N_g 6.734; ext N_U 9.736, N_g 8.900; y ≤ 1.180 and x ≤ 1.575.
+- The 2.0 target needs every remainder constant scaled by **≤ 1.043**; 2.5 allows 1.180.
+- D crosses 2.0 at **K = 143** (K = 141: 2.078, 142: 2.024, 143: 1.972). It crosses 2.5 at K = 135.
+
+**Inputs that are still CUT = 3 or uncertified (these are why the band is not CLOSED):**
+1. **y_S (216 arb grid + the 225 Lemma K cover, with N0MAX = 3.8546)** was computed with the C¹ cut. It is the "regular part" of a quantity that is infinite at CUT = 3 (Referee 238). It must be redone at CUT = 5 (frozen245/midk245 exist in scripts, but are not used here).
+   - Tolerance for B: x·y ≤ 2.0 survives y_S up to about 0.347 (currently 0.257, ×1.35).
+   - The Lemma K cover must also use N₀ ≤ 4.2361.
+2. m ≥ 1 for pol at CUT = 5 is heuristic. Ext m ≥ 1 at CUT = 5 is on a partial grid, and without the Q fix, for k > 140: POD.
+3. Model D's m = 0 values are heuristically scaled (233). A certified D per-cell file through arb244/k244 is needed: add `GSJ/USJ`; (H-mono) holds for D.
+4. Unchanged from 239: x_S (FLOAT), the ext far stand-ins, s2_k16/R200 weights, and the T/K float bisection.
+
+**Biggest lever:** the ext N_U S-local term, 9.74 against FD 4.22. That is 226 §5.3's exact local Bessel solve on S. With the FD value, B would sit around 1.4 and D around 3.0 at K = 120 (not computed).
+
+## 5. POD
+```
+cd /root/cyl/prod/final_proof/scripts
+P=120 bash pod244.sh      # arb238q CUT=5 (Q fix), D + pol, core + ext, 838 k's; arb244 m=0 on the same grid; k244 core/ext
+cp pod244_out/{core,ext}_D.txt   $SP/d244/{core,ext}_D_cut5.txt
+cp pod244_out/{core,ext}_pol.txt $SP/d244/{core,ext}_pol_cut5.txt   # bound244 B then reads these instead of the ratio heuristic
+ARB=1 CERT=1 python3 bound244.py B 120 125 130 135 140 145 150 155 160
+ARB=1 CERT=1 python3 bound244.py D 120 125 130 135 140 145 150 155 160
+```
+Pass criteria:
+- no Traceback;
+- every Riccati Q certifies for m ≤ 9 (core) / 14 (ext);
+- m ≥ 1 stays below m = 0 in N_U and N_g for B;
+- the arb244 grid maxima ≤ the §3 values.
+
+The expected wall time is under 40 min at P = 120.
+
+## Referee 244/245/246 (hostile; same section appended to all three docs)
+Reruns (OMP=1): `LAY=core CUT=5 NG=200 arb244.py 120` → N₀ ≤ 4.22698, N₁ ≤ 11.7558, N_g ≤ 6.29215, N_U ≤ 3.94337, 4.5 s ✓ (matches §2). `ARB=1 CERT=1 bound244.py B 120` → x·y 1.8580, y 1.1801, x 1.5745, margins ×1.043 (2.0) / ×1.180 (2.5) ✓. `eell246.py` → tcrit 19.49/19.02/17.73/**13.88**/1.01 ✓. sympy: ∫s′² = 10/7, ∫s″² = 120/7, sup s′ = 15/8, s‴(0) = s‴(1) = 60 ✓.
+
+**244.**
+- Lemma 244.1 CHECKED. In log variable Δχ = −s″(τ)/(L²t²), so [Δχ]_{r_i} ∝ s″(0), s″(1) = 0 for the smootherstep; (Δχ)′ ∈ L^∞ with bounded jumps (s‴ = 60 on both sides of each end, 0 outside: jump +60 in, not "∓60" — cosmetic). F₁ ∈ L² via ψ ∈ L^∞(S). Minimal-condition remark correct. **PROVED.**
+- m = 0 grid constants: **CLOSED (rigorous)** at the 10 k; k = 1500 missing but covered by §3 cover. ✓
+- k244 reuse of 239: the Olver lemmas live on (1, r₁), cut-independent; only NINF/cut constants change, reproduced to all digits. Accepted **CLOSED under H1–H4** (same hypotheses as 239).
+- Typo: §4 "N_g ×1.66/1.49, N_U ×1.49/1.70" — the run prints ratios N_g 1.492, N_U 1.704. Fix text.
+- Band B 1.858 / ×1.043: **REDUCED**, and thin. y_S is still a C¹-cut number (infinite-regular-part issue of Ref 238). 245's FD ratio ×1.0961 gives y_S ≈ 0.282 → x·y ≈ 1.90 (additive in y, my estimate); the Lemma K cover with N0MAX 3.8546 → 4.2361 adds more, unquantified. Tolerance 0.347 probably survives, but **B is not closed until y_S is rerun at CUT = 5**.
+- Model D 3.985, 2.0 at K ≥ 143: m = 0 still 233-heuristic scaled; **OPEN [120,142]**.
+- Inconsistency: 244's D uses a partial d244 m ≥ 1 grid (IND beyond it) while 245 has the full 17-k CUT = 5 grid plus rigorous lift245 cells. Use d245 + cells.
+
+**245.**
+- Lemma 245.1 CHECKED (pairing gives ‖∇δD‖ ≤ ((k−k_l)/k)‖∇D_l‖ ≤ ρ‖∇D_l‖, ‖ΔδD‖ ≤ ρ√(Ωk_h/ν)‖∇D_l‖), provided λ = iΩk (no real part) and slip data k-free, as stated. Lemma 245.2 / √(K/k) absorption of k^{1/4}: logic sound; accepted.
+- §4/§5 m = 0 are **superseded**. Consistent verdict with 244 certified m = 0: **B: x·y(120) = 1.858 (REDUCED: y_S, pol m ≥ 1 heuristic). D: 3.985, 2.0 reached only at K ≥ 143 (OPEN [120,142], m = 0 D-scaling heuristic).** 245's 1.433/1.728 (B) and 3.170/3.734 (D) are withdrawn.
+- "New binding term ext m = 1 N_U = 6.96": true only against FD m = 0 (4.67). Against certified m = 0 ext N_U (9.74 B cover) m = 1 is **not binding**; the binding term is the ext m = 0 S-local N_U (×2.27 over FD). V_U tightening is therefore second-order; 226 §5.3 local Bessel solve is the lever.
+- 244's Q fix supersedes 245's analytic Q₁ (core m ≥ 1 N_U 3.010 → 2.658).
+
+**246.**
+- Normalisation finding (loss in ‖q‖_e, not |q|): supported by §3 on the stand-in (2D abs 1.5–2.8×, SR 30–70× below 227). **IND**, N not converged.
+- Lemma SR CHECKED (Young per slice, m(t), Φ₀ exact). Inputs L_k uncertified → **REDUCED/POD** as stated.
+- Kármán flux: checked g₂ = 2Re Σ ω̄_j u_{jx} is odd in y for every j (ω_j parity (−1)^{j+1}, u_{jx} parity (−1)^j) ✓. F_tr − D → Q routing consistent with 218/234. **CLOSED given symmetry (POD assert).**
+- **t reconciliation — the doc conflates two quantities.** t = D_τ/D̂ ≈ 31.1 is 218's IND ratio for the *solution* f on the ring r ∈ [20,40] (N384, R = 100). 237's δ_τ^q = ‖(D_p+2)q‖_e/‖q‖_e ≈ 1.4–2.8 is the *source* multiplier on x ≥ R+10 (the [R,R+10] layer reaches 3.9e3). Neither is the Neumann t at R₀ = 200; δ_τ^q bounds only the data-part contribution to D_τ, not the trace part, which 246 §0.4 itself says dominates. So "margin ×5–10 in t" is **unsupported**. Neumann: **REDUCED, t at R₀ = 200 OPEN (POD: dp_ext + a D_τ/D̂ row on the orbit)**; RS threshold 13.9 is IND-input.
