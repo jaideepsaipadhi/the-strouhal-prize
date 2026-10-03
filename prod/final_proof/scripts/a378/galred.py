@@ -45,13 +45,16 @@ class Reduced:
             Hcols[e] = list(F)
         band = [np.eye(2*M+1)[M+m] for m in range(-M_in, M_in+1)]
         self.Q = []; self.W = []          # W: per-dof complex angular basis (2M+1, n_j) for the per-harmonic PC
+        cache = {}                        # v101: Q/W depend only on the column set -> build once per distinct set
         for j in range(C.n):
-            fl = []
-            if any(e not in outer for e in sup[j]): fl += band          # touches the inner zone: Fourier band only
-            else:                                                       # (zone convention: r_d node dofs carry M_in)
-                for e in sorted(sup[j] & set(outer)): fl += Hcols[e]
-            self.Q.append(orth(packcols(fl)))
-            U, sv, _ = np.linalg.svd(np.array(fl).T, full_matrices=False); self.W.append(U[:, sv > tol*sv.max()])
+            if any(e not in outer for e in sup[j]): key = 'band'         # touches the inner zone: Fourier band only
+            else: key = tuple(sorted(sup[j] & set(outer)))               # (zone convention: r_d node dofs carry M_in)
+            if key not in cache:
+                fl = band if key == 'band' else [v for e in key for v in Hcols[e]]
+                U, sv, _ = np.linalg.svd(np.array(fl).T, full_matrices=False)
+                cache[key] = (orth(packcols(fl)), U[:, sv > tol*sv.max()])
+                log(f"[galred] basis set {key if key == 'band' else key[:3]} built ({len(cache)} sets, dof {j}/{C.n})")
+            self.Q.append(cache[key][0]); self.W.append(cache[key][1])
         self.dims = [q.shape[1] for q in self.Q]; self.N = sum(self.dims) + 1
         log(f"[galred] K={K} M={M} n_radial={C.n} outer elems {outer} (trunc err {max(self.trunc.values()):.1e}); reduced N={self.N} vs full {gc.x_len(size)}")
     def full(self, y):
