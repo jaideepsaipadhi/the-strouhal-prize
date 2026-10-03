@@ -1,0 +1,5 @@
+[Re=65 it   0] |R|=5.383e-03 k0=7.6e-03 k1=3.6e-07 k2=4.1e-11 ph=1e-17 Om=0.4791847999 St=0.15252926 Cd=1.550202 pc=OseenPC:0 dt=0.0s rss=0.12G mem=0.58G
+[Re=65 it   1] |R|=9.540e-05 k0=1.0e-04 k1=1.1e-04 k2=5.7e-05 ph=1e-17 Om=0.4788358789 St=0.15241819 Cd=1.548466 lam=1 gmres=71 eta=1.0e-02 defl=17 pc=OseenPC:1 dt=14.8s rss=0
+[Re=65 it   2] |R|=2.303e-08 k0=2.0e-08 k1=3.0e-08 k2=2.0e-08 ph=1e-17 Om=0.4788349906 St=0.15241791 Cd=1.548464 lam=1 gmres=69 eta=2.8e-04 defl=26 pc=OseenPC:2 dt=15.4s rss=0
+[Re=65 it   3] |R|=4.840e-11 k0=3.8e-11 k1=6.7e-11 k2=4.5e-11 ph=3e-17 Om=0.4788349909 St=0.15241791 Cd=1.548464 lam=1 gmres=53 eta=2.2e-03 defl=28 pc=OseenPC:3 dt=11.1s rss=0
+[gal_newton] done: converged=True |R|=4.840e-11 Re=65

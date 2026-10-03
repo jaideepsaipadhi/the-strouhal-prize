@@ -35,6 +35,63 @@ TWO_PI = gc.TWO_PI
 BASE_VORTICITY = True   # integration: gal_core now uses the TOTAL vorticity
 
 
+# ================================================================ enrichment (ENRICH_SPEC v90, piece P5)
+# Off (basis.n_enr == 0 / absent): every code path below is the pre-v90 one, bit-identical.
+# On: test functions of row (k, m, i) are conj(phi_{k,i}) (Core.test_fields(r, k)), input columns of
+# harmonic kp use phi_{kp,j} (basis.eval(r, d, kp)); k = 0 enrichment rows/cols are the identity.
+# ================================================================ two-zone split (ZONE_SPEC v93, piece P5)
+# Off (core.zone is None / absent): no new code path.  On: dense arrays with inactive entries == 0; the
+# apply is the dense apply restricted to act (inputs masked, outputs masked), packing via ZoneLayout.
+def _zone(core):
+    return getattr(core, "zone", None)
+
+
+def _zmask(core, a):
+    """Zero inactive (m, j) entries of a (2K+1, 2M_out+1, n) array (zone on); identity otherwise."""
+    z = _zone(core)
+    return a if z is None else a * np.asarray(z.act, bool)[None]
+
+
+def _enr(core):
+    b = core.basis
+    return int(getattr(b, "n_enr", 0) or 0) > 0 and getattr(b, "enr_slice", None) is not None
+
+
+def _enr_sl(core):
+    return core.basis.enr_slice
+
+
+def _beval(core, r, d, k):
+    return core.basis.eval(r, d, k) if _enr(core) else core.basis.eval(r, d)
+
+
+def _tests_k(core, r):
+    """Stacked per-harmonic test fields (2K+1, 2M+1, nr, n) for k = -K..K (enriched only)."""
+    T = [core.test_fields(r, int(k)) for k in gf.kvec(core.K)]
+    return np.stack([t[0] for t in T]), np.stack([t[1] for t in T])
+
+
+def _accum(core, out, Fr, Ft, r, w):
+    """out += <F, A y> over one quadrature chunk (per-k tests iff enriched)."""
+    W = (TWO_PI * w * r)[None, None, :]
+    if not _enr(core):
+        Ar, At = core.test_fields(r)
+        out += np.einsum("kmq,mqj->kmj", Fr * W, Ar.conj(), optimize=True)
+        out += np.einsum("kmq,mqj->kmj", Ft * W, At.conj(), optimize=True)
+        return
+    Ar, At = _tests_k(core, r)
+    out += np.einsum("kmq,kmqj->kmj", Fr * W, Ar.conj(), optimize=True)
+    out += np.einsum("kmq,kmqj->kmj", Ft * W, At.conj(), optimize=True)
+
+
+def _k0_identity(core, out, dc):
+    """k = 0 inactive enrichment slots: R[0,:,enr] = c[0,:,enr]  =>  dR[0,:,enr] = dc[0,:,enr]."""
+    if _enr(core):
+        sl = _enr_sl(core)
+        out[core.K][:, sl] = dc[core.K][:, sl]
+    return out
+
+
 # ================================================================ core linearisation
 def _lin_momentum(core, c, Om, dc, dOm, r, real=True, base=True):
     """dF_r, dF_th at radii r (the linearisation of Core.momentum)."""
@@ -128,22 +185,23 @@ def jac_array(core, c, Om, dc, dOm=0.0, real=True, bc_rows=None, base=True):
     """dR = J(c,Om)[dc, dOm] as a (2K+1, 2M+1, n) array (same path as Core.residual)."""
     K, M, n = core.K, core.M, core.n
     dc = np.asarray(dc, complex)
+    zon = _zone(core) is not None
+    if zon:
+        dc = _zmask(core, dc)
     out = np.zeros((2 * K + 1, 2 * M + 1, n), complex)
     rq, wq = core.rq, core.wq
     for s in range(0, len(rq), core.chunk):
         r, w = rq[s:s + core.chunk], wq[s:s + core.chunk]
         dFr, dFt = _lin_momentum(core, c, Om, dc, dOm, r, real=real, base=base and core.base)
-        Ar, At = core.test_fields(r)
-        W = (TWO_PI * w * r)[None, None, :]
-        out += np.einsum("kmq,mqj->kmj", dFr * W, Ar.conj(), optimize=True)
-        out += np.einsum("kmq,mqj->kmj", dFt * W, At.conj(), optimize=True)
+        _accum(core, out, dFr, dFt, r, w)
+    _k0_identity(core, out, dc)
     use = core.use_bc_rows if bc_rows is None else bc_rows
     if use:
         with _OmegaCtx(core, Om):
             out = _apply_rows_lin(core, dc, out, complex_ext=not real)
         if dOm != 0 and _rows_use_omega():
             out += dOm * _rows_dOmega(core, c, np.zeros_like(out), Om)
-    return out
+    return _zmask(core, out) if zon else out
 
 
 def _domega(core, c, real=True, Om=None):
@@ -153,17 +211,14 @@ def _domega(core, c, real=True, Om=None):
     for s in range(0, len(core.rq), core.chunk):
         r, w = core.rq[s:s + core.chunk], core.wq[s:s + core.chunk]
         pur, put, _, _ = core.fields(c, r)
-        Ar, At = core.test_fields(r)
-        W = (TWO_PI * w * r)[None, None, :]
-        out += np.einsum("kmq,mqj->kmj", kv * pur * W, Ar.conj(), optimize=True)
-        out += np.einsum("kmq,mqj->kmj", kv * put * W, At.conj(), optimize=True)
+        _accum(core, out, kv * pur, kv * put, r, w)
     if core.use_bc_rows:
         with _OmegaCtx(core, Om):
             out = _apply_rows_lin(core, np.zeros_like(c), out, complex_ext=not real)
         if _rows_use_omega():
             assert Om is not None, "hook rows depend on Omega: pass Om"
             out += _rows_dOmega(core, c, np.zeros_like(out), Om)
-    return out
+    return _zmask(core, out) if _zone(core) is not None else out
 
 
 dR_dOmega = _domega  # Omega column u = dR/dOm = <ik u, A y> (the d_tau term)
@@ -187,6 +242,11 @@ def jac_action(x, v, size=None):
     if isinstance(x, State):
         return _state_action(x, v)
     C, c, Om = _ctx(x, size)
+    z = _zone(C)
+    if z is not None:                                   # ZONE_SPEC sec.2 packing (ZoneLayout)
+        dc = z.unpack(np.asarray(v[:-1]))
+        dR = jac_array(C, c, Om, dc, float(v[-1]))
+        return np.concatenate([np.asarray(z.pack(dR)).ravel().real, [_phase_lin(C, dc, size)]])
     dc = gf.unpack(np.asarray(v[:-1]).reshape(-1, C.n), C.K, C.M, -1)
     dR = jac_array(C, c, Om, dc, float(v[-1]))
     return np.concatenate([gf.pack(dR, -1).ravel().real, [_phase_lin(C, dc, size)]])
@@ -314,6 +374,8 @@ def _trace_rows_c(core, Om, k, kp, bm):
     if _is_galbc(core):
         bc = gc._bc
         Omh = getattr(core, "Omega_current", None) if not _rows_use_omega() else Om
+        if Omh is None:
+            Omh = Om                                     # v97: PC build runs before any residual call -> use the given Om (as gal_pc does)
         if Omh is None:                                  # mirrors gal_bc.boundary_rows: no silent default
             raise ValueError("gal_jac._trace_rows_c: Omega not given and core.Omega_current unset")
         Omh = float(Omh)
@@ -353,21 +415,29 @@ def _modes_of(core, c, q, r, base):
     """Fields (u_r, u_th, zeta) of harmonic q of c (+ base if requested), shape (2M+1, nr)."""
     K = core.K
     cq = np.zeros_like(c)
-    cq[K] = c[K + q]
+    iq = K + q if _enr(core) else K       # enriched: harmonic q must be evaluated with phi_q
+    cq[iq] = c[K + q]
     ur, ut, z, _ = core.fields(cq, r)
     if base:
         br, bt, bz, _ = core.base_fields(r)
         ur, ut = ur + br, ut + bt
         if BASE_VORTICITY:
             z = z + bz
+    if iq != K:
+        return ur[iq], ut[iq], z[iq]          # q != 0: no base (base only enters q = 0)
     return ur[K], ut[K], z[K]
 
 
-def block(core, c, Om, k, kp, bm=None):
-    """Complex-linear block dR_k / dc_kp (k, kp in -K..K) of J(c,Om) (real=False extension),
+def block(core, c, Om, k, kp, bm=None, compact=False):
+    """compact=True (ZONE_SPEC sec.4): returns {(m, dm): ndarray (n_m, n_{m+dm})}, rows act[m] (output mode m),
+    cols act[m+dm] (input mode), m, m+dm in -M..M, |dm| <= bm; never forms the (2M+1, n, n) dense block.
+    Works zone on or off (off: n_m = n).  Default (compact=False) is unchanged.
+    Complex-linear block dR_k / dc_kp (k, kp in -K..K) of J(c,Om) (real=False extension),
     as a csc matrix ((2M+1)n)^2, index (m+M)*n + j.  The mean field entering is harmonic
     q = k - kp of c (+ the base flow when q = 0); m-coupling |m - m'| <= bm (None: all).
     time_mean_block(k) = block(k, k) evaluated about the time average (c_0 + base)."""
+    if compact:
+        return _block_compact(core, c, Om, k, kp, bm)
     K, M, n = core.K, core.M, core.n
     q = k - kp
     nm = 2 * M + 1
@@ -381,10 +451,10 @@ def block(core, c, Om, k, kp, bm=None):
             r, w = core.rq[s:s + core.chunk], core.wq[s:s + core.chunk]
             ri = 1 / r
             Ur, Ut, Z = _modes_of(core, c, q, r, base=diag and core.base)
-            Ar, At = core.test_fields(r)                          # (nm, nr, n)
+            Ar, At = core.test_fields(r, k) if _enr(core) else core.test_fields(r)   # (nm, nr, n)
             ArW = Ar.conj() * (TWO_PI * w * r)[None, :, None]
             AtW = At.conj() * (TWO_PI * w * r)[None, :, None]
-            P0, P1, P2, P3 = (b.eval(r, dd) for dd in range(4))   # (nr, n)
+            P0, P1, P2, P3 = (_beval(core, r, dd, kp) for dd in range(4))   # (nr, n), harmonic kp
             m_ = mv[:, None, None]
             dur = 1j * m_ * P0[None] * ri[None, :, None]           # per input m'
             dut = -P1[None].repeat(nm, 0)
@@ -420,12 +490,16 @@ def block(core, c, Om, k, kp, bm=None):
         Tc = _trace_rows_c(core, Om, k, kp, bm)
     I, Jx = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
     done = set()
+    k0id = _enr(core) and k == 0 and kp == 0
+    sl0 = _enr_sl(core) if k0id else None
     for d, B in blocks.items():
         for mo in range(nm):
             mi = mo - d
             if not (0 <= mi < nm):
                 continue
             Bm = B[mo]
+            if k0id and d == 0:
+                Bm = Bm.copy(); Bm[sl0] = 0; Bm[sl0, sl0] = np.eye(n)[sl0, sl0]
             if use_rows:
                 Bm = Bm.copy()
                 Bm[ti] = TR[mo] @ B[mo]
@@ -442,6 +516,130 @@ def block(core, c, Om, k, kp, bm=None):
             nz = Bm != 0
             rows.append(mo * n + I[nz]); cols.append(mi * n + Jx[nz]); vals.append(Bm[nz])
     N = nm * n
+    if not rows:
+        return sp.csc_matrix((N, N), dtype=complex)
+    return sp.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(N, N))
+
+
+def _act_idx(core):
+    """Per-m active radial indices (list over m = -M..M, index m+M)."""
+    z = _zone(core)
+    if z is None:
+        a = np.arange(core.n)
+        return [a] * (2 * core.M + 1)
+    act = np.asarray(z.act, bool)
+    return [np.nonzero(act[i])[0] for i in range(act.shape[0])]
+
+
+def _block_compact(core, c, Om, k, kp, bm=None, slab=16):
+    """Compact per-m blocks; same quadrature/einsum as block(), streamed in output-m slabs of <= slab.
+    Accumulated rows: act[m] plus any extra Galerkin rows the trace-row map TR[m] combines (exact
+    whatever the hook's row support); restricted to act[m] at the end."""
+    K, M, n = core.K, core.M, core.n
+    q = k - kp
+    nm = 2 * M + 1
+    bm = 2 * M if bm is None else min(int(bm), 2 * M)
+    mv = core.mv
+    diag = (q == 0)
+    A = _act_idx(core)
+    use_rows = core.use_bc_rows
+    if use_rows:
+        ti, TR = _probe_R(core, Om)
+        Tc = _trace_rows_c(core, Om, k, kp, bm)
+    rowsel = []
+    for mo in range(nm):
+        rs = A[mo]
+        if use_rows:
+            ex = np.nonzero(np.any(TR[mo] != 0, axis=0))[0]
+            rs = np.union1d(rs, ex)
+        rowsel.append(rs)
+    acc = {}                                              # (mo, d) -> (len(rowsel[mo]), n_mi)
+    if abs(q) <= K:
+        for s in range(0, len(core.rq), core.chunk):
+            r, w = core.rq[s:s + core.chunk], core.wq[s:s + core.chunk]
+            ri = 1 / r
+            Ur, Ut, Z = _modes_of(core, c, q, r, base=diag and core.base)
+            Ar, At = core.test_fields(r, k) if _enr(core) else core.test_fields(r)
+            wr = (TWO_PI * w * r)[:, None]
+            P0, P1, P2, P3 = (_beval(core, r, dd, kp) for dd in range(4))
+            for mo in range(nm):
+                m = mv[mo]
+                rs = rowsel[mo]
+                ArW = Ar[mo][:, rs].conj() * wr; AtW = At[mo][:, rs].conj() * wr
+                for d in range(-bm, bm + 1):
+                    mi = mo - d
+                    if not (0 <= mi < nm):
+                        continue
+                    a = d + M
+                    if not (0 <= a < nm):
+                        continue
+                    cs = A[mi]
+                    if len(cs) == 0 or len(rs) == 0:
+                        continue
+                    mp = mv[mi]
+                    p0, p1, p2, p3 = P0[:, cs], P1[:, cs], P2[:, cs], P3[:, cs]
+                    rc = ri[:, None]
+                    dur = 1j * mp * p0 * rc
+                    dut = -p1
+                    dz = -(p2 + p1 * rc - mp ** 2 * p0 * rc ** 2)
+                    zd, Urd, Utd = Z[a][:, None], Ur[a][:, None], Ut[a][:, None]
+                    gr = -(zd * dut + dz * Utd)
+                    gt = zd * dur + dz * Urd
+                    if diag and d == 0:
+                        dz1 = -(p3 + p2 * rc - p1 * rc ** 2 - mp ** 2 * p1 * rc ** 2 + 2 * mp ** 2 * p0 * rc ** 3)
+                        kk = 1j * k * Om
+                        gr = gr + kk * dur + core.nu * 1j * m * dz * rc
+                        gt = gt + kk * dut - core.nu * dz1
+                    blk = ArW.T @ gr + AtW.T @ gt
+                    key = (mo, d)
+                    if key in acc:
+                        acc[key] += blk
+                    else:
+                        acc[key] = blk
+    k0id = _enr(core) and k == 0 and kp == 0
+    out = {}
+    keys = set(acc)
+    if use_rows:
+        keys |= {(mo, mo - mi) for (mo, mi) in Tc}
+    for (mo, d) in sorted(keys):
+        mi = mo - d
+        rs, cs, ra = rowsel[mo], A[mi], A[mo]
+        B = acc.get((mo, d))
+        if B is None:
+            B = np.zeros((len(rs), len(cs)), complex)
+        if k0id and d == 0:
+            sl = np.arange(n)[_enr_sl(core)]
+            B = B.copy()
+            pr = np.isin(rs, sl); B[pr] = 0
+            for t, j in enumerate(rs):
+                if j in sl:
+                    hit = np.nonzero(cs == j)[0]
+                    if len(hit):
+                        B[t, hit[0]] = 1
+        if use_rows:
+            B = B.copy()
+            full = np.zeros((n, len(cs)), complex); full[rs] = B
+            tr = TR[mo] @ full
+            if (mo, mi) in Tc:
+                tr = tr + Tc[(mo, mi)][:, cs]
+            full[ti] = tr
+            B = full[rs]
+        B = B[np.searchsorted(rs, ra)]
+        out[(int(mv[mo]), int(-d))] = B
+    return out
+
+
+def compact_to_csc(core, blocks):
+    """Assemble compact blocks into the compact-index csc (m-major over active (m, j)); for tests / PC."""
+    A = _act_idx(core); M = core.M
+    off = np.concatenate([[0], np.cumsum([len(a) for a in A])])
+    rows, cols, vals = [], [], []
+    for (m, dm), B in blocks.items():
+        if B.size == 0:
+            continue
+        I, Jx = np.nonzero(B)
+        rows.append(off[m + M] + I); cols.append(off[m + dm + M] + Jx); vals.append(B[I, Jx])
+    N = int(off[-1])
     if not rows:
         return sp.csc_matrix((N, N), dtype=complex)
     return sp.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(N, N))

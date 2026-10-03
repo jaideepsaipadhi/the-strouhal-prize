@@ -1,0 +1,6 @@
+[gal_bc] row-B DtN = symbol (auto; M=300, threshold 350)
+closure M=300 built 1.9s
+   GN 0: |F| 4.536e-03 (lam 1.0)
+   GN 1: |F| 4.423e-03 (lam 1.0)
+   GN 2: |F| 4.409e-03 (lam 1.0)
+DtN outflow: strong residual/max|zeta| k=0 max 1.1e-02 med 5.4e-03 | k=1 max 2.2e-01 med 5.7e-02 (34s)

@@ -1,0 +1,10 @@
+[galred] K=2 M=320 n_radial=33 outer elems [6, 7] (trunc err 7.7e-07); reduced N=3726 vs full 15867
+seed: |full - Q red(full)| / |full| = 1.79e-01
+[gal_bc] row-B DtN = symbol (auto; M=320, threshold 350)
+it 0: |F_red| 1.760e+03  Omega 0.47918480
+it 1: |F_red| 1.474e+02  Omega 0.42881565  (gmres 159 its, lam 1.0, 114s)
+it 2: |F_red| 9.083e+00  Omega 0.43906625  (gmres 239 its, lam 1.0, 162s)
+it 3: |F_red| 1.094e-01  Omega 0.44075787  (gmres 158 its, lam 1.0, 106s)
+it 4: |F_red| 1.642e-03  Omega 0.44051928  (gmres 162 its, lam 1.0, 106s)
+it 5: |F_red| 1.078e-07  Omega 0.44051858  (gmres 195 its, lam 1.0, 130s)
+it 6: |F_red| 8.464e-12  Omega 0.44051858  (gmres 158 its, lam 1.0, 109s)

@@ -1,0 +1,18 @@
+[313 ref] table /tmp/claude-0/k0cache/M24_R300.npz  meta {"M": 24, "R": 300.0, "Re": 65.0, "z": 4875.0, "N": 7407, "J": 7433, "top_prec": 14291, "tail": 7.301775345259425e-33, "version": 1, "gpoly": null, "seconds": 109.41784143447876, "max_rad": 8.31031740
+[313 ref] M=24 R=300 L=2 Nr=64 Mref=512  |X|max 10.399  residual 1.65e-11  [0.8s]  max|Xref - Xtab| = 2.487e-04 (rel to max|X| 2.391e-05; per-column rel max 2.395e-05)
+[313 ref] M=24 R=300 L=2 Nr=64 Mref=768  |X|max 10.399  residual 2.47e-11  [1.2s]  max|Xref - Xtab| = 2.487e-04 (rel to max|X| 2.391e-05; per-column rel max 2.395e-05)
+[313 ref] M=24 R=300 L=2 Nr=96 Mref=512  |X|max 10.399  residual 1.02e-10  [1.6s]  max|Xref - Xtab| = 2.487e-04 (rel to max|X| 2.391e-05; per-column rel max 2.395e-05)
+[313 ref] M=24 R=300 L=2 Nr=96 Mref=768  |X|max 10.399  residual 1.18e-10  [2.5s]  max|Xref - Xtab| = 2.487e-04 (rel to max|X| 2.391e-05; per-column rel max 2.395e-05)
+[313 ref] M=24 R=300 L=4 Nr=64 Mref=512  |X|max 10.399  residual 4.78e-12  [0.8s]  max|Xref - Xtab| = 6.956e-09 (rel to max|X| 6.690e-10; per-column rel max 6.701e-10)
+[313 ref] M=24 R=300 L=4 Nr=64 Mref=768  |X|max 10.399  residual 4.75e-12  [1.1s]  max|Xref - Xtab| = 6.957e-09 (rel to max|X| 6.690e-10; per-column rel max 6.701e-10)
+[313 ref] M=24 R=300 L=4 Nr=96 Mref=512  |X|max 10.399  residual 3.53e-11  [1.8s]  max|Xref - Xtab| = 6.957e-09 (rel to max|X| 6.690e-10; per-column rel max 6.702e-10)
+[313 ref] M=24 R=300 L=4 Nr=96 Mref=768  |X|max 10.399  residual 3.52e-11  [2.3s]  max|Xref - Xtab| = 6.957e-09 (rel to max|X| 6.690e-10; per-column rel max 6.702e-10)
+[313 ref] reference self-spread over (L, Nr, Mref) variations: 2.486e-04
+[313 ref] table /tmp/claude-0/k0cache/M24_R300.npz  meta {"M": 24, "R": 300.0, "Re": 65.0, "z": 4875.0, "N": 7407, "J": 7433, "top_prec": 14291, "tail": 7.301775345259425e-33, "version": 1, "gpoly": null, "seconds": 109.41784143447876, "max_rad": 8.31031740
+[313 ref] M=24 R=300 L=6 Nr=96 Mref=512  |X|max 10.399  residual 1.32e-11  [1.7s]  max|Xref - Xtab| = 2.382e-12 (rel to max|X| 2.291e-13; per-column rel max 2.294e-13)
+[313 ref] M=24 R=300 L=6 Nr=128 Mref=512  |X|max 10.399  residual 4.25e-11  [3.5s]  max|Xref - Xtab| = 1.933e-12 (rel to max|X| 1.859e-13; per-column rel max 1.862e-13)
+[313 ref] M=24 R=300 L=8 Nr=96 Mref=512  |X|max 10.399  residual 6.71e-12  [1.8s]  max|Xref - Xtab| = 1.322e-12 (rel to max|X| 1.271e-13; per-column rel max 1.272e-13)
+[313 ref] M=24 R=300 L=8 Nr=128 Mref=512  |X|max 10.399  residual 2.48e-11  [3.2s]  max|Xref - Xtab| = 3.109e-12 (rel to max|X| 2.989e-13; per-column rel max 2.994e-13)
+[313 ref] M=24 R=300 L=12 Nr=96 Mref=512  |X|max 10.399  residual 3.08e-12  [1.6s]  max|Xref - Xtab| = 5.554e-11 (rel to max|X| 5.341e-12; per-column rel max 5.349e-12)
+[313 ref] M=24 R=300 L=12 Nr=128 Mref=512  |X|max 10.399  residual 1.01e-11  [3.3s]  max|Xref - Xtab| = 1.311e-12 (rel to max|X| 1.261e-13; per-column rel max 1.263e-13)
+[313 ref] reference self-spread over (L, Nr, Mref) variations: 5.797e-11

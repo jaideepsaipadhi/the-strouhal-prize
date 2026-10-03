@@ -1,0 +1,4 @@
+   GN 0: |F| 2.255e-03 (lam 1.0)
+   GN 1: |F| 2.126e-03 (lam 1.0)
+   GN 2: |F| 2.125e-03 (lam 1.0)
+n=20 Nr=16 N=2432  (53s)  strong residual/max|zeta| k=0: max 1.1e-02 med 4.9e-03 | k=1: max 2.2e-01 med 7.7e-02

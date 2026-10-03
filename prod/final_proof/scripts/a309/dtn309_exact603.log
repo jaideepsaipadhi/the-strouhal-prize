@@ -1,0 +1,12 @@
+[tables] M=603 R=300 k=0 Om=0.472: max|I^_j(arb) - float| <= 4.331e-19 (j<=2M+2);  max rel|G_n(arb) - float| <= 3.359e-16 (n<=M)   [14.4s]
+[visible] rank(tau=1e-06) = 32 of N=1207; S_0=9.856e-01, S_r=1.190e-06   [39.2s]
+[gal_bc] row-B DtN = exact (explicit; M=603, threshold 350)
+[exact] declared rank r = 52
+[exact] eps_vis := ||E V_r S_r^-1||_F <= 1.1572e-09   (row-B defect per unit visible trace = R*eps = 3.4716e-07);  ||Delta||_F <= 1.517e-10;  relative to ||om_r||_F (>= 7.060e-01): 1.639e-09   [55.1s]
+  largest visible-direction defects |E w_j| (j = singular index): j=31: 1.055e-09, j=30: 4.002e-10, j=29: 2.212e-10, j=28: 1.111e-10, j=27: 5.205e-11
+[tables] M=603 R=300 k=1 Om=0.472: max|I^_j(arb) - float| <= 4.331e-19 (j<=2M+2);  max rel|G_n(arb) - float| <= 4.137e-16 (n<=M)   [2.3s]
+[visible] rank(tau=1e-06) = 32 of N=1207; S_0=9.856e-01, S_r=1.190e-06   [40.7s]
+[gal_bc] row-B DtN = exact (explicit; M=603, threshold 350)
+[exact] declared rank r = 52
+[exact] eps_vis := ||E V_r S_r^-1||_F <= 1.1682e-09   (row-B defect per unit visible trace = R*eps = 3.5047e-07);  ||Delta||_F <= 1.517e-10;  relative to ||om_r||_F (>= 2.758e+00): 4.235e-10   [42.1s]
+  largest visible-direction defects |E w_j| (j = singular index): j=31: 1.068e-09, j=30: 4.006e-10, j=29: 2.216e-10, j=28: 1.080e-10, j=27: 5.151e-11

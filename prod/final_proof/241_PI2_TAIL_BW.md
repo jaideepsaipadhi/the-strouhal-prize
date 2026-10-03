@@ -1,5 +1,7 @@
 # 241. Π-leakage: the m-tail proved and the finite part in arb; the B_w part of E_ce under X_A, replaced by the K-split leakage
 
+> **2026-10-01 — v67: production BC is DTN (309); 0F statements superseded.**
+
 Inputs: 230 (+ Referee 230/231), 231 (X_A, U♭, Lemma W′), 182 §2/§7 + ledger v31 (c_χ), 222 §1.2–1.4, 209 §1–2 (G3, Λ tables),
 gal/BASIS_SPEC.md (R-100, flux dof), usup209_pol_k16_1_100.json (per-cell Λ₀, Λ₀′; 164 label).
 New scripts (scripts/): `leak241_arb.py` (python-flint arb, closed forms; m = 0 exact ‖Π₁‖, m = 1..20 all constants, the analytic

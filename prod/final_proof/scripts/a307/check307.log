@@ -1,0 +1,4 @@
+basis 31 (Hermite n<=31 + 16 bumps), flux-free dim 30
+(i)   sup <Lf,w>/Q(w)   = 0.01147   (certified <= 0.40738)
+(ii)  sup ||psi||/||w|| = 1.13954   (certified kappa <= 1.22277)
+(iii) sup ||K psi||/||psi|| = 0.93088 (certified c_K^w <= 1.17868)

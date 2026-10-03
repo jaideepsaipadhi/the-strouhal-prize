@@ -508,7 +508,8 @@ def dd_tables_from_arb(T):
 def _key(core, prec, Re):
     b = core.basis
     s = json.dumps({"v": VERSION, "el": [list(map(float.hex, map(float, e))) for e in b.elems], "p": list(b.p),
-                    "npts": core.npts, "M": core.M, "prec": prec, "Re": float(Re), "flush": FLUSH, "hn": [float(h).hex() for h in b.hnode]})
+                    "npts": core.npts, "M": core.M, "prec": prec, "Re": float(Re), "flush": FLUSH, "hn": [float(h).hex() for h in b.hnode]}
+                   | ({"zone": [float(core.zone.r_d).hex(), int(core.zone.M_in)]} if getattr(core, "zone", None) is not None else {}))
     return hashlib.sha1(s.encode()).hexdigest()[:16]
 
 

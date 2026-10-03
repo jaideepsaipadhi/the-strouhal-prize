@@ -1,0 +1,3 @@
+street model at R (A1=1): sup|U1| 0.02882  sup|om1| 0.01675  sup|grad om1| 0.009018
+per A1^2:  D_w(S) = 0.1776   sup_tau||phi_R||_w = 0.0726
+per A1^2:  sup|w_R| = 0.002395   sup W|u_R| = 0.04252   sup|om_R| = 0.0007668 (= BL |d_y u_R|)   sup W|om_R| = 0.01288

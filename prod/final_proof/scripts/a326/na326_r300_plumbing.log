@@ -1,0 +1,9 @@
+[na326] WARNING: checkpoint meta has no bc_m0; using env GAL_BC_M0=DTN
+[na326] WARNING: checkpoint meta has no dtn_k0; using env GAL_DTN_K0=(default)
+[na326] WARNING: checkpoint meta has no dtn_knz; using env GAL_DTN_KNZ=(default)
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+[na326] /tmp/claude-0/sd/r300.npz: size 12,6,24,2 R=300 Om=0.4791847999 bc_m0=DTN dtn_k0=off dtn_knz=off rowB(k!=0)=symbol
+[na326] packed J0 (Fix(S)) n = 1176 dense=True  [94.9s]
+[na326] Grams built  [145.9s]
+[na326] N_A^h,S = 1.153719e+03   (next: 4.1540e+02, 3.3747e+02, 2.6923e+02);  1/nu = 32.5000  [147.7s]
+[na326] top singular vector: energy share by m (largest): m=1 0.216, m=2 0.188, m=3 0.066, m=4 0.065, m=6 0.052

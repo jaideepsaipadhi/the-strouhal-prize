@@ -1,0 +1,12 @@
+L = [0.1828980918 +/- 3.45e-11]
+m=0 edge D: kappa0 0.028836533 g0 52.087299 ab 0.95445369 bb 1550.9798
+      ||Pi1|| in [1.34647429487 +/- 3.14e-12]   ||Pi2|| = kappa g in [1.502017133 +/- 3.84e-10]
+m=0 edge N: kappa0 0.027706890 g0 57.850930 ab 1.0405851 bb 2068.4783
+      ||Pi1|| in [1.41259776637 +/- 1.06e-12]   ||Pi2|| = kappa g in [1.602869347 +/- 2.19e-10]
+Traceback (most recent call last):
+  File "/root/cyl/prod/final_proof/scripts/c1_260_arb.py", line 157, in <module>
+    print(f"m={m:3d} edge {e}: kappa {k2.sqrt().str(6, radius=False)} g {G.sqrt().str(6, radius=False)} bb/G {(bb/G).str(5, radius=False) if G != 0 else '-'}"
+BrokenPipeError: [Errno 32] Broken pipe
+m=0 D: kappa [0.028836533 +/- 3.26e-10] g [52.087299 +/- 2.58e-9] ||Pi2|| [1.5020171 +/- 3.34e-8] ||Pi1|| [1.3464743 +/- 5.14e-9] loc-coef [0.202013 +/- 2.70e-8]  [alpha [0.00083155 +/- 4.35e-9] beta [1551.0 +/- 0.0202] gamma [0.95445 +/- 3.70e-6]]
+m=0 N: kappa [0.027706890 +/- 9.53e-11] g [57.850930 +/- 4.57e-7] ||Pi2|| [1.6028693 +/- 4.68e-8] ||Pi1|| [1.4125978 +/- 3.37e-8] loc-coef [0.194099 +/- 3.63e-7]  [alpha [0.00076767 +/- 1.76e-9] beta [2068.5 +/- 0.0218] gamma [1.0406 +/- 1.49e-5]]
+m= 1: kappa [0.61282664 +/- 1.63e-10] g [1.3812013 +/- 4.16e-8] (crude [2.6647 +/- 1.70e-5]) ||Pi2|| [0.84643698 +/- 2.50e-9] ||Pi1||<= 1.210948 tri 1.846437 loc-coef 0.191869 rad(Pi2) 2.3e-174

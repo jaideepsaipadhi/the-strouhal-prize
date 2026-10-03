@@ -1,0 +1,4 @@
+[313 build] M=16 R=300.0 Re=65.0 z=4875  N=7399 J=7417 top prec=14291 bits  tail <= 6.237e-33   [0.1s]
+[313 build] 29 chunks, prec 834..14205 bits, 1 procs
+[313 build] done: max|X| = 20.3125  max rad = 1.773e-15  [45.8s]
+[313 polytest] M=16 R=300 z=4875: G_n = lam(-1 + 2.104e-08 n^2): all entries overlap exact: True;  max |X_arb - X_exact| <= 6.386e-33 (rigorous);  max float-mid diff 4.036e-36;  max rad 1.773e-15;  max|X| 20.31

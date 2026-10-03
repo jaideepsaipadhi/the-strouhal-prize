@@ -1,0 +1,11 @@
+[na347] WARNING: checkpoint meta has no bc_m0; using env GAL_BC_M0=(default)
+[na347] WARNING: checkpoint meta has no dtn_k0; using env GAL_DTN_K0=(default)
+[na347] WARNING: checkpoint meta has no dtn_knz; using env GAL_DTN_KNZ=(default)
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+[na347] /tmp/claude-0/sd/r300.npz: size 12,6,24,2 R=300 Om=0.4791847999 bc_m0=DTN dtn_k0=off dtn_knz=off rowB(k!=0)=symbol
+[na347] packed J0 (Fix(S)) n = 1176 dense=True  [80.9s]
+[na347] Grams built  [105.3s]
+[na347] N_A^h,S = 1.153719e+03   (next: );  1/nu = 32.5000  [105.9s]
+[na347] top singular vector: energy share by m (largest): m=1 0.216, m=2 0.188, m=3 0.066, m=4 0.065, m=6 0.052
+[na347] S2=[20,30]  N_grad,S2 = 2.2064e+02   N_0,S2 = 3.9244e+03   (global N_A^h,S = 1.1537e+03)
+[na347] a1 = 2.8172, a0 = 3.3763;  composite G_S2 <= sqrt2*sigma = 1.8759e+04  vs 326 product c_S2 N_A = 12*N_A = 1.3845e+04; consistent-booking product (P* x2) = 1.1275e+05  [111.0s]

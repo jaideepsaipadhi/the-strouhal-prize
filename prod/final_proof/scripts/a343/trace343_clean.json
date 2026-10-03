@@ -1,0 +1,13 @@
+{
+ "orbit": "R300_23_14_128_8 clean-trace (343): A1 = mean of r=270/275/280 values 0.118/0.111/0.113; A2 mean 5.3e-4/4.1e-4/2.5e-4; A3,A4 slaved A_k ~ A1^k from the v69 ledger ratios",
+ "R": 300.0,
+ "Omega": 0.4392314457,
+ "D": 1.37,
+ "ETA": 6,
+ "per_k": [
+  {"k": 1, "A": 0.114, "gamma": 0.003962},
+  {"k": 2, "A": 3.97e-04, "gamma": 1.0},
+  {"k": 3, "A": 4.08e-06, "gamma": 1.0},
+  {"k": 4, "A": 2.6e-08, "gamma": 1.0}
+ ]
+}

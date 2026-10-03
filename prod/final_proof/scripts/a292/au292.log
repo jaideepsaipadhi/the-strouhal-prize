@@ -1,0 +1,37 @@
+Oseenlet dbar part (r >= R0-1): R0 200 D 1.3635: 0.15545 R0 200 D 1.4700: 0.16759 R0 300 D 1.3635: 0.12681 R0 300 D 1.4700: 0.13672
+
+[tau1 300x1200] absorption limit dbar < 0.4383
+  dbar 0.167  T    294.2  C_g-eq   8.32  lnB < 64.11  (=> delta_p <= 186 via 237 slope)
+  dbar 0.200  T    334.9  C_g-eq   9.48  lnB < 64.04  (=> delta_p <= 186 via 237 slope)
+  dbar 0.250  T    423.9  C_g-eq  12.00  lnB < 63.93  (=> delta_p <= 186 via 237 slope)
+  dbar 0.300  T    577.2  C_g-eq  16.33  lnB < 63.77  (=> delta_p <= 185 via 237 slope)
+  dbar 0.350  T    904.2  C_g-eq  25.59  lnB < 63.55  (=> delta_p <= 184 via 237 slope)
+  dbar 0.400  T   2086.2  C_g-eq  59.04  lnB < 63.13  (=> delta_p <= 183 via 237 slope)
+  dbar 0.420  T   4372.3  C_g-eq 123.73  lnB < 62.76  (=> delta_p <= 182 via 237 slope)
+  dbar_max: C_g<=10 budget 0.2124 ; absorption 0.9 cap 0.3944
+    R0 200 D 1.47: room for a_U+sup|w_A|: budget 0.0448 , absorption-0.9 0.2268 ; (D 1.3635: 0.0570 / 0.2390)
+    R0 300 D 1.47: room for a_U+sup|w_A|: budget 0.0757 , absorption-0.9 0.2577 ; (D 1.3635: 0.0856 / 0.2676)
+
+[tau1 600x2400] absorption limit dbar < 0.4486
+  dbar 0.167  T    277.1  C_g-eq   7.84  lnB < 64.14  (=> delta_p <= 186 via 237 slope)
+  dbar 0.200  T    313.9  C_g-eq   8.88  lnB < 64.08  (=> delta_p <= 186 via 237 slope)
+  dbar 0.250  T    392.9  C_g-eq  11.12  lnB < 63.96  (=> delta_p <= 186 via 237 slope)
+  dbar 0.300  T    525.1  C_g-eq  14.86  lnB < 63.82  (=> delta_p <= 185 via 237 slope)
+  dbar 0.350  T    791.2  C_g-eq  22.39  lnB < 63.61  (=> delta_p <= 185 via 237 slope)
+  dbar 0.400  T   1604.7  C_g-eq  45.41  lnB < 63.26  (=> delta_p <= 183 via 237 slope)
+  dbar 0.420  T   2725.7  C_g-eq  77.13  lnB < 62.99  (=> delta_p <= 182 via 237 slope)
+  dbar_max: C_g<=10 budget 0.2278 ; absorption 0.9 cap 0.4038
+    R0 200 D 1.47: room for a_U+sup|w_A|: budget 0.0602 , absorption-0.9 0.2362 ; (D 1.3635: 0.0723 / 0.2483)
+    R0 300 D 1.47: room for a_U+sup|w_A|: budget 0.0911 , absorption-0.9 0.2670 ; (D 1.3635: 0.1010 / 0.2770)
+
+[tau0 600x2400] absorption limit dbar < 0.4699
+  dbar 0.167  T    213.2  C_g-eq   6.03  lnB < 64.27  (=> delta_p <= 187 via 237 slope)
+  dbar 0.200  T    239.3  C_g-eq   6.77  lnB < 64.21  (=> delta_p <= 187 via 237 slope)
+  dbar 0.250  T    293.7  C_g-eq   8.31  lnB < 64.11  (=> delta_p <= 186 via 237 slope)
+  dbar 0.300  T    380.1  C_g-eq  10.76  lnB < 63.98  (=> delta_p <= 186 via 237 slope)
+  dbar 0.350  T    538.6  C_g-eq  15.24  lnB < 63.81  (=> delta_p <= 185 via 237 slope)
+  dbar 0.400  T    923.8  C_g-eq  26.14  lnB < 63.54  (=> delta_p <= 184 via 237 slope)
+  dbar 0.420  T   1293.8  C_g-eq  36.61  lnB < 63.37  (=> delta_p <= 184 via 237 slope)
+  dbar_max: C_g<=10 budget 0.2871 ; absorption 0.9 cap 0.4229
+    R0 200 D 1.47: room for a_U+sup|w_A|: budget 0.1196 , absorption-0.9 0.2553 ; (D 1.3635: 0.1317 / 0.2675)
+    R0 300 D 1.47: room for a_U+sup|w_A|: budget 0.1504 , absorption-0.9 0.2862 ; (D 1.3635: 0.1603 / 0.2961)

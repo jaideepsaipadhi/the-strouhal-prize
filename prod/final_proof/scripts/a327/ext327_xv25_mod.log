@@ -1,0 +1,46 @@
+=== 327 | trace trace_R300_ledger.json | R0 300 Omega 0.439231 D 1.3700 A_eff 2.20322 | A_k 2.228e-01 1.445e-03 3.050e-05 3.800e-07 | gamma_1 3.9620e-03 | xv 25 [CLI] | street mode mod
+
+--- (b) THD analytic (arb; A_ROUND4 B1 kernel lemma + point terms) ---
+  Du s-e         on m2 : L2 [1.6330 +/- 6.85e-6] -> [1.4142 +/- 1.36e-5] (x[0.8660 +/- 2.55e-5]) | L1 [3.2611 +/- 7.69e-6] -> [2.6627 +/- 2.93e-5] (x[0.8165 +/- 3.43e-6])
+  Du e/2         on n0 : L2 [0.81650 +/- 3.42e-6] -> [1.3136 +/- 3.75e-5] (x[1.609 +/- 1.30e-4]) | L1 [1.6305 +/- 4.62e-5] -> [2.6627 +/- 2.93e-5] (x[1.633 +/- 6.86e-6])
+  Dv (s-e)^2/2   on m3 : L2 [1.7889 +/- 4.57e-5] -> [1.6330 +/- 6.85e-6] (x[0.9129 +/- 2.91e-5]) | L1 [3.4375 +/- 6.88e-6] -> [3.2611 +/- 7.69e-6] (x[0.9487 +/- 1.68e-5])
+  Dv e(s-e)      on m2 : L2 [1.4606 +/- 6.52e-6] -> [1.6330 +/- 6.85e-6] (x[1.118 +/- 3.40e-5]) | L1 [3.4375 +/- 6.88e-6] -> [3.2611 +/- 7.69e-6] (x[0.9487 +/- 1.68e-5])
+  Dv (s2-3e2)/8  on n0 : L2 [0.89443 +/- 2.81e-6] -> [1.9605 +/- 3.76e-6] (x[2.192 +/- 9.02e-5]) | L1 [1.9846 +/- 3.76e-5] -> [4.0764 +/- 3.47e-5] (x[2.054 +/- 4.05e-5])
+THD_u <= 1.63299   THD_v <= 2.19191   (uniform in the readouts m3, m2, n0)
+
+--- (a) exterior rows (sup over tau >= 0, |eta| <= 14; tail |eta| >= 7) ---
+trace part c_tr (closed form, xv 25): F0 0.08643 F1 0.08265 F2 0.1246 F3 0.1665 F0t 0.08141 F1t 0.07633 B0 0.07267 Tc0 0.0001081 Tc1 0.0003295 Tc2 0.0009479 Tb 4.898e-05 Tft 0.0001513 f0 2.202 f1 0.9434 f1t 0.07633 Tf1 0.0005878 f0t 0.08141 Tf0t 0.0001513
+data part c_dat (street mod, IND)  : F0 0.004885 F1 0.005304 F2 0.009213 F3 0.0141 F0t 0.02814 F1t 0.03166 B0 0.02077 Tc0 8.337e-07 Tc1 2.891e-06 Tc2 9.631e-06 Tb 8.457e-07 Tft 3.063e-06 f0 2.203 f1 0.9448 f1t 0.03166 Tf1 0.0002612 f0t 0.02814 Tf0t 3.063e-06
+   data info: max |A_eff shift| removed 2.641e-02 (as amplitude), flux(c_dat) after matching 1.33e-15, max|b(eta=16)| 2.49e-14 (zero-flux check), sup|S|(tau=0) 6.830e-02, tau of sup|c_dat| 0.45
+COMBINED (max over relative sign)   : F0 0.08643 F1 0.08265 F2 0.1246 F3 0.1665 F0t 0.1096 F1t 0.1069 B0 0.09288 Tc0 0.0001081 Tc1 0.0003295 Tc2 0.0009479 Tb 4.983e-05 Tft 0.0001543 f0 2.202 f1 0.9435 f1t 0.1069 Tf1 0.0005878 f0t 0.1096 Tf0t 0.0001543
+ratio to the 246/265 stand-in        : F0 0.226 F1 0.194 F2 0.201 F3 0.260 F0t 0.148 F1t 0.284 B0 0.070 Tc0 0.000 Tc1 0.000 Tc2 0.000 Tb 0.000 Tft 0.000
+wrote /root/cyl/prod/final_proof/scripts/a327/rows327_trace_R300_ledger_xv25_mod.json
+
+--- (c) level-3 assembly: rows314 Part B with THD_u 1.6330, THD_v 2.1919 ---
+
+=== PART B (formulas: 314 sec 3) | rows: 327 exterior Oseen route: trace trace_R300_ledger.json, xv 25 (c_tr closed form), street model mod (c_dat, IND), A_eff 2.2032
+rows: F0 0.0864 F1 0.0827 F2 0.1246 F3 0.1665 F0t 0.1096 F1t 0.1069 B0 0.0929 Tc0 0.0001 Tc1 0.0003 Tc2 0.0009 Tb 0.0000 Tft 0.0002 f0 2.2017 f1 0.9435 f1t 0.1069 Tf1 0.0006
+readouts per sqrt(Q): ||w|| 1.01488 ||w'|| 1.42477 ||k|| 1.04529 ||k'|| 1.46747 ||k''||,||2sk'||_t <= 2.30674
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 0.3958 + c' k 0.4469 + b k' 0.6728 = 1.5154 ; kappa-fold at e(tau0) 0.0223  =>  Delta a3(tau0) = 0.10982
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.10982 = 0.54494 ok ; M budget for a3(tau0) < 1: 0.5649 (= 5.144 x these rows)
+theta_S = N3(S)/||S|| (Gaussian data, max over G-family x {f0, f0_tau}) = 4.6767 [G^(3) x f0_tau]
+loop kernels in N3: MU 0.6779 -> 4.4976, MV 0.5730 -> 3.6620 (THD 1.63, OPEN input); entrainment theta_u 3.2864 theta_v 3.0352
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.109474 0.104683 0.109552 0.092877 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6029 Gamma_g 3.3966 | a_g 0.4488 Da 0.0290 d2 0.02775 a(tau0) 0.54494 
+  LEVEL2 Gamma_1 1.2790 (frozen 2.2302) a_eff 0.2065 | sup: Gw 2.0968 n0 2.5736 n1 3.6131 LkJ 2.0968 m2 4.8134 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 9.590 (joint-in-t 9.411)
+  LOOP unified 0.7199 (r 0.4000, r0 0.4418; argmax tau-tau0 0.50: lin 0.5868 ent 0.1331; tail(tau>TAUMAX) 0.0000)
+  [frozen r8c (253 conv.)] a 0.4521 n0 2.767 n1 4.224 LkJ 3.377 m2 8.321 | c_h 0.71309  m3 = 9.362 D + 7.653 D_tau (=17.02) | eps_ell = 4.3124e-03 D_tau + 5.0774e-03 D + 9.4436e-04 D_L + nu/R0 T_x
+      Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+  [unified fold (270)] a 0.5449 n0 2.574 n1 3.613 LkJ 2.097 m2 4.813 | c_h 0.51845  m3 = 5.180 D + 5.496 D_tau (=10.68) | eps_ell = 3.2628e-03 D_tau + 2.9281e-03 D + 9.4436e-04 D_L + nu/R0 T_x
+      Z2_def 2.388  Z2_00 1.043  (slot Z2_00+Z2_def 3.43; 270 carried 23)
+--- chain304 [readouts: TH theta_S] (planning float on arb inputs; CD=1.837782 ROWS=0.109474 0.104683 0.109552 0.092877 A3K=2.98463 TH=4.676712 KAP=1.19171) ---
+  R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6029 Gamma_g 3.3966 | a_g 0.4488 Da 0.0290 d2 0.02775 a(tau0) 0.54494 
+  LEVEL2 Gamma_1 1.2790 (frozen 2.2302) a_eff 0.2065 | sup: Gw 9.8059 n0 12.0361 n1 16.8973 LkJ 9.8059 m2 17.7442 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 41.480 (joint-in-t 40.643)
+  LOOP unified 0.6610 (r 0.4000, r0 0.4418; argmax tau-tau0 0.50: lin 0.4434 ent 0.2176; tail(tau>TAUMAX) 0.0000)
+  [frozen r8c (253 conv.)] a 0.4521 n0 2.767 n1 4.224 LkJ 3.377 m2 8.321 | c_h 0.71309  m3 = 9.362 D + 7.653 D_tau (=17.02) | eps_ell = 4.3124e-03 D_tau + 5.0774e-03 D + 9.4436e-04 D_L + nu/R0 T_x
+      Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+  [unified fold (270)] a 0.5449 n0 12.036 n1 16.897 LkJ 9.806 m2 17.744 | c_h 2.42464  m3 = 59.544 D + 20.936 D_tau (=80.48) | eps_ell = 1.0775e-02 D_tau + 3.0499e-02 D + 9.4436e-04 D_L + nu/R0 T_x
+      Z2_def 56.167  Z2_00 4.509  (slot Z2_00+Z2_def 60.68; 270 carried 23)
+THRESHOLD (291 form, b 294): Z2_00 4.509 + Z2_def 56.167 -> Z2 [1764.7257 +/- 1.99e-5] ; (1-Z1)^2(1-eta) >= [0.684855 +/- 2.59e-7] K_tr ; Z1_max [0.17244 +/- 4.91e-7]
+ITEM 6: N1/N0 = g s1g = [1.40389 +/- 2.55e-6] ; C_ag [0.0626188 +/- 1.26e-8] / C_mv(4.85) [9.45756 +/- 1.50e-6] = [0.0066210 +/- 3.10e-8]  (< 1: comparison holds independently of sup X)
+RESULT {'Z2': 1764.725680144, 'threshold': 0.6848547419502835}

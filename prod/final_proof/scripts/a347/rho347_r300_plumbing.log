@@ -1,0 +1,13 @@
+[rho347] WARNING: meta has no bc_m0; env GAL_BC_M0=(default)
+[rho347] WARNING: meta has no dtn_k0; env GAL_DTN_K0=(default)
+[rho347] WARNING: meta has no dtn_knz; env GAL_DTN_KNZ=(default)
+[gal_bc] row-B DtN = symbol (auto; M=24, threshold 350)
+[rho347] /tmp/claude-0/sd/r300.npz size 12,6,24,2 R=300 Om=0.4791847999 bc_m0=DTN dtn_k0=off |R_k0|_2=4.685e-11 (meta res 5.769595009301828e-11)
+(I) interior in-space: |R_int|_2 4.685e-11 -> ||r_int,h||_N,h 1.083e-12   (C_int = max_m lam_min(W_m)^-1/2 = 9.043e+01)
+(B) Newton row-B |b|_2 1.247e-17; transparency defect vs arb X0 |delta|_2 7.613e-03 (used)
+(B) row B: |b|_2 7.613e-03 (m=0 entry 1.6e-18, outside Fix(S) at k=0) -> N 8.302e-03 + |F| 2.784e-02   (C_B <= sqrt(pi) nu R + 2 sqrt2 pi nu R = 9.838e+01)
+(A) row A: |a|_2 1.109e-15 -> N <= 3.794e-16   (C_A = max_m c_A(m) = 5.100e-02; c_A(1) 5.100e-02, c_A(M) 5.100e-02)  [IND]
+(T) table radius -> N 1.102e-14    (E) band edge -> N 1.036e-01   [|om_0| 2.061e-04, tail>3M/4 5.88e-01]
+||rho_h,0||_N  >=/~  in-space 3.614e-02  + band edge 1.036e-01  = 1.397e-01   (+ Z1^c out-of-space: NOT measured here)
+loop c_S2 N_A (326) 1.38e+04 * 1.397e-01 = 1.928e+03  vs eps 0.05 ; target ||rho||_N <= 3.62e-06 -> FAIL
+[2.0s]

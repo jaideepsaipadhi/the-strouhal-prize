@@ -1,0 +1,4 @@
+40 xi<=0.05: |N|=61 defect=162 (nb 247) | xi<=0.2: |N|=65.1 defect=175 (nb 277) | xi<=1: |N|=73.9 defect=225 (nb 403) | xi<=5: |N|=88.6 defect=249 (nb 579) | xi<=1e+09: |N|=88.6 defect=249 (nb 579)
+80 xi<=0.05: |N|=64.7 defect=16.3 (nb 247) | xi<=0.2: |N|=71.6 defect=18.8 (nb 277) | xi<=1: |N|=82 defect=49 (nb 403) | xi<=5: |N|=90.5 defect=63.4 (nb 579) | xi<=1e+09: |N|=90.5 defect=63.4 (nb 579)
+160 xi<=0.05: |N|=65.7 defect=21.9 (nb 247) | xi<=0.2: |N|=73.3 defect=22.5 (nb 277) | xi<=1: |N|=83.8 defect=23.1 (nb 403) | xi<=5: |N|=91.5 defect=23.4 (nb 579) | xi<=1e+09: |N|=91.5 defect=23.4 (nb 579)
+xi range 0.0001 3.0 120

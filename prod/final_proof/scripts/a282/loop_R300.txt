@@ -1,0 +1,4 @@
+R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.6379 Gamma_g 4.1787 | a_g 0.4488 Da 0.2311 d2 0.00325 a(tau0) 0.68311 | levers QT 0 EPSOUT 1 ENTW 1 D2DEC 0
+LEVEL2 Gamma_1 1.3547 (frozen 3.2026) a_eff 0.2509 | sup: Gw 2.2646 n0 2.9795 n1 4.5482 LkJ 4.4628 m2 11.9173 (argmax Gw 1.000 LkJ 0.000 m2 0.000) tail-ok True | b0_A 15.954 (joint-in-t 14.332)
+LOOP unified 0.3018 (r 0.3077, r0 0.3077; argmax tau-tau0 0.50: lin 0.1910 ent 0.1108; tail(tau>TAUMAX) 0.0000)
+Z2 Z2_par 1372.6 (268, D-end 1.47) Z2_00 1.734 Z2 1734.6 | Y <= 5.543e-07 (1-Z1)^2(1-eta) [b 260] | C_M 1.88286

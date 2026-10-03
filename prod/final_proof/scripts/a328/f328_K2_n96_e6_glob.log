@@ -1,0 +1,30 @@
+[328] TNORM=global CLOSE=none MODEBLIND=0 KC=2 NC=96 NETA=6 INNER=0 LIN=280.0 amps=trace A1=0.4975 cN=0.146 blocks=25
+[11s] N=2400
+[13s] kap0=0.01516  quad terms=1728
+   s0: lam=0.01243 (A1=0.00619) its=3 ds=0.05 dlam/ds=+2.487e-01
+   s1: lam=0.02985 (A1=0.01485) its=3 ds=0.07 dlam/ds=+2.488e-01
+   s2: lam=0.05426 (A1=0.02699) its=3 ds=0.098 dlam/ds=+2.493e-01
+   s3: lam=0.08853 (A1=0.04404) its=3 ds=0.137 dlam/ds=+2.501e-01
+   s4: lam=0.13675 (A1=0.06803) its=4 ds=0.192 dlam/ds=+2.516e-01
+   s5: lam=0.18726 (A1=0.09316) its=4 ds=0.2 dlam/ds=+2.530e-01
+   s6: lam=0.23804 (A1=0.11842) its=4 ds=0.2 dlam/ds=+2.542e-01
+   s7: lam=0.28903 (A1=0.14379) its=4 ds=0.2 dlam/ds=+2.551e-01
+   s8: lam=0.34017 (A1=0.16924) its=4 ds=0.2 dlam/ds=+2.555e-01
+   s9: lam=0.39138 (A1=0.19471) its=4 ds=0.2 dlam/ds=+2.556e-01
+   s10: lam=0.44256 (A1=0.22017) its=4 ds=0.2 dlam/ds=+2.552e-01
+   s11: lam=0.49362 (A1=0.24558) its=4 ds=0.2 dlam/ds=+2.544e-01
+   == at A1=0.2228 (lam 0.44784): ||J^-1||_inf = 1079  |F|=3.0e-16
+   s12: lam=0.54450 (A1=0.27089) its=4 ds=0.2 dlam/ds=+2.532e-01
+   s13: lam=0.59513 (A1=0.29608) its=4 ds=0.2 dlam/ds=+2.517e-01
+   s14: lam=0.64543 (A1=0.32110) its=4 ds=0.2 dlam/ds=+2.499e-01
+   s15: lam=0.69534 (A1=0.34593) its=4 ds=0.2 dlam/ds=+2.478e-01
+   s16: lam=0.74481 (A1=0.37054) its=4 ds=0.2 dlam/ds=+2.454e-01
+   s17: lam=0.79379 (A1=0.39491) its=4 ds=0.2 dlam/ds=+2.429e-01
+   s18: lam=0.84225 (A1=0.41902) its=4 ds=0.2 dlam/ds=+2.403e-01
+   s19: lam=0.89018 (A1=0.44287) its=4 ds=0.2 dlam/ds=+2.376e-01
+   s20: lam=0.93757 (A1=0.46644) its=4 ds=0.2 dlam/ds=+2.348e-01
+   s21: lam=0.98440 (A1=0.48974) its=4 ds=0.2 dlam/ds=+2.321e-01
+   s22: lam=1.03069 (A1=0.51277) its=4 ds=0.2 dlam/ds=+2.293e-01
+[141s] no fold up to lam=1.0307 (A1=0.5128)
+   at lam=1.0307: |J v_null|=3.337e-03 (||J||_2 nan); null vector weight by block: -1,0:0.19, -1,2:0.39, -1,4:0.45, -1,6:0.41, -1,8:0.40, -1,10:0.23, 1,0:0.12, 1,2:0.21, 1,4:0.26, 1,6:0.17, 1,8:0.23, 1,10:0.13
+[143s] wrote f328_K2_n96_e6_glob.json

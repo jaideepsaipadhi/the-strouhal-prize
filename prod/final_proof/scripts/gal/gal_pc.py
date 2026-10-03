@@ -59,6 +59,15 @@ except ImportError:          # STAND-IN (tests only)
     import gal_jac_standin as J
     STANDIN = True
 
+if os.environ.get("GAL_FAST_EVAL", "") == "1" and not STANDIN:    # v61, default OFF: memoised basis/test fields
+    import gal_pc_par as _gpp
+    _gpp.install_fast_eval()
+
+
+import re
+import threading
+_ASM_LOCK = threading.RLock()
+
 
 class GalPCMemoryError(MemoryError):
     """Raised by make_pc BEFORE any assembly when the modelled PC memory exceeds the cap."""
@@ -86,10 +95,16 @@ def _parse(size):
     return gc.size_str(size), int(d["p"]), int(d["M"]), int(d["K"])
 
 
-def _nj(spec, p=None):
-    """Radial dimension of the size's basis (gal_core.make_basis(spec).n: doc80 L1 1452, L0 1449, doc80_small 145/142)."""
+def _basis(spec):
     import gal_core as gc
-    return gc.make_basis(spec).n
+    return gc.make_basis(spec)
+
+
+def _nj(spec, p=None):
+    """Radial dimension of the size's basis (gal_core.make_basis(spec).n: doc80 L1 1452, L0 1449, doc80_small 145/142).
+    v90 (P6): with an `X` (GAL_ENRICH) token this is n_poly + n_enr = Core.n -- the per-k Oseen blocks are
+    (2M+1) n square with k-dependent entries in the enrichment columns (k = 0: identity rows/cols, gal_jac)."""
+    return _basis(spec).n
 
 
 def _resolve_bm(bm, M, allow0=False):
@@ -105,7 +120,11 @@ def _resolve_bm(bm, M, allow0=False):
 
 def pc_memory_gb(size, bm=None, trace=None, dtype=None, mode=None, detail=False):
     """Modelled peak memory (GB, 1e9 B) of make_pc(x, size, ...) incl. assembly transients.
-    detail=True returns a dict of parts.  Used by make_pc (refusal) and by run_gal.sh (python3 gal_pc.py memory)."""
+    detail=True returns a dict of parts.  Used by make_pc (refusal) and by run_gal.sh (python3 gal_pc.py memory).
+    v93 (ZONE P6): a size with a Z token (or GAL_ZONE) -> _oseen_zone_memory (mode 'oseen' only)."""
+    _zb, _zt = _zone_split(size)
+    if _zt is not None:
+        return _oseen_zone_memory(_zb, _zt, bm, dtype, mode, detail)
     E, p, M, K = _parse(size)
     nj = _nj(E, p)
     mode = mode or os.environ.get("GAL_PC_MODE", DEFAULT_MODE)
@@ -138,13 +157,123 @@ def pc_memory_gb(size, bm=None, trace=None, dtype=None, mode=None, detail=False)
         d = dict(lu=lu, A=a_nnz * 12 * 2, woodbury=wood, assembly=asm, work=6 * 8.0 * L)
     d = {k: v / 1e9 for k, v in d.items()}
     tot = sum(d.values())
-    if detail:
-        return dict(d, total=tot, L=L, nj=nj, bm=bm, mode=mode, dtype=dtype, trace=trace)
+    if detail:   # v90 (P6): nj = make_basis(spec).n = Core.n, INCLUDING the enrichment slots n_enr (ENRICH_SPEC §2)
+        n_enr = int(getattr(_basis(E), "n_enr", 0) or 0)
+        return dict(d, total=tot, L=L, nj=nj, n_enr=n_enr, bm=bm, mode=mode, dtype=dtype, trace=trace)
     return tot
 
 
+# ======================================================================= ZONE (v93, P6; ZONE_SPEC §4)
+ZONE_SLAB = 16              # m rows per assembly slab (ZONE_SPEC §4: <= 16 m at a time)
+ZONE_REFINE = int(os.environ.get("GAL_PC_REFINE", "0"))   # f32 LU: refinement steps per solve (residual in f64 vs
+                            # the complex64-stored B_eq).  Default 0: B_eq costs ~1.7 GB at production and the
+                            # §4 budget (54 GB) has no room for it; GAL_PC_REFINE=1 turns it on (modelled).
+ZONE_KRYLOV_RESTART = 40     # Fix A (A1): == gal_newton.ZONE_GMRES_RESTART
+ZONE_DEFL_K = 2              # Fix A (A1): == gal_newton.ZONE_DEFL_K
+ZONE_PARENT_GB = 2.0
+# Fix A (A1): zone Woodbury is IMPLICIT by default -- Z = B^{-1} P U (N_k x r, 1.88 GB at production) is NOT stored;
+# apply does y = w - B^{-1}(P U s), s = (I + V Z)^{-1} V w (one extra LU solve per k).  GAL_PC_ZWOOD=stored: old path.
+ZONE_WOOD = os.environ.get("GAL_PC_ZWOOD", "implicit")
+# final test (2026-10-02): an all-f32 zone PC is USELESS at k = 0 with the closure rows (tiny R=300 exact DtN: k = 0 solve
+# rel err 1.2 vs f64, GMRES diverges; k >= 1: 5e-4).  Cause: the equilibrated k = 0 block without its low-rank closure part
+# has a near-null m = 0 mode (B^-1 growth 1.6e10) and the Woodbury capacitance is cond ~6e11 -- beyond complex64.  Default
+# under f32: k = 0 is factorised in complex128 (mixed precision), k >= 1 in complex64.  GAL_PC_K0_F64=0 restores all-f32.
+ZONE_K0_F64 = os.environ.get("GAL_PC_K0_F64", "1") != "0"
+
+
+def zone_krylov_bytes(n, restart, defl_k):
+    """the ONE Krylov model (== gal_newton.krylov_bytes): 8 n (restart + 13 + 4 defl_k)."""
+    return 8.0 * n * (restart + 13 + 4 * defl_k)
+
+
+def _zone_split(size):
+    """size -> (size without its Z token, (r_d, M_in) | None).  Uses gal_core's canonical string when it knows
+    the zone (P2: env GAL_ZONE default for string specs); falls back to the raw string (pre-P2 gal_core)."""
+    if not isinstance(size, str):
+        return size, None
+    s = size
+    try:
+        import gal_core as gc
+        if hasattr(gc, "_env_zone") or ",Z" in s:
+            s = gc.size_str(size)
+    except Exception:                                   # noqa: BLE001 (pre-P2 gal_core: Z unknown)
+        s = size
+    toks = s.split(",")
+    zt = [t for t in toks if re.fullmatch(r"Z[^,]*", t)]
+    if not zt or zt[-1] in ("Z", "Z0"):
+        return (",".join(t for t in toks if t not in zt) if zt else size), None
+    r_d, M_in = zt[-1][1:].split(":")
+    return ",".join(t for t in toks if t not in zt), (float(r_d), int(M_in))
+
+
+def _zone_mod():
+    try:
+        import gal_zone
+    except ImportError:                                 # staging: P1's copy
+        sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "P1"))
+        sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zone_work", "P1"))
+        import gal_zone
+    return gal_zone
+
+
+def zone_layout(size):
+    """ZoneLayout of a Z size (None if off)."""
+    base, zt = _zone_split(size)
+    if zt is None:
+        return None
+    E, p, M, K = _parse(base)
+    return _zone_mod().ZoneLayout(_basis(E), K, zt[0], zt[1], M)
+
+
+ZONE_ANNZ = 30              # nnz per row of one (m, m') radial block of the assembled B_k (calibrated, tests P6)
+
+
+def _oseen_zone_memory(base, zt, bm, dtype, mode, detail, restart=None, defl_k=None):
+    """ZONE_SPEC §4 model (bytes -> GB).  Per k: compact N_k = sum_m n_m; LU fill nnz = sum_m n_m^2 (1.5 + 2 bm);
+    f32 -> complex64 values (8 B) + int32 index; Woodbury Z (N_k x 87) in the LU dtype; slab assembly transient
+    (ZONE_SLAB m rows x 3 diagonals x n^2 dense); work 8 N_k complex per k; f32 refinement keeps B_eq
+    (complex64 csc, ZONE_ANNZ (2bm+1) nnz/row).  detail adds x_len, Krylov(restart+20 vectors of x_len f64)
+    and the parent RSS allowance -> 'production' = total + krylov + parent."""
+    mode = mode or os.environ.get("GAL_PC_MODE", DEFAULT_MODE)
+    if mode != "oseen":
+        raise ValueError(f"zone: gal_pc mode {mode!r} unsupported with a Z token (use mode='oseen', ZONE_SPEC §4)")
+    dtype = dtype or os.environ.get("GAL_PC_DTYPE", DEFAULT_DTYPE)
+    if bm is None and "GAL_PC_BM" not in os.environ:
+        bm = OSEEN_DEFAULT_BM
+    E, p, M, K = _parse(base)
+    bm = _resolve_bm(bm, M, allow0=True)
+    b = _basis(E)
+    zl = _zone_mod().ZoneLayout(b, K, zt[0], zt[1], M)
+    n, nm = b.n, 2 * M + 1
+    nms = np.array([zl.n_m(m) for m in range(-M, M + 1)], float)
+    Nk = float(nms.sum())
+    cb = 8 if dtype == "f32" else 16
+    fill = OSEEN_FILL[0] + OSEEN_FILL[1] * bm if bm else OSEEN_RADIAL_W * (p + 3) / n
+    lu = (K + 1) * float(np.sum(nms ** 2)) * fill * (cb + 4) * 1.1
+    if dtype == "f32" and ZONE_K0_F64:          # final test: k = 0 factor in complex128 (16 + 4 B per entry)
+        lu = (K * (cb + 4) + (16 + 4)) * float(np.sum(nms ** 2)) * fill * 1.1
+    r = OSEEN_RANK(M)
+    zw = (Nk * r * cb) if ZONE_WOOD == "stored" else nm * 3 * r * 16     # Z, or the (trace-row) P U
+    wood = (K + 1) * (zw + r * r * 16 + nm * 3 * r * 16)
+    asm = min(ZONE_SLAB, nm) * (2 * bm + 1) * n * n * 16 * 1.5
+    work = 8 * (K + 1) * Nk * 16
+    d = dict(lu=lu, woodbury=wood, assembly=asm, work=work)
+    if dtype == "f32" and ZONE_REFINE:
+        d["refine_B"] = (K + 1) * Nk * ZONE_ANNZ * (2 * bm + 1) * 12
+    d = {k: v / 1e9 for k, v in d.items()}
+    tot = sum(d.values())
+    if not detail:
+        return tot
+    restart = restart or int(os.environ.get("GAL_GMRES_RESTART", ZONE_KRYLOV_RESTART))
+    defl_k = ZONE_DEFL_K if defl_k is None else defl_k
+    kry = zone_krylov_bytes(zl.x_len, restart, defl_k) / 1e9
+    return dict(d, total=tot, L=zl.x_len - 1, nj=n, n_enr=0, bm=bm, mode="oseen", dtype=dtype, trace="full",
+                N_k=int(Nk), n_out=zl.n_out, M_in=zl.M_in, M_out=M, r_d=zl.r_d, x_len=zl.x_len,
+                krylov=kry, restart=restart, defl_k=defl_k, wood_mode=ZONE_WOOD, parent=ZONE_PARENT_GB, production=tot + kry + ZONE_PARENT_GB)
+
+
 def memory_table(size, bms=(1, 2, 4, 8, 16, "full"), **kw):
-    E, p, M, K = _parse(size)
+    E, p, M, K = _parse(_zone_split(size)[0])
     rows = []
     osn = (kw.get("mode") or os.environ.get("GAL_PC_MODE", DEFAULT_MODE)) == "oseen"
     if osn and bms == (1, 2, 4, 8, 16, "full"):
@@ -425,7 +554,8 @@ def _closure_parts(C, Om, k, bm):
     E = np.stack([b.eval(np.array([b.nodes[-1]]), d)[0] for d in range(4)], 0)      # (4, n)
     mm = np.arange(nm)
     inb = np.abs(mm[:, None] - mm[None, :]) <= bm
-    if cl.dtn == "exact" and os.environ.get("GAL_PC_OSEEN_SPLIT", "local") == "local":
+    if (cl.dtn == "exact" or (k == 0 and getattr(cl, "k0", "off") == "arb")) and \
+            os.environ.get("GAL_PC_OSEEN_SPLIT", "local") == "local":      # 313: dense exact k = 0 row -> local split
         Bk = []
         for d in range(4):
             T = np.zeros((4, nm), complex); T[d] = 1.0
@@ -497,45 +627,44 @@ class OseenPC:
         nm = 2 * M + 1
         ti = np.asarray(C.basis.trace_idx)
         cdt = np.complex64 if self.dtype == "f32" else np.complex128
+        self.zl = getattr(C, "zone", None)          # v93 (ZONE P6): compact active (m, j) per k; None = unchanged
+        if self.zl is not None:
+            self._zone_maps(C)
+        self.close()                         # v61: shut down a previous worker pool (GAL_PC_PROCS) first
         self.fac, nnz, rank = [], 0, []
+        _pv = os.environ.get("GAL_PC_PROCS", "").strip().lower()   # v61 flags, default OFF: 280_SPEEDUP_PC.md
+        _tv = os.environ.get("GAL_PC_THREADS", os.environ.get("GAL_PC_PROCS_THREADS", "")).strip()
+        procs = 2 if _pv == "auto" else int(_pv or 1)              # v90 (P6): auto -> gal_pc_par guard (<= cores)
+        cache = os.environ.get("GAL_PC_CACHE", "")
+        _par = procs > 1 or bool(cache) or (_tv not in ("", "0", "1"))
+        # Fix A: gal_pc_par (workers / cache files) only knows the stored Woodbury Z -> stored on that path
+        self._zwood = "stored" if _par else ZONE_WOOD
+        if self.zl is not None and _par and ZONE_WOOD != "stored":
+            print("gal_pc zone: GAL_PC_PROCS/CACHE/THREADS path stores the Woodbury Z "
+                  "(GAL_PC_ZWOOD=stored memory model); the 55 GB budget assumes the sequential implicit path", file=sys.stderr)
         with _ProbeMemo():
-            for k in range(K + 1):
-                B = J.block(C, c, Om, k, k, self.bm).tocsr()
-                lr = None
-                if C.use_bc_rows:
-                    kept, band, lr = _closure_parts(C, Om, k, self.bm)
-                    r_, c_, v_ = [], [], []
-                    for key in set(kept) | set(band):
-                        D = kept.get(key, 0) - band.get(key, 0)
-                        if np.any(D):
-                            tt, jj = np.nonzero(D)
-                            r_.append(key[0] * n + ti[tt]); c_.append(key[1] * n + jj); v_.append(D[tt, jj])
-                    if r_:
-                        B = B + sp.csr_matrix((np.concatenate(v_), (np.concatenate(r_), np.concatenate(c_))),
-                                              shape=B.shape)
-                dr = 1.0 / np.maximum(abs(B).max(axis=1).toarray().ravel(), 1e-300)
-                B = sp.diags(dr) @ B
-                dc = 1.0 / np.maximum(abs(B).max(axis=0).toarray().ravel(), 1e-300)
-                B = (B @ sp.diags(dc)).tocsc().astype(cdt)
-                lu = spla.splu(B, permc_spec=self.order, diag_pivot_thresh=1.0 if self.order == "NATURAL" else 0.1,
-                               options=dict(SymmetricMode=False))
-                del B
-                nnz += lu.L.nnz + lu.U.nnz
-                f = dict(lu=lu, dr=dr, dc=dc, wood=None)
-                self.fac.append(f)
-                if lr is not None:
-                    rows, U, Vc = lr
-                    rank.append(U.shape[1])
-                    PU = np.zeros((nm * n, U.shape[1]), complex); PU[rows] = U
-                    Z = self._sb(f, PU)
-                    f["wood"] = (Z, Vc, sla.lu_factor(np.eye(U.shape[1]) + Vc @ Z))
+            if _par:
+                if _pv == "auto":
+                    import gal_pc_par
+                    procs = gal_pc_par.procs_request("auto")
+                import gal_pc_par
+                nnz, rank = gal_pc_par.build_oseen(self, C, c, Om, x, procs, cache, cdt)
+            else:
+                for k in range(K + 1):
+                    f, nk, rk = self._build_k(C, c, Om, k, cdt)
+                    nnz += nk
+                    self.fac.append(f)
+                    if rk is not None:
+                        rank.append(rk)
         u, phi = J.border(x, self.size)
+        if self.zl is not None:
+            u, phi = self._zone_vec(u), self._zone_vec(phi)
         self.phi = phi
         self.z = self._field(u)
         self.schur = float(phi @ self.z)
         if not abs(self.schur) > 1e-14 * np.linalg.norm(phi) * np.linalg.norm(self.z):
             raise ArithmeticError("gal_pc(oseen): bordered Schur complement ~ 0")
-        Nk = nm * n
+        Nk = nm * n if self.zl is None else len(self._zidx)
         self.report = dict(mode="oseen", size=self.size, bm=self.bm, dtype=self.dtype, order=self.order, N_k=Nk,
                            lu_nnz=int(nnz), fill_per_unknown=nnz / ((K + 1) * Nk), woodbury_rank=rank,
                            model_gb=pc_memory_gb(self.size, self.bm, dtype=self.dtype, mode="oseen"),
@@ -546,15 +675,73 @@ class OseenPC:
                   f"build {self.report['t_total']:.0f}s", flush=True)
         return self
 
-    @staticmethod
-    def _sb(f, b):
+    def _build_k(self, C, c, Om, k, cdt, want_B=False):
+        """Harmonic k: assemble, equilibrate, factor, Woodbury -> (f, nnz_k, woodbury rank or None).
+        v61: body moved verbatim out of refresh (same operations, same order) so the sequential, the pooled
+        (GAL_PC_PROCS) and the cached (GAL_PC_CACHE) paths share one code path."""
+        if getattr(self, "zl", None) is not None:
+            return self._build_k_zone(C, c, Om, k, np.complex128 if (k == 0 and ZONE_K0_F64) else cdt, want_B)
+        with _ASM_LOCK:     # v90 (P6): assembly mutates core state (Omega_current, memos) -> serialised;
+                            # splu/Woodbury below run concurrently under GAL_PC_THREADS (GIL released)
+            n, nm = C.n, 2 * C.M + 1
+            ti = np.asarray(C.basis.trace_idx)
+            B = J.block(C, c, Om, k, k, self.bm).tocsr()
+            lr = None
+            if C.use_bc_rows:
+                kept, band, lr = _closure_parts(C, Om, k, self.bm)
+                r_, c_, v_ = [], [], []
+                for key in set(kept) | set(band):
+                    D = kept.get(key, 0) - band.get(key, 0)
+                    if np.any(D):
+                        tt, jj = np.nonzero(D)
+                        r_.append(key[0] * n + ti[tt]); c_.append(key[1] * n + jj); v_.append(D[tt, jj])
+                if r_:
+                    B = B + sp.csr_matrix((np.concatenate(v_), (np.concatenate(r_), np.concatenate(c_))),
+                                          shape=B.shape)
+            dr = 1.0 / np.maximum(abs(B).max(axis=1).toarray().ravel(), 1e-300)
+            B = sp.diags(dr) @ B
+            dc = 1.0 / np.maximum(abs(B).max(axis=0).toarray().ravel(), 1e-300)
+            B = (B @ sp.diags(dc)).tocsc().astype(cdt)
+        lu = self._factor(B)
+        if want_B:
+            keep = B
+        del B
+        nnz_k = lu.L.nnz + lu.U.nnz
+        f = dict(lu=lu, dr=dr, dc=dc, wood=None)
+        if want_B:
+            f["B"] = keep
+        rk = None
+        if lr is not None:
+            rows, U, Vc = lr
+            rk = U.shape[1]
+            PU = np.zeros((nm * n, U.shape[1]), complex); PU[rows] = U
+            Z = self._sb(f, PU)
+            f["wood"] = (Z, Vc, sla.lu_factor(np.eye(U.shape[1]) + Vc @ Z))
+        return f, nnz_k, rk
+
+    def _factor(self, B):
+        return spla.splu(B, permc_spec=self.order, diag_pivot_thresh=1.0 if self.order == "NATURAL" else 0.1,
+                         options=dict(SymmetricMode=False))
+
+    def close(self):
+        """v61: stop the GAL_PC_PROCS worker pool (no-op otherwise)."""
+        pool = getattr(self, "pool", None)
+        self.pool = None
+        if pool is not None:
+            pool.close()
+
+    def _sb(self, f, b):
         lu = f["lu"]
         sh = b.shape
         B = (b.reshape(sh[0], -1) * f["dr"][:, None]).astype(lu.L.dtype)
+        # Fix A2 (v92): NO column chunking -- SuperLU's multi-RHS gstrs blocks the RHS through BLAS, so a chunked solve
+        # is not bitwise the full-block one (measured 2.9e-15 rel at 8,8,24,3, T=2).  Threads act across harmonics only.
         Y = lu.solve(np.ascontiguousarray(B)).astype(complex)
         return (Y * f["dc"][:, None]).reshape(sh)
 
     def _solve_k(self, k, b):
+        if getattr(self, "zl", None) is not None:
+            return self._solve_k_zone(k, b)
         f = self.fac[k]
         y = self._sb(f, b)
         if f["wood"] is not None:
@@ -565,12 +752,23 @@ class OseenPC:
     def _field(self, fv):
         gf, C = self.gf, self.C
         K, M, n = C.K, C.M, C.n
-        R = gf.unpack(np.asarray(fv, float).reshape(-1, n), K, M, -1)
+        zl = getattr(self, "zl", None)
+        if zl is not None:
+            R = zl.unpack(np.asarray(fv, float))
+        else:
+            R = gf.unpack(np.asarray(fv, float).reshape(-1, n), K, M, -1)
         out = np.zeros_like(R)
-        for k in range(K + 1):
-            out[K + k] = self._solve_k(k, R[K + k].ravel()).reshape(2 * M + 1, n)
+        if getattr(self, "pool", None) is not None:            # v61 GAL_PC_PROCS: solves run in the workers
+            ys = self.pool.solve({k: R[K + k].ravel() for k in range(K + 1)})
+            for k in range(K + 1):
+                out[K + k] = ys[k].reshape(2 * M + 1, n)
+        else:
+            for k in range(K + 1):
+                out[K + k] = self._solve_k(k, R[K + k].ravel()).reshape(2 * M + 1, n)
         out[:K] = np.conj(out[K + 1:][::-1, ::-1])
         out = gf.P_S(gf.make_real(out), -1)
+        if zl is not None:
+            return zl.pack(out).real.ravel()
         return gf.pack(out, -1).real.ravel()
 
     def apply(self, v):
@@ -580,6 +778,156 @@ class OseenPC:
         return np.concatenate([y - self.z * w, [w]])
 
     solve = apply
+
+    # ------------------------------------------------------------------ v93 ZONE (P6, ZONE_SPEC §4)
+    def _zone_maps(self, C):
+        """compact per-k index: active (m, j), m-major NATURAL order, j ascending (ZoneLayout.act)."""
+        act = np.asarray(self.zl.act, bool)
+        nm, n = 2 * C.M + 1, C.n
+        if act.shape != (nm, n):
+            raise ValueError(f"zone: act {act.shape} != ({nm}, {n})")
+        self._zidx = np.flatnonzero(act.ravel())
+        self._zpos = np.full(nm * n, -1, np.int64)
+        self._zpos[self._zidx] = np.arange(len(self._zidx))
+        ti = np.asarray(C.basis.trace_idx)
+        if not act[:, ti].all():
+            raise AssertionError("zone: trace dofs at R must be active for every |m| <= M_out (ZONE_SPEC §5)")
+
+    def _zone_vec(self, u):
+        """a bordering vector from gal_jac.border -> the zone-packed layout (accepts the zone length as is, or a
+        single-zone-M_out packed vector, whose inactive entries are dropped)."""
+        zl, C = self.zl, self.C
+        u = np.asarray(u, float)
+        if len(u) == zl.L:
+            return u
+        Rf = self.gf.unpack(u.reshape(-1, C.n), C.K, C.M, -1)
+        return zl.pack(Rf).real
+
+    def _assemble_zone(self, C, c, Om, k):
+        """B_k restricted to the active set, streamed per m-slab (<= ZONE_SLAB m rows): never the dense
+        (nm, n, n) block.  Uses gal_jac.block(..., compact=True) (P5: {(m, dm): (n_m, n_{m+dm})}, m signed);
+        falls back to the dense-row restriction of block(k, k, bm) when gal_jac has no compact mode."""
+        n, M = C.n, C.M
+        nm = 2 * M + 1
+        idx, pos = self._zidx, self._zpos
+        Nk = len(idx)
+        try:
+            blocks = J.block(C, c, Om, k, k, self.bm, compact=True)
+        except TypeError:
+            blocks = None
+        slabs = []
+        if blocks is not None:
+            bym = {}
+            for (m, dm), A in blocks.items():
+                bym.setdefault(int(m), []).append((int(dm), A))
+            for m0 in range(-M, M + 1, ZONE_SLAB):
+                ms = range(m0, min(M, m0 + ZONE_SLAB - 1) + 1)
+                r0 = pos[(m0 + M) * n + self.zl.idx(m0)[0]]
+                r_, c_, v_ = [], [], []
+                for m in ms:
+                    ri = pos[(m + M) * n + self.zl.idx(m)]
+                    for dm, A in bym.pop(m, ()):
+                        A = sp.coo_matrix(A)
+                        ci = pos[(m + dm + M) * n + self.zl.idx(m + dm)]
+                        r_.append(ri[A.row] - r0); c_.append(ci[A.col]); v_.append(A.data)
+                hi = pos[(ms[-1] + M) * n + self.zl.idx(ms[-1])[-1]] + 1
+                if r_:
+                    slabs.append(sp.csr_matrix((np.concatenate(v_), (np.concatenate(r_), np.concatenate(c_))),
+                                               shape=(hi - r0, Nk), dtype=complex))
+                else:
+                    slabs.append(sp.csr_matrix((hi - r0, Nk), dtype=complex))
+            del blocks, bym
+        else:
+            Bf = J.block(C, c, Om, k, k, self.bm).tocsr()
+            for m0 in range(0, nm, ZONE_SLAB):
+                rows = idx[(idx >= m0 * n) & (idx < min(nm, m0 + ZONE_SLAB) * n)]
+                slabs.append(Bf[rows][:, idx])
+            del Bf
+        B = sp.vstack(slabs, format="csr")
+        assert B.shape == (Nk, Nk)
+        return B
+
+    def _build_k_zone(self, C, c, Om, k, cdt, want_B=False):
+        """zone analogue of _build_k on the compact active set (ZONE_SPEC §4): slab assembly, closure rows
+        (kept/band corrections and the low-rank Woodbury) restricted to active columns, equilibration, LU in
+        cdt; f32: Woodbury Z stored complex64 and B_eq kept (complex64) for one f64 refinement step per solve."""
+        with _ASM_LOCK:
+            n = C.n
+            ti = np.asarray(C.basis.trace_idx)
+            pos, idx = self._zpos, self._zidx
+            Nk = len(idx)
+            B = self._assemble_zone(C, c, Om, k)
+            lr = None
+            if C.use_bc_rows:
+                kept, band, lr = _closure_parts(C, Om, k, self.bm)
+                r_, c_, v_ = [], [], []
+                for key in set(kept) | set(band):
+                    D = kept.get(key, 0) - band.get(key, 0)
+                    if np.any(D):
+                        tt, jj = np.nonzero(D)
+                        rr, cc = pos[key[0] * n + ti[tt]], pos[key[1] * n + jj]
+                        assert (rr >= 0).all()
+                        ok = cc >= 0                     # inactive columns multiply zero inputs: dropped
+                        r_.append(rr[ok]); c_.append(cc[ok]); v_.append(D[tt, jj][ok])
+                if r_:
+                    B = B + sp.csr_matrix((np.concatenate(v_), (np.concatenate(r_), np.concatenate(c_))),
+                                          shape=B.shape)
+            dr = 1.0 / np.maximum(abs(B).max(axis=1).toarray().ravel(), 1e-300)
+            B = sp.diags(dr) @ B
+            dc = 1.0 / np.maximum(abs(B).max(axis=0).toarray().ravel(), 1e-300)
+            B = (B @ sp.diags(dc)).tocsc().astype(cdt)
+        lu = self._factor(B)
+        refine = cdt == np.complex64 and ZONE_REFINE > 0
+        f = dict(lu=lu, dr=dr, dc=dc, wood=None)
+        if refine:
+            f["Beq"] = B
+        if want_B:
+            f["B"] = B
+        del B
+        nnz_k = lu.L.nnz + lu.U.nnz
+        rk = None
+        if lr is not None:
+            rows, U, Vc = lr
+            rk = U.shape[1]
+            rr = pos[rows]
+            assert (rr >= 0).all()
+            PU = np.zeros((Nk, U.shape[1]), complex); PU[rr] = U
+            Vz = sp.csr_matrix(Vc)[:, idx].tocsr()
+            Z = self._sb_refined(f, PU) if refine else self._sb(f, PU)
+            cf = sla.lu_factor(np.eye(rk) + Vz @ Z)
+            if getattr(self, "_zwood", ZONE_WOOD) == "stored":
+                f["wood"] = (Z.astype(cdt) if cdt == np.complex64 else Z, Vz, cf)
+            else:                        # implicit: keep only the trace-row P U (rows rr), never Z
+                del Z
+                f["wood"] = None
+                f["iwood"] = (rr, np.ascontiguousarray(U), Vz, cf)
+        return f, nnz_k, rk
+
+    def _sb_refined(self, f, b):
+        lu, Beq = f["lu"], f["Beq"]
+        sh = b.shape
+        g = b.reshape(sh[0], -1) * f["dr"][:, None]
+        w = lu.solve(np.ascontiguousarray(g.astype(lu.L.dtype))).astype(complex)
+        for _ in range(ZONE_REFINE):
+            r = g - Beq @ w
+            w = w + lu.solve(np.ascontiguousarray(r.astype(lu.L.dtype))).astype(complex)
+        return (w * f["dc"][:, None]).reshape(sh)
+
+    def _solve_k_zone(self, k, b):
+        """b: the full (2M_out+1) n harmonic-k vector (inactive entries ignored) -> full y (zeros inactive)."""
+        f = self.fac[k]
+        bc = np.asarray(b)[self._zidx]
+        y = self._sb_refined(f, bc) if f.get("Beq") is not None else self._sb(f, bc)
+        if f["wood"] is not None:
+            Z, Vc, cf = f["wood"]
+            y = y - Z @ sla.lu_solve(cf, Vc @ y)
+        elif f.get("iwood") is not None:            # Fix A: implicit Woodbury, y = w - B^{-1} (P U s)
+            rr, U, Vc, cf = f["iwood"]
+            g = np.zeros(len(bc), complex); g[rr] = U @ sla.lu_solve(cf, Vc @ y)
+            y = y - (self._sb_refined(f, g) if f.get("Beq") is not None else self._sb(f, g))
+        out = np.zeros(len(self._zpos), complex)
+        out[self._zidx] = y
+        return out
 
 
 # ======================================================================= make_pc (gal_newton hook)
@@ -602,6 +950,8 @@ def make_pc(x, size, memcap_gb=None, memcap=None, bm=None, trace=None, dtype=Non
         else:
             memcap_gb = float(os.environ.get("GAL_PC_MEMCAP_GB", os.environ.get("GAL_PC_CAP_GB",
                                                                                   DEFAULT_MEMCAP_GB)))
+    if mode is None and "GAL_PC_MODE" not in os.environ and _zone_split(size)[1] is not None:
+        mode = "oseen"                         # v93 integration: the zone PC exists only in Oseen mode (ZONE_SPEC sec.4)
     mode = mode or os.environ.get("GAL_PC_MODE", DEFAULT_MODE)
     E, p, M, K = _parse(size)
     if mode == "oseen" and bm is None and "GAL_PC_BM" not in os.environ:
@@ -778,6 +1128,8 @@ def _main(argv):
     ap.add_argument("--dtype", default=None)
     ap.add_argument("--trace", default=None)
     ap.add_argument("--mode", default=None)
+    ap.add_argument("--restart", type=int, default=None, help="zone: GMRES restart for the Krylov term (default 40)")
+    ap.add_argument("--defl", type=int, default=None, help="zone: deflation k for the Krylov term (default 2)")
     a = ap.parse_args(argv)
     cap = a.cap if a.cap is not None else float(os.environ.get("GAL_PC_MEMCAP_GB", os.environ.get(
         "GAL_PC_CAP_GB", DEFAULT_MEMCAP_GB)))
@@ -787,6 +1139,15 @@ def _main(argv):
           f"L={d['L']} nj={d['nj']} bm={d['bm']} mode={d['mode']} dtype={d['dtype']} trace={d['trace']}")
     print("  table: " + ", ".join(f"bm={b}: {g:.3g} GB" for b, g in memory_table(
         a.size, trace=a.trace, dtype=a.dtype, mode=a.mode)))
+    if "production" in d:      # v93 ZONE (P6): PC + Krylov(restart+20) + parent RSS vs the cap
+        if a.restart or a.defl is not None:
+            d = _oseen_zone_memory(*_zone_split(a.size), d["bm"], d["dtype"], "oseen", True, restart=a.restart,
+                                   defl_k=a.defl)
+        print(f"  zone: r_d={d['r_d']} M_in={d['M_in']} M_out={d['M_out']} n_out={d['n_out']} N_k={d['N_k']} "
+              f"x_len={d['x_len']}")
+        print(f"  production: pc {d['total']:.2f} + krylov(restart {d['restart']}, defl {d['defl_k']}) {d['krylov']:.2f} + parent "
+              f"{d['parent']:.1f} = {d['production']:.2f} GB (cap {cap:.3g}, wood {d['wood_mode']})")
+        return 0 if d["production"] <= cap else 4
     return 0 if d["total"] <= cap else 4
 
 

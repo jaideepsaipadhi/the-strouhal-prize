@@ -1,0 +1,78 @@
+{
+ "NTOP": 21,
+ "KC": 8,
+ "grid": {
+  "0.0": {
+   "Lam": 1.1363710156601246,
+   "Da3": 0.06560841117906613,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.05": {
+   "Lam": 1.1363710156601246,
+   "Da3": 0.06560841117906613,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.0953": {
+   "Lam": 1.1363710156601246,
+   "Da3": 0.06560841117906613,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.15": {
+   "Lam": 0.9762014819305991,
+   "Da3": 0.05636101883759429,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.2": {
+   "Lam": 0.9762014819305991,
+   "Da3": 0.05636101883759429,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.3": {
+   "Lam": 0.8652976792939463,
+   "Da3": 0.04995798480695183,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.5": {
+   "Lam": 0.7815597880924681,
+   "Da3": 0.045123375404297325,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "0.75": {
+   "Lam": 0.7173699689219296,
+   "Da3": 0.04141737446656295,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "1.0": {
+   "Lam": 0.6714505133479656,
+   "Da3": 0.03876621346289603,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "1.5": {
+   "Lam": 0.6460939490583923,
+   "Da3": 0.03730225154106511,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "2.0": {
+   "Lam": 0.6460939490583923,
+   "Da3": 0.03730225154106511,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "3.0": {
+   "Lam": 0.6386461535092539,
+   "Da3": 0.03687225286454868,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "4.0": {
+   "Lam": 0.6386461535092539,
+   "Da3": 0.03687225286454868,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  },
+  "6.0": {
+   "Lam": 0.6386461535092539,
+   "Da3": 0.03687225286454868,
+   "note": "sup over s' >= s (x-cells covering [0, e^-s])"
+  }
+ },
+ "weight": "H (e^{eta^2/4}); H->w transfer NOT included",
+ "certified": "arb"
+}

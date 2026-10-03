@@ -1,0 +1,6 @@
+n=20 m0=8 FM=0 Nb=38 unknowns(real)=1520  one F eval 0.106s  |F0| 1.519e+01
+ GN it 0: |F| 3.825e-03 lam 1.0 (171s)
+ GN it 1: |F| 3.720e-03 lam 1.0 (172s)
+ GN it 2: |F| 3.708e-03 lam 1.0 (169s)
+ GN it 3: |F| 3.705e-03 lam 1.0 (170s)
+ mid-node strong residual / max|zeta_k| (k=0 | k=1): r76:4.9e-03|9.2e-02 r118:6.4e-03|3.3e-02 r165:7.5e-03|4.5e-02 r86:4.5e-03|1.2e-01 r130:5.4e-03|8.4e-02 r174:9.8e-03|7.9e-02

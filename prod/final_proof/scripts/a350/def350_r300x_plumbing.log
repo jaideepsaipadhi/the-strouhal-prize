@@ -1,0 +1,12 @@
+[def350] /tmp/claude-0/sd/r300_exact326.npz size 12,6,24,2 R=300 Om=0.4788349872 nu=0.03077 meta res 1.1623549168938687e-12
+(b) smooth interior (Hardy, |m|<=2M): B_sm = 1.638e+00  [in-band |m|<=M 1.545e+00 | interior band edge M<|m|<=2M 5.436e-01]  quad orders 20/32: diff 1.7e-14   (m=0 entry |curlF_0|_L2 2.2e-16, outside Fix(S))
+    by |m| shell: 1-8 1.51e+00, 9-12 1.84e-01, 13-18 2.15e-01, 19-24 1.22e-01, 25-28 5.44e-01, 29-48 6.67e-03
+(b) node layers [zeta'] at 11 interior nodes: B_nd = 1.580e-01  (max node r=1.61: 8.27e-02; max |[zeta']| 3.8e-01)
+(E) exterior band edge -> N 1.616e-01
+tail m: ||zeta_0,m||_L2 at m=1 2.73e+00, M/2 2.68e-01, 3M/4 2.15e-01, M 2.11e-01; fitted rate sigma_m = 0.0743/mode (m in [M/2,M]); |om_0(R)| at M 1.57e-05
+(c) Necas/LBB on S2=[20,30] per mode (N=24 | N=40): m=1 0.1141|0.1141, m=2 0.2223|0.2223, m=3 0.3199|0.3199, m=5 0.4741|0.4741, m=8 0.6088|0.6088, m=12 0.6794|0.6794, m=20 0.7053|0.7053, m=30 0.7071|0.7071, m=50 0.7071|0.7071, m=80 0.7071|0.7071, m=128 0.7071|0.7071, m=200 0.7070|0.7071, m=300 0.7047|0.7071
+(c) beta = min_m beta_m = 0.1141 (m=1);  sup_S2|U_bar| 1.088, sup_S2|grad U_bar| 5.655e-02
+(c) triangle-form gain: convention (p<=|grad u|) a1 2.898 a0 3.376 -> 1.388e+04;   Necas-booked a1' 0.844 a0' 34.599 +gP*/beta 24.63 -> 1.358e+05  (ratio 9.79; N_grad 221, N_0 3920)
+VERDICT [G_S2 347 (1.88e4)]: (in-space 2.0e-08 + B_int 1.796e+00 + E 1.616e-01) = 1.958e+00;  target 2.66e-06 -> FAIL  (loop 3.68e+04 vs 0.05)
+VERDICT [G_S2 x Necas ratio]: (in-space 2.0e-08 + B_int 1.796e+00 + E 1.616e-01) = 1.958e+00;  target 2.72e-07 -> FAIL  (loop 3.60e+05 vs 0.05)
+[8.0s]

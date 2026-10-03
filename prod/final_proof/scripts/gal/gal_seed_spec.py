@@ -410,6 +410,9 @@ class Projector:
         A = B.eval(self.rq, 0) * self.sw[:, None]
         self.jfix = [int(j) for j in jfix]
         self.zero = [] if not pfit else sorted(j for (e, nb), j in B.bubble_idx.items() if nb > pfit - 6)
+        if int(getattr(B, 'n_enr', 0) or 0):          # v90 enrichment: seeds are poly fits embedded exactly
+            sl = B.enr_slice                            # (enrichment coefficients 0, ENRICH_SPEC sec. 3 P8)
+            self.zero = sorted(set(self.zero) | set(range(sl.start, sl.stop)))
         skip = set(self.jfix) | set(self.zero)
         self.free = np.array([j for j in range(B.n) if j not in skip])
         self.afix = A[:, self.jfix]
@@ -642,7 +645,20 @@ def run_verify(a, x, B, K, M):
     return v
 
 
+def _zone_refuse(argv=None):
+    """ZONE_SPEC sec.6/7 (v93): seeds are built single-zone and prolonged by gal_newton.prolong_gal.
+    GAL_ZONE set (not '', '0') or a Z token (not Z0) in argv -> exit 6."""
+    import os as _os, re as _re, sys as _sys
+    z = _os.environ.get("GAL_ZONE", "").strip()
+    args = _sys.argv[1:] if argv is None else list(argv)
+    tok = any(_re.fullmatch(r"Z(?!0$).+", t) for a in args for t in str(a).replace(" ", "").split(","))
+    if z not in ("", "0") or tok:
+        print("zone: seed builders are single-zone only; build at M_out without GAL_ZONE and prolong with gal_newton",
+              file=_sys.stderr)
+        _sys.exit(6)
+
 def main(argv=None):
+    _zone_refuse(argv)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('orbit'); ap.add_argument('N', type=int); ap.add_argument('Np', type=int)
     ap.add_argument('Korb', type=int, help="the ORBIT's K (spec_core)")

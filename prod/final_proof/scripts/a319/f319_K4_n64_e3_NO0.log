@@ -1,0 +1,22 @@
+[319] KC=4 NC=64 NETA=3 INNER=0 LIN=280.0 amps=trace A1=0.4975 cN=0.146 blocks=25
+[2s] N=1600
+[2s] kap0=0  quad terms=972
+   lam=0.1000 (A1=0.0498): 4 its |F|=1.9e-17, ||J^-1||=453.9 smin=2.211e-03
+   lam=0.2500 (A1=0.1244): 5 its |F|=4.6e-17, ||J^-1||=835.7 smin=1.987e-03
+   lam=0.4500 FAILED |F| hist 6.7e-04 6.3e-04 6.0e-04 5.7e-04 5.4e-04 5.3e-04
+   lam=0.3500 (A1=0.1741): 6 its |F|=6.9e-17, ||J^-1||=6498 smin=4.983e-04
+   lam=0.5000 FAILED |F| hist 8.2e-03
+   lam=0.4250 (A1=0.2114): 11 its |F|=7.0e-17, ||J^-1||=1.57e+04 smin=1.883e-04
+   lam=0.5375 FAILED |F| hist 9.8e-02
+   lam=0.4813 FAILED |F| hist 2.4e-02
+   lam=0.4531 FAILED |F| hist 6.1e-03 5.7e-03 2.9e-03 2.2e-03 2.0e-03 1.9e-03
+   lam=0.4391 FAILED |F| hist 6.5e-04 5.8e-04 5.5e-04 5.3e-04 5.2e-04 5.0e-04
+   lam=0.4320 (A1=0.2149): 5 its |F|=7.4e-17, ||J^-1||=3.284e+04 smin=9.708e-05
+   lam=0.4426 FAILED |F| hist 1.2e-03 1.2e-03 1.1e-03
+   lam=0.4373 (A1=0.2176): 10 its |F|=5.3e-16, ||J^-1||=1.147e+06 smin=3.872e-06
+   lam=0.4452 FAILED |F| hist 1.2e-02 9.2e-03 6.9e-03 6.4e-03 4.8e-03 4.7e-03
+   lam=0.4413 FAILED |F| hist 1.1e-01 2.6e-02 7.0e-03 2.4e-03 1.3e-03
+   lam=0.4393 FAILED |F| hist 2.6e-02 6.6e-03 3.2e-03 9.0e-04
+[47s] reached lam=0.4373  A1*=0.2176  (FOLD / branch lost)
+   at lam=0.4373: smin(J)=3.872e-06 (smax 1.203e+03); null vector weight by block: -3,4:0.09, -2,3:0.17, -2,5:0.23, -1,0:0.08, -1,2:0.08, -1,4:0.63, 1,0:0.08, 1,2:0.08, 1,4:0.63, 2,3:0.17, 2,5:0.23, 3,4:0.09
+[51s] wrote f319_K4_n64_e3_NO0.json

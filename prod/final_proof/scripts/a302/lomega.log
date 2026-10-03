@@ -1,0 +1,10 @@
+A1 = ||grad chi2~||    = [7.0054547 +/- 3.54e-8]   (closed form sqrt(20pi/(7La)) = [7.0054547 +/- 3.54e-8] )
+A2 = ||r Hess chi2~||  = [133.05312 +/- 2.44e-6]
+theta_O = [30.646154 +/- 1.54e-7]
+G_e = 1/theta_O + 2A1/sqrt(1+rho_a) + (1+pi)A2 = [553.64677 +/- 6.43e-7]
+B1 (ring a, ring c, total) = [13.0220 +/- 2.79e-5] [10.5891 +/- 4.01e-5] [16.784013 +/- 8.01e-8]
+B2 (ring a, ring c, total) = [239.628 +/- 7.32e-5] [120.022 +/- 4.42e-4] [268.00560 +/- 3.04e-6]
+G_c = 1 + 2B1 + B2 = [302.57362 +/- 3.13e-6]
+L_Omega^new = 2 lam_Omega theta max(G_c, G_e/theta_X) = theta*max([242.05890 +/- 1.51e-6], [442.91742 +/- 4.52e-6]/theta_X)
+  crossover theta_X* = G_e/G_c = [1.8297919 +/- 1.53e-8]
+Y0 ring coefficients: 2A1 = [14.010909 +/- 3.30e-7]  A2 = [133.05312 +/- 2.44e-6]

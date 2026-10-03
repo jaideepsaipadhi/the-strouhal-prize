@@ -1,0 +1,15 @@
+== 354 loop-Neumann ; budget 0.1327 ; G = 1.00567 (C_sg 1.000617, eps0 0.155, ||M|| 0.01625) ==
+N_win x-bar source (rate 2g) = 0.789 ; N_win loop source (rate g, W^-1) = 0.982
+case                                                  tau_eff  Z1 K1n480  Z1 K3n320
+coherent direct (352: 0.018/5.92 x 5.26 -> ratio)       0.003    0.0780     0.0798 
+lemma, x-bar-type window, P=1                           0.151    0.0837     0.0855 
+lemma, loop window, P=1                                 0.188    0.0851     0.0869 
+lemma, loop window, P=2                                 0.376    0.0922     0.0940 
+lemma, loop window, P=3                                 0.563    0.0991     0.1010 
+lemma, loop window, P=10 (modulus/exact)                1.878    0.1537*    0.1569*
+lemma, loop window, P=1, G=1.50 (e0*Lambda_w 0.204 reading)    0.280    0.0886     0.0904 
+lemma, loop window, P=2, G=1.50                         0.560    0.0990     0.1009 
+crude: loop window x 1/(1-0.888) (no Gronwall)          1.667    0.1446*    0.1475*
+346 status quo                                          1.000    0.1147     0.1165 
+rigorous chain incl. loop (352)                         3.360    0.2228*    0.2277*
+break-even tau_eff 1.397 => max admissible phase factor P* = 7.44 (loop window)  ; * = FAIL ; IND

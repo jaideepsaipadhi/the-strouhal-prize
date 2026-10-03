@@ -869,7 +869,16 @@ def pairing_g(B, FrW, FtW, Ar, At):
 
 def closure_rows(B, T, c, K, M, ssrc):
     """gal_bc.boundary_rows: (rowA, rowB) each (2K+1, 2M+1) from the TOTAL trace at R; D by the drag row.
-    Row B follows the tables: symbol ring form (CLOSURE) or, if T has "L", the exact DtN R (om_r - L_k Ur^T om)."""
+    Row B follows the tables: symbol ring form (CLOSURE) or, if T has "L", the exact DtN R (om_r - L_k Ur^T om).
+    m = 0 column of row B: per gal_bc.m0_edge() (v62: 0F -> R psi_0'(R), DTN -> the table row), see _m0_swirl."""
+    import gal_bc as _gb
+    if _gb.knz_dtn_mode() == "arb":          # v69 (326): k != 0 arb tables are not carried by the dd tables yet
+        raise NotImplementedError("defect_dd: GAL_DTN_KNZ=arb is not plumbed into the dd/arb closure tables (doc 326 S-list); "
+                                  "refusing rather than certifying a different row than the solver used")
+    k0arb = _gb.k0_dtn_mode() == "arb"       # v68 (317): exact k = 0 row R (om_r - X0 om) from table "X0"
+    if k0arb and "X0" not in T:
+        raise RuntimeError("defect_dd: GAL_DTN_K0=arb but the closure tables carry no 'X0' (k = 0 arb DtN table); "
+                           "refusing to evaluate a row B different from the solver's")
     N = 2 * M + 1
     mv = np.arange(-M, M + 1).astype(float)
     TR = [B.contract(c, T["PR"][d][None, :])[..., 0] for d in range(4)]
@@ -904,7 +913,7 @@ def closure_rows(B, T, c, K, M, ssrc):
                 Xom = np.einsum("kr,knr->kn", y, T["L"], optimize=True)
         else:
             Xom = B.contract(y, T["L"])                     # per-k factor, broadcast over k
-        return rowA, B.mul(Rx, B.sub(omr, Xom))
+        return rowA, _m0_swirl(B, _k0_row(B, T, B.mul(Rx, B.sub(omr, Xom)), om, omr, Rx, K, k0arb), Rx, T1, M)
     E, Einv = T["E"], T["Einv"]
 
     def ring(a):                                            # (2K+1, N_m) -> (2K+1, N_b)
@@ -913,7 +922,36 @@ def closure_rows(B, T, c, K, M, ssrc):
     g = B.sub(B.sub(B.sub(B.mul(Rx, ring(omr)), B.mul(T["q2"], ring(om))),
                     B.mul(T["tsin"], ring(B.ti(B.mul(mm, om))))), ring(B.mul(T["Rm"], om)))
     rowB = B.contract(B.mul(T["rs"], g), Einv)
-    return rowA, rowB
+    return rowA, _m0_swirl(B, _k0_row(B, T, rowB, om, omr, Rx, K, k0arb), Rx, T1, M)
+
+
+def _k0_row(B, T, rowB, om, omr, Rx, K, k0arb):
+    """v68 (doc 317), synced with gal_bc.Closure.rows_from_omega: under GAL_DTN_K0=arb the k = 0 row B is
+    R (om_r - X0 om), X0 = the arb k = 0 DtN table (mid in the dd/abs tables, its entrywise radius carried as the
+    flush error eps_X0 = max Xrad -> dd_bounds.runtime_bound T_flush; the ARB backend holds the full balls).
+    X0 enters every monomial at most once (row B is linear in the trace), so the flush bound is valid.
+    Applied BEFORE _m0_swirl, the same order as gal_bc.rows (0F overrides the m = 0 column afterwards)."""
+    if not k0arb:
+        return rowB
+    rowB[K] = B.mul(Rx, B.sub(omr[K], B.contract(om[K], T["X0"])))
+    return rowB
+
+
+def k0arb_table(M, R, Re):
+    """(X0 mid (N, N) float, X0 radius (N, N)) for GAL_DTN_K0=arb: the SAME table gal_bc's Closure loads."""
+    import gal_bc
+    cl = gal_bc.closure_for(M, R, Re)
+    X, Xr = cl.k0_table_rad()
+    return np.asarray(X, float), np.asarray(Xr, float)
+
+
+def _m0_swirl(B, rowB, Rx, T1, M):
+    """v62 (docs 240/241), synced with gal_bc.m0_edge(): GAL_BC_M0=0F (default v62-v66; v67 default is DTN, doc 309) replaces the m = 0 column of
+    row B by R psi_0'(R) (Dirichlet swirl edge V(R) = 0); GAL_BC_M0=DTN keeps the Oseen row B (pre-v62)."""
+    import gal_bc
+    if gal_bc.m0_edge() == "0F":
+        rowB[:, M] = B.mul(Rx, T1[:, M])
+    return rowB
 
 
 def phase_row_g(B, c, ref, K):
@@ -967,6 +1005,74 @@ def load_xbar(path, size=None):
     return c, Om, meta
 
 
+# ---------------- ZONE_SPEC v93 §8 (P10): two-zone certification helpers ----------------
+def zone_of(core):
+    """ZoneLayout of a Core, or None (single zone; then no zone code path is taken)."""
+    return getattr(core, "zone", None)
+
+
+def assert_inactive_zero(c, zone):
+    """§8: every inactive coefficient c[k, m, j] (act[m, j] False) must be EXACTLY 0 (no tolerance).
+    c: complex/real ndarray or CD (all four dd components checked)."""
+    if zone is None:
+        return 0
+    inact = ~np.asarray(zone.act)
+    parts = (c.rh, c.rl, c.ih, c.il) if isinstance(c, CD) else (np.asarray(c),)
+    bad = 0
+    for a in parts:
+        bad += int(np.count_nonzero(a[:, inact]))
+    if bad:
+        raise ValueError("zone: %d inactive coefficients are nonzero (cert requires exact zeros)" % bad)
+    return 0
+
+
+def zone_mask_rows(R, zone):
+    """restrict a residual (CD, ndarray, or ABS float array) to the zone's active set (inactive rows -> exact 0).
+    §3: with alias-free products the zone residual IS the single-zone M_out residual restricted to act, so the
+    certified dd/|.| evaluation at M_out followed by this mask is the zone residual (the |.| bound only shrinks)."""
+    if zone is None or R is None:
+        return R
+    A = np.asarray(zone.act)[None, :, :]
+    if isinstance(R, CD):
+        return CD(np.where(A, R.rh, 0.0), np.where(A, R.rl, 0.0), np.where(A, R.ih, 0.0), np.where(A, R.il, 0.0))
+    return np.where(A, R, 0)
+
+
+def zone_pack(R, zone):
+    """gal_core.residual layout of the field part: gf.pack rows, active j only (zone) / all j (single)."""
+    return zone.pack(R) if zone is not None else gf.pack(R, -1).ravel()
+
+
+def interface_consistency(c_single, zone, basis=None, cinv=None):
+    """§2 hook (P10): consistency error of the homogeneous interface condition psi_m = psi_m' = psi_m'' = 0 at r_d,
+    psi_m = 0 on [1, r_d] for M_in < |m| <= M_out.
+    c_single: a single-zone M_out coefficient array (e.g. the prolonged seed or the single-zone reference orbit).
+    Returns dict:  cut = the coefficients removed by the clamp (exactly the inactive entries), 'abs'/'rel' l2 norms,
+    'tail_rel' = ||P_{>M_in} c|| / ||c|| on the inner zone dofs, and 'h3_bound' = (cinv/h1)^3 * abs, the a-priori
+    H^3 cost of cutting to zero across the first outer element h1 (cinv default p_e^2 of that element, the
+    polynomial inverse constant).  The rigorous out-of-space term in the certificate is NOT this estimate: it is the
+    residual of xbar tested against inner functions in modes M_in<|m|<=M_out, which def350 reports as 'zgap'
+    (and which is part of the M_in band edge); this hook is the measured 'zclamp' input."""
+    if zone is None:
+        return dict(abs=0.0, rel=0.0, tail_rel=0.0, h3_bound=0.0)
+    c = np.asarray(c_single)
+    inact = ~np.asarray(zone.act)
+    cut = np.where(inact[None], c, 0)
+    a = float(np.linalg.norm(cut)); tot = float(np.linalg.norm(c))
+    inner = ~np.asarray(zone._outer)
+    ms = np.abs(np.arange(-zone.M_out, zone.M_out + 1))
+    hi = ms > zone.M_in
+    tin = float(np.linalg.norm(c[:, :, inner])) or 1.0
+    tail = float(np.linalg.norm(c[:, hi][:, :, inner])) / tin
+    b = basis or zone.basis
+    e1 = zone.i_d                                             # first outer element [nodes[i_d], nodes[i_d+1]]
+    h1 = float(b.nodes[e1 + 1] - b.nodes[e1])
+    pe = int(np.atleast_1d(b.p)[min(e1, len(np.atleast_1d(b.p)) - 1)])
+    cinv = float(pe * pe) if cinv is None else float(cinv)
+    return dict(abs=a, rel=a / tot if tot else 0.0, tail_rel=tail, h1=h1, cinv=cinv,
+                h3_bound=a * (cinv / h1) ** 3)
+
+
 def ssrc_of(core):
     import gal_bc
     b = core.basis
@@ -1006,6 +1112,10 @@ class DDDefect:
                 comps, rel, ab = DT.to_dd_table(CTa[k])
                 CT[k] = {"c": comps, "rel": rel, "abs": ab}
             self._ct[key] = CT
+        if gal_bc.k0_dtn_mode() == "arb" and "X0" not in self._ct[key]:      # v68 (317)
+            X, Xr = k0arb_table(self.M, self.core.basis.nodes[-1], self.Re)
+            z = np.zeros(X.shape)
+            self._ct[key]["X0"] = {"c": (X.copy(), z, z.copy(), z.copy()), "rel": 0.0, "abs": float(np.max(Xr))}
         if self.ssrc_mode == "arb" and "ssrc" not in self._ct[key]:
             S = DT.ssrc_dd(self.M, self.core.basis.nodes[-1], self.Re, self.prec)
             self._ct[key]["ssrc"] = {"c": S["c"], "rel": S["rel"], "abs": S["abs"]}
@@ -1014,8 +1124,11 @@ class DDDefect:
     def residual(self, c, Om, ref=None, bc_rows=True, mchunk=None):
         B = DDB(self.conv, self.contract, self.oz, mchunk)
         T = backend_tables(B, self.D, CT=self.closure_dd(Om) if bc_rows else None)
-        return full_residual(B, T, c, B.dd(Om[0], Om[1]), self.K, self.M, self.core.basis.trace_idx,
-                             self.ssrc, ref, bc_rows)
+        z = zone_of(self.core)
+        assert_inactive_zero(c, z)
+        R, ph = full_residual(B, T, c, B.dd(Om[0], Om[1]), self.K, self.M, self.core.basis.trace_idx,
+                              self.ssrc, ref, bc_rows)
+        return zone_mask_rows(R, z), ph
 
     def abs_residual(self, c, Om, ref=None, bc_rows=True, conv=None, eps=None, replace=None, mchunk=None):
         """|.|-evaluation (float, NOT yet inflated for float rounding); returns (T, T_ph, the ABS backend)."""
@@ -1024,13 +1137,14 @@ class DDDefect:
         cabs = np.abs(c.rh) + np.abs(c.rl) + np.abs(c.ih) + np.abs(c.il)
         R, ph = full_residual(B, T, cabs, B.dd(Om[0], Om[1]), self.K, self.M, self.core.basis.trace_idx,
                               self.ssrc, ref, bc_rows)
-        return R, ph, B
+        return zone_mask_rows(R, zone_of(self.core)), ph, B
 
     def residual_vec(self, c, Om, ref=None):
         """gal_core.residual layout: [pack(R, -1), phase] as (hi, lo) float vectors (pack is a pure selection)."""
         R, ph = self.residual(c, Om, ref)
-        hi = gf.pack(R.rh + 1j * R.ih, -1).ravel()
-        lo = gf.pack(R.rl + 1j * R.il, -1).ravel()
+        z = zone_of(self.core)
+        hi = zone_pack(R.rh + 1j * R.ih, z)
+        lo = zone_pack(R.rl + 1j * R.il, z)
         p = (ph.rh, ph.rl) if ph is not None else (0.0, 0.0)
         return np.concatenate([hi, [float(p[0])]]), np.concatenate([lo, [float(p[1])]])
 
@@ -1049,14 +1163,20 @@ def arb_reference(core, ch, cl, Om, ref=None, rule="gauss", prec=200, Re=65.0, b
         CTa = _exact_arb_tables(exact_closure_float(core.M, core.K, Om[0], core.basis.nodes[-1], Re))
     elif bc_rows:
         CTa = DT.closure_tables_arb(core.M, core.K, Om[0], Om[1], core.basis.nodes[-1], Re, prec)
+    if bc_rows and gal_bc.k0_dtn_mode() == "arb":                       # v68 (317): full arb balls of X0
+        X, Xr = k0arb_table(core.M, core.basis.nodes[-1], Re)
+        fb = np.vectorize(lambda m, r: flint.acb(flint.arb(float(m), float(r))), otypes=[object])
+        CTa = dict(CTa)
+        CTa["X0"] = fb(X, Xr)
     if bc_rows and ssrc == "arb":
         CTa = dict(CTa)
         CTa["ssrc"] = DT.ssrc_arb(core.M, core.basis.nodes[-1], Re, prec)
     Tb = backend_tables(B, T=T, CTa=CTa)
     flint.ctx.prec = prec
     c = B.add(B.ex(ch), B.ex(cl))
-    return full_residual(B, Tb, c, B.dd(Om[0], Om[1]), core.K, core.M, core.basis.trace_idx, ssrc_of(core),
-                         ref, bc_rows)
+    R, ph = full_residual(B, Tb, c, B.dd(Om[0], Om[1]), core.K, core.M, core.basis.trace_idx, ssrc_of(core),
+                          ref, bc_rows)
+    return zone_mask_rows(R, zone_of(core)), ph
 
 
 def compare(R_arb, R_dd=None, R_f=None, rows=None):
@@ -1075,13 +1195,13 @@ def compare(R_arb, R_dd=None, R_f=None, rows=None):
         if R_dd is not None:
             re = arb(float(R_dd.rh[idx])) + arb(float(R_dd.rl[idx])) - v.real
             im = arb(float(R_dd.ih[idx])) + arb(float(R_dd.il[idx])) - v.imag
-            E_dd[idx] = float((re * re + im * im).sqrt().upper())
+            E_dd[idx] = float(abs(flint.acb(re, im)).upper())     # v68: re*re of a 0-straddling ball -> nan
             e_dd = max(e_dd, E_dd[idx])
         if R_f is not None:
             z = R_f[idx]
             re = arb(float(z.real)) - v.real
             im = arb(float(z.imag)) - v.imag
-            e_f = max(e_f, float((re * re + im * im).sqrt().upper()))
+            e_f = max(e_f, float(abs(flint.acb(re, im)).upper()))
     return e_dd, e_f, rad, mx, E_dd
 
 
@@ -1468,6 +1588,156 @@ def selftest(timing=False):
     print(f"[bound] max a-priori {bnd['R'].max():.2e}; worst measured/bound {np.max(compare(R_arb, R_dd)[4]/bnd['R']):.2e}")
     assert e_dd / mx < 1e-28 and np.all(compare(R_arb, R_dd)[4] <= bnd["R"])
     print(f"PASS ({time.time()-t0:.1f}s)")
+
+
+# ------------------------------------------------------------------ v90 enrichment (ENRICH_SPEC §3 P10)
+# W_{k,e,n}(r) = exp(i kappa_k (r - a_e)) B_n(xi(r)).  dd evaluation of the complex exponential:
+#   exp(i kappa t) = exp(-Im(kappa) t) (cos(Re(kappa) t) + i sin(Re(kappa) t)),  t = r - a in dd.
+# Range reduction with 3-part constants (pi/2, ln 2) from mpmath; Taylor kernels in dd.
+_PIO2 = None
+_LN2 = None
+
+
+def _consts():
+    global _PIO2, _LN2
+    if _PIO2 is None:
+        import mpmath as mp
+        mp.mp.prec = 300
+        def three(x):
+            a = float(x); b = float(x - a); c = float(x - a - b)
+            return a, b, c
+        _PIO2 = three(mp.pi / 2); _LN2 = three(mp.log(2))
+    return _PIO2, _LN2
+
+
+def _dd_mul_f(xh, xl, f):
+    return dd_mul(xh, xl, f, np.zeros_like(xh))
+
+
+def _dd_reduce(xh, xl, C):
+    """x - n*C (C 3-part, n integer), dd result and n."""
+    n = np.rint((xh + xl) / C[0])
+    rh, rl = xh, xl
+    for c in C:                       # n*c exact as TwoProd, |n| < 2^26 asserted
+        p, e = two_prod(n, np.full_like(xh, c))
+        rh, rl = dd_add(rh, rl, -p, -e)
+    return rh, rl, n
+
+
+def dd_sincos(xh, xl):
+    """sin, cos of dd x (|x| < 2^26), dd outputs (rel ~1e-31 in the reduced range)."""
+    xh = np.asarray(xh, float); xl = np.asarray(xl, float)
+    assert np.all(np.abs(xh) < 2.0 ** 26)
+    P2, _ = _consts()
+    yh, yl, n = _dd_reduce(xh, xl, P2)
+    zh, zl = dd_mul(yh, yl, yh, yl)                         # y^2
+    # sin y = y sum (-1)^j y^{2j}/(2j+1)!, cos y = sum (-1)^j y^{2j}/(2j)!   |y| <= pi/4: 14 terms -> < 1e-33
+    from math import factorial
+    import mpmath as mp
+    sh = np.zeros_like(yh); sl = np.zeros_like(yh); ch = np.zeros_like(yh); cl = np.zeros_like(yh)
+    for j in range(14, -1, -1):
+        cs = dd_const(mp.mpf((-1) ** j) / factorial(2 * j + 1)); cc = dd_const(mp.mpf((-1) ** j) / factorial(2 * j))
+        sh, sl = dd_mul(sh, sl, zh, zl); sh, sl = dd_add(sh, sl, np.full_like(yh, cs[0]), np.full_like(yh, cs[1]))
+        ch, cl = dd_mul(ch, cl, zh, zl); ch, cl = dd_add(ch, cl, np.full_like(yh, cc[0]), np.full_like(yh, cc[1]))
+    sh, sl = dd_mul(sh, sl, yh, yl)
+    q = np.mod(n, 4).astype(int)
+    S = [(sh, sl), (ch, cl), (-sh, -sl), (-ch, -cl)]
+    Cc = [(ch, cl), (-sh, -sl), (-ch, -cl), (sh, sl)]
+    s_h = np.choose(q, [s[0] for s in S]); s_l = np.choose(q, [s[1] for s in S])
+    c_h = np.choose(q, [s[0] for s in Cc]); c_l = np.choose(q, [s[1] for s in Cc])
+    return (s_h, s_l), (c_h, c_l)
+
+
+def dd_exp(xh, xl):
+    """exp of dd x, |x| <= 700."""
+    xh = np.asarray(xh, float); xl = np.asarray(xl, float)
+    assert np.all(np.abs(xh) <= 700)
+    _, L2 = _consts()
+    yh, yl, n = _dd_reduce(xh, xl, L2)
+    yh, yl = yh / 256.0, yl / 256.0                           # |y| <= 0.35/256, exact scaling
+    from math import factorial
+    import mpmath as mp
+    eh = np.zeros_like(yh); el = np.zeros_like(yh)
+    for j in range(12, -1, -1):                               # 13 terms: (1.4e-3)^13/13! << 1e-33
+        c = dd_const(mp.mpf(1) / factorial(j))
+        eh, el = dd_mul(eh, el, yh, yl); eh, el = dd_add(eh, el, np.full_like(yh, c[0]), np.full_like(yh, c[1]))
+    for _ in range(8):
+        eh, el = dd_mul(eh, el, eh, el)
+    return np.ldexp(eh, n.astype(int)), np.ldexp(el, n.astype(int))
+
+
+def dd_cexp_ikt(kappa, th, tl=None):
+    """exp(i kappa t) as CD, kappa complex float64 (exact input), t = th + tl dd (real)."""
+    th = np.asarray(th, float); tl = np.zeros_like(th) if tl is None else np.asarray(tl, float)
+    kr, ki = float(np.real(kappa)), float(np.imag(kappa))
+    ph = dd_mul(th, tl, np.full_like(th, kr), np.zeros_like(th))
+    (sh, sl), (ch, cl) = dd_sincos(*ph)
+    if ki != 0.0:
+        gh, gl = dd_mul(th, tl, np.full_like(th, -ki), np.zeros_like(th))
+        eh, el = dd_exp(gh, gl)
+        ch, cl = dd_mul(ch, cl, eh, el); sh, sl = dd_mul(sh, sl, eh, el)
+    return CD(ch, cl, sh, sl)
+
+
+def dd_enrich_W(r, a, b, n, kappa, d=0, r0=None):
+    """d-th r-derivative of W = exp(i kappa (r-r0)) L(xi), dd (CD).  L = bubble n (int / ('B', n)) or a v91 Hermite
+    piece ('H', xi-coeffs); r0 default a (v90 per-element phase), v91 global anchor r0 = r_e.  L^{(j)}(xi) from the
+    float tables (declared table input, booked by dd_tables) -- the dd part is the exponential and the Leibniz sum."""
+    from math import comb
+    from gal_basis import _bubble
+    from numpy.polynomial import polynomial as NP
+    r = np.atleast_1d(np.asarray(r, float))
+    r0 = a if r0 is None else r0
+    th, tl = two_sum(r, np.full_like(r, -r0))                # t = r - r0 exactly as dd
+    E = dd_cexp_ikt(kappa, th, tl)
+    xi = (2 * r - a - b) / (b - a)
+    if isinstance(n, (int, np.integer)) or n[0] == 'B':
+        nb = int(n if isinstance(n, (int, np.integer)) else n[1])
+        L = lambda j: _bubble(nb, xi, j)
+    else:
+        cf = n[1]                                             # 'H' / 'R': Hermite piece
+        L = lambda j: NP.polyval(xi, NP.polyder(cf, j) if j else cf)
+    ramp = not isinstance(n, (int, np.integer)) and n[0] == 'R'
+    if ramp:                                                  # v91 ramp: G = g - T2_ri[g] (T2 float coefficients)
+        from math import factorial
+        ri = float(n[2])
+        Gi = dd_cexp_ikt(kappa, *two_sum(np.full_like(r, ri), np.full_like(r, -r0)))
+        t = r - ri
+    ik = 1j * complex(kappa)
+    acc = CD(*(np.zeros_like(r) for _ in range(4)))
+    for k in range(d + 1):
+        fac = comb(d, k) * (2.0 / (b - a)) ** (d - k)
+        v = L(d - k) * fac
+        f = CD(np.real(v), np.zeros_like(r), np.imag(v), np.zeros_like(r))
+        z = ik ** k
+        Gk = CD(np.full_like(r, z.real), np.zeros_like(r), np.full_like(r, z.imag), np.zeros_like(r)) * E
+        if ramp and k <= 2:
+            tp = sum(ik ** s_ * t ** (s_ - k) / factorial(s_ - k) for s_ in range(k, 3)) * np.ones_like(r)
+            Gk = Gk - CD(np.real(tp), np.zeros_like(r), np.imag(tp), np.zeros_like(r)) * Gi
+        acc = acc + f * Gk
+    return acc
+
+
+def enrich_qerr(basis, e):
+    """rigorous quadrature remainder for enriched element e: P2's gal_oscquad.qerr_bound (ENRICH_SPEC §3), from the
+    basis' own rule record (basis.qrec, v91) -- built on demand -- never from the module-global last-built record."""
+    try:
+        import gal_oscquad as oq
+    except ImportError:
+        raise RuntimeError("gal_oscquad (P2) not available: enrichment quadrature remainder has no certified bound")
+    rec = getattr(basis, "qrec", None)
+    if rec is None or e not in rec:
+        if hasattr(basis, "quad"):
+            basis.quad()
+            rec = getattr(basis, "qrec", {})
+        if rec is None or e not in rec:          # bare layout object: build the rule for this element directly
+            a, b = basis.elems[e]
+            kmax = max(abs(complex(v)) for v in basis.enrich[1].values())
+            oq.nodes(("qerr", id(basis), e), a, b, basis.p[e], kmax)
+            rec = {e: oq._REC[("qerr", id(basis), e)]}
+    n, D, w = rec[e]
+    return float(oq.qerr_bound(n=n, D=D, w=w))
+
 
 
 if __name__ == "__main__":

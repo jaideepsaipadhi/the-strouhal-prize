@@ -25,7 +25,7 @@
 #   resumes) | 12 memory pre-check (Newton or DNS) > MEMCAP_GB | 20+r gal_newton exit r (21 maxit, 22 stall, 23 memory guard,
 #   24 PC unavailable, 25 continuation, 26 refuse resume/bad input, 27 signal, 28 wall time) | 30 run_gal killed.
 #
-# Environment (all optional): WORK (./gal_run)  PYTHON (python3)  GAL_RE (65)  MEMCAP_GB (55)  PC_CAP_GB (45)
+# Environment (all optional): ZONE (r_d,M_in,M_out -> GAL_ZONE for gal_newton only; ZONE_SPEC v93)  WORK (./gal_run)  PYTHON (python3)  GAL_RE (65)  MEMCAP_GB (55)  PC_CAP_GB (45)
 #   STAGES ("0 1 2", "3" added by GAL_S3=1)  S2_DNS (1)  NCORES (nproc)  NEWTON_THREADS (min(NCORES,64))
 #   DNS_WORKERS (8)  DNS_THREADS (NCORES/workers; clamped so workers x threads <= NCORES)  GMRES_RESTART (300)  DEFL_K (60)
 #   S0: S0_LAYOUT (16,10) S0_M (48) S0_DT (0.005) S0_TEND (2500) S0_SAT (1e-6)
@@ -38,6 +38,7 @@
 set -u -o pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export GAL_RE="${GAL_RE:-65}"
+ZONE="${ZONE:-}"; [ "$ZONE" = 0 ] && ZONE=; unset GAL_ZONE   # v93 ZONE_SPEC sec.7: GAL_ZONE only for gal_newton (DNS refuses it)
 if [ "${GAL_SMOKE:-0}" = 1 ]; then       # tiny end-to-end logic test (sandbox, ~5-10 min on 2 cores)
   : "${WORK:=$PWD/gal_smoke}" "${S0_LAYOUT:=8,6}" "${S0_M:=8}" "${S0_DT:=0.02}" "${S0_TEND:=800}" "${S0_SAT:=2e-2}"
   : "${S1_SIZE:=8,6,8}" "${K_LO:=2}" "${K_HI:=3}" "${S2_LAYOUT:=8,7}" "${S2_M:=10}" "${S2_DT:=0.02}"
@@ -68,7 +69,7 @@ S2_RELAX="${S2_RELAX:-400}"; S2_SAT="${S2_SAT:-1e-4}"; MAXIT2="${MAXIT2:-30}"; T
 S3_LAYOUT="${S3_LAYOUT:-doc80}"; S3_M="${S3_M:-603}"; S3_K="${S3_K:-25}"; S3_DT="${S3_DT:-7e-4}"
 S3_RELAX="${S3_RELAX:-400}"; S3_SAT="${S3_SAT:-1e-4}"; S3_WORKERS="${S3_WORKERS:-120}"; S3_THREADS="${S3_THREADS:-}"
 S3_VERIFY="${S3_VERIFY:-4,24}"
-CHECK_ARGS="${CHECK_ARGS:---st-win 0.1375,0.1403 --st-tol 0 --drag-win 1.34,1.40 --drag-tol 0}"   # St: Williamson (1989) fit 0.2175-5.106/Re = 0.13895 at Re=65, window = +-1% (fit scatter), single mechanism (st-tol 0). Drag window is a sanity check only; it does NOT test resolution.
+CHECK_ARGS="${CHECK_ARGS:---st-win 0.135,0.150 --st-tol 0 --drag-win 1.30,1.50 --drag-tol 0}"   # branch sanity window, see 252; Williamson fits 0.139/0.141, R=100 0.1405, R=200 <deg14>. Not a resolution test.
 STAGES="${STAGES:-0 1 2$([ "${GAL_S3:-0}" = 1 ] && echo ' 3')}"
 S2_SIZE="$S2_LAYOUT,$S2_M"
 # threads: env default 1 for the driver helpers and as the no-threadpoolctl fallback for forked DNS workers;
@@ -181,7 +182,7 @@ dns_memcheck() {  # name layout,M workers K -> abort (exit 12) if gal_dns.dns_me
 
 memcheck() {  # size -> abort if PC + Krylov model > MEMCAP_GB
   local out gb L tot
-  out=$(cd "$HERE" && $PY gal_pc.py memory "$1" 1 --mode oseen --cap "$PC_CAP_GB" 2>&1); local rc=$?
+  out=$(cd "$HERE" && GAL_ZONE="$ZONE" $PY gal_pc.py memory "$1" 1 --mode oseen --cap "$PC_CAP_GB" 2>&1); local rc=$?
   gb=$(echo "$out" | head -1); L=$(echo "$out" | grep -o 'L=[0-9]*' | head -1 | cut -d= -f2)
   [ -n "$L" ] || die 12 "gal_pc memory $1 failed: $(echo "$out" | tail -2)"
   # Krylov: 8 n (restart + 13 + 4 defl_k), same GMRES_RESTART/DEFL_K passed to gal_newton; + ~2 GB residual/Jacobian work
@@ -208,7 +209,7 @@ newton() {  # name seed size maxit tol
   [ -f "$seed" ] || die 1 "$name: seed $seed missing (earlier stage not run?)"
   memcheck "$size"
   say "$name: gal_newton --size $size --seed ${seed##*/} tol=$5 maxit=$4 threads=$NEWTON_THREADS  (log $log)"
-  GAL_PC_MODE=oseen GAL_PC_BM=1 GAL_PC_CAP_GB="$PC_CAP_GB" run_py "$log" $PY gal_newton.py --seed "$seed" \
+  GAL_ZONE="$ZONE" GAL_PC_MODE=oseen GAL_PC_BM=1 GAL_PC_CAP_GB="$PC_CAP_GB" run_py "$log" $PY gal_newton.py --seed "$seed" \
       --size "$size" --out "$WORK/$name.npz" --maxit "$4" --tol "$5" --memcap "$MEMCAP_GB" --threads "$NEWTON_THREADS" \
       --gmres-restart "$GMRES_RESTART" --defl-k "$DEFL_K"
   local rc=$?

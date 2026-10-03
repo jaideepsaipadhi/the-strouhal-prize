@@ -1,0 +1,8 @@
+[313 ref] table /root/cyl/prod/final_proof/scripts/gal/_dtncache/dtnK0arb_v1_M128_R300.0_Re65.0.npz  meta {"M": 128, "R": 300.0, "Re": 65.0, "z": 4875.0, "N": 7511, "J": 7641, "top_prec": 14292, "tail": 7.363598765851276e-33, "version": 1, "gpoly": null, "seconds": 1183.7470171451569, "max_rad": 8.8308481
+[313 ref] M=128 R=300 L=6 Nr=96 Mref=768  |X|max 10.569  residual 1.49e-11  [3.6s]  max|Xref - Xtab| = 2.315e-12 (rel to max|X| 2.190e-13; per-column rel max 2.202e-13)
+[313 ref] M=128 R=300 L=6 Nr=128 Mref=768  |X|max 10.569  residual 5.24e-11  [5.1s]  max|Xref - Xtab| = 3.235e-12 (rel to max|X| 3.061e-13; per-column rel max 3.109e-13)
+[313 ref] M=128 R=300 L=8 Nr=96 Mref=768  |X|max 10.569  residual 8.46e-12  [3.5s]  max|Xref - Xtab| = 1.593e-12 (rel to max|X| 1.508e-13; per-column rel max 1.527e-13)
+[313 ref] M=128 R=300 L=8 Nr=128 Mref=768  |X|max 10.569  residual 2.75e-11  [4.9s]  max|Xref - Xtab| = 3.066e-12 (rel to max|X| 2.901e-13; per-column rel max 2.944e-13)
+[313 ref] M=128 R=300 L=12 Nr=96 Mref=768  |X|max 10.569  residual 4.17e-12  [3.5s]  max|Xref - Xtab| = 5.542e-11 (rel to max|X| 5.243e-12; per-column rel max 5.336e-12)
+[313 ref] M=128 R=300 L=12 Nr=128 Mref=768  |X|max 10.569  residual 1.07e-11  [4.8s]  max|Xref - Xtab| = 1.698e-12 (rel to max|X| 1.607e-13; per-column rel max 1.620e-13)
+[313 ref] reference self-spread over (L, Nr, Mref) variations: 5.775e-11

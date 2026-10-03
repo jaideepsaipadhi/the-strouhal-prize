@@ -1,0 +1,11 @@
+D_w(S_NL) per A1^4 = 0.043 ; D_w(S_cross, D=1.363) per A1^2 = 0.2561
+lambda_1 = -0.00585841-0.436386i, alpha = 0.43639-0.0058584i
+street model at R (A1=1): sup|U1| 0.02992  sup|om1| 0.01675  sup|grad om1| 0.00856
+per A1^2:  D_w(S) = 1.584   sup_tau||phi_R||_w = 1.156
+per A1^2:  sup|w_R| = 0.04531   sup W|u_R| = 0.9417   sup|om_R| = 0.007235 (= BL |d_y u_R|)   sup W|om_R| = 0.1329
+momentum transfer Delta D_R(x) = sqrt(nu) int eta phi_R:
+  x    200.0  sup|u_R| 0  sup|om_R| 0  ||phi||_w 0  dD 0
+  x    445.1  sup|u_R| 0.04385  sup|om_R| 0.005866  ||phi||_w 1.118  dD 0.4984
+  x    990.6  sup|u_R| 0.02892  sup|om_R| 0.002395  ||phi||_w 1.149  dD 0.531
+  x   2204.6  sup|u_R| 0.0187  sup|om_R| 0.001001  ||phi||_w 1.14  dD 0.5312
+  x   4906.5  sup|u_R| 0.01235  sup|om_R| 0.0004364  ||phi||_w 1.138  dD 0.5312

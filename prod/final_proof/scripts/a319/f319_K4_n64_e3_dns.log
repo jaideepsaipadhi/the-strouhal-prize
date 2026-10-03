@@ -1,0 +1,19 @@
+[319] KC=4 NC=64 NETA=3 INNER=1 LIN=280.0 amps=dns A1=0.4975 cN=0.146 blocks=25
+[3s] N=1600
+[4s] kap0=0.01614  quad terms=1188
+   lam=0.1000 (A1=0.0498): 4 its |F|=2.8e-17, ||J^-1||=456.3 smin=2.209e-03
+   lam=0.2500 (A1=0.1244): 4 its |F|=1.3e-12, ||J^-1||=857.9 smin=1.972e-03
+   lam=0.4500 (A1=0.2239): 17 its |F|=7.8e-16, ||J^-1||=1.71e+04 smin=1.674e-04
+   lam=0.6500 FAILED |F| hist 1.1e+00 1.1e+00 1.1e+00 6.0e-01
+   lam=0.5500 FAILED |F| hist 2.8e-01
+   lam=0.5000 FAILED |F| hist 7.0e-02 6.8e-02
+   lam=0.4750 FAILED |F| hist 1.7e-02 1.5e-02 1.3e-02 1.3e-02 1.3e-02 1.3e-02
+   lam=0.4625 (A1=0.2301): 8 its |F|=7.2e-14, ||J^-1||=1.811e+05 smin=2.222e-05
+   lam=0.4813 FAILED |F| hist 9.6e-01 8.4e-01 6.4e-01 5.2e-01 3.4e-01 3.5e-01
+   lam=0.4719 FAILED |F| hist 3.2e-01 2.4e-01 2.3e-01
+   lam=0.4672 FAILED |F| hist 7.9e-02 2.7e-02 2.6e-02 2.3e-02 1.9e-02 1.8e-02
+   lam=0.4648 FAILED |F| hist 2.0e-02 1.9e-02 1.6e-02 1.5e-02
+   lam=0.4637 FAILED |F| hist 4.9e-03 3.3e-03 2.4e-03 2.4e-03
+[36s] reached lam=0.4625  A1*=0.2301  (FOLD / branch lost)
+   at lam=0.4625: smin(J)=2.222e-05 (smax 1.203e+03); null vector weight by block: -3,4:0.10, -2,1:0.13, -2,3:0.18, -2,5:0.22, -1,0:0.11, -1,2:0.16, -1,4:0.59, 1,0:0.11, 1,2:0.16, 1,4:0.59, 2,1:0.13, 2,3:0.18, 2,5:0.22, 3,4:0.10
+[39s] wrote f319_K4_n64_e3_dns.json

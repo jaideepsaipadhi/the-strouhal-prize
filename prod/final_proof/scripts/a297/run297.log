@@ -1,0 +1,16 @@
+=== variant A0 (C0 1.421285 F1 1.427531 IGS 1.328238 EPST 0)
+LEVEL2 Gamma_1 1.3566 (frozen 3.2134) a_eff 0.2519 | sup: Gw 2.2689 n0 4.2427 n1 6.4927 LkJ 4.4779 m2 12.2159 (argmax Gw 1.000 LkJ 0.000 m2 0.000) tail-ok True | b0_A 19.373 (joint-in-t 17.057)
+LOOP unified 0.3216 (r 0.3066, r0 0.3066; argmax tau-tau0 0.50: lin 0.2041 ent 0.1174; tail(tau>TAUMAX) 0.0000)
+    Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+[unified fold (270)] a 0.6842 n0 4.243 n1 6.493 LkJ 4.478 m2 12.216 | c_h 0.99631  m3 = 16.778 D + 11.073 D_tau (=27.85) | eps_ell = 5.9762e-03 D_tau + 8.8520e-03 D + 9.4436e-04 D_L + nu/R0 T_x
+    Z2_def 12.875  Z2_00 2.106  (slot Z2_00+Z2_def 14.98; 270 carried 23)
+=== variant AT (C0 1.435423 F1 1.441730 IGS 1.354273 EPST 0.019601)
+LEVEL2 Gamma_1 1.3637 (frozen 3.2134) a_eff 0.2558 | sup: Gw 2.2728 n0 4.2923 n1 6.5687 LkJ 4.4779 m2 12.2383 (argmax Gw 1.000 LkJ 0.000 m2 0.000) tail-ok True | b0_A 19.515 (joint-in-t 17.157)
+LOOP unified 0.3230 (r 0.3007, r0 0.3007; argmax tau-tau0 0.50: lin 0.2052 ent 0.1178; tail(tau>TAUMAX) 0.0000)
+    Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+[unified fold (270)] a 0.6842 n0 4.292 n1 6.569 LkJ 4.478 m2 12.238 | c_h 1.00070  m3 = 16.840 D + 11.073 D_tau (=27.91) | eps_ell = 5.9762e-03 D_tau + 8.8849e-03 D + 9.4436e-04 D_L + nu/R0 T_x
+    Z2_def 12.982  Z2_00 2.121  (slot Z2_00+Z2_def 15.10; 270 carried 23)
+
+real	0m14.439s
+user	0m14.054s
+sys	0m0.161s

@@ -1,0 +1,18 @@
+n=20 m0=8 FM=0 Nb=38 unknowns(real)=2736  one F eval 0.079s  |F0| 5.062e-01
+Jacobian 208s  cond~2.5e+13
+ NK it 0: |F| 4.426e-04 (lam 1.0, gmres info 4)
+ NK it 1: |F| 2.319e-04 (lam 1.0, gmres info 4)
+ NK it 2: |F| 2.158e-04 (lam 0.5, gmres info 4)
+ NK it 3: |F| 7.379e-05 (lam 1.0, gmres info 4)
+ NK it 4: |F| 6.754e-05 (lam 0.5, gmres info 4)
+ NK it 5: |F| 6.017e-05 (lam 0.25, gmres info 4)
+ NK it 6: |F| 5.398e-05 (lam 0.015625, gmres info 4)
+ NK it 7: |F| 3.635e-05 (lam 1.0, gmres info 4)
+ NK it 8: |F| 8.237e-06 (lam 1.0, gmres info 4)
+ NK it 9: |F| 9.942e-07 (lam 1.0, gmres info 4)
+ NK it 10: |F| 7.172e-09 (lam 1.0, gmres info 4)
+ NK it 11: |F| 6.396e-12 (lam 1.0, gmres info 4)
+ NK it 12: |F| 6.022e-12 (lam 1.0, gmres info 4)
+ NK it 13: |F| 5.964e-12 (lam 1.0, gmres info 4)
+ NK it 14: |F| 4.416e-12 (lam 0.0078125, gmres info 4)
+ mid-node strong residual / max|zeta_k| (k=0 | k=1): r65:5.1e-03|2.5e-03 r78:2.8e-03|8.0e-04 r99:2.6e-03|1.1e-03 r124:2.8e-03|1.5e-03 r149:2.7e-03|2.1e-03 r172:3.0e-03|3.3e-03 r190:1.2e-03|5.5e-03 r68:1.6e-01|3.0e-02 r83:1.6e-01|2.5e-02 r105:1.4e-01|3.2e-02 r130:1.5e-01|4.2e-02 r155:1.7e-01|5.8e-02 r177:2.1e-01|9.7e-02 r192:1.4e-01|2.1e-01

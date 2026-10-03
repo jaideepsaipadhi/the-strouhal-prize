@@ -1,0 +1,16 @@
+L 60 sup T/Y 0.6174931824705383 ghat 0.8854431204463907
+  theta 0.1 c(theta)=sup (T-thY)/Qh 11.3936
+  theta 0.2 c(theta)=sup (T-thY)/Qh 4.6703
+  theta 0.3 c(theta)=sup (T-thY)/Qh 2.3953
+  theta 0.4 c(theta)=sup (T-thY)/Qh 1.2386
+  theta 0.5 c(theta)=sup (T-thY)/Qh 0.5356
+  theta 0.6 c(theta)=sup (T-thY)/Qh 0.0661
+L 80 sup T/Y 0.6174931981584526 ghat 0.8854431204436561
+  theta 0.1 c(theta)=sup (T-thY)/Qh 11.3936
+  theta 0.2 c(theta)=sup (T-thY)/Qh 4.6703
+  theta 0.3 c(theta)=sup (T-thY)/Qh 2.3953
+  theta 0.4 c(theta)=sup (T-thY)/Qh 1.2386
+  theta 0.5 c(theta)=sup (T-thY)/Qh 0.5356
+  theta 0.6 c(theta)=sup (T-thY)/Qh 0.0661
+sup T/Y^2 = 0.6174931824705384
+Qh/N 1.937199607165998  T/Y 0.6174931839956398  Y/Qh 3.6645468508237875

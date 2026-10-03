@@ -1,0 +1,3 @@
+test_bc.py: 53/53 PASS (33.6 s)
+test_gal_bc_0F.py: 24/24 passed
+(run directly, after the 326 edits; pytest collection is not used by these scripts)

@@ -1,13 +1,28 @@
 # 206 item 1: r8b Biot-Savart loop, every constant in arb (python-flint). ~5 s.
 # Kernel constants: exact polynomial integrals (sympy, rational) + Gaussian moments int_0^inf s^n e^{-s^2/4} ds = 2^n Gamma((n+1)/2).
 # Run: PPL_NU=0.03076923076923077 PPL_D=1.3635 R8_G=0.93065 R8_A=0.56994 R8_C="3.718 5.855 4.669 12.442" python3 arb206_loop.py
-import os, sympy as sp
+import os, sys, sympy as sp
 from flint import arb, ctx
 ctx.prec = 200
 NU = arb(os.environ.get('PPL_NU', '0.03076923076923077')); Dd = arb(os.environ.get('PPL_D', '1.3635'))
 nu = NU  # doc convention nu = 2/65; env value used exactly as in r8b
 R0 = arb(200); pi = arb.pi(); A = Dd/(4*pi*nu).sqrt(); e0 = A/R0.sqrt()
-T = arb('1.675108'); CL = arb('1.42005'); Zn = arb('0.99998')
+# [278] T~, C_L~, Z read from r8c (Referee 253 R3): env LP_T/LP_CL/LP_Z (as 267 loop.py), else R8C_CFG="lam0 R" runs
+# re65/agrp_r8c_Dint.py at the same PPL_D and parses its C2 line (values rounded UP by 1e-6). No hard-coded fallback.
+def _r8c_TCLZ():
+    if all(k in os.environ for k in ('LP_T', 'LP_CL', 'LP_Z')):
+        return os.environ['LP_T'], os.environ['LP_CL'], os.environ['LP_Z'], 'env LP_*'
+    cfg = os.environ.get('R8C_CFG')
+    if not cfg: sys.exit('arb206_loop: set LP_T, LP_CL, LP_Z (r8c upper bounds) or R8C_CFG="lam0 R"; hard-coded T/CL/Z removed (278)')
+    import subprocess, re
+    o = subprocess.run([sys.executable, '/root/cyl/prod/re65/agrp_r8c_Dint.py'] + cfg.split(), capture_output=True, text=True, env=os.environ).stdout
+    m = re.search(r"\|\|T~\|\|_w <= ([0-9.]+).*\|\|Z\|\|_w <= ([0-9.]+).*C_L~\^w <= ([0-9.]+)", o)
+    if not m: sys.exit('arb206_loop: could not parse r8c C2 line')
+    up = lambda x: '%.6f' % (float(x) + 1e-6)
+    return up(m.group(1)), up(m.group(3)), up(m.group(2)), 'r8c ' + cfg
+_T, _CL, _Z, _src = _r8c_TCLZ()
+T = arb(_T); CL = arb(_CL); Zn = arb(_Z)
+print('[278] T~ %s  C_L~ %s  ||Z|| %s  (source: %s)' % (_T, _CL, _Z, _src))
 g = arb(os.environ.get('R8_G', '0.93065')); a = arb(os.environ.get('R8_A', '0.56994')); r = (1-a)*g
 n0, n1, LkJ, m2 = [arb(v) for v in os.environ.get('R8_C', '3.718 5.855 4.669 12.442').split()]
 qe = 1-e0*T; qL = 1-e0*CL

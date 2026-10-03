@@ -1,5 +1,7 @@
 # BASIS_SPEC — core / lift / tail classification for the Galerkin builders
 
+> **2026-10-01 — v67: production BC is DTN (309); 0F statements superseded.**
+
 2026-09-28. Written for 79_OUTER_EDGE_V2 §4. **Rev. 1 (same day):** REFEREE 78–79 corrections (§2.1 Ê at |k| ≥ K_E), 80 §3.4 layout with global M = 603, M_w rules marked PROVISIONAL, lift element implemented (§6). It implements the basis requirements of 72 (R-100, MB, the free m = 0 flux dof), 66 §4.2 (the trace lift ℒ), 54 §1.2 (T_k per mode) and 71 T6 / REFEREE N71-2 (the wall element's M_w). It is a contract. Nothing in `scripts/gal/*.py` was edited; §6 lists the places where the current code departs from it.
 
 Conventions are those of `API.md`:
@@ -61,7 +63,7 @@ Every row is **b(x, y) = ⟨F(x), A y⟩** with **A = −PΔ** (72 §1.1), y bei
 | CORE and TAIL functions (including ψ_rr(1) and the m = 0 flux function) | Stokes pairing ⟨F, A y⟩. Ay uses π = a(r/R)^{\|m\|} + b r^{−\|m\|} from 72 P0, with a = ω_y(1) and b = ω_y(R) (b = 0 for these y). No boundary terms arise |
 | LIFT q = 2 (ℓ₂: ψ = ψ′ = 0, ψ″ = 1 at 100) | **c-row**: the Stokes pairing with y = ℓ₂. Here ℓ₂ ∈ D(A) (its velocity vanishes at 100), but ω(R) ≠ 0, so P0 is used with b ≠ 0 (66 §4.2) |
 | LIFT q = 0, 1, m ≠ 0 | **Proof:** the two components of the velocity T-row (18 / 66 §4.2). **Galerkin x̄ model:** `gal_bc` rows A (Laplace DtN) and B (Oseen ω-row). Never test with Aℓ₀ or Aℓ₁: those fields are not in D(A) |
-| LIFT q = 1, m = 0 | **One** swirl closure row (u_r ≡ 0 at m = 0, so the velocity T-row has one component). In the x̄ model this is `gal_bc` row B at m = 0. Row A at m = 0 (R ψ₀′ = source) must **not** be imposed: it would force the exterior m = 0 swirl at r = 100 to its potential value |
+| LIFT q = 1, m = 0 | **One** swirl row (u_r ≡ 0 at m = 0, so the velocity T-row has one component). **v67: default is DTN (309; c₁ = 1.41259776637, C², edge N).** **v62–v66 (0F, then default):** the row is **R ψ₀′(R) = 0**, i.e. V(R) = −ψ₀′(R) = 0 — the Dirichlet velocity edge of the 0F test space (ψ₀(R) free, v(R) = 0) SETTLED in **240 §0 item 1 / §1** (c₁ = 1.34235915305, arb) and 241. Pre-v62 (`GAL_BC_M0=DTN`) this slot held `gal_bc` row B at m = 0 (free/DtN swirl edge; 240 §0: c₁ = 1.40899391969, the DtN row of 240 is OPEN for m ≥ 1). Both `gal_bc` (`m0_edge()`) and `defect_dd.closure_rows` (v62b) read `GAL_BC_M0`. Row A at m = 0 (R ψ₀′ = source) must **not** be imposed in either mode: it would force the exterior m = 0 swirl at r = R to its potential value |
 | CORE m = 0, node E, q = 0 (flux) | its own Stokes-pairing row, never overwritten (72 P3) |
 
 Certinv certifies **L_cc^A** (the CORE block in this pairing), not the ψ/ω rows of 34 (72 §1.3, S4). The LIFT block for |m| ≤ M_far is finite. It is part of the certified finite system, bordered with the CORE block.

@@ -1,0 +1,5 @@
+full a_nd                          route1 only 6.61  min(route1,cap) 6.61
+deficit phase removed (M/c+1/R0)   route1 only 1.71  min(route1,cap) 1.71
+a_nd=0                             route1 only 0.289  min(route1,cap) 0.289
+cap only (plain absolute, no regularity) 28.9
+g-term only (eps=1) 0.266  low band |xi|<0.05 share of route1: 0.60

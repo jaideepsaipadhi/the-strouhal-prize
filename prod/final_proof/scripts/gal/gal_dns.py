@@ -31,7 +31,7 @@ capacitance = one dense gemv; p2: row-B correction, barrier, NL chunks, barrier,
 Prolongation: --init CK starts from any gal_dns checkpoint (other M: zero-padded/truncated in m; other radial
 layout: gal_newton.radial_transfer), keeps t and D; run small, saturate, then --init at the large size.
 """
-import os, sys, time, json, argparse, signal
+import os, re, sys, time, json, argparse, signal
 
 
 def _early_threads():
@@ -1207,6 +1207,17 @@ class Runner:
             self.hc, self.hN = self.hc[:1], [self.d.explicit_split(self.hc[0])]
             self.times_c = self.times_c[-1:]
             self._restart_measure()
+        # v66: a COMPLETED sampling (the run that wrote this checkpoint already fitted) with a larger --t_end is an
+        # EXTENSION: continue integrating from the saved state and re-measure the period AFTER the resume point
+        # (saturation test again, honouring --t_min), keeping the lift history so the test can fire quickly.
+        if self.phase == 'sampling' and self.samples is not None and self.t < self.a.t_end:
+            nd = int(np.sum(np.abs(self.samples).reshape(len(self.samples), -1).sum(1) > 0))
+            if nd >= len(self.samples):
+                self.phase, self.samples, self.T, self.t_s = 'transient', None, None, None
+                if hasattr(self, 'ns_done'):
+                    del self.ns_done
+                log('extension: checkpoint already sampled at t=%.3f; integrating on to t_end=%g, re-measuring '
+                    'the period after t=max(t_min=%g, resume t)' % (self.t, self.a.t_end, self.a.t_min))
         log(f'resumed {path}: it={self.it} t={self.t:.3f} phase={self.phase}')
 
     def init_from(self, path):
@@ -1305,6 +1316,7 @@ class Runner:
     def run(self):
         d, a = self.d, self.a
         t0, it0 = time.time(), self.it
+        self.t_resume = self.t      # v66: a re-measured period starts after the resume point
         stop = {'flag': None}
         for sg in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):   # workers ignore these (DNSPool._loop)
             signal.signal(sg, lambda num, _f: stop.__setitem__('flag', signal.Signals(num).name))
@@ -1373,7 +1385,7 @@ class Runner:
             al = min(1.0, d.dt_f / d.drag_tau)
             self.D = (1 - al) * self.D + al * Fx
             self.times_c = (self.times_c + [(self.t, cn)])[-4:]
-            if self.phase == 'transient' and self.t > a.t_min and self.it % 50 == 0 and self.saturated():
+            if self.phase == 'transient' and self.t > max(a.t_min, self.t_resume) and self.it % 50 == 0 and self.saturated():
                 self.phase = 'measure'
                 log('saturated at t=%.2f' % self.t)
             if self.phase == 'measure':
@@ -1521,6 +1533,22 @@ def verify_core(B, c, Omega, Re, K, M, KV=None, MV=None, log=log):
     return out, R
 
 
+ZONE_REFUSAL = "zone: DNS single-zone only; prolong with gal_newton"
+
+def _has_ztok(spec):
+    for t in str(spec or "").replace(" ", "").split(","):
+        if re.fullmatch(r"Z(?!0$).+", t):
+            return True
+    return False
+
+def zone_refusal(*specs):
+    """ZONE_SPEC sec.7: gal_dns is single-zone only.  GAL_ZONE set (not '', '0') or a Z token (not Z0) in any
+    size spec -> the refusal message (main exits 6); else None."""
+    z = os.environ.get("GAL_ZONE", "").strip()
+    if (z not in ("", "0")) or any(_has_ztok(sp) for sp in specs):
+        return ZONE_REFUSAL
+    return None
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--layout', '--size', dest='layout', required=True, help="doc80 | doc80_small | 'E,p' (gal_core.make_basis)")
@@ -1560,6 +1588,9 @@ def main(argv=None):
                     help='forked worker processes (DNSPool: radial chunks of the advection term + per-m solves)')
     ap.add_argument('--verify', default=None, help="'full' or KV,MV: gal_core residual of the output")
     a = ap.parse_args(argv)
+    zr = zone_refusal(a.layout, a.prolong)
+    if zr:
+        log(zr); return 6
     a.Ns = a.Ns or max(4 * a.K + 4, 64)
     # the DNS runs at --Re; everything downstream (gal_seed_spec meta, gal_core in --verify/--prolong) must agree
     if os.environ.get('GAL_RE') not in (None, repr(a.Re), '%g' % a.Re) and \

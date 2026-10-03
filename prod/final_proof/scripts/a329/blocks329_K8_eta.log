@@ -1,0 +1,50 @@
+[312] R0=300.0 KC=8 NC=64 L=300.0 SMAX=20000.0 amps=trace_json {1:0.2228, 2:0.001445, 3:3.05e-05, 4:3.8e-07} g1=0.003962 cN=0.146 mu0=1.0 A0=0.0
+[4s] grid n=64 (s_1=0.181, s_max node=4.98e+05), aux BS mesh 552 pts, N=1088
+[17s] O16 calibration: L0S(305, cN=0.146) = 0.0864  ->  kap0 = 0.01363
+   cont lam=0.1000: Newton 4 its, |F|->5.7e-15, ||J^-1||=558
+   cont lam=0.2500: Newton 5 its, |F|->2.2e-17, ||J^-1||=570.1
+   cont lam=0.4750: Newton 5 its, |F|->6.1e-17, ||J^-1||=622
+   cont lam=0.7250: Newton 6 its, |F|->2.2e-16, ||J^-1||=804
+   cont lam=0.9750: Newton 7 its, |F|->3.0e-16, ||J^-1||=2158
+   cont lam=1.0000: Newton 5 its, |F|->1.8e-15, ||J^-1||=3010
+   continuation reached lam = 1.0000
+[20s] solution sup|W y_k| k=0..8: 0.0122 0.223 0.0487 0.00921 0.00162 0.000284 4.97e-05 8.72e-06 1.53e-06
+[20s] Z0=7.86e-10 (float 9.1e-11)  Ghat=||(I-T)^-1||=40.95  Gamma=16.51  ||T||=5.907  Gdiag(k=0,1,2)=1.69,535,89
+[29s] 2n grid: |F2|_inf=1.673e-03  Y_K=||D^-1 F||=2.883e-03  Newton correction ||J^-1 F||=3.642e-03  (Y_K max at k=1, s=183)
+[33s] Z1proj (iterated) = Ghat*(2.760e-01+5.134e-01) = 32.32   [first-order form would be 53.69]
+   Z1inf = Ghat*4.741e-04 = 0.01941  (per k 1:4.7e-04, 2:2.7e-09, 3:1.2e-05, 4:3.4e-10, 5:2.6e-06, 6:1.0e-10, 7:9.7e-07, 8:4.5e-11)
+[33s] tail qT=0.18 cin=0.146 nT=0.0233; z12 direct=0.1453; Z_K=32.34; r=32.37 (r without Z1 terms 0.2882)
+   Z2 = max(core 615.4, tail 39.99) = 615.4;  Y_K = 2.883e-03, Y_T = 3.696e-07;  Bhat = inf
+   VERDICT: FAILS: linear small gain r >= 1 (IND)   [B: FAILS: linear small gain r >= 1 (IND)]   r=32.37
+[33s] wrote /root/cyl/prod/final_proof/scripts/a329/street312_K8_n64_true_for329.json
+[329 blocks] street312 K=8 n=64: Ghat=40.95 (block-sum majorant 41.09); Gdiag 0:1.686, 1:534.5, 2:88.98, 3:40.63, 4:23.38, 5:15.18, 6:10.63, 7:7.843, 8:6.018
+   G[0][l] =      1.99     0.652     0.743     0.422     0.173    0.0583    0.0173   0.00469   0.00118
+   G[1][l] =      13.8      8.27      9.96      5.67      2.33     0.783     0.232    0.0631    0.0159
+   G[2][l] =      4.21      2.63      4.15      2.31     0.916     0.308    0.0919    0.0251   0.00638
+   G[3][l] =     0.883     0.564     0.853      1.55     0.584      0.19    0.0596    0.0171   0.00456
+   G[4][l] =     0.169     0.111     0.164     0.288      1.15     0.352    0.0962    0.0282   0.00766
+   G[5][l] =    0.0316    0.0215     0.032    0.0553     0.204      1.09     0.273    0.0655    0.0179
+   G[6][l] =   0.00598   0.00419   0.00628    0.0112    0.0353     0.173      1.06     0.226    0.0494
+   G[7][l] =   0.00112  0.000817   0.00122   0.00227   0.00702    0.0277     0.152      1.05     0.193
+   G[8][l] =  0.000211  0.000157  0.000234  0.000446   0.00137   0.00529    0.0232     0.137      1.03
+[329 blocks] Z2 rows with the 328 exact eta-closure (ETA=global)
+[329 blocks] 324 target with MEASURED blocks (fac = 1.111):
+   unweighted                  : Bhat_w = 45.66  Z2_w = 615.4  Y-threshold = 1.949e-07   (a0=1, q=1)
+   324_Z2opt (0.09,0.29)       : Bhat_w = 16.97  Z2_w = 43.82  Y-threshold = 1.981e-05   (a0=0.09, q=0.29)
+   324_recommended (0.1,0.3)   : Bhat_w = 16.78  Z2_w = 43.11  Y-threshold = 2.061e-05   (a0=0.1, q=0.3)
+   threshold-max               : Bhat_w = 15.36  Z2_w = 38.95  Y-threshold = 2.722e-05   (a0=0.0858, q=0.355)
+[329 blocks] pipeline TRUE-residual Y_k (k=0..3): 2.03e-12 1.63e-10 6.86e-10 1.88e-10
+   unweighted                  : Y_w(k<=3) = 6.865e-10  vs threshold 1.949e-07  -> margin x284
+   324_Z2opt (0.09,0.29)       : Y_w(k<=3) = 2.367e-09  vs threshold 1.981e-05  -> margin x8.37e+03
+   324_recommended (0.1,0.3)   : Y_w(k<=3) = 2.288e-09  vs threshold 2.061e-05  -> margin x9.01e+03
+   threshold-max               : Y_w(k<=3) = 1.935e-09  vs threshold 2.722e-05  -> margin x1.41e+04
+   pipeline G_slow (K=3, core [0,S]) a0=1.0 q=1.0: Bhat_w = 370.9  Z2_w = 91.02  threshold 1.996e-08
+   pipeline G_slow (K=3, core [0,S]) a0=0.1 q=0.3: Bhat_w = 439.3  Z2_w = 16.87  threshold 7.681e-08
+   pipeline G_chan (K=3, core [0,S]) a0=1.0 q=1.0: Bhat_w = 7.984e+04  Z2_w = 709.9  threshold 5.525e-14
+   pipeline G_chan (K=3, core [0,S]) a0=0.1 q=0.3: Bhat_w = 8.735e+04  Z2_w = 614.2  threshold 5.335e-14
+[329 blocks] worst core/312 ratio 0.713; used 1.000
+[329 blocks] spliced resolved core blocks (K<=3, n=320, Ghat_core=4.209); other blocks x1.000 (worst core/312 ratio)
+   [spliced] unweighted                  : Bhat_w = 8.54  Z2_w = 615.4  Y-threshold = 5.569e-06   (a0=1, q=1)
+   [spliced] 324_recommended (0.1,0.3)   : Bhat_w = 9.756  Z2_w = 43.11  Y-threshold = 6.093e-05   (a0=0.1, q=0.3)
+   [spliced] threshold-max               : Bhat_w = 3.995  Z2_w = 41.46  Y-threshold = 3.778e-04   (a0=0.0736, q=0.501)
+wrote /root/cyl/prod/final_proof/scripts/a329/blocks329_K8_n64_eta.json

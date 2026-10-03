@@ -1,0 +1,7 @@
+orbit /tmp/claude-0/sd/r300.npz size 12,6,24,2  Omega 0.4791847999 (sym326 at 0.4791847999)  R 300  meta bc_m0=None dtn_k0=None dtn_knz=None
+[gal_bc] row-B DtN = symbol (explicit; M=24, threshold 350)
+k=0 |om| 2.061e-04 |om_r| 1.203e-05 tail>18 5.88e-01 >21 2.82e-01 >16 7.20e-01 |om_M| 8.11e-06 | in-band |delta| 7.613e-03 (m=0 4.41e-19; arb X0 table) -> N 8.302e-03 + |F| 2.784e-02 | band-edge S 1.582e-01 -> N 1.036e-01
+k=1 |om| 4.541e-07 |om_r| 2.041e-07 tail>18 3.50e-01 >21 2.44e-01 >16 4.27e-01 |om_M| 4.95e-08 | in-band |delta| 3.835e-07 (m=0 1.90e-07; symbol row - R D_k om (float reference D_k)) -> N 8.812e-07 + |F| 2.974e-06 | band-edge S 4.077e-04 -> N 2.668e-04
+k=2 |om| 5.894e-09 |om_r| 6.441e-09 tail>18 6.60e-01 >21 4.20e-01 >16 7.76e-01 |om_M| 4.42e-10 | in-band |delta| 4.124e-10 (m=0 1.99e-24; symbol row - R D_k om (float reference D_k)) -> N 3.249e-10 + |F| 1.398e-10 | band-edge S 5.504e-06 -> N 3.602e-06
+K0 loop (edge part only, k=0): c_S2 12 * N_A 1.2e+03 * (8.302e-03 + 2.784e-02 + 1.036e-01) = 2.012e+03  vs eps 0.05  -> FAIL
+band-edge threshold (k=0): ||rho_tr,0||_N <= eps/(4 c_S2 N_A) = 8.681e-07  -> FAIL ;  equivalently S_0 <= 1.326e-06

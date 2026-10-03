@@ -1,0 +1,6 @@
+[calib] A1=1.0 theta=0.0 R0=200.0: per-unit-s block norms at s=0 (graded l2, v=1)
+   1<-0 : skeleton 0.07325   majorant e_10 = (|lam1|+|M|/eps) s_w A1 = 0.05613   ratio 1.31
+   0<-1 : skeleton 0.06287   modulus C11*A1 = 0.08314 (per unit s, before Theorem-A gain)
+   Reynolds (h = xbar): D_w(2 S_R) = 0.05617  -> D_w(S_R)/A1^2 = 0.02808   [254 wr254 model: 0.0315 (theta 0), 0.391 (theta 1/4)]
+                        N0(2 w_R)  = 0.03182  -> c_N,model = N0(w_R)/A1^2 = 0.01591   [254: 0.0227 / 0.146; Theorem-A chain envelope 7.47]
+                        CN_SCALE to reproduce c_N = 7.47:  469.5

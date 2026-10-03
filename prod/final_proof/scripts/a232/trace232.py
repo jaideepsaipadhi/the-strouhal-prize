@@ -1,3 +1,4 @@
+import os
 """232 item 1: trace norms of the k != 0 harmonics at r = R (outer edge of the orbit domain) and the exterior sups they give.
 Per (k, m): psi_km(R), r psi_r, omega_km(R) = Q/R^2 (Q = r^2 omega = -(B + C - m^2 D), usup209 convention), omega_r(R), from the
 EXACT arb element polynomials of gs_sup (values at xi = 1, radius carried).  Collar sups on [R - RHO, R] are sampled (IND).
@@ -21,7 +22,11 @@ from flint import arb
 from kern232 import kern, nu
 K, M, c, Bs = G.K, G.M, G.c, G.Bs
 Om = float(np.load(ORB, allow_pickle=True)['x'][-1])
-e = max(range(len(Bs.elems)), key=lambda i: Bs.elems[i][1]); a, b = Bs.elems[e]; R = b
+e = max(range(len(Bs.elems)), key=lambda i: Bs.elems[i][1])
+if os.environ.get('TRACE232_ELEM', '').strip(): e = int(os.environ['TRACE232_ELEM']) % len(Bs.elems)   # v88: element select (resid340 graded); default = last
+if e in set(getattr(Bs, 'enr_elems', ()) or ()):   # v90: arb element polys cannot carry e^{i kappa_k (r-a)} columns
+    sys.exit("trace232: element %d is wave-enriched (GAL_ENRICH) -- arb polynomial trace not valid there; refusing" % e)
+a, b = Bs.elems[e]; R = b
 am, bh = (arb(a)+arb(b))/2, (arb(b)-arb(a))/2
 pol = G.elem_polys(e); idx = [j for j, _ in pol]
 rpol = [am, bh]; r2 = G.pmul(rpol, rpol)
@@ -37,6 +42,17 @@ for j, ph in pol:
     B_ = G.pmul(r2, d2); C_ = rd1; D_ = ph
     basis['D'].append(D_); basis['C'].append(C_); basis['B'] = basis.get('B', []) + [B_]
 cl = c[:, :, idx]                           # (2K+1, 2M+1, n_loc)
+_ZM = None   # v93 ZONE_SPEC sec.8: per-element band M_e (Z token in checkpoint meta); bands clipped to M_e on this element
+try:
+    _zs = json.loads(str(np.load(ORB, allow_pickle=True)['meta'])).get('size'); _zs = _zs['spec'] if isinstance(_zs, dict) else _zs
+    _zt = [t for t in str(_zs).split(',') if t.strip()[:1] == 'Z' and t.strip() != 'Z0']
+except Exception:
+    _zt = []
+if _zt:
+    _rd, _Min = float(_zt[0].strip()[1:].split(':')[0]), int(_zt[0].strip()[1:].split(':')[1])
+    _ZM = _Min if float(b) <= _rd + 1e-9 else M
+    cl = cl.copy(); cl[:, np.abs(np.arange(-M, M + 1)) > _ZM, :] = 0
+    print(f"[trace232] zone r_d={_rd:g} M_in={_Min} M_out={M}: element {e} [{float(a):.3g},{float(b):.3g}] uses M_e={_ZM}")
 def field(xv):
     """per (k,m): psi, r psi_r, r^2 omega (Q) and its r-derivative (float, value at xi = xv; error radius added)"""
     out = {}
@@ -61,7 +77,9 @@ def at(xv):
     Q = -(Bv + rpsir - mm**2*psi); Qr = -(dB + dC - mm**2*dD)
     om = Q/r**2; omr = Qr/r**2 - 2*Q/r**3
     return r, psi, rpsir/r, om, omr, er
-r, psi, psir, om, omr, er = at(1.0)
+_TR = os.environ.get('TRACE_R'); _XI = 1.0 if not _TR else (float(_TR) - float(am.mid()))/float(bh.mid())
+r, psi, psir, om, omr, er = at(_XI)
+if _TR: R = r; print(f'[trace232] TRACE_R={_TR}: reading at xi={_XI:.4f}, r={r:.3f}')
 print(f"orbit {os.path.basename(ORB)}  R = {R}  Omega = {Om:.6f}  K = {K}  M = {M}  max rounding radius {er.max():.2e}")
 col = [at(xv) for xv in XS]
 res = []
@@ -92,5 +110,7 @@ for k in range(1, K+1):
         tot[key] += 2*v          # k and -k (U_{-k} = conj U_k)
     print(f"{k:2d} {UP:.3e} {GP:.3e} {Ut:.3e} {Mw:.3e} {Gt:.3e} {T0:.3e} {T1:.3e} {mL1:.3e} {BS:.3e}/{BSg:.2e} {Us:.3e} {GQ:.3e}")
 print("totals over k != 0 (both signs), exterior r >= R:", ' '.join(f"{a}={v:.4g}" for a, v in tot.items()))
-json.dump(dict(orbit=ORB, R=R, Omega=Om, rho=RHO, per_k=res, totals=tot),
+_J = dict(orbit=ORB, R=R, Omega=Om, rho=RHO, per_k=res, totals=tot)
+if _ZM is not None: _J['zone'] = {'in': dict(r_d=_rd, M=_Min), 'out': dict(M=M), 'elem': int(e), 'M_e': int(_ZM)}
+json.dump(_J,
           open(os.path.join(HERE, f"trace232_{os.path.basename(ORB)[:-4]}.json"), 'w'), indent=1)

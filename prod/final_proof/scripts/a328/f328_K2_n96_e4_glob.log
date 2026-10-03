@@ -1,0 +1,30 @@
+[328] TNORM=global CLOSE=none MODEBLIND=0 KC=2 NC=96 NETA=4 INNER=0 LIN=280.0 amps=trace A1=0.4975 cN=0.146 blocks=17
+[7s] N=1632
+[10s] kap0=0.01516  quad terms=576
+   s0: lam=0.01243 (A1=0.00619) its=3 ds=0.05 dlam/ds=+2.487e-01
+   s1: lam=0.02985 (A1=0.01485) its=3 ds=0.07 dlam/ds=+2.489e-01
+   s2: lam=0.05426 (A1=0.02699) its=3 ds=0.098 dlam/ds=+2.493e-01
+   s3: lam=0.08853 (A1=0.04404) its=3 ds=0.137 dlam/ds=+2.501e-01
+   s4: lam=0.13675 (A1=0.06803) its=4 ds=0.192 dlam/ds=+2.516e-01
+   s5: lam=0.18726 (A1=0.09316) its=4 ds=0.2 dlam/ds=+2.530e-01
+   s6: lam=0.23804 (A1=0.11843) its=4 ds=0.2 dlam/ds=+2.543e-01
+   s7: lam=0.28905 (A1=0.14380) its=4 ds=0.2 dlam/ds=+2.551e-01
+   s8: lam=0.34020 (A1=0.16925) its=4 ds=0.2 dlam/ds=+2.556e-01
+   s9: lam=0.39142 (A1=0.19473) its=4 ds=0.2 dlam/ds=+2.558e-01
+   s10: lam=0.44264 (A1=0.22021) its=4 ds=0.2 dlam/ds=+2.556e-01
+   s11: lam=0.49381 (A1=0.24567) its=4 ds=0.2 dlam/ds=+2.552e-01
+   == at A1=0.2228 (lam 0.44784): ||J^-1||_inf = 582.4  |F|=5.1e-16
+   s12: lam=0.54486 (A1=0.27107) its=4 ds=0.2 dlam/ds=+2.544e-01
+   s13: lam=0.59574 (A1=0.29638) its=4 ds=0.2 dlam/ds=+2.534e-01
+   s14: lam=0.64639 (A1=0.32158) its=4 ds=0.2 dlam/ds=+2.520e-01
+   s15: lam=0.69673 (A1=0.34662) its=4 ds=0.2 dlam/ds=+2.504e-01
+   s16: lam=0.74672 (A1=0.37150) its=4 ds=0.2 dlam/ds=+2.486e-01
+   s17: lam=0.79635 (A1=0.39618) its=4 ds=0.2 dlam/ds=+2.467e-01
+   s18: lam=0.84557 (A1=0.42067) its=4 ds=0.2 dlam/ds=+2.447e-01
+   s19: lam=0.89440 (A1=0.44496) its=4 ds=0.2 dlam/ds=+2.427e-01
+   s20: lam=0.94282 (A1=0.46905) its=4 ds=0.2 dlam/ds=+2.406e-01
+   s21: lam=0.99084 (A1=0.49294) its=4 ds=0.2 dlam/ds=+2.386e-01
+   s22: lam=1.03846 (A1=0.51663) its=4 ds=0.2 dlam/ds=+2.367e-01
+[87s] no fold up to lam=1.0385 (A1=0.5166)
+   at lam=1.0385: |J v_null|=2.996e-03 (||J||_2 2.707e+03); null vector weight by block: -2,1:0.06, -2,3:0.06, -2,7:0.06, -1,0:0.22, -1,2:0.57, -1,4:0.61, -1,6:0.32, 1,0:0.13, 1,2:0.24, 1,4:0.21, 1,6:0.18
+[97s] wrote f328_K2_n96_e4_glob.json

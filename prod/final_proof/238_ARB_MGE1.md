@@ -1,5 +1,7 @@
 # 238 — arb certification of N₀, N_g, N₁, N_U for azimuthal modes m ≥ 1 (frozen Stokes ring)
 
+> **2026-10-01 — v67: production BC is DTN (309); 0F statements superseded.**
+
 Inputs: 216 (Lemma M, frozen216), 225 (Lemma 225 a = ½ pairing, Lemma M tail, midk225 sweep, Referee 225), 226 (Lemma 226, arb226, Referee 226),
 233 (model D, bound233). ν = 2/65, Ω_lo = 0.4355, x = ln r, core (1, 100) with S = [37, 50], ext walled (1, 1000) with S = [20, 24],
 cut χ = 1 − s(τ), τ = (x − σ₀)/L, L = ln(r₂/r₁), with s = smoothstep (CUT = 3; this is the pipeline cut) or smootherstep (CUT = 5).

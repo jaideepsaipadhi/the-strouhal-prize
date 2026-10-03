@@ -1,0 +1,7 @@
+GAL_DTN_K0=off  k0 mode off  |R| 2.5701e-07   |k=0 trace rows of R| 1.1088e-15
+random k=0 field     k=0 trace rows: rel err h=1e-4 4.14e-12  h=1e-6 3.39e-10   |J v|_k0rows 1.1146e+01
+random field         k=0 trace rows: rel err h=1e-4 4.35e-11  h=1e-6 8.62e-10   |J v|_k0rows 1.7998e+00
+[gal_bc] row-B DtN at k = 0 = exact arb table (GAL_DTN_K0=arb, doc 313)
+GAL_DTN_K0=arb  k0 mode arb  |R| 5.3833e-03   |k=0 trace rows of R| 7.6131e-03
+random k=0 field     k=0 trace rows: rel err h=1e-4 4.06e-12  h=1e-6 3.33e-10   |J v|_k0rows 1.1358e+01
+random field         k=0 trace rows: rel err h=1e-4 3.56e-11  h=1e-6 7.05e-10   |J v|_k0rows 2.1999e+00

@@ -1,0 +1,5 @@
+room(dbar 0.2, R0 300, D 1.47) 0.0633 ; C_g<=10 full room 0.0911
+c_N 0.023: w_R share at A1 0.86 0.0014, 1.63 0.0049 ; A1_max(room) 5.861
+c_N 0.150: w_R share at A1 0.86 0.0089, 1.63 0.0319 ; A1_max(room) 2.295
+c_N 0.970: w_R share at A1 0.86 0.0575, 1.63 0.2064 ; A1_max(room) 0.902
+c_N 7.470: w_R share at A1 0.86 0.4425, 1.63 1.5897 ; A1_max(room) 0.325

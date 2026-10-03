@@ -1,0 +1,17 @@
+{
+ "KC": 1,
+ "N": 161,
+ "SMAX": 1500.0,
+ "DS": 10.0,
+ "MODE": "lognorm",
+ "sigma": 0.001,
+ "A1": 0.05,
+ "theta": 0.25,
+ "Omega": 0.4566,
+ "D": 1.4557,
+ "R0": 200.0,
+ "Gamma_core": 1.0,
+ "G_core": 1095.1302321237715,
+ "lognorm_max": -0.00029455903090561786,
+ "note": "float IND skeleton; see RIG-TODO list in 274 \u00a75.3"
+}

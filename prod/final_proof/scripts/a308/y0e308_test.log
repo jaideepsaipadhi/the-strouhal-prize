@@ -1,0 +1,6 @@
+k=  2 ||r_w,k||=2.159e-02  O1=1.085e-02 sup|h|=2.719e-03 sup|psi_h|/r=1.156e-04  cost=6.433e-02
+orbit r200.npz size 8,6,24,2 R_G=200.0 Om=0.48114262  ring [28.9,34.7]  lam_Om=0.4
+Y0e_Omega/theta (pipeline part, r<=R_G, l1 weights 1+|k|, x2 for -k) <= 1.7656e+00   [FLOAT/IND; + Y-ext beyond R_G OPEN]
+k=  2 ||r_w,k||=3.791e-02  O1=1.892e-02 sup|h|=3.140e-03 sup|psi_h|/r=1.647e-04  cost=8.484e-02
+orbit r300.npz size 12,6,24,2 R_G=300.0 Om=0.47918480  ring [28.9,34.7]  lam_Om=0.4
+Y0e_Omega/theta (pipeline part, r<=R_G, l1 weights 1+|k|, x2 for -k) <= 1.4378e+00   [FLOAT/IND; + Y-ext beyond R_G OPEN]

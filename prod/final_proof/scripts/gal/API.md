@@ -292,7 +292,7 @@ Backends: `--backend core` (default; gal_core `unpack_x/pack_x/_core_for`, gal_b
 - (b) `probe` (Galerkin resprobe, 02 v12–v13): prolong to (p+`--dp`, M+`--dM`, K+`--dK`) (defaults 2, 8, 2; radial prolongation by dof identity — vertex dofs + Jacobi bubbles are hierarchical, same mesh), full residual there; tables by |k| (retained-m / added-m / added-radial), m-band, radial region (`--regions` 2,20: wall/near/far element midpoints; retained vs added dofs). FAIL if ‖R_f[added]‖ > `--probe-fac`(10)·max(‖R_c‖, res_tol); FAIL if ‖R_f[retained] − R_c‖ exceeds the same (coarse evaluation not exact — the v13 aliasing signature); implied correction P⁻¹R_f on added modes / ‖c‖ ≤ `--probe-tol` (1e-8) when `gal_pc.make_pc(x,size)` works (else SKIP). Selftest: implied correction matches the true fine-minus-coarse solution change to ratio 1.00.
 - (c) `decay`: ‖c‖ profiles over |k|, |m| and bubble degree per element; geometric fit on trailing half, tail = a_last·ρ/(1−ρ) relative (per element: relative to ‖c‖); ≤ `--decay-tol` (1e-10).
 - (d) `wall`: |ω_k| = max_θ|one-sided harmonic| of ω = −Δψ_total = −ψ_rr(1) (ff_wall_harm.py convention; base via gal_bc._base_trace) vs `--wall-ref` 0.330,1.2e-2,5.9e-4,2e-5, `--wall-rtol` 0.02,0.1,0.3,0.5.
-- (e) `stdrag`: St = Ω/π in `--st-win` 0.1394,0.1397 ± `--st-tol` 5e-4; C_d (gal_core.drag) in `--drag-win` 1.362,1.367 ± `--drag-tol` 1e-2.
+- (e) `stdrag`: St = Ω/π in `--st-win` 0.135,0.150 ± `--st-tol` 0; C_d (gal_core.drag) in `--drag-win` 1.30,1.50 ± `--drag-tol` 0 (branch sanity window, 252; failure = wrong branch, not wrong digits). Plus a non-failing INFO row `(e) St/Cd ref` against the reference range St [0.1390, deg-14], C_d [1.39, deg-14].
 - (f) `fixS`: ‖x−Sx‖/‖x‖ ≤ `--fixs-tol`; ‖(I−P_S)R_full‖ (anti-symmetric residual, which the Fix(S)-packed solve silently drops) ≤ max(`--fixs-res-fac`·‖R_full‖, fixs-tol·‖R_full(0)‖).
 - Layout guard (core): x must be real 1-D, len = fixS_dim(K,M)·n_radial+1 (GAL_LIFT-aware), Ω ∈ (0.05, 5). Otherwise it exits with a message naming the expected length. `--size` must match meta.size (dict or string accepted), meta.Re must match GAL_RE, and a raw seed (key c) is refused with a pointer to seed2x.
 Verified: selftest OK; core backend runs end-to-end on a random 4,7,4,2 state (0.1 s probe) and on gal_newton checkpoints (2026-09-28 dry run).
@@ -378,3 +378,130 @@ unpacks); `DDDefect` closure cache keyed on the anchor; `dd_bounds runtime-prod`
 rounds Re to 12 significant digits. tests: `conftest.py` resets gal state per module; test_newton sets Re=10 via
 `set_re` (no import-time `GAL_RE` env mutation, which leaked into later modules/subprocesses);
 `test_defect_dd::test_apply_meta_anchor`, `test_exact_dtn_anchor_subprocess` (checkpoint anchor → float/arb sync).
+
+## ENRICH (v90 pieces + v91 integration, 2026-10-02) — see ENRICH_SPEC.md (incl. "v91 changes")
+## P1 — gal_basis.RadialBasis enrichment (ENRICH_SPEC v90)
+- `RadialBasis(elems, p, ..., enrich=(r_e, {k: kappa_k}, minw))` (dict ⇒ v90; list ⇒ frozen v89 path, bit-identical).
+  Enriched e: a_e ≥ r_e (−1e-12 tol), h_e·Re κ_1/(2π) ≥ minw, e ≠ lift_elem, e ≠ E−1, p_e ≥ 6. Attributes:
+  `n_poly, n_enr, enr_slice, enrich_idx[(e,n)], enr_elems, kap`, `kappa(k)` (missing k ⇒ k·κ_1), `dof_elem`;
+  `_pieces[e]` gets `(j, ('X', n))`. `qextra` set as interim hint for the current quad body (P2 owns quad).
+- `eval(r, d=0, k=None)`: k=None ⇒ real, enr cols 0 (legacy, bit-identical); k given ⇒ complex; k=0 enr cols 0; k<0 = conj.
+- `eval_all(r, d=0, K=None)` → (K+1, nr, n) complex, K default max(kap_dict). `eval_coeffs(c, r, d=0, k=None)`.
+- `project(f, dfs=None, npts=None, k=None)`: k≠0 enriched ⇒ weighted least squares (Gram cond ~1e17 at κh≈10, p=12);
+  k None/0 ⇒ enr coeffs 0, poly-only normal equations (unchanged when no enrichment).
+- SPEC ISSUES: (1) §5.2 GAL_GRADE=40,11 with κ_1=0.42, minw=1: h=11 < 2π/0.42=14.96 ⇒ NO element enriched by default.
+  (2) §5.5 unattainable for generic e^{iκr}·envelope: vertex functions stay polynomial, so nodal C² gluing limits
+  accuracy; measured enriched vs plain errors equal within 2–5× (h=15,25; p=9..40). Only targets in the W class
+  (wave × C²-bubble envelope) reach 1e-10 (tested). Real gain needs vertex (PU) enrichment, which §2 forbids.
+  (3) poly bubbles of degree ≳κh nearly span W ⇒ severe ill-conditioning; P5/P6 should expect it.
+
+## P2 — oscillatory quadrature (gal_oscquad.py, RadialBasis.quad)
+- `gal_oscquad.nodes(e, a, b, p, kmax_eff, D=None, nmin=0)` -> (xi, w) on [-1,1]. omega = 1.5*kmax_eff*(b-a), D = 2p+6 default.
+  n = smallest n >= (D+2)//2 with B(n,D,omega) <= TOL = 2^-56; max with nmin. Records `_REC[e] = (n, D, omega)`.
+  Nodes/weights: Newton-refined in 40-digit mpmath, cached per n (`gl(n)`); numpy leggauss weights were ~1e-14 rel off.
+- `qerr_bound(e)` (or `qerr_bound(n=, D=, w=)`): rigorous bound, |int_{-1}^1 P_D e^{i w xi} - GL_n| <= qerr_bound * ||P_D||_inf[-1,1],
+  B = (64/15) rho^{D-2n} e^{w(rho-1/rho)/2}/(rho^2-1) (Trefethen Thm 4.5 + Bernstein), rho dyadic near-optimal, evaluated in
+  arb (python-flint) upper(). r-integral: multiply by h_e/2. For |omega| <= w (any harmonic sum up to the cubic term).
+  Caveat for P10: valid for float-rounded nodes only up to roundoff of the GL weights/nodes (~ulp); dd use should rebuild rule in dd.
+- `RadialBasis.quad(npts)`: elements in `self.enr_elems` (P1 attr) with `self.enrich = (r_e, kap_dict, minw)` (dict) use
+  `nodes(e, a, b, p_e, max|kap|, D=max(2p_e+6, 2n-1), nmin=n)`; all other elements / enrichment off: bit-identical to before.
+  v89 tuple-list form keeps the legacy `qextra` path.
+
+## SIZE SPEC — radial wave enrichment token (P3, ENRICH_SPEC v90, 2026-10-02)
+| form | basis | n_radial |
+|---|---|---|
+| `E,p,M,K[,Lx][,Gr:h],Xr_e:k1[:k@kap_k...][:wminw]` | make_basis → `RadialBasis(..., enrich=enrich_args(tok, K))` | n_poly + n_enr |
+- Env `GAL_ENRICH="r_e,kappa1[,k:kappa_k ...][,w=minw]"` (unset/"0" = off) is the default for string specs only (like
+  `GAL_GRADE`); meta dicts / `spec` never take it. `X0` = explicitly off; `size_str` emits `,X0` only when the env is on.
+- Canonical token from `_enrich_tok` only: repr floats, complex as `re±imj`, k entries ascending with `@`, entries equal
+  to the default k·κ_1 dropped, `:w` omitted when minw = 1. Token order in the string is free; canonical order is
+  `E,p,M,K[,Lx][,G..][,X..]`.
+- `enrich_args(tok, K=None)` → `(r_e, {k: kappa_k}, minw)`; with K the dict is filled for k = 1..K. Legacy v89 `W…`
+  tokens still parse (frozen) and return the old `(r_e, [kappa...], minw)` list form; W ≠ X specs.
+- `_core_for` tags `Core.enrich_tok` (None if off). `gal_pc_par.cache_key` adds `meta['enrich']` only when on ⇒ with
+  GAL_ENRICH unset size_str / x_len / cache meta are bit-identical. `GAL_PC_THREADS`, `GAL_PC_CORES`, `GAL_PC_THR_GB`
+  are in `_ENV_IGNORE` (speed only).
+- `check_meta` refuses any spec mismatch incl. enrichment token (also for spec-less meta dicts carrying `enrich`);
+  doc80 + enrichment → ValueError.
+- Tests: `python3 enrich_work/P3/tests/test_enrich_P3.py` (8 tests, ~2 s).
+
+## v91 integration — PU enrichment API (supersedes the P1 SPEC ISSUES note above: PU enrichment adopted)
+- `RadialBasis(..., enrich=(r_e, {k: kappa_k}, minw[, nb]))`, nb default `gal_basis.ENRICH_NB_DEFAULT = 0` (None = all).
+  Attributes: `enr_r0, enr_nb, enr_local[e] = [(j, spec)]` (spec ('B', n) | ('H', cf) | ('R', cf, r_i)), `enrich_idx[(e,n)]`
+  (bubbles), `enrich_vidx[(i,q)]` (shared interior vertices), `enrich_ridx[(i,q)]` (boundary ramps), `qrec[e]` (quad rule).
+- `project(f, k=None, rcond=None, stable=False)`; `eval/eval_all/eval_coeffs` unchanged in signature.
+- gal_core: `enrich_nb(tok)`, `enrich_env(tok)`; env `GAL_ENRICH=...,b=N|all`; token `:bN|:ball`.
+- dd_bounds: `enrich_sup(a, b, spec, kappa, d, r0=None)`, `cert_enrich_bounds(basis)` over `enr_local`;
+  defect_dd: `dd_enrich_W(r, a, b, spec, kappa, d, r0=None)`, `enrich_qerr(basis, e)`.
+- kappa.py: `MEASURED_R300`, `PROD_GAL_ENRICH`, `PROD_GAL_GRADE`.
+
+## ZONE P5 (gal_jac, jcheck; staged in zone_work/P5)
+- `gal_jac.block(core, c, Om, k, kp, bm=None, compact=False)`: `compact=True` → `{(m, dm): ndarray (n_m, n_{m+dm})}` (rows act[m], cols act[m+dm]; streamed per output m, never forms (2M+1,n,n)); trace rows applied exactly. Works zone off too (n_m = n).
+- `gal_jac.compact_to_csc(core, blocks)` → csc over active (m, j), m-major.
+- Zone apply: `jac_array`/`_domega` mask inputs/outputs by `core.zone.act`; `jac_action` packs via `core.zone.pack/unpack`. `core.zone is None` ⇒ unchanged code path.
+- jcheck.py: packing via Core.zone; extra "zone band k=0,1,K" directions across M_in.
+## ZONE P1 — gal_zone.py
+- `ZoneLayout(basis, K, r_d, M_in, M_out, parity=-1)`: `.i_d`, `.r_d` (node value), `.elem_M` (E,), `.act` (2M_out+1, n) bool,
+  `.out_idx`, `.n_out`, `.n`, `.L` (field length), `.x_len` (= L+1, incl. Omega), `.n_m(m)`, `.idx(m)`, `.mask(c)`,
+  `.pack(c)->(L,)` (field part only, no Omega), `.unpack(v)->dense c`, `.zone_of_point(r)` (r_d itself -> 0 = inner).
+- `zone_bounds(basis, r_d) -> (i_d, r_node)`: ValueError unless interior non-lift node, >= 2 elems per zone. Uses basis.node_index if present (P4).
+- `fixS_mrows(K, M)`: local fallback; defers to gf.fixS_mrows (P4) when present.
+- Outer-active dofs are derived from element supports (basis._pieces), so they need no P4 `.support`. Enriched (X) bases raise ValueError.
+- Production counts: n_out = 252 at r_d = 72.5 (x_len 2 464 905), 264 at r_d = 61.67.
+
+## ZONE P2 (gal_core size/env, gal_pc_par key)
+- `_env_zone()` -> raw `(r_d_str, M_in, M_out)` or None (GAL_ZONE unset/""/"0").
+- `_zone_tok(r_d, M_in, elems, M_out=None, lift=False)` -> `'Z<repr(node)>:<M_in>'`; `'~r'` = nearest node; ValueError on non-node/boundary/lift node/<2 elems per zone/M_in>=M_out.
+- `zone_args(tok)` -> `(r_d, M_in)` | None (`Z0`); `zone_env(tok_or_size, M_out=None)` -> GAL_ZONE string ("0" if off).
+- `parse_size` dict key `zone=(r_d, M_in)` (absent when off); `size_meta` stores it as a list; `size_str` appends `,Z..` / `,Z0`.
+- Refusals: doc80 + zone, X + Z, env M_out != M. `_core_for` sets `Core.zone_args` (P3 builds `Core.zone`). `check_meta` refuses zone mismatch.
+- `gal_pc_par.cache_key` hashes `meta['zone']` token; GAL_ZONE stays keyed (not in `_ENV_IGNORE`).
+- v93 integration: a size string may also carry `Z~r:M_in` (nearest node, as in GAL_ZONE); it canonicalises to `Z<repr(node)>:M_in`.
+## ZONE P3 (gal_core Core / pack_x / unpack_x / x_len / residual)
+- `Core(basis, K, M, ..., zone=ZoneLayout|None)`; `_core_for` builds it from the Z token. `Core.zone is None` ⇒ pre-v93 path, bitwise.
+- Zone residual: inner chunks (r < r_d) at band M_in on the `gf.dealias_sizes(K,M_in,...)` grid, outer at M_out; `Core.zone_grid(z)`;
+  `momentum(..., zone=0|1|2)` (2 = inner points, modes M_in<|m|≤min(2M_in,M) feeding the pressure-harmonic trace rows — the extra
+  inner-point terms are kept: pressure harmonics make the trace test functions global). Inactive rows := 0.
+- **Callers must pass the size:** `pack_x(c, Om, size)` (zone-packed only when size is given and zoned); `unpack_x`, `x_len`,
+  `residual(x, size)` are zone-aware. Single-zone calls unchanged.
+## ZONE P4 (gal_fourier / gal_basis helpers)
+- `gf.fixS_mrows(K, M, parity=-1)` → |m| of each `gf.pack` row (gf order). `RadialBasis.node_index(r, tol)`, `.support(j)→(a,b)`, `.nodes`.
+## ZONE P6 (gal_pc / gal_pc_par / gal_pcmf, v93)
+- `OseenPC`: `C.zone` set => per k compact active (m,j) set (m-major, j asc), N_k = sum_m n_m; slab assembly (ZONE_SLAB=16 m;
+  uses `J.block(..., compact=True)` {(m signed, dm): (n_m, n_{m+dm})}, else dense-row restriction fallback); closure kept/band
+  restricted to active columns, Woodbury rows/Vc restricted; f32 => LU complex64 AND Woodbury Z complex64.
+  `GAL_PC_REFINE=k` (default 0): k f64 refinement steps vs B_eq (complex64, +~1.7 GB production; modelled as refine_B).
+  apply/_field take zone-packed vectors (ZoneLayout.pack/unpack); J.border vectors of single-zone length are restricted.
+  `C.zone is None` => bitwise the v92 PC. Pool/threads paths unchanged (bitwise P,T-independent, tested).
+- `pc_memory_gb(size)`: Z token => `_oseen_zone_memory` (mode oseen only, else ValueError); detail adds N_k, n_out, x_len,
+  krylov = 8 x_len (restart+20), parent 2 GB, production. `zone_layout(size)`, `_zone_split(size)`.
+- CLI `python3 gal_pc.py memory SIZE 1 --mode oseen --dtype f32 [--restart 60] [--cap 55]`: prints `production:` line; exit by production vs cap.
+- gal_pc_par: cache_key meta "zone"; cache stores/loads B_eq. gal_pcmf: zone refused (NotImplementedError).
+- v93 integration: `make_pc` selects mode `oseen` automatically for a Z size when neither `mode=` nor GAL_PC_MODE is given.
+  Production memory 54.05 GB assumes Krylov restart 60 (P6 model 8·x_len·(restart+20)); see gal_newton zone defaults (P8 section).
+  `GAL_PC_REFINE` (f32 refinement) is 0 = off by default.
+## ZONE P7 (gal_bc tables / trace)
+- `gal_bc.assert_trace_active(core)`: trace/lift dofs at R active for every |m| ≤ M_out (raises otherwise).
+- `gal_bc.assert_tables_cover(closure, M_out, K)`: exact DtN tables (a313 k=0, a326 k≥1) have shape (2M_out+1)².
+- `gal_bc.table_plan(M,K,R,Re,Os)`, `table_estimate(...)`; CLI `python3 gal_bc.py tables --M 400 --K 8 --Omega Os [--procs 14] [--dry]`
+  (prints the wall estimate; P7: M_out=400 ≈ 3.2 h wall on 14 procs). a313/a326/gal_bc_k1patch/gal_dtn_k1 unchanged.
+- seed writer (`gal_bc.py` seed path) packs with the size (zone-masked) — v93 integration fix.
+## ZONE P8 (gal_newton / seeds / DNS / drivers)
+- `gal_newton.prolong_gal(x, src, dst, log)`: single→zone (resize, radial transfer, `zone_cut`), zone→single (exact embedding),
+  zone→zone via dense; output packed **for dst** (`pack_x(c, Om, dst)`, v93 integration fix). `zone_cut(c, zl, log, tol=1e-6)`,
+  `LAST_ZCUT={abs,rel}` (WARN above 1e-6 rel), `zone_tok(size|meta)` (meta dicts read `zone` directly), `check_zone_meta(meta, size)`.
+- Checkpoint meta: `size.zone=[r_d, M_in]`, `zone`, `gal_zone` (GAL_ZONE string). Resume with another zone ⇒ exit 6 (input).
+- **Krylov defaults under a zone (v93 integration):** `--gmres-restart` 60, `--defl-k` 10 (`ZONE_GMRES_RESTART`, `ZONE_DEFL_K`);
+  unset otherwise = 300 / 60 as before. krylov_bytes = 8n(restart+13+4k): production x_len 2 464 905 ⇒ 300/60 10.9 GB,
+  150/30 5.6 GB (total ≈ 58 GB > 55 — does not fit), 60/10 2.07 GB (total ≈ 54.5 GB).
+- gal_dns, gal_seed_{hopf,spec,ff}: refuse GAL_ZONE / Z (exit 6). final300.sh / run_gal.sh: `ZONE=` (newton/def350/defect_dd only);
+  production default recommendation `ZONE=~61.67,192,400` (node 61.67; 72.5 misses 1.6e-5 at M_in=192).
+## ZONE P9 (def350 / resid340 / trace232 / gal_core.diagnostics)
+- def350 on a Z checkpoint: per-element band M_e; keys `zone` {r_d, M_in, M_out}, `zgap`, `zclamp`, `B_edge_int_inner`, `B_edge_int_outer`.
+  `diagnostics(r, size)` unpacks zone residuals (key `zone`). Off ⇒ bit-identical outputs (tests/test_zone_P9.py vs tests/zone_ref).
+## ZONE P10 (defect_dd / dd_bounds / dd_tables / gal_checks / b8_orbit)
+- defect_dd: `zone_of`, `assert_inactive_zero` (exact 0, else ValueError), `zone_mask_rows`, `zone_pack`, `interface_consistency`
+  ({abs, h3_bound}); dd residual of a zone core = single-zone dd residual restricted to act (exact).
+- dd_bounds: `elem_bands(core)` (= zone.elem_M), `zone_tail_bounds`, `runtime_bound(...)['zone']`. dd_tables `_key` hashes the zone.
+- gal_checks: `zone_dof_keys(basis, zone)` (`'zo'` for outer-only modes), `zone_check`; `Checks.pack` packs with the size (v93 fix).
+- b8_orbit.py: accepts Z sizes via gal_core (`zone_keep`).

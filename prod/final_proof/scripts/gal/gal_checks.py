@@ -14,7 +14,7 @@
               rate rho on the trailing half and tail estimate a_last*rho/(1-rho), relative to the profile max
   (d) wall    |omega_k| at r=1, k=1..4 (max over theta of the one-sided complex harmonic, the ff_wall_harm.py
               convention; omega = -Lap psi_TOTAL) vs FreeFEM run D reference (02 v11-v18)
-  (e) stdrag  St = Omega/pi and C_d vs windows. DEFAULTS (St 0.1394-0.1397, drag 1.362-1.367) are FreeFEM values for ITS finite domain (domain-size specific); run_gal.sh overrides with a literature window.
+  (e) stdrag  St = Omega/pi and C_d vs windows. DEFAULTS are a branch sanity window (252): St 0.135-0.150, C_d 1.30-1.50, tol 0; a failure means wrong branch, not wrong digits.
   (g) bands   INFO: fresh residual by |k| band + trace/phase rows;  (h) mem  INFO: peak RSS, cgroup
   (f) fixS    Fix(S) (26_FIXS): state defect |x - Sx|/|x| and residual equivariance |(I-P_S) R_full(x)|
               (the Fix(S)-reduced pack silently DROPS the anti-symmetric residual part; this measures it)
@@ -35,8 +35,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gal_fourier as gf
 
 FF_WALL = [0.330, 1.2e-2, 5.9e-4, 2e-5]        # 02 v11-v18, FreeFEM run D, k = 1..4
-FF_ST = (0.1394, 0.1397)
-FF_DRAG = (1.362, 1.367)
+FF_ST = (0.135, 0.150)      # branch sanity window (252), not FreeFEM digits
+FF_DRAG = (1.30, 1.50)
 
 
 # =============================================================== radial dof identity / prolongation
@@ -45,11 +45,46 @@ def dof_keys(basis):
     keys = [None] * basis.n
     for (i, q), j in basis.vertex_idx.items():
         keys[j] = ('v', i, q)
+    inv = {}                                                 # v91 PU enrichment slots: kind-tagged keys
+    for nm, d_ in (('xb', getattr(basis, 'enrich_idx', {})), ('xv', getattr(basis, 'enrich_vidx', {})),
+                   ('xr', getattr(basis, 'enrich_ridx', {}))):
+        if getattr(basis, '_enr_v90', False):
+            for key, j in d_.items():
+                inv[j] = (nm,) + tuple(key)
     for e, pcs in enumerate(basis._pieces):
         for j, cf in pcs:
-            if isinstance(cf, tuple):
+            if j in inv:
+                keys[j] = inv[j]
+            elif isinstance(cf, tuple) and cf[0] == 'W':      # v89 enriched dof: key carries kappa (not its list slot)
+                keys[j] = ('w', e, cf[1], complex(basis.enrich[1][cf[2]]), cf[3])
+            elif isinstance(cf, tuple):
                 keys[j] = ('b', e, cf[1])
     return keys
+
+
+def zone_dof_keys(basis, zone):
+    """ZONE_SPEC §8 (P10): dict (m, j) -> key for every ACTIVE (m, j); outer-only modes (M_in < |m| <= M_out)
+    get dof_keys(basis)[j] prefixed with 'zo' (('zo',) + key), all others the plain key.  zone None -> None
+    (single zone: use dof_keys, m-independent)."""
+    if zone is None:
+        return None
+    keys = dof_keys(basis)
+    out = {}
+    for m in range(-zone.M_out, zone.M_out + 1):
+        for j in zone.idx(m):
+            out[(m, int(j))] = (('zo',) + tuple(keys[j])) if abs(m) > zone.M_in else keys[j]
+    return out
+
+
+def zone_check(c, zone):
+    """inactive coefficients exactly 0 (raises otherwise); returns n_active."""
+    if zone is None:
+        return int(np.asarray(c).size)
+    inact = ~np.asarray(zone.act)
+    nz = int(np.count_nonzero(np.asarray(c)[:, inact]))
+    if nz:
+        raise ValueError("zone: %d inactive coefficients nonzero" % nz)
+    return int(zone.act.sum()) * np.asarray(c).shape[0]
 
 
 def radial_map(b1, idx1, b2, idx2):
@@ -121,7 +156,7 @@ class CoreBackend:
         return self.gc.unpack_x(np.real(x), self.size)
 
     def pack(self, c, Om):
-        return self.gc.pack_x(c, Om)
+        return self.gc.pack_x(c, Om, self.size)          # v93 integration: zone-packed on a Z size (identical off)
 
     def residual_vec(self, x):
         return self.gc.residual(x, self.size)
@@ -425,6 +460,8 @@ def check_st_drag(rep, be, x, a, st_win, drag_win):
         lo, hi = drag_win
         ok = lo - a.drag_tol <= D <= hi + a.drag_tol
         rep.add("(e) drag", "PASS" if ok else "FAIL", f"C_d = {D:.6f} vs [{lo}, {hi}] +- {a.drag_tol:g}")
+    Ds = "n/a" if D is None else f"{D:.4f}"
+    rep.add("(e) St/Cd ref", "INFO", f"St {St:.5f} vs ref [0.1390, <deg14 St>], C_d {Ds} vs [1.38, 1.47] (indicative, = 00_THEOREM; D-interval [1.36,1.47]; domain/resolution not settled, 252 2c)")
 
 
 def check_fixS(rep, be, x, a):
@@ -487,6 +524,12 @@ def check_mem(rep):
 
 def run(x, meta, be, a):
     rep = Report()
+    if a.backend == "core" if hasattr(a, "backend") else True:
+        try:
+            import gal_bc as _gb                          # v69 (326): refuse a row-convention mismatch (309 sec.1.4)
+            _gb.check_meta_convention(meta or {}, "gal_checks")
+        except ImportError:
+            pass
     only = set(a.only.split(",")) if a.only else None
     want = lambda t: only is None or t in only
     rc = None
@@ -530,8 +573,8 @@ def parser():
     ap.add_argument("--decay-tol", type=float, default=1e-10, help="(c) tail estimate relative threshold")
     ap.add_argument("--wall-ref", type=floats, default=FF_WALL, help="(d) |omega_k| k=1..")
     ap.add_argument("--wall-rtol", type=floats, default=[0.02, 0.1, 0.3, 0.5], help="(d) per-k rel tol")
-    ap.add_argument("--st-win", type=floats, default=list(FF_ST)); ap.add_argument("--st-tol", type=float, default=5e-4)
-    ap.add_argument("--drag-win", type=floats, default=list(FF_DRAG)); ap.add_argument("--drag-tol", type=float, default=1e-2)
+    ap.add_argument("--st-win", type=floats, default=list(FF_ST)); ap.add_argument("--st-tol", type=float, default=0.0)
+    ap.add_argument("--drag-win", type=floats, default=list(FF_DRAG)); ap.add_argument("--drag-tol", type=float, default=0.0)
     ap.add_argument("--fixs-tol", type=float, default=1e-12, help="(f) state defect / operator-scale floor")
     ap.add_argument("--fixs-res-fac", type=float, default=1e-3, help="(f) anti-symmetric residual vs |R_full|")
     ap.add_argument("--selftest", action="store_true", help="MMS backend end-to-end (expected all PASS)")
@@ -638,6 +681,33 @@ def main(argv=None):
     x = be.validate(x)
     print(f"[gal_checks] {a.xbar}  backend={be.name}  size={size}  len(x)={len(x)}")
     return 1 if run(x, meta, be, a).nfail else 0
+
+
+# ------------------------------------------------------------------ v90 enrichment check (ENRICH_SPEC §3 P10)
+def check_enrich(rep, basis, nsamp=2000):
+    """enriched basis: certified sup bounds exist for every enriched element and dominate samples; quadrature
+    remainder (P2 qerr_bound) is reported.  No-op (no entry) when the basis is not enriched."""
+    if getattr(basis, "enrich", None) is None:
+        return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dd_bounds as DB
+    import defect_dd as DD
+    try:
+        msg = DB.sec_enrich(basis, nsamp=nsamp)
+        B = DB.cert_enrich_bounds(basis)
+        q = []
+        for e in B:
+            try:
+                q.append(DD.enrich_qerr(basis, e))
+            except RuntimeError as ex:
+                rep.add("enrich", "WARN", str(ex)); q = None; break
+        msg += "; %d enriched elements; max sup|W''''| = %.3e" % (len(B), max(v[4] for v in B.values()) if B else 0)
+        if q:
+            msg += "; max qerr = %.3e" % max(q)
+        rep.add("enrich", "PASS", msg)
+    except AssertionError as ex:
+        rep.add("enrich", "FAIL", "sup bound violated: %r" % (ex.args,))
+
 
 
 if __name__ == "__main__":

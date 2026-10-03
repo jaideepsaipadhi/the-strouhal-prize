@@ -1,0 +1,64 @@
+[312] R0=300.0 KC=3 NC=64 L=300.0 SMAX=20000.0 amps=trace_json {1:0.2228, 2:0.001445, 3:3.05e-05} g1=0.003962 cN=0.146 mu0=1.0 A0=0.0
+[     0s] [329] KC=3 MCH=3 N=96 S=1200.0 (X=1500) A=30.0 MSER=4 H=0.125 D1=12000 DMAX=200000 QOFF=0 KAP0=0.01511 Om=0.4392314457 g1=0.003962 amps 1:0.2228 2:0.001445 3:3.05e-05  dropped-label products: 432
+[    50s] interior built: n=96 S=1200.0 a=30.0 blocks=49 N=4753 channels/harm=7
+[    63s] exterior mesh: 100009 pts (H=0.125 to 12000, geometric to 200000)
+[    92s]    interior Newton lam=0.5: 5 its, ok=True, |F| 1.1e-01 8.4e-03 4.2e-05 1.2e-07 3.9e-11
+[   125s]    interior Newton lam=0.8: 6 its, ok=True, |F| 6.7e-02 3.0e-03 1.3e-04 1.1e-06 8.5e-11 5.8e-11
+[   174s]    interior Newton lam=1.0: 9 its, ok=True, |F| 4.5e-02 1.8e-03 9.3e-04 1.3e-04 1.1e-06 2.1e-10 1.1e-10 1.0e-10 7.4e-11
+[   236s]    Schwarz 0 Born/Picard sweep 1: sup|dw| = 1.240e-03
+[   295s]    Schwarz 0 Born/Picard sweep 2: sup|dw| = 1.246e-04
+[   358s]    Schwarz 0 Born/Picard sweep 3: sup|dw| = 1.306e-05
+[   424s]    Schwarz 0 Born/Picard sweep 4: sup|dw| = 1.316e-06
+[   495s]    Schwarz 0 Born/Picard sweep 5: sup|dw| = 1.267e-07
+[   564s]    Schwarz 0 Born/Picard sweep 6: sup|dw| = 1.166e-08
+[   631s]    Schwarz 0 Born/Picard sweep 7: sup|dw| = 1.029e-09
+[   703s]    Schwarz 0 Born/Picard sweep 8: sup|dw| = 8.734e-11
+[   772s]    Schwarz 0 Born/Picard sweep 9: sup|dw| = 7.145e-12
+[   842s]    Schwarz 0 Born/Picard sweep 10: sup|dw| = 5.646e-13
+[   910s]    Schwarz 0 Born/Picard sweep 11: sup|dw| = 4.320e-14
+[   980s]    Schwarz 0 Born/Picard sweep 12: sup|dw| = 3.205e-15
+[   980s] Schwarz 0: |dn| = 4.546e-04  local P(S) mismatch 5.49e-07
+[  1014s]    interior Newton (warm): 6 its, ok=True, |F| 5.7e-05 1.0e-08 8.2e-11 7.4e-11 7.3e-11 6.2e-11
+[  1083s]    Schwarz 1 Born/Picard sweep 1: sup|dw| = 2.480e-04
+[  1153s]    Schwarz 1 Born/Picard sweep 2: sup|dw| = 2.844e-05
+[  1220s]    Schwarz 1 Born/Picard sweep 3: sup|dw| = 1.469e-06
+[  1289s]    Schwarz 1 Born/Picard sweep 4: sup|dw| = 9.156e-08
+[  1355s]    Schwarz 1 Born/Picard sweep 5: sup|dw| = 8.928e-09
+[  1417s]    Schwarz 1 Born/Picard sweep 6: sup|dw| = 8.260e-10
+[  1479s]    Schwarz 1 Born/Picard sweep 7: sup|dw| = 7.610e-11
+[  1538s]    Schwarz 1 Born/Picard sweep 8: sup|dw| = 6.680e-12
+[  1598s]    Schwarz 1 Born/Picard sweep 9: sup|dw| = 5.704e-13
+[  1658s]    Schwarz 1 Born/Picard sweep 10: sup|dw| = 4.694e-14
+[  1716s]    Schwarz 1 Born/Picard sweep 11: sup|dw| = 3.744e-15
+[  1716s] Schwarz 1: |dn| = 7.062e-06  local P(S) mismatch 9.21e-09
+[  1734s]    interior Newton (warm): 3 its, ok=True, |F| 4.3e-07 8.6e-11 7.2e-11
+[  1794s]    Schwarz 2 Born/Picard sweep 1: sup|dw| = 1.849e-06
+[  1852s]    Schwarz 2 Born/Picard sweep 2: sup|dw| = 2.120e-07
+[  1911s]    Schwarz 2 Born/Picard sweep 3: sup|dw| = 1.095e-08
+[  1971s]    Schwarz 2 Born/Picard sweep 4: sup|dw| = 6.832e-10
+[  2029s]    Schwarz 2 Born/Picard sweep 5: sup|dw| = 6.664e-11
+[  2084s]    Schwarz 2 Born/Picard sweep 6: sup|dw| = 6.166e-12
+[  2139s]    Schwarz 2 Born/Picard sweep 7: sup|dw| = 5.682e-13
+[  2194s]    Schwarz 2 Born/Picard sweep 8: sup|dw| = 4.987e-14
+[  2250s]    Schwarz 2 Born/Picard sweep 9: sup|dw| = 4.259e-15
+[  2250s] Schwarz 2: |dn| = 6.169e-08  local P(S) mismatch 8.55e-09
+[  2272s]    interior Newton (warm): 4 its, ok=True, |F| 3.3e-09 1.2e-10 6.1e-11 5.4e-11
+[  2328s]    Schwarz 3 Born/Picard sweep 1: sup|dw| = 1.406e-08
+[  2385s]    Schwarz 3 Born/Picard sweep 2: sup|dw| = 1.612e-09
+[  2440s]    Schwarz 3 Born/Picard sweep 3: sup|dw| = 8.326e-11
+[  2495s]    Schwarz 3 Born/Picard sweep 4: sup|dw| = 5.197e-12
+[  2552s]    Schwarz 3 Born/Picard sweep 5: sup|dw| = 5.069e-13
+[  2609s]    Schwarz 3 Born/Picard sweep 6: sup|dw| = 4.690e-14
+[  2664s]    Schwarz 3 Born/Picard sweep 7: sup|dw| = 4.322e-15
+[  2664s] Schwarz 3: |dn| = 4.917e-10  local P(S) mismatch 9.09e-09
+[  2665s] saved sol329_K3_N96_H0.125_Q0.npz
+[  2665s] channel sups (k>=0): (0,-3):2.1e-14 (0,-2):4.4e-11 (0,-1):2.9e-06 (0,0):1.4e-02 (0,1):2.9e-06 (0,2):4.4e-11 (0,3):2.1e-14 (1,-3):1.0e-14 (1,-2):1.1e-11 (1,-1):1.5e-06 (1,0):2.3e-01 (1,1):3.1e-03 (1,2):9.7e-08 (1,3):4.5e-12 (2,-3):1.1e-15 (2,-2):5.6e-13 (2,-1):2.3e-07 (2,0):4.9e-02 (2,1):7.6e-05 (2,2):8.4e-06 (2,3):4.7e-10 (3,-3):3.0e-17 (3,-2):2.4e-14 (3,-1):1.1e-08 (3,0):8.8e-03 (3,1):1.5e-06 (3,2):9.1e-08 (3,3):4.5e-08
+[  2810s] TRUE residual (independent evaluator, 145s): per k: r_int / r_ifc / r_ext ; Y_int / Y_ifc / Y_ext ; Y_all@s
+[  2810s]    k=-3: r 1.07e-11 / 1.22e-12 / 1.48e-13 ;  Y 5.47e-11 / 2.57e-12 / 7.95e-13 ; Y_all 5.47e-11 @ s=68
+[  2810s]    k=-2: r 1.31e-11 / 4.91e-13 / 3.35e-13 ;  Y 1.12e-10 / 1.13e-11 / 1.21e-11 ; Y_all 1.12e-10 @ s=116
+[  2810s]    k=-1: r 6.64e-11 / 2.39e-11 / 2.12e-12 ;  Y 3.19e-10 / 8.28e-11 / 2.37e-10 ; Y_all 3.19e-10 @ s=103
+[  2810s]    k= 0: r 4.09e-12 / 8.74e-12 / 1.71e-10 ;  Y 7.01e-15 / 2.10e-13 / 4.12e-12 ; Y_all 4.12e-12 @ s=17996
+[  2810s]    k= 1: r 5.84e-11 / 2.45e-11 / 2.17e-12 ;  Y 1.09e-10 / 6.72e-11 / 2.30e-10 ; Y_all 2.30e-10 @ s=1492
+[  2810s]    k= 2: r 1.31e-11 / 4.91e-13 / 3.35e-13 ;  Y 1.11e-10 / 1.13e-11 / 1.21e-11 ; Y_all 1.11e-10 @ s=116
+[  2810s]    k= 3: r 1.08e-11 / 1.22e-12 / 1.50e-13 ;  Y 5.52e-11 / 2.61e-12 / 8.04e-13 ; Y_all 5.52e-11 @ s=68
+[  2810s] wrote /root/cyl/prod/final_proof/scripts/a329/street329_K3_N96_H0.125_Q0.json

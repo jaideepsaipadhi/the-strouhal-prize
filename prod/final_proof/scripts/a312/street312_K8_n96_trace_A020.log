@@ -1,0 +1,19 @@
+[312] R0=300.0 KC=8 NC=96 L=300.0 SMAX=20000.0 amps=trace {1:0.2, 2:0.003133, 3:0.0005051} g1=0.00475 cN=0.146 mu0=1.0 A0=0.0
+[13s] grid n=96 (s_1=0.0803, s_max node=1.12e+06), aux BS mesh 581 pts, N=1632
+[45s] O16 calibration: L0S(305, cN=0.146) = 0.07819  ->  kap0 = 0.01522
+   cont lam=0.1000: Newton 4 its, |F|->1.1e-15, ||J^-1||=459.9
+   cont lam=0.2500: Newton 5 its, |F|->4.3e-17, ||J^-1||=471.8
+   cont lam=0.4750: Newton 5 its, |F|->1.3e-16, ||J^-1||=503.9
+   cont lam=0.7250: Newton 5 its, |F|->2.9e-16, ||J^-1||=576.6
+   cont lam=0.9750: Newton 6 its, |F|->7.0e-16, ||J^-1||=760.7
+   cont lam=1.0000: Newton 4 its, |F|->2.7e-14, ||J^-1||=795.5
+   continuation reached lam = 1.0000
+[99s] solution sup|W y_k| k=0..8: 0.00686 0.2 0.0309 0.00455 0.000631 8.69e-05 1.2e-05 1.66e-06 2.29e-07
+[107s] Z0=1.04e-09 (float 6.7e-10)  Ghat=||(I-T)^-1||=8.235  Gamma=3.56  ||T||=3.683  Gdiag(k=0,1,2)=1.69,444,85.2
+[155s] 2n grid: |F2|_inf=9.437e-03  Y_K=||D^-1 F||=2.046e-03  Newton correction ||J^-1 F||=2.056e-03  (Y_K max at k=1, s=263)
+[225s] Z1proj (iterated) = Ghat*(2.555e-01+1.263e-01) = 3.145   [first-order form would be 7.228]
+   Z1inf = Ghat*3.910e-04 = 0.00322  (per k 1:3.9e-04, 2:2.4e-09, 3:1.1e-05, 4:3.0e-10, 5:2.4e-06, 6:9.2e-11, 7:8.9e-07, 8:4.0e-11)
+[225s] tail qT=0.162 cin=0.131 nT=0.0233; z12 direct=0.1101; Z_K=3.148; r=3.171 (r without Z1 terms 0.2525)
+   Z2 = max(core 530.1, tail 39.99) = 530.1;  Y_K = 2.046e-03, Y_T = 4.405e-08;  Bhat = inf
+   VERDICT: FAILS: linear small gain r >= 1 (IND)   [B: FAILS: linear small gain r >= 1 (IND)]   r=3.171
+[227s] wrote /root/cyl/prod/final_proof/scripts/a312/street312_K8_n96_trace_A0.2_cN0.146.json

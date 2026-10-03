@@ -1,0 +1,40 @@
+== x1 330 shift 0.09531017980432493
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 0.8316 + c' k 1.2573 + b k' 1.9822 = 4.0710 ; kappa-fold at e(tau0) 0.0471  =>  Delta a3(tau0) = 0.28217
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.28217 = 0.71729 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.002 x these rows)
+  LEVEL2 Gamma_1 1.2497 (frozen 3.5897) a_eff 0.1879 | sup: Gw 2.3692 n0 2.9080 n1 4.0825 LkJ 2.3692 m2 5.8238 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 11.109 (joint-in-t 11.109)
+  LOOP unified 0.8915 
+  LEVEL2 Gamma_1 1.2497 (frozen 3.5897) a_eff 0.1879 | sup: Gw 12.4827 n0 15.3216 n1 21.5098 LkJ 12.4827 m2 25.1505 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 54.615 (joint-in-t 54.615)
+  LOOP unified 1.0374 
+THRESHOLD (291 form, b 294): Z2_00 5.937 + Z2_def 121.884 -> Z2 [1923.5534 +/- 1.76e-5] ; (1-Z1)^2(1-eta) >= [0.746493 +/- 3.90e-7] K_tr ; Z1_max [0.13600 +/- 1.97e-6]
+== x1 360 shift 0.1823215567939546
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 0.7091 + c' k 1.1037 + b k' 1.6637 = 3.4766 ; kappa-fold at e(tau0) 0.0401  =>  Delta a3(tau0) = 0.24085
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.24085 = 0.67596 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.345 x these rows)
+  LEVEL2 Gamma_1 1.2365 (frozen 3.1320) a_eff 0.1792 | sup: Gw 2.2062 n0 2.7080 n1 3.8017 LkJ 2.2062 m2 5.4983 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 10.398 (joint-in-t 10.398)
+  LOOP unified 0.8258 
+  LEVEL2 Gamma_1 1.2365 (frozen 3.1320) a_eff 0.1792 | sup: Gw 11.6456 n0 14.2941 n1 20.0673 LkJ 11.6456 m2 23.4762 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 50.962 (joint-in-t 50.962)
+  LOOP unified 0.9385 
+THRESHOLD (291 form, b 294): Z2_00 5.540 + Z2_def 97.356 -> Z2 [1864.5947 +/- 2.59e-5] ; (1-Z1)^2(1-eta) >= [0.723612 +/- 7.89e-8] K_tr ; Z1_max [0.14935 +/- 3.83e-6]
+== x1 400 shift 0.28768207245178085
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 0.5621 + c' k 0.9057 + b k' 1.2931 = 2.7609 ; kappa-fold at e(tau0) 0.0318  =>  Delta a3(tau0) = 0.19115
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.19115 = 0.62627 ok ; M budget for a3(tau0) < 1: 0.5649 (= 2.955 x these rows)
+  LEVEL2 Gamma_1 1.2244 (frozen 2.7155) a_eff 0.1711 | sup: Gw 2.0968 n0 2.5736 n1 3.6131 LkJ 2.0968 m2 5.1793 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 9.849 (joint-in-t 9.703)
+  LOOP unified 0.7676 
+  LEVEL2 Gamma_1 1.2244 (frozen 2.7155) a_eff 0.1711 | sup: Gw 11.2268 n0 13.7801 n1 19.3457 LkJ 11.2268 m2 22.0870 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 48.744 (joint-in-t 47.960)
+  LOOP unified 0.8636 
+THRESHOLD (291 form, b 294): Z2_00 5.299 + Z2_def 83.029 -> Z2 [1830.1349 +/- 3.77e-5] ; (1-Z1)^2(1-eta) >= [0.710239 +/- 2.34e-7] K_tr ; Z1_max [0.15724 +/- 3.36e-6]
+== x1 450 shift 0.4054651081081644
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 0.4286 + c' k 0.7130 + b k' 0.9653 = 2.1069 ; kappa-fold at e(tau0) 0.0242  =>  Delta a3(tau0) = 0.14581
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.14581 = 0.58092 ok ; M budget for a3(tau0) < 1: 0.5649 (= 3.874 x these rows)
+  LEVEL2 Gamma_1 1.2159 (frozen 2.4217) a_eff 0.1653 | sup: Gw 2.0968 n0 2.5736 n1 3.6131 LkJ 2.0968 m2 4.9383 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 9.679 (joint-in-t 9.411)
+  LOOP unified 0.7326 
+  LEVEL2 Gamma_1 1.2159 (frozen 2.4217) a_eff 0.1653 | sup: Gw 11.4557 n0 14.0611 n1 19.7402 LkJ 11.4557 m2 21.1942 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 48.788 (joint-in-t 47.327)
+  LOOP unified 0.8243 
+THRESHOLD (291 form, b 294): Z2_00 5.304 + Z2_def 80.971 -> Z2 [1825.2787 +/- 1.90e-5] ; (1-Z1)^2(1-eta) >= [0.708354 +/- 1.51e-7] K_tr ; Z1_max [0.15836 +/- 2.23e-6]
+== x1 600 shift 0.6931471805599453
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 0.2123 + c' k 0.3682 + b k' 0.4803 = 1.0607 ; kappa-fold at e(tau0) 0.0119  =>  Delta a3(tau0) = 0.07317
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.07317 = 0.50829 ok ; M budget for a3(tau0) < 1: 0.5649 (= 7.720 x these rows)
+  LEVEL2 Gamma_1 1.2058 (frozen 2.0640) a_eff 0.1583 | sup: Gw 2.0968 n0 2.5736 n1 3.6131 LkJ 2.0968 m2 4.6233 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 9.456 (joint-in-t 9.411)
+  LOOP unified 0.6895 
+  LEVEL2 Gamma_1 1.2058 (frozen 2.0640) a_eff 0.1583 | sup: Gw 11.9450 n0 14.6617 n1 20.5833 LkJ 11.9450 m2 20.2494 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 49.563 (joint-in-t 49.309)
+  LOOP unified 0.7967 
+THRESHOLD (291 form, b 294): Z2_00 5.388 + Z2_def 85.021 -> Z2 [1835.0574 +/- 2.66e-5] ; (1-Z1)^2(1-eta) >= [0.712149 +/- 8.62e-8] K_tr ; Z1_max [0.15611 +/- 7.39e-7]

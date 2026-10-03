@@ -1,0 +1,79 @@
+[312] R0=300.0 KC=3 NC=64 L=300.0 SMAX=20000.0 amps=trace_json {1:0.2228, 2:0.001445, 3:3.05e-05} g1=0.003962 cN=0.146 mu0=1.0 A0=0.0
+[     0s] [329] KC=3 MCH=3 N=64 S=1200.0 (X=1500) A=30.0 MSER=4 H=0.25 D1=12000 DMAX=200000 QOFF=0 KAP0=0.01511 Om=0.4392314457 g1=0.003962 amps 1:0.2228 2:0.001445 3:3.05e-05  dropped-label products: 432
+[    24s] interior built: n=64 S=1200.0 a=30.0 blocks=49 N=3185 channels/harm=7
+[    29s] exterior mesh: 51662 pts (H=0.25 to 12000, geometric to 200000)
+[    39s]    interior Newton lam=0.5: 7 its, ok=True, |F| 1.1e-01 8.4e-03 1.3e-04 1.1e-07 2.4e-12 1.4e-12 1.0e-12
+[    47s]    interior Newton lam=0.8: 6 its, ok=True, |F| 6.7e-02 3.0e-03 1.6e-05 2.8e-09 2.4e-12 1.5e-12
+[    57s]    interior Newton lam=1.0: 7 its, ok=True, |F| 4.5e-02 1.3e-03 2.5e-06 5.6e-11 3.1e-12 2.5e-12 1.6e-12
+[    81s]    Schwarz 0 Born/Picard sweep 1: sup|dw| = 5.013e-05
+[   104s]    Schwarz 0 Born/Picard sweep 2: sup|dw| = 2.126e-06
+[   127s]    Schwarz 0 Born/Picard sweep 3: sup|dw| = 9.212e-08
+[   150s]    Schwarz 0 Born/Picard sweep 4: sup|dw| = 3.898e-09
+[   174s]    Schwarz 0 Born/Picard sweep 5: sup|dw| = 2.876e-10
+[   199s]    Schwarz 0 Born/Picard sweep 6: sup|dw| = 1.645e-11
+[   223s]    Schwarz 0 Born/Picard sweep 7: sup|dw| = 1.130e-12
+[   246s]    Schwarz 0 Born/Picard sweep 8: sup|dw| = 7.496e-14
+[   246s] Schwarz 0: |dn| = 4.337e-04  local P(S) mismatch 1.11e-08
+[   254s]    interior Newton (warm): 6 its, ok=True, |F| 5.2e-06 7.9e-11 3.5e-12 2.8e-12 2.4e-12 2.0e-12
+[   278s]    Schwarz 1 Born/Picard sweep 1: sup|dw| = 2.206e-05
+[   302s]    Schwarz 1 Born/Picard sweep 2: sup|dw| = 2.548e-06
+[   325s]    Schwarz 1 Born/Picard sweep 3: sup|dw| = 1.356e-07
+[   346s]    Schwarz 1 Born/Picard sweep 4: sup|dw| = 3.602e-09
+[   367s]    Schwarz 1 Born/Picard sweep 5: sup|dw| = 2.876e-10
+[   387s]    Schwarz 1 Born/Picard sweep 6: sup|dw| = 1.429e-11
+[   408s]    Schwarz 1 Born/Picard sweep 7: sup|dw| = 9.839e-13
+[   429s]    Schwarz 1 Born/Picard sweep 8: sup|dw| = 6.098e-14
+[   429s] Schwarz 1: |dn| = 3.460e-07  local P(S) mismatch 4.79e-09
+[   434s]    interior Newton (warm): 4 its, ok=True, |F| 3.6e-08 3.5e-12 3.0e-12 1.4e-12
+[   455s]    Schwarz 2 Born/Picard sweep 1: sup|dw| = 1.531e-07
+[   475s]    Schwarz 2 Born/Picard sweep 2: sup|dw| = 1.770e-08
+[   496s]    Schwarz 2 Born/Picard sweep 3: sup|dw| = 9.423e-10
+[   517s]    Schwarz 2 Born/Picard sweep 4: sup|dw| = 2.498e-11
+[   537s]    Schwarz 2 Born/Picard sweep 5: sup|dw| = 1.996e-12
+[   558s]    Schwarz 2 Born/Picard sweep 6: sup|dw| = 9.908e-14
+[   579s]    Schwarz 2 Born/Picard sweep 7: sup|dw| = 6.824e-15
+[   579s] Schwarz 2: |dn| = 4.717e-09  local P(S) mismatch 4.78e-09
+[   583s]    interior Newton (warm): 3 its, ok=True, |F| 2.7e-10 2.3e-12 2.0e-12
+[   603s]    Schwarz 3 Born/Picard sweep 1: sup|dw| = 1.150e-09
+[   624s]    Schwarz 3 Born/Picard sweep 2: sup|dw| = 1.330e-10
+[   646s]    Schwarz 3 Born/Picard sweep 3: sup|dw| = 7.082e-12
+[   667s]    Schwarz 3 Born/Picard sweep 4: sup|dw| = 1.877e-13
+[   687s]    Schwarz 3 Born/Picard sweep 5: sup|dw| = 1.500e-14
+[   707s]    Schwarz 3 Born/Picard sweep 6: sup|dw| = 7.444e-16
+[   707s] Schwarz 3: |dn| = 3.901e-11  local P(S) mismatch 4.78e-09
+[   707s] saved sol329_K3_N64_H0.25_Q0_eta.npz
+[   707s] channel sups (k>=0): (0,-3):7.6e-14 (0,-2):1.1e-10 (0,-1):2.9e-06 (0,0):5.9e-03 (0,1):2.9e-06 (0,2):1.1e-10 (0,3):7.6e-14 (1,-3):6.6e-14 (1,-2):2.4e-11 (1,-1):3.3e-06 (1,0):2.3e-01 (1,1):3.1e-03 (1,2):1.2e-07 (1,3):1.9e-11 (2,-3):9.8e-15 (2,-2):2.9e-12 (2,-1):8.1e-07 (2,0):6.1e-02 (2,1):1.5e-04 (2,2):1.0e-05 (2,3):1.8e-09 (3,-3):2.3e-16 (3,-2):1.5e-13 (3,-1):3.4e-08 (3,0):9.3e-03 (3,1):3.2e-06 (3,2):1.1e-07 (3,3):8.2e-08
+[   814s] TRUE residual (independent evaluator, 107s): per k: r_int / r_ifc / r_ext ; Y_int / Y_ifc / Y_ext ; Y_all@s
+[   814s]    k=-3: r 3.85e-11 / 4.71e-12 / 5.05e-13 ;  Y 1.88e-10 / 7.19e-12 / 2.04e-12 ; Y_all 1.88e-10 @ s=43
+[   814s]    k=-2: r 8.89e-11 / 6.54e-13 / 3.81e-14 ;  Y 6.86e-10 / 1.74e-12 / 1.70e-12 ; Y_all 6.86e-10 @ s=77
+[   814s]    k=-1: r 3.68e-11 / 4.06e-12 / 1.22e-12 ;  Y 1.61e-10 / 7.74e-11 / 1.35e-10 ; Y_all 1.61e-10 @ s=360
+[   814s]    k= 0: r 3.49e-12 / 9.82e-12 / 1.05e-11 ;  Y 3.37e-14 / 2.98e-13 / 2.03e-12 ; Y_all 2.03e-12 @ s=2322
+[   814s]    k= 1: r 3.63e-11 / 4.08e-12 / 1.22e-12 ;  Y 1.63e-10 / 7.81e-11 / 1.35e-10 ; Y_all 1.63e-10 @ s=360
+[   814s]    k= 2: r 8.89e-11 / 6.54e-13 / 3.81e-14 ;  Y 6.86e-10 / 1.74e-12 / 1.70e-12 ; Y_all 6.86e-10 @ s=77
+[   814s]    k= 3: r 3.85e-11 / 4.71e-12 / 5.05e-13 ;  Y 1.88e-10 / 7.19e-12 / 2.04e-12 ; Y_all 1.88e-10 @ s=43
+[   817s]    321 constants k=1:  s: A_k(s) | B_k(s)
+[   817s]       s=    50.0  A=(0.8554264436061676-0.008478967124350551j)  B=0.99300-0.00341j   |yE|=1.94e-01 |u|=1.66e-01 |h|=2.67e-04 |v|=2.65e-04
+[   817s]       s=   300.0  A=(0.3257217776683064-0.015247657657604592j)  B=0.99013-0.01771j   |yE|=1.41e-01 |u|=4.60e-02 |h|=5.35e-05 |v|=5.29e-05
+[   817s]       s=   800.0  A=(0.15967791472430035-0.011186949418917246j)  B=0.98969-0.02635j   |yE|=4.17e-02 |u|=6.68e-03 |h|=2.49e-05 |v|=2.47e-05
+[   817s]       s=  1150.0  A=(0.13233418852366743-0.009461091340305193j)  B=0.98945-0.03021j   |yE|=1.32e-02 |u|=1.74e-03 |h|=1.90e-05 |v|=1.88e-05
+[   817s]       s=  1400.0  A=(0.1200151900067186-0.008596101456039246j)  B=0.98930-0.03241j   |yE|=5.52e-03 |u|=6.64e-04 |h|=1.64e-05 |v|=1.63e-05
+[   817s]       s=  2000.0  A=(0.10000688799158972-0.007167000728116375j)  B=0.98899-0.03660j   |yE|=6.42e-04 |u|=6.44e-05 |h|=1.25e-05 |v|=1.24e-05
+[   817s]       s=  3000.0  A=(0.08049525248232622-0.005769984670076778j)  B=0.98856-0.04181j   |yE|=1.59e-05 |u|=1.28e-06 |h|=9.04e-06 |v|=8.94e-06
+[   817s]       s=  5200.0  A=(0.059156148110473886-0.00427875689622254j)  B=0.98780-0.05005j   |yE|=3.73e-09 |u|=2.21e-10 |h|=5.42e-06 |v|=5.36e-06
+[   817s]       s=  9200.0  A=None  B=0.98671-0.06036j   |yE|=7.00e-16 |u|=1.74e-13 |h|=2.74e-06 |v|=2.71e-06
+[   817s]       s= 16199.5  A=None  B=0.98536-0.07094j   |yE|=8.83e-28 |u|=1.88e-14 |h|=1.06e-06 |v|=1.05e-06
+[   817s]    321 constants k=3:  s: A_k(s) | B_k(s)
+[   817s]       s=    50.0  A=(-1.6333166682930642+0.036736436704297264j)  B=1.96690-0.59529j   |yE|=5.23e-03 |u|=8.54e-03 |h|=2.92e-09 |v|=6.00e-09
+[   817s]       s=   300.0  A=(-0.09924009760364777+0.009996875508501655j)  B=1.99411-0.57810j   |yE|=4.89e-03 |u|=4.88e-04 |h|=6.00e-10 |v|=1.25e-09
+[   817s]       s=   800.0  A=(-0.008474561298916371+0.0017465880920907422j)  B=1.99673-0.57833j   |yE|=1.59e-04 |u|=1.38e-06 |h|=2.89e-10 |v|=6.00e-10
+[   817s]       s=  1150.0  A=(-0.004647955101401655+0.0010022873421597948j)  B=1.99680-0.57982j   |yE|=5.15e-06 |u|=2.45e-08 |h|=2.23e-10 |v|=4.63e-10
+[   817s]       s=  1400.0  A=(-0.0034480440891400507+0.0007473684617254534j)  B=1.99672-0.58092j   |yE|=3.83e-07 |u|=1.35e-09 |h|=1.94e-10 |v|=4.02e-10
+[   817s]       s=  2000.0  A=(-0.0019883154101880355+0.00043453588557993306j)  B=1.99640-0.58310j   |yE|=6.05e-10 |u|=1.23e-12 |h|=1.49e-10 |v|=3.09e-10
+[   817s]       s=  3000.0  A=None  B=1.99580-0.58610j   |yE|=9.20e-15 |u|=1.35e-15 |h|=1.08e-10 |v|=2.25e-10
+[   817s]       s=  5200.0  A=None  B=1.99457-0.59124j   |yE|=1.19e-25 |u|=8.23e-16 |h|=6.52e-11 |v|=1.36e-10
+[   817s]       s=  9200.0  A=None  B=1.99280-0.59803j   |yE|=5.98e-19 |u|=4.17e-16 |h|=3.31e-11 |v|=6.89e-11
+[   817s]       s= 16199.5  A=None  B=1.99083-0.60517j   |yE|=6.57e-17 |u|=4.67e-16 |h|=1.28e-11 |v|=2.67e-11
+[   832s] blocks: Ghat_lab = 7.185e+04, Ghat_slow = 333.8, Ghat (max-norm over all channel nodes) = 3.312e+04 (row (-2, -2)), ||J^-1|| = 1.035e+04; Gdiag 0:0.8005, 0_slow:0.8005, 1:283.3, 1_slow:283.3, 2:390.4, 2_slow:66.52, 3:1606, 3_slow:37.38
+[   832s]    G_slow[k][l] = [[1.0686, 1.9801, 0.09, 0.1504], [4.2214, 93.8771, 4.8714, 5.865], [4.3542, 34.4492, 272.2169, 22.8286], [0.1849, 3.4125, 3.4412, 22.4079]]
+[   832s]    G_chan[k][l] = [[1.1459, 130.6201, 21.8985, 78.2729], [42.1576, 30203.8211, 1012.5355, 4586.0205], [8.9943, 6376.1239, 30649.5417, 34817.9046], [2.4151, 1789.8055, 3197.2651, 48070.5427]]
+[   832s] wrote /root/cyl/prod/final_proof/scripts/a329/street329_K3_N64_H0.25_Q0_eta.json

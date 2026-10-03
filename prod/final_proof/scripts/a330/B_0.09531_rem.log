@@ -1,0 +1,30 @@
+336 ROUTE B | ROWSB rem RF 0.01 | Lam(SH) 0.21647 e0*Lam 0.01250 | xv | xv 29.9 modes 4:0.4949,6:0.6395,8:0.2206,10:0.02878,12:0.00126 | TIME-RESOLVED | rows(s) at s = 0, 0.5, 1, 2:
+   s 0.0: F0 0.1332 F1 0.1979 F2 0.3315 F0t 0.2797 B0 0.2126 Tb 0.1569 Tft 0.2664
+   s 0.5: F0 0.0445 F1 0.0700 F2 0.1363 F0t 0.1106 B0 0.0659 Tb 0.0232 Tft 0.0466
+   s 1.0: F0 0.0132 F1 0.0158 F2 0.0339 F0t 0.0271 B0 0.0164 Tb 0.0039 Tft 0.0087
+   s 2.0: F0 0.0062 F1 0.0045 F2 0.0051 F0t 0.0034 B0 0.0057 Tb 0.0002 Tft 0.0004
+
+=== PART B (formulas: 314 sec 3) | rows: 334 time-resolved
+rows: F0 0.0055 F1 0.0064 F2 0.0113 F3 0.0178 F0t 0.0210 F1t 0.0237 B0 0.0158 Tc0 0.0008 Tc1 0.0011 Tc2 0.0011 Tb 0.0016 Tft 0.0027 f0 2.2076 f1 0.9485 f1t 0.0237 Tf1 0.0014
+readouts per sqrt(Q): ||w|| 1.01488 ||w'|| 1.42477 ||k|| 1.04529 ||k'|| 1.46747 ||k''||,||2sk'||_t <= 2.30674
+M rows in N3 (per unit e; e(tau0) = R0^-1/2 = 0.05774): c k 0.0281 + c' k 0.0383 + b k' 0.1234 = 0.1898 ; kappa-fold at e(tau0) 0.0016  =>  Delta a3(tau0) = 0.07058
+a3(tau0) = AG 0.40737 + d3,Cmax 0.02775 + M 0.07058 = 0.50570 ok ; M budget for a3(tau0) < 1: 0.5649 (= 8.003 x these rows)
+theta_S = N3(S)/||S|| (Gaussian data, max over G-family x {f0, f0_tau}) = 4.8992 [G^(3) x f0_tau]
+loop kernels in N3: MU 0.6779 -> 4.4976, MV 0.5730 -> 3.6620 (THD 1.63, OPEN input); entrainment theta_u 3.2864 theta_v 3.0352
+--- chain304 [LOOP in N3: TH 1, N3 kernels] (planning float on arb inputs; CD=1.837782 ROWS=0.006998 0.008087 0.021003 0.015837 A3K=2.98463 TH=1.000000 KAP=1.19171) ---
+  R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.5934 Gamma_g 3.2788 | a_g 0.4488 Da 0.0030 d2 0.02775 a(tau0) 0.50570 
+  LEVEL2 Gamma_1 1.2062 (frozen 2.0532) a_eff 0.1586 | sup: Gw 2.0968 n0 2.5736 n1 3.6131 LkJ 2.0968 m2 4.5998 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 9.439 (joint-in-t 9.411)
+  LOOP unified 0.6875 (r 0.4000, r0 0.4799; argmax tau-tau0 0.50: lin 0.5593 ent 0.1281; tail(tau>TAUMAX) 0.0000)
+      Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+  [unified fold (270)] a 0.5057 n0 2.574 n1 3.613 LkJ 2.097 m2 4.600 | c_h 0.51845  m3 = 5.030 D + 5.389 D_tau (=10.42) | eps_ell = 3.2110e-03 D_tau + 2.8550e-03 D + 9.4436e-04 D_L + nu/R0 T_x
+      Z2_def 2.317  Z2_00 1.026  (slot Z2_00+Z2_def 3.34; 270 carried 23)
+--- chain304 [readouts: TH theta_S] (planning float on arb inputs; CD=1.837782 ROWS=0.006998 0.008087 0.021003 0.015837 A3K=2.98463 TH=4.899246 KAP=1.19171) ---
+  R0 300 D 1.47 cd 1.8378 RC 7 | eps0 0.13649 g 0.97090 | Gamma 1.5934 Gamma_g 3.2788 | a_g 0.4488 Da 0.0030 d2 0.02775 a(tau0) 0.50570 
+  LEVEL2 Gamma_1 1.2062 (frozen 2.0532) a_eff 0.1586 | sup: Gw 10.2725 n0 12.6088 n1 17.7013 LkJ 10.2725 m2 17.4805 (argmax Gw 1.000 LkJ 1.000 m2 1.000) tail-ok True | b0_A 42.671 (joint-in-t 42.533)
+  LOOP unified 0.6569 (r 0.4000, r0 0.4799; argmax tau-tau0 0.50: lin 0.4359 ent 0.2210; tail(tau>TAUMAX) 0.0000)
+      Z2_def 5.489  Z2_00 1.400  (slot Z2_00+Z2_def 6.89; 270 carried 23)
+  [unified fold (270)] a 0.5057 n0 12.609 n1 17.701 LkJ 10.273 m2 17.480 | c_h 2.54002  m3 = 62.931 D + 21.348 D_tau (=84.28) | eps_ell = 1.0975e-02 D_tau + 3.2215e-02 D + 9.4436e-04 D_L + nu/R0 T_x
+      Z2_def 60.175  Z2_00 4.639  (slot Z2_00+Z2_def 64.81; 270 carried 23)
+THRESHOLD (291 form, b 294): Z2_00 4.639 + Z2_def 60.175 -> Z2 [1774.5139 +/- 1.26e-5] ; (1-Z1)^2(1-eta) >= [0.688653 +/- 3.50e-7] K_tr ; Z1_max [0.17015 +/- 1.41e-6]
+ITEM 6: N1/N0 = g s1g = [1.40389 +/- 2.55e-6] ; C_ag [0.0626188 +/- 1.26e-8] / C_mv(4.85) [9.45756 +/- 1.50e-6] = [0.0066210 +/- 3.10e-8]  (< 1: comparison holds independently of sup X)
+RESULT {'Z2': 1774.513887416, 'threshold': 0.6886533494284013}

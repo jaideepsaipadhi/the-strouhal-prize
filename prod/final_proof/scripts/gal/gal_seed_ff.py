@@ -663,7 +663,20 @@ def _add_base_derivs(d, r0, fb, K, M):
     return d
 
 
+def _zone_refuse(argv=None):
+    """ZONE_SPEC sec.6/7 (v93): seeds are built single-zone and prolonged by gal_newton.prolong_gal.
+    GAL_ZONE set (not '', '0') or a Z token (not Z0) in argv -> exit 6."""
+    import os as _os, re as _re, sys as _sys
+    z = _os.environ.get("GAL_ZONE", "").strip()
+    args = _sys.argv[1:] if argv is None else list(argv)
+    tok = any(_re.fullmatch(r"Z(?!0$).+", t) for a in args for t in str(a).replace(" ", "").split(","))
+    if z not in ("", "0") or tok:
+        print("zone: seed builders are single-zone only; build at M_out without GAL_ZONE and prolong with gal_newton",
+              file=_sys.stderr)
+        _sys.exit(6)
+
 def main(argv=None):
+    _zone_refuse(argv)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('src', help='FreeFEM dir (nodal_<tag>_*, nodes.txt, cdcl_<tag>.csv, times_<tag>.txt) or .npz')
     ap.add_argument('--probe', action='store_true', help='only list files/fields/times found, then exit')

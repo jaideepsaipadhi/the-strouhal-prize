@@ -1,0 +1,15 @@
+import sympy as sp
+x,y,nu,e0,s=sp.symbols('x y nu epsilon0 s',positive=True)
+eta=y/sp.sqrt(nu*x); tau=sp.log(x)
+E,T=sp.symbols('eta tau')
+Gf=sp.exp(-E**2/4)
+phi=sp.Function('phi')
+# deficit u_D = eps G, eps=e0/sqrt(x) (>0 for drag D>0); v_D from continuity u_x+v_y=0 with full U=1+s*u_D
+uD=e0/sp.sqrt(x)*Gf.subs(E,eta)
+vD=-sp.integrate(sp.diff(uD,x),(y,0,y))
+om=phi(eta,tau)/(sp.sqrt(nu)*x)
+adv=sp.simplify((s*uD*sp.diff(om,x)+s*vD*sp.diff(om,y))*sp.sqrt(nu)*x**2)
+P,Pt,Pe,et=sp.symbols('P P_t P_e et')
+a=adv.subs(y,et*sp.sqrt(nu*x))
+a=a.replace(lambda q:isinstance(q,sp.Subs) or isinstance(q,sp.Derivative),lambda q:q)
+print(sp.simplify(sp.expand(a)))

@@ -1,0 +1,36 @@
+[gal_bc] row-B DtN = symbol (explicit; M=24, threshold 350)
+[313 sym] M=24 R=300: symbol row B (k=0) on exact band-limited exterior data, ||rowB|| / (R ||om_r||) per m':
+   m'=   0  1.378e-04
+   m'=   1  1.376e-04
+   m'=   2  1.378e-04
+   m'=   4  1.386e-04
+   m'=   8  1.443e-04
+   m'=  12  1.857e-04
+   m'=  16  4.502e-04
+   m'=  23  4.333e-02
+   m'=  24  9.034e-02
+   max over |m'|<=M: 9.034e-02   (in the m-space operator norm: ||rows||_2/(R ||X||_2) = 6.167e-02)
+[313 sym] reference (L=8 Nr=96 Mref=512): max|Xref - Xtab| = 1.322e-12 (rel 1.271e-13)
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=   0: 6.120e-04
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=   1: 6.674e-04
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=   4: 8.090e-04
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  12: 2.818e-03
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  16: 6.332e-03
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  24: 6.622e-01
+Traceback (most recent call last):
+  File "/root/cyl/prod/final_proof/scripts/a313/sym313.py", line 36, in <module>
+    print("   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=%4d: %.3e" % (mp, oob[M + mp]))
+                                                                                ~~~^^^^^^^^
+IndexError: index 56 is out of bounds for axis 0 with size 49
+   max over |m'|<=M: 9.034e-02   (in the m-space operator norm: ||rows||_2/(R ||X||_2) = 6.167e-02)
+[313 sym] reference (L=8 Nr=96 Mref=512): max|Xref - Xtab| = 1.322e-12 (rel 1.271e-13)
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=   0: 6.120e-04
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=   1: 6.674e-04
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=   4: 8.090e-04
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  12: 2.818e-03
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  16: 6.332e-03
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  20: 1.909e-02
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  23: 2.186e-01
+   out-of-band ||(I-P_M) om_r|| / ||P_M om_r||, m'=  24: 6.622e-01
+   c(m') = ||(I-P_M) X e_m'|| saved (r_trunc <= sum_m' c(m') |om_h,m'|);  c(0) = 9.949e-03, c(M/2) = 4.582e-02, c(M) = 8.978e+00
+   operator: ||(I-P_M) X P_M||_2 / ||P_M X P_M||_2 = 2.942e-01

@@ -1,0 +1,25 @@
+[312] R0=300.0 KC=1 NC=64 L=300.0 SMAX=20000.0 amps=trace_json {1:0.2228} g1=0.003962 cN=0.146 mu0=1.0 A0=0.0
+X=1500: interior street far field at x > X  (y-units, k=1, includes C(x))
+   x-X=      0  |g|=5.483e-06  phase(g)+th*(x-X)=-0.103  |g|*(x-R0)=6.580e-03
+   x-X=     10  |g|=6.380e-06  phase(g)+th*(x-X)=+0.345  |g|*(x-R0)=7.719e-03
+   x-X=    100  |g|=7.452e-06  phase(g)+th*(x-X)=+0.635  |g|*(x-R0)=9.687e-03
+   x-X=   1000  |g|=5.127e-06  phase(g)+th*(x-X)=+0.673  |g|*(x-R0)=1.128e-02
+   x-X=  10000  |g|=8.996e-07  phase(g)+th*(x-X)=+0.677  |g|*(x-R0)=1.008e-02
+X=3000: interior street far field at x > X  (y-units, k=1, includes C(x))
+   x-X=      0  |g|=4.374e-06  phase(g)+th*(x-X)=-0.450  |g|*(x-R0)=1.181e-02
+   x-X=     10  |g|=4.359e-06  phase(g)+th*(x-X)=-0.449  |g|*(x-R0)=1.181e-02
+   x-X=    100  |g|=4.240e-06  phase(g)+th*(x-X)=-0.447  |g|*(x-R0)=1.187e-02
+   x-X=   1000  |g|=3.329e-06  phase(g)+th*(x-X)=-0.447  |g|*(x-R0)=1.232e-02
+   x-X=  10000  |g|=7.341e-07  phase(g)+th*(x-X)=-0.447  |g|*(x-R0)=9.323e-03
+X=5000: interior street far field at x > X  (y-units, k=1, includes C(x))
+   x-X=      0  |g|=2.654e-06  phase(g)+th*(x-X)=-1.950  |g|*(x-R0)=1.247e-02
+   x-X=     10  |g|=2.648e-06  phase(g)+th*(x-X)=-1.950  |g|*(x-R0)=1.247e-02
+   x-X=    100  |g|=2.599e-06  phase(g)+th*(x-X)=-1.950  |g|*(x-R0)=1.247e-02
+   x-X=   1000  |g|=2.174e-06  phase(g)+th*(x-X)=-1.950  |g|*(x-R0)=1.239e-02
+   x-X=  10000  |g|=5.647e-07  phase(g)+th*(x-X)=-1.950  |g|*(x-R0)=8.302e-03
+X=1500 p=0.5: Born ratio |C(S-ell)y|/(|th| |v|) at x=1.5X,3X,10X: 1.290e-02, 2.241e-02, 2.841e-02
+X=1500 p=1.0: Born ratio |C(S-ell)y|/(|th| |v|) at x=1.5X,3X,10X: 1.295e-02, 4.334e-02, 5.488e-02
+X=3000 p=0.5: Born ratio |C(S-ell)y|/(|th| |v|) at x=1.5X,3X,10X: 8.314e-03, 2.086e-02, 1.698e-02
+X=3000 p=1.0: Born ratio |C(S-ell)y|/(|th| |v|) at x=1.5X,3X,10X: 1.153e-02, 3.767e-02, 2.961e-02
+X=5000 p=0.5: Born ratio |C(S-ell)y|/(|th| |v|) at x=1.5X,3X,10X: 6.045e-03, 1.841e-02, 1.030e-02
+X=5000 p=1.0: Born ratio |C(S-ell)y|/(|th| |v|) at x=1.5X,3X,10X: 1.153e-02, 3.153e-02, 1.645e-02

@@ -32,6 +32,9 @@ def _hermite_xi():
 
 _HC = _hermite_xi()
 
+# v91: default cap on enrichment bubbles per element (ENRICH_SPEC 'v91 changes' (b)); None = all
+ENRICH_NB_DEFAULT = 0
+
 
 _W = P.polypow([1.0, 0.0, -1.0], 3)
 
@@ -57,7 +60,7 @@ def _bubble(n, x, d):
 
 
 class RadialBasis:
-    def __init__(self, elems, p, lift_delta=None, lift_p=5, node_scale="auto"):
+    def __init__(self, elems, p, lift_delta=None, lift_p=5, node_scale="auto", enrich=None):
         """lift_delta: if given, append/declare the thin lift element [R-delta, R] (66 s4.2):
         if the last element is wider than delta it is split at R-delta; the lift element gets
         degree lift_p (default 5 = no bubbles) and owns the r=R trace dofs.
@@ -122,6 +125,102 @@ class RadialBasis:
                 self._pieces[e].append((j, ('B', n)))
                 self._elem_of.append(e)
                 j += 1
+        # v89 radial wave enrichment (ENRICH.md): on elements with a >= r_e and width >= minw wavelengths of kappa_q,
+        # extra dofs Re/Im[ e^{i kappa_q (r - a)} B_n(xi) ] (B_n = the element's bubbles) -> vanish with 2 derivatives at
+        # both nodes (C^2, vertex/trace dofs untouched).  REAL functions, k-independent: with complex coefficients they
+        # span e^{+i kappa r} B and e^{-i conj(kappa) r} B for every harmonic (reality + P_S automatic).  Appended
+        # AFTER all existing dofs, so every non-enriched index is unchanged.
+        self.enrich = None
+        self.enrich_idx = {}
+        self.qextra = None
+        # v90 (ENRICH_SPEC s1-2): enrich=(r_e, {k: kappa_k}, minw) -> complex k-dependent W_{k,e,n}; index space uniform in k
+        self.n_poly = j
+        self.n_enr = 0
+        self.enr_slice = slice(j, j)
+        self.enr_elems = []
+        self.kap = {}
+        self._enr_v90 = enrich is not None and isinstance(enrich[1], dict)
+        if self._enr_v90:
+            # v91 (ENRICH_SPEC "v91 changes"): PARTITION-OF-UNITY enrichment with a GLOBAL phase.  Enrichment functions
+            # = g_k(r) * N(r), g_k = exp(i kappa_k (r - r0)), r0 = r_e (a constant phase anchor), N = EVERY local shape
+            # function of an enriched element: the bubbles B_n (per element) and the C^2 vertex functions N_{i,q} at
+            # vertices i INTERIOR to the enriched region (both adjacent elements enriched; shared -> C^2).  Region
+            # boundary vertices (inner r_e vertex, vertex to the unenriched edge/lift element) and the trace node are
+            # NOT enriched, so trace dofs / inner continuity are untouched.
+            r_e, minw = float(enrich[0]), float(enrich[2])
+            # v91 (b): nb = max enrichment bubbles per element (None = all p_e-5).  The high bubbles times the phase are
+            # nearly in the polynomial span (Gram cond 1e14-1e16, near-singular Newton Jacobian); capping them is the
+            # stable option (cond ~1e9-1e12, accuracy still 1e3-1e6x better than polynomial-only).
+            nb = enrich[3] if len(enrich) > 3 else ENRICH_NB_DEFAULT
+            self.enr_nb = None if nb is None else int(nb)
+            kap = {int(k): complex(v) for k, v in enrich[1].items()}
+            assert 1 in kap and all(k >= 1 for k in kap), "kap_dict needs keys k>=1 incl. 1"
+            self.kap = kap
+            self.enrich = (r_e, dict(kap), minw)
+            self.enr_r0 = r_e
+            k1 = kap[1]
+            self.qextra = np.zeros(E, int)
+            kmax = max(abs(v) for v in kap.values())
+            for e in range(E):
+                a, b = self.elems[e]
+                # width rule uses |Re kappa_1| (v91 (c): street harmonics have Re kappa < 0 in the e^{ik tau} convention)
+                if (a < r_e - 1e-12 or self.h[e] * abs(k1.real) / (2 * np.pi) < minw or e == self.lift_elem
+                        or e == E - 1 or self.p[e] < 6):
+                    continue
+                self.enr_elems.append(e)
+                self.qextra[e] = int(np.ceil(1.5 * kmax * self.h[e] + 1e-9)) + 4
+            es = set(self.enr_elems)
+            self.enr_local = {e: [] for e in self.enr_elems}   # e -> [(j, ('B', n) | ('H', xi-coeffs))]
+            self.enrich_vidx = {}
+            self.enrich_ridx = {}                              # boundary RAMP slots (i, q) -> j
+            for e in self.enr_elems:
+                i = e                                            # left vertex of e; interior iff e-1 enriched
+                if e - 1 in es:
+                    for q in range(3):
+                        self.enrich_vidx[(i, q)] = j
+                        for ee, sd in ((e - 1, 1), (e, 0)):
+                            fac = (self.h[ee] / 2) ** q / hn[i] ** q
+                            cf = _HC[:, 3 * sd + q] * fac
+                            self.enr_local[ee].append((j, ('H', cf)))
+                            self._pieces[ee].append((j, ('X', 'H', cf)))
+                        self._elem_of.append(e)
+                        j += 1
+                else:                                            # region boundary vertex: ramp (g - T2_i g) N_{i,q} on e
+                    j = self._add_ramp(e, i, 0, hn, j)
+                for n in range(self.p[e] - 5 if self.enr_nb is None else min(self.p[e] - 5, self.enr_nb)):
+                    self.enrich_idx[(e, n)] = j
+                    self.enr_local[e].append((j, ('B', n)))
+                    self._pieces[e].append((j, ('X', 'B', n)))
+                    self._elem_of.append(e)
+                    j += 1
+                if e + 1 not in es:                              # right region boundary (edge/lift side): ramp
+                    j = self._add_ramp(e, e + 1, 1, hn, j)
+            self.n_enr = j - self.n_poly
+            self.enr_slice = slice(self.n_poly, j)
+            self.dof_elem = np.array(self._elem_of)
+        elif enrich is not None:   # legacy v89 tuple-list form (frozen)
+            r_e, kaps, minw = float(enrich[0]), [complex(k) for k in enrich[1]], float(enrich[2])
+            self.enrich = (r_e, tuple(kaps), minw)
+            self.qextra = np.zeros(E, int)
+            kmax = max(abs(k) for k in kaps)
+            for e in range(E):
+                a, b = self.elems[e]
+                if a < r_e - 1e-12 or e == self.lift_elem or self.p[e] < 6:
+                    continue
+                hit = False
+                for q, kap in enumerate(kaps):
+                    if self.h[e] * abs(kap.real) / (2 * np.pi) < minw:
+                        continue          # conditioning: short elements (< minw wavelengths) not enriched
+                    hit = True
+                    for n in range(self.p[e] - 5):
+                        for part in (0, 1):
+                            self.enrich_idx[(e, n, q, part)] = j
+                            self._pieces[e].append((j, ('W', n, q, part)))
+                            self._elem_of.append(e)
+                            j += 1
+                if hit:   # oscillatory products up to 3 kappa_max (test x quadratic term): xi-frequency w = 3 kmax h / 2
+                    self.qextra[e] = int(np.ceil(1.5 * kmax * self.h[e] + 1e-9)) + 4
+            self.dof_elem = np.array(self._elem_of)
         self.n = j
         self.trace_idx = np.array(trace)
         self.trace_scale = hn[-1] ** np.arange(3)  # c_q = psi^(q)(R) * hnode^q
@@ -147,6 +246,27 @@ class RadialBasis:
         p = [max(5, int(round(scale * q))) for q in _DOC80_P]
         return cls(list(zip(nodes[:-1], nodes[1:])), p, lift_delta=delta, lift_p=lift_p)
 
+    def node_index(self, r, tol=1e-9):
+        """index i with |nodes[i] - r| <= tol (ZONE P4); ValueError if none."""
+        d = np.abs(np.asarray(self.nodes) - float(r))
+        i = int(np.argmin(d))
+        if d[i] > tol:
+            raise ValueError("r=%r is not a node (nearest %r, tol %g)" % (r, self.nodes[i], tol))
+        return i
+
+    def support(self, j):
+        """(a, b): closed radial interval containing supp phi_j = union of elements carrying a piece of j (ZONE P4)."""
+        sup = getattr(self, "_support_cache", None)
+        if sup is None:
+            lo = np.full(self.n, np.inf); hi = np.full(self.n, -np.inf)
+            for e, pcs in enumerate(self._pieces):
+                a, b = self.elems[e]
+                for pc in pcs:
+                    jj = pc[0]
+                    lo[jj] = min(lo[jj], a); hi[jj] = max(hi[jj], b)
+            sup = self._support_cache = (lo, hi)
+        return float(sup[0][j]), float(sup[1][j])
+
     def elem_of(self, j):
         """element index owning dof j (vertex dofs: the element to the right of the node, last elem for r=100)."""
         return self._elem_of[j]
@@ -156,35 +276,151 @@ class RadialBasis:
         e = np.clip(np.searchsorted(edges, r, side="right") - 1, 0, len(self.elems) - 1)
         return e
 
-    def eval(self, r, d=0):
+    def _add_ramp(self, e, i, sd, hn, j):
+        """v91 boundary ramp at region-boundary vertex i (side sd of element e): slots (g_k - T2_i[g_k]) N_{i,q}|_e,
+        T2_i = 2nd-order Taylor polynomial of g_k at r_i  ->  vanishes with 2 derivatives at r_i (and N_{i,q} at the
+        other node): C^2, supported on e only, vertex/trace dofs and the unenriched neighbour untouched."""
+        ri = self.nodes[i]
+        for q in range(3):
+            fac = (self.h[e] / 2) ** q / hn[i] ** q
+            cf = _HC[:, 3 * sd + q] * fac
+            self.enrich_ridx[(i, q)] = j
+            self.enr_local[e].append((j, ('R', cf, ri)))
+            self._pieces[e].append((j, ('X', 'R', cf, ri)))
+            self._elem_of.append(e)
+            j += 1
+        return j
+
+    def kappa(self, k):
+        """kappa_k for k >= 1 (default k*kappa_1, s1); None if no v90 enrichment."""
+        if not self._enr_v90:
+            return None
+        k = int(k)
+        return self.kap[k] if k in self.kap else k * self.kap[1]
+
+    def eval(self, r, d=0, k=None):
+        """(nr, n) d-th r-derivatives.  k=None: real array, v90 enrichment columns 0 (legacy behaviour).
+        k given (v91): complex array; columns enr_slice = exp(i kappa_k (r - r0)) * N (PU, global phase) incl. chain rule;
+        k=0 -> enrichment columns 0; k<0 -> conj(eval(r, d, -k))."""
         r = np.atleast_1d(np.asarray(r, float))
         assert 0 <= d <= 4
-        out = np.zeros((len(r), self.n))
+        if k is not None and int(k) < 0:
+            return np.conj(self.eval(r, d, -int(k)))
+        out = np.zeros((len(r), self.n)) if k is None else np.zeros((len(r), self.n), complex)
+        kap = self.kappa(k) if (k is not None and int(k) > 0) else None
         e_of = self._locate(r)
         for e in np.unique(e_of):
             m = e_of == e
             a, b = self.elems[e]
             xi = (2 * r[m] - a - b) / (b - a)
             s = (2.0 / (b - a)) ** d
+            bc = {}
             for j, c in self._pieces[e]:
-                if isinstance(c, tuple):
+                if isinstance(c, tuple) and c[0] == 'X':
+                    if kap is None:
+                        continue
+                    out[m, j] = self._enr_piece(c[1:], r[m], a, b, d, kap)
+                elif isinstance(c, tuple) and c[0] == 'W':
+                    n_, q_, part = c[1], c[2], c[3]
+                    if (n_, q_) not in bc:
+                        from math import comb
+                        kq = self.enrich[1][q_]
+                        g = np.exp(1j * kq * (r[m] - a))
+                        f = np.zeros(len(xi), complex)
+                        for kk in range(d + 1):
+                            f += comb(d, kk) * _bubble(n_, xi, d - kk) * (2.0 / (b - a)) ** (d - kk) * (1j * kq) ** kk
+                        bc[(n_, q_)] = f * g
+                    out[m, j] = bc[(n_, q_)].imag if part else bc[(n_, q_)].real
+                elif isinstance(c, tuple):
                     out[m, j] = _bubble(c[1], xi, d) * s
                 else:
                     out[m, j] = P.polyval(xi, P.polyder(c, d) if d else c) * s
         return out
 
-    def eval_coeffs(self, c, r, d=0):
-        return self.eval(r, d) @ c
+    def eval_all(self, r, d=0, K=None):
+        """(K+1, nr, n) complex: eval(r, d, k) for k = 0..K (K default max key of kap_dict; k=0 enr cols 0).
+        Polynomial columns and bubble xi-derivatives are computed once and shared across k."""
+        from math import comb
+        r = np.atleast_1d(np.asarray(r, float))
+        K = (max(self.kap) if self.kap else 0) if K is None else int(K)
+        base = self.eval(r, d)
+        out = np.empty((K + 1,) + base.shape, complex)
+        out[:] = base
+        if not self.n_enr or K < 1:
+            return out
+        e_of = self._locate(r)
+        for e in self.enr_elems:
+            m = np.nonzero(e_of == e)[0]
+            if not len(m):
+                continue
+            a, b = self.elems[e]
+            for j, spec in self.enr_local[e]:
+                Nd = self._loc_derivs(spec, r[m], a, b, d)
+                for k in range(1, K + 1):
+                    out[k, m, j] = self._enr_combine(Nd, r[m], d, self.kappa(k), spec)
+        return out
+
+    # ---- v91 PU enrichment helpers: on element e, slot j is exp(i kappa (r - r0)) * L(xi), L = bubble or Hermite piece
+    @staticmethod
+    def _loc_derivs(spec, r, a, b, d):
+        """[d^q/dr^q L(xi(r)) * comb(d, q) for q = 0..d] (q-th r-derivative of the local shape function)."""
+        from math import comb
+        xi = (2 * r - a - b) / (b - a)
+        s2 = 2.0 / (b - a)
+        if spec[0] == 'B':
+            return [_bubble(spec[1], xi, q) * s2 ** q * comb(d, q) for q in range(d + 1)]
+        cf = spec[1]                                          # 'H' and 'R' (Hermite piece)
+        return [P.polyval(xi, P.polyder(cf, q) if q else cf) * s2 ** q * comb(d, q) for q in range(d + 1)]
+
+    def _phase_derivs(self, spec, r, d, kap):
+        """[G^{(m)}(r), m = 0..d]: G = g = exp(i kappa (r - r0)), or for a ramp ('R', cf, ri) G = g - T2_ri[g]."""
+        from math import factorial
+        g = np.exp(1j * kap * (r - self.enr_r0))
+        out = [g * (1j * kap) ** m for m in range(d + 1)]
+        if spec[0] == 'R':
+            ri = spec[2]
+            gi = np.exp(1j * kap * (ri - self.enr_r0))
+            t = r - ri
+            for m in range(min(d, 2) + 1):
+                out[m] = out[m] - gi * sum((1j * kap) ** s_ * t ** (s_ - m) / factorial(s_ - m) for s_ in range(m, 3))
+        return out
+
+    def _enr_combine(self, Nd, r, d, kap, spec=('B',)):
+        G = self._phase_derivs(spec, r, d, kap)
+        return sum(Nd[q] * G[d - q] for q in range(d + 1))
+
+    def _enr_piece(self, spec, r, a, b, d, kap):
+        return self._enr_combine(self._loc_derivs(spec, r, a, b, d), r, d, kap, spec)
+
+    def eval_coeffs(self, c, r, d=0, k=None):
+        return self.eval(r, d, k) @ c
 
     def quad(self, npts_per_elem=None):
         """Gauss-Legendre per element; exact for polynomials in r of degree <= 2*npts-1.
-        default npts = max(p)+3 (exact for r^a phi_i phi_j with a<=5 ... any d1,d2)."""
+        default npts = max(p)+3 (exact for r^a phi_i phi_j with a<=5 ... any d1,d2).
+        v90 (ENRICH_SPEC s3, P2): enriched elements (self.enr_elems) use gal_oscquad.nodes -> exact (to qerr_bound)
+        for poly(2p+6) e^{i w xi}, w = 1.5 max|kappa_k| h_e; never fewer points than the default rule."""
         n = npts_per_elem or (self.deg + 3)
         x, w = np.polynomial.legendre.leggauss(n)
+        enr = getattr(self, "enr_elems", None)
+        kmax = None
+        if enr is not None and len(enr) and isinstance(self.enrich, tuple) and isinstance(self.enrich[1], dict):
+            import gal_oscquad
+            kmax = max(abs(complex(k)) for k in self.enrich[1].values())
+            enr = set(int(e) for e in enr)
         rq, wq = [], []
-        for a, b in self.elems:
-            rq.append((a + b) / 2 + (b - a) / 2 * x)
-            wq.append((b - a) / 2 * w)
+        for e, (a, b) in enumerate(self.elems):
+            if kmax is not None and e in enr:                    # v90 enrichment
+                xe, we = gal_oscquad.nodes(e, a, b, self.p[e], kmax, D=max(2 * self.p[e] + 6, 2 * n - 1), nmin=n)
+                if not hasattr(self, "qrec"):
+                    self.qrec = {}
+                self.qrec[e] = gal_oscquad._REC[e]                # v91: per-basis record (P10 enrich_qerr)
+            elif self.qextra is not None and self.qextra[e]:     # v89 legacy: enriched element -> more points
+                xe, we = np.polynomial.legendre.leggauss(n + int(self.qextra[e]))
+            else:
+                xe, we = x, w
+            rq.append((a + b) / 2 + (b - a) / 2 * xe)
+            wq.append((b - a) / 2 * we)
         return np.concatenate(rq), np.concatenate(wq)
 
     def stiff(self, ops, npts_per_elem=None):
@@ -205,12 +441,36 @@ class RadialBasis:
     def mass(self, a=1, npts_per_elem=None):
         return self.stiff([(a, 0, 0)], npts_per_elem)[(a, 0, 0)]
 
-    def project(self, f, dfs=None, npts_per_elem=None):
-        """L2(r dr)-projection of callable f onto span (incl. trace dofs); returns coeffs."""
+    def project(self, f, dfs=None, npts_per_elem=None, k=None, rcond=None, stable=False):
+        """L2(r dr)-projection of callable f onto span (incl. trace dofs); returns coeffs.
+        v91: k>=1 (or <0) -> projection onto poly + PU enrichment of harmonic k (complex), by weighted least squares
+        (the Gram matrix is near singular, cond ~1e17: poly bubbles of degree ~kappa h nearly span g*N).
+        stable=True: truncated SVD least squares with rcond (default 1e-13) -> drops near-dependent combinations
+        (minimum-norm coefficients); the structural remedy is minw (elements narrower than minw wavelengths are not
+        enriched, e.g. w=0.7).  k None/0 -> enrichment coefficients 0 (poly-only normal equations)."""
         rq, wq = self.quad(npts_per_elem)
-        V = self.eval(rq, 0)
-        M = V.T @ (V * (wq * rq)[:, None])
-        return np.linalg.solve(M, V.T @ (wq * rq * f(rq)))
+        V = self.eval(rq, 0, k)
+        fv = f(rq)
+        act = np.ones(self.n, bool)
+        if self.n_enr and (k is None or int(k) == 0):
+            act[self.enr_slice] = False
+        if self.n_enr and act.all():
+            sw = np.sqrt(wq * rq)
+            A = V * sw[:, None]
+            if stable:
+                cs = np.linalg.norm(A, axis=0); cs[cs == 0] = 1
+                c = np.linalg.lstsq(A / cs, sw * fv, rcond=1e-13 if rcond is None else rcond)[0]
+                return c / cs
+            return np.linalg.lstsq(A, sw * fv, rcond=rcond)[0]
+        if act.all():
+            M = V.conj().T @ (V * (wq * rq)[:, None])
+            return np.linalg.solve(M, V.conj().T @ (wq * rq * fv))
+        Va = V[:, act]
+        M = Va.conj().T @ (Va * (wq * rq)[:, None])
+        ca = np.linalg.solve(M, Va.conj().T @ (wq * rq * fv))
+        out = np.zeros(self.n, ca.dtype)
+        out[act] = ca
+        return out
 
     def gram_cond(self, a=1, d=0):
         M = self.stiff([(a, d, d)])[(a, d, d)].toarray()

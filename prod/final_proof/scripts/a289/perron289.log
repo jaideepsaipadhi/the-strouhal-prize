@@ -1,0 +1,44 @@
+Lam_l vs |lam_l| (N1): [(1, np.float64(0.4565), np.float64(0.5684)), (2, np.float64(0.9121), np.float64(1.1383)), (3, np.float64(1.3662), np.float64(1.7338)), (4, np.float64(1.8179), np.float64(2.3512)), (6, np.float64(2.7117), np.float64(3.6396)), (10, np.float64(4.4457), np.float64(6.3663))]
+C_l old/new: [(1, np.float64(0.0831), np.float64(0.0957)), (2, np.float64(0.1342), np.float64(0.1595)), (3, np.float64(0.185), np.float64(0.2261))]
+--- A1* (q=1), c_N 7.47, W=(x/R0)^1/4, local model + N1 fix; columns: trace amplitudes | slaved amplitudes | trace, no N1 fix
+  cJ .15/.15 (old model)       0.099 | 0.098 | 0.099
+  cJ .33/.15                   0.094 | 0.091 | 0.096
+  cJ .43/.15 (284 eff)         0.090 | 0.086 | 0.093
+  cJ .43/.43 (uniform worst)   0.090 | 0.084 | 0.093
+--- U' at A1=0.80 (a2 8.1e-3, a3 2.1e-3), c_N 7.47; G* = (1-qT-nT)/(cin cout); nK = max core n'_k (must be absorbed in the core)
+  cJ .15/.15 (old model): Perron q(0.80) = 8.127
+     Kc=1 local: qT=0.863 nT=0.000 cin=0.651 cout=2.6 qK=8.02 nK=0 G*=0.0806
+     Kc=1 +c_nl: qT=0.863 nT=0.478 cin=0.651 cout=2.6 qK=8.02 nK=6.19 G*=nan
+     Kc=2 local: qT=0.633 nT=0.000 cin=0.442 cout=1.07 qK=8.13 nK=0 G*=0.773
+     Kc=2 +c_nl: qT=0.633 nT=0.478 cin=0.442 cout=1.07 qK=8.13 nK=6.19 G*=nan
+     Kc=3 local: qT=0.506 nT=0.000 cin=0.354 cout=0.642 qK=8.13 nK=0 G*=2.17
+     Kc=3 +c_nl: qT=0.506 nT=0.084 cin=0.354 cout=0.642 qK=8.13 nK=6.19 G*=1.81
+     Kc=4 local: qT=0.427 nT=0.000 cin=0.312 cout=0.425 qK=8.13 nK=0 G*=4.32
+     Kc=4 +c_nl: qT=0.427 nT=0.060 cin=0.312 cout=0.425 qK=8.13 nK=6.19 G*=3.87
+  cJ .33/.15: Perron q(0.80) = 8.527
+     Kc=1 local: qT=1.893 nT=0.000 cin=1.41 cout=5.69 qK=8.02 nK=0 G*=nan
+     Kc=1 +c_nl: qT=1.893 nT=0.478 cin=1.41 cout=5.69 qK=8.02 nK=6.19 G*=nan
+     Kc=2 local: qT=1.388 nT=0.000 cin=0.962 cout=2.34 qK=8.51 nK=0 G*=nan
+     Kc=2 +c_nl: qT=1.388 nT=0.478 cin=0.962 cout=2.34 qK=8.51 nK=6.19 G*=nan
+     Kc=3 local: qT=1.109 nT=0.000 cin=0.774 cout=1.4 qK=8.53 nK=0 G*=nan
+     Kc=3 +c_nl: qT=1.109 nT=0.084 cin=0.774 cout=1.4 qK=8.53 nK=6.19 G*=nan
+     Kc=4 local: qT=0.934 nT=0.000 cin=0.683 cout=0.926 qK=8.53 nK=0 G*=0.104
+     Kc=4 +c_nl: qT=0.934 nT=0.060 cin=0.683 cout=0.926 qK=8.53 nK=6.19 G*=0.00889
+  cJ .43/.15 (284 eff): Perron q(0.80) = 8.873
+     Kc=1 local: qT=2.465 nT=0.000 cin=1.83 cout=7.41 qK=8.02 nK=0 G*=nan
+     Kc=1 +c_nl: qT=2.465 nT=0.478 cin=1.83 cout=7.41 qK=8.02 nK=6.19 G*=nan
+     Kc=2 local: qT=1.807 nT=0.000 cin=1.25 cout=3.05 qK=8.83 nK=0 G*=nan
+     Kc=2 +c_nl: qT=1.807 nT=0.478 cin=1.25 cout=3.05 qK=8.83 nK=6.19 G*=nan
+     Kc=3 local: qT=1.444 nT=0.000 cin=1.01 cout=1.82 qK=8.87 nK=0 G*=nan
+     Kc=3 +c_nl: qT=1.444 nT=0.084 cin=1.01 cout=1.82 qK=8.87 nK=6.19 G*=nan
+     Kc=4 local: qT=1.216 nT=0.000 cin=0.889 cout=1.2 qK=8.87 nK=0 G*=nan
+     Kc=4 +c_nl: qT=1.216 nT=0.060 cin=0.889 cout=1.2 qK=8.87 nK=6.19 G*=nan
+  cJ .43/.43 (uniform worst): Perron q(0.80) = 8.895
+     Kc=1 local: qT=2.478 nT=0.000 cin=1.83 cout=7.48 qK=8.03 nK=0 G*=nan
+     Kc=1 +c_nl: qT=2.478 nT=0.478 cin=1.83 cout=7.48 qK=8.03 nK=6.19 G*=nan
+     Kc=2 local: qT=1.816 nT=0.000 cin=1.26 cout=3.08 qK=8.85 nK=0 G*=nan
+     Kc=2 +c_nl: qT=1.816 nT=0.478 cin=1.26 cout=3.08 qK=8.85 nK=6.19 G*=nan
+     Kc=3 local: qT=1.452 nT=0.000 cin=1.02 cout=1.84 qK=8.89 nK=0 G*=nan
+     Kc=3 +c_nl: qT=1.452 nT=0.084 cin=1.02 cout=1.84 qK=8.89 nK=6.19 G*=nan
+     Kc=4 local: qT=1.224 nT=0.000 cin=0.897 cout=1.22 qK=8.89 nK=0 G*=nan
+     Kc=4 +c_nl: qT=1.224 nT=0.060 cin=0.897 cout=1.22 qK=8.89 nK=6.19 G*=nan
