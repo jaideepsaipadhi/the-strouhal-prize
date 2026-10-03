@@ -43,6 +43,10 @@ class Reduced:
             F = B @ E.T                                                                # (Nb, 2M+1)
             back = F @ np.exp(1j*np.outer(mm, th)); self.trunc[e] = np.abs(back - B).max()/np.abs(B).max()
             Hcols[e] = list(F)
+        tmax = os.environ.get('TRUNC_MAX')                       # v101: fail fast, before the expensive Q build
+        if tmax is not None and max(self.trunc.values()) > float(tmax):
+            raise SystemExit(f"ABORT (early): frozen-column truncation {max(self.trunc.values()):.1e} > {tmax} at band M={M}; raise M")
+        log(f"[galred] frozen-column truncation {max(self.trunc.values()):.2e} OK")
         band = [np.eye(2*M+1)[M+m] for m in range(-M_in, M_in+1)]
         self.Q = []; self.W = []          # W: per-dof complex angular basis (2M+1, n_j) for the per-harmonic PC
         cache = {}                        # v101: Q/W depend only on the column set -> build once per distinct set

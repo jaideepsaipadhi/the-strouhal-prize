@@ -12,6 +12,7 @@ import gal_newton as gn, scipy.sparse.linalg as spl
 seed, ssz, S, rd, Min, nh, sh, out = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]), float(sys.argv[7]), sys.argv[8]
 gn.set_re(float(os.environ.get('GAL_RE', '65')))
 t00 = time.time(); say = lambda m: print(f"[prod_red {time.time()-t00:7.0f}s] {m}", flush=True)
+os.environ.setdefault('TRUNC_MAX', '1e-9')
 R = Reduced(S, r_d=rd, M_in=Min, n=nh, s=sh, log=say)
 tr = max(R.trunc.values()); say(f"frozen-column truncation {tr:.2e}")
 if tr > float(os.environ.get("TRUNC_MAX", "1e-9")): sys.exit(f"ABORT: truncation {tr:.1e} > 1e-9 at band M={R.M}; raise M")
