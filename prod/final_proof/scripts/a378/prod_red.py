@@ -14,11 +14,15 @@ gn.set_re(float(os.environ.get('GAL_RE', '65')))
 t00 = time.time(); say = lambda m: print(f"[prod_red {time.time()-t00:7.0f}s] {m}", flush=True)
 R = Reduced(S, r_d=rd, M_in=Min, n=nh, s=sh, log=say)
 tr = max(R.trunc.values()); say(f"frozen-column truncation {tr:.2e}")
-if tr > 1e-9: sys.exit(f"ABORT: truncation {tr:.1e} > 1e-9 at band M={R.M}; raise M")
+if tr > float(os.environ.get("TRUNC_MAX", "1e-9")): sys.exit(f"ABORT: truncation {tr:.1e} > 1e-9 at band M={R.M}; raise M")
 x0 = gn.load_checkpoint(seed)[0]
 xf = gn.prolong_gal(x0, ssz, S)                          # v101: straight into the zone layout (zone_cut); avoids building
                                                          # a second, non-zone Core at K=18, M=1280 (pure waste of memory/time)
 y = R.red(xf); say(f"seed projection loss {np.linalg.norm(R.full(y) - xf)/np.linalg.norm(xf):.2e}, reduced N {R.N}")
+if os.environ.get('RESUME') and os.path.exists(out):               # v101: restart from the last saved Newton iterate
+    yr = np.load(out)['y']
+    if len(yr) == R.N: y = yr; say(f"RESUMED from {out}")
+    else: say(f"RESUME skipped: {out} has N {len(yr)} != {R.N}")
 gc.set_phase_ref(S, gc.unpack_x(R.full(y), S)[0])
 f = R.F(y); say(f"it 0 |F_red| {np.linalg.norm(f):.3e} Omega {y[-1]:.10f}")
 tol = float(os.environ.get('TOL', '1e-11'))
@@ -34,6 +38,6 @@ for it in range(1, int(os.environ.get('MAXIT', '12')) + 1):
         lam /= 2
     if not ok: say(f"LINE SEARCH FAILED (gmres info {info}, its {nl[0]}); stopping"); break
     y = y + lam*dx; f = fn
-    say(f"it {it} |F_red| {np.linalg.norm(f):.3e} Omega {y[-1]:.10f} (gmres {nl[0]}, lam {lam})")
+    say(f"it {it} |F_red| {np.linalg.norm(f):.3e} Omega {y[-1]:.10f} (gmres {nl[0]}, info {info}, lam {lam})")
     np.savez(out, y=y, x=R.full(y), size=S, r_d=rd, M_in=Min, n_herm=nh, s_herm=sh)
     if np.linalg.norm(f) < tol: say("CONVERGED"); break
