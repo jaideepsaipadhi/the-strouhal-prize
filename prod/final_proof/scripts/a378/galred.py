@@ -56,10 +56,15 @@ class Reduced:
                 log(f"[galred] basis set {key if key == 'band' else key[:3]} built ({len(cache)} sets, dof {j}/{C.n})")
             self.Q.append(cache[key][0]); self.W.append(cache[key][1])
         self.dims = [q.shape[1] for q in self.Q]; self.N = sum(self.dims) + 1
+        off = np.concatenate([[0], np.cumsum(self.dims)])           # v101: batch dofs sharing one Q (one GEMM per set)
+        self.groups = []
+        for key, (Qk, _) in cache.items():
+            J = np.array([j for j in range(C.n) if self.Q[j] is Qk]); d = Qk.shape[1]
+            self.groups.append((Qk, J, off[J][None, :] + np.arange(d)[:, None]))
         log(f"[galred] K={K} M={M} n_radial={C.n} outer elems {outer} (trunc err {max(self.trunc.values()):.1e}); reduced N={self.N} vs full {gc.x_len(size)}")
     def full(self, y):
-        X = np.zeros((self.nS, self.n)); p = 0
-        for j, q in enumerate(self.Q): X[:, j] = q @ y[p:p+q.shape[1]]; p += q.shape[1]
+        X = np.zeros((self.nS, self.n))
+        for Qk, J, I in self.groups: X[:, J] = Qk @ y[I]
         if getattr(self.C, 'zone', None) is not None:          # zone size: hand gal its zone-packed vector
             return gc.pack_x(gf.unpack(X, self.K, self.M, -1), y[-1], self.S)
         return np.concatenate([X.ravel(), [y[-1]]])
@@ -68,7 +73,11 @@ class Reduced:
             X = gf.pack(self.C.zone.unpack(np.asarray(xf[:-1], float)), -1)
         else:
             X = np.asarray(xf[:-1]).reshape(self.nS, self.n)
-        return np.concatenate([q.T @ X[:, j] for j, q in enumerate(self.Q)] + [[xf[-1]]])
+        return self._proj(X, xf[-1])
+    def _proj(self, X, last):
+        out = np.zeros(self.N)
+        for Qk, J, I in self.groups: out[I] = Qk.T @ X[:, J]
+        out[-1] = last; return out
     def F(self, y): return self.red(gc.residual(self.full(y), self.S))
     def Jv(self, y, v): return self.red(gj.jac_action(self.full(y), self.full(v), self.S))
 
@@ -109,4 +118,4 @@ class Reduced:
             if k > 0: out[K - k] = np.conj(u.reshape(nm, n))[::-1]
         out = gf.P_S(gf.make_real(out), -1)
         X = gf.pack(out, -1)
-        return np.concatenate([q.T @ X[:, j] for j, q in enumerate(self.Q)] + [[w]])
+        return self._proj(X, w)

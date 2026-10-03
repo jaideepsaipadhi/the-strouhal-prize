@@ -16,8 +16,8 @@ R = Reduced(S, r_d=rd, M_in=Min, n=nh, s=sh, log=say)
 tr = max(R.trunc.values()); say(f"frozen-column truncation {tr:.2e}")
 if tr > 1e-9: sys.exit(f"ABORT: truncation {tr:.1e} > 1e-9 at band M={R.M}; raise M")
 x0 = gn.load_checkpoint(seed)[0]
-nz = S.split(',Z')[0]                                    # same size without zone for the prolongation
-xf = gn.prolong_gal(x0, ssz, nz); c_, O_ = gc.unpack_x(xf, nz); xf = gc.pack_x(c_, O_, S)
+xf = gn.prolong_gal(x0, ssz, S)                          # v101: straight into the zone layout (zone_cut); avoids building
+                                                         # a second, non-zone Core at K=18, M=1280 (pure waste of memory/time)
 y = R.red(xf); say(f"seed projection loss {np.linalg.norm(R.full(y) - xf)/np.linalg.norm(xf):.2e}, reduced N {R.N}")
 gc.set_phase_ref(S, gc.unpack_x(R.full(y), S)[0])
 f = R.F(y); say(f"it 0 |F_red| {np.linalg.norm(f):.3e} Omega {y[-1]:.10f}")
@@ -27,11 +27,12 @@ for it in range(1, int(os.environ.get('MAXIT', '12')) + 1):
     A = spl.LinearOperator((R.N, R.N), matvec=lambda v: R.Jv(y, v)); Mr = spl.LinearOperator((R.N, R.N), matvec=R.pc_apply)
     nl = [0]; dx, info = spl.gmres(A, -f, M=Mr, rtol=float(os.environ.get('GMRES_RTOL', '1e-6')), restart=200, maxiter=4,
                                    callback=lambda r: nl.__setitem__(0, nl[0]+1), callback_type='pr_norm')
-    lam, nf = 1.0, np.linalg.norm(f)
+    lam, nf, ok = 1.0, np.linalg.norm(f), False      # v101: y and f now always correspond (old loop could desync)
     while lam > 1e-3:
         fn = R.F(y + lam*dx)
-        if np.linalg.norm(fn) < nf: break
+        if np.linalg.norm(fn) < nf: ok = True; break
         lam /= 2
+    if not ok: say(f"LINE SEARCH FAILED (gmres info {info}, its {nl[0]}); stopping"); break
     y = y + lam*dx; f = fn
     say(f"it {it} |F_red| {np.linalg.norm(f):.3e} Omega {y[-1]:.10f} (gmres {nl[0]}, lam {lam})")
     np.savez(out, y=y, x=R.full(y), size=S, r_d=rd, M_in=Min, n_herm=nh, s_herm=sh)
