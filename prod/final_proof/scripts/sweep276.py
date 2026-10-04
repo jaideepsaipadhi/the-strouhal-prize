@@ -6,7 +6,7 @@ e-row per unit B (tail data L2 = 1):
   LamW1 = sum_{j!=0} sup_{r>=45} W|U_j| (lamw276.py, pol_k16 grid, IND; street beyond 100 assumed <= : S1W).
 K* (x*y gate) is the c-row x core product: the flux slot is e-row only, so K* is sweep260's.
 usage: OMP_NUM_THREADS=1 python3 sweep276.py [LamW1=1.93] [theta_O=1]"""
-import sys, os, numpy as np, warnings
+import sys, numpy as np, warnings
 warnings.filterwarnings('ignore')
 sys.argv = [sys.argv[0]] + sys.argv[1:]
 LW = float(sys.argv[1]) if len(sys.argv) > 1 else 1.93
@@ -14,7 +14,7 @@ THO = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
 sys.argv = ['sweep260', '0.4355']
 import sweep260 as S
 import flux276 as F
-v = S.V[os.environ.get('V260', '**C2 all + c_ee, DTN c1 (v67 adopted, 309)**')]   # v68 (316): DTN row default; 0F row: V260='C2 all + c_ee, 0F c1 (260 adopted; superseded v67)'
+v = S.V['**C2 all + c_ee (z_K on r>=rho_b, c-row)**']
 L0o, L0po = S.LOUT
 def row(K):
     T, Y, X = S.steps(K, S.EXTA)

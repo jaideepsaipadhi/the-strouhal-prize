@@ -75,6 +75,8 @@ def _standin_boundary_rows(core, c, R):
 
 
 # ---------------------------------------------------------------- core
+LIVE = os.environ.get('GAL_LIVE', '1') == '1'          # v115: local-support fast path for fields/_accum
+
 class Core:
     """Galerkin core.  v90 enrichment (ENRICH_SPEC sec.2/3, P4): when basis.n_enr > 0 the radial functions are
     k-dependent (slot j >= n_poly is W_{k,e,n}); every radial evaluation goes through basis.eval_all(r, d)
@@ -175,7 +177,29 @@ class Core:
             bb[:, self.enr_slice] = 0
         self.pa, self.pb = a, bb                            # (2M+1, n)
 
-    def _test_from(self, P, r):
+    def _live(self, r):                                  # v115: radial basis is local -> only columns alive on this chunk
+        key = (float(r[0]), float(r[-1]), len(r))
+        L = self.__dict__.setdefault('_live_cache', {})
+        if key not in L:
+            E = [np.asarray(self.basis.eval(r, d)) for d in range(4)]
+            alive = np.zeros(E[0].shape[1], bool)
+            for e in E: alive |= np.any(e != 0, axis=0)
+            alive |= np.any(self.pa != 0, axis=0) | np.any(self.pb != 0, axis=0)
+            J = np.nonzero(alive)[0]
+            L[key] = (J, [e[:, J] for e in E])
+        return L[key]
+
+    def _tests_live(self, r):                             # v118: conj test fields on live columns, cached per chunk (~2 GB total)
+        key = (float(r[0]), float(r[-1]), len(r))
+        T = self.__dict__.setdefault('_tl_cache', {})
+        if key not in T:
+            J, Es = self._live(r); Ar, At = self._test_from(Es, r, cols=J)
+            v = (J, np.ascontiguousarray(Ar.conj()), np.ascontiguousarray(At.conj()))
+            if os.environ.get('TEST_CACHE', '1') != '1': return v
+            T[key] = v
+        return T[key]
+
+    def _test_from(self, P, r, cols=None):
         """(A y)_r, (A y)_th from radial derivative arrays P = (P0..P3), each (nr, n)."""
         m = self.mv[:, None, None]
         P0, P1, P2, P3 = (p[None] for p in P)
@@ -186,7 +210,8 @@ class Core:
         with np.errstate(under="ignore"):
             q1 = (r[None, :, None] / self.R) ** mu
             q2 = r[None, :, None] ** (-mu)
-        pa, pb = self.pa[:, None, :], self.pb[:, None, :]
+        pa, pb = (self.pa, self.pb) if cols is None else (self.pa[:, cols], self.pb[:, cols])
+        pa, pb = pa[:, None, :], pb[:, None, :]
         pi = pa * q1 + pb * q2
         dpi = mu * (pa * q1 - pb * q2) * ri
         Ar = 1j * m * z * ri + dpi
@@ -206,7 +231,11 @@ class Core:
         """Spectral coefficient fields at radii r: u_r, u_th, zeta, zeta' (perturbation only).
         Enriched: psi_d[k,m,q] = sum_j c[k,m,j] phi^{(d)}_{k,j}(r_q) (per-k evaluation; E = [eval_all...] reusable)."""
         b = self.basis
-        if not self.enriched:
+        if not self.enriched and LIVE:
+            J, Es = self._live(r)
+            cJ = c[:, :, J]
+            ps = [np.tensordot(cJ, Es[d], axes=([2], [1])) for d in range(4)]
+        elif not self.enriched:
             ps = [np.tensordot(c, b.eval(r, d), axes=([2], [1])) for d in range(4)]
         else:
             E = E if E is not None else [self.eval_all(r, d) for d in range(4)]
@@ -280,6 +309,11 @@ class Core:
     def _accum(self, R, Fr, Ft, r, w, E=None):
         """R += <F, A y> on one quadrature chunk (per-k test functions when enriched)."""
         W = (TWO_PI * w * r)[None, None, :]
+        if not self.enriched and LIVE:
+            J, Arc, Atc = self._tests_live(r)
+            R[:, :, J] += (np.einsum("kmq,mqj->kmj", Fr * W, Arc, optimize=True)
+                           + np.einsum("kmq,mqj->kmj", Ft * W, Atc, optimize=True))
+            return R
         if not self.enriched:
             Ar, At = self.test_fields(r)
             R += np.einsum("kmq,mqj->kmj", Fr * W, Ar.conj(), optimize=True)

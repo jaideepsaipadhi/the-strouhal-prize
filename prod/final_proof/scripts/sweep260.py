@@ -6,7 +6,6 @@
     (1 + e_out) = 4.6097 on z_K 1_{r>=rho_b} (loc slot, [rho_b, 50] + ramp piece) -- the flux-class part on r >= 50 is OPEN (not included).
 Lemma P (alpha 10.28, beta^ 5.72, core 26.05/13.56/14.50) is a proof-internal test construction, not a frozen-ring cut: unchanged.
 Lam0/Lam0p: [20, 34.7] 0.8837/0.9070; r >= rho_b regional max 0.6507/0.5520 ([28.9,100]; [100,200] 0.174/0.115; street beyond 200 ASSUMED <= these, S1).
-v67 (2026-10-01): production BC is DTN (309): adopted c1 = 1.412598 (C2, edge N), E_RING = 0.194099.
 Float, IND.  usage: OMP_NUM_THREADS=1 python3 sweep260.py [Omega=0.4355]"""
 import sys, numpy as np
 Om = float(sys.argv[1]) if len(sys.argv) > 1 else 0.4355
@@ -47,12 +46,11 @@ V = {
  '249 reproduced (C1 ring, c1 1.3424, c_z 12.8852)':      (3, 4.1300, 3, 1.1936, 1.3424, 12.8852, 0.0),
  'C2 ext ring + c1 C2, core C1':                          (5, 4.79775, 3, 1.1936, 1.346475, 12.8852, 0.0),
  'C2 ext+core, c1, c_z (no c_ee)':                        (5, 4.79775, 5, 1.36497, 1.346475, 12.8852, 0.0),
- 'C2 all + c_ee, 0F c1 (260 adopted; superseded v67)':   (5, 4.79775, 5, 1.36497, 1.346475, 12.8852, 12.0415),
- '**C2 all + c_ee, DTN c1 (v67 adopted, 309)**':          (5, 4.79775, 5, 1.36497, 1.412598, 12.8852, 12.0415),
+ '**C2 all + c_ee (z_K on r>=rho_b, c-row)**':            (5, 4.79775, 5, 1.36497, 1.346475, 12.8852, 12.0415),
  'C1 all + c_ee (comparison)':                            (3, 4.1300, 3, 1.1936, 1.3424, 12.8348, 12.0415),
 }
 LIN, LOUT = (0.8837, 0.9070), (0.6507, 0.5520)
-E_RING, E_Z, E_OUT1 = 0.194099, 3.7645, 1 + 3.60974   # v67: E_RING = DTN e-row (309 §1.2); 0F value was 0.202013
+E_RING, E_Z, E_OUT1 = 0.202013, 3.7645, 1 + 3.60974
 def ext(K, v):
     ce, CXe, cc, CXc, c1, cz, cee = v
     ring, gu, uS = block(K, 'ext', EXTA, CXe, 16.497, ce)

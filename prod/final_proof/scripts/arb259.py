@@ -43,7 +43,7 @@ def scales(qs, cU):
 def lam_joint(GD, qs, cU):
     IP, q0, iq = GD; m = len(qs); sc = scales(qs, cU)
     a = [s0*q0[i] + L*iq[i] for i in range(m)]
-    Am = [[sc[i]*sc[j]*(s0*q0[i]*q0[j] + L*IP[i, j] - a[i]*a[j]*A.IlR)/(L*L) for j in range(i + 1)] for i in range(m)]
+    Am = [[sc[i]*sc[j]*(s0*q0[i]*q0[j] + L*IP[i, j] - a[i]*a[j]/lR)/(L*L) for j in range(i + 1)] for i in range(m)]
     Af = np.zeros((m, m))
     for i in range(m):
         for j in range(i + 1): Af[i, j] = Af[j, i] = float(Am[i][j].mid())

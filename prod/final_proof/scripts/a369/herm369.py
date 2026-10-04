@@ -55,6 +55,4 @@ for r in RS:
         res = LAST['res']; ia = np.argmax(np.abs(res)); rm = np.fft.fft(res)/len(res); mm_ = np.fft.fftfreq(len(res), 1/len(res))
         top = np.argsort(-np.abs(rm))[:4]
         diag = f" | worst residual at theta={th[ia]:+.3f} (eta={eta1[ia]:+.1f}); residual's top m: " + ",".join(f"{int(mm_[t])}" for t in top)
-        up = np.abs(th) > np.pi/2; iu = np.argmax(np.abs(f)*up)
-        diag += f" | peak|w| downstream {np.abs(f[~up]).max():.3e}, upstream {np.abs(f[iu]):.3e} at theta={th[iu]:+.3f} (y={r*np.sin(th[iu]):+.2f})"
         print(f" k={k}: c_fit={cfit:.4f} (nu={nu:.4f})  tail|m>=M-4|/peak={tail:.1e}  F8+Hermite: " + " ".join(out) + diag)

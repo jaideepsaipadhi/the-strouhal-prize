@@ -29,8 +29,9 @@ Om = env('OMEGA', 0.4392314457); g1 = env('G1', 3.962e-3)
 amp = {1: env('A1', 0.2228), 2: env('A2', 1.445e-3), 3: env('A3', 3.05e-5), 4: env('A4', 3.8e-7)}
 TJ = os.environ.get('TRACE_JSON', '')
 if TJ:
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'a346')); from traceprop346 import load_trace
-    _tp = load_trace(TJ, R0, verbose=False); amp = {k: a for k, a in _tp['amp'].items() if k <= KC}; g1 = _tp['g1']; Om = _tp['Om']   # 346
+    tj = json.load(open(TJ)); assert abs(float(tj['R'])-R0) < 1e-9, 'trace json must be at R = R0'
+    amp = {int(e['k']): float(e['A']) for e in tj['per_k'] if int(e['k']) <= KC}
+    g1 = float([e for e in tj['per_k'] if int(e['k']) == 1][0]['gamma']); Om = float(tj['Omega'])
 assert g1 > 0, 'gamma_1 <= 0: no Oseen-wave decay (Lemma E fails); expansion meaningless'
 CJ1, CJ2 = 0.43, 0.15; s_w, eps, M1 = 0.10, 0.155, 1.625e-2; Mn = M1/eps
 # ---------------- street312 model functions (verbatim) ----------------

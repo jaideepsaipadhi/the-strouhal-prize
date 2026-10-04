@@ -1,0 +1,263 @@
+[prod_red       4s] seed prolonged OK
+[prod_red      35s] [galred] frozen-column truncation 6.06e-13 OK
+[prod_red     121s] [galred] basis set band built (1 sets, dof 0/769)
+[prod_red     153s] [galred] basis set (27, 28) built (2 sets, dof 82/769)
+[prod_red     184s] [galred] basis set (28, 29) built (3 sets, dof 85/769)
+[prod_red     215s] [galred] basis set (29, 30) built (4 sets, dof 88/769)
+[prod_red     247s] [galred] basis set (30, 31) built (5 sets, dof 91/769)
+[prod_red     278s] [galred] basis set (31, 32) built (6 sets, dof 94/769)
+[prod_red     310s] [galred] basis set (32, 33) built (7 sets, dof 97/769)
+[prod_red     342s] [galred] basis set (33, 34) built (8 sets, dof 100/769)
+[prod_red     373s] [galred] basis set (34, 35) built (9 sets, dof 103/769)
+[prod_red     405s] [galred] basis set (35, 36) built (10 sets, dof 106/769)
+[prod_red     436s] [galred] basis set (36, 37) built (11 sets, dof 109/769)
+[prod_red     468s] [galred] basis set (37, 38) built (12 sets, dof 112/769)
+[prod_red     500s] [galred] basis set (38, 39) built (13 sets, dof 115/769)
+[prod_red     532s] [galred] basis set (39, 40) built (14 sets, dof 118/769)
+[prod_red     564s] [galred] basis set (40, 41) built (15 sets, dof 121/769)
+[prod_red     596s] [galred] basis set (41, 42) built (16 sets, dof 124/769)
+[prod_red     627s] [galred] basis set (42, 43) built (17 sets, dof 127/769)
+[prod_red     659s] [galred] basis set (43, 44) built (18 sets, dof 130/769)
+[prod_red     691s] [galred] basis set (44, 45) built (19 sets, dof 133/769)
+[prod_red     723s] [galred] basis set (45, 46) built (20 sets, dof 136/769)
+[prod_red     755s] [galred] basis set (46, 47) built (21 sets, dof 139/769)
+[prod_red     789s] [galred] basis set (47, 48) built (22 sets, dof 142/769)
+[prod_red     820s] [galred] basis set (48, 49) built (23 sets, dof 145/769)
+[prod_red     852s] [galred] basis set (49, 50) built (24 sets, dof 148/769)
+[prod_red     883s] [galred] basis set (50, 51) built (25 sets, dof 151/769)
+[prod_red     915s] [galred] basis set (51, 52) built (26 sets, dof 154/769)
+[prod_red     946s] [galred] basis set (52, 53) built (27 sets, dof 157/769)
+[prod_red     978s] [galred] basis set (53, 54) built (28 sets, dof 160/769)
+[prod_red    1010s] [galred] basis set (54, 55) built (29 sets, dof 163/769)
+[prod_red    1049s] [galred] basis set (55, 56) built (30 sets, dof 166/769)
+[prod_red    1081s] [galred] basis set (56, 57) built (31 sets, dof 169/769)
+[prod_red    1113s] [galred] basis set (57, 58) built (32 sets, dof 172/769)
+[prod_red    1144s] [galred] basis set (58, 59) built (33 sets, dof 175/769)
+[prod_red    1176s] [galred] basis set (59, 60) built (34 sets, dof 178/769)
+[prod_red    1207s] [galred] basis set (60, 61) built (35 sets, dof 181/769)
+[prod_red    1240s] [galred] basis set (61, 62) built (36 sets, dof 184/769)
+[prod_red    1272s] [galred] basis set (62, 63) built (37 sets, dof 187/769)
+[prod_red    1288s] [galred] basis set (63,) built (38 sets, dof 190/769)
+[prod_red    1303s] [galred] basis set (27,) built (39 sets, dof 436/769)
+[prod_red    1319s] [galred] basis set (28,) built (40 sets, dof 445/769)
+[prod_red    1335s] [galred] basis set (29,) built (41 sets, dof 454/769)
+[prod_red    1351s] [galred] basis set (30,) built (42 sets, dof 463/769)
+[prod_red    1366s] [galred] basis set (31,) built (43 sets, dof 472/769)
+[prod_red    1382s] [galred] basis set (32,) built (44 sets, dof 481/769)
+[prod_red    1398s] [galred] basis set (33,) built (45 sets, dof 490/769)
+[prod_red    1413s] [galred] basis set (34,) built (46 sets, dof 499/769)
+[prod_red    1429s] [galred] basis set (35,) built (47 sets, dof 508/769)
+[prod_red    1446s] [galred] basis set (36,) built (48 sets, dof 517/769)
+[prod_red    1462s] [galred] basis set (37,) built (49 sets, dof 526/769)
+[prod_red    1477s] [galred] basis set (38,) built (50 sets, dof 535/769)
+[prod_red    1493s] [galred] basis set (39,) built (51 sets, dof 544/769)
+[prod_red    1509s] [galred] basis set (40,) built (52 sets, dof 553/769)
+[prod_red    1524s] [galred] basis set (41,) built (53 sets, dof 562/769)
+[prod_red    1540s] [galred] basis set (42,) built (54 sets, dof 571/769)
+[prod_red    1555s] [galred] basis set (43,) built (55 sets, dof 580/769)
+[prod_red    1571s] [galred] basis set (44,) built (56 sets, dof 589/769)
+[prod_red    1586s] [galred] basis set (45,) built (57 sets, dof 598/769)
+[prod_red    1602s] [galred] basis set (46,) built (58 sets, dof 607/769)
+[prod_red    1618s] [galred] basis set (47,) built (59 sets, dof 616/769)
+[prod_red    1634s] [galred] basis set (48,) built (60 sets, dof 625/769)
+[prod_red    1649s] [galred] basis set (49,) built (61 sets, dof 634/769)
+[prod_red    1665s] [galred] basis set (50,) built (62 sets, dof 643/769)
+[prod_red    1681s] [galred] basis set (51,) built (63 sets, dof 652/769)
+[prod_red    1696s] [galred] basis set (52,) built (64 sets, dof 661/769)
+[prod_red    1712s] [galred] basis set (53,) built (65 sets, dof 670/769)
+[prod_red    1727s] [galred] basis set (54,) built (66 sets, dof 679/769)
+[prod_red    1743s] [galred] basis set (55,) built (67 sets, dof 688/769)
+[prod_red    1759s] [galred] basis set (56,) built (68 sets, dof 697/769)
+[prod_red    1775s] [galred] basis set (57,) built (69 sets, dof 706/769)
+[prod_red    1790s] [galred] basis set (58,) built (70 sets, dof 715/769)
+[prod_red    1806s] [galred] basis set (59,) built (71 sets, dof 724/769)
+[prod_red    1822s] [galred] basis set (60,) built (72 sets, dof 733/769)
+[prod_red    1838s] [galred] basis set (61,) built (73 sets, dof 742/769)
+[prod_red    1854s] [galred] basis set (62,) built (74 sets, dof 751/769)
+[prod_red    1854s] [galred] K=18 M=1600 n_radial=769 outer elems [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63] (trunc err 6.1e-13); reduced N=3824288 vs full 29377043
+[prod_red    1854s] frozen-column truncation 6.06e-13
+[prod_red    1929s] seed projection loss 2.04e-03, reduced N 3824288
+[gal_bc] row-B DtN = exact (auto; M=1600, threshold 350)
+[prod_red    2042s] it 0 |F_red| 2.388e+02 Omega 0.4392314457
+[prod_red    2057s] [galred] PC k=0: start, RSS 29.7 GB
+[prod_red    2057s] [galred] PC k=0: loading cached blocks /workspace/pc_cache/k00.npz
+[prod_red    2062s] [galred] PC k=0: split dims inner 166725 (nnz 55/row), outer 40002, RSS 34.0 GB
+[prod_red    2062s] [galred] PC k=0: outer block nnz 2001/row (sparse LU)
+[prod_red    2156s] [galred] PC k=0: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    2158s] [galred] PC k=0: dim 206727, LU 5.36 GB (998/row), total 5.4 GB, projected 102 GB, RSS 41.3 GB (101s)
+[prod_red    2158s] [galred] PC k=0: RSS after heap trim 41.3 GB
+[prod_red    2158s] [galred] PC k=1: start, RSS 41.3 GB
+[prod_red    2158s] [galred] PC k=1: loading cached blocks /workspace/pc_cache/k01.npz
+[prod_red    2160s] [galred] PC k=1: split dims inner 166725 (nnz 55/row), outer 40002, RSS 43.1 GB
+[prod_red    2160s] [galred] PC k=1: outer block nnz 2001/row (sparse LU)
+[prod_red    2252s] [galred] PC k=1: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    2254s] [galred] PC k=1: dim 206727, LU 5.36 GB (999/row), total 10.7 GB, projected 102 GB, RSS 50.3 GB (96s)
+[prod_red    2254s] [galred] PC k=1: RSS after heap trim 50.3 GB
+[prod_red    2254s] [galred] PC k=2: start, RSS 50.3 GB
+[prod_red    2254s] [galred] PC k=2: loading cached blocks /workspace/pc_cache/k02.npz
+[prod_red    2256s] [galred] PC k=2: split dims inner 166725 (nnz 55/row), outer 40002, RSS 52.1 GB
+[prod_red    2256s] [galred] PC k=2: outer block nnz 2001/row (sparse LU)
+[prod_red    2352s] [galred] PC k=2: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    2353s] [galred] PC k=2: dim 206727, LU 5.37 GB (1002/row), total 16.1 GB, projected 102 GB, RSS 59.4 GB (99s)
+[prod_red    2353s] [galred] PC k=2: RSS after heap trim 59.3 GB
+[prod_red    2353s] [galred] PC k=3: start, RSS 59.3 GB
+[prod_red    2353s] [galred] PC k=3: loading cached blocks /workspace/pc_cache/k03.npz
+[prod_red    2355s] [galred] PC k=3: split dims inner 166725 (nnz 55/row), outer 40002, RSS 61.1 GB
+[prod_red    2355s] [galred] PC k=3: outer block nnz 2001/row (sparse LU)
+[prod_red    2452s] [galred] PC k=3: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    2453s] [galred] PC k=3: dim 206727, LU 5.38 GB (1006/row), total 21.5 GB, projected 102 GB, RSS 68.4 GB (100s)
+[prod_red    2453s] [galred] PC k=3: RSS after heap trim 68.4 GB
+[prod_red    2453s] [galred] PC k=4: start, RSS 68.4 GB
+[prod_red    2453s] [galred] PC k=4: loading cached blocks /workspace/pc_cache/k04.npz
+[prod_red    2455s] [galred] PC k=4: split dims inner 166725 (nnz 55/row), outer 40002, RSS 70.2 GB
+[prod_red    2455s] [galred] PC k=4: outer block nnz 2001/row (sparse LU)
+[prod_red    2546s] [galred] PC k=4: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    2547s] [galred] PC k=4: dim 206727, LU 5.38 GB (1009/row), total 26.8 GB, projected 102 GB, RSS 77.5 GB (94s)
+[prod_red    2547s] [galred] PC k=4: RSS after heap trim 77.5 GB
+[prod_red    2547s] [galred] PC k=5: start, RSS 77.5 GB
+[prod_red    2547s] [galred] PC k=5: loading cached blocks /workspace/pc_cache/k05.npz
+[prod_red    2549s] [galred] PC k=5: split dims inner 166725 (nnz 55/row), outer 40002, RSS 79.2 GB
+[prod_red    2549s] [galred] PC k=5: outer block nnz 2001/row (sparse LU)
+[prod_red    2645s] [galred] PC k=5: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    2646s] [galred] PC k=5: dim 206727, LU 5.39 GB (1011/row), total 32.2 GB, projected 102 GB, RSS 86.6 GB (99s)
+[prod_red    2646s] [galred] PC k=5: RSS after heap trim 86.6 GB
+[prod_red    2646s] [galred] PC k=6: start, RSS 86.6 GB
+[prod_red    2646s] [galred] PC k=6: loading cached blocks /workspace/pc_cache/k06.npz
+[prod_red    2648s] [galred] PC k=6: split dims inner 166725 (nnz 55/row), outer 40002, RSS 88.3 GB
+[prod_red    2648s] [galred] PC k=6: outer block nnz 2001/row (sparse LU)
+[prod_red    2745s] [galred] PC k=6: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    2747s] [galred] PC k=6: dim 206727, LU 5.39 GB (1011/row), total 37.6 GB, projected 102 GB, RSS 95.7 GB (101s)
+[prod_red    2747s] [galred] PC k=6: RSS after heap trim 95.7 GB
+[prod_red    2747s] [galred] PC k=7: start, RSS 95.7 GB
+[prod_red    2747s] [galred] PC k=7: loading cached blocks /workspace/pc_cache/k07.npz
+[prod_red    2749s] [galred] PC k=7: split dims inner 166725 (nnz 55/row), outer 40002, RSS 97.4 GB
+[prod_red    2749s] [galred] PC k=7: outer block nnz 2001/row (sparse LU)
+[prod_red    2851s] [galred] PC k=7: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    2853s] [galred] PC k=7: dim 206727, LU 5.39 GB (1010/row), total 43.0 GB, projected 102 GB, RSS 104.8 GB (107s)
+[prod_red    2853s] [galred] PC k=7: RSS after heap trim 104.8 GB
+[prod_red    2853s] [galred] PC k=8: start, RSS 104.8 GB
+[prod_red    2853s] [galred] PC k=8: loading cached blocks /workspace/pc_cache/k08.npz
+[prod_red    2855s] [galred] PC k=8: split dims inner 166725 (nnz 55/row), outer 40002, RSS 106.5 GB
+[prod_red    2855s] [galred] PC k=8: outer block nnz 2001/row (sparse LU)
+[prod_red    2948s] [galred] PC k=8: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    2950s] [galred] PC k=8: dim 206727, LU 5.38 GB (1009/row), total 48.4 GB, projected 102 GB, RSS 113.8 GB (96s)
+[prod_red    2950s] [galred] PC k=8: RSS after heap trim 113.8 GB
+[prod_red    2950s] [galred] PC k=9: start, RSS 113.8 GB
+[prod_red    2950s] [galred] PC k=9: loading cached blocks /workspace/pc_cache/k09.npz
+[prod_red    2952s] [galred] PC k=9: split dims inner 166725 (nnz 55/row), outer 40002, RSS 115.6 GB
+[prod_red    2952s] [galred] PC k=9: outer block nnz 2001/row (sparse LU)
+[prod_red    3057s] [galred] PC k=9: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    3059s] [galred] PC k=9: dim 206727, LU 5.38 GB (1007/row), total 53.8 GB, projected 102 GB, RSS 122.9 GB (109s)
+[prod_red    3059s] [galred] PC k=9: RSS after heap trim 122.9 GB
+[prod_red    3059s] [galred] PC k=10: start, RSS 122.9 GB
+[prod_red    3059s] [galred] PC k=10: loading cached blocks /workspace/pc_cache/k10.npz
+[prod_red    3061s] [galred] PC k=10: split dims inner 166725 (nnz 55/row), outer 40002, RSS 124.7 GB
+[prod_red    3061s] [galred] PC k=10: outer block nnz 2001/row (sparse LU)
+[prod_red    3164s] [galred] PC k=10: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    3166s] [galred] PC k=10: dim 206727, LU 5.38 GB (1006/row), total 59.1 GB, projected 102 GB, RSS 132.0 GB (107s)
+[prod_red    3166s] [galred] PC k=10: RSS after heap trim 132.0 GB
+[prod_red    3166s] [galred] PC k=11: start, RSS 132.0 GB
+[prod_red    3166s] [galred] PC k=11: loading cached blocks /workspace/pc_cache/k11.npz
+[prod_red    3168s] [galred] PC k=11: split dims inner 166725 (nnz 55/row), outer 40002, RSS 133.7 GB
+[prod_red    3168s] [galred] PC k=11: outer block nnz 2001/row (sparse LU)
+[prod_red    3276s] [galred] PC k=11: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    3278s] [galred] PC k=11: dim 206727, LU 5.37 GB (1004/row), total 64.5 GB, projected 102 GB, RSS 141.0 GB (112s)
+[prod_red    3278s] [galred] PC k=11: RSS after heap trim 141.0 GB
+[prod_red    3278s] [galred] PC k=12: start, RSS 141.0 GB
+[prod_red    3278s] [galred] PC k=12: loading cached blocks /workspace/pc_cache/k12.npz
+[prod_red    3280s] [galred] PC k=12: split dims inner 166725 (nnz 55/row), outer 40002, RSS 142.8 GB
+[prod_red    3280s] [galred] PC k=12: outer block nnz 2001/row (sparse LU)
+[prod_red    3379s] [galred] PC k=12: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    3381s] [galred] PC k=12: dim 206727, LU 5.37 GB (1003/row), total 69.9 GB, projected 102 GB, RSS 150.0 GB (103s)
+[prod_red    3381s] [galred] PC k=12: RSS after heap trim 150.0 GB
+[prod_red    3381s] [galred] PC k=13: start, RSS 150.0 GB
+[prod_red    3381s] [galred] PC k=13: loading cached blocks /workspace/pc_cache/k13.npz
+[prod_red    3383s] [galred] PC k=13: split dims inner 166725 (nnz 55/row), outer 40002, RSS 151.8 GB
+[prod_red    3383s] [galred] PC k=13: outer block nnz 2001/row (sparse LU)
+[prod_red    3489s] [galred] PC k=13: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    3491s] [galred] PC k=13: dim 206727, LU 5.37 GB (1003/row), total 75.3 GB, projected 102 GB, RSS 159.1 GB (110s)
+[prod_red    3491s] [galred] PC k=13: RSS after heap trim 159.1 GB
+[prod_red    3491s] [galred] PC k=14: start, RSS 159.1 GB
+[prod_red    3491s] [galred] PC k=14: loading cached blocks /workspace/pc_cache/k14.npz
+[prod_red    3493s] [galred] PC k=14: split dims inner 166725 (nnz 55/row), outer 40002, RSS 160.8 GB
+[prod_red    3493s] [galred] PC k=14: outer block nnz 2001/row (sparse LU)
+Timeout (1:00:00)!
+Thread 0x00007b6328837080 (most recent call first):
+  File "/workspace/cyl/prod/final_proof/scripts/a378/galred.py", line 58 in solve
+  File "/workspace/cyl/prod/final_proof/scripts/a378/galred.py", line 73 in __init__
+  File "/workspace/cyl/prod/final_proof/scripts/a378/galred.py", line 292 in build_pc
+  File "prod_red.py", line 37 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 98 in _run_module_code
+  File "<frozen runpy>", line 286 in run_path
+  File "<string>", line 5 in <module>
+[prod_red    3614s] [galred] PC k=14: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    3616s] [galred] PC k=14: dim 206727, LU 5.36 GB (1000/row), total 80.6 GB, projected 102 GB, RSS 168.1 GB (125s)
+[prod_red    3616s] [galred] PC k=14: RSS after heap trim 168.1 GB
+[prod_red    3616s] [galred] PC k=15: start, RSS 168.1 GB
+[prod_red    3616s] [galred] PC k=15: loading cached blocks /workspace/pc_cache/k15.npz
+[prod_red    3618s] [galred] PC k=15: split dims inner 166725 (nnz 55/row), outer 40002, RSS 169.9 GB
+[prod_red    3618s] [galred] PC k=15: outer block nnz 2001/row (sparse LU)
+[prod_red    3746s] [galred] PC k=15: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    3752s] [galred] PC k=15: dim 206727, LU 5.36 GB (999/row), total 86.0 GB, projected 102 GB, RSS 177.1 GB (136s)
+[prod_red    3752s] [galred] PC k=15: RSS after heap trim 177.1 GB
+[prod_red    3752s] [galred] PC k=16: start, RSS 177.1 GB
+[prod_red    3752s] [galred] PC k=16: loading cached blocks /workspace/pc_cache/k16.npz
+[prod_red    3760s] [galred] PC k=16: split dims inner 166725 (nnz 55/row), outer 40002, RSS 178.9 GB
+[prod_red    3760s] [galred] PC k=16: outer block nnz 2001/row (sparse LU)
+[prod_red    3878s] [galred] PC k=16: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    3880s] [galred] PC k=16: dim 206727, LU 5.36 GB (998/row), total 91.3 GB, projected 102 GB, RSS 186.1 GB (128s)
+[prod_red    3880s] [galred] PC k=16: RSS after heap trim 186.1 GB
+[prod_red    3880s] [galred] PC k=17: start, RSS 186.1 GB
+[prod_red    3880s] [galred] PC k=17: loading cached blocks /workspace/pc_cache/k17.npz
+[prod_red    3882s] [galred] PC k=17: split dims inner 166725 (nnz 55/row), outer 40002, RSS 187.9 GB
+[prod_red    3882s] [galred] PC k=17: outer block nnz 2001/row (sparse LU)
+[prod_red    3990s] [galred] PC k=17: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    3992s] [galred] PC k=17: dim 206727, LU 5.36 GB (998/row), total 96.7 GB, projected 102 GB, RSS 195.1 GB (111s)
+[prod_red    3992s] [galred] PC k=17: RSS after heap trim 195.1 GB
+[prod_red    3992s] [galred] PC k=18: start, RSS 195.1 GB
+[prod_red    3992s] [galred] PC k=18: loading cached blocks /workspace/pc_cache/k18.npz
+[prod_red    3993s] [galred] PC k=18: split dims inner 166725 (nnz 55/row), outer 40002, RSS 196.9 GB
+[prod_red    3993s] [galred] PC k=18: outer block nnz 2001/row (sparse LU)
+[prod_red    4130s] [galred] PC k=18: outer banded LU kl 1379 ku 1379, border 376, 2.67 GB
+[prod_red    4132s] [galred] PC k=18: dim 206727, LU 5.35 GB (997/row), total 102.0 GB, projected 102 GB, RSS 204.2 GB (140s)
+[prod_red    4132s] [galred] PC k=18: RSS after heap trim 204.1 GB
+[prod_red    4133s]   PC built
+Timeout (1:00:00)!
+Thread 0x00007b6328837080 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/numpy/_core/numeric.py", line 1177 in tensordot
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_core.py", line 227 in fields
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_jac.py", line 132 in _lin_momentum
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_jac.py", line 230 in _jac_array_raw
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_jac.py", line 215 in jac_array
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_jac.py", line 283 in jac_action
+  File "/workspace/cyl/prod/final_proof/scripts/a378/galred.py", line 223 in Jv
+  File "prod_red.py", line 38 in <lambda>
+  File "/usr/local/lib/python3.12/dist-packages/scipy/sparse/linalg/_interface.py", line 891 in _matvec
+  File "/usr/local/lib/python3.12/dist-packages/scipy/sparse/linalg/_interface.py", line 353 in _shared_matvec
+  File "/usr/local/lib/python3.12/dist-packages/scipy/sparse/linalg/_interface.py", line 391 in matvec
+  File "/usr/local/lib/python3.12/dist-packages/scipy/sparse/linalg/_isolve/iterative.py", line 762 in gmres
+  File "prod_red.py", line 39 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 98 in _run_module_code
+  File "<frozen runpy>", line 286 in run_path
+  File "<string>", line 5 in <module>
+Timeout (1:00:00)!
+Thread 0x00007b6328837080 (most recent call first):
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_core.py", line 242 in _derive
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_core.py", line 233 in fields
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_jac.py", line 132 in _lin_momentum
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_jac.py", line 230 in _jac_array_raw
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_jac.py", line 215 in jac_array
+  File "/workspace/cyl/prod/final_proof/scripts/gal/gal_jac.py", line 283 in jac_action
+  File "/workspace/cyl/prod/final_proof/scripts/a378/galred.py", line 223 in Jv
+  File "prod_red.py", line 38 in <lambda>
+  File "/usr/local/lib/python3.12/dist-packages/scipy/sparse/linalg/_interface.py", line 891 in _matvec
+  File "/usr/local/lib/python3.12/dist-packages/scipy/sparse/linalg/_interface.py", line 353 in _shared_matvec
+  File "/usr/local/lib/python3.12/dist-packages/scipy/sparse/linalg/_interface.py", line 391 in matvec
+  File "/usr/local/lib/python3.12/dist-packages/scipy/sparse/linalg/_isolve/iterative.py", line 762 in gmres
+  File "prod_red.py", line 39 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 98 in _run_module_code
+  File "<frozen runpy>", line 286 in run_path
+  File "<string>", line 5 in <module>

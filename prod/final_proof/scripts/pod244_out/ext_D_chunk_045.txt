@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/cyl/prod/final_proof/scripts/arb238q.py", line 36, in <module>
+    GC = sorted([(c['r0'], c['r1'], c['Gfull']) for c in json.load(open(GSJ))['cells']])
+                                                                   ^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-claude/2a4c636d-049d-5764-a7fd-b24786910b13/scratchpad/d233/gs_D.json'

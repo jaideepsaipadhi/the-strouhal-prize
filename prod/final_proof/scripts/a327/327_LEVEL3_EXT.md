@@ -123,36 +123,3 @@ GAL_R=300 OMP_NUM_THREADS=1 PPL_NU=0.03076923076923077 python3 trace327_k0.py <o
 OMP_NUM_THREADS=1 PPL_NU=0.03076923076923077 PPL_D=1.47 R0V=300 python3 ext327.py $TR      # reads k0.xv; check k0.rel << 1
 ```
 The plumbing was tested on the M = 24 stand-in r300.npz, where x_v = 2361 and rel 2.6. Those numbers are meaningless as data (unresolved orbit), but they show that the script and the rel flag work.
-
-## Referee (v74, 2026-10-01) — ACCEPTED_WITH_NOTES for THD/structure; the ledger v73 LOOP 0.6247 is REJECTED
-**Accepted:**
-- THD_u/THD_v (arb, given B1).
-- The c_tr closed form and the c_tr + c_dat split.
-
-**ext327 does not carry `k0.rel`.** It reads only `k0.xv` (l.203), so the v73 loop 0.6247 at x_v = 6.41 models a trace that is 1 % off Oseen, while the measured off-family residual is **50 %**.
-
-**Cheap calibration (referee).** I computed the weighted-L²(e^{η²/8}) distance ‖h_{1+x_v/300} − G‖/‖G‖ and the corresponding ext327 reruns. The distances by x_v:
-
-| x_v | distance |
-|---|---|
-| 6.4 | 0.011 |
-| 50 | 0.077 |
-| 89 | 0.131 |
-| 150 | 0.207 |
-| 300 | 0.366 |
-| 600 | 0.671 |
-
-So rel 0.50 is the size of an x_v ≈ 430 shift. The ext327 reruns (`--xv`, mode mod, ledger trace) gave:
-
-| x_v | Δa₃ | a₃(τ₀) | verdict |
-|---|---|---|---|
-| 6.41 | 0.037 | 0.47 | — |
-| 300 | 0.687 | 1.12 | FAIL |
-| 430 | 0.830 | 1.27 | FAIL |
-
-This is a proxy only. Higher Hermite modes decay like e^{−nτ/2} and would cost less than the virtual-origin mode, and the e^{η²/8} weight at ETA 8 (×e⁸ ≈ 3e3 at the window edge) may be inflating rel through tail noise or the window cut. Even so, **the loop 0.6247 is invalid until the residual is carried.**
-
-**Owed:**
-- (i) Recompute rel unweighted and with ETA 10/12 to see whether 0.50 is a window/noise artefact.
-- (ii) Project the residual onto Hermite modes n ≥ 3 and add them to c_tr as exact Oseen modes (closed form, e^{−nτ/2}) in ext327.
-- (iii) Rerun the chain.

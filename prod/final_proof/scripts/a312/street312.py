@@ -37,9 +37,9 @@ if ORBIT_NPZ and not TRACE_JSON:   # produce the trace with trace242 at GAL_R = 
                    env=dict(os.environ, BETA='0.125', GAL_R=str(int(R0)), OMP_NUM_THREADS='1'))
     TRACE_JSON = os.path.join(a242, f"trace242_{os.path.splitext(os.path.basename(ORBIT_NPZ))[0]}.json")
 if TRACE_JSON:
-    sys.path.insert(0, os.path.join(SCR, 'a346')); from traceprop346 import load_trace   # 346: r < R0 traces propagated per harmonic
-    _tp = load_trace(TRACE_JSON, R0); amp = {k: a for k, a in _tp['amp'].items() if k <= KC}
-    g1 = _tp['g1']; Om = _tp['Om']; Dd = _tp['D']; AMPS = 'trace_json' if _tp['r'] == R0 else f"trace_json(r={_tp['r']:g}->R0)"
+    tj = json.load(open(TRACE_JSON)); assert abs(float(tj['R'])-R0) < 1e-9, f"trace json at R={tj['R']} != R0={R0}"
+    amp = {int(e['k']): float(e['A']) for e in tj['per_k'] if int(e['k']) <= KC}
+    g1 = float([e for e in tj['per_k'] if int(e['k']) == 1][0]['gamma']); Om = float(tj['Omega']); Dd = float(tj['D']); AMPS = 'trace_json'
     if g1 <= 0: print(f"WARNING: trace gamma_1 = {g1:.3e} <= 0 (mu > kappa at R0) -- Lemma E diagonal not dissipative; using |gamma_1|", flush=True); g1 = abs(g1)
 elif AMPS == 'dns':
     cd = [4.3, 3.4, 0.43, 0.31, 0.063, 0.026, 0.010, 0.0047]; amp = {j: A1*cd[j]/cd[1] for j in range(1, 8)}

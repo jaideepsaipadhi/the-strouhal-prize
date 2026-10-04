@@ -24,6 +24,7 @@ Layouts.
     in-block index i = (m+M)*nj + j (m-major, m=-M..M).  See State / time_mean_block /
     coupling_block / border / jac_action(st, v).
 """
+import os
 import numpy as np
 import scipy.sparse as sp
 import gal_fourier as gf
@@ -71,9 +72,40 @@ def _tests_k(core, r):
     return np.stack([t[0] for t in T]), np.stack([t[1] for t in T])
 
 
+def _ptail_lin(core, cz, dcz, r, w, base=True):          # v118: linearised Core._accum_pressure_tail (inner points)
+    S_ = core._zsub; M, Mi, Mx, K = core.M, core.zone.M_in, core._zMx, core.K
+    ur, ut, z, _ = S_.fields(cz, r)
+    if base:
+        br, bt, bz, _ = S_.base_fields(r); ur, ut, z = ur + br, ut + bt, z + bz
+    dur, dut, dz, _ = S_.fields(dcz, r)
+    Nr = -gf.product_sum([(1, dz, ut), (1, z, dut)], K, Mx); Nt = gf.product_sum([(1, dz, ur), (1, z, dur)], K, Mx)
+    W = (TWO_PI * w * r)[None, None, :]
+    ms = np.concatenate([np.arange(-Mx, -Mi), np.arange(Mi + 1, Mx + 1)])
+    m = ms.astype(float)[:, None, None]; mu = np.abs(m); ri = (1 / r)[None, :, None]; pc = core._zpcol
+    pa, pb = core.pa[M + ms][:, None, pc], core.pb[M + ms][:, None, pc]
+    with np.errstate(under="ignore"):
+        q1 = (r[None, :, None] / core.R) ** mu; q2 = r[None, :, None] ** (-mu)
+    pi = pa * q1 + pb * q2; Ar = mu * (pa * q1 - pb * q2) * ri; At = 1j * m * ri * pi
+    Fr, Ft = Nr[:, Mx + ms] * W, Nt[:, Mx + ms] * W
+    return ((slice(None), (M + ms)[:, None], pc[None, :]),
+            np.einsum("kmq,mqj->kmj", Fr, Ar.conj(), optimize=True) + np.einsum("kmq,mqj->kmj", Ft, At.conj(), optimize=True))
+
+
+def _accum_part(core, Fr, Ft, r, w):                       # v117: the live-column contribution of one chunk (no write)
+    W = (TWO_PI * w * r)[None, None, :]
+    J, Arc, Atc = core._tests_live(r)
+    return J, (np.einsum("kmq,mqj->kmj", Fr * W, Arc, optimize=True)
+               + np.einsum("kmq,mqj->kmj", Ft * W, Atc, optimize=True))
+
+
 def _accum(core, out, Fr, Ft, r, w):
     """out += <F, A y> over one quadrature chunk (per-k tests iff enriched)."""
     W = (TWO_PI * w * r)[None, None, :]
+    if not _enr(core) and gc.LIVE:                      # v115: only basis columns alive on this chunk
+        J, Arc, Atc = core._tests_live(r)
+        out[:, :, J] += (np.einsum("kmq,mqj->kmj", Fr * W, Arc, optimize=True)
+                         + np.einsum("kmq,mqj->kmj", Ft * W, Atc, optimize=True))
+        return
     if not _enr(core):
         Ar, At = core.test_fields(r)
         out += np.einsum("kmq,mqj->kmj", Fr * W, Ar.conj(), optimize=True)
@@ -93,11 +125,31 @@ def _k0_identity(core, out, dc):
 
 
 # ================================================================ core linearisation
+_JV_BASE = {'fp': None, 'd': {}, 'bytes': 0, 'cap': float(os.environ.get('JV_CACHE_GB', '0'))*2**30}
+def _jv_key(c):                                         # v110: base-state fields depend only on c -> cache across GMRES matvecs
+    if _JV_BASE['cap'] <= 0: return
+    import hashlib
+    fp = hashlib.blake2b(np.ascontiguousarray(c).view(np.uint8), digest_size=16).hexdigest()
+    if fp != _JV_BASE['fp']:
+        _JV_BASE.update(fp=fp, d={}, bytes=0)
+    _JV_BASE['c'] = c
 def _lin_momentum(core, c, Om, dc, dOm, r, real=True, base=True):
     """dF_r, dF_th at radii r (the linearisation of Core.momentum)."""
     K, M = core.K, core.M
-    ur, ut, z, _ = core.fields(c, r)
-    if base:
+    key = None if (_JV_BASE.get('fp') is None or _JV_BASE.get('c') is not c) else (_JV_BASE['fp'], float(r[0]), len(r), bool(base))
+    hit = _JV_BASE['d'].get(key) if key is not None else None
+    if hit is not None:
+        ur, ut, z, pur0, put0 = hit
+    else:
+        ur, ut, z, _ = core.fields(c, r); pur0, put0 = ur, ut
+        if base:
+            br, bt, bz, _ = core.base_fields(r)
+            ur, ut = ur + br, ut + bt
+            if BASE_VORTICITY:
+                z = z + bz
+        if key is not None and _JV_BASE['bytes'] + 5*ur.nbytes <= _JV_BASE['cap']:
+            _JV_BASE['d'][key] = (ur, ut, z, pur0, put0); _JV_BASE['bytes'] += 5*ur.nbytes
+    if False:
         br, bt, bz, _ = core.base_fields(r)
         ur, ut = ur + br, ut + bt
         if BASE_VORTICITY:
@@ -107,10 +159,15 @@ def _lin_momentum(core, c, Om, dc, dOm, r, real=True, base=True):
     m = core.mv[None, :, None]
     ri = (1 / r)[None, None, :]
     P = lambda a, b: gf.product(a, b, K, M, real=real)
-    dFr = Om * kv * dur + core.nu * 1j * m * dz * ri - (P(z, dut) + P(dz, ut))
-    dFt = Om * kv * dut - core.nu * dz1 + (P(z, dur) + P(dz, ur))
+    if os.environ.get('JV_FUSE', '1') == '1':            # v119: 6 forward + 2 inverse transforms instead of 8 + 4
+        PS = lambda t: gf.product_sum(t, K, M, real=real)
+        dFr = Om * kv * dur + core.nu * 1j * m * dz * ri - PS([(1, z, dut), (1, dz, ut)])
+        dFt = Om * kv * dut - core.nu * dz1 + PS([(1, z, dur), (1, dz, ur)])
+    else:
+        dFr = Om * kv * dur + core.nu * 1j * m * dz * ri - (P(z, dut) + P(dz, ut))
+        dFt = Om * kv * dut - core.nu * dz1 + (P(z, dur) + P(dz, ur))
     if dOm != 0:
-        pur, put, _, _ = core.fields(c, r)          # perturbation velocity only (d_tau base = 0)
+        pur, put = pur0, put0                        # perturbation velocity only (d_tau base = 0); v110: reused
         dFr = dFr + dOm * kv * pur
         dFt = dFt + dOm * kv * put
     return dFr, dFt
@@ -183,6 +240,14 @@ def _rows_dOmega(core, c, R0, Om, h=1e-6):
 
 def jac_array(core, c, Om, dc, dOm=0.0, real=True, bc_rows=None, base=True):
     """dR = J(c,Om)[dc, dOm] as a (2K+1, 2M+1, n) array (same path as Core.residual)."""
+    _jv_key(c)
+    try:
+        return _jac_array_raw(core, c, Om, dc, dOm, real, bc_rows, base)
+    finally:
+        _JV_BASE['c'] = None
+
+
+def _jac_array_raw(core, c, Om, dc, dOm=0.0, real=True, bc_rows=None, base=True):
     K, M, n = core.K, core.M, core.n
     dc = np.asarray(dc, complex)
     zon = _zone(core) is not None
@@ -190,10 +255,37 @@ def jac_array(core, c, Om, dc, dOm=0.0, real=True, bc_rows=None, base=True):
         dc = _zmask(core, dc)
     out = np.zeros((2 * K + 1, 2 * M + 1, n), complex)
     rq, wq = core.rq, core.wq
-    for s in range(0, len(rq), core.chunk):
-        r, w = rq[s:s + core.chunk], wq[s:s + core.chunk]
-        dFr, dFt = _lin_momentum(core, c, Om, dc, dOm, r, real=real, base=base and core.base)
-        _accum(core, out, dFr, dFt, r, w)
+    starts = list(range(0, len(rq), core.chunk)); nt = int(os.environ.get('JV_THREADS', '1'))
+    zfast = zon and os.environ.get('JV_ZONE', '0') == '1' and not _enr(core) and gc.LIVE and real
+    if zfast or (nt > 1 and not _enr(core) and gc.LIVE):   # v117 threads (chunk-ordered sums); v118 inner chunks at band M_in
+        from concurrent.futures import ThreadPoolExecutor
+        if zfast:
+            S_ = core._zsub; zsl = core._zsl; cz, dcz = c[:, zsl], dc[:, zsl]
+            jobs = [(s0, e0, z0) for s0, e0, z0 in core._zchunks]
+        else:
+            jobs = [(s0, s0 + core.chunk, 1) for s0 in starts]
+        def work(job):
+            s0, e0, z0 = job; r, w = rq[s0:e0], wq[s0:e0]
+            if z0 == 1:
+                dFr, dFt = _lin_momentum(core, c, Om, dc, dOm, r, real=real, base=base and core.base)
+                J, part = _accum_part(core, dFr, dFt, r, w); return [((slice(None), slice(None), J), part)]
+            dFr, dFt = _lin_momentum(S_, cz, Om, dcz, dOm, r, real=real, base=base and S_.base)
+            J, part = _accum_part(S_, dFr, dFt, r, w); res = [((slice(None), zsl, J), part)]
+            if len(core._zpcol) and core._zMx > core.zone.M_in: res.append(_ptail_lin(core, cz, dcz, r, w, base and S_.base))
+            return res
+        wk0 = gf.WORKERS; gf.WORKERS = max(1, (os.cpu_count() or nt) // max(nt, 1))
+        try:
+            with ThreadPoolExecutor(max(nt, 1)) as ex:
+                for b0 in range(0, len(jobs), 2 * max(nt, 1)):
+                    for res in ex.map(work, jobs[b0:b0 + 2 * max(nt, 1)]):
+                        for idx, part in res: out[idx] += part
+        finally:
+            gf.WORKERS = wk0
+    else:
+        for s in starts:
+            r, w = rq[s:s + core.chunk], wq[s:s + core.chunk]
+            dFr, dFt = _lin_momentum(core, c, Om, dc, dOm, r, real=real, base=base and core.base)
+            _accum(core, out, dFr, dFt, r, w)
     _k0_identity(core, out, dc)
     use = core.use_bc_rows if bc_rows is None else bc_rows
     if use:
@@ -339,7 +431,15 @@ def quad_check(x, v, size, ts=(0.5, 1.0, 2.0)):
 
 
 # ================================================================ time-mean k-blocks
-def _probe_R(core, Om):
+_PROBE_CACHE = {}
+def _probe_R(core, Om):                                   # v101: harmonic-independent -> cached per (core, Omega)
+    key = (id(core), None if Om is None else float(Om))
+    if key not in _PROBE_CACHE:
+        _PROBE_CACHE.clear(); _PROBE_CACHE[key] = _probe_R_raw(core, Om)
+    return _PROBE_CACHE[key]
+
+
+def _probe_R_raw(core, Om):
     """R-dependence of the hook's trace rows, assumed local in (k,m) (verified):
     rows_t[k,m] <- sum_j TR[m,t,j] R[k,m,j] + (c-part).  Returns (ti, TR (2M+1, nt, n))."""
     K, M, n = core.K, core.M, core.n
@@ -383,18 +483,18 @@ def _trace_rows_c(core, Om, k, kp, bm):
         cl = bc.closure_for(M, b.nodes[-1], 2.0 / core.nu)
         Ad, Bd = cl.dense_blocks(k, Omh)
         E = np.stack([b.eval(np.array([b.nodes[-1]]), d)[0] for d in range(4)], 0)   # (4, n)
-        GA = np.einsum("dab,dj->abj", np.array(Ad), E)          # (nm, nm, n)
-        GB = np.einsum("dab,dj->abj", np.array(Bd), E)
+        Ad, Bd = np.array(Ad), np.array(Bd)                       # v101: band pairs only, never the dense (nm, nm, n)
+        Uk = Vk = None
         if k == 0:
-            U, V = bc.bordered_k0(core)
-            GA = GA + U[:, ti[0]][:, None, None] * V[None, :, :]
-        GA[M] = 0          # m = 0: flux dof keeps its Galerkin row (gal_bc.boundary_rows, BASIS_SPEC sec.3)
+            Uk, Vk = bc.bordered_k0(core)
         for mo in range(nm):
-            for mi in range(nm):
-                if abs(mo - mi) > bm:
-                    continue
+            for mi in range(max(0, mo - bm), min(nm, mo + bm + 1)):
                 blk = np.zeros((len(ti), n), complex)
-                blk[0], blk[1] = GA[mo, mi], GB[mo, mi]
+                if mo != M:
+                    blk[0] = Ad[:, mo, mi] @ E
+                    if Uk is not None:
+                        blk[0] += Uk[mo, ti[0]] * Vk[mi]
+                blk[1] = Bd[:, mo, mi] @ E
                 if np.any(blk):
                     out[(mo, mi)] = blk
         return out
@@ -554,17 +654,68 @@ def _block_compact(core, c, Om, k, kp, bm=None, slab=16):
             rs = np.union1d(rs, ex)
         rowsel.append(rs)
     acc = {}                                              # (mo, d) -> (len(rowsel[mo]), n_mi)
+    groups, accG = None, {}
     if abs(q) <= K:
-        for s in range(0, len(core.rq), core.chunk):
-            r, w = core.rq[s:s + core.chunk], core.wq[s:s + core.chunk]
+        step = int(os.environ.get('JAC_SUBCHUNK', '0')) or core.chunk     # v101: radially local sub-chunks
+        for s in range(0, len(core.rq), step):
+            r, w = core.rq[s:s + step], core.wq[s:s + step]
             ri = 1 / r
             Ur, Ut, Z = _modes_of(core, c, q, r, base=diag and core.base)
-            Ar, At = core.test_fields(r, k) if _enr(core) else core.test_fields(r)
             wr = (TWO_PI * w * r)[:, None]
             P0, P1, P2, P3 = (_beval(core, r, dd, kp) for dd in range(4))
+            if os.environ.get('JAC_VEC', '1') == '1' and not _enr(core):     # v101: test fields only on columns live on this chunk
+                Pt = [core.basis.eval(r, dd) for dd in range(4)]
+                live = np.nonzero((sum(np.abs(p_) for p_ in Pt).sum(0) > 0) | np.any(core.pa != 0, 0) | np.any(core.pb != 0, 0))[0]
+                pa0, pb0 = core.pa, core.pb
+                core.pa, core.pb = pa0[:, live], pb0[:, live]
+                try: Ar, At = core._test_from([p_[:, live] for p_ in Pt], r)
+                finally: core.pa, core.pb = pa0, pb0
+                lpos = np.full(n, -1); lpos[live] = np.arange(len(live))
+                supA = np.zeros(n, bool); supA[live] = (np.abs(Ar).sum((0, 1)) + np.abs(At).sum((0, 1))) > 0
+            else:
+                Ar, At = core.test_fields(r, k) if _enr(core) else core.test_fields(r)
+                lpos = np.arange(n)
+                supA = np.abs(Ar).sum((0, 1)) + np.abs(At).sum((0, 1)) > 0      # test-function support on this chunk
+            supP = (np.abs(P0) + np.abs(P1) + np.abs(P2) + np.abs(P3)).sum(0) > 0
+            if os.environ.get('JAC_VEC', '1') == '1':          # v101: batched over output modes with identical active sets
+                if groups is None:
+                    groups = {}
+                    for d in range(-bm, bm + 1):
+                        for mo in range(nm):
+                            mi = mo - d
+                            if not (0 <= mi < nm) or not (0 <= d + M < nm): continue
+                            key = (d, rowsel[mo].tobytes(), A[mi].tobytes())
+                            groups.setdefault(key, []).append(mo)
+                    groups = [(key[0], np.array(G)) for key, G in groups.items()]
+                rc = ri[None, :, None]; adt = np.complex64 if os.environ.get('JAC_ACC_F32') == '1' else complex
+                for gid, (d, G) in enumerate(groups):
+                    R0, Cc = rowsel[G[0]], A[G[0] - d]
+                    rpos = np.nonzero(supA[R0])[0]; cpos = np.nonzero(supP[Cc])[0]
+                    if len(rpos) == 0 or len(cpos) == 0: continue
+                    rs, cs = R0[rpos], Cc[cpos]; a = d + M
+                    ix = np.ix_(G, np.arange(len(r)), lpos[rs])
+                    ArW = Ar[ix].conj() * wr[None]; AtW = At[ix].conj() * wr[None]
+                    mp = mv[G - d][:, None, None]; mm = mv[G][:, None, None]
+                    p0, p1, p2, p3 = (P_[:, cs][None] for P_ in (P0, P1, P2, P3))
+                    dur = 1j * mp * p0 * rc; dut = -p1
+                    dz = -(p2 + p1 * rc - mp ** 2 * p0 * rc ** 2)
+                    zd, Urd, Utd = Z[a][None, :, None], Ur[a][None, :, None], Ut[a][None, :, None]
+                    gr = -(zd * dut + dz * Utd); gt = zd * dur + dz * Urd
+                    if diag and d == 0:
+                        dz1 = -(p3 + p2 * rc - p1 * rc ** 2 - mp ** 2 * p1 * rc ** 2 + 2 * mp ** 2 * p0 * rc ** 3)
+                        kk = 1j * k * Om
+                        gr = gr + kk * dur + core.nu * 1j * mm * dz * rc
+                        gt = gt + kk * dut - core.nu * dz1
+                    blk = np.matmul(np.swapaxes(ArW, 1, 2), gr) + np.matmul(np.swapaxes(AtW, 1, 2), gt)
+                    if gid not in accG: accG[gid] = np.zeros((len(G), len(R0), len(Cc)), adt)
+                    accG[gid][:, rpos[:, None], cpos[None, :]] += blk
+                continue
+            cpos_of = {}
             for mo in range(nm):
                 m = mv[mo]
-                rs = rowsel[mo]
+                rs_full = rowsel[mo]; rpos = np.nonzero(supA[rs_full])[0]
+                if len(rpos) == 0: continue
+                rs = rs_full[rpos]
                 ArW = Ar[mo][:, rs].conj() * wr; AtW = At[mo][:, rs].conj() * wr
                 for d in range(-bm, bm + 1):
                     mi = mo - d
@@ -573,7 +724,8 @@ def _block_compact(core, c, Om, k, kp, bm=None, slab=16):
                     a = d + M
                     if not (0 <= a < nm):
                         continue
-                    cs = A[mi]
+                    if mi not in cpos_of: cpos_of[mi] = np.nonzero(supP[A[mi]])[0]
+                    cpos = cpos_of[mi]; cs = A[mi][cpos]
                     if len(cs) == 0 or len(rs) == 0:
                         continue
                     mp = mv[mi]
@@ -592,10 +744,13 @@ def _block_compact(core, c, Om, k, kp, bm=None, slab=16):
                         gt = gt + kk * dut - core.nu * dz1
                     blk = ArW.T @ gr + AtW.T @ gt
                     key = (mo, d)
-                    if key in acc:
-                        acc[key] += blk
-                    else:
-                        acc[key] = blk
+                    if key not in acc: acc[key] = np.zeros((len(rs_full), len(A[mi])), np.complex64 if os.environ.get('JAC_ACC_F32') == '1' else complex)
+                    acc[key][np.ix_(rpos, cpos)] += blk
+    if groups:
+        for gid, (d, G) in enumerate(groups):
+            if gid in accG:
+                for t, mo in enumerate(G): acc[(int(mo), d)] = accG[gid][t]
+        del accG
     k0id = _enr(core) and k == 0 and kp == 0
     out = {}
     keys = set(acc)
@@ -604,7 +759,7 @@ def _block_compact(core, c, Om, k, kp, bm=None, slab=16):
     for (mo, d) in sorted(keys):
         mi = mo - d
         rs, cs, ra = rowsel[mo], A[mi], A[mo]
-        B = acc.get((mo, d))
+        B = acc.pop((mo, d), None)
         if B is None:
             B = np.zeros((len(rs), len(cs)), complex)
         if k0id and d == 0:
@@ -616,16 +771,15 @@ def _block_compact(core, c, Om, k, kp, bm=None, slab=16):
                     hit = np.nonzero(cs == j)[0]
                     if len(hit):
                         B[t, hit[0]] = 1
-        if use_rows:
-            B = B.copy()
-            full = np.zeros((n, len(cs)), complex); full[rs] = B
-            tr = TR[mo] @ full
+        if use_rows:                                     # v101: no (n, |cs|) temporaries; TR acts on the accumulated rows only
+            tr = TR[mo][:, rs] @ B
             if (mo, mi) in Tc:
                 tr = tr + Tc[(mo, mi)][:, cs]
-            full[ti] = tr
-            B = full[rs]
+            B = np.array(B, dtype=np.result_type(B, tr))
+            pos = np.searchsorted(rs, ti); ok = (pos < len(rs)) & (rs[np.minimum(pos, len(rs) - 1)] == ti)
+            B[pos[ok]] = tr[ok]
         B = B[np.searchsorted(rs, ra)]
-        out[(int(mv[mo]), int(-d))] = B
+        out[(int(mv[mo]), int(-d))] = B.astype(np.complex64) if os.environ.get("JAC_ACC_F32") == "1" else B
     return out
 
 

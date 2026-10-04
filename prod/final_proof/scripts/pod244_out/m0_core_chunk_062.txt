@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/cyl/prod/final_proof/scripts/arb244.py", line 27, in <module>
+    gcells = sorted(json.load(open(os.path.join(HERE, GSJ)))['cells'], key=lambda c: c['r0'])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/cyl/prod/final_proof/scripts/gs_sup_pol_k16.json'

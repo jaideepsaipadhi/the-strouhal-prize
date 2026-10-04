@@ -87,10 +87,6 @@ ZARB = {'core': {120: 3.9097, 140: 3.9060, 160: 3.9030, 240: 3.8981, 960: 3.8981
                  'N1': {120: 11.7558, 140: 12.2066, 160: 12.6115, 240: 13.9278, 960: 19.5878}},
         'ext': {120: 6.4832, 140: 6.4456, 160: 6.4153, 240: 6.3661, 960: 6.3661, 'Ng': 8.89956, 'N0': 4.95468,
                 'N1': {120: 16.8418, 140: 17.3822, 160: 17.8712, 240: 19.4801, 960: 26.5892}}}
-EDGE = os.environ.get('EDGE', 'D')   # doc 344: EDGE=N -> m = 0 N1 grid and y_S grids certified for the DTN/free outer edge (arb244/arb258_ys EDGE=N)
-if EDGE == 'N':
-    ZARB['core']['N1'] = {120: 12.1066, 140: 12.5651, 160: 12.9771, 240: 14.3176, 960: 20.0923}
-    ZARB['ext']['N1'] = {120: 17.3609, 140: 17.8938, 160: 18.3767, 240: 19.9697, 960: 27.0572}
 ZPOL = {'core': {120: dict(N0=3.8465, N1=10.39), 140: dict(N0=3.8472, N1=10.81), 160: dict(N0=3.8477, N1=11.18), 240: dict(N0=3.849, N1=12.39),
                  960: dict(N0=3.8519, N1=17.56), 1e10: dict(N0=3.8546, N1=61.35)},
         'ext': {120: dict(N0=4.481, N1=13.59), 140: dict(N0=4.482, N1=14.13), 160: dict(N0=4.482, N1=14.62), 240: dict(N0=4.484, N1=16.2),
@@ -117,10 +113,7 @@ for _w in ('core', 'ext'):
         for _L in open(_f):
             if 'NU sup_(k>=' in _L:
                 for a, b in re.findall(r'(\d+):([0-9.]+)', _L.split(':', 1)[1]): ZDD[_w]['NU'][float(a)] = float(b)
-M0SC = float(os.environ.get('M0SC', 1.0))   # doc 316: DTN/free-edge inflation of all m = 0 constants (N0, N1, N_U, N_g, y_S)
 def hat0(which, K, q):
-    return M0SC*_hat0(which, K, q)
-def _hat0(which, K, q):
     """sup_{k>=K} sqrt(K/k) q(k) for m = 0 (IND): NU, N1 at the largest table k <= K (NU decreasing; k^{-1/2}N1 decreasing, observed);
        Ng, N0: the k = infinity limit (increasing, observed)."""
     T = Z[which]
@@ -152,9 +145,8 @@ ysg = json.load(open(f'{D216}/ys_arb_grid.json'))
 #   y(k') <= (y_i + rho (eps + N0max))/(1 - rho),  eps = 0.0283 (nu-part of the commutator, elementary), N0max = 3.8546 (0F core, IND)
 EPS, N0MAX = 0.0283, float(os.environ.get('N0MAX', 4.23613))   # doc 258: k244 certified core N0 (CUT=5)
 D258 = SP + '/d258'
-_YS = os.environ.get('YSDIR', D258); _YX = '_N' if EDGE == 'N' else ''   # doc 344: arb258_ys EDGE=N grids in $SP/d344
-dense = [(k, v) for k, v, p in json.load(open(f'{_YS}/ys3540_cut5{_YX}.json'))]
-ysg = [[k, v] for k, v, p in json.load(open(f'{_YS}/ys838_cut5{_YX}.json'))]
+dense = [(k, v) for k, v, p in json.load(open(f'{D258}/ys3540_cut5.json'))]
+ysg = [[k, v] for k, v, p in json.load(open(f'{D258}/ys838_cut5.json'))]
 dense = sorted(set(dense)); DMAX = dense[-1][0]
 def cells():
     out = [(dense[i][0], dense[i+1][0], (dense[i][1] + 0.001*(EPS + N0MAX))/(1 - 0.001)) for i in range(len(dense) - 1)]
@@ -163,8 +155,6 @@ def cells():
     return out
 CELLS = cells()
 def ys_hat(K):
-    return M0SC*_ys_hat(K)
-def _ys_hat(K):
     ke = K*0.4355/0.4365431628                   # Omega k >= Omega_lo K; sup over cells meeting [ke, oo)
     return max(v for a, b, v in CELLS if b > ke)
 D244 = SP + '/d244'
@@ -212,7 +202,7 @@ def xy(K, s=1.0):
     y = ys + t*s*(bracket(c) + th*(L1*c['N1'] + L1p*c['N0'])/K)
     x = 3e-11 + t*s*(bracket(e) + th*(L1*e['N1'] + L1p*e['N0'])/K)
     return t, ys, c, e, y, x
-print(f"EDGE={EDGE} M0SC={M0SC} model {MODEL} ({wtag}) ARB={ARB} CERT={CERT} PAIR={PAIR}: U_inf={Uinf} g_f={gf} g_sym={gsym} L1={L1} L1p={L1p}")
+print(f"model {MODEL} ({wtag}) ARB={ARB} CERT={CERT} PAIR={PAIR}: U_inf={Uinf} g_f={gf} g_sym={gsym} L1={L1} L1p={L1p}")
 print("   K     T/K     yS^   | core NU^  Ng^  bracket | ext NU^  Ng^  bracket |   y<=     x<=     x.y")
 for K in KL:
     t, ys, c, e, y, x = xy(K)

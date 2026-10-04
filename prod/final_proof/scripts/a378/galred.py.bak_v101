@@ -82,10 +82,9 @@ class Reduced:
         Wm = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nm*n, off))
         self.Wm = Wm; self.lu = []
         for k in range(K + 1):
-            bmk = 1 if k <= int(os.environ.get('RED_BM1_KMAX', '999')) else 0
-            B = J.block(C, c, Om, k, k, bmk).tocsr()
+            B = J.block(C, c, Om, k, k, 1).tocsr()
             if C.use_bc_rows:
-                kept, band, lr = GP._closure_parts(C, Om, k, bmk); ti = np.asarray(C.basis.trace_idx); r_, c_, v_ = [], [], []
+                kept, band, lr = GP._closure_parts(C, Om, k, 1); ti = np.asarray(C.basis.trace_idx); r_, c_, v_ = [], [], []
                 for key in set(kept) | set(band):
                     D = kept.get(key, 0) - band.get(key, 0)
                     if np.any(D):

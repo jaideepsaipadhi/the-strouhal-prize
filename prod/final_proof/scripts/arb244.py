@@ -21,8 +21,6 @@ if LAY == 'core': R, r1, r2 = arb(100), arb(37), arb(50)
 else: R, r1, r2 = arb(1000), arb(20), arb(24)
 FARG = arb(os.environ.get('FARG', '8.2634')); FARU = arb(os.environ.get('FARU', '1.3895'))
 L = (r2/r1).log(); s0 = r1.log(); lR = R.log()
-# doc 344: EDGE=D (test phi(R)=0, H^-1 = P_perp, default) | N (DTN/free outer edge: test phi(R) free -> plain L2 of the flux function, no mean removal)
-EDGE = os.environ.get('EDGE', 'D'); IlR = arb(0) if EDGE == 'N' else 1/lR
 I = lambda n, z: z.bessel_i(n); K = lambda n, z: z.bessel_k(n)
 # ---------------- certified weights (164 label files; per-cell sups over tau, theta)
 GSJ = os.environ.get('GSJ', 'gs_sup_pol_k16.json'); USJ = os.environ.get('USJ', 'usup209_pol_k16_1_100.json')
@@ -103,7 +101,7 @@ def lam_main(GD, c, beta):
     m, ip, q0, iq = GD
     sc = [c.sqrt()] + [(beta*L*(2*j - 1)).sqrt() for j in range(1, m)]
     a = [s0*q0[i] + L*iq[i] for i in range(m)]
-    A = [[sc[i]*sc[j]*(s0*q0[i]*q0[j] + L*ip[i][j] - a[i]*a[j]*IlR)/(L*L) for j in range(m)] for i in range(m)]
+    A = [[sc[i]*sc[j]*(s0*q0[i]*q0[j] + L*ip[i][j] - a[i]*a[j]/lR)/(L*L) for j in range(m)] for i in range(m)]
     for i in range(m):          # symmetrise lower triangle for the LDL (only lower part used)
         for j in range(i): A[i][j] = A[j][i] = A[i][j].union(A[j][i])
     Af = np.array([[float(A[i][j].mid()) for j in range(m)] for i in range(m)])
@@ -126,8 +124,8 @@ def _supabs(P, n=2000):   # rigorous sup_[0,1] |P| (ball evaluation)
         v = abs(_ev(P, arb((j + 0.5)/n, 0.5/n))); m = max(m, arb(v.upper()))
     return m
 SPH = _supabs(PH)                                                   # sup|ph|: 3/2 (CUT 3), 15/8 (CUT 5)
-V1 = (IPH2/L - IlR).sqrt()                                         # ||P_perp F[Phi~ = 1]||
-HSK = (IPH12*s0/L**2 + ITPH12/L - (s0*s0*IPH12 + 2*s0*L*ITPH12 + L*L*IT2PH12)/L**2*IlR).sqrt()
+V1 = (IPH2/L - 1/lR).sqrt()                                         # ||P_perp F[Phi~ = 1]||
+HSK = (IPH12*s0/L**2 + ITPH12/L - (s0*s0*IPH12 + 2*s0*L*ITPH12 + L*L*IT2PH12)/L**2/lR).sqrt()
 VL2 = 2*SPH/L.sqrt() + HSK                                          # ||V||_{L2(dtau) -> out}
 CV = (s0*IPH12/L**2 + L*(2*SPH/L + IPH12.sqrt()/L)**2).sqrt()       # crude ||V|| (for Delta terms)
 PN = IPH2.sqrt()/L                                                  # ||p||_{L2(dtau)}
@@ -231,7 +229,7 @@ def bounds(k, GD, n):
     return res
 if __name__ == '__main__':
     t0 = time.time(); GD = galerkin_data(NG); tg = time.time() - t0
-    print(f"# arb244 EDGE={EDGE} CUT={CUT} LAY={LAY} OM={float(Om.mid())} NG={NG} prec={ctx.prec} (galerkin setup {tg:.1f}s)  gS={float(gS.mid()):.4f} US={float(US.mid()):.4f}"
+    print(f"# arb244 CUT={CUT} LAY={LAY} OM={float(Om.mid())} NG={NG} prec={ctx.prec} (galerkin setup {tg:.1f}s)  gS={float(gS.mid()):.4f} US={float(US.mid()):.4f}"
           f" gf={float(gf.mid()):.4f} Uf={float(Uf.mid()):.4f}  V1={float(V1.mid()):.4f} VL2={float(VL2.mid()):.3f}", flush=True)
     for k in sys.argv[1:]:
         t1 = time.time(); bp = int(os.environ.get('BPREC', 640))

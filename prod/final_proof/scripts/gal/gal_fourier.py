@@ -12,6 +12,7 @@ parity s = -1 for psi, omega (odd under y -> -y) and s = +1 for even quantities
 Products: S_{s1} f * S_{s2} g = S_{s1 s2}(f g).
 """
 import numpy as np
+import os
 import scipy.fft as sfft
 
 WORKERS = -1  # all cores for scipy.fft
@@ -150,6 +151,31 @@ def product(a, b, Kout=None, Mout=None, real=True, chunk=None):
         del fb
         out[..., s:e] = from_grid(fa, Kout, Mout)
     return out.reshape((2 * Kout + 1, 2 * Mout + 1) + rest)
+
+
+def product_sum(terms, Kout, Mout, real=True):
+    """v119: sum_i s_i * product(a_i, b_i) with ONE grid pass: each distinct input array is transformed once,
+    products are summed on the grid, one inverse transform.  terms = [(s, a, b), ...], all inputs the same band.
+    Equal to the sum of separate product() calls up to rounding."""
+    K1, M1 = dims(terms[0][1])
+    Nt, Nth = dealias_sizes(K1, M1, K1, M1, Kout, Mout)
+    G = {}; lo = real and os.environ.get('JV_F32') == '1'   # v120: optional single-precision transforms (early Newton steps)
+    def g(x):
+        if id(x) not in G:
+            if lo:
+                K, M = dims(x); rest = x.shape[2:]; X = np.zeros((Nt, Nth // 2 + 1) + rest, np.complex64)
+                X[np.arange(-K, K + 1) % Nt, :M + 1] = x[:, M:] * (Nt * Nth)
+                G[id(x)] = sfft.irfftn(X, s=(Nt, Nth), axes=(0, 1), workers=WORKERS)
+            else:
+                G[id(x)] = to_grid(x, Nt, Nth, real)
+        return G[id(x)]
+    acc = None
+    for s_, a, b in terms:
+        t = g(a) * g(b)
+        if s_ != 1: t *= s_
+        acc = t if acc is None else acc.__iadd__(t)
+    G.clear()
+    return from_grid(acc, Kout, Mout).astype(complex, copy=False)
 
 
 def product_direct(a, b, Kout=None, Mout=None):
