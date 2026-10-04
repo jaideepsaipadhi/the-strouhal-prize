@@ -1,0 +1,11 @@
+{
+ "orbit": "orbit_23_14_128_8 (R0=300, DTN, |R| 1.11e-10) -- PLANNING JSON transcribed from ledger v69 (trace242 BETA .125, D 1.37, ETA 6); per-k gamma for k>=2 not in the ledger: set = gamma_1 (slower decay = conservative)",
+ "R": 300.0, "Omega": 0.4392314457, "D": 1.37, "ETA": 6.0, "BETA": 0.125,
+ "per_k": [
+  {"k": 1, "A": 0.2228,   "gamma": 3.962e-3},
+  {"k": 2, "A": 1.445e-3, "gamma": 3.962e-3},
+  {"k": 3, "A": 3.05e-5,  "gamma": 3.962e-3},
+  {"k": 4, "A": 3.8e-7,   "gamma": 3.962e-3}
+ ],
+ "totals": {"L0p": 0.1213}
+}

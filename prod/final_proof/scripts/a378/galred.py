@@ -1,0 +1,338 @@
+"""378: reduced (frozen-scale hybrid) outer zone as a LINEAR MAP on gal's packed unknowns.
+Per radial dof j: x[:, j] = Q_j y_j (Q_j real orthonormal in gal's Fix(S)-packed layout).
+  inner dofs (support touches r < r_d):  Fourier band |m| <= M_in   (+ frozen hybrid columns of outer elements they touch)
+  outer dofs:                            union over supporting outer elements e of frozen hybrid columns at r_e = sqrt(a_e b_e)
+F_red(y) = [Q_j^T R_packed[:, j]]_j (+ phase row),  J_red v = Q^T J (Q v)  -- gal's own residual / jac_action at band M."""
+import numpy as np, sys, os
+HERE = os.path.dirname(os.path.abspath(__file__)); SC = os.path.dirname(HERE)
+sys.path[:0] = [os.path.join(SC, 'gal'), os.path.join(SC, 'a377')]
+import gal_core as gc, gal_fourier as gf, gal_jac as gj
+import hbasis as hb
+def _kept_band(C, Om, k, bm):
+    """v101: gal_pc._closure_parts(...)[:2] without its dense (nm, nm, n) einsums and the unused low-rank part."""
+    import gal_jac as J, gal_bc as bc
+    M, n = C.M, C.n; nm = 2*M + 1
+    ti = np.asarray(C.basis.trace_idx)
+    band = J._trace_rows_c(C, Om, k, k, bm)
+    Omh = getattr(C, "Omega_current", None) if not J._rows_use_omega() else Om
+    Omh = float(Om if Omh is None else Omh)
+    b = C.basis
+    cl = bc.closure_for(M, b.nodes[-1], 2.0 / C.nu)
+    Ad, Bd = cl.dense_blocks(k, Omh)
+    E = np.stack([b.eval(np.array([b.nodes[-1]]), d)[0] for d in range(4)], 0)
+    mm = np.arange(nm); inb = np.abs(mm[:, None] - mm[None, :]) <= bm
+    if (cl.dtn == "exact" or (k == 0 and getattr(cl, "k0", "off") == "arb")) and \
+            os.environ.get("GAL_PC_OSEEN_SPLIT", "local") == "local":
+        Bk = []
+        for d in range(4):
+            T = np.zeros((4, nm), complex); T[d] = 1.0
+            _, b_ = bc.omega_from_psi(T, cl.R, M)
+            Bk.append(cl.rows_from_omega(k, Omh, np.zeros((nm, nm), complex), np.diag(b_)).T.copy())
+    else:
+        Bk = [np.where(inb, B_, 0) for B_ in Bd]
+    Akd = np.array([np.diag(A_) for A_ in Ad]); Bk = np.array(Bk)                    # (4, nm), (4, nm, nm)
+    kept = {}
+    for mo in range(nm):
+        for mi in range(max(0, mo - bm), min(nm, mo + bm + 1)):
+            blk = np.zeros((len(ti), n), complex)
+            if mo == mi and mo != M: blk[0] = Akd[:, mo] @ E
+            blk[1] = Bk[:, mo, mi] @ E
+            if np.any(blk): kept[(mo, mi)] = blk
+    return kept, band
+
+class _BandLU:
+    """LU of a sparse matrix with small bandwidth after reverse Cuthill-McKee reordering, via LAPACK zgbtrf/zgbtrs."""
+    def __init__(self, A):
+        from scipy.linalg import lapack
+        from scipy.sparse.csgraph import reverse_cuthill_mckee
+        A = A.tocsr(); n = A.shape[0]
+        P = abs(A); self.p = np.asarray(reverse_cuthill_mckee((P + P.T).tocsr(), symmetric_mode=True))
+        A = A[self.p][:, self.p].tocoo(); d = A.row - A.col
+        self.kl, self.ku, self.n = int(max(d.max(), 0)), int(max((-d).max(), 0)), n
+        ab = np.zeros((2*self.kl + self.ku + 1, n), complex)
+        ab[self.kl + self.ku + A.row - A.col, A.col] = A.data
+        self.lu, self.piv, info = lapack.zgbtrf(ab, self.kl, self.ku)
+        if info != 0: raise RuntimeError(f"zgbtrf info {info}")
+        self.gb = self.lu.nbytes/2**30; self._trs = lapack.zgbtrs
+    def solve(self, b):
+        x, info = self._trs(self.lu, self.kl, self.ku, np.asarray(b, complex)[self.p], self.piv)
+        out = np.empty_like(x); out[self.p] = x
+        return out
+
+class _BorderBandLU:
+    """Outer-block solver: rows of a few boundary dofs (trace rows) couple globally; border them off.
+    A = [[A_PP, A_PS], [A_SP, A_SS]]: A_PP banded (RCM + zgbtrf), Schur complement on S dense."""
+    def __init__(self, A, dof, cen, gap=3.0):
+        import scipy.linalg as sla
+        A = A.tocsr(); Ac = A.tocoo()
+        far = np.abs(cen[dof[Ac.row]] - cen[dof[Ac.col]]) > gap
+        bd = np.unique(dof[Ac.row[far]]); Sm = np.isin(dof, bd)
+        self.S, self.P = np.nonzero(Sm)[0], np.nonzero(~Sm)[0]
+        App = A[self.P][:, self.P]; self.Aps = A[self.P][:, self.S].toarray(); self.Asp = A[self.S][:, self.P]
+        self.band = _BandLU(App)
+        Z = np.column_stack([self.band.solve(self.Aps[:, i]) for i in range(len(self.S))]) if len(self.S) else np.zeros((len(self.P), 0))
+        Sc = A[self.S][:, self.S].toarray() - self.Asp @ Z
+        self.sc = sla.lu_factor(Sc) if len(self.S) else None
+        self.kl, self.ku = self.band.kl, self.band.ku
+        self.gb = self.band.gb + (self.Aps.nbytes + Sc.nbytes)/2**30
+        self.nS = len(self.S)
+    def solve(self, b):
+        import scipy.linalg as sla
+        b = np.asarray(b, complex); bP, bS = b[self.P], b[self.S]
+        y = self.band.solve(bP)
+        if self.nS:
+            xS = sla.lu_solve(self.sc, bS - self.Asp @ y); xP = self.band.solve(bP - self.Aps @ xS)
+        else:
+            xS, xP = bS[:0], y
+        x = np.empty_like(b); x[self.P] = xP; x[self.S] = xS
+        return x
+
+def _trim_heap():                                          # v114: glibc keeps freed medium arrays in its arenas -> RSS creep per k
+    import gc as _gc, ctypes
+    _gc.collect()
+    try: ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception: pass
+
+def _pc_cache_save(cf, tag, A11, A21, A22, A12):          # v112: atomic write (tmp + rename) so a crash never leaves a torn file
+    import scipy.sparse as sp
+    d = {}
+    for nm_, A in (('A11', A11), ('A21', A21), ('A22', A22), ('A12', A12)):
+        A = A.tocsr(); dt = np.complex64 if os.environ.get('PC_CACHE_F32', '1') == '1' else A.dtype      # v112: f32 on disk (PC only; LU stays f64)
+        d[nm_ + '_d'], d[nm_ + '_i'], d[nm_ + '_p'], d[nm_ + '_s'] = A.data.astype(dt), A.indices.astype(np.int32), A.indptr.astype(np.int64), np.array(A.shape)
+    import shutil
+    need = sum(v.nbytes for v in d.values()) + float(os.environ.get('PC_CACHE_MIN_FREE_GB', '8'))*2**30
+    if shutil.disk_usage(os.path.dirname(cf)).free < need: return False          # v112: never fill the disk; just skip caching
+    tmp = cf + '.tmp.npz'; np.savez(tmp, tag=np.array(tag), **d); os.replace(tmp, cf); return True
+
+def _pc_cache_ok(cf, tag):
+    try:
+        with np.load(cf) as z: return str(z['tag']) == tag
+    except Exception: return False
+
+def _pc_cache_load(cf):
+    import scipy.sparse as sp
+    with np.load(cf) as z:
+        g = lambda nm_: sp.csr_matrix((z[nm_ + '_d'].astype(complex), z[nm_ + '_i'], z[nm_ + '_p']), shape=tuple(z[nm_ + '_s']))
+        return g('A11').tocsc(), g('A21'), g('A22').tocsc(), g('A12')
+
+
+class Reduced:
+    def __init__(self, size, r_d, M_in, n=20, s=0.8, m0=8, tol=1e-10, log=print):
+        self.S = size; C = gc._core_for(size); self.C = C; K, M = C.K, C.M; b = C.basis; self.K, self.M = K, M
+        nu = C.nu; self.nS = gf.fixS_dim(K, M, -1); self.n = C.n
+        el = b.elems; self.el = el
+        outer = [e for e, (a, bb) in enumerate(el) if a >= r_d - 1e-9]
+        # dof supports
+        sup = [set() for _ in range(C.n)]
+        for e, (a, bb) in enumerate(el):
+            r = np.linspace(a, bb, 7)[1:-1]
+            V = np.abs(np.asarray(b.eval(r, 0))).max(0) + np.abs(np.asarray(b.eval(r, 1))).max(0)
+            for j in np.nonzero(V > 1e-14)[0]: sup[j].add(e)
+        self.dofcen = np.array([np.mean(sorted(sj)) if sj else -1.0 for sj in sup])        # v101: radial position (element units)
+        NT = 4*M + 4; th = 2*np.pi*np.arange(NT)/NT
+        def packcols(fcoef_list):
+            """fcoef_list: list of (2M+1,) complex Fourier coefficient vectors -> real packed columns (all k, x {1, i})"""
+            cols = []
+            for fc in fcoef_list:
+                for k in range(K+1):
+                    for ph in (1.0, 1j):
+                        c = np.zeros((2*K+1, 2*M+1, 1), complex); c[K+k, :, 0] = ph*fc
+                        if k > 0: c[K-k, :, 0] = np.conj(ph*fc)[::-1]
+                        c = gf.P_S(gf.make_real(c), -1); cols.append(gf.pack(c, -1)[:, 0])
+            return np.array(cols).T
+        def orth(A):
+            if not np.isfinite(A).all(): raise ValueError(f"orth: {(~np.isfinite(A)).sum()} non-finite entries")
+            try: U, sv, _ = np.linalg.svd(A, full_matrices=False)
+            except np.linalg.LinAlgError:                        # v101: gesdd can fail to converge; QR + gesvd fallback
+                import scipy.linalg as sla
+                Qa, Ra = np.linalg.qr(A); Ur, sv, _ = sla.svd(Ra, full_matrices=False, lapack_driver='gesvd'); U = Qa @ Ur
+            return U[:, sv > tol*sv.max()]
+        def orth_blocks(A):
+            """v101: same span as orth(A), but the columns split into groups with disjoint row supports (one per harmonic k,
+            or per (k, m) for Fourier-band columns): SVD each group, one global relative threshold."""
+            if os.environ.get('RED_ORTH_BLOCKS', '0') != '1': return orth(A)
+            import scipy.sparse as sp_, scipy.sparse.csgraph as cg
+            nzr, nzc = np.nonzero(A); nr_, nc_ = A.shape
+            G = sp_.coo_matrix((np.ones(len(nzr)), (nzr, nr_ + nzc)), shape=(nr_ + nc_,)*2)
+            ncomp, lab = cg.connected_components(G, directed=False)
+            clab = lab[nr_:]; parts = []
+            for g in np.unique(clab):
+                cols = np.nonzero(clab == g)[0]; rows = np.nonzero(lab[:nr_] == g)[0]
+                if len(rows) == 0: continue
+                Ug, svg, _ = np.linalg.svd(A[np.ix_(rows, cols)], full_matrices=False)
+                parts.append((rows, Ug, svg))
+            smax = max(p[2].max() for p in parts)
+            keep = [(rows, Ug[:, svg > tol*smax]) for rows, Ug, svg in parts]
+            Qo = np.zeros((nr_, sum(u.shape[1] for _, u in keep))); o = 0
+            for rows, u in keep:
+                Qo[rows, o:o + u.shape[1]] = u; o += u.shape[1]
+            return Qo
+        # frozen hybrid columns -> Fourier coefficients |m| <= M
+        mm = np.arange(-M, M+1); E = np.exp(-1j*np.outer(mm, th))/NT
+        self.trunc = {}
+        Hcols = {}
+        for e in outer:
+            re = np.sqrt(el[e][0]*el[e][1]); thc = th - 2*np.pi*(th > np.pi)          # centre theta at 0
+            B = hb.basis_rderivs(re, thc, m0, n, s, nu)[0]                             # (Nb, NT)
+            F = B @ E.T                                                                # (Nb, 2M+1)
+            back = F @ np.exp(1j*np.outer(mm, th)); self.trunc[e] = np.abs(back - B).max()/np.abs(B).max()
+            Hcols[e] = list(F)
+        tmax = os.environ.get('TRUNC_MAX')                       # v101: fail fast, before the expensive Q build
+        if tmax is not None and max(self.trunc.values()) > float(tmax):
+            raise SystemExit(f"ABORT (early): frozen-column truncation {max(self.trunc.values()):.1e} > {tmax} at band M={M}; raise M")
+        log(f"[galred] frozen-column truncation {max(self.trunc.values()):.2e} OK")
+        band = [np.eye(2*M+1)[M+m] for m in range(-M_in, M_in+1)]
+        self.Q = []; self.W = []          # W: per-dof complex angular basis (2M+1, n_j) for the per-harmonic PC
+        cache = {}; self.isband = []                        # v101: Q/W depend only on the column set -> build once per distinct set
+        for j in range(C.n):
+            if any(e not in outer for e in sup[j]): key = 'band'         # touches the inner zone: Fourier band only
+            else: key = tuple(sorted(sup[j] & set(outer)))               # (zone convention: r_d node dofs carry M_in)
+            if key not in cache:
+                fl = band if key == 'band' else [v for e in key for v in Hcols[e]]
+                if key == 'band': Wk = np.array(fl).T                     # v101: exact selection (keeps Wm sparse)
+                else:
+                    U, sv, _ = np.linalg.svd(np.array(fl).T, full_matrices=False); Wk = U[:, sv > tol*sv.max()]
+                cache[key] = (orth_blocks(packcols(fl)), Wk)
+                log(f"[galred] basis set {key if key == 'band' else key[:3]} built ({len(cache)} sets, dof {j}/{C.n})")
+            self.Q.append(cache[key][0]); self.W.append(cache[key][1]); self.isband.append(key == 'band')
+        self.log = log
+        self.dims = [q.shape[1] for q in self.Q]; self.N = sum(self.dims) + 1
+        off = np.concatenate([[0], np.cumsum(self.dims)])           # v101: batch dofs sharing one Q (one GEMM per set)
+        self.groups = []
+        for key, (Qk, _) in cache.items():
+            J = np.array([j for j in range(C.n) if self.Q[j] is Qk]); d = Qk.shape[1]
+            self.groups.append((Qk, J, off[J][None, :] + np.arange(d)[:, None]))
+        log(f"[galred] K={K} M={M} n_radial={C.n} outer elems {outer} (trunc err {max(self.trunc.values()):.1e}); reduced N={self.N} vs full {gc.x_len(size)}")
+    def full(self, y):
+        X = np.zeros((self.nS, self.n))
+        for Qk, J, I in self.groups: X[:, J] = Qk @ y[I]
+        if getattr(self.C, 'zone', None) is not None:          # zone size: hand gal its zone-packed vector
+            return gc.pack_x(gf.unpack(X, self.K, self.M, -1), y[-1], self.S)
+        return np.concatenate([X.ravel(), [y[-1]]])
+    def red(self, xf):
+        if getattr(self.C, 'zone', None) is not None:
+            X = gf.pack(self.C.zone.unpack(np.asarray(xf[:-1], float)), -1)
+        else:
+            X = np.asarray(xf[:-1]).reshape(self.nS, self.n)
+        return self._proj(X, xf[-1])
+    def _proj(self, X, last):
+        out = np.zeros(self.N)
+        for Qk, J, I in self.groups: out[I] = Qk.T @ X[:, J]
+        out[-1] = last; return out
+    def F(self, y): return self.red(gc.residual(self.full(y), self.S))
+    def Jv(self, y, v): return self.red(gj.jac_action(self.full(y), self.full(v), self.S))
+
+    # ---------------- reduced Oseen PC: per harmonic k, (W^H B_k W)^{-1} with B_k = gal_jac block (k-diagonal Oseen + closure)
+    def _rss(self):
+        try: return int([l for l in open('/proc/self/status') if l.startswith('VmRSS')][0].split()[1])/2**20
+        except Exception: return -1.0
+    def build_pc(self, y, use_cache=False):
+        import scipy.sparse as sp, scipy.linalg as sl, gal_jac as J, gal_pc as GP
+        C = self.C; K, M, n = self.K, self.M, self.n; nm = 2*M + 1
+        c, Om = gc.unpack_x(self.full(y), self.S)
+        Cz = C if getattr(C, 'zone', None) is not None else None
+        if Cz is not None: C = C._zfull if hasattr(C, '_zfull') else C
+        rows, cols, vals = [], [], []; off = 0
+        for j, Wj in enumerate(self.W):
+            mi, ci = np.nonzero(np.abs(Wj) > 0)
+            rows.append(mi*n + j); cols.append(off + ci); vals.append(Wj[mi, ci]); off += Wj.shape[1]
+        Wm = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nm*n, off))
+        self.Wm = Wm; self.lu = []
+        for k in range(K + 1):
+            bmk = int(os.environ.get('RED_BM', '1')) if k <= int(os.environ.get('RED_BM1_KMAX', '999')) else 0   # v120: m-bandwidth knob (test)
+            self.log(f"[galred] PC k={k}: start, RSS {self._rss():.1f} GB")
+            cdir = os.environ.get('PC_CACHE_DIR'); cf = None; hit = False      # v112: per-k split blocks saved to disk
+            if cdir and os.environ.get('RED_PC_SPLIT', '1') == '1':
+                os.makedirs(cdir, exist_ok=True); tag = f"{self.S}|N{self.N}|bm{bmk}"
+                cf = os.path.join(cdir, f'k{k:02d}.npz'); hit = use_cache and _pc_cache_ok(cf, tag)
+            if hit: B = None; self.log(f"[galred] PC k={k}: loading cached blocks {cf}")
+            elif Cz is not None and os.environ.get('RED_COMPACT', '1') == '1':   # v101: per-m active blocks, never dense (nm,n,n)
+                Bc = J.block(Cz, c, Om, k, k, bmk, compact=True); Az = J._act_idx(Cz); rr, cc, vv = [], [], []
+                for (m, dm), Bb in Bc.items():
+                    if Bb.size == 0: continue
+                    I_, J_ = np.nonzero(Bb); ra, ca = Az[m + M], Az[m + dm + M]
+                    rr.append((m + M)*n + ra[I_]); cc.append((m + dm + M)*n + ca[J_]); vv.append(Bb[I_, J_])
+                self.log(f"[galred] PC k={k}: compact blocks done ({len(Bc)} blocks), RSS {self._rss():.1f} GB"); del Bc
+                B = sp.csr_matrix((np.concatenate(vv), (np.concatenate(rr), np.concatenate(cc))), shape=(nm*n, nm*n)); del rr, cc, vv
+                self.log(f"[galred] PC k={k}: B nnz {B.nnz} ({B.nnz/(nm*n):.0f}/row), RSS {self._rss():.1f} GB")
+            else:
+                B = J.block(C, c, Om, k, k, bmk).tocsr()
+            if C.use_bc_rows and not hit:
+                kept, band = _kept_band(C, Om, k, bmk); ti = np.asarray(C.basis.trace_idx); r_, c_, v_ = [], [], []
+                for key in set(kept) | set(band):
+                    D = kept.get(key, 0) - band.get(key, 0)
+                    if np.any(D):
+                        tt, jj = np.nonzero(D); r_.append(key[0]*n + ti[tt]); c_.append(key[1]*n + jj); v_.append(D[tt, jj])
+                if r_: B = B + sp.csr_matrix((np.concatenate(v_), (np.concatenate(r_), np.concatenate(c_))), shape=B.shape)
+            import scipy.sparse.linalg as spla, scipy.linalg as sla
+            import time as _t; t1 = _t.time()
+            if os.environ.get('RED_PC_SPLIT', '1') == '1':      # v101: inner (Fourier band) sparse LU + outer (Hermite) dense LU, block Gauss-Seidel
+                if k == 0:
+                    ci = np.concatenate([np.full(Wj.shape[1], bool(b_)) for Wj, b_ in zip(self.W, self.isband)])
+                    self.ii, self.oo = np.nonzero(ci)[0], np.nonzero(~ci)[0]
+                    Wi = Wm[:, self.ii].tocsc(); self.ri = np.asarray(abs(Wi).argmax(0)).ravel()   # selection: column -> full row
+                    self.Wo = Wm[:, self.oo].tocsc(); self.split = []
+                ri, Wo = self.ri, self.Wo
+                if os.environ.get('RED_B_F32') == '1': B = B.astype(np.complex64).astype(complex)   # test: f32-rounded Jacobian blocks
+                if hit: A11, A21, A22, A12 = _pc_cache_load(cf)
+                else:
+                    B = B.tocsr(); Br = B[ri]                           # v115: no full B@Wo product (it peaked at ~75 GB and OOM'd at k=15)
+                    A11 = Br[:, ri].tocsc(); A12 = (Br @ Wo).tocsr(); del Br
+                    A21 = (Wo.conj().T @ B.tocsc()[:, ri]).tocsr(); WoH = Wo.conj().T.tocsr(); parts = []
+                    cs = int(os.environ.get('RED_PROJ_CHUNK', '2000'))
+                    for j0 in range(0, Wo.shape[1], cs):                  # A22 = Wo^H B Wo, column chunks -> bounded transient
+                        parts.append((WoH @ (B @ Wo[:, j0:j0 + cs])).tocsc())
+                    A22 = sp.hstack(parts).tocsc(); del parts, WoH, B
+                    if cf: self.log(f"[galred] PC k={k}: " + (f"blocks saved to {cf}" if _pc_cache_save(cf, tag, A11, A21, A22, A12) else "disk low, blocks NOT cached"))
+                pdt = np.complex64 if os.environ.get('RED_PC_F32', '0') == '1' else np.complex128     # v101: PC in single precision
+                self.log(f"[galred] PC k={k}: split dims inner {A11.shape[0]} (nnz {A11.nnz/A11.shape[0]:.0f}/row), outer {A22.shape[0]}, RSS {self._rss():.1f} GB")
+                self.log(f"[galred] PC k={k}: outer block nnz {A22.nnz/A22.shape[0]:.0f}/row (sparse LU)")
+                lu1 = spla.splu(A11.astype(pdt), permc_spec='COLAMD')
+                if k == 0: self.odof = np.concatenate([np.full(Wj.shape[1], j) for j, (Wj, b_) in enumerate(zip(self.W, self.isband)) if not b_])
+                lu2 = _BorderBandLU(A22, self.odof, self.dofcen); del A22   # v101: banded + bordered boundary (trace) rows
+                self.log(f"[galred] PC k={k}: outer banded LU kl {lu2.kl} ku {lu2.ku}, border {lu2.nS}, {lu2.gb:.2f} GB")
+                self.split.append((lu1, lu2, A21, A12)); self.lu.append(None)
+                bpe = 8 if pdt == np.complex64 else 16
+                gb = ((lu1.L.nnz + lu1.U.nnz)*bpe + (A21.nnz + A12.nnz)*16)/2**30 + lu2.gb
+                dimA = A11.shape[0] + len(self.oo); per = (lu1.L.nnz + lu1.U.nnz)/A11.shape[0]
+            else:
+                Ar = (Wm.conj().T @ (B @ Wm)).tocsc(); del B
+                self.log(f"[galred] PC k={k}: Ar dim {Ar.shape[0]} nnz {Ar.nnz} ({Ar.nnz/Ar.shape[0]:.0f}/row), RSS {self._rss():.1f} GB")
+                self.lu.append(spla.splu(Ar, permc_spec='COLAMD'))
+                gb = (self.lu[-1].L.nnz + self.lu[-1].U.nnz)*16/2**30; dimA = Ar.shape[0]; per = (self.lu[-1].L.nnz + self.lu[-1].U.nnz)/dimA
+            self.pc_gb = getattr(self, 'pc_gb', 0)*(k > 0) + gb
+            proj = self.pc_gb + gb*(K - k)                       # v101: memory guard (fail cleanly, never OOM)
+            self.log(f"[galred] PC k={k}: dim {dimA}, LU {gb:.2f} GB ({per:.0f}/row), total {self.pc_gb:.1f} GB, projected {proj:.0f} GB, "
+                     f"RSS {self._rss():.1f} GB ({_t.time()-t1:.0f}s)")
+            _trim_heap(); self.log(f"[galred] PC k={k}: RSS after heap trim {self._rss():.1f} GB")   # v114: return freed block memory to the OS
+            if proj > float(os.environ.get('PC_MEM_GB', '200')):
+                raise SystemExit(f"ABORT (PC memory): projected {proj:.0f} GB > PC_MEM_GB; set RED_BM1_KMAX lower")
+    def pc_apply(self, v):
+        import scipy.linalg as sl
+        K, M, n = self.K, self.M, self.n; nm = 2*M + 1
+        c, w = gc.unpack_x(self.full(v), self.S)
+        out = np.zeros_like(c)
+        def one(k):                                                  # v116: harmonics are independent -> threads
+            z = self.Wm.conj().T @ c[K + k].reshape(nm*n)
+            if self.lu[k] is None:                                   # split PC: block lower Gauss-Seidel
+                lu1, lu2, A21, A12 = self.split[k]                   # symmetric block Gauss-Seidel
+                b1, b2 = z[self.ii], z[self.oo]
+                f1 = lambda r: lu1.solve(r.astype(lu1.L.dtype)).astype(complex); f2 = lambda r: lu2.solve(r)
+                x1 = f1(b1); x2 = f2(b2 - A21 @ x1)
+                if os.environ.get('RED_SGS', '1') == '1': x1 = f1(b1 - A12 @ x2)
+                xs = np.empty_like(z); xs[self.ii] = x1; xs[self.oo] = x2
+                u = self.Wm @ xs
+            else:
+                u = self.Wm @ self.lu[k].solve(z)
+            out[K + k] = u.reshape(nm, n)
+            if k > 0: out[K - k] = np.conj(u.reshape(nm, n))[::-1]
+        nt = int(os.environ.get('RED_PC_THREADS', '1'))
+        if nt > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            if getattr(self, '_pool', None) is None: self._pool = ThreadPoolExecutor(nt)
+            list(self._pool.map(one, range(K + 1)))
+        else:
+            for k in range(K + 1): one(k)
+        out = gf.P_S(gf.make_real(out), -1)
+        X = gf.pack(out, -1)
+        return self._proj(X, w)
