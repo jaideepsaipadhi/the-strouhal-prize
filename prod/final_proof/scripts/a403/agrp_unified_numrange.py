@@ -50,7 +50,7 @@ PAD = 1+1e-10
 gf = float(g.lower())/PAD; epsf = up(e0)*PAD; epf = up(1/R0.sqrt())*PAD; Tf = up(T)*PAD; Cf = up(C)*PAD
 ag0 = e0*((CL+e0*lk/(1-e0*T))/(1-e0*CL)+Z/(g*(1-e0*T)))
 s1g = (1/g+1/g**2).sqrt(); d2 = 2*(nu/R0)*((1+ag0)+s1g+1/g)**2/g; d2f = up(d2)*PAD   # d2 at a_g(eps0) (r8c convention)
-ag = lambda ee: ee*((up(CL)+ee*up(lk/(1-e0*T)))/(1-ee*up(CL))+up(Z)/(gf*(1-ee*up(T))))*PAD
+ag = (lambda ee: float(ENV('AG2'))*ee*ee*PAD) if ENV('AG2') else lambda ee: ee*((up(CL)+ee*up(lk/(1-e0*T)))/(1-ee*up(CL))+up(Z)/(gf*(1-ee*up(T))))*PAD
 Da = lambda p: p*(F0/(1-p*F0)+(F0+F1)/gf+B0*cd)*PAD
 eps = lambda s: epsf*math.exp(-max(s, 0)/2)
 a_of = lambda s: ag(eps(s))+Da(epf*math.exp(-max(s, 0)/2))+d2f*(math.exp(-max(s, 0)) if D2DEC else 1)
