@@ -26,3 +26,20 @@ The near field (r ≤ 5) is already at 1e-5 with M = 48.
 4. Street-phase factoring per harmonic (v100), radially: already identified, so radial refinement is not the bottleneck.
 
 **Recommendation:** lever 2 first. It is cheaper to build on the existing gal code and probably gives ×4–8 in M. Measure ‖PF‖ against M with the map before deciding on lever 1.
+
+## Addendum: sine-map gain, model estimate (map_model.py)
+Model wake profile (Gaussian in angle with sd √(2ν/r), times angular structure). Fourier modes needed for 1e-8 relative accuracy, plain against the sine map θ = θ̃ − (1−δ)sin θ̃
+(best δ):
+
+| r | angular sd | plain M | mapped M | gain |
+|---|---|---|---|---|
+| 20 | 0.063 | 104 | 41 (δ 0.3) | ×2.5 |
+| 50 | 0.040 | 162 | 50 (δ 0.2) | ×3.2 |
+| 100 | 0.028 | 229 | 58 (δ 0.2) | ×3.9 |
+
+The gain is **×2.5–4** (below the ×4–8 guessed above). A single global δ is a compromise across r. An r-dependent δ(r) recovers ~×4 at every r.
+Caveat: the real orbit has O(1)-sized street vortices whose angular extent at r = 100 is ~1/r, so the real plain-M requirement is likely larger than the Gaussian model's. The
+relative gain of the map is similar, since it concentrates resolution in the same sector.
+**Implementation scope in gal:** θ̃-Fourier basis with metric 1/θ'(θ̃, r) in every θ-derivative (velocity, vorticity, Laplacian), products done pseudospectrally on
+the θ̃ grid (unchanged), the wall and DtN rows (map = identity near r = 1 if δ(r) → 1 there), the Oseen preconditioner (approximate: frozen metric), and strongres3. Estimated
+several sessions of careful engineering plus validation against the unmapped solver at modest M.
