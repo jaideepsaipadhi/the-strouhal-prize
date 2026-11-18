@@ -1,0 +1,21 @@
+=== PART A: orbit rows (float; IND on the orbit band, POD for x >= R0) | /tmp/re50b/orbit.npz
+  x   55.00  D_eff 1.4102 A_eff 1.9891 | F0..3 0.619 0.550 0.728 0.847 F0t 0.301 F1t 0.199 B0 0.382 | tail: c 0.533 c' 0.191 c'' 0.165 b 2.236 c_t 1.027 | f 1.370 f' 0.384 | d_eta(mode) 2.43 spec-tail 3.0e-02 UNRESOLVED
+  x   60.25  D_eff 1.4110 A_eff 1.9901 | F0..3 0.597 0.538 0.715 0.837 F0t 0.228 F1t 0.143 B0 0.323 | tail: c 0.531 c' 0.195 c'' 0.183 b 2.962 c_t 1.424 | f 1.393 f' 0.396 | d_eta(mode) 2.54 spec-tail 4.9e-02 UNRESOLVED
+  x   65.50  D_eff 1.4151 A_eff 1.9959 | F0..3 0.577 0.528 0.706 0.833 F0t 0.258 F1t 0.170 B0 0.384 | tail: c 0.559 c' 0.262 c'' 0.229 b 3.175 c_t 1.702 | f 1.419 f' 0.411 | d_eta(mode) 2.65 spec-tail 6.7e-02 UNRESOLVED
+  x   70.75  D_eff 1.4203 A_eff 2.0033 | F0..3 0.558 0.520 0.699 0.832 F0t 0.256 F1t 0.168 B0 0.428 | tail: c 0.591 c' 0.337 c'' 0.274 b 2.577 c_t 1.602 | f 1.445 f' 0.425 | d_eta(mode) 2.75 spec-tail 8.7e-02 UNRESOLVED
+  x   76.00  D_eff 1.4247 A_eff 2.0095 | F0..3 0.542 0.515 0.696 0.834 F0t 0.247 F1t 0.169 B0 0.461 | tail: c 0.599 c' 0.388 c'' 0.343 b 1.645 c_t 1.333 | f 1.467 f' 0.437 | d_eta(mode) 2.85 spec-tail 1.1e-01 UNRESOLVED
+  x   81.25  D_eff 1.4272 A_eff 2.0131 | F0..3 0.530 0.514 0.696 0.838 F0t 0.247 F1t 0.181 B0 0.390 | tail: c 0.581 c' 0.407 c'' 0.392 b 1.721 c_t 1.316 | f 1.483 f' 0.445 | d_eta(mode) 2.95 spec-tail 1.2e-01 UNRESOLVED
+  x   86.50  D_eff 1.4276 A_eff 2.0137 | F0..3 0.520 0.514 0.697 0.843 F0t 0.279 F1t 0.213 B0 0.534 | tail: c 0.547 c' 0.397 c'' 0.405 b 2.956 c_t 1.883 | f 1.494 f' 0.451 | d_eta(mode) 3.04 spec-tail 1.4e-01 UNRESOLVED
+  x   91.75  D_eff 1.4264 A_eff 2.0119 | F0..3 0.508 0.514 0.699 0.847 F0t 0.323 F1t 0.249 B0 0.687 | tail: c 0.514 c' 0.371 c'' 0.389 b 4.414 c_t 2.390 | f 1.504 f' 0.455 | d_eta(mode) 3.13 spec-tail 1.6e-01 UNRESOLVED
+  x   97.00  D_eff 1.4239 A_eff 2.0083 | F0..3 0.491 0.512 0.698 0.850 F0t 0.361 F1t 0.278 B0 0.840 | tail: c 0.504 c' 0.337 c'' 0.330 b 5.702 c_t 3.338 | f 1.517 f' 0.461 | d_eta(mode) 3.22 spec-tail 1.7e-01 UNRESOLVED
+wrote /tmp/re50b/rows100.json
+ROWS F0 0.6186 F1 0.5501 F2 0.7277 F3 0.8497 F0t 0.3615 F1t 0.2783 B0 0.8401 Tc0 0.5991 Tc1 0.4074 Tc2 0.4046 Tb 5.7015 Tft 3.3382 f0 1.5173 f1 0.4613 f1t 0.2783 Tf1 0.4074
+Traceback (most recent call last):
+  File "/home/claude/the-strouhal-prize/prod/final_proof/scripts/a314/rows314.py", line 233, in <module>
+    assemble(rw)
+    ~~~~~~~~^^^^
+  File "/home/claude/the-strouhal-prize/prod/final_proof/scripts/a314/rows314.py", line 117, in assemble
+    g = 0.970900 if E.get('R0V', '300') == '300' else float(E['G314'])          # r8c g lower bound at R0 300 (ag314 log); other R0: pass G314
+                                                            ~^^^^^^^^
+  File "<frozen os>", line 717, in __getitem__
+KeyError: 'G314'
