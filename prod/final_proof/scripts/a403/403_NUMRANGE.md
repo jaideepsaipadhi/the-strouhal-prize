@@ -35,3 +35,21 @@ norm constants (C, T, level 2), not the ε-perturbation.
 3. **The flux-mode coupling** (φ₁ ↔ Q, leak l ≈ 1.83) is outside Q. It must be routed through the border as before; check that its constants do not re-dominate.
 4. Replace the norm constants consistently in **gam()** (level 1) and the **level-2 / window** constants (Γ₁, C_L̃), not only in a_g (here only Z and C_L were swapped).
 5. Below R₀ ≈ 100 the interior/exterior pieces (EXT-XBAR, 105 exterior, Z2_par) tighten. Their R₀-dependence must be re-scanned.
+
+## 5. Follow-up (same day): capped weight and identity search
+**Owed item 2, capped weight (capped.py).** Same Galerkin test in the weight w² = e^{η²/4} (|η| ≤ R), continued by a power |η|^γ (C⁰ join):
+
+| weight | μ_W = sup Re⟨Mh,h⟩_W/⟨Λh,h⟩_W (Q, NN = 41) |
+|---|---|
+| pure Gaussian | 0 (1e-15) |
+| R = 6, γ = 6.8 (doc 8c's final weight) | **0.0013** |
+| R = 6, γ = 5.0 | 0.0005 |
+| R = 8, γ = 6.8 | 0.00001 |
+
+The weight's tail picks up a tiny positive symmetric part (O(1e-3)) **instead of the norm-sum 2.4**. That is negligible for the loop (the scan used 0.01).
+Caveat: in the capped weight sym(Λ)_W has a near-zero bottom eigenvalue in the Hermite basis (the polynomial tail zone is poorly represented by Hermite functions).
+A basis adapted to the tail zone is needed for a rigorous version.
+**Owed item 1, identity search.** sym(M) on Q has a geometrically decaying negative spectrum (−10.1, −4.4, −2.0, −0.86, …, ratio ≈ 0.44) plus a near-null space.
+That is consistent with −(positive smooth-kernel operator), but a least-squares fit to 8 natural Gaussian-weighted quadratic forms leaves a 9 % residual.
+**No closed-form identity found yet.** Route for rigour: arb Galerkin on Q (agrp_phi.py's quadrature machinery) plus a tail bound for modes > NN. The form-relative
+tail is controlled because ‖Λ^{-1/2}MΛ^{-1/2}‖ ≈ 0.96 is bounded, so the tail contributes ≤ 0.96·(projection error), which decays with NN.
