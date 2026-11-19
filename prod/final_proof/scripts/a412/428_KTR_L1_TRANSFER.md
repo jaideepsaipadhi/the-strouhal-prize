@@ -1,0 +1,67 @@
+# 428 — K_tr, L¹ trace rows (L_f, L_d): ring→line transfer reduced to one adjoint supersolution; leading constant 1
+
+Status 2026-11-19. REDUCED (proof structure complete; the supersolution inequality is stated and checked to leading order, not yet verified as an arb inequality).
+Continues 367's open item ("L_f, L_d need an L¹ transfer lemma; expected C ≈ 1").
+
+## Setting
+- **Domain and equation (367):** E = {r > R₀}, and k = 0 exterior vorticity Lω := ∂ₓω − νΔω = 0 in E, ω → 0 at ∞.
+- **Γ = {r = R₀}:** the ring.
+- **ℓ = {x = R₀, |y| < R₀}:** the trace line. It touches Γ at (R₀, 0).
+- **a(y) = √(R₀² − y²):** the right half-ring is x = a(y).
+- **Lens Λ = {a(y) < x < R₀}:** the region between that half-ring and ℓ.
+
+## Target lemma
+∫_ℓ |ω| dy ≤ (1 + δ̄) ∫_{Γ ∩ {x > 0}} |ω| n_x dσ ≤ (1 + δ̄) ∫_Γ |ω| dσ, with δ̄ small (O(ν/R₀) plus corner terms).
+Here n_x dσ = dy along the arc. **The leading constant is exactly 1:** each horizontal line y = const carries the ring value at (a(y), y) to ℓ, and lateral
+diffusion only redistributes mass. 368's crude barrier gave ×15–600.
+
+## Proof structure
+1. **Kato:** |ω| is a weak subsolution, L|ω| ≤ 0 (no zeroth-order term). Let v be the exterior solution with v = |ω| on Γ. Then |ω| ≤ v (367's maximum principle).
+2. **Duality:** let w ≥ 0 solve L*w = −∂ₓw − νΔw = H¹⌊ℓ in E, with w = 0 on Γ and w → 0. Green's identity gives ∫_ℓ v dy = ∫_Γ v·m dσ,
+   with m = ν∂_n w ≥ 0 (n into E). The convective boundary term vanishes since w = 0 on Γ.
+3. **Comparison:** if w̄ ≥ 0, L*w̄ ≥ H¹⌊ℓ and w̄ = 0 on Γ, then w ≤ w̄ and m ≤ ν∂_n w̄.
+   So the lemma reduces to **one adjoint supersolution with ν∂_n w̄ ≤ (1 + δ)n_x on the right half-arc**.
+
+## Exact 1-D model (leading order)
+Per horizontal line (drop ∂_yy): −w′ − νw″ = δ_{x=R₀} on (a, ∞), w(a) = 0, w → 0. Solution:
+w = 1 − e^{−(x−a)/ν} on (a, R₀), and w = (1 − e^{−L/ν})e^{−(x−R₀)/ν} beyond, with L = R₀ − a. So νw′(a) = 1 per unit y, i.e. per unit arc
+m = n_x, total ∫_Γ m dσ = ∫ dy = 2R₀ = |ℓ| ✓.
+
+## Supersolution candidates and what was checked
+- **(A) x-profile w̄ = 1 − e^{−(x−a(y))/ν} in Λ (continued as above beyond ℓ).**
+  - The 1-D part is exact.
+  - Curvature defect: L*w̄ = −νw̄_yy = e^{−t/ν}[(a′)²/ν + a″]. This is ≥ 0 iff y²a ≥ νR₀². So it fails in the tangency strip |y| < √(νR₀) ≈ 2 and within ≈ ν of the corners y = ±R₀.
+    The strip defect is ≥ −e^{−t/ν}/R₀ and is absorbed by adding (R₀ − x)/R₀ (since L* of it = 1/R₀).
+  - **But** ν∂_n w̄ on Γ equals ∂_n(x − a(y)) = R₀/a = 1/n_x, not n_x. This w̄ has a steep y-dependence through a(y), so its gradient is not normal to Γ.
+    The resulting bound ∫ v/n_x dσ = ∫ v dy/n_x² is useless near the top and bottom of the ring.
+  - ⇒ **(A) is valid but too weak. Rejected.**
+- **(B) boundary-normal profile w̄ = χ(x, y)·(1 − e^{−d·n_x/ν}).** Here d = r − R₀ and n_x = x/r, so the layer thickness ν/n_x matches the horizontal crossing.
+  χ is a cutoff equal to 1 on Λ and decaying past ℓ like (A).
+  - On Γ: ν∂_r w̄ = n_x ✓ (the 1-D value).
+  - **Not yet verified:** L*w̄ ≥ H¹⌊ℓ in E. The terms come from the angular dependence of n_x (O(ν/R₀) relative), the cutoff χ across ℓ (jump condition: ν[w̄ₓ] ≤ −1 needs
+    1 − e^{−d n_x/ν} ≈ 1 on ℓ, true except in the tangency strip, where d ≈ y²/2R₀ ≪ ν), and the corners.
+  - Expected δ̄ = O(ν/R₀) + O((ν/R₀)^{1/3}) from the corners ≈ 0.07·C at Re 50, R₀ = 100.
+  - **Owed:** these inequalities as explicit 1-D arb checks (same style as 367's sup.py).
+
+## Consequence for K_tr
+- **Transfer rows:**
+  - sup rows (T_W, S_f, S_φ): factor 1 (367, PROVED);
+  - L¹ rows (L_f, L_d): factor 1 + δ̄ in ∫_Γ|ω|dσ (this doc, REDUCED to (B)).
+- **K_tr** = (transfer factor ≈ 1 + δ̄) × (interior factor: residual → ring trace norm of J_int⁻¹). The interior factor is an orbit-side number from the
+  certified core inverse (certinv2 trace rows).
+- **Pass line (380):**
+  - The pass line is K_tr ≤ 1.17 (street Z₁ 0.32) to 1.72 (0.174), so the interior factor must be ≲ 1.1–1.6.
+  - 380's numbers are at Re 65 / R₀ = 300. They must be re-derived for Re 50 / R₀ = 100, with the street coupling G redone using the true street (425–427).
+
+## Update (same day): candidate (B) checked numerically (supB.py, supC.py; sympy-exact L*, dense sampling, ν = 0.04, R₀ = 100; float, IND)
+w̄ = 1 − e^{−t} + c·t e^{−t}, t = (r − R₀)x/(rν) (boundary-normal layer of thickness ν/n_x). On Γ: ν∂_n w̄ = (1 + c)n_x ⇒ m ≤ (1 + c)n_x.
+- L*(1 − e^{−t}) alone is slightly negative (≈ −e^{−t}/R₀ near the ring, larger 2-D defects only where e^{−t} is negligible); L*(t e^{−t}) > 0 there, so a small c fixes it.
+- Least c (sampled over the lens, restricted to |y| ≤ y_cap):
+| y_cap | 50 | 80 | 90 | 95 | 98 | 99 | 99.9 |
+|---|---|---|---|---|---|---|---|
+| c | 0.006 | 0.016 | 0.029 | **0.049** | 0.091 | 0.141 | 0.78 |
+- **⇒ transfer factor ≤ 1.05 for the part of ℓ with |y| ≤ 95**; it degrades only in the corner strips |y| ∈ [95, 100] (n_x ≤ 0.31, ring nearly vertical).
+- Corner strips: bound them by the sup rows instead (factor 1, 367): ∫_{ℓ, |y|>95}|ω| ≤ 10·sup_ℓ|ω| ≤ 10·sup_Γ|ω|. (Splitting ℓ requires the adjoint source on
+  |y| < 95 only; w̄ is then needed only as a supersolution off ℓ_in — the corner region gets the min of w̄ and the 367 barrier.)
+- **Status: L¹ rows: factor ≤ 1.05 (+ a sup-row corner term) — REDUCED to arb verification of two explicit 1-D/2-D inequalities on the lens.**
+  Replaces the ×15–600 crude bound; K_tr is now governed by the orbit-side interior trace factor.
