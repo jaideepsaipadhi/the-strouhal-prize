@@ -52,15 +52,17 @@ if wprev is not None:
             with np.errstate(divide='ignore'): jac = 2 * LL / (1 - t) ** 2
             jac[-1] = 0.0; ws[idx] += w * jac
     we = ccw(NEw) * EM
-    Xs = np.where(fin, xf, 1.0).reshape(ns, ne)
+    xfW = Wd['xf']; finW = np.isfinite(xfW)
+    Xs = np.where(finW, xfW, 1.0).reshape(ns, ne)
     WdA = ((ws[:, None] * Xs) * (we[None, :] * np.sqrt(nu * Xs))).ravel()
-    WdA = np.where(fin & (np.where(fin, xf, np.inf) < 1e6), WdA, 0.0)
-    WX, WY = np.where(fin, xf, 0.0), yv
-    Wom = {0: np.where(fin, Wd['Wv'] / np.where(fin, xf, 1), 0.0)}
-    for k in range(1, KW + 1): Wom[k] = Wd['a%d' % k] * np.exp(1j * k * Wd['Phi1'])
+    WdA = np.where(finW & (np.where(finW, xfW, np.inf) < 1e6), WdA, 0.0)
+    WX, WY = np.where(finW, xfW, 0.0), np.where(finW, Wd['ef'] * np.sqrt(nu * np.where(finW, xfW, 1.0)), 0.0)
+    Wom = {0: np.where(finW, Wd['Wv'] / np.where(finW, xfW, 1), 0.0)}
+    KWp = int(Wd['KW'])
+    for k in range(1, KWp + 1): Wom[k] = Wd['a%d' % k] * np.exp(1j * k * Wd['Phi1'])
     # k >= 1: oscillatory (phase e^{ik Phi}); resample the smooth envelope a_k on a fine s-grid per finite domain and integrate the phase exactly
     UC0 = float(os.environ.get('UC0', 0.0245)); OmW = Om
-    etaW = Wd['eta']; FX, FY, FW, FA = [], [], [], {k: [] for k in range(1, KW + 1)}
+    etaW = Wd['eta']; FX, FY, FW, FA = [], [], [], {k: [] for k in range(1, KWp + 1)}
     for d in range(len(XE) - 1):
         if XE[d] >= 2000 - 1e-9: break
         idx = np.arange(first[d], last[d] + 1); Nn = len(idx) - 1; tn = -np.cos(np.pi * np.arange(Nn + 1) / Nn)
@@ -71,7 +73,7 @@ if wprev is not None:
         Bm = (wb / dd) / np.sum(wb / dd, axis=1, keepdims=True)          # (NF, Nn+1) barycentric
         zz = np.linspace(60.0, xb, 20001); f_ = -OmW / (1 - UC0 * np.sqrt(130.0 / zz))
         Phz = np.concatenate([[0], np.cumsum(0.5 * (f_[1:] + f_[:-1]) * np.diff(zz))]); Ph = np.interp(xm, zz, Phz)
-        for k in range(1, KW + 1):
+        for k in range(1, KWp + 1):
             Ak = Wd['a%d' % k].reshape(ns, ne)[idx]                         # (Nn+1, ne)
             FA[k].append(((Bm @ Ak) * np.exp(1j * k * Ph)[:, None]).ravel())
         FX.append(np.repeat(xm, ne)); FY.append((np.sqrt(nu * xm)[:, None] * etaW[None, :]).ravel())
@@ -86,7 +88,7 @@ def BS(k, tx, ty):
     res = np.zeros(len(tx), complex)
     srcs = [(PX[keepP], PY[keepP], Pom[k][keepP] * PdA[keepP])]
     if wprev is not None and k == 0: srcs.append((WX[WdA > 0], WY[WdA > 0], Wom[k][WdA > 0] * WdA[WdA > 0]))
-    if wprev is not None and 1 <= k <= KW: srcs.append((FX, FY, FA[k] * FW))
+    if wprev is not None and k in FA: srcs.append((FX, FY, FA[k] * FW))
     for sx, sy, q in srcs:
         for i in range(0, len(tx), 64):
             d2 = (tx[i:i + 64, None] - sx[None, :]) ** 2 + (ty[i:i + 64, None] - sy[None, :]) ** 2
@@ -155,11 +157,12 @@ print('W done; rerun couple with WPREV to include W vorticity in BS/H.' if wprev
 # ---- 4. traces on r = 100 and g
 Wd2 = np.load(wout)
 NTT = 4 * M + 4; tht = 2 * np.pi * np.arange(NTT) / NTT; dr = np.cos(np.pi * np.arange(9) / 8) * 0.5; rr = 100 + dr
-def w_psi(k, x, y):
+def w_psi(k, x, y, which='psi'):
     """psi_k from the W solution at (x, y) inside the strip (barycentric in s per domain, in eta)."""
     s1, first, last, XE, LL, NEw = Wd2['s1'], Wd2['first'], Wd2['last'], Wd2['XE'], float(Wd2['LL']), int(Wd2['NE'])
     ns, ne = len(s1), NEw + 1; eta = Wd2['eta']
-    F = (Wd2['phi'] if k == 0 else Wd2['ps%d' % k] if ('ps%d' % k) in Wd2.files else None)
+    if which == 'om': F = Wd2['Wv'] if k == 0 else (Wd2['a%d' % k] if ('a%d' % k) in Wd2.files else None)
+    else: F = (Wd2['phi'] if k == 0 else Wd2['ps%d' % k] if ('ps%d' % k) in Wd2.files else None)
     if F is None: return None
     out_ = np.zeros(len(x), complex)
     for i, (xx, yy) in enumerate(zip(x, y)):
@@ -170,6 +173,7 @@ def w_psi(k, x, y):
         col = (w / dd) @ F.reshape(ns, ne)[idx] / np.sum(w / dd)
         et = yy / np.sqrt(nu * xx); w2 = np.r_[0.5, np.ones(NEw - 1), 0.5] * (-1) ** np.arange(NEw + 1); d2 = et - eta; d2[abs(d2) < 1e-13] = 1e-13
         out_[i] = np.sum(w2 * col / d2) / np.sum(w2 / d2)
+    if which == 'om' and k == 0: return out_ / x
     if k == 0: return out_ + y
     return out_ * np.exp(1j * k * np.array([np.interp(xx, Wd2['xf'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1], Wd2['Phi1'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1]) for xx in x]))
 cl = gb.closure_for(M, 100.0, 50.0)
@@ -177,7 +181,7 @@ D = float(np.real(gb.drag_functional(core.basis, c, 0.04)[0][K]))
 gA = np.zeros((2 * K + 1, 2 * M + 1), complex); gB = np.zeros_like(gA)
 Tsave = {}
 for k in range(0, K + 1):
-    P = np.zeros((len(rr), NTT), complex)
+    P = np.zeros((len(rr), NTT), complex); PO = np.zeros((len(rr), NTT), complex)
     for i, r_ in enumerate(rr):
         tx, ty = r_ * np.cos(tht), r_ * np.sin(tht)
         etaT = np.abs(ty) / np.sqrt(nu * tx.clip(1)); strip = (tx >= X0W) & (etaT <= 7.5)
@@ -188,6 +192,11 @@ for k in range(0, K + 1):
                 z_ = np.clip((etaT[strip] - 4.5) / 3.0, 0, 1); chi = 1 - z_ ** 3 * (10 - 15 * z_ + 6 * z_ ** 2)   # C2 step 1 -> 0 on eta 4.5..7.5
                 v[strip] = chi * wv + (1 - chi) * v[strip]
         P[i] = v
+        wo = np.zeros(NTT, complex)
+        if k <= KW and strip.any():
+            wv2 = w_psi(k, tx[strip], ty[strip], 'om')
+            if wv2 is not None: wo[strip] = chi * wv2
+        PO[i] = wo
     Pm = np.fft.fft(P, axis=1) / NTT                           # (9, NTT) Fourier in theta
     Pm = np.concatenate([Pm[:, -M:], Pm[:, :M + 1]], axis=1)   # m = -M..M
     # radial derivatives at r = 100 from the 9-point Chebyshev fit
@@ -195,6 +204,13 @@ for k in range(0, K + 1):
     T = np.zeros((4, 2 * M + 1), complex)
     for dd in range(4):
         T[dd] = np.polynomial.chebyshev.chebval(0.0, np.polynomial.chebyshev.chebder(V, dd) if dd else V) / 0.5 ** dd
+    if os.environ.get('OMTRACE', '1') == '1':
+        POm = np.fft.fft(PO, axis=1) / NTT; POm = np.concatenate([POm[:, -M:], POm[:, :M + 1]], axis=1)
+        VO = np.polynomial.chebyshev.chebfit(dr / 0.5, POm, 8)
+        om_ = np.polynomial.chebyshev.chebval(0.0, VO); omr = np.polynomial.chebyshev.chebval(0.0, np.polynomial.chebyshev.chebder(VO, 1)) / 0.5
+        mm = np.arange(-M, M + 1); Rr = 100.0
+        T[2] = -om_ - T[1] / Rr + mm ** 2 * T[0] / Rr ** 2
+        T[3] = -omr - T[2] / Rr + T[1] / Rr ** 2 + mm ** 2 * T[1] / Rr ** 2 - 2 * mm ** 2 * T[0] / Rr ** 3
     A_, B_ = cl.rows(k, Om, T, D); gA[K + k] = A_; gB[K + k] = B_; Tsave[k] = T
     if k > 0: gA[K - k] = np.conj(A_[::-1]); gB[K - k] = np.conj(B_[::-1])
 np.savez(os.path.join(out, 'g.npz'), gA=gA, gB=gB, K=K, M=M, Om=Om, D=D)

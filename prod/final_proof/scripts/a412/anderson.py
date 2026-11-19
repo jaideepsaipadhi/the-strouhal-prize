@@ -8,7 +8,8 @@ def vec(d): return np.concatenate([np.r_[d['gA'].ravel().real, d['gA'].ravel().i
 def unvec(v, like):
     n = like['gA'].size; a = v[:n] + 1j * v[n:2 * n]; b = v[2 * n:3 * n] + 1j * v[3 * n:]
     o = dict(like); o['gA'] = a.reshape(like['gA'].shape); o['gB'] = b.reshape(like['gB'].shape); return o
-T = np.concatenate([np.tile(np.tile(tap, H[0][0]['gA'].shape[0]), 2), np.tile(np.tile(tap, H[0][0]['gB'].shape[0]), 2)])
+tapA = tap.copy(); tapA[M] = 0.0   # gA at m = 0 is not a gal row (never enforced) -> exclude
+T = np.concatenate([np.tile(np.tile(tapA, H[0][0]['gA'].shape[0]), 2), np.tile(np.tile(tap, H[0][0]['gB'].shape[0]), 2)])
 X = [vec(gu) for gu, gx in H]; F = [T * (vec(gx) - vec(gu)) for gu, gx in H]
 xk, fk = X[-1], F[-1]
 if len(H) > 1:
