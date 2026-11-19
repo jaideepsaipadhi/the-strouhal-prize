@@ -939,6 +939,11 @@ def tables_cli(argv):
     return dict(per=per, total=tot, wall=wall, todo=todo, plan=plan)
 
 
+_GFILE = None
+if os.environ.get('GAL_BC_G'):   # 419: inhomogeneous outer rows, A(T) = gA, B(T) = gB (exterior-defect correction)
+    _gz = np.load(os.environ['GAL_BC_G']); _GFILE = dict(gA=_gz['gA'], gB=_gz['gB'], K=int(_gz['K']), M=int(_gz['M']))
+
+
 def boundary_rows(core, c, Rres, Omega=None):
     """gal_core hook: replace the trace-dof rows for all k:
       q = 0 (psi trace):  row A for m != 0.  At m = 0 the q = 0 dof is the free FLUX dof psi_0(100)
@@ -970,6 +975,9 @@ def boundary_rows(core, c, Rres, Omega=None):
         if kk == 0:
             Tk = Tk + T0
         A, Bw = cl.rows(kk, Om, Tk, D)
+        if _GFILE is not None and abs(kk) <= _GFILE['K']:
+            A = A - _GFILE['gA'][_GFILE['K'] + kk][_GFILE['M'] - M:_GFILE['M'] + M + 1]
+            Bw = Bw - _GFILE['gB'][_GFILE['K'] + kk][_GFILE['M'] - M:_GFILE['M'] + M + 1]
         Rres[K + kk, nz, ti[0]] = A[nz]                       # m = 0 flux row: never written
         Rres[K + kk, :, ti[1]] = Bw
     return Rres
