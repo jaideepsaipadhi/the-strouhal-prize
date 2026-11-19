@@ -58,6 +58,26 @@ if wprev is not None:
     WX, WY = np.where(fin, xf, 0.0), yv
     Wom = {0: np.where(fin, Wd['Wv'] / np.where(fin, xf, 1), 0.0)}
     for k in range(1, KW + 1): Wom[k] = Wd['a%d' % k] * np.exp(1j * k * Wd['Phi1'])
+    # k >= 1: oscillatory (phase e^{ik Phi}); resample the smooth envelope a_k on a fine s-grid per finite domain and integrate the phase exactly
+    UC0 = float(os.environ.get('UC0', 0.0245)); OmW = Om
+    etaW = Wd['eta']; FX, FY, FW, FA = [], [], [], {k: [] for k in range(1, KW + 1)}
+    for d in range(len(XE) - 1):
+        if XE[d] >= 2000 - 1e-9: break
+        idx = np.arange(first[d], last[d] + 1); Nn = len(idx) - 1; tn = -np.cos(np.pi * np.arange(Nn + 1) / Nn)
+        xa, xb = XE[d], XE[d + 1]; NF = int(max(80, 12 * (xb - xa) / (2 * np.pi / (OmW / 0.95)) * KW))
+        xg_ = np.linspace(xa, xb, NF + 1); xm = 0.5 * (xg_[1:] + xg_[:-1]); dxm = np.diff(xg_)
+        tt = 2 * (np.log(xm / 60.0) - s1[idx[0]]) / (s1[idx[-1]] - s1[idx[0]]) - 1
+        wb = np.r_[0.5, np.ones(Nn - 1), 0.5] * (-1) ** np.arange(Nn + 1); dd = tt[:, None] - tn[None, :]; dd[abs(dd) < 1e-14] = 1e-14
+        Bm = (wb / dd) / np.sum(wb / dd, axis=1, keepdims=True)          # (NF, Nn+1) barycentric
+        zz = np.linspace(60.0, xb, 20001); f_ = -OmW / (1 - UC0 * np.sqrt(130.0 / zz))
+        Phz = np.concatenate([[0], np.cumsum(0.5 * (f_[1:] + f_[:-1]) * np.diff(zz))]); Ph = np.interp(xm, zz, Phz)
+        for k in range(1, KW + 1):
+            Ak = Wd['a%d' % k].reshape(ns, ne)[idx]                         # (Nn+1, ne)
+            FA[k].append(((Bm @ Ak) * np.exp(1j * k * Ph)[:, None]).ravel())
+        FX.append(np.repeat(xm, ne)); FY.append((np.sqrt(nu * xm)[:, None] * etaW[None, :]).ravel())
+        FW.append((dxm[:, None] * (we[None, :] * np.sqrt(nu * xm)[:, None])).ravel())
+    FX, FY, FW = map(np.concatenate, (FX, FY, FW)); FA = {k: np.concatenate(FA[k]) for k in FA}
+    print('fine street sources:', len(FX))
     keepP = ~inW
 else:
     keepP = np.ones_like(inW)
@@ -65,7 +85,8 @@ def BS(k, tx, ty):
     """psi of omega_k (all sources) at targets: -(1/2pi) int omega log|x - x'| dA'"""
     res = np.zeros(len(tx), complex)
     srcs = [(PX[keepP], PY[keepP], Pom[k][keepP] * PdA[keepP])]
-    if wprev is not None and k in Wom: srcs.append((WX[WdA > 0], WY[WdA > 0], Wom[k][WdA > 0] * WdA[WdA > 0]))
+    if wprev is not None and k == 0: srcs.append((WX[WdA > 0], WY[WdA > 0], Wom[k][WdA > 0] * WdA[WdA > 0]))
+    if wprev is not None and 1 <= k <= KW: srcs.append((FX, FY, FA[k] * FW))
     for sx, sy, q in srcs:
         for i in range(0, len(tx), 64):
             d2 = (tx[i:i + 64, None] - sx[None, :]) ** 2 + (ty[i:i + 64, None] - sy[None, :]) ** 2
@@ -111,6 +132,14 @@ for sgn in (1, -1):
     side = lat & (np.sign(ef) == sgn); far = side & ~(np.where(fin, xf, np.inf) <= XLF); near = np.where(side & fin & (xf <= XLF))[0]
     phiL[far] = phiL[near[np.argmax(xf[near])]]
 LATd['phi'] = phiL
+if os.environ.get('LATMODE', 'neu') == 'neu':
+    dy_ = 1e-3; up_ = np.zeros(len(xf)); sel_ = nLat[np.sign(ef[nLat]) > 0]
+    uu = (np.real(psi_ext(0, xf[sel_], yv[sel_] + dy_)) - np.real(psi_ext(0, xf[sel_], yv[sel_] - dy_))) / (2 * dy_)
+    up_[sel_] = np.sqrt(nu * xf[sel_]) * (uu - 1.0)
+    far = lat & (np.sign(ef) > 0) & ~np.isin(np.arange(len(xf)), sel_)      # beyond XLF / infinity: u -> 1
+    up_[far] = 0.0
+    LATd['phiy'] = up_
+    print('lateral Neumann data: max |sqrt(nu x)(u-1)| = %.3e' % abs(up_).max())
 for k in range(1, KW + 1):
     v = np.zeros(len(xf), complex); st = nLat[xf[nLat] <= 2000 + 1e-9]; v[st] = psi_ext(k, xf[st], yv[st]); LATd['ps%d' % k] = v
 np.savez(os.path.join(out, 'lat.npz'), **LATd)

@@ -114,13 +114,16 @@ def solve_mean(Src, phi, Wv):
         Cd = sp.csr_matrix((np.ones(len(iR)), (iR, iL)), shape=(n, n)) @ DS - sel(iR, DS)
         R1[iR] = (DS @ phi)[iL] - (DS @ phi)[iR]
         Pl2 = sel(np.setdiff1d(nL, latm), B)
-        if LAT is not None:
+        LATNEU = LAT is not None and 'phiy' in LAT.files
+        if LAT is not None and not LATNEU:
             Q = sp.csr_matrix((n, n)); Pl2 = sp.csr_matrix((np.ones(len(nL)), (nL, nL)), shape=(n, n))
         rows1 = np.r_[nI, nL, nF, iL, iR]
         J11 = rowreplace(J11, rows1, P.tocsr() + Pl2 + Q.tocsr() + Pf + C.tocsr() + Cd)
         J12 = rowreplace(J12, rows1, Z)
         R1[np.setdiff1d(nL, latm)] = (B @ phi)[np.setdiff1d(nL, latm)]
-        if LAT is not None: R1[nL] = phi[nL] - LAT['phi'][nL]
+        if LAT is not None and not LATNEU: R1[nL] = phi[nL] - LAT['phi'][nL]
+        if LATNEU:
+            nn_ = np.setdiff1d(nL, latm); R1[nn_] = (B @ phi)[nn_] - LAT['phiy'][nn_]   # B phi = sqrt(nu x) (u - 1) from the BS exterior
         # W block
         P2 = sp.lil_matrix((n, n)); P2[nI, nI] = 1; P2[nL, nL] = 1
         R2[nI] = Wv[nI] - W_in; R2[nL] = Wv[nL]
