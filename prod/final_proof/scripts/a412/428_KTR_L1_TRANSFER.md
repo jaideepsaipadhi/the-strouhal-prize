@@ -104,3 +104,12 @@ w̄ = 1 − e^{−t} + c·t e^{−t}, t = (r − R₀)x/(rν) (boundary-normal l
   3. The L_d row explicitly.
 - **K_tr ≈ 1.2 × (interior factor).** Against the pass line 1.17–1.72 (Re 65 sheet; to be redone at Re 50), the interior factor must be ≲ 1.0–1.4. **K_tr is now decided by
   the orbit-side interior factor.**
+
+## Update 4: L_d row; what is left
+- **L_d = ∫√(1 + s)|τ_c| ds** (W-weight, s = r − x). On the shifted line x = R₀ + 1 the weight satisfies s_line(y) = √((R₀+1)² + y²) − (R₀+1) < s_ring(y) = R₀ − a(y) for
+  every |y| < R₀ (e.g. 11.8 vs 13.4 at y = 50). Mass is carried along y = const, so the weighted transfer is ≤ the unweighted factor times sup(W_line/W_ring) ≤ 1.
+  **The L_d row has the same factor as L_f (≈ 1.2).** Rigour: the weighted adjoint source W(y)·H¹⌊ℓ; W varies on the scale R₀, so the extra y-derivative terms are
+  O(ν/R₀) relative.
+- **Left open:** (1) the top region near the ring above Y₁ with the source restricted to ℓ_in — a grazing (parabolic-corner) boundary-layer barrier, a classical but
+  unbuilt estimate; (2) arb versions of the sampled inequalities (implicit ray map ⇒ arb needs a validated ray inversion).
+- Both are technical; neither threatens the ≈ 1.2 value. The decisive K_tr factor is the orbit-side interior factor.
