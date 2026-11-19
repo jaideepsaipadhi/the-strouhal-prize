@@ -20,3 +20,13 @@ G = L_diag⁻¹ C, L_diag = mean Jacobian ⊕ per-k street operators linearised 
 | K_W ≥ 6, resolution, lateral DtN effects on ρ | OPEN (checks) |
 | certified per-k inverses 𝓛_k⁻¹ (242/289/379 machinery about the W mean) | OPEN (proof work) |
 | W residual Y on x > 100 at proof accuracy | OPEN (orbit work, 417–420) |
+
+## Robustness (2026-11-19)
+| K_W | ND | NE | EM | ρ(G) |
+|---|---|---|---|---|
+| 3 | 16 | 32 | 8 | 0.3537 |
+| 6 | 16 | 32 | 8 | 0.3521 |
+| 3 | 20 | 40 | 8 | 0.3490 |
+| 3 | 16 | 36 | 10 | 0.3423 |
+Stable at ≈ 0.34–0.35: k ≥ 4 harmonics add nothing, resolution moves it by 1 %, lateral width by 3 %. The exact lateral DtN (S3) remains to be checked, but nothing points to ρ near 1.
+Remaining for the street at R₀ = 100: the adapted norm / certified (I − G)⁻¹, certified per-k inverses, and W accuracy.
