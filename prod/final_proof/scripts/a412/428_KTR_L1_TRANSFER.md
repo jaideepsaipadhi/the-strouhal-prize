@@ -65,3 +65,16 @@ w̄ = 1 − e^{−t} + c·t e^{−t}, t = (r − R₀)x/(rν) (boundary-normal l
   |y| < 95 only; w̄ is then needed only as a supersolution off ℓ_in — the corner region gets the min of w̄ and the 367 barrier.)
 - **Status: L¹ rows: factor ≤ 1.05 (+ a sup-row corner term) — REDUCED to arb verification of two explicit 1-D/2-D inequalities on the lens.**
   Replaces the ×15–600 crude bound; K_tr is now governed by the orbit-side interior trace factor.
+
+## Update 2 (same day): tangency removed; corners still open
+- **Tangency fix: put the trace line at x = R₀ + 1** (group A's H₊ starts 1 unit downstream; all group-A constants are continuous in R₀). supE.py, same w̄ = 1 − e^{−t} + c t e^{−t}:
+  - L*w̄ ≥ 0 on the lens for |y| ≤ 95 with c = 0.051 (|y| ≤ 90: 0.031; ≤ 98: 0.096);
+  - jump across the line: w̄ + νw̄ₓ ≥ 1 − O(e^{−25}) (min 1.00000000) — absorbed by a factor (1 + 1e-9);
+  - continuation B(y)e^{−(x−R₀−1)/ν} beyond the line: B = 1 − O(1e-11), ν·max B″ ≈ 3e-13 — absorbed likewise.
+  ⇒ **bulk transfer factor ≤ 1.051 for the line part |y| ≤ 95** (float, sampled; arb owed). The x = R₀ tangency strip and its jump/continuation problems (supD.py:
+  B″ up to 0.26 at G = 0) are gone.
+- **Corners |y| ∈ [95, R₀] (ring nearly vertical, n_x ≤ 0.31): OPEN.** A y-dependent c(y) = c₀ + c₁(y/R₀)^p (supF.py) is feasible only for p = 4, and then c reaches
+  1.2–1.8 at |y| ≥ 90 — worse than the constant-c result where it already works. Falling back to the sup rows on |y| > 95 costs 10·sup_Γ|ω|, comparable to
+  the main term ∫_Γ|ω| for wake-concentrated data — too lossy for an operator-norm K_tr. Needs a corner-adapted barrier (layer aligned with the near-vertical ring;
+  the physical transfer there is still ≈ n_x).
+- **K_tr status:** sup rows 1 (PROVED, 367); L¹ rows ≤ 1.05 on |y| ≤ 95 (IND, arb owed), corners OPEN; interior factor (residual → ring trace of J_int⁻¹) orbit-side, OPEN.
