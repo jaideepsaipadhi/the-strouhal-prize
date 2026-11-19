@@ -78,3 +78,29 @@ w̄ = 1 − e^{−t} + c·t e^{−t}, t = (r − R₀)x/(rν) (boundary-normal l
   the main term ∫_Γ|ω| for wake-concentrated data — too lossy for an operator-norm K_tr. Needs a corner-adapted barrier (layer aligned with the near-vertical ring;
   the physical transfer there is still ≈ n_x).
 - **K_tr status:** sup rows 1 (PROVED, 367); L¹ rows ≤ 1.05 on |y| ≤ 95 (IND, arb owed), corners OPEN; interior factor (residual → ring trace of J_int⁻¹) orbit-side, OPEN.
+
+## Update 3: eikonal supersolution — m ≈ n_x exactly, corner pushed to the top ~0.1–1 % of the line (eik.py, eik2.py; float, sampled, IND)
+- **Profile:** w̄ = 1 − e^{−φ/ν} with the eikonal |∇φ|² = φₓ, φ = 0 on Γ. Then L*w̄ = −e^{−φ/ν}Δφ and **ν∂_n w̄ = n_x exactly on Γ** (the 1-D value).
+  Rays leave b(θ) in direction (cos 2θ, sin 2θ) (reflection law), φ = cos²θ · s. No caustics; the lens is covered except 31 sample points at the extreme top.
+- **Defect:** Δφ > 0 (≈ n_x/R₀ near Γ, ≤ 0.03 inside).
+- **Correction κ(r − R₀)e^{−φ/ν}:** keeps w̄ ≥ 0 and adds L* = e^{−φ/ν}κ[−dₓ − νΔd + 2∇d·∇φ + dΔφ], which is ≈ e·n_x near Γ — the same shape as the defect.
+  On Γ it adds an **absolute** κν: m ≤ n_x + κν.
+
+| \|y\| ≤ | 95 | 99 | 99.9 | 99.99 |
+|---|---|---|---|---|
+| least κ | 0.10 | 0.50 | 4.6 | 28 |
+| additive κν | 0.004 | 0.020 | 0.185 | 1.13 |
+
+- **L¹ transfer, against the ring L¹ norm (n_x ≤ 1):** ∫_ℓ|ω| ≤ (1 + κν)∫_Γ|ω|dσ on the part |y| ≤ Y₁. The strip |y| ∈ (Y₁, R₀] goes to the sup rows. In A_ROUND4's row
+  max(1.4142 S_f, 0.399 L_f), the strip costs 0.282 × (its η-length = 2(R₀ − Y₁)/√(νR₀)).
+  - Y₁ = 99: 1.020 + 0.28 = **1.30**.
+  - Y₁ = 99.5: ≈ 1.06 + 0.14 = **≈ 1.20**.
+  - Y₁ = 99.9: 1.185 + 0.03 = **1.21**.
+  - ⇒ **L¹-row transfer factor ≈ 1.2** (was ×15–600). Sup rows: 1 (367). The L_d row has the same structure (T_W/L_d weights 1.4417/1.4669); same factor to O(1 %).
+- **Still owed for this half of K_tr:**
+  1. The top region near the ring |y| > Y₁ (and the 31 uncovered points) must still be supersolution-covered with the source restricted to ℓ_in. Plan: take the min of w̄ and a
+     367-type barrier that is small there.
+  2. An arb version of the sampled inequalities.
+  3. The L_d row explicitly.
+- **K_tr ≈ 1.2 × (interior factor).** Against the pass line 1.17–1.72 (Re 65 sheet; to be redone at Re 50), the interior factor must be ≲ 1.0–1.4. **K_tr is now decided by
+  the orbit-side interior factor.**
