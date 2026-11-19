@@ -1,0 +1,228 @@
+"""412 S2b: multidomain-in-s, sparse version of w_s2 (mean + street k<=KW in W on [x0, inf)).
+Domains in x: XE edges (finite, Chebyshev in s each, ND nodes) + last [XE[-1], inf) (algebraic map, NDL nodes).
+C^1 patching at interfaces (duplicated nodes). Street lives on x <= XK (= an edge), zero beyond.
+Per-harmonic phase: Phi_k = k*Phi_1 (PHASE=slaved) or iterated from the computed phase (PHASE=iter)."""
+import os, sys, numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spl
+from scipy.integrate import quad
+here = os.path.dirname(os.path.abspath(__file__))
+g = {'__file__': os.path.join(here, 'w_s1.py')}
+exec(open(os.path.join(here, 'w_s1.py')).read().split('F = sample_chunked')[0], g)
+cheb, sample_chunked, nu, Om = g['cheb'], g['sample_chunked'], g['nu'], g['Om']
+X0 = float(os.environ.get('X0', 100))
+XE = [float(v) for v in os.environ.get('XE', '100,150,250,450,900,2000').split(',')]
+ND, NDL, NE = int(os.environ.get('ND', 16)), int(os.environ.get('NDL', 16)), int(os.environ.get('NE', 32))
+EM, LL = float(os.environ.get('EM', 8)), float(os.environ.get('LMAP', 1.0))
+KW = int(os.environ.get('KW', 3)); XK = float(os.environ.get('XK', XE[-1])); OUTER = int(os.environ.get('OUTER', 12))
+UC0 = float(os.environ.get('UC0', 0.0245)); PHASE = os.environ.get('PHASE', 'slaved')
+Dxi, xi = cheb(NE); CM = float(os.environ.get('CMAP', 3.0)); ne = NE + 1
+with np.errstate(divide='ignore'): eta = CM * xi / np.sqrt(1 - xi ** 2)
+dxideta = (1 - xi ** 2) ** 1.5 / CM          # 0 at the ends
+De = dxideta[:, None] * Dxi; etadx = xi * (1 - xi ** 2)   # eta * dxi/deta (finite)
+YLIM = float(os.environ.get('YLIM', 70.0)); EM = np.inf
+
+# ---------------- s grid ----------------
+sv, Dblocks, dom_of = [], [], []
+for d in range(len(XE)):
+    D, tt = cheb(ND if d < len(XE) - 1 else NDL); tt = -tt; D = -D
+    if d < len(XE) - 1:
+        sa, sb = np.log(XE[d] / X0), np.log(XE[d + 1] / X0)
+        s = sa + (tt + 1) * (sb - sa) / 2; Ds = D * 2 / (sb - sa); tinf = np.zeros_like(tt)
+    else:
+        sa = np.log(XE[d] / X0)
+        with np.errstate(divide='ignore'): s = sa + LL * (1 + tt) / (1 - tt)
+        Ds = ((1 - tt) ** 2 / (2 * LL))[:, None] * D; tinf = (tt == 1).astype(float)
+        DTlast = D
+    sv.append(s); Dblocks.append(Ds); dom_of += [d] * len(s)
+s1 = np.concatenate(sv); ns = len(s1); dom_of = np.array(dom_of)
+Ds1 = sp.block_diag(Dblocks).tocsr()
+n = ns * ne
+I_e = sp.identity(ne); Id = sp.identity(n, format='csr')
+DS = sp.kron(Ds1, I_e).tocsr(); DE = sp.kron(sp.identity(ns), sp.csr_matrix(De)).tocsr()
+SS, EE = np.meshgrid(s1, eta, indexing='ij'); sf, ef = SS.ravel(), EE.ravel()
+XIf = np.tile(xi, ns); EDX = np.tile(etadx, ns)
+DXI = sp.kron(sp.identity(ns), sp.csr_matrix(Dxi)).tocsr()
+fin = np.isfinite(sf)
+xf = np.where(fin, X0 * np.exp(np.minimum(np.where(fin, sf, 0), 700)), np.inf)
+ix = np.where(fin, 1 / np.where(fin, xf, 1), 0.0)
+eps = np.where(fin, 1 / np.sqrt(nu * np.where(fin, xf, 1)), 0.0)
+dg = lambda v: sp.diags(v, format='csr')
+A = (DS - dg(EDX / 2) @ DXI).tocsr(); B = DE; B2 = (B @ B).tocsr(); AmI = (A - Id).tocsr()
+Dx = (dg(ix) @ A).tocsr(); Dy = (dg(eps) @ B).tocsr()
+# t-derivative at infinity (last domain)
+DTfull = sp.block_diag([sp.csr_matrix((len(sv[d]), len(sv[d]))) for d in range(len(XE) - 1)] + [sp.csr_matrix(DTlast)])
+DT = sp.kron(DTfull, I_e).tocsr()
+# node classes
+sidx = np.repeat(np.arange(ns), ne)
+first = np.cumsum([0] + [len(v) for v in sv])[:-1]; last = first + np.array([len(v) for v in sv]) - 1
+inflow = sidx == 0
+latE = (np.abs(XIf) == 1); lat = latE & ~inflow
+inf_ = (~fin) & ~latE
+latm = np.where(lat & (XIf < 0))[0]; latp = latm - NE
+ifL = np.isin(sidx, last[:-1]) & ~latE; ifR = np.isin(sidx, first[1:]) & ~latE
+iL = np.where(ifL)[0]; iR = np.where(ifR)[0]
+assert len(iL) == len(iR)
+street = fin & (xf <= XK + 1e-9)
+xkend = street & (np.abs(xf - XK) < 1e-6) & np.isin(sidx, last)   # x = XK nodes in the domain ending at XK
+with np.errstate(invalid='ignore'): yv = np.where(fin & ~latE, ef * np.sqrt(nu * np.where(fin, xf, 1)), 0.0)
+
+def rowreplace(J, rows, newrows):
+    """J sparse (lil-free): zero `rows`, add newrows (sparse with same shape)."""
+    mask = np.ones(J.shape[0]); mask[rows] = 0
+    return (dg(mask) @ J + newrows).tocsr()
+def sel(rows, M, N=None):   # rows of M (others zero)
+    m = np.zeros(M.shape[0]); m[rows] = 1
+    return dg(m) @ M
+
+# phase
+xx = np.where(street, xf, X0)
+kap1 = -Om / (1 - UC0 * np.sqrt(130.0 / xx))
+Phi1 = np.array([quad(lambda z: -Om / (1 - UC0 * np.sqrt(130.0 / z)), X0, x)[0] if s_ else 0.0 for x, s_ in zip(xx, street)])
+kap = {k: k * kap1 for k in range(1, KW + 1)}; Phi = {k: k * Phi1 for k in range(1, KW + 1)}
+
+# inflow data
+yin = yv[inflow].copy(); yin[[0, -1]] = [np.inf, -np.inf]; ok = np.abs(yin) <= YLIM
+Fi = sample_chunked(xf[inflow][ok], yin[ok])
+phi_in = np.zeros(ne); W_in = np.zeros(ne); om_in = {k: np.zeros(ne, complex) for k in range(1, KW + 1)}; ps_in = {k: np.zeros(ne, complex) for k in om_in}
+phi_in[ok] = np.real(Fi[0][0]) - yin[ok]; W_in[ok] = X0 * np.real(Fi[0][1])
+for k in om_in: om_in[k][ok] = Fi[k][1]; ps_in[k][ok] = Fi[k][0]
+iok = np.where(ok)[0]; phi_in[:iok[0]] = phi_in[iok[0]]; phi_in[iok[-1] + 1:] = phi_in[iok[-1]]   # xi descending: index 0 = +inf
+
+NX = nu * ix; x2 = np.where(fin, np.where(fin, xf, 0) ** 2, 0.0)
+nI = np.where(inflow)[0]; nL = np.where(lat)[0]; nF = np.where(inf_)[0]
+def bc_rows_scalar(f, fval_in, which):
+    pass
+
+def solve_mean(Src, phi, Wv):
+    rhs = np.where(Src != 0, x2 * Src, 0.0)
+    for it in range(30):
+        Bp, Ap, BW, AW = B @ phi, A @ phi, B @ Wv, AmI @ Wv
+        R1 = B2 @ phi + NX * (AmI @ Ap) + nu * Wv
+        R2 = (1 + eps * Bp) * AW - eps * Ap * BW - B2 @ Wv - NX * ((A - 2 * Id) @ AW) - rhs
+        J11 = B2 + dg(NX) @ AmI @ A; J12 = nu * Id
+        J21 = dg(eps * AW) @ B - dg(eps * BW) @ A
+        J22 = dg(1 + eps * Bp) @ AmI - dg(eps * Ap) @ B - B2 - dg(NX) @ (A - 2 * Id) @ AmI
+        Z = sp.csr_matrix((n, n))
+        # BC / interface rows: phi block
+        P = sp.lil_matrix((n, n)); P[nI, nI] = 1
+        R1[nI] = phi[nI] - phi_in
+        Pl = sel(nL, B); R1[nL] = (B @ phi)[nL]
+        Q = sp.lil_matrix((n, n)); Q[latm, latm] = 1; Q[latm, latp] = 1
+        R1[latm] = phi[latm] + phi[latp]
+        Pf = sel(nF, DT); R1[nF] = (DT @ phi)[nF]
+        C = sp.lil_matrix((n, n)); C[iL, iL] = 1; C[iL, iR] = -1; R1[iL] = phi[iL] - phi[iR]
+        Cd = sel(iL, DS) - (sp.csr_matrix((np.ones(len(iR)), (iR, iR)), shape=(n, n)) @ DS)
+        Cd = sp.csr_matrix((np.ones(len(iR)), (iR, iL)), shape=(n, n)) @ DS - sel(iR, DS)
+        R1[iR] = (DS @ phi)[iL] - (DS @ phi)[iR]
+        Pl2 = sel(np.setdiff1d(nL, latm), DXI)
+        rows1 = np.r_[nI, nL, nF, iL, iR]
+        J11 = rowreplace(J11, rows1, P.tocsr() + Pl2 + Q.tocsr() + Pf + C.tocsr() + Cd)
+        J12 = rowreplace(J12, rows1, Z)
+        R1[np.setdiff1d(nL, latm)] = (DXI @ phi)[np.setdiff1d(nL, latm)]
+        # W block
+        P2 = sp.lil_matrix((n, n)); P2[nI, nI] = 1; P2[nL, nL] = 1
+        R2[nI] = Wv[nI] - W_in; R2[nL] = Wv[nL]
+        R2[nF] = (DT @ Wv)[nF]; R2[iL] = Wv[iL] - Wv[iR]; R2[iR] = (DS @ Wv)[iL] - (DS @ Wv)[iR]
+        J22 = rowreplace(J22, rows1, P2.tocsr() + Pf + C.tocsr() + Cd)
+        J21 = rowreplace(J21, rows1, Z)
+        J = sp.bmat([[J11, J12], [J21, J22]]).tocsr(); R = np.r_[R1, R2]
+        sc = 1 / np.maximum(abs(J).max(axis=1).toarray().ravel(), 1e-300)
+        d = spl.spsolve((dg(sc) @ J).tocsc(), -R * sc)
+        phi = phi + d[:n]; Wv = Wv + d[n:]
+        if os.environ.get('VERB'): print('   mean it', it, abs(R).max(), abs(d).max(), flush=True)
+        if abs(d).max() < 1e-11 or abs(R).max() < 1e-11: break
+    return phi, Wv, it
+
+# ---------------- street ----------------
+inS = street & ~inflow & ~lat & ~xkend
+offS = ~street | xkend
+nO = np.where(offS)[0]
+pm = street[iL] & ~xkend[iL]; iLs = iL[pm]; iRs = iR[pm]
+def street_system(k, u0, v0, w0x, w0y):
+    Dxk = (Dx + 1j * dg(np.where(street, kap[k], 0.0))).tocsr()
+    Lk = (Dxk @ Dxk + Dy @ Dy).tocsr()
+    # unknowns [psi, a]
+    Jpp = Lk.copy(); Jpa = Id.astype(complex)
+    Jap = dg(w0x) @ Dy - dg(w0y) @ Dxk
+    Jaa = 1j * k * Om * Id + dg(u0) @ Dxk + dg(v0) @ Dy - nu * Lk
+    rows = np.r_[nI, nL, nO, iLs, iRs]; rows = np.unique(rows)
+    # psi rows
+    Pp = sp.lil_matrix((n, n), dtype=complex); Pp[nI, nI] = 1; Pp[nO, nO] = 1
+    nLs = nL[street[nL] & ~xkend[nL]]
+    Rob = sp.csr_matrix((np.ones(len(nLs)), (nLs, nLs)), shape=(n, n)).astype(complex)
+    nLo = np.setdiff1d(nL, nLs); Pp[nLo, nLo] = 1
+    C = sp.lil_matrix((n, n), dtype=complex); C[iLs, iLs] = 1; C[iLs, iRs] = -1
+    Cd = sp.csr_matrix((np.ones(len(iRs)), (iRs, iLs)), shape=(n, n)) @ DS - sel(iRs, DS)
+    Jpp = rowreplace(Jpp, rows, Pp.tocsr() + Rob + C.tocsr() + Cd); Jpa = rowreplace(Jpa, rows, sp.csr_matrix((n, n)))
+    Pa = sp.lil_matrix((n, n), dtype=complex); Pa[nI, nI] = 1; Pa[nL, nL] = 1; Pa[nO, nO] = 1
+    Jaa = rowreplace(Jaa, rows, Pa.tocsr() + C.tocsr() + Cd); Jap = rowreplace(Jap, rows, sp.csr_matrix((n, n)))
+    J = sp.bmat([[Jpp, Jpa], [Jap, Jaa]]).tocsc()
+    sc = 1 / np.maximum(abs(J).max(axis=1).toarray().ravel(), 1e-300)
+    lu = spl.splu((dg(sc) @ J).tocsc())
+    return lu, sc, Dxk, rows
+def street_rhs(k, T):
+    r = np.zeros(2 * n, complex)
+    r[nI] = ps_in[k]; r[n:][nI] = om_in[k]
+    ra = np.where(inS & ~np.isin(np.arange(n), np.r_[iLs, iRs]), -T, 0.0); r[n:] += ra
+    return r
+def street_fields(a, ps, Dxk):
+    f = {}
+    for k in range(1, KW + 1):
+        f[k] = (a[k], Dy @ ps[k], -(Dxk[k] @ ps[k]), Dxk[k] @ a[k], Dy @ a[k])
+        f[-k] = tuple(np.conj(v) for v in f[k])
+    return f
+def triads(f):
+    T = {}
+    for k in range(1, KW + 1):
+        s_ = np.zeros(n, complex)
+        for j in range(-KW, KW + 1):
+            l = k - j
+            if j == 0 or l == 0 or abs(l) > KW: continue
+            pj = Phi[abs(j)] * np.sign(j); pl = Phi[abs(l)] * np.sign(l)
+            s_ += (f[j][1] * f[l][3] + f[j][2] * f[l][4]) * np.exp(1j * (pj + pl - Phi[k]))
+        T[k] = np.where(street, s_, 0.0)
+    return T
+def reynolds(f):
+    return -2 * np.real(sum(np.conj(f[k][1]) * f[k][3] + np.conj(f[k][2]) * f[k][4] for k in range(1, KW + 1)))
+
+phi = np.zeros(n); Wv = np.zeros(n)
+for i in range(ns): phi[i * ne:(i + 1) * ne] = phi_in; Wv[i * ne:(i + 1) * ne] = W_in
+Src = np.zeros(n); a = {k: np.zeros(n, complex) for k in range(1, KW + 1)}; ps = {k: np.zeros(n, complex) for k in a}
+print('n = %d nodes (ns %d, ne %d)' % (n, ns, ne), flush=True)
+for outer in range(OUTER):
+    phi, Wv, itm = solve_mean(Src, phi, Wv)
+    om0 = ix * Wv; u0 = 1 + eps * (B @ phi); v0 = -(Dx @ phi); w0x, w0y = Dx @ om0, Dy @ om0
+    sysk = {k: street_system(k, u0, v0, w0x, w0y) for k in range(1, KW + 1)}
+    Dxk = {k: sysk[k][2] for k in sysk}
+    for pic in range(80):
+        f = street_fields(a, ps, Dxk); T = triads(f); dmax = 0
+        for k in range(1, KW + 1):
+            lu, sc, _, _ = sysk[k]
+            z = lu.solve(street_rhs(k, T[k]) * sc)
+            dmax = max(dmax, abs(z[n:] - a[k]).max()); ps[k], a[k] = z[:n], z[n:]
+        if dmax < 1e-12: break
+    f = street_fields(a, ps, Dxk); Snew = np.where(street, reynolds(f), 0.0)
+    dS = abs(Snew - Src).max(); Src = Snew
+    print('outer %d: mean its' if True else '', end='') if False else None
+    print('outer %d: mean its %d, street its %d, |dSrc| %.3e' % (outer, itm, pic, dS), flush=True)
+    if dS < 1e-11: break
+
+# probes: interpolate within the domain containing xt
+def at(field, xt, et):
+    st = np.log(xt / X0); d = np.searchsorted(XE, xt) - 1; d = min(max(d, 0), len(XE) - 1)
+    idx = np.arange(first[d], last[d] + 1); sd = s1[idx]
+    if d < len(XE) - 1:
+        tt = 2 * (st - sd[0]) / (sd[-1] - sd[0]) - 1
+    else:
+        u = st - np.log(XE[d] / X0); tt = (u - LL) / (u + LL)
+    Nn = len(idx) - 1; tn = -np.cos(np.pi * np.arange(Nn + 1) / Nn)
+    F = field.reshape(ns, ne)[idx]
+    w = np.r_[0.5, np.ones(Nn - 1), 0.5] * (-1) ** np.arange(Nn + 1); dd = tt - tn
+    col = F[np.argmin(abs(dd))] if np.any(abs(dd) < 1e-14) else (w / dd) @ F / np.sum(w / dd)
+    w2 = np.r_[0.5, np.ones(NE - 1), 0.5] * (-1) ** np.arange(NE + 1); d2 = et / np.sqrt(et ** 2 + CM ** 2) - xi
+    return col[np.argmin(abs(d2))] if np.any(abs(d2) < 1e-14) else np.sum(w2 * col / d2) / np.sum(w2 / d2)
+for xt in [130, 200, 500, 1000, 1500]:
+    eph = np.exp(1j * quad(lambda z: -Om / (1 - UC0 * np.sqrt(130.0 / z)), X0, xt)[0])
+    e1 = 1.0 / np.sqrt(nu * xt)
+    w1 = at(a[1], xt, e1) * eph; w2 = at(a[2], xt, e1) * eph ** 2
+    print('PROBE x=%5d y=1: om1=%+.7e%+.7ej |om1|=%.7e |om2|=%.4e x*om0(eta=1)=%.7e' % (xt, w1.real, w1.imag, abs(w1), abs(w2), at(Wv, xt, 1.0)))
+P = phi.reshape(ns, ne); print('deficit at inf %.7f  (inflow %.7f)' % (P[-1, -1] - P[-1, 0], P[0, -1] - P[0, 0]))
