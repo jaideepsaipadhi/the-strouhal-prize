@@ -11,3 +11,4 @@ for x in [float(v) for v in os.environ.get("XS","65,75,85,95").split(",")]:
     for k in (0, 1, 2):
         wg = o[k][1]; ww = w_psi(k, xs, y, 'om')
         print('x=%3.0f k=%d  max|om_gal - om_W| = %.3e   max|om_gal| = %.3e   rel %.2e' % (x, k, abs(wg - ww).max(), abs(wg).max(), abs(wg - ww).max() / abs(wg).max()))
+        cfit = np.vdot(ww, wg) / np.vdot(ww, ww); print("      best scalar fit gal~c*W: |c| %.4f arg %.4f  residual rel %.2e" % (abs(cfit), np.angle(cfit), abs(wg - cfit*ww).max() / abs(wg).max()))

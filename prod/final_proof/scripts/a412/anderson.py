@@ -1,9 +1,9 @@
 """Anderson mixing for the coupled-loop g. usage: anderson.py OUT.npz THETA MHIST (gu_1 gx_1) (gu_2 gx_2) ... (oldest first)
 gu_j = g used by gal in round j, gx_j = g_ext computed from that round's orbit. Residual f_j = taper(gx_j - gu_j)."""
-import sys, numpy as np
+import os, sys, numpy as np
 out, th, mh = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]); pairs = sys.argv[4:]
 H = [(dict(np.load(pairs[i])), dict(np.load(pairs[i + 1]))) for i in range(0, len(pairs), 2)][-(mh + 1):]
-M = H[0][0]['gA'].shape[1] // 2; m = np.arange(-M, M + 1); tap = np.clip((40 - abs(m)) / 8, 0, 1)
+M = H[0][0]['gA'].shape[1] // 2; m = np.arange(-M, M + 1); TAP = float(os.environ.get('TAP', 40)); tap = np.clip((TAP - abs(m)) / 8, 0, 1)
 def vec(d): return np.concatenate([np.r_[d['gA'].ravel().real, d['gA'].ravel().imag], np.r_[d['gB'].ravel().real, d['gB'].ravel().imag]])
 def unvec(v, like):
     n = like['gA'].size; a = v[:n] + 1j * v[n:2 * n]; b = v[2 * n:3 * n] + 1j * v[3 * n:]
