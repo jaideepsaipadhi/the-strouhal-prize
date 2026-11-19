@@ -218,3 +218,6 @@ for xt in [130, 200, 500, 1000, 1500]:
     w1 = at(a[1], xt, e1) * eph; w2 = at(a[2], xt, e1) * eph ** 2
     print('PROBE x=%5d y=1: om1=%+.7e%+.7ej |om1|=%.7e |om2|=%.4e x*om0(eta=1)=%.7e' % (xt, w1.real, w1.imag, abs(w1), abs(w2), at(Wv, xt, 1.0)))
 P = phi.reshape(ns, ne); print('deficit at inf %.7f  (inflow %.7f)' % (P[-1, -1] - P[-1, 0], P[0, -1] - P[0, 0]))
+if os.environ.get('DUMP'):
+    np.savez(os.environ['DUMP'], xf=xf, ef=ef, s1=s1, eta=eta, first=first, last=last, XE=np.array(XE), LL=LL, ND=ND, NDL=NDL, NE=NE, EM=EM,
+             Wv=Wv, phi=phi, Phi1=Phi1, KW=KW, **{'a%d' % k: a[k] for k in a})

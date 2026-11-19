@@ -1,0 +1,179 @@
+"""S3 coupling round (items 1+2 of the finishing plan).
+Given the current gal orbit (R = 100) and optionally the previous W solution:
+  1. W inflow at x0 from gal;
+  2. lateral psi data for W:  psi = U y + BS(omega_all) + H  (H = exterior-harmonic body part, fitted from gal);
+  3. run W (w_s3.py) with that inflow/lateral data and gal's Omega;
+  4. exterior traces on r = 100 (W's psi in the wake strip, BS representation elsewhere) -> g = closure rows -> npz for GAL_BC_G.
+usage: python3 couple.py ORBIT.npz SIZE OUTDIR [WPREV.npz]"""
+import os, sys, subprocess, numpy as np
+here = os.path.dirname(os.path.abspath(__file__))
+orb, size, out = sys.argv[1], sys.argv[2], sys.argv[3]; wprev = sys.argv[4] if len(sys.argv) > 4 else None
+os.makedirs(out, exist_ok=True)
+os.environ['GAL_R'] = '100'; os.environ['ORB'] = orb; os.environ['SIZE'] = size; os.environ['GAL_BC_M0'] = 'DTN'
+os.environ.pop('GAL_BC_G', None)
+g = {'__file__': os.path.join(here, 'w_s1.py')}; exec(open(os.path.join(here, 'w_s1.py')).read().split('F = sample_chunked')[0], g)
+gc, core, c, K, M, sample = g['gc'], g['core'], g['c'], g['K'], g['M'], g['sample']
+Om = float(g['Om']); nu = 0.04
+sys.path.insert(0, os.path.join(here, '..', 'gal')); import gal_bc as gb
+X0W, EM, KW = 60.0, 8.0, int(os.environ.get('KW', 3))
+WENV = dict(os.environ, X0=str(X0W), XE='60,100,150,250,450,900,2000', EM=str(EM), KW=str(KW), OMEGA=repr(Om),
+            ND=os.environ.get('ND', '16'), NDL=os.environ.get('NDL', '16'), NE=os.environ.get('NE', '32'))
+# ---- W grid
+gridf = os.path.join(out, 'wgrid.npz')
+subprocess.run([sys.executable, os.path.join(here, 'w_s3.py')], env=dict(WENV, GRID_ONLY=gridf), check=True, capture_output=True)
+G = np.load(gridf); xf, ef, yv, inflow, lat, Phi1 = G['xf'], G['ef'], G['yv'], G['inflow'], G['lat'], G['Phi1']
+fin = np.isfinite(xf)
+# ---- 1. inflow from gal
+o = sample(xf[inflow], yv[inflow])
+inf = dict(phi_in=np.real(o[0][0]) - yv[inflow], W_in=X0W * np.real(o[0][1]))
+for k in range(1, KW + 1): inf['om%d' % k] = o[k][1]; inf['ps%d' % k] = o[k][0]
+np.savez(os.path.join(out, 'inflow.npz'), **inf)
+# ---- vorticity sources
+NR, NT = int(os.environ.get('NR', 240)), int(os.environ.get('NT', 512))
+xg, wg = np.polynomial.legendre.leggauss(NR); u = (1 + xg) / 2
+rho = 1 + 99 * u ** 2; wr = wg / 2 * 2 * 99 * u
+ps_ = [np.tensordot(c, core.basis.eval(rho, d), axes=([2], [1])) for d in range(4)]
+_, _, z, _ = core._derive(ps_, rho); _, _, bz, _ = core.base_fields(rho)
+th = 2 * np.pi * np.arange(NT) / NT; E = np.exp(1j * np.outer(g['mv'], th))
+PX = (rho[:, None] * np.cos(th)).ravel(); PY = (rho[:, None] * np.sin(th)).ravel(); PdA = ((wr * rho)[:, None] * np.ones(NT) * 2 * np.pi / NT).ravel()
+inW = (PX >= X0W) & (np.abs(PY) <= EM * np.sqrt(nu * np.maximum(PX, 1e-9)))
+Pom = {k: np.einsum('mr,mt->rt', z[K + k] + (bz[K] if k == 0 else 0), E).ravel() for k in range(0, K + 1)}
+if wprev is not None:
+    Wd = np.load(wprev)
+    # W quadrature weights (as ga_from_w)
+    exec(open(os.path.join(here, 'ga_from_w.py')).read().split('D = np.load')[0])
+    s1, first, last, XE, LL, NEw = Wd['s1'], Wd['first'], Wd['last'], Wd['XE'], float(Wd['LL']), int(Wd['NE'])
+    ns, ne = len(s1), NEw + 1; ws = np.zeros(ns)
+    for d in range(len(XE)):
+        idx = np.arange(first[d], last[d] + 1); N = len(idx) - 1; w = ccw(N)
+        if d < len(XE) - 1: ws[idx] += w * (s1[idx[-1]] - s1[idx[0]]) / 2
+        else:
+            t = -np.cos(np.pi * np.arange(N + 1) / N)
+            with np.errstate(divide='ignore'): jac = 2 * LL / (1 - t) ** 2
+            jac[-1] = 0.0; ws[idx] += w * jac
+    we = ccw(NEw) * EM
+    Xs = np.where(fin, xf, 1.0).reshape(ns, ne)
+    WdA = ((ws[:, None] * Xs) * (we[None, :] * np.sqrt(nu * Xs))).ravel()
+    WdA = np.where(fin & (np.where(fin, xf, np.inf) < 1e6), WdA, 0.0)
+    WX, WY = np.where(fin, xf, 0.0), yv
+    Wom = {0: np.where(fin, Wd['Wv'] / np.where(fin, xf, 1), 0.0)}
+    for k in range(1, KW + 1): Wom[k] = Wd['a%d' % k] * np.exp(1j * k * Wd['Phi1'])
+    keepP = ~inW
+else:
+    keepP = np.ones_like(inW)
+def BS(k, tx, ty):
+    """psi of omega_k (all sources) at targets: -(1/2pi) int omega log|x - x'| dA'"""
+    res = np.zeros(len(tx), complex)
+    srcs = [(PX[keepP], PY[keepP], Pom[k][keepP] * PdA[keepP])]
+    if wprev is not None and k in Wom: srcs.append((WX[WdA > 0], WY[WdA > 0], Wom[k][WdA > 0] * WdA[WdA > 0]))
+    for sx, sy, q in srcs:
+        for i in range(0, len(tx), 64):
+            d2 = (tx[i:i + 64, None] - sx[None, :]) ** 2 + (ty[i:i + 64, None] - sy[None, :]) ** 2
+            res[i:i + 64] += -(np.log(np.maximum(d2, 1e-300)) / 2) @ q / (2 * np.pi)
+    return res
+# ---- harmonic part H_k from gal on two circles (fit c_m r^-|m| + d_m r^|m|; m = 0: c0 + G log r)
+RH = (25.0, 45.0); NH = 256; thh = 2 * np.pi * np.arange(NH) / NH; MH = 12
+Hc = {}
+for k in range(0, K + 1):
+    hm = []
+    for rh in RH:
+        tx, ty = rh * np.cos(thh), rh * np.sin(thh)
+        oo = sample(tx, ty)
+        h = oo[k][0] - (ty if k == 0 else 0) - BS(k, tx, ty)
+        hm.append(np.fft.fft(h) / NH)
+    co = {}
+    for m in range(-MH, MH + 1):
+        a1, a2 = hm[0][m % NH], hm[1][m % NH]
+        if m == 0:
+            Gm = (a2 - a1) / np.log(RH[1] / RH[0]); co[0] = (a1 - Gm * np.log(RH[0]), Gm)
+        else:
+            A_ = np.array([[RH[0] ** -abs(m), RH[0] ** abs(m)], [RH[1] ** -abs(m), RH[1] ** abs(m)]])
+            co[m] = np.linalg.solve(A_, [a1, a2])
+    Hc[k] = co
+dmax = max(abs(Hc[k][m][1]) * 100 ** abs(m) for k in Hc for m in Hc[k] if m != 0)
+print('H fit: max |d_m| 100^|m| (interior-type, should be ~0 once W supplies all vorticity) = %.3e' % dmax)
+def H(k, tx, ty):
+    r = np.hypot(tx, ty); t = np.arctan2(ty, tx); co = Hc[k]
+    v = co[0][0] + co[0][1] * np.log(r)
+    for m in co:
+        if m != 0: v = v + co[m][0] * r ** -abs(m) * np.exp(1j * m * t)
+    return v
+def psi_ext(k, tx, ty):
+    return BS(k, tx, ty) + H(k, tx, ty) + (ty if k == 0 else 0)
+# ---- 2. lateral data
+nLat = np.where(lat & fin)[0]
+LATd = {}
+nLat = nLat[xf[nLat] <= float(os.environ.get('XLF', 2000)) + 1e-9]
+pl = psi_ext(0, xf[nLat], yv[nLat]); phiL = np.zeros(len(xf)); phiL[nLat] = np.real(pl) - yv[nLat]
+# far lateral nodes (x > XLF, incl. infinity): constant extrapolation from the last node <= XLF (BS of the truncated wake is unreliable there)
+XLF = float(os.environ.get('XLF', 2000))
+for sgn in (1, -1):
+    side = lat & (np.sign(ef) == sgn); far = side & ~(np.where(fin, xf, np.inf) <= XLF); near = np.where(side & fin & (xf <= XLF))[0]
+    phiL[far] = phiL[near[np.argmax(xf[near])]]
+LATd['phi'] = phiL
+for k in range(1, KW + 1):
+    v = np.zeros(len(xf), complex); st = nLat[xf[nLat] <= 2000 + 1e-9]; v[st] = psi_ext(k, xf[st], yv[st]); LATd['ps%d' % k] = v
+np.savez(os.path.join(out, 'lat.npz'), **LATd)
+# ---- 3. run W
+wout = os.path.join(out, 'w.npz')
+wenv = dict(WENV, INFLOW=os.path.join(out, 'inflow.npz'), DUMP=wout)
+if wprev is not None: wenv['LAT'] = os.path.join(out, 'lat.npz')
+r = subprocess.run([sys.executable, os.path.join(here, 'w_s3.py')], env=wenv,
+                   capture_output=True, text=True)
+print('\n'.join([l for l in r.stdout.splitlines() if l.startswith(('outer', 'PROBE', 'deficit'))][-8:]));
+if r.returncode: print(r.stderr[-3000:]); sys.exit(1)
+print('W done; rerun couple with WPREV to include W vorticity in BS/H.' if wprev is None else '')
+# ---- 4. traces on r = 100 and g
+Wd2 = np.load(wout)
+NTT = 4 * M + 4; tht = 2 * np.pi * np.arange(NTT) / NTT; dr = np.cos(np.pi * np.arange(9) / 8) * 0.5; rr = 100 + dr
+def w_psi(k, x, y):
+    """psi_k from the W solution at (x, y) inside the strip (barycentric in s per domain, in eta)."""
+    s1, first, last, XE, LL, NEw = Wd2['s1'], Wd2['first'], Wd2['last'], Wd2['XE'], float(Wd2['LL']), int(Wd2['NE'])
+    ns, ne = len(s1), NEw + 1; eta = Wd2['eta']
+    F = (Wd2['phi'] if k == 0 else Wd2['ps%d' % k] if ('ps%d' % k) in Wd2.files else None)
+    if F is None: return None
+    out_ = np.zeros(len(x), complex)
+    for i, (xx, yy) in enumerate(zip(x, y)):
+        st = np.log(xx / 60.0); d = min(max(np.searchsorted(XE, xx) - 1, 0), len(XE) - 1)
+        idx = np.arange(first[d], last[d] + 1); sd = s1[idx]; Nn = len(idx) - 1
+        tt = 2 * (st - sd[0]) / (sd[-1] - sd[0]) - 1; tn = -np.cos(np.pi * np.arange(Nn + 1) / Nn)
+        w = np.r_[0.5, np.ones(Nn - 1), 0.5] * (-1) ** np.arange(Nn + 1); dd = tt - tn; dd[abs(dd) < 1e-13] = 1e-13
+        col = (w / dd) @ F.reshape(ns, ne)[idx] / np.sum(w / dd)
+        et = yy / np.sqrt(nu * xx); w2 = np.r_[0.5, np.ones(NEw - 1), 0.5] * (-1) ** np.arange(NEw + 1); d2 = et - eta; d2[abs(d2) < 1e-13] = 1e-13
+        out_[i] = np.sum(w2 * col / d2) / np.sum(w2 / d2)
+    if k == 0: return out_ + y
+    return out_ * np.exp(1j * k * np.array([np.interp(xx, Wd2['xf'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1], Wd2['Phi1'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1]) for xx in x]))
+cl = gb.closure_for(M, 100.0, 50.0)
+D = float(np.real(gb.drag_functional(core.basis, c, 0.04)[0][K]))
+gA = np.zeros((2 * K + 1, 2 * M + 1), complex); gB = np.zeros_like(gA)
+Tsave = {}
+for k in range(0, K + 1):
+    P = np.zeros((len(rr), NTT), complex)
+    for i, r_ in enumerate(rr):
+        tx, ty = r_ * np.cos(tht), r_ * np.sin(tht)
+        etaT = np.abs(ty) / np.sqrt(nu * tx.clip(1)); strip = (tx >= X0W) & (etaT <= 7.5)
+        v = psi_ext(k, tx, ty)
+        if k <= KW and strip.any():
+            wv = w_psi(k, tx[strip], ty[strip])
+            if wv is not None:
+                z_ = np.clip((etaT[strip] - 4.5) / 3.0, 0, 1); chi = 1 - z_ ** 3 * (10 - 15 * z_ + 6 * z_ ** 2)   # C2 step 1 -> 0 on eta 4.5..7.5
+                v[strip] = chi * wv + (1 - chi) * v[strip]
+        P[i] = v
+    Pm = np.fft.fft(P, axis=1) / NTT                           # (9, NTT) Fourier in theta
+    Pm = np.concatenate([Pm[:, -M:], Pm[:, :M + 1]], axis=1)   # m = -M..M
+    # radial derivatives at r = 100 from the 9-point Chebyshev fit
+    V = np.polynomial.chebyshev.chebfit(dr / 0.5, Pm, 8)
+    T = np.zeros((4, 2 * M + 1), complex)
+    for dd in range(4):
+        T[dd] = np.polynomial.chebyshev.chebval(0.0, np.polynomial.chebyshev.chebder(V, dd) if dd else V) / 0.5 ** dd
+    A_, B_ = cl.rows(k, Om, T, D); gA[K + k] = A_; gB[K + k] = B_; Tsave[k] = T
+    if k > 0: gA[K - k] = np.conj(A_[::-1]); gB[K - k] = np.conj(B_[::-1])
+np.savez(os.path.join(out, 'g.npz'), gA=gA, gB=gB, K=K, M=M, Om=Om, D=D)
+for k in range(3):
+    sp_ = abs(gA[K + k]); print('k %d |gA| by |m| bands 0-8,9-16,17-32,33-48: %.2e %.2e %.2e %.2e' % (k, sp_[M:M + 9].max(), sp_[M + 9:M + 17].max(), sp_[M + 17:M + 33].max(), sp_[M + 33:].max()))
+# consistency: g on gal's own traces (what gal currently satisfies) vs g_ext
+Tg = gb.trace_coeffs(core.basis, c, 100.0); T0 = gb._base_trace(100.0, M); cur = np.load(os.environ['GPREV']) if os.environ.get('GPREV') else None
+for k in range(0, 4):
+    Tk = Tg[K + k].T.copy() + (T0 if k == 0 else 0)
+    print('k %d: max|g_A ext| %.4e  max|g_B ext| %.4e ; max|psi trace gal - ext| %.3e' % (k, abs(gA[K + k]).max(), abs(gB[K + k]).max(), abs(Tk[0] - Tsave[k][0]).max()))
+print('Omega %.8f  D %.6f' % (Om, D))
