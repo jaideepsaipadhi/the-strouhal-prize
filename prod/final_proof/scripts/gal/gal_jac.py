@@ -75,9 +75,15 @@ def _tests_k(core, r):
 def _ptail_lin(core, cz, dcz, r, w, base=True):          # v118: linearised Core._accum_pressure_tail (inner points)
     S_ = core._zsub; M, Mi, Mx, K = core.M, core.zone.M_in, core._zMx, core.K
     ur, ut, z, _ = S_.fields(cz, r)
-    if base:
-        br, bt, bz, _ = S_.base_fields(r); ur, ut, z = ur + br, ut + bt, z + bz
+    Lf = S_.lift_fields(r) if (base and _EXACT_LIFT[0]) else None
     dur, dut, dz, _ = S_.fields(dcz, r)
+    if Lf is not None:                                   # 442: full-band lift in the background
+        lr, lt, lz, _, ML = Lf; up = lambda a: gf.resize(a, K, ML)
+        br, bt, bz, _ = S_.base_fields(r)
+        ur, ut, z = up(ur + br) + lr, up(ut + bt) + lt, up(z + bz) + lz
+        dur, dut, dz = up(dur), up(dut), up(dz)
+    elif base:
+        br, bt, bz, _ = S_.bg_fields(r); ur, ut, z = ur + br, ut + bt, z + bz
     Nr = -gf.product_sum([(1, dz, ut), (1, z, dut)], K, Mx); Nt = gf.product_sum([(1, dz, ur), (1, z, dur)], K, Mx)
     W = (TWO_PI * w * r)[None, None, :]
     ms = np.concatenate([np.arange(-Mx, -Mi), np.arange(Mi + 1, Mx + 1)])
@@ -133,9 +139,25 @@ def _jv_key(c):                                         # v110: base-state field
     if fp != _JV_BASE['fp']:
         _JV_BASE.update(fp=fp, d={}, bytes=0)
     _JV_BASE['c'] = c
+_EXACT_LIFT = [False]   # 442: exact full-band lift linearisation only inside jac_action (GMRES matvec)
 def _lin_momentum(core, c, Om, dc, dOm, r, real=True, base=True):
     """dF_r, dF_th at radii r (the linearisation of Core.momentum)."""
     K, M = core.K, core.M
+    Lf = core.lift_fields(r) if (base and _EXACT_LIFT[0]) else None
+    if Lf is not None:                                   # 442: exact linearisation about base + FULL-band lift
+        lr, lt, lz, lz1, ML = Lf
+        up = lambda a: gf.resize(a, K, ML); tr = lambda a: gf.resize(a, K, M)
+        urp, utp, zp, _ = core.fields(c, r); br, bt, bz, _ = core.base_fields(r)
+        ur, ut, z = up(urp + br) + lr, up(utp + bt) + lt, up(zp + bz) + lz
+        dur, dut, dz, dz1 = core.fields(dc, r)
+        kv = 1j * gf.kvec(K)[:, None, None]; m = core.mv[None, :, None]; ri = (1 / r)[None, None, :]
+        PS = lambda t: gf.product_sum(t, K, M, real=real)
+        Dur, Dut, Dz = up(dur), up(dut), up(dz)
+        dFr = Om * kv * dur + core.nu * 1j * m * dz * ri - PS([(1, z, Dut), (1, Dz, ut)])
+        dFt = Om * kv * dut - core.nu * dz1 + PS([(1, z, Dur), (1, Dz, ur)])
+        if dOm != 0:
+            dFr = dFr + dOm * kv * (urp + tr(lr)); dFt = dFt + dOm * kv * (utp + tr(lt))
+        return dFr, dFt
     key = None if (_JV_BASE.get('fp') is None or _JV_BASE.get('c') is not c) else (_JV_BASE['fp'], float(r[0]), len(r), bool(base))
     hit = _JV_BASE['d'].get(key) if key is not None else None
     if hit is not None:
@@ -143,14 +165,14 @@ def _lin_momentum(core, c, Om, dc, dOm, r, real=True, base=True):
     else:
         ur, ut, z, _ = core.fields(c, r); pur0, put0 = ur, ut
         if base:
-            br, bt, bz, _ = core.base_fields(r)
+            br, bt, bz, _ = core.bg_fields(r)
             ur, ut = ur + br, ut + bt
             if BASE_VORTICITY:
                 z = z + bz
         if key is not None and _JV_BASE['bytes'] + 5*ur.nbytes <= _JV_BASE['cap']:
             _JV_BASE['d'][key] = (ur, ut, z, pur0, put0); _JV_BASE['bytes'] += 5*ur.nbytes
     if False:
-        br, bt, bz, _ = core.base_fields(r)
+        br, bt, bz, _ = core.bg_fields(r)
         ur, ut = ur + br, ut + bt
         if BASE_VORTICITY:
             z = z + bz
@@ -337,7 +359,11 @@ def jac_action(x, v, size=None):
     z = _zone(C)
     if z is not None:                                   # ZONE_SPEC sec.2 packing (ZoneLayout)
         dc = z.unpack(np.asarray(v[:-1]))
-        dR = jac_array(C, c, Om, dc, float(v[-1]))
+        _EXACT_LIFT[0] = True
+        try:
+            dR = jac_array(C, c, Om, dc, float(v[-1]))
+        finally:
+            _EXACT_LIFT[0] = False
         return np.concatenate([np.asarray(z.pack(dR)).ravel().real, [_phase_lin(C, dc, size)]])
     dc = gf.unpack(np.asarray(v[:-1]).reshape(-1, C.n), C.K, C.M, -1)
     dR = jac_array(C, c, Om, dc, float(v[-1]))
@@ -519,7 +545,7 @@ def _modes_of(core, c, q, r, base):
     cq[iq] = c[K + q]
     ur, ut, z, _ = core.fields(cq, r)
     if base:
-        br, bt, bz, _ = core.base_fields(r)
+        br, bt, bz, _ = core.bg_fields(r)
         ur, ut = ur + br, ut + bt
         if BASE_VORTICITY:
             z = z + bz

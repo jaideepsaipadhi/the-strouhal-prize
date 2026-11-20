@@ -711,7 +711,7 @@ def boundary_rows_dOmega(core, c, Omega):
     Offered to gal_jac for its dR/dOmega column (it currently uses a central difference of the hook)."""
     b, K, M = core.basis, core.K, core.M
     cl = closure_for(M, b.nodes[-1], 2.0 / getattr(core, "nu", NU))
-    T = trace_coeffs(b, c, b.nodes[-1])
+    T = trace_coeffs(b, c, b.nodes[-1]) + _lift_trace(K, M)
     T0 = _base_trace(b.nodes[-1], M)
     out = np.zeros((2 * K + 1, 2 * M + 1, b.n), complex)
     ti = b.trace_idx
@@ -746,6 +746,17 @@ def _node_row(basis, r0, d, k=None, tol=1e-12):
     assert big <= tol * scale, "gal_bc: enrichment column nonzero at node r=%g d=%d k=%s (%.3e)" % (r0, d, k, big)
     row[es] = 0.0
     return row
+
+
+def _lift_trace(K, M):
+    """442: wake-lift derivatives 0..3 at r = R, shape (2K+1, 2M+1, 4) (0 when GAL_WAKELIFT is unset)."""
+    import gal_core as _gc
+    L = _gc._lift()
+    if L is None:
+        return 0.0
+    from gal_fourier import resize
+    PT = np.asarray(L["PT"])                     # (4, 2KL+1, 2ML+1)
+    return np.stack([resize(PT[d], K, M) for d in range(4)], axis=-1)
 
 
 def trace_coeffs(basis, c, r0):
@@ -961,7 +972,7 @@ def boundary_rows(core, c, Rres, Omega=None):
     Om = float(Om)
     Re = 2.0 / getattr(core, "nu", NU)
     cl = closure_for(M, b.nodes[-1], Re)
-    T = trace_coeffs(b, c, b.nodes[-1])                       # (2K+1, 2M+1, 4)
+    T = trace_coeffs(b, c, b.nodes[-1]) + _lift_trace(K, M)   # (2K+1, 2M+1, 4); 442: + lift trace
     D = float(np.real(drag_functional(b, c, 2.0 / Re)[0][K]))
     ti = b.trace_idx
     if _enr_slice(b) is not None:                             # trace dofs are poly dofs (ENRICH_SPEC P7)

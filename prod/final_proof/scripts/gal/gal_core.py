@@ -77,6 +77,16 @@ def _standin_boundary_rows(core, c, R):
 # ---------------------------------------------------------------- core
 LIVE = os.environ.get('GAL_LIVE', '1') == '1'          # v115: local-support fast path for fields/_accum
 
+# ---- 442 wake lift (env GAL_WAKELIFT = npz from a412/liftbuild.py); None => pre-442 path, bit-identical ----
+_LIFT = None
+def _lift():
+    global _LIFT
+    if _LIFT is None and os.environ.get("GAL_WAKELIFT"):
+        z = np.load(os.environ["GAL_WAKELIFT"])
+        _LIFT = dict(P=z["P"], PT=z["PT"], rq=np.asarray(z["rq"], float), ML=int(z["ML"]), K=int(z["K"]))
+    return _LIFT
+
+
 class Core:
     """Galerkin core.  v90 enrichment (ENRICH_SPEC sec.2/3, P4): when basis.n_enr > 0 the radial functions are
     k-dependent (slot j >= n_poly is W_{k,e,n}); every radial evaluation goes through basis.eval_all(r, d)
@@ -252,6 +262,38 @@ class Core:
         z1 = -(p3 + p2 * ri - p1 * ri ** 2 - m ** 2 * p1 * ri ** 2 + 2 * m ** 2 * p0 * ri ** 3)
         return ur, ut, z, z1
 
+    def lift_fields(self, r):
+        """442: (ur, ut, z, z1) of the wake lift at quadrature radii r, band (K, ML); None if no lift."""
+        L = _lift()
+        if L is None:
+            return None
+        i = np.searchsorted(L["rq"], r)
+        i = np.clip(i, 0, len(L["rq"]) - 1)
+        assert np.allclose(L["rq"][i], r, rtol=0, atol=1e-12), "lift radii must be gal quadrature radii"
+        K, KL, ML = self.K, L["K"], L["ML"]
+        ps = []
+        for d in range(4):
+            a = L["P"][d][:, :, i]
+            ps.append(gf.resize(a, K, ML) if KL != K else a)
+        m = gf.mvec(ML)[None, :, None].astype(float)
+        ri = (1 / r)[None, None, :]
+        p0, p1, p2, p3 = ps
+        ur = 1j * m * p0 * ri
+        ut = -p1
+        z = -(p2 + p1 * ri - m ** 2 * p0 * ri ** 2)
+        z1 = -(p3 + p2 * ri - p1 * ri ** 2 - m ** 2 * p1 * ri ** 2 + 2 * m ** 2 * p0 * ri ** 3)
+        return ur, ut, z, z1, ML
+
+    def bg_fields(self, r):
+        """base + lift truncated to this core's band (Jacobian background; 442)."""
+        br, bt, bz, bz1 = self.base_fields(r)
+        Lf = self.lift_fields(r)
+        if Lf is None:
+            return br, bt, bz, bz1
+        lr, lt, lz, lz1, ML = Lf
+        tr = lambda a: gf.resize(a, self.K, self.M)
+        return br + tr(lr), bt + tr(lt), bz + tr(lz), bz1 + tr(lz1)
+
     def base_fields(self, r):
         K, M = self.K, self.M
         ps = [np.zeros((2 * K + 1, 2 * M + 1, len(r)), complex) for _ in range(4)]
@@ -287,7 +329,15 @@ class Core:
             br, bt, bz, bz1 = S.base_fields(r)
             Z, Ur, Ut = z + bz, ur + br, ut + bt
             Mx = self._zMx
-            return -gf.product(Z, Ut, self.K, Mx), gf.product(Z, Ur, self.K, Mx)
+            Lf = self.lift_fields(r)
+            if Lf is None:
+                return -gf.product(Z, Ut, self.K, Mx), gf.product(Z, Ur, self.K, Mx)
+            lr, lt, lz, lz1, ML = Lf; K = self.K
+            up = lambda a: gf.resize(a, K, ML); tr = lambda a: gf.resize(a, K, Mx)
+            ZL, UrL, UtL = up(Z) + lz, up(Ur) + lr, up(Ut) + lt
+            kk = 1j * Omega * gf.kvec(K)[:, None, None]; mL = gf.mvec(ML)[None, :, None].astype(float); ri = (1 / r)[None, None, :]
+            return (-gf.product(ZL, UtL, K, Mx) + tr(kk * lr + self.nu * 1j * mL * lz * ri),
+                    gf.product(ZL, UrL, K, Mx) + tr(kk * lt - self.nu * lz1))
         K = self.K
         ur, ut, z, z1 = self.fields(c, r, E) if self.enriched else self.fields(c, r)
         kk = 1j * Omega * gf.kvec(K)[:, None, None]
@@ -296,8 +346,20 @@ class Core:
         br, bt, bz, bz1 = self.base_fields(r)
         Ur, Ut = ur + br, ut + bt
         Z, Z1 = z + bz, z1 + bz1            # INTEGRATION FIX: TOTAL vorticity (psi_base = (r-2+1/r) sin th
-        Nr = -gf.product(Z, Ut, K, self.M)  # has zeta_base = -2 sin th / r^2 != 0, and it is not viscous-
-        Nt = gf.product(Z, Ur, K, self.M)   # stationary: nu curl(zeta_base z^) != 0 -> both terms kept)
+        Lf = self.lift_fields(r)            # 442 wake lift: products on the lift band, rows truncated to M
+        if Lf is None:
+            Nr = -gf.product(Z, Ut, K, self.M)  # has zeta_base = -2 sin th / r^2 != 0, and it is not viscous-
+            Nt = gf.product(Z, Ur, K, self.M)   # stationary: nu curl(zeta_base z^) != 0 -> both terms kept)
+        else:
+            lr, lt, lz, lz1, ML = Lf
+            up = lambda a: gf.resize(a, K, ML)
+            ZL, UrL, UtL = up(Z) + lz, up(Ur) + lr, up(Ut) + lt
+            Nr = -gf.product(ZL, UtL, K, self.M)
+            Nt = gf.product(ZL, UrL, K, self.M)
+            mL = gf.mvec(ML)[None, :, None].astype(float)
+            tr = lambda a: gf.resize(a, K, self.M)
+            Nr = Nr + tr(kk * lr + self.nu * 1j * mL * lz * ri)
+            Nt = Nt + tr(kk * lt - self.nu * lz1)
         Fr = kk * ur + self.nu * 1j * m * Z * ri + Nr
         Ft = kk * ut - self.nu * Z1 + Nt
         if f is not None:

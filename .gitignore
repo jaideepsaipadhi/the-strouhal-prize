@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 prod/final_proof/scripts/gal/_dtncache/
+prod/final_proof/data/re50/lift*.npz

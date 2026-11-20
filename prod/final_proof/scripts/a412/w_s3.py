@@ -207,15 +207,15 @@ for outer in range(OUTER):
     om0 = ix * Wv; u0 = 1 + eps * (B @ phi); v0 = -(Dx @ phi); w0x, w0y = Dx @ om0, Dy @ om0
     sysk = {k: street_system(k, u0, v0, w0x, w0y) for k in range(1, KW + 1)}
     Dxk = {k: sysk[k][2] for k in sysk}
-    for pic in range(80):
+    for pic in range(int(os.environ.get('NPIC', 80))):
         f = street_fields(a, ps, Dxk); T = triads(f); dmax = 0
         for k in range(1, KW + 1):
             lu, sc, _, _ = sysk[k]
             z = lu.solve(street_rhs(k, T[k]) * sc)
-            dmax = max(dmax, abs(z[n:] - a[k]).max()); ps[k], a[k] = z[:n], z[n:]
+            dmax = max(dmax, abs(z[n:] - a[k]).max()); bR = float(os.environ.get('RELAX', 1)); ps[k], a[k] = (1 - bR) * ps[k] + bR * z[:n], (1 - bR) * a[k] + bR * z[n:]
         if dmax < 1e-12: break
     f = street_fields(a, ps, Dxk); Snew = np.where(street, reynolds(f), 0.0)
-    dS = abs(Snew - Src).max(); Src = Snew
+    dS = abs(Snew - Src).max(); bS = float(os.environ.get('RELAXS', 1)); Src = (1 - bS) * Src + bS * Snew
     print('outer %d: mean its %d, street its %d, |dSrc| %.3e' % (outer, itm, pic, dS), flush=True)
     if dS < 1e-11: break
 

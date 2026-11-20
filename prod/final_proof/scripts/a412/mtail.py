@@ -11,5 +11,5 @@ for r in (5, 10, 20, 30, 38, 45, 60, 80, 99):
     for k in (0, 1, 2):
         m = np.arange(-M, M + 1); ps = c[K + k] @ B0; om = -(c[K + k] @ B2 + c[K + k] @ B1 / r - (m ** 2) * ps / r ** 2)
         sel = np.abs(m) <= Mr; a = np.abs(om[sel]); mm = np.abs(m[sel])
-        out.append('k%d %.1e' % (k, a[mm > Mr - 8].max() / a.max()))
+        out.append('k%d %.1e' % (k, a[mm > Mr - 8].max() / (float(os.environ['NORM']) if os.environ.get('NORM') else a.max())))
     print('r=%3d M=%3d  ' % (r, Mr) + '  '.join(out))
