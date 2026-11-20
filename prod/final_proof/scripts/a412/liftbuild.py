@@ -30,6 +30,10 @@ def bary_w(xn, x):   # Chebyshev(-Lobatto) barycentric weights: rows = points
     d = x[:, None] - xn[None, :]; hit = np.abs(d) < 1e-14; d[hit] = 1e-14
     W = w / d; W /= W.sum(1, keepdims=True); return W
 
+_PT = [tuple(map(float, p.split(':'))) for p in os.environ.get('LIFT_PHASE', '').split(',') if p]
+def _phc(x):   # 442b: phase correction of W's street (radians per harmonic order), piecewise linear in x
+    if not _PT: return 0.0
+    xs, ps = zip(*_PT); return np.interp(x, xs, ps)
 FIELDS = {0: Wd['Wv'].reshape(ns, ne)}
 for k in range(1, KW + 1): FIELDS[k] = Wd['a%d' % k].reshape(ns, ne)
 def zeta_W(x, y):
@@ -44,7 +48,7 @@ def zeta_W(x, y):
         Ws = bary_w(tn, tt); We = bary_w(eta, et[sel]); ph = Ws @ Phi[idx]
         for k, F in FIELDS.items():
             v = np.einsum('pe,pe->p', Ws @ F[idx], We)
-            outd[k][sel] = v / x[sel] if k == 0 else v * np.exp(1j * k * ph)
+            outd[k][sel] = v / x[sel] if k == 0 else v * np.exp(1j * k * (ph + _phc(x[sel])))
     return outd
 
 def zeta_L_modes(r, NT):
@@ -167,5 +171,10 @@ P = np.zeros((4, 2 * K + 1, 2 * ML + 1, len(rq)), complex)
 for i, r in enumerate(rq):
     P[..., i] = derivs(r)
 PT = derivs(R)
-np.savez(out, P=P, PT=PT, rq=rq, ML=ML, K=K, X0W=X0W, KW=KW, R=R)
+ML2 = int(os.environ.get('LIFT_ML_OUT', ML)); KS2 = slice(K - KW, K + KW + 1); ms2 = slice(ML - ML2, ML + ML2 + 1)
+np.savez(out, P=P[:, KS2, ms2], PT=PT[:, KS2, ms2], rq=rq, ML=ML2, K=KW, X0W=X0W, KW=KW, R=R)
+# fine radial table for evaluation at arbitrary radii (liftlib.py): every 5th fine-grid node from r_lo, 0.1 inside
+rf = np.unique(np.concatenate([np.arange(RHO_A, r_lo, 0.1), sf[::5], [R]]))
+FT = np.array([derivs_s(r) if r > RHO_A else np.zeros((4, 2 * KW + 1, 2 * ML + 1), complex) for r in rf])[:, :, :, ms2]
+np.savez(out.replace('.npz', '_fine.npz'), F=FT.astype(np.complex64), rf=rf, ML=ML2, KW=KW)
 print('wrote', out, ' max|psi_L| %.3e  max|psi_L at R| %.3e' % (abs(P[0]).max(), abs(PT[0]).max()))

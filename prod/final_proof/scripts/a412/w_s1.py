@@ -32,6 +32,9 @@ Dx = np.diag(1 / xf) @ DS - np.diag(ef / (2 * xf)) @ DE
 Dy = np.diag(1 / np.sqrt(nu * xf)) @ DE
 Lap = Dx @ Dx + Dy @ Dy
 
+import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import liftlib as _ll
+_LIFTF = _ll.Lift(os.environ['GAL_WAKELIFT_FINE']) if os.environ.get('GAL_WAKELIFT_FINE') else None
 def sample(xs, ys):
     """per-k complex Cartesian fields at points: psi, omega, u, v (k=0 includes base)."""
     rr = np.hypot(xs, ys); th = np.arctan2(ys, xs); n = len(rr)
@@ -53,6 +56,20 @@ def sample(xs, ys):
         Zt = Zt / rr
         out[k] = (P, Z, Ur * np.cos(th) - Ut * np.sin(th), Ur * np.sin(th) + Ut * np.cos(th),
                   Zr * np.cos(th) - Zt * np.sin(th), Zr * np.sin(th) + Zt * np.cos(th))
+    if _LIFTF is not None:                                     # 442: add the wake lift (total field = base + gal + lift)
+        pl = _LIFTF.fields(rr); MLl, KWl = _LIFTF.ML, _LIFTF.KW; mL = np.arange(-MLl, MLl + 1).astype(float)
+        p0, p1, p2, p3 = pl; ri = 1 / rr
+        lur = 1j * mL[None, :, None] * p0 * ri; lut = -p1
+        lz = -(p2 + p1 * ri - mL[None, :, None] ** 2 * p0 * ri ** 2)
+        lz1 = -(p3 + p2 * ri - p1 * ri ** 2 - mL[None, :, None] ** 2 * p1 * ri ** 2 + 2 * mL[None, :, None] ** 2 * p0 * ri ** 3)
+        lzt = 1j * mL[None, :, None] * lz
+        EL = np.exp(1j * np.outer(mL, th))
+        for k in range(-KWl, KWl + 1):
+            if k not in out: continue
+            P, Ur, Ut, Z, Zr, Zt = [np.sum(A[k + KWl] * EL, 0) for A in (p0, lur, lut, lz, lz1, lzt)]
+            Zt = Zt / rr; o_ = out[k]
+            out[k] = (o_[0] + P, o_[1] + Z, o_[2] + Ur * np.cos(th) - Ut * np.sin(th), o_[3] + Ur * np.sin(th) + Ut * np.cos(th),
+                      o_[4] + Zr * np.cos(th) - Zt * np.sin(th), o_[5] + Zr * np.sin(th) + Zt * np.cos(th))
     return out
 
 def sample_chunked(xs, ys, ch=200):

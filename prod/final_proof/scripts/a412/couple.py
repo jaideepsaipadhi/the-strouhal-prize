@@ -15,7 +15,7 @@ g = {'__file__': os.path.join(here, 'w_s1.py')}; exec(open(os.path.join(here, 'w
 gc, core, c, K, M, sample = g['gc'], g['core'], g['c'], g['K'], g['M'], g['sample']
 Om = float(g['Om']); nu = 0.04
 sys.path.insert(0, os.path.join(here, '..', 'gal')); import gal_bc as gb
-X0W, EM, KW = float(os.environ.get('X0W', '60')), 8.0, int(os.environ.get('KW', 3))
+X0W, EM, KW = float(os.environ.get('X0W', '60')), float(os.environ.get('EMW', 8.0)), int(os.environ.get('KW', 3))
 WENV = dict(os.environ, X0=str(X0W), XE=os.environ.get('XEW', '60,100,150,250,450,900,2000'), EM=str(EM), KW=str(KW), OMEGA=repr(Om),
             ND=os.environ.get('ND', '16'), NDL=os.environ.get('NDL', '16'), NE=os.environ.get('NE', '32'))
 # ---- W grid
@@ -38,6 +38,12 @@ th = 2 * np.pi * np.arange(NT) / NT; E = np.exp(1j * np.outer(g['mv'], th))
 PX = (rho[:, None] * np.cos(th)).ravel(); PY = (rho[:, None] * np.sin(th)).ravel(); PdA = ((wr * rho)[:, None] * np.ones(NT) * 2 * np.pi / NT).ravel()
 inW = (PX >= X0W) & (np.abs(PY) <= EM * np.sqrt(nu * np.maximum(PX, 1e-9)))
 Pom = {k: np.einsum('mr,mt->rt', z[K + k] + (bz[K] if k == 0 else 0), E).ravel() for k in range(0, K + 1)}
+if g.get('_LIFTF') is not None:                               # 442: lift vorticity at the source quadrature points
+    _L = g['_LIFTF']; _pl = _L.fields(rho); _mL = np.arange(-_L.ML, _L.ML + 1).astype(float); _ri = 1 / rho
+    _lz = -(_pl[2] + _pl[1] * _ri - _mL[None, :, None] ** 2 * _pl[0] * _ri ** 2)
+    _EL = np.exp(1j * np.outer(_mL, th))
+    for k in range(0, min(K, _L.KW) + 1):
+        Pom[k] = Pom[k] + np.einsum('mr,mt->rt', _lz[_L.KW + k], _EL).ravel()
 if wprev is not None:
     Wd = np.load(wprev)
     # W quadrature weights (as ga_from_w)
