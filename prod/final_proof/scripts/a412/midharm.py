@@ -35,6 +35,9 @@ Ct = lambda t: C0 + sum(2 * (Ck[i] * np.exp(1j * ks[i] * t)).real for i in range
 ts = 2 * np.pi * np.arange(NTP) / NTP; SL = []; CT = []
 for t in ts:
     C = 0.5 * (Ct(t) + Ct(t).T); CT.append(C); w, V = np.linalg.eigh(C); SL.append(V[:, w < DMID])
+for d_ in [float(x) for x in os.environ.get('DLIST', '').split()]:
+    cs = [int(np.sum(np.linalg.eigvalsh(C) < d_)) for C in CT]
+    print('DMID=%g per-phase count min/max %d/%d' % (d_, min(cs), max(cs)), flush=True)
 print('basis %d; per-phase counts (min/max over %d phases): %d / %d' % (nb, NTP, min(s.shape[1] for s in SL), max(s.shape[1] for s in SL)), flush=True)
 Uu, sv, _ = np.linalg.svd(np.hstack(SL), full_matrices=False)
 for rk in RANKS:

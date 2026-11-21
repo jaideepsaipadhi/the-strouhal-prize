@@ -50,4 +50,5 @@ for a, m in enumerate(ms):
         Amat[a * J:(a + 1) * J, c * J:(c + 1) * J] -= K
 Amat = 0.5 * (Amat + Amat.conj().T)
 w = eigh(Amat, Bmat, eigvals_only=True)
+for d_ in [float(x) for x in os.environ.get("DLIST","").split()]: print("delta=%g count=%d" % (d_, int(np.sum(w < d_))))
 print('B=%g J=%d M=%d margin=%g: #eig < %g = %d   lowest %.4f  (bound -sup s = %.3f)' % (B_, J, M, MARGIN, DELTA, int(np.sum(w < DELTA)), w[0], -S.max()))
