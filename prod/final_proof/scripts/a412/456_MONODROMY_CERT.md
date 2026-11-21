@@ -43,7 +43,7 @@ So the certificate is: (a) enclose M on a finite-dimensional part (validated int
 ---------------------------------------------------------------------------------------------------------------
 ## 2. Zones
 
-  Z1 near field 1 ≤ r ≤ b (b = 3…6), Z2 mid field r ≥ a (a < b), x ≤ X (X = 100…200), Z3 far wake x > X.
+  Z1 near field 1 ≤ r ≤ b (b ≥ 7, see §6), Z2 mid field r ≥ a (a < b), x ≤ X (X = 100…200), Z3 far wake x > X.
 
 ### 2.1 Z3: far wake as a periodic slave  [C]
 Z3 has no per-period contraction (OU decay e^{−T/(2x)} ≈ e^{−0.04} at x = 200) but is causal (receives data at x = X,
@@ -90,8 +90,8 @@ with NO term in U (advection U·∇Tv is skew in L² because U·n = 0 is NOT nee
 ν⟨A_S v, Tv⟩ = ν⟨A_S Tv, Tv⟩ ≥ νλ_{N+1}|Tv|² (T commutes with A_S); ⟨U·∇Tv, Tv⟩ = ½∫ U·∇|Tv|² = −½∫|Tv|² div U = 0
 (boundary term vanishes since Tv = 0 on ∂D); ⟨Tv·∇U, Tv⟩ = ⟨S Tv, Tv⟩ ≤ s̄|Tv|²; the rest is the Π_N v coupling. ∎
 Size: s̄ = 3.26 (wall) → need νλ_{N+1} > 3.26 + δ, λ_{N+1} > ~83; Weyl λ_N ≈ 4πN/|D|: |D| = π(b²−1) = 25 (b = 3)
-→ N ≈ 165; b = 6: |D| = 110 → N ≈ 730 [N].  **This replaces 455's "U/ν = 30 resolution" estimate (1.8·10³–7·10³):
-the U ξ term was an artefact — at the L² level it is skew.**  Certified Z1 size ≈ 2·10²–7·10² columns.
+→ N ≈ 165; b = 6: |D| = 110 → N ≈ 730; b = 7 (required by the bubble, §6): |D| = 151 → N ≈ 1.0·10³ [N].  **This replaces 455's "U/ν = 30 resolution" estimate (1.8·10³–7·10³):
+the U ξ term was an artefact — at the L² level it is skew.**  Certified Z1 size ≈ 1.0·10³ columns (b = 7).
 
 ---------------------------------------------------------------------------------------------------------------
 ## 3. Gluing by overlapping Dirichlet subproblems  [C]
