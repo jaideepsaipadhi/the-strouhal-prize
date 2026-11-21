@@ -12,13 +12,20 @@ from scipy.linalg import eigh, cho_factor, cho_solve
 EPS, ETA, n = float(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3]); NV = int(sys.argv[4]) if len(sys.argv) > 4 else n + 400
 B_, nu, DELTA = 14., 0.04, 0.05; Lr = B_ - 1; jac = Lr / 2
 S = np.load(os.environ.get('CACHEDIR', '/tmp/certrun') + '/sgal_14_220_328.npy'); z220, _ = Lg.leggauss(220); r220 = 1 + jac*(z220 + 1)
-GUARD = 1.02; Sg = S * GUARD; smax = Sg.max()
+GUARD = 1.02; Sg = S * GUARD
+if os.environ.get('SUPS'):                              # 465: rigorous cellwise envelope replaces the sampled field
+    zs = np.load(os.environ['SUPS']); brs, senv = zs['br'], zs['senv']; nb = senv.shape[1]
+    ic = np.clip(np.searchsorted(brs, r220, side='right') - 1, 0, len(brs) - 2)
+    thg = 2 * np.pi * np.arange(S.shape[1]) / S.shape[1]; ib = (thg / (2 * np.pi) * nb).astype(int) % nb
+    Sg = np.maximum(senv[ic][:, ib], senv[ic][:, (ib - 1) % nb])
+    print('using rigorous envelope %s: s_max %.4f' % (os.environ['SUPS'], Sg.max()))
+smax = Sg.max()
 Ch = np.sqrt(B_) * Lr / (2 * (n + 1)); lhsE = (1 + 1/ETA) * (smax + DELTA) * Ch**2
 print('C_h = %.5f ; E-condition: (1+1/eta)(smax+delta)C_h^2 = %.5f vs nu = %.3f -> %s' % (Ch, lhsE, nu, 'OK' if lhsE <= nu else 'FAIL'), flush=True)
 cB = lambda sb: (1 + ETA) * ((1 + 1/EPS) * sb + DELTA)
 # envelope of sbar: max over the cached nodes in a neighbourhood (prototype; interval version replaces this)
 sb220 = Sg.max(1); sbenv = np.maximum.reduce([sb220, np.r_[sb220[1:], sb220[-1]], np.r_[sb220[0], sb220[:-1]]])
-need = max(r220**2 * cB(sbenv) / nu); Mp = int(np.ceil(np.sqrt(need + 0.25))) + 1
+need = max(r220**2 * cB(sbenv) / nu) if not os.environ.get('SUPS') else max(brs[1:]**2 * cB(zs['sbar']) / nu); Mp = int(np.ceil(np.sqrt(need + 0.25))) + 1
 i_ = np.argmax(r220**2 * cB(sbenv)); print('argmax r=%.3f sbenv=%.3f' % (r220[i_], sbenv[i_]))
 print('pointwise tail: all m >= M_p = %d covered (max r^2 c(r)/nu = %.1f)' % (Mp, need), flush=True)
 zq, wq = Lg.leggauss(NV + 200); r = 1 + jac*(zq + 1); W = wq * jac * r
@@ -27,7 +34,7 @@ def legvals(N, z):
     for k in range(1, N + 1): P[k + 1] = ((2*k + 1)*z*P[k] - k*P[k - 1]) / (k + 1)
     return P
 Pq = legvals(NV + 2, zq); Phi = Pq[:NV] - Pq[2:NV + 2]; dPhi = -(2*np.arange(NV)[:, None] + 3) * Pq[1:NV + 1] / jac
-sbq = np.interp(zq, z220, sbenv); gq = Pq[:n + 1]
+sbq = np.interp(zq, z220, sbenv) if not os.environ.get('SUPS') else zs['sbar'][np.clip(np.searchsorted(brs, r, side='right') - 1, 0, len(brs) - 2)]; gq = Pq[:n + 1]
 K1 = (dPhi * W) @ dPhi.T; K2 = (Phi * (W / r**2)) @ Phi.T; S1 = (dPhi * W * sbq) @ dPhi.T; S2 = (Phi * (W * sbq / r**2)) @ Phi.T
 P220 = legvals(NV + 2, z220); Phi220 = P220[:NV] - P220[2:NV + 2]; dPhi220 = -(2*np.arange(NV)[:, None] + 3) * P220[1:NV + 1] / jac
 heads = {}
