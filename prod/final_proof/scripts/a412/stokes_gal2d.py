@@ -33,6 +33,8 @@ else:
         S = np.maximum(S, np.sqrt(ux ** 2 + 0.25 * (uy + vx) ** 2))
     S = S.reshape(len(r), NT); np.save(cache, S)
 S = S * MARGIN
+if os.environ.get("CONST"): S = np.full_like(S, S.max())
+if os.environ.get("RADIAL"): S = np.repeat(S.max(axis=1, keepdims=True), S.shape[1], axis=1)
 sh = np.fft.fft(S, axis=1) / NT                     # s_hat[q, n]: s(r_q, th) = sum_n sh[q,n] e^{i n th}
 ms = np.arange(-M, M + 1); n = len(ms) * J
 Amat = np.zeros((n, n), complex); Bmat = np.zeros((n, n), complex)
