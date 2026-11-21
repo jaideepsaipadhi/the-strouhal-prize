@@ -23,13 +23,18 @@ Bas = np.array([np.outer(cx[k], cy[l]) for k, l in pairs]); Bas /= np.sqrt((Bas 
 lam = np.array([(k * np.pi / Lx) ** 2 + (l * np.pi / Ly) ** 2 for k, l in pairs]); nb = len(pairs); Bf = Bas.reshape(nb, -1); del Bas
 px, py = 2 * nx, 2 * ny; KX = np.fft.fftfreq(px, h) * 2 * np.pi; KY = np.fft.fftfreq(py, h) * 2 * np.pi; K2 = KX[:, None] ** 2 + KY[None, :] ** 2; K2[0, 0] = 1
 UA = np.zeros((nb, nx * ny)); VA = np.zeros((nb, nx * ny))
-XXg = np.repeat(xs[:, None], ny, 1); rho = np.exp(-ETA * (XXg - X0)) if WBS else np.ones_like(XXg)   # weight (cap X = X1), q = rho w
+XXg = np.repeat(xs[:, None], ny, 1)
+if os.environ.get('ETAP'):                             # piecewise eta(x): "e1:xc:e2"  (phi' = eta(x))
+    e1, xc, e2 = [float(v) for v in os.environ['ETAP'].split(':')]
+    etax = np.where(XXg < xc, e1, e2); phi = np.where(XXg < xc, e1 * (XXg - X0), e1 * (xc - X0) + e2 * (XXg - xc))
+else: etax = ETA * np.ones_like(XXg); phi = ETA * (XXg - X0)
+rho = np.exp(-phi) if WBS else np.ones_like(XXg)   # weight (cap X = X1), q = rho w
 for j in range(nb):
     W = np.fft.fft2(Bf[j].reshape(nx, ny) / rho, (px, py)) / K2; W[0, 0] = 0
     UA[j] = (rho * np.real(np.fft.ifft2(1j * KY[None, :] * W))[:nx, :ny]).ravel(); VA[j] = (rho * np.real(np.fft.ifft2(-1j * KX[:, None] * W))[:nx, :ny]).ravel()
 def form(gx, gy, ux):                                  # complex-linear in the fields
     K = Bf @ (UA * gx.ravel() + VA * gy.ravel()).T * dA
-    return (Bf * (ETA * ux.ravel())) @ Bf.T * dA + 0.5 * (K + K.T)
+    return (Bf * (etax.ravel() * ux.ravel())) @ Bf.T * dA + 0.5 * (K + K.T)
 Ck = [form(Gx[i], Gy[i], Ux[i]) for i in range(len(ks))]
 C0 = np.diag(nu * lam) + Ck[0].real
 Ct = lambda t: C0 + sum(2 * (Ck[i] * np.exp(1j * ks[i] * t)).real for i in range(1, len(ks)))
