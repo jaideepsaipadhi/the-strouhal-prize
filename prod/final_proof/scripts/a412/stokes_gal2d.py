@@ -19,11 +19,11 @@ phi = w2 * P; phiz = dw2 * P + w2 * dP; phizz = d2w2 * P + 2 * dw2 * dP + w2 * d
 phr, phrr = phiz / jac, phizz / jac ** 2
 W = wq * jac * r                                    # radial measure r dr
 # strain field on (r_q, theta)
-cache = '/tmp/sgal_%g_%d_%d.npy' % (B_, Q, NT)
+cache = os.environ.get('CACHEDIR', '/tmp') + '/sgal_%g_%d_%d.npy' % (B_, Q, NT)
 th = 2 * np.pi * np.arange(NT) / NT
 if os.path.exists(cache): S = np.load(cache)
 else:
-    os.environ.update(GAL_R='100', ORB='/tmp/Lg6/orbit.npz', SIZE='6,10,128,10,G12:7,Z~40:48', GAL_WAKELIFT_FINE='/tmp/lift12p_fine.npz')
+    os.environ.setdefault('ORB', '/tmp/Lg6/orbit.npz'); os.environ.setdefault('SIZE', '6,10,128,10,G12:7,Z~40:48'); os.environ.setdefault('GAL_WAKELIFT_FINE', '/tmp/lift12p_fine.npz'); os.environ['GAL_R'] = '100'
     g = {'__file__': os.path.abspath('w_s1.py')}; exec(open('w_s1.py').read().split('F = sample_chunked')[0], g); Smp = g['sample_chunked']
     R, T = np.meshgrid(r, th, indexing='ij'); X = (R * np.cos(T)).ravel(); Y = (R * np.sin(T)).ravel(); h = 1e-4
     o = Smp(X, Y, 500); ox = Smp(X + h, Y, 500); oy = Smp(X, Y + h, 500); S = np.zeros(X.size)

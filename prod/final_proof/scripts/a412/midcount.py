@@ -10,10 +10,10 @@ ETA = float(sys.argv[4]) if len(sys.argv) > 4 else 0.02; DMID = float(sys.argv[5
 nu = 0.04; Y = 6 * np.sqrt(nu * X1); Lx, Ly = X1 - X0, 2 * Y
 h = 0.25; nx, ny = int(Lx / h), int(Ly / h); xs = X0 + (np.arange(nx) + 0.5) * Lx / nx; ys = -Y + (np.arange(ny) + 0.5) * Ly / ny
 dA = (Lx / nx) * (Ly / ny)
-cache = '/tmp/mid_%g_%g.npz' % (X0, X1)
+cache = os.environ.get('CACHEDIR', '/tmp') + '/mid_%g_%g.npz' % (X0, X1)
 if os.path.exists(cache): z = np.load(cache); Gx, Gy, Ux = z['Gx'], z['Gy'], z['Ux']
 else:
-    os.environ.update(GAL_R='100', ORB='/tmp/Lg6/orbit.npz', SIZE='6,10,128,10,G12:7,Z~40:48', GAL_WAKELIFT_FINE='/tmp/lift12p_fine.npz')
+    os.environ.setdefault('ORB', '/tmp/Lg6/orbit.npz'); os.environ.setdefault('SIZE', '6,10,128,10,G12:7,Z~40:48'); os.environ.setdefault('GAL_WAKELIFT_FINE', '/tmp/lift12p_fine.npz'); os.environ['GAL_R'] = '100'
     g = {'__file__': os.path.abspath('w_s1.py')}; exec(open('w_s1.py').read().split('F = sample_chunked')[0], g); Smp = g['sample_chunked']
     XX, YY = np.meshgrid(xs, ys, indexing='ij'); o = Smp(XX.ravel(), YY.ravel(), 500)
     ph = np.linspace(0, 2 * np.pi, 8, endpoint=False)
@@ -35,11 +35,19 @@ def bs(w):
     u = np.real(np.fft.ifft2(1j * KY[None, :] * psi))[:nx, :ny]; v = np.real(np.fft.ifft2(-1j * KX[:, None] * psi))[:nx, :ny]
     return u, v
 Bf = Bas.reshape(nb, -1); del Bas
+SL = []; CMS = []
 for it in range(0, Gx.shape[0], int(os.environ.get("PSTEP", 1))):
     Kmat = np.zeros((nb, nb))
     for j0 in range(0, nb, 64):
         Kw = np.array([(lambda uv: (uv[0] * Gx[it] + uv[1] * Gy[it]).ravel())(bs(Bf[j].reshape(nx, ny))) for j in range(j0, min(nb, j0 + 64))])
         Kmat[:, j0:j0 + len(Kw)] = Bf @ Kw.T * dA
     Cm = np.diag(nu * lam) + (Bf * (ETA * Ux[it].ravel())) @ Bf.T * dA + 0.5 * (Kmat + Kmat.T)
-    w = eigh(0.5 * (Cm + Cm.T), eigvals_only=True)
+    w, V = eigh(0.5 * (Cm + Cm.T)); SL.append(V[:, w < DMID]); CMS.append(0.5 * (Cm + Cm.T))
     print('phase %d: # eig < %g = %d  (lowest %.4f; max|grad Om| %.3f)' % (it, DMID, int(np.sum(w < DMID)), w[0], np.hypot(Gx[it], Gy[it]).max()), flush=True)
+
+U = np.hstack(SL); sv = np.linalg.svd(U, compute_uv=False)
+Uu, sv, _ = np.linalg.svd(U, full_matrices=False)
+for rk in (16, 24, 32, 40, 48, 64):
+    P = Uu[:, :rk]; Qp = np.eye(nb) - P @ P.T
+    worst = min(np.linalg.eigvalsh(Qp @ C @ Qp + 10 * P @ P.T)[0] for C in CMS)
+    print('time-uniform P of rank %d: min over phases of lambda_min(Q c_t Q) = %.4f  (need >= %g)' % (rk, worst, DMID))
