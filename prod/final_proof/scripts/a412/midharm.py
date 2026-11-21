@@ -46,6 +46,20 @@ for d_ in [float(x) for x in os.environ.get('DLIST', '').split()]:
     print('DMID=%g per-phase count min/max %d/%d' % (d_, min(cs), max(cs)), flush=True)
 print('basis %d; per-phase counts (min/max over %d phases): %d / %d' % (nb, NTP, min(s.shape[1] for s in SL), max(s.shape[1] for s in SL)), flush=True)
 Uu, sv, _ = np.linalg.svd(np.hstack(SL), full_matrices=False)
+if os.environ.get('UNW'):                              # 472: unweighted form on the complement of the weighted slow space
+    import copy
+    etax[:] = 0; rho_ = np.ones_like(rho)
+    UA2 = np.zeros_like(UA); VA2 = np.zeros_like(VA)
+    for j in range(nb):
+        W = np.fft.fft2(Bf[j].reshape(nx, ny), (px, py)) / K2; W[0, 0] = 0
+        UA2[j] = np.real(np.fft.ifft2(1j * KY[None, :] * W))[:nx, :ny].ravel(); VA2[j] = np.real(np.fft.ifft2(-1j * KX[:, None] * W))[:nx, :ny].ravel()
+    UA, VA = UA2, VA2
+    Ck0 = [form(Gx[i], Gy[i], Ux[i]) for i in range(len(ks))]; C00 = np.diag(nu * lam) + Ck0[0].real
+    for rk in RANKS:
+        Qb = np.linalg.svd(np.eye(nb) - Uu[:, :rk] @ Uu[:, :rk].T)[0][:, :nb - rk]
+        lm = min(np.linalg.eigvalsh(Qb.T @ (C00 + sum(2 * (Ck0[i] * np.exp(1j * ks[i] * t)).real for i in range(1, len(ks)))) @ Qb)[0] for t in ts)
+        print('UNWEIGHTED form on complement of weighted slow space (rank %d): min over phases lambda_min = %.4f' % (rk, lm), flush=True)
+    sys.exit()
 for rk in RANKS:
     P = Uu[:, :rk]; Qb = np.linalg.svd(np.eye(nb) - P @ P.T)[0][:, :nb - rk]          # orthonormal basis of complement
     lmin = min(np.linalg.eigvalsh(Qb.T @ C @ Qb)[0] for C in CT)
