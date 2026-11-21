@@ -1,0 +1,64 @@
+"""464: near-field count with a closed radial tail.  Per m <= M_p: V_h = Delta_m^{-1} Pi_{H_m^perp}(P_n)  (H_m = harmonic span),
+e := D-orthogonal complement, ||grad e|| <= C_h ||Lap e||, C_h = sqrt(b) (b-1) / (2(n+1)).  Three-way Young
+(head A | V_h-tail and m>=M_p : B | e-parts : E):
+   E:  nu >= (1+1/eta)(s_max+delta) C_h^2                                     (scalar)
+   B:  nu D - (1+eta)[(1+1/eps) sbar + delta] G >= 0  on buckling modes k > K_m   (1-D matrices, m < M_p)
+       nu (n'^2-1/4)/r^2 >= (1+eta)[(1+1/eps) sbar(r) + delta], n' = m-1           (pointwise, m >= M_p)
+   A:  count eig of nu D - (1+eta)(1+eps) s  vs  G  below (1+eta) delta           (2-D dense)
+usage: cert_near.py EPS ETA n [NV]"""
+import os, sys, numpy as np
+from numpy.polynomial import legendre as Lg
+from scipy.linalg import eigh, cho_factor, cho_solve
+EPS, ETA, n = float(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3]); NV = int(sys.argv[4]) if len(sys.argv) > 4 else n + 400
+B_, nu, DELTA = 14., 0.04, 0.05; Lr = B_ - 1; jac = Lr / 2
+S = np.load(os.environ.get('CACHEDIR', '/tmp/certrun') + '/sgal_14_220_328.npy'); z220, _ = Lg.leggauss(220); r220 = 1 + jac*(z220 + 1)
+GUARD = 1.02; Sg = S * GUARD; smax = Sg.max()
+Ch = np.sqrt(B_) * Lr / (2 * (n + 1)); lhsE = (1 + 1/ETA) * (smax + DELTA) * Ch**2
+print('C_h = %.5f ; E-condition: (1+1/eta)(smax+delta)C_h^2 = %.5f vs nu = %.3f -> %s' % (Ch, lhsE, nu, 'OK' if lhsE <= nu else 'FAIL'), flush=True)
+cB = lambda sb: (1 + ETA) * ((1 + 1/EPS) * sb + DELTA)
+# envelope of sbar: max over the cached nodes in a neighbourhood (prototype; interval version replaces this)
+sb220 = Sg.max(1); sbenv = np.maximum.reduce([sb220, np.r_[sb220[1:], sb220[-1]], np.r_[sb220[0], sb220[:-1]]])
+need = max(r220**2 * cB(sbenv) / nu); Mp = int(np.ceil(np.sqrt(need + 0.25))) + 1
+i_ = np.argmax(r220**2 * cB(sbenv)); print('argmax r=%.3f sbenv=%.3f' % (r220[i_], sbenv[i_]))
+print('pointwise tail: all m >= M_p = %d covered (max r^2 c(r)/nu = %.1f)' % (Mp, need), flush=True)
+zq, wq = Lg.leggauss(NV + 200); r = 1 + jac*(zq + 1); W = wq * jac * r
+def legvals(N, z):
+    P = np.zeros((N + 2, len(z))); P[0] = 1; P[1] = z
+    for k in range(1, N + 1): P[k + 1] = ((2*k + 1)*z*P[k] - k*P[k - 1]) / (k + 1)
+    return P
+Pq = legvals(NV + 2, zq); Phi = Pq[:NV] - Pq[2:NV + 2]; dPhi = -(2*np.arange(NV)[:, None] + 3) * Pq[1:NV + 1] / jac
+sbq = np.interp(zq, z220, sbenv); gq = Pq[:n + 1]
+K1 = (dPhi * W) @ dPhi.T; K2 = (Phi * (W / r**2)) @ Phi.T; S1 = (dPhi * W * sbq) @ dPhi.T; S2 = (Phi * (W * sbq / r**2)) @ Phi.T
+P220 = legvals(NV + 2, z220); Phi220 = P220[:NV] - P220[2:NV + 2]; dPhi220 = -(2*np.arange(NV)[:, None] + 3) * P220[1:NV + 1] / jac
+heads = {}
+for m in range(Mp):
+    H = np.vstack([np.ones_like(r), np.log(r)]) if m == 0 else np.vstack([(r / B_)**m, r**(-float(m))])
+    Gh = (H * W) @ H.T; g = gq - ((gq * W) @ H.T) @ np.linalg.solve(Gh, H)          # Pi_H^perp P_j, j <= n
+    Kst = K1 + m*m*K2; cf = cho_factor(Kst); F = (Phi * W) @ g.T; C = -cho_solve(cf, F)  # v_j = Phi^T C_j
+    Dm = (g * W) @ g.T; Gm = -F.T @ C; Sm = C.T @ (S1 + m*m*S2) @ C
+    Gm = 0.5*(Gm + Gm.T); Dm = 0.5*(Dm + Dm.T); Sm = 0.5*(Sm + Sm.T)
+    dd, Ud = np.linalg.eigh(Dm); keep = dd > 1e-12 * dd.max(); R_ = Ud[:, keep] / np.sqrt(dd[keep])   # D-orthonormal span (drops r^m in P_n)
+    Dm, Gm, Sm, C = R_.T @ Dm @ R_, R_.T @ Gm @ R_, R_.T @ Sm @ R_, C @ R_; Gm = 0.5*(Gm + Gm.T)
+    th_, U = np.linalg.eigh(Gm); th_, U = th_[::-1], U[:, ::-1]; mu = 1 / th_; U = U / np.sqrt(th_); T = U.T @ (nu*Dm - (1 + ETA)*((1 + 1/EPS)*Sm + DELTA*Gm)) @ U
+    lo, hi = 0, n + 1
+    while lo < hi:                                     # smallest K with T[K:,K:] >= 0
+        k = (lo + hi) // 2
+        if np.linalg.eigvalsh(T[k:, k:])[0] >= 0: hi = k
+        else: lo = k + 1
+    K = lo
+    if K: heads[m] = (C @ U[:, :K], mu[:K])            # Dirichlet-basis coeffs of head vectors (G-orthonormal), D = diag(mu)
+    print('m=%2d K_m=%2d  tail min eig %.3e' % (m, K, np.linalg.eigvalsh(T[K:, K:])[0]), flush=True)
+M = max(heads); ms = [k for k in range(-M, M + 1) if abs(k) in heads]
+NT = S.shape[1]; sh = np.fft.fft(Sg * (1 + ETA) * (1 + EPS), axis=1) / NT
+W2 = Lg.leggauss(220)[1] * jac * r220
+vr = {k: dPhi220.T @ heads[abs(k)][0] for k in ms}; vt = {k: (Phi220.T / r220[:, None]) @ heads[abs(k)][0] for k in ms}
+sizes = [heads[abs(k)][0].shape[1] for k in ms]; off = np.concatenate([[0], np.cumsum(sizes)]); N = off[-1]
+A = np.zeros((N, N), complex)
+for a, mm in enumerate(ms):
+    sl = slice(off[a], off[a + 1]); A[sl, sl] += np.diag(nu * heads[abs(mm)][1])
+    for c2, mp in enumerate(ms):
+        sn = sh[:, (mp - mm) % NT]
+        A[sl, off[c2]:off[c2 + 1]] -= (vr[mm].T*W2*sn) @ vr[mp] + mm*mp*(vt[mm].T*W2*sn) @ vt[mp]
+A = 0.5*(A + A.conj().T); w = np.linalg.eigvalsh(A)
+thr = (1 + ETA) * DELTA; cnt = int(np.sum(w < thr))
+print('HEAD dim %d (|m|<=%d): #eig < (1+eta)delta=%.4f : N_bar = %d   (lowest %.4f, next %.4f)' % (N, M, thr, cnt, w[0], w[cnt]))

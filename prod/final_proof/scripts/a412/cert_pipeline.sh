@@ -6,7 +6,7 @@ export ORB SIZE=$SZ GAL_WAKELIFT_FINE=$LF CACHEDIR=$OUT
 run() { echo "== $1"; shift; "$@" > $OUT/_tmp.txt 2>&1; grep -v "Warn\|sqnorm" $OUT/_tmp.txt | tail -${TAILN:-3}; }
 { run "near field b=$B margin 1"   python3 stokes_gal2d.py $B 50 36 0.05 1.0
   run "near field b=$B margin 1.2" python3 stokes_gal2d.py $B 50 36 0.05 1.2
-  TAILN=2 run "near field rigorous-route head (Young eps=0.2)" python3 head_buck.py 0.2
+  TAILN=4 run "near field certified-route count (464)" python3 cert_near.py 0.2 0.05 1040
   TAILN=15 PSTEP=1 run "mid field [${B},97]" python3 midcount.py $B 97 3.0
   TAILN=6 run "C_emb (s=0.95, N=160)"      python3 cemb.py 20 160 0.95
   TAILN=11 NEV=10 run "Floquet scoping" python3 floq.py $ORB $SZ $LF
