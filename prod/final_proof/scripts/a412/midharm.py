@@ -5,7 +5,7 @@ usage: midharm.py X0 X1 XI [NT] [RANKS]"""
 import os, sys, numpy as np
 X0, X1, XI = float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]); NTP = int(sys.argv[4]) if len(sys.argv) > 4 else 64
 RANKS = [int(x) for x in (sys.argv[5] if len(sys.argv) > 5 else '40 48 64 80').split()]
-ETA, DMID = 0.02, 0.01; nu = 0.04; Y = 6 * np.sqrt(nu * X1); Lx, Ly = X1 - X0, 2 * Y
+ETA, DMID = float(os.environ.get('ETA', 0.02)), float(os.environ.get('DMID', 0.01)); WBS = int(os.environ.get('WBS', 0)); nu = 0.04; Y = 6 * np.sqrt(nu * X1); Lx, Ly = X1 - X0, 2 * Y
 h = 0.25; nx, ny = int(Lx / h), int(Ly / h); xs = X0 + (np.arange(nx) + 0.5) * Lx / nx; ys = -Y + (np.arange(ny) + 0.5) * Ly / ny; dA = (Lx / nx) * (Ly / ny)
 cache = os.environ.get('CACHEDIR', '/tmp') + '/midh_%g_%g.npz' % (X0, X1)
 if os.path.exists(cache): z = np.load(cache); Gx, Gy, Ux, ks = z['Gx'], z['Gy'], z['Ux'], z['ks']
@@ -23,9 +23,10 @@ Bas = np.array([np.outer(cx[k], cy[l]) for k, l in pairs]); Bas /= np.sqrt((Bas 
 lam = np.array([(k * np.pi / Lx) ** 2 + (l * np.pi / Ly) ** 2 for k, l in pairs]); nb = len(pairs); Bf = Bas.reshape(nb, -1); del Bas
 px, py = 2 * nx, 2 * ny; KX = np.fft.fftfreq(px, h) * 2 * np.pi; KY = np.fft.fftfreq(py, h) * 2 * np.pi; K2 = KX[:, None] ** 2 + KY[None, :] ** 2; K2[0, 0] = 1
 UA = np.zeros((nb, nx * ny)); VA = np.zeros((nb, nx * ny))
+XXg = np.repeat(xs[:, None], ny, 1); rho = np.exp(-ETA * (XXg - X0)) if WBS else np.ones_like(XXg)   # weight (cap X = X1), q = rho w
 for j in range(nb):
-    W = np.fft.fft2(Bf[j].reshape(nx, ny), (px, py)) / K2; W[0, 0] = 0
-    UA[j] = np.real(np.fft.ifft2(1j * KY[None, :] * W))[:nx, :ny].ravel(); VA[j] = np.real(np.fft.ifft2(-1j * KX[:, None] * W))[:nx, :ny].ravel()
+    W = np.fft.fft2(Bf[j].reshape(nx, ny) / rho, (px, py)) / K2; W[0, 0] = 0
+    UA[j] = (rho * np.real(np.fft.ifft2(1j * KY[None, :] * W))[:nx, :ny]).ravel(); VA[j] = (rho * np.real(np.fft.ifft2(-1j * KX[:, None] * W))[:nx, :ny]).ravel()
 def form(gx, gy, ux):                                  # complex-linear in the fields
     K = Bf @ (UA * gx.ravel() + VA * gy.ravel()).T * dA
     return (Bf * (ETA * ux.ravel())) @ Bf.T * dA + 0.5 * (K + K.T)
