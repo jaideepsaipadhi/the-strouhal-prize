@@ -40,3 +40,31 @@ Use the stable-GFEM construction. On each enriched element, replace the enrichme
 - Per-k gating (above) is still useful: harmonics with κ_k h/2π < w gain nothing and are switched off.
 
 Next: implement I_p-subtracted enrichment in `_enr_combine`/`_enr_piece`. Check the Gram condition and FD Jacobian, then the tiny Newton with enrichment active, then the Lg6 seed at production size.
+
+## Update: stable enrichment works (`GAL_ENRICH_SG=q`)
+On each enriched element the phase g = e^{iκ_k(r − r₀)} is replaced by g − I_q g. I_q matches g, g′, g″ at both nodes plus Chebyshev interior points, so G vanishes to second order at the nodes and PU continuity is kept. This is implemented in `_phase_derivs` via `_sg_poly`.
+
+Per-element normalised condition, tiny size (p = 10; polynomial-only basis 1.5e3):
+
+| SG | k = 1 max / median | k = 2 max / median |
+|---|---|---|
+| off | 6.6e12 / 2.5e12 | 9.6e10 / 1.0e8 |
+| 10 | 4.4e9 / 1.7e4 | 2.0e8 / 1.5e4 |
+| **14** | 1.5e8 / 1.9e3 | 1.6e7 / 1.9e3 |
+| 22 | 7.6e7 / 2.5e3 | 8.1e6 / 2.1e3 |
+
+Tiny Newton (Re 65, X+Z, KMINW = 1, SG = 14, f64 PC):
+- Without SG, GMRES stalled at rel 1.00.
+- With SG, |R| went 0.21 → 1.96e-2 (GMRES 6 iterations) → 1.37e-4 (74 iterations), converging. The machinery works end to end.
+
+## Production attempt (6,10,128,10,G12:7,X8:-0.44:w0.2,Z~40:48; SG 14, KMINW 1, RMAX 47)
+Setup:
+- Elements [8, 12] … [39, 46] are enriched; n = 174 radial, x_len = 303k.
+- Harmonics k = 1, 2 are fully inactive, k = 3 is active except on [8, 12], k ≥ 4 is active. This is exactly the 496 diagnosis.
+- Lift: resampled at the new quadrature radii, with gal's exact stored values kept at the 338 radii in common. The table interpolation differs by 1.6e-5 there.
+
+Result: it does **not fit this 7.6 GB box**.
+- With an f64 PC the parent RSS reaches about 5.1 GB before the PC is built, then the process is OOM-killed. The enriched elements' oscillatory quadrature raises the number of radii from 494 to 745.
+- An f32 PC fits, but the bordered Schur complement comes out ≈ 0 (precision).
+- Capping enrichment to k ≤ 6 reduces the radii only to 672.
+- Need: about 10–12 GB for the f64 run. That is the one remaining practical item; there is no mathematical blocker left on this route.
