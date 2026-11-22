@@ -117,6 +117,11 @@ def _accum(core, out, Fr, Ft, r, w):
         out += np.einsum("kmq,mqj->kmj", Fr * W, Ar.conj(), optimize=True)
         out += np.einsum("kmq,mqj->kmj", Ft * W, At.conj(), optimize=True)
         return
+    if os.environ.get('GAL_ENR_LIVE', '1') == '1':              # v97: live columns + cached per-k tests
+        J, Arc, Atc = core._tests_live_enr(r)
+        out[:, :, J] += (np.einsum("kmq,kmqj->kmj", Fr * W, Arc, optimize=True)
+                         + np.einsum("kmq,kmqj->kmj", Ft * W, Atc, optimize=True))
+        return
     Ar, At = _tests_k(core, r)
     out += np.einsum("kmq,kmqj->kmj", Fr * W, Ar.conj(), optimize=True)
     out += np.einsum("kmq,kmqj->kmj", Ft * W, At.conj(), optimize=True)
