@@ -720,6 +720,14 @@ class OseenPC:
         return f, nnz_k, rk
 
     def _factor(self, B):
+        if os.environ.get("GAL_PC_BLOCKTRI") == "1" and self.bm == 1 and self.order == "NATURAL":   # v97
+            import gal_btlu
+            C = self.C; n, M = C.n, C.M
+            if getattr(self, "zl", None) is not None:
+                offs = [int(self._zpos[(m + M) * n + self.zl.idx(m)[0]]) for m in range(-M, M + 1)] + [B.shape[0]]
+            else:
+                offs = [m * n for m in range(2 * M + 2)]
+            return gal_btlu.BlockTriLU(B, offs, dtype=B.dtype)
         return spla.splu(B, permc_spec=self.order, diag_pivot_thresh=1.0 if self.order == "NATURAL" else 0.1,
                          options=dict(SymmetricMode=False))
 

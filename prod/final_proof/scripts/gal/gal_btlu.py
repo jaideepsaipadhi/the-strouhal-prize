@@ -1,0 +1,52 @@
+"""v97 BLOCK-TRIDIAGONAL LU for the OseenPC per-k matrix (bm = 1, m-major natural order).
+The per-k Oseen matrix couples only m and m+-1 (bm = 1), so block LU in m has NO fill beyond the matrix's own
+blocks: storage 3 * sum_m n_m^2 (vs SuperLU's L+U with intra-block fill and assembly transients).
+Pivoting is partial INSIDE each diagonal Schur block D_m (LAPACK getrf); there is no pivoting across m-blocks,
+which is what NATURAL-order SuperLU with diag_pivot_thresh=1 also prefers.  Drop-in for splu in OseenPC._sb:
+.solve(B), .L.dtype, .L.nnz, .U.nnz.  Env GAL_PC_BLOCKTRI=1 selects it (OseenPC._factor)."""
+import numpy as np, scipy.linalg as sla, scipy.sparse as sp
+
+class _Shim:
+    def __init__(self, dtype, nnz): self.dtype, self.nnz = dtype, nnz
+
+class BlockTriLU:
+    def __init__(self, A, offs, dtype=np.complex128):
+        A = sp.csr_matrix(A); off = np.asarray(offs, int); nb = len(off) - 1
+        assert off[0] == 0 and off[-1] == A.shape[0] == A.shape[1]
+        sl = [slice(off[i], off[i + 1]) for i in range(nb)]
+        tot = 0; self.D, self.Lw, self.Up = [], [None] * nb, [None] * nb
+        blk = lambda i, j: A[sl[i], sl[j]].toarray().astype(dtype)
+        for i in range(nb):
+            Ai = blk(i, i); tot += np.count_nonzero(Ai)
+            if i > 0:
+                Ci = blk(i, i - 1); tot += np.count_nonzero(Ci)
+                Bp = self.Up[i - 1]                                   # B_{i-1}: block (i-1, i)
+                X = self._rsolve(self.D[i - 1], Ci)
+                self.Lw[i] = X                                        # L_i = C_i D_{i-1}^{-1}
+                Ai = Ai - X @ Bp
+            if i < nb - 1:
+                self.Up[i] = blk(i, i + 1); tot += np.count_nonzero(self.Up[i])
+            self.D.append(sla.lu_factor(Ai, check_finite=False))
+        assert tot >= A.nnz - 0, "block-tridiagonal assumption violated: matrix has entries outside |dm| <= 1"
+        if tot < A.nnz:
+            raise AssertionError("BlockTriLU: %d nonzeros outside the tridiagonal blocks" % (A.nnz - tot))
+        self.off, self.sl, self.nb, self.dt = off, sl, nb, dtype
+        nz = sum(d[0].size for d in self.D) + sum(x.size for x in self.Lw if x is not None) + sum(u.size for u in self.Up if u is not None)
+        self.L = _Shim(dtype, nz // 2); self.U = _Shim(dtype, nz - nz // 2)
+
+    @staticmethod
+    def _rsolve(F, C):
+        """C D^{-1} with D = P L U (lu_factor): solve D^T X^T = C^T."""
+        return sla.lu_solve(F, C.T, trans=1, check_finite=False).T
+
+    def solve(self, b):
+        b = np.asarray(b); one = b.ndim == 1
+        Y = (b[:, None] if one else b).astype(np.result_type(self.dt, b.dtype), copy=True)
+        sl = self.sl
+        for i in range(1, self.nb):
+            Y[sl[i]] -= self.Lw[i] @ Y[sl[i - 1]]
+        for i in range(self.nb - 1, -1, -1):
+            if i < self.nb - 1:
+                Y[sl[i]] -= self.Up[i] @ Y[sl[i + 1]]
+            Y[sl[i]] = sla.lu_solve(self.D[i], Y[sl[i]], check_finite=False)
+        return Y[:, 0] if one else Y
