@@ -214,12 +214,12 @@ class Core:
             L[key] = (J, [e[:, J] for e in E])
         return L[key]
 
-    def _tests_live_enr(self, r):                         # v97: enriched analogue: live columns x all harmonics, cached
+    def _tests_live_enr(self, r, cache=True):                         # v97: enriched analogue: live columns x all harmonics, cached
         """(J, Arc, Atc): conj test fields (2K+1, 2M+1, nr, |J|) on the columns alive on this chunk; harmonic -k from
         +k by Ar(-k)[m] = conj(Ar(k)[-m]).  Cached per chunk (GAL_TEST_C64=1 stores complex64)."""
         key = (float(r[0]), float(r[-1]), len(r))
         T = self.__dict__.setdefault('_tle_cache', {})
-        if key in T:
+        if cache and key in T:
             return T[key]
         K = self.K
         E = [np.asarray(self.basis.eval_all(r, d, K)) for d in range(4)]          # (K+1, nr, n)
@@ -227,7 +227,7 @@ class Core:
         for e in E: alive |= np.any(e != 0, axis=(0, 1))
         alive |= np.any(self.pa != 0, axis=0) | np.any(self.pb != 0, axis=0)
         J = np.nonzero(alive)[0]
-        dt = np.complex64 if os.environ.get('GAL_TEST_C64') == '1' else complex
+        dt = np.complex64 if (cache and os.environ.get('GAL_TEST_C64', '1') == '1') else complex   # cached = Jacobian only
         nm = 2 * self.M + 1
         Arc = np.empty((2 * K + 1, nm, len(r), len(J)), dt); Atc = np.empty_like(Arc)
         for k in range(K + 1):
@@ -236,7 +236,7 @@ class Core:
             if k:
                 Arc[K - k] = Ar[::-1]; Atc[K - k] = At[::-1]          # conj(conj(Ar(k)[-m])) = Ar(k)[-m]
         v = (J, Arc, Atc)
-        if os.environ.get('TEST_CACHE', '1') == '1':
+        if cache and os.environ.get('TEST_CACHE', '1') == '1':
             T[key] = v
         return v
 
@@ -423,7 +423,7 @@ class Core:
             R += np.einsum("kmq,mqj->kmj", Ft * W, At.conj(), optimize=True)
             return R
         if os.environ.get('GAL_ENR_LIVE', '1') == '1':          # v97: live columns + cached per-k tests
-            J, Arc, Atc = self._tests_live_enr(r)
+            J, Arc, Atc = self._tests_live_enr(r, cache=False)    # residual: exact complex128, not cached
             R[:, :, J] += (np.einsum("kmq,kmqj->kmj", Fr * W, Arc, optimize=True)
                            + np.einsum("kmq,kmqj->kmj", Ft * W, Atc, optimize=True))
             return R
