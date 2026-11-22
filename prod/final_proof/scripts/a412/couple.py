@@ -57,7 +57,10 @@ if wprev is not None:
             t = -np.cos(np.pi * np.arange(N + 1) / N)
             with np.errstate(divide='ignore'): jac = 2 * LL / (1 - t) ** 2
             jac[-1] = 0.0; ws[idx] += w * jac
-    we = ccw(NEw) * EM
+    EMp = float(Wd['EM']) if 'EM' in Wd.files else EM; BMp = float(Wd['EMAP']) if 'EMAP' in Wd.files else 0.0
+    if BMp > 0:
+        tW = Wd['te']; we = ccw(NEw) * EMp * BMp * np.cosh(BMp * tW) / np.sinh(BMp)      # 476: stretched eta
+    else: we = ccw(NEw) * EMp
     xfW = Wd['xf']; finW = np.isfinite(xfW)
     Xs = np.where(finW, xfW, 1.0).reshape(ns, ne)
     WdA = ((ws[:, None] * Xs) * (we[None, :] * np.sqrt(nu * Xs))).ravel()
@@ -191,7 +194,9 @@ def w_psi(k, x, y, which='psi'):
         tt = 2 * (st - sd[0]) / (sd[-1] - sd[0]) - 1; tn = -np.cos(np.pi * np.arange(Nn + 1) / Nn)
         w = np.r_[0.5, np.ones(Nn - 1), 0.5] * (-1) ** np.arange(Nn + 1); dd = tt - tn; dd[abs(dd) < 1e-13] = 1e-13
         col = (w / dd) @ F.reshape(ns, ne)[idx] / np.sum(w / dd)
-        et = yy / np.sqrt(nu * xx); w2 = np.r_[0.5, np.ones(NEw - 1), 0.5] * (-1) ** np.arange(NEw + 1); d2 = et - eta; d2[abs(d2) < 1e-13] = 1e-13
+        et = yy / np.sqrt(nu * xx); w2 = np.r_[0.5, np.ones(NEw - 1), 0.5] * (-1) ** np.arange(NEw + 1); BMw = float(Wd2['EMAP']) if 'EMAP' in Wd2.files else 0.0; EMw = float(Wd2['EM']) if 'EM' in Wd2.files else eta[-1]
+        tq = (np.arcsinh(et * np.sinh(BMw) / EMw) / BMw) if BMw > 0 else et / EMw; tnode = (Wd2['te'] if 'te' in Wd2.files else eta / EMw)
+        d2 = tq - tnode; d2[abs(d2) < 1e-13] = 1e-13
         out_[i] = np.sum(w2 * col / d2) / np.sum(w2 / d2)
     if which == 'om' and k == 0: return out_ / x
     if k == 0: return out_ + y

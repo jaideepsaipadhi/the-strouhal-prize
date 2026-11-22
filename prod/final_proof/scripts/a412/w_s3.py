@@ -15,7 +15,12 @@ ND, NDL, NE = int(os.environ.get('ND', 16)), int(os.environ.get('NDL', 16)), int
 EM, LL = float(os.environ.get('EM', 8)), float(os.environ.get('LMAP', 1.0))
 KW = int(os.environ.get('KW', 3)); XK = float(os.environ.get('XK', XE[-1])); OUTER = int(os.environ.get('OUTER', 12))
 UC0 = float(os.environ.get('UC0', 0.0245)); PHASE = os.environ.get('PHASE', 'slaved')
-De, te = cheb(NE); eta = te * EM; De = De / EM; ne = NE + 1
+De, te = cheb(NE); ne = NE + 1
+BM = float(os.environ.get('EMAP', 0))                   # 476: sinh-stretched eta (centre resolution kept, lateral edge pushed out)
+if BM > 0:
+    eta = EM * np.sinh(BM * te) / np.sinh(BM); De = np.diag(1 / (EM * BM * np.cosh(BM * te) / np.sinh(BM))) @ De
+else: eta = te * EM; De = De / EM
+eta2t = (lambda e: np.arcsinh(e * np.sinh(BM) / EM) / BM) if BM > 0 else (lambda e: e / EM)
 
 # ---------------- s grid ----------------
 sv, Dblocks, dom_of = [], [], []
@@ -231,7 +236,7 @@ def at(field, xt, et):
     F = field.reshape(ns, ne)[idx]
     w = np.r_[0.5, np.ones(Nn - 1), 0.5] * (-1) ** np.arange(Nn + 1); dd = tt - tn
     col = F[np.argmin(abs(dd))] if np.any(abs(dd) < 1e-14) else (w / dd) @ F / np.sum(w / dd)
-    w2 = np.r_[0.5, np.ones(NE - 1), 0.5] * (-1) ** np.arange(NE + 1); d2 = et - eta
+    w2 = np.r_[0.5, np.ones(NE - 1), 0.5] * (-1) ** np.arange(NE + 1); d2 = eta2t(et) - te
     return col[np.argmin(abs(d2))] if np.any(abs(d2) < 1e-14) else np.sum(w2 * col / d2) / np.sum(w2 / d2)
 for xt in [130, 200, 500, 1000, 1500]:
     eph = np.exp(1j * quad(lambda z: -Om / (1 - UC0 * np.sqrt(130.0 / z)), X0, xt)[0])
@@ -240,5 +245,5 @@ for xt in [130, 200, 500, 1000, 1500]:
     print('PROBE x=%5d y=1: om1=%+.7e%+.7ej |om1|=%.7e |om2|=%.4e x*om0(eta=1)=%.7e' % (xt, w1.real, w1.imag, abs(w1), abs(w2), at(Wv, xt, 1.0)))
 P = phi.reshape(ns, ne); print('deficit at inf %.7f  (inflow %.7f)' % (P[-1, -1] - P[-1, 0], P[0, -1] - P[0, 0]))
 if os.environ.get('DUMP'):
-    np.savez(os.environ['DUMP'], xf=xf, ef=ef, s1=s1, eta=eta, first=first, last=last, XE=np.array(XE), LL=LL, ND=ND, NDL=NDL, NE=NE, EM=EM,
+    np.savez(os.environ['DUMP'], xf=xf, ef=ef, s1=s1, eta=eta, te=te, EMAP=BM, first=first, last=last, XE=np.array(XE), LL=LL, ND=ND, NDL=NDL, NE=NE, EM=EM,
              Wv=Wv, phi=phi, Phi1=Phi1, KW=KW, **{'a%d' % k: a[k] for k in a}, **{'ps%d' % k: ps[k] for k in ps})
