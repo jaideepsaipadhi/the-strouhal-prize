@@ -116,8 +116,7 @@ class Core:
             self.enr_slice, self.n_poly = slice(self.n, self.n), self.n
         self._pi_coef()
         if zone is not None:
-            if self.enriched:
-                raise ValueError("zone: X enrichment together with Z is refused (ZONE_SPEC sec.1)")
+            # v97: zone + X enrichment allowed; enrichment slots of element e inherit e's band (ZoneLayout via enr_local)
             assert zone.M_out == M and zone.K == K and zone.n == self.n, "zone layout does not match Core"
             # inner-zone sub-core: band M_in (pressure harmonics pa/pb of |m| <= M_in are the same rows)
             self._zsub = Core(basis, K, zone.M_in, nu=nu, npts=self.npts, chunk=self.chunk, base=base,
@@ -141,6 +140,22 @@ class Core:
         """theta/tau product grid of zone z (0 inner, 1 outer): gf.dealias_sizes at band M_z (3/2 rule)."""
         Mz = self.M if (self.zone is None or z == 1) else self.zone.M_in
         return gf.dealias_sizes(self.K, Mz, self.K, Mz, self.K, Mz)
+
+    def inact_slots(self, k):
+        """v97: enrichment slot indices whose rows at harmonic k are the identity (k = 0: all; else basis.kinact)."""
+        if not self.enriched:
+            return np.zeros(0, int)
+        if int(k) == 0:
+            return np.arange(self.n)[self.enr_slice]
+        f = getattr(self.basis, 'kinact', None)
+        return np.array(sorted(f(abs(int(k)))), int) if f is not None else np.zeros(0, int)
+
+    def _identity_rows(self, R, c, act=None):
+        for k in range(-self.K, self.K + 1):
+            j = self.inact_slots(k)
+            if len(j):
+                R[self.K + k][:, j] = c[self.K + k][:, j] * (1 if act is None else act[:, j])
+        return R
 
     @property
     def enr_mask(self):
@@ -409,7 +424,7 @@ class Core:
             else:
                 R = _standin_boundary_rows(self, c, R)
         if self.enriched:
-            R[K, :, self.enr_slice] = c[K, :, self.enr_slice]
+            R = self._identity_rows(R, c)
         return R
 
     def _residual_zone(self, c, Omega, f=None, fgrid=None, bc_rows=None):
@@ -433,6 +448,8 @@ class Core:
             self.Omega_current = Omega
             R = hook(self, c, R, Omega=Omega) if hook is not None else _standin_boundary_rows(self, c, R)
         R[:, ~self.zone.act] = 0
+        if self.enriched:                           # v97: k = 0 enrichment slots stay the identity rows (ENRICH_SPEC sec.2)
+            R = self._identity_rows(R, c, self.zone.act)
         return R
 
     def _accum_pressure_tail(self, R, c, Omega, r, w, f=None, fgrid=None):
@@ -701,8 +718,6 @@ def _zone_apply(out, zraw, env_mout=None):
     """Resolve/validate zone zraw=(r_d, M_in) against the size dict out; sets out['zone']=(r_d, M_in)."""
     if out["layout"] in LAYOUTS:
         raise ValueError("GAL_ZONE is not supported for the doc80 layouts")
-    if out.get("enrich"):
-        raise ValueError("GAL_ZONE together with X enrichment is not supported (ZONE_SPEC v1)")
     if env_mout is not None and int(env_mout) != out["M"]:
         raise ValueError("GAL_ZONE M_out=%d != size M=%d (M_out is the size's M)" % (env_mout, out["M"]))
     el = make_elems(out["elems"], out["lift"], out.get("grade"))

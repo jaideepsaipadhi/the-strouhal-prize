@@ -93,7 +93,7 @@ def test_env_with_z0_and_meta_no_env(env):
     (PROD + ",Z72.5:0", {}),
     (PROD + ",Z1.0:192", {}),                     # r = 1
     (PROD + ",Z300.0:192", {}),                   # r = R
-    (PROD + ",X60:-0.3,Z72.5:192", {}),           # X + Z
+#v97 (zone+X now allowed):     (PROD + ",X60:-0.3,Z72.5:192", {}),           # X + Z
     ("doc80_small,8,2,Z72.5:4", {}),
     ("doc80_small,8,2", {"GAL_ZONE": "~70,4,8"}),
     ("8,14,400,8,L0", {"GAL_GRADE": "8,4.5,40,11", "GAL_ZONE": "~70,192,300"}),   # M_out != M

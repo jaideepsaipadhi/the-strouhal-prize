@@ -13,6 +13,9 @@ Construction (per element [a,b], xi in [-1,1], r = (a+b)/2 + h xi/2, h=b-a):
     c of trace dof q equals h_last^{-q} * d^q psi/dr^q(R); use .trace_scale).
 """
 import numpy as np
+import os as _os
+_ENR_RMAX = float(_os.environ.get('GAL_ENRICH_RMAX', 'inf'))   # v97: enrich only elements with b <= RMAX
+_KMINW = float(_os.environ.get('GAL_ENRICH_KMINW', '0'))       # v97: per-k slot activity (0 = off)
 import scipy.sparse as sp
 from numpy.polynomial import polynomial as P
 from scipy.special import eval_jacobi, gammaln
@@ -164,8 +167,9 @@ class RadialBasis:
             for e in range(E):
                 a, b = self.elems[e]
                 # width rule uses |Re kappa_1| (v91 (c): street harmonics have Re kappa < 0 in the e^{ik tau} convention)
-                if (a < r_e - 1e-12 or self.h[e] * abs(k1.real) / (2 * np.pi) < minw or e == self.lift_elem
-                        or e == E - 1 or self.p[e] < 6):
+                _kw = (max(abs(v.real) for v in kap.values()), _KMINW) if _KMINW else (abs(k1.real), minw)   # v97
+                if (a < r_e - 1e-12 or self.h[e] * _kw[0] / (2 * np.pi) < _kw[1] or e == self.lift_elem
+                        or e == E - 1 or self.p[e] < 6 or b > _ENR_RMAX + 1e-12):
                     continue
                 self.enr_elems.append(e)
                 self.qextra[e] = int(np.ceil(1.5 * kmax * self.h[e] + 1e-9)) + 4
@@ -291,6 +295,25 @@ class RadialBasis:
             j += 1
         return j
 
+    def kinact(self, k):
+        """v97: enrichment slots INACTIVE at harmonic k >= 1 (frozenset of j). A slot is active at k iff every element
+        it lives on has width >= GAL_ENRICH_KMINW wavelengths of Re kappa_k.  Unset env => empty (pre-v97 behaviour)."""
+        if not getattr(self, 'n_enr', 0) or not _KMINW:
+            return frozenset()
+        cache = self.__dict__.setdefault('_kinact', {})
+        k = int(k)
+        if k not in cache:
+            kap = self.kappa(k); bad = set()
+            elems_of = {}
+            for e, lst in self.enr_local.items():
+                for j, _ in lst:
+                    elems_of.setdefault(j, []).append(e)
+            for j, es in elems_of.items():
+                if min(self.h[e] for e in es) * abs(kap.real) / (2 * np.pi) < _KMINW:
+                    bad.add(j)
+            cache[k] = frozenset(bad)
+        return cache[k]
+
     def kappa(self, k):
         """kappa_k for k >= 1 (default k*kappa_1, s1); None if no v90 enrichment."""
         if not self._enr_v90:
@@ -308,6 +331,7 @@ class RadialBasis:
             return np.conj(self.eval(r, d, -int(k)))
         out = np.zeros((len(r), self.n)) if k is None else np.zeros((len(r), self.n), complex)
         kap = self.kappa(k) if (k is not None and int(k) > 0) else None
+        _ina = self.kinact(k) if kap is not None else frozenset()
         e_of = self._locate(r)
         for e in np.unique(e_of):
             m = e_of == e
@@ -335,6 +359,8 @@ class RadialBasis:
                     out[m, j] = _bubble(c[1], xi, d) * s
                 else:
                     out[m, j] = P.polyval(xi, P.polyder(c, d) if d else c) * s
+        if _ina:
+            out[:, sorted(_ina)] = 0
         return out
 
     def eval_all(self, r, d=0, K=None):
@@ -357,7 +383,7 @@ class RadialBasis:
             for j, spec in self.enr_local[e]:
                 Nd = self._loc_derivs(spec, r[m], a, b, d)
                 for k in range(1, K + 1):
-                    out[k, m, j] = self._enr_combine(Nd, r[m], d, self.kappa(k), spec)
+                    out[k, m, j] = 0 if j in self.kinact(k) else self._enr_combine(Nd, r[m], d, self.kappa(k), spec)
         return out
 
     # ---- v91 PU enrichment helpers: on element e, slot j is exp(i kappa (r - r0)) * L(xi), L = bubble or Hermite piece

@@ -63,8 +63,6 @@ class ZoneLayout:
         M_in, M_out, K = int(M_in), int(M_out), int(K)
         if not (0 < M_in < M_out):
             raise ValueError("zone: need 0 < M_in < M_out (got %d, %d)" % (M_in, M_out))
-        if getattr(basis, "n_enr", 0):
-            raise ValueError("zone: X enrichment not supported (v1 scope)")
         self.basis, self.K, self.M_in, self.M_out, self.parity = basis, K, M_in, M_out, parity
         self.i_d, self.r_d = zone_bounds(basis, r_d)
         E = len(basis.elems)

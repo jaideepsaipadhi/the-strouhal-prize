@@ -125,8 +125,10 @@ def _accum(core, out, Fr, Ft, r, w):
 def _k0_identity(core, out, dc):
     """k = 0 inactive enrichment slots: R[0,:,enr] = c[0,:,enr]  =>  dR[0,:,enr] = dc[0,:,enr]."""
     if _enr(core):
-        sl = _enr_sl(core)
-        out[core.K][:, sl] = dc[core.K][:, sl]
+        for k in range(-core.K, core.K + 1):          # v97: all inactive (k, slot) rows, not only k = 0
+            j = core.inact_slots(k)
+            if len(j):
+                out[core.K + k][:, j] = dc[core.K + k][:, j]
     return out
 
 
@@ -616,8 +618,8 @@ def block(core, c, Om, k, kp, bm=None, compact=False):
         Tc = _trace_rows_c(core, Om, k, kp, bm)
     I, Jx = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
     done = set()
-    k0id = _enr(core) and k == 0 and kp == 0
-    sl0 = _enr_sl(core) if k0id else None
+    sl0 = core.inact_slots(k) if (_enr(core) and k == kp) else np.zeros(0, int)   # v97: per-k inactive slots
+    k0id = len(sl0) > 0
     for d, B in blocks.items():
         for mo in range(nm):
             mi = mo - d
@@ -777,7 +779,8 @@ def _block_compact(core, c, Om, k, kp, bm=None, slab=16):
             if gid in accG:
                 for t, mo in enumerate(G): acc[(int(mo), d)] = accG[gid][t]
         del accG
-    k0id = _enr(core) and k == 0 and kp == 0
+    _sl97 = core.inact_slots(k) if (_enr(core) and k == kp) else np.zeros(0, int)   # v97
+    k0id = len(_sl97) > 0
     out = {}
     keys = set(acc)
     if use_rows:
@@ -789,7 +792,7 @@ def _block_compact(core, c, Om, k, kp, bm=None, slab=16):
         if B is None:
             B = np.zeros((len(rs), len(cs)), complex)
         if k0id and d == 0:
-            sl = np.arange(n)[_enr_sl(core)]
+            sl = _sl97
             B = B.copy()
             pr = np.isin(rs, sl); B[pr] = 0
             for t, j in enumerate(rs):
