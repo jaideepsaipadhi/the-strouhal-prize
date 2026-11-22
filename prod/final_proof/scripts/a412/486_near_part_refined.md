@@ -19,3 +19,27 @@ Weyl cost from the rigorous |W| envelope (485), with A = [9, 15]:
 The "rest" term stays near 40 because Young's inequality with a single λ spreads it over all of A. Further recursive splitting gains slowly. **The exact quadratic-form assembly (482) remains the real fix.**
 
 Revised total ≈ 390 − 36 + 5 ≈ 360 functionals, so about 9.4·10³ period-integrations.
+
+## Rigorous-route count on D′ = {r < 15} at δ = 0.1 (464 machinery, 465 envelope)
+
+Run: cert_near.py with ε = 0.2, η = 0.05, n = 1250, BR = 15, and the strain envelope sups_strain_15 (rigorous s_max = 3.310).
+- C_h = 0.0217. The E-condition holds: 0.0336 ≤ 0.04.
+- Tail coverage: m ≥ M_p = 84 is handled pointwise.
+- Head dimension 3310 (|m| ≤ 77).
+- **N̄ = 209**. The lowest eigenvalue is −0.369, against the threshold 0.105; the next one up is 0.1051, so the margin is thin there.
+
+This matches the Galerkin × 1.3 estimate (208).
+
+## Certificate total, now from computed pieces
+
+| piece | functionals |
+|---|---|
+| D′ count | 209 |
+| near J_int | 85 + 5 |
+| wall g_m | 10 |
+| D-source J_int | 20 |
+| downstream J_int | 10 |
+| mid field | 21 |
+| **total** | **≈ 360** |
+
+**Cost ≈ 2·360·13 ≈ 9.4·10³ period-integrations.**

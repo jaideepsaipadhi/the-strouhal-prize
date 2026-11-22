@@ -10,8 +10,9 @@ import os, sys, numpy as np
 from numpy.polynomial import legendre as Lg
 from scipy.linalg import eigh, cho_factor, cho_solve
 EPS, ETA, n = float(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3]); NV = int(sys.argv[4]) if len(sys.argv) > 4 else n + 400
-B_, nu, DELTA = 14., 0.04, 0.05; Lr = B_ - 1; jac = Lr / 2
-S = np.load(os.environ.get('CACHEDIR', '/tmp/certrun') + '/sgal_14_220_328.npy'); z220, _ = Lg.leggauss(220); r220 = 1 + jac*(z220 + 1)
+B_, nu, DELTA = float(os.environ.get('BR', 14)), 0.04, float(os.environ.get('DELTA', 0.05)); Lr = B_ - 1; jac = Lr / 2
+_sf = os.environ.get('CACHEDIR', '/tmp/certrun') + '/sgal_%g_220_328.npy' % B_
+S = np.load(_sf) if os.path.exists(_sf) else np.zeros((220, 328)); z220, _ = Lg.leggauss(220); r220 = 1 + jac*(z220 + 1)
 GUARD = 1.02; Sg = S * GUARD
 if os.environ.get('SUPS'):                              # 465: rigorous cellwise envelope replaces the sampled field
     zs = np.load(os.environ['SUPS']); brs, senv = zs['br'], zs['senv']; nb = senv.shape[1]
