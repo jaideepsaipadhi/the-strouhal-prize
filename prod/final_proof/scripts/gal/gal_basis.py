@@ -15,7 +15,8 @@ Construction (per element [a,b], xi in [-1,1], r = (a+b)/2 + h xi/2, h=b-a):
 import numpy as np
 import os as _os
 _ENR_RMAX = float(_os.environ.get('GAL_ENRICH_RMAX', 'inf'))   # v97: enrich only elements with b <= RMAX
-_KMINW = float(_os.environ.get('GAL_ENRICH_KMINW', '0'))       # v97: per-k slot activity (0 = off)
+_KMINW = float(_os.environ.get('GAL_ENRICH_KMINW', '0'))
+_SG = int(_os.environ.get('GAL_ENRICH_SG', '0'))   # v97: stable-GFEM interpolant degree (0 = off, else >= 6)       # v97: per-k slot activity (0 = off)
 import scipy.sparse as sp
 from numpy.polynomial import polynomial as P
 from scipy.special import eval_jacobi, gammaln
@@ -383,7 +384,7 @@ class RadialBasis:
             for j, spec in self.enr_local[e]:
                 Nd = self._loc_derivs(spec, r[m], a, b, d)
                 for k in range(1, K + 1):
-                    out[k, m, j] = 0 if j in self.kinact(k) else self._enr_combine(Nd, r[m], d, self.kappa(k), spec)
+                    out[k, m, j] = 0 if j in self.kinact(k) else self._enr_combine(Nd, r[m], d, self.kappa(k), spec, (a, b))
         return out
 
     # ---- v91 PU enrichment helpers: on element e, slot j is exp(i kappa (r - r0)) * L(xi), L = bubble or Hermite piece
@@ -398,11 +399,40 @@ class RadialBasis:
         cf = spec[1]                                          # 'H' and 'R' (Hermite piece)
         return [P.polyval(xi, P.polyder(cf, q) if q else cf) * s2 ** q * comb(d, q) for q in range(d + 1)]
 
-    def _phase_derivs(self, spec, r, d, kap):
-        """[G^{(m)}(r), m = 0..d]: G = g = exp(i kappa (r - r0)), or for a ramp ('R', cf, ri) G = g - T2_ri[g]."""
+    def _sg_poly(self, a, b, kap):
+        """v97 stable enrichment: monomial coeffs (in t = (r-a)/h) of the degree-q interpolant I_q[g] of
+        g = exp(i kap (r - r0)) on [a, b] matching g, g', g'' at both ends + Chebyshev interior points."""
+        key = (round(a, 12), round(b, 12), complex(kap))
+        cache = self.__dict__.setdefault('_sgc', {})
+        if key in cache:
+            return cache[key]
+        from math import factorial
+        q = _SG; h = b - a; n = q + 1
+        rows, rhs = [], []
+        for t0 in (0.0, 1.0):
+            g0 = np.exp(1j * kap * (a + t0 * h - self.enr_r0))
+            for m in range(3):
+                rows.append([factorial(p) / factorial(p - m) * t0 ** (p - m) if p >= m else 0.0 for p in range(n)])
+                rhs.append(g0 * (1j * kap * h) ** m)
+        ni = n - 6
+        ti = 0.5 - 0.5 * np.cos(np.pi * (np.arange(ni) + 1) / (ni + 1))
+        for t0 in ti:
+            rows.append([t0 ** p for p in range(n)]); rhs.append(np.exp(1j * kap * (a + t0 * h - self.enr_r0)))
+        cf = np.linalg.solve(np.array(rows, float), np.array(rhs, complex))
+        cache[key] = cf
+        return cf
+
+    def _phase_derivs(self, spec, r, d, kap, ab=None):
+        """[G^{(m)}(r), m = 0..d]: G = g = exp(i kappa (r - r0)), or for a ramp ('R', cf, ri) G = g - T2_ri[g].
+        v97 (GAL_ENRICH_SG = q >= 6, element ab given): G = g - I_q[g] (stable GFEM; vanishes to 2nd order at nodes)."""
         from math import factorial
         g = np.exp(1j * kap * (r - self.enr_r0))
         out = [g * (1j * kap) ** m for m in range(d + 1)]
+        if _SG and ab is not None and spec[0] != 'R':
+            a, b = ab; h = b - a; cf = self._sg_poly(a, b, kap); t = (r - a) / h
+            for m in range(d + 1):
+                out[m] = out[m] - P.polyval(t, P.polyder(cf, m) if m else cf) / h ** m
+            return out
         if spec[0] == 'R':
             ri = spec[2]
             gi = np.exp(1j * kap * (ri - self.enr_r0))
@@ -411,12 +441,12 @@ class RadialBasis:
                 out[m] = out[m] - gi * sum((1j * kap) ** s_ * t ** (s_ - m) / factorial(s_ - m) for s_ in range(m, 3))
         return out
 
-    def _enr_combine(self, Nd, r, d, kap, spec=('B',)):
-        G = self._phase_derivs(spec, r, d, kap)
+    def _enr_combine(self, Nd, r, d, kap, spec=('B',), ab=None):
+        G = self._phase_derivs(spec, r, d, kap, ab)
         return sum(Nd[q] * G[d - q] for q in range(d + 1))
 
     def _enr_piece(self, spec, r, a, b, d, kap):
-        return self._enr_combine(self._loc_derivs(spec, r, a, b, d), r, d, kap, spec)
+        return self._enr_combine(self._loc_derivs(spec, r, a, b, d), r, d, kap, spec, (a, b))
 
     def eval_coeffs(self, c, r, d=0, k=None):
         return self.eval(r, d, k) @ c
