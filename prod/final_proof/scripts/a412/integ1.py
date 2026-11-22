@@ -74,7 +74,7 @@ def N_of(wr, ps, t):
     if 'c' in TT: N = N - (ur * Or + ut * Ot)
     return np.fft.rfft(N, axis=1) * FILT
 def period_map(w0r, nper=1):
-    wr = w0r.copy(); ps = psi_of(wr); wold = Nold = None
+    wr = np.asarray(w0r, dtype=complex).copy(); ps = psi_of(wr); wold = Nold = None
     for n in range(NS * nper):
         Nn = N_of(wr, ps, n * dt)
         if wold is None: R, S = wr / dt + Nn, S1
