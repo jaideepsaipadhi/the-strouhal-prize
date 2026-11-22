@@ -172,10 +172,16 @@ np.savez(os.path.join(out, 'lat.npz'), **LATd)
 wout = os.path.join(out, 'w.npz')
 wenv = dict(WENV, INFLOW=os.path.join(out, 'inflow.npz'), DUMP=wout)
 if wprev is not None: wenv['LAT'] = os.path.join(out, 'lat.npz')
-r = subprocess.run([sys.executable, os.path.join(here, 'w_s3.py')], env=wenv,
-                   capture_output=True, text=True)
-print('\n'.join([l for l in r.stdout.splitlines() if l.startswith(('outer', 'PROBE', 'deficit'))][-8:]));
-if r.returncode: print(r.stderr[-3000:]); sys.exit(1)
+# 477: memory-lean staging. STAGE=prep: write the W environment and stop (frees the gal core before W runs);
+# STAGE=post: skip the W run, reuse out/w.npz.  Default: old behaviour (W as a child of this process).
+STAGE = os.environ.get('STAGE', '')
+if STAGE == 'prep':
+    import json; json.dump({k: v for k, v in wenv.items() if isinstance(v, str)}, open(os.path.join(out, 'wenv.json'), 'w')); print('prep done'); sys.exit(0)
+if STAGE != 'post':
+    r = subprocess.run([sys.executable, os.path.join(here, 'w_s3.py')], env=wenv,
+                       capture_output=True, text=True)
+    print('\n'.join([l for l in r.stdout.splitlines() if l.startswith(('outer', 'PROBE', 'deficit'))][-8:]));
+    if r.returncode: print(r.stderr[-3000:]); sys.exit(1)
 print('W done; rerun couple with WPREV to include W vorticity in BS/H.' if wprev is None else '')
 # ---- 4. traces on r = 100 and g
 Wd2 = np.load(wout)

@@ -5,9 +5,16 @@ Per-harmonic phase: Phi_k = k*Phi_1 (PHASE=slaved) or iterated from the computed
 import os, sys, numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spl
 from scipy.integrate import quad
 here = os.path.dirname(os.path.abspath(__file__))
-g = {'__file__': os.path.join(here, 'w_s1.py')}
-exec(open(os.path.join(here, 'w_s1.py')).read().split('F = sample_chunked')[0], g)
-cheb, sample_chunked, nu, Om = g['cheb'], g['sample_chunked'], g['nu'], g['Om']
+if os.environ.get('INFLOW') and os.environ.get('OMEGA'):     # 477: lean path - no gal core in the W process
+    nu = 0.04; Om = float(os.environ['OMEGA']); sample_chunked = None
+    def cheb(N):
+        x = np.cos(np.pi * np.arange(N + 1) / N); cc = np.r_[2, np.ones(N - 1), 2] * (-1) ** np.arange(N + 1)
+        X = np.tile(x, (N + 1, 1)).T; dX = X - X.T
+        D = np.outer(cc, 1 / cc) / (dX + np.eye(N + 1)); D -= np.diag(D.sum(1)); return D, x
+else:
+    g = {'__file__': os.path.join(here, 'w_s1.py')}
+    exec(open(os.path.join(here, 'w_s1.py')).read().split('F = sample_chunked')[0], g)
+    cheb, sample_chunked, nu, Om = g['cheb'], g['sample_chunked'], g['nu'], g['Om']
 if os.environ.get('OMEGA'): Om = float(os.environ['OMEGA'])
 X0 = float(os.environ.get('X0', 100))
 XE = [float(v) for v in os.environ.get('XE', '100,150,250,450,900,2000').split(',')]
@@ -173,7 +180,21 @@ def street_system(k, u0, v0, w0x, w0y):
     sc = 1 / np.maximum(abs(J).max(axis=1).toarray().ravel(), 1e-300)
     if os.environ.get('DBG'):
         Jd = J.tocsr(); bad = ~np.isfinite(Jd.data); print('street k', k, 'nonfinite entries', bad.sum(), 'zero rows', int((abs(Jd).sum(1).A.ravel() == 0).sum()), 'u0 nan', int(np.isnan(u0).sum()), 'w0x nan', int(np.isnan(w0x).sum()), flush=True)
-    lu = spl.splu((dg(sc) @ J).tocsc())
+    Js = (dg(sc) @ J).tocsc()
+    if os.environ.get('LU32', '0') == '1':              # 477: single-precision LU + iterative refinement in double (halves memory)
+        lu0 = spl.splu(Js.astype(np.complex64))
+        class _Ref:
+            def __init__(s_, lu_, A_): s_.lu, s_.A = lu_, A_; s_.L, s_.U = lu_.L, lu_.U
+            def solve(s_, b):
+                z = s_.lu.solve(b.astype(np.complex64)).astype(complex)
+                for _ in range(4):
+                    r_ = b - s_.A @ z
+                    if np.abs(r_).max() <= 1e-14 * max(np.abs(b).max(), 1e-300): break
+                    z += s_.lu.solve(r_.astype(np.complex64)).astype(complex)
+                return z
+        lu = _Ref(lu0, Js)
+    else: lu = spl.splu(Js)
+    print('LU k=%d: dim %d nnz(L+U) %.3e (%.2f GB)' % (k, J.shape[0], lu.L.nnz + lu.U.nnz, (lu.L.nnz + lu.U.nnz) * 16 / 1e9), flush=True)
     return lu, sc, Dxk, rows
 def street_rhs(k, T):
     r = np.zeros(2 * n, complex)
@@ -207,10 +228,14 @@ phi = np.zeros(n); Wv = np.zeros(n)
 for i in range(ns): phi[i * ne:(i + 1) * ne] = phi_in; Wv[i * ne:(i + 1) * ne] = W_in
 Src = np.zeros(n); a = {k: np.zeros(n, complex) for k in range(1, KW + 1)}; ps = {k: np.zeros(n, complex) for k in a}
 print('n = %d nodes (ns %d, ne %d)' % (n, ns, ne), flush=True)
+import gc as _gc
+sysk = None
 for outer in range(OUTER):
+    sysk = None; _gc.collect()                          # 477: drop last outer's LUs before refactoring (peak memory)
     phi, Wv, itm = solve_mean(Src, phi, Wv)
     om0 = ix * Wv; u0 = 1 + eps * (B @ phi); v0 = -(Dx @ phi); w0x, w0y = Dx @ om0, Dy @ om0
-    sysk = {k: street_system(k, u0, v0, w0x, w0y) for k in range(1, KW + 1)}
+    sysk = {}
+    for k in range(1, KW + 1): sysk[k] = street_system(k, u0, v0, w0x, w0y); _gc.collect()
     Dxk = {k: sysk[k][2] for k in sysk}
     for pic in range(int(os.environ.get('NPIC', 80))):
         f = street_fields(a, ps, Dxk); T = triads(f); dmax = 0
