@@ -1,0 +1,59 @@
+"""495: float residual estimator for the orbit (494 corrected to the stream-function pairing).
+For v = curl(phi) divergence-free, <R, v> = sum_K int_K r_w (phi - P_h phi) + sum_Gamma int_Gamma nu [d_r w] (phi - P_h phi)
+(Galerkin orthogonality), r_w = d_t w + u.grad w - nu Lap w the strong vorticity residual inside elements.
+eta_K = (h_K/(pi p))^2 ||r_w||_{L2(K x period)},  eta_G = nu (h/(pi p))^{3/2} ||[d_r w]||_{L2(Gamma x period)}.
+env ORB SIZE GAL_WAKELIFT_FINE RMAX NTH NTT NG"""
+import os, sys, numpy as np
+here = os.path.dirname(os.path.abspath(__file__))
+g = {'__file__': os.path.join(here, 'w_s1.py')}
+src = open(g['__file__']).read(); exec(src.split('def cheb')[0], g); a = src.index('import sys as _s'); b = src.index('def sample_chunked'); exec(src[a:b], g)
+core, Om, K = g['core'], g['Om'], g['K']; nu = 0.04
+RMAX = float(os.environ.get('RMAX', 40)); NTH = int(os.environ.get('NTH', 384)); NTT = int(os.environ.get('NTT', 4 * K + 4)); NG = int(os.environ.get('NG', 10))
+RMIN = float(os.environ.get('RMIN', 0)); sel = [i for i, e in enumerate(core.basis.elems) if RMIN <= e[0] < RMAX]; els = [core.basis.elems[i] for i in sel]; p = [core.basis.p[i] for i in sel]
+th = 2 * np.pi * np.arange(NTH) / NTH; tt = 2 * np.pi / Om * np.arange(NTT) / NTT
+xg, wg = np.polynomial.legendre.leggauss(NG)
+def fields_at(r):
+    """per-k polar fields on the theta grid at radius r: (Om, u_r, u_th, Om_r, Om_th/r, Lap Om) ; Lap via FD in r inside element"""
+    rr = np.full(NTH, r); o = g['sample'](rr * np.cos(th), rr * np.sin(th)); e = 1e-4 * max(1, r)
+    op = g['sample']((r + e) * np.cos(th), (r + e) * np.sin(th)); om_ = g['sample']((r - e) * np.cos(th), (r - e) * np.sin(th))
+    c, s = np.cos(th), np.sin(th); out = {}
+    for k in o:
+        P, Z, u, v, Zx, Zy = o[k]
+        Zr = Zx * c + Zy * s; Zt = -Zx * s + Zy * c
+        Zrp = op[k][4] * c + op[k][5] * s; Zrm = om_[k][4] * c + om_[k][5] * s
+        Zrr = (Zrp - Zrm) / (2 * e)
+        m = np.fft.fftfreq(NTH, 1 / NTH); Zhat = np.fft.fft(Z)
+        Ztt = np.fft.ifft(-(m ** 2) * Zhat)
+        lap = Zrr + Zr / r + Ztt / r ** 2
+        out[k] = (Z, u * c + v * s, -u * s + v * c, Zr, Zt, lap)
+    return out
+def timeser(F, j):
+    return sum((F[k][j][None, :] * np.exp(1j * k * Om * tt)[:, None]) for k in F).real
+rows = []
+for (a_, b_) , pK in zip(els, p):
+    h = b_ - a_; rs = a_ + (xg + 1) / 2 * h; ws = wg * h / 2; acc = 0.0; parts = np.zeros(3)
+    for r, w in zip(rs, ws):
+        F = fields_at(r)
+        Z = {k: F[k][0] for k in F}
+        dZt = sum((1j * k * Om * F[k][0])[None, :] * np.exp(1j * k * Om * tt)[:, None] for k in F).real
+        adv = timeser(F, 1) * timeser(F, 3) + timeser(F, 2) * timeser(F, 4)
+        vis = nu * timeser(F, 5)
+        res = dZt + adv - vis
+        acc += w * r * (2 * np.pi / NTH) * (res ** 2).mean(0).sum()
+        parts += w * r * (2 * np.pi / NTH) * np.array([(dZt ** 2).mean(0).sum(), (adv ** 2).mean(0).sum(), (vis ** 2).mean(0).sum()])
+    nK = np.sqrt(acc); eta = (h / (np.pi * pK)) ** 2 * nK
+    rows.append((a_, b_, pK, nK, eta, np.sqrt(parts)))
+    print('elem [%6.2f,%6.2f] p=%2d  ||r_w||=%.2e  (|d_t w| %.1e |u.grad w| %.1e |nu Lap w| %.1e)  eta_K=%.2e' % (a_, b_, pK, nK, *np.sqrt(parts), eta), flush=True)
+# interface terms
+etaG = []
+for (a_, b_), pK, (a2, b2), p2 in zip(els[:-1], p, els[1:], p[1:]):
+    R = b_; rr = np.full(NTH, R)
+    o = [g['sample']((R + e) * np.cos(th), (R + e) * np.sin(th)) for e in (-1e-7, 1e-7)]
+    c, s = np.cos(th), np.sin(th)
+    J = {k: (o[1][k][4] - o[0][k][4]) * c + (o[1][k][5] - o[0][k][5]) * s for k in o[0]}
+    Jt = sum(J[k][None, :] * np.exp(1j * k * Om * tt)[:, None] for k in J).real
+    nG = np.sqrt(R * (2 * np.pi / NTH) * (Jt ** 2).mean(0).sum()); hh = min(b_ - a_, b2 - a2)
+    eG = nu * (hh / (np.pi * min(pK, p2))) ** 1.5 * nG; etaG.append(eG)
+    print('node r=%6.2f  ||[d_r w]||_L2(Gamma)=%.2e  eta_G=%.2e' % (R, nG, eG), flush=True)
+Y = np.sqrt(sum(rw[4] ** 2 for rw in rows) + sum(e ** 2 for e in etaG))
+print('Y estimate (r < %g, radial part only): %.2e' % (RMAX, Y))
