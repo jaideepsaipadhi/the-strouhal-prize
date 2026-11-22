@@ -150,6 +150,20 @@ if os.environ.get('LATMODE', 'neu') == 'neu':
     print('lateral Neumann data: max |sqrt(nu x)(u-1)| = %.3e' % abs(up_).max())
 for k in range(1, KW + 1):
     v = np.zeros(len(xf), complex); st = nLat[xf[nLat] <= 2000 + 1e-9]; v[st] = psi_ext(k, xf[st], yv[st]); LATd['ps%d' % k] = v
+# 473: lateral nodes INSIDE the gal disc (r < RP): the exterior expansion H (r^{-|m|}, fitted at r = RP) diverges there;
+# use gal's own field, which is the actual solution in r < RP.
+if os.environ.get('LATGAL', '1') == '1':
+    gg = {'__file__': os.path.join(here, 'w_s1.py')}; exec(open(os.path.join(here, 'w_s1.py')).read().split('F = sample_chunked')[0], gg)
+    rL = np.hypot(np.where(fin, xf, 0), yv); ins = np.where(lat & fin & (rL < RP - 1e-9))[0]
+    if len(ins):
+        og = gg['sample_chunked'](xf[ins], yv[ins], 400)
+        old1 = LATd['ps1'][ins].copy() if 'ps1' in LATd else None
+        LATd['phi'][ins] = np.real(og[0][0]) - yv[ins]
+        if 'phiy' in LATd:
+            pos = ins[np.sign(ef[ins]) > 0]; jp = np.isin(ins, pos)
+            LATd['phiy'][pos] = np.sqrt(nu * xf[pos]) * (np.real(og[0][2])[jp] - 1.0)
+        for k in range(1, KW + 1): LATd['ps%d' % k][ins] = og[k][0]
+        print('lateral data: %d nodes inside r < %g replaced by gal values (k=1 change max %.3e)' % (len(ins), RP, abs(LATd['ps1'][ins] - old1).max() if old1 is not None else 0))
 np.savez(os.path.join(out, 'lat.npz'), **LATd)
 # ---- 3. run W
 wout = os.path.join(out, 'w.npz')
