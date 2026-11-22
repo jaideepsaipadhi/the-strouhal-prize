@@ -36,7 +36,17 @@ def legvals(N, z):
     return P
 Pq = legvals(NV + 2, zq); Phi = Pq[:NV] - Pq[2:NV + 2]; dPhi = -(2*np.arange(NV)[:, None] + 3) * Pq[1:NV + 1] / jac
 sbq = np.interp(zq, z220, sbenv) if not os.environ.get('SUPS') else zs['sbar'][np.clip(np.searchsorted(brs, r, side='right') - 1, 0, len(brs) - 2)]; gq = Pq[:n + 1]
-K1 = (dPhi * W) @ dPhi.T; K2 = (Phi * (W / r**2)) @ Phi.T; S1 = (dPhi * W * sbq) @ dPhi.T; S2 = (Phi * (W * sbq / r**2)) @ Phi.T
+K1 = (dPhi * W) @ dPhi.T; K2 = (Phi * (W / r**2)) @ Phi.T
+CELLQ = bool(os.environ.get('SUPS')) and os.environ.get('CELLQ', '1') == '1'
+if CELLQ:                                              # 487: per-cell Gauss for integrals against the cell-constant envelope
+    GC = int(os.environ.get('GC', 14)); zg, wg = Lg.leggauss(GC); bz = 2 * (brs - 1) / Lr - 1
+    zc = np.concatenate([0.5*(bz[i+1]-bz[i])*zg + 0.5*(bz[i+1]+bz[i]) for i in range(len(bz)-1)])
+    wc = np.concatenate([0.5*(bz[i+1]-bz[i])*wg for i in range(len(bz)-1)]); rc_ = 1 + jac*(zc + 1); Wc = wc * jac * rc_
+    sbc = np.repeat(zs['sbar'], GC); Pc = legvals(NV + 2, zc); Phic = Pc[:NV] - Pc[2:NV + 2]; dPhic = -(2*np.arange(NV)[:, None] + 3) * Pc[1:NV + 1] / jac
+    S1 = (dPhic * Wc * sbc) @ dPhic.T; S2 = (Phic * (Wc * sbc / rc_**2)) @ Phic.T
+    print('per-cell quadrature: %d cells x %d nodes' % (len(bz) - 1, GC), flush=True)
+else:
+    S1 = (dPhi * W * sbq) @ dPhi.T; S2 = (Phi * (W * sbq / r**2)) @ Phi.T
 P220 = legvals(NV + 2, z220); Phi220 = P220[:NV] - P220[2:NV + 2]; dPhi220 = -(2*np.arange(NV)[:, None] + 3) * P220[1:NV + 1] / jac
 heads = {}
 for m in range(Mp):
@@ -57,9 +67,18 @@ for m in range(Mp):
     if K: heads[m] = (C @ U[:, :K], mu[:K])            # Dirichlet-basis coeffs of head vectors (G-orthonormal), D = diag(mu)
     print('m=%2d K_m=%2d  tail min eig %.3e' % (m, K, np.linalg.eigvalsh(T[K:, K:])[0]), flush=True)
 M = max(heads); ms = [k for k in range(-M, M + 1) if abs(k) in heads]
-NT = S.shape[1]; sh = np.fft.fft(Sg * (1 + ETA) * (1 + EPS), axis=1) / NT
-W2 = Lg.leggauss(220)[1] * jac * r220
-vr = {k: dPhi220.T @ heads[abs(k)][0] for k in ms}; vt = {k: (Phi220.T / r220[:, None]) @ heads[abs(k)][0] for k in ms}
+if CELLQ:
+    senv = zs['senv']; nbn = senv.shape[1]; NT = 4 * (M + 2); nn = np.fft.fftfreq(NT, 1.0 / NT).astype(int)
+    tb = 2 * np.pi * np.arange(nbn + 1) / nbn                      # exact Fourier coefficients of the step envelope (487)
+    E = np.where(nn[:, None] == 0, (tb[1:] - tb[:-1])[None, :] / (2*np.pi),
+                 (np.exp(-1j * np.outer(nn, tb[1:])) - np.exp(-1j * np.outer(nn, tb[:-1]))) / (-2j * np.pi * np.where(nn == 0, 1, nn))[:, None])
+    shc = (senv * (1 + ETA) * (1 + EPS)) @ E.T                     # (cells, NT)
+    sh = np.repeat(shc, GC, axis=0); W2 = Wc
+    vr = {k: dPhic.T @ heads[abs(k)][0] for k in ms}; vt = {k: (Phic.T / rc_[:, None]) @ heads[abs(k)][0] for k in ms}
+else:
+    NT = S.shape[1]; sh = np.fft.fft(Sg * (1 + ETA) * (1 + EPS), axis=1) / NT
+    W2 = Lg.leggauss(220)[1] * jac * r220
+    vr = {k: dPhi220.T @ heads[abs(k)][0] for k in ms}; vt = {k: (Phi220.T / r220[:, None]) @ heads[abs(k)][0] for k in ms}
 sizes = [heads[abs(k)][0].shape[1] for k in ms]; off = np.concatenate([[0], np.cumsum(sizes)]); N = off[-1]
 A = np.zeros((N, N), complex)
 for a, mm in enumerate(ms):
