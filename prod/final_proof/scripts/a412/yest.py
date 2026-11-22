@@ -39,6 +39,14 @@ for (a_, b_) , pK in zip(els, p):
         adv = timeser(F, 1) * timeser(F, 3) + timeser(F, 2) * timeser(F, 4)
         vis = nu * timeser(F, 5)
         res = dZt + adv - vis
+        if os.environ.get('KSPEC'):
+            Rk = np.fft.fft(res, axis=0) / NTT; Ek = np.sqrt((abs(Rk) ** 2).sum(1) * 2 * np.pi * r / NTH)
+            Wk = np.fft.fft(timeser(F, 0), axis=0) / NTT; Ak = np.sqrt((abs(Wk) ** 2).sum(1) * 2 * np.pi * r / NTH)
+            print('   r=%.2f  res by |k|: ' % r + ' '.join('%d:%.1e' % (k, Ek[k] * (1 if k == 0 else 2 ** .5)) for k in range(0, 9)) + '  | omega amp by k: ' + ' '.join('%d:%.1e' % (k, Ak[k]) for k in range(0, 9)), flush=True)
+        if os.environ.get('MSPEC'):
+            Rh = np.fft.fft(res, axis=1) / NTH; mm = np.abs(np.fft.fftfreq(NTH, 1 / NTH)); E = (abs(Rh) ** 2).mean(0)
+            print('   r=%.2f  res L2(theta) by |m|: <=16 %.1e  17-48 %.1e  49-128 %.1e  >128 %.1e' % (r, *[np.sqrt(E[(mm >= lo) & (mm <= hi)].sum() * 2 * np.pi * r) for lo, hi in ((0, 16), (17, 48), (49, 128), (129, 999))]), flush=True)
+        if os.environ.get('PROF'): R2 = (res ** 2).mean(0); j = R2.argmax(); wake = np.sqrt(R2[(np.abs(np.angle(np.exp(1j*th))) < 0.35)].mean()); off = np.sqrt(R2[(np.abs(np.angle(np.exp(1j*th))) > 1.0)].mean()); print('   r=%.2f  rms res wake-sector(|th|<0.35) %.2e  off-wake(|th|>1) %.2e  peak th=%.2f' % (r, wake, off, th[j]), flush=True)
         acc += w * r * (2 * np.pi / NTH) * (res ** 2).mean(0).sum()
         parts += w * r * (2 * np.pi / NTH) * np.array([(dZt ** 2).mean(0).sum(), (adv ** 2).mean(0).sum(), (vis ** 2).mean(0).sum()])
     nK = np.sqrt(acc); eta = (h / (np.pi * pK)) ** 2 * nK
