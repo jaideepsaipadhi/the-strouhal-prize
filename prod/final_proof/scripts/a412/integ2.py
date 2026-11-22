@@ -14,7 +14,7 @@ def rhs(wr, t):
     return f + I.N_of(wr, ps, t)
 def Cf(m, v): return (I.Dr @ I.lu_solve(I.LUp[m], np.r_[0, -v, 0]))[-1]       # wall psi_r from interior values
 Cl = {m: Cf(m, nu * I.Lap[m][1:-1, -1]) for m in ms}
-def defect(ws, wd, t, it=4):
+def defect(ws, wd, t, it=int(os.environ.get('DIT', 4))):
     # wall vorticity of the interpolant is the Lagrange multiplier: pick it so the defect keeps psi_r(1) = 0
     ws = ws.copy()
     for k in range(it):

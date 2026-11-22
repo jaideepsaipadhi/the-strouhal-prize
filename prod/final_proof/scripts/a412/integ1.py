@@ -40,7 +40,7 @@ for k in range(-KO, KO + 1):
 print('orbit sampled on %dx%d Chebyshev x Fourier grid in %.0fs; T = %.4f, steps %d' % (NR + 1, NT, time.time() - t0, T, NS), flush=True)
 def bg(t): return [sum((H[k][j] * np.exp(1j * k * Om * t)).real for k in H) for j in range(4)]
 taper = np.where(r > RS, np.cos(np.pi / 2 * np.clip((r - RS) / (RO - RS), 0, 1)) ** 2, 1.0)[:, None] if os.environ.get('TAPER') else 1.0
-sponge = np.where(r > RS, ((r - RS) / (RO - RS)) ** 2, 0.0)[:, None] * 2.0
+sponge = np.where(r > RS, ((r - RS) / (RO - RS)) ** 2, 0.0)[:, None] * float(os.environ.get('SPONGE', 2.0))
 # per-mode operators. interior rows 1..NR-1; boundary rows: index 0 = r=RO, NR = r=1
 I = np.eye(NR + 1); Lap = {m: Drr + np.diag(1 / r) @ Dr - np.diag(m * m / r ** 2) for m in ms}
 def dirichlet(A):
