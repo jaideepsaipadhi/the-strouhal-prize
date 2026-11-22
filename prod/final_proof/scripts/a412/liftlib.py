@@ -6,7 +6,7 @@ class Lift:
         z = np.load(fine); self.F = z['F'].astype(complex); self.rf = z['rf']; self.ML = int(z['ML']); self.KW = int(z['KW'])
     def fields(self, r):
         import os
-        if os.environ.get('LIFT_SEPTIC', '1') == '1': return self.fields7(r)   # 491: consistent C^3 lift is the default
+        if os.environ.get('LIFT_SEPTIC', '0') == '1': return self.fields7(r)   # 492 (corrected): septic is NOT closer to gal's lift; old default restored
         return self.fields_old(r)
     def fields7(self, r):
         # 491: one C^3 function. Septic Hermite on each cell from (psi, psi', psi'', psi''') at both ends;

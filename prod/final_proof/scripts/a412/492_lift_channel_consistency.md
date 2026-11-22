@@ -1,3 +1,5 @@
+# 492 — CORRECTED (see the end): the septic lift is not closer to gal's lift; the old interpolator stays the default
+
 # 492 — the fine-table lift sampler was not one function; fixed (septic Hermite, C³)
 
 ## Finding
@@ -64,3 +66,18 @@ Consequences for the envelopes (485):
   - So N̄ = 209 stands. Inflate the envelope by 2.4e-4, rather than recomputing it.
 
 The only object that really changed is ∂_rΩ (channel 3). It enters the linearised operator (integ1 coupling, now fixed by default) and the orbit residual Y (not yet built; it must use fields7).
+
+
+## Correction (same day)
+Compared with gal's own lift samples P at gal's quadrature radii (the lift the orbit was actually solved with), the septic interpolant is **worse** than the old per-channel interpolator. Error Σ_m|·|, max over k:
+
+| r | septic ch2 | septic ch3 | old ch2 | old ch3 |
+|---|---|---|---|---|
+| 2–8 | 9e-7 | 6e-5 | 3e-8 | 2e-5 |
+| 12–15 | 5e-6 | 8e-4 | 6e-8 | 2e-5 |
+| 15–20 | 5e-5 | 1.5e-3 | 1e-7 | 1e-4 |
+
+- The knot data in the fine table are not mutually consistent to high order. Forcing one degree-7 polynomial through all four derivative values per cell amplifies that inconsistency. The "1.6e-3 channel error" above was mostly the septic's own error, not the old interpolator's.
+- So: old default restored (`LIFT_SEPTIC=1` keeps the septic for reference). The envelope conclusions still hold, since old ≈ gal to about 1e-7 in channels ≤ 2.
+- The integrator's ∂_rΩ was fine all along, to about 2e-5 to 1e-4.
+- What remains true: neither table interpolant is exactly one function. For Y, and for the certificate's ū, the lift should be evaluated from liftbuild's exact Biot–Savart formulas, not from the table.
