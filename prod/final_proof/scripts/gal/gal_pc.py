@@ -858,7 +858,76 @@ class OseenPC:
         assert B.shape == (Nk, Nk)
         return B
 
+    def _build_k_zone_dense(self, C, c, Om, k, cdt):
+        """v97 (GAL_PC_BLOCKTRI=1, bm=1): compact dense blocks -> closure corrections -> block equilibration ->
+        BlockTriLU, with no CSR matrix and input blocks freed as consumed (peak ~ LU storage + one m-slab)."""
+        import gal_btlu
+        n, M = C.n, C.M
+        ti = np.asarray(C.basis.trace_idx)
+        zl = self.zl
+        loc = {}                                         # m -> {global j: local position}
+        def lidx(m):
+            if m not in loc:
+                ix = zl.idx(m); loc[m] = (ix, {int(j): t for t, j in enumerate(ix)})
+            return loc[m]
+        with _ASM_LOCK:
+            blocks = J.block(C, c, Om, k, k, self.bm, compact=True)
+            B = {}
+            for (m, dm), A in blocks.items():
+                B[(int(m), int(dm))] = np.array(A, complex)
+            del blocks
+            lr = None
+            if C.use_bc_rows:
+                kept, band, lr = _closure_parts(C, Om, k, self.bm)
+                for key in set(kept) | set(band):
+                    D = kept.get(key, 0) - band.get(key, 0)
+                    if not np.any(D):
+                        continue
+                    mo, mi = key[0] - M, key[1] - M
+                    if abs(mi - mo) > 1:
+                        raise AssertionError("closure kept-band term outside |dm| <= 1")
+                    rix, rmap = lidx(mo); cix, cmap = lidx(mi)
+                    blk = B.setdefault((mo, mi - mo), np.zeros((len(rix), len(cix)), complex))
+                    tt, jj = np.nonzero(D)
+                    for a, b_ in zip(tt, jj):
+                        if int(jj[0] * 0 + b_) in cmap:
+                            blk[rmap[int(ti[a])], cmap[int(b_)]] += D[a, b_]
+            ms = list(range(-M, M + 1))
+            rmax = {m: np.zeros(len(lidx(m)[0])) for m in ms}
+            for (m, dm), A in B.items():
+                rmax[m] = np.maximum(rmax[m], np.abs(A).max(axis=1))
+            dr = {m: 1.0 / np.maximum(rmax[m], 1e-300) for m in ms}
+            cmax = {m: np.zeros(len(lidx(m)[0])) for m in ms}
+            for (m, dm), A in B.items():
+                cmax[m + dm] = np.maximum(cmax[m + dm], (np.abs(A) * dr[m][:, None]).max(axis=0))
+            dc = {m: 1.0 / np.maximum(cmax[m], 1e-300) for m in ms}
+            for (m, dm), A in B.items():
+                A *= dr[m][:, None]; A *= dc[m + dm][None, :]
+        lu = gal_btlu.BlockTriLU.from_blocks(B, ms, [len(lidx(m)[0]) for m in ms], dtype=cdt)
+        del B
+        drv = np.concatenate([dr[m] for m in ms]); dcv = np.concatenate([dc[m] for m in ms])
+        f = dict(lu=lu, dr=drv, dc=dcv, wood=None)
+        nnz_k = lu.L.nnz + lu.U.nnz
+        rk = None
+        pos, idx = self._zpos, self._zidx
+        Nk = len(idx)
+        if lr is not None:
+            rows, U, Vc = lr
+            rk = U.shape[1]
+            rr = pos[rows]
+            assert (rr >= 0).all()
+            PU = np.zeros((Nk, U.shape[1]), complex); PU[rr] = U
+            Vz = sp.csr_matrix(Vc)[:, idx].tocsr()
+            Z = self._sb(f, PU)
+            cf = sla.lu_factor(np.eye(rk) + Vz @ Z)
+            del Z
+            f["iwood"] = (rr, np.ascontiguousarray(U), Vz, cf)
+        return f, nnz_k, rk
+
     def _build_k_zone(self, C, c, Om, k, cdt, want_B=False):
+        if os.environ.get("GAL_PC_BLOCKTRI") == "1" and os.environ.get("GAL_PC_DENSEBUILD", "1") == "1" \
+                and self.bm == 1 and self.order == "NATURAL" and not want_B:
+            return self._build_k_zone_dense(C, c, Om, k, cdt)
         """zone analogue of _build_k on the compact active set (ZONE_SPEC §4): slab assembly, closure rows
         (kept/band corrections and the low-rank Woodbury) restricted to active columns, equilibration, LU in
         cdt; f32: Woodbury Z stored complex64 and B_eq kept (complex64) for one f64 refinement step per solve."""

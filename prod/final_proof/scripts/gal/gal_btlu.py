@@ -36,6 +36,32 @@ class BlockTriLU:
         nz = sum(d[0].size for d in self.D) + sum(x.size for x in self.Lw if x is not None) + sum(u.size for u in self.Up if u is not None)
         self.L = _Shim(dtype, nz // 2); self.U = _Shim(dtype, nz - nz // 2)
 
+    @classmethod
+    def from_blocks(cls, B, ms, sizes, dtype=np.complex128):
+        """B: {(m, dm): dense (n_m, n_{m+dm})}, dm in {-1, 0, 1}; blocks are CONSUMED (popped) as used."""
+        self = cls.__new__(cls)
+        nb = len(ms); off = np.r_[0, np.cumsum(sizes)].astype(int)
+        for (m, dm) in B:
+            if abs(dm) > 1:
+                raise AssertionError("from_blocks: block (%d, %d) outside |dm| <= 1" % (m, dm))
+        self.D, self.Lw, self.Up = [], [None] * nb, [None] * nb
+        z = lambda i, j: np.zeros((sizes[i], sizes[j]), dtype)
+        for i, m in enumerate(ms):
+            Ai = B.pop((m, 0), None); Ai = z(i, i) if Ai is None else Ai.astype(dtype)
+            if i > 0:
+                Ci = B.pop((m, -1), None)
+                if Ci is not None:
+                    X = cls._rsolve(self.D[i - 1], Ci.astype(dtype)); self.Lw[i] = X
+                    if self.Up[i - 1] is not None:
+                        Ai = Ai - X @ self.Up[i - 1]
+            if i < nb - 1:
+                U_ = B.pop((m, 1), None); self.Up[i] = None if U_ is None else U_.astype(dtype)
+            self.D.append(sla.lu_factor(Ai, check_finite=False, overwrite_a=True))
+        self.off = off; self.sl = [slice(off[i], off[i + 1]) for i in range(nb)]; self.nb = nb; self.dt = dtype
+        nz = sum(d[0].size for d in self.D) + sum(x.size for x in self.Lw if x is not None) + sum(u.size for u in self.Up if u is not None)
+        self.L = _Shim(dtype, nz // 2); self.U = _Shim(dtype, nz - nz // 2)
+        return self
+
     @staticmethod
     def _rsolve(F, C):
         """C D^{-1} with D = P L U (lu_factor): solve D^T X^T = C^T."""
@@ -46,9 +72,10 @@ class BlockTriLU:
         Y = (b[:, None] if one else b).astype(np.result_type(self.dt, b.dtype), copy=True)
         sl = self.sl
         for i in range(1, self.nb):
-            Y[sl[i]] -= self.Lw[i] @ Y[sl[i - 1]]
+            if self.Lw[i] is not None:
+                Y[sl[i]] -= self.Lw[i] @ Y[sl[i - 1]]
         for i in range(self.nb - 1, -1, -1):
-            if i < self.nb - 1:
+            if i < self.nb - 1 and self.Up[i] is not None:
                 Y[sl[i]] -= self.Up[i] @ Y[sl[i + 1]]
             Y[sl[i]] = sla.lu_solve(self.D[i], Y[sl[i]], check_finite=False)
         return Y[:, 0] if one else Y
