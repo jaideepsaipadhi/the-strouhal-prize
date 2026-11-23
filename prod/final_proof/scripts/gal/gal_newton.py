@@ -679,7 +679,7 @@ def newton_krylov(prob, x0, *, tol=1e-10, maxit=50, gmres_restart=300, gmres_max
             if ew_gamma * eta ** ew_alpha > 0.1:
                 e_new = max(e_new, ew_gamma * eta ** ew_alpha)
             eta = min(eta_max, e_new)
-        eta = min(max(eta, 0.5 * tol / nr, eta_min), eta_max)   # don't oversolve past target
+        eta = min(max(eta, 0.5 * tol / nr, eta_min, float(os.environ.get("GAL_ETA_FLOOR", "0"))), eta_max)   # v97 floor
         if pc_age >= pc_max_age:
             mg.check('before PC refresh'); pc.refresh(x); pc_age = 0; pcs = "refresh(age)"; defl.reset()
         for ls_try in (0, 1):
