@@ -15,8 +15,8 @@ g = {'__file__': os.path.join(here, 'w_s1.py')}; exec(open(os.path.join(here, 'w
 gc, core, c, K, M, sample = g['gc'], g['core'], g['c'], g['K'], g['M'], g['sample']
 Om = float(g['Om']); nu = 0.04
 sys.path.insert(0, os.path.join(here, '..', 'gal')); import gal_bc as gb
-X0W, EM, KW = float(os.environ.get('X0W', '60')), float(os.environ.get('EMW', 8.0)), int(os.environ.get('KW', 3))
-WENV = dict(os.environ, X0=str(X0W), XE=os.environ.get('XEW', '60,100,150,250,450,900,2000'), EM=str(EM), KW=str(KW), OMEGA=repr(Om),
+X0W, EM, KW = float(os.environ.get('X0W', '40')), float(os.environ.get('EMW', 8.0)), int(os.environ.get('KW', 3))
+WENV = dict(os.environ, X0=str(X0W), XE=os.environ.get('XEW', '40,60,83,114,156,215,295,406,559,769,1057,1454,2000'), EM=str(EM), KW=str(KW), OMEGA=repr(Om),
             ND=os.environ.get('ND', '16'), NDL=os.environ.get('NDL', '16'), NE=os.environ.get('NE', '32'))
 # ---- W grid
 gridf = os.path.join(out, 'wgrid.npz')
@@ -28,6 +28,17 @@ o = sample(xf[inflow], yv[inflow])
 inf = dict(phi_in=np.real(o[0][0]) - yv[inflow], W_in=X0W * np.real(o[0][1]))
 for k in range(1, KW + 1): inf['om%d' % k] = o[k][1]; inf['ps%d' % k] = o[k][0]
 np.savez(os.path.join(out, 'inflow.npz'), **inf)
+# ---- 1b (505). overlap/nudging zone: gal on every W node with x < XN (smooth handover instead of a hard inflow)
+XN = float(os.environ.get('XN', 0))
+if XN > 0:
+    mN = fin & (np.where(fin, xf, 0) < XN)
+    oN = sample(xf[mN], yv[mN]); nn_ = len(xf)
+    nud = dict(mask=mN, W_g=np.zeros(nn_), phi_g=np.zeros(nn_))
+    nud['W_g'][mN] = xf[mN] * np.real(oN[0][1]); nud['phi_g'][mN] = np.real(oN[0][0]) - yv[mN]
+    for k in range(1, KW + 1):
+        z = np.zeros(nn_, complex); z[mN] = oN[k][1]; nud['om%d' % k] = z
+    np.savez(os.path.join(out, 'nudge.npz'), **nud)
+    WENV['NUDGE'] = os.path.join(out, 'nudge.npz')
 # ---- vorticity sources
 NR, NT = int(os.environ.get('NR', 240)), int(os.environ.get('NT', 512))
 xg, wg = np.polynomial.legendre.leggauss(NR); u = (1 + xg) / 2

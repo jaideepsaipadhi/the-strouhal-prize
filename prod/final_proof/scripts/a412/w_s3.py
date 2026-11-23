@@ -104,15 +104,24 @@ nI = np.where(inflow)[0]; nL = np.where(lat)[0]; nF = np.where(inf_)[0]
 def bc_rows_scalar(f, fval_in, which):
     pass
 
+# 505: nudging/overlap zone [X0, XN]: sigma(x) * (field - gal) added to the W equations, sigma smooth -> 0 at XN
+NUD = np.load(os.environ['NUDGE']) if os.environ.get('NUDGE') else None
+XNz, SIGN = float(os.environ.get('XN', 0)), float(os.environ.get('SIGN', 10))
+if NUD is not None and XNz > X0:
+    _t = np.clip((np.where(fin, xf, XNz) - X0) / (XNz - X0), 0, 1)
+    sig = SIGN * (1 - _t) ** 3 * (1 + 3 * _t + 6 * _t ** 2)        # C^2 ramp: SIGN at X0, 0 (with 2 derivatives) at XN
+else:
+    sig = np.zeros(n)
 def solve_mean(Src, phi, Wv):
     rhs = np.where(Src != 0, x2 * Src, 0.0)
     for it in range(30):
         Bp, Ap, BW, AW = B @ phi, A @ phi, B @ Wv, AmI @ Wv
         R1 = B2 @ phi + NX * (AmI @ Ap) + nu * Wv
         R2 = (1 + eps * Bp) * AW - eps * Ap * BW - B2 @ Wv - NX * ((A - 2 * Id) @ AW) - rhs
+        if NUD is not None: R2 = R2 + sig * (Wv - NUD['W_g'])
         J11 = B2 + dg(NX) @ AmI @ A; J12 = nu * Id
         J21 = dg(eps * AW) @ B - dg(eps * BW) @ A
-        J22 = dg(1 + eps * Bp) @ AmI - dg(eps * Ap) @ B - B2 - dg(NX) @ (A - 2 * Id) @ AmI
+        J22 = dg(1 + eps * Bp) @ AmI - dg(eps * Ap) @ B - B2 - dg(NX) @ (A - 2 * Id) @ AmI + dg(sig)
         Z = sp.csr_matrix((n, n))
         # BC / interface rows: phi block
         P = sp.lil_matrix((n, n)); P[nI, nI] = 1
@@ -160,7 +169,7 @@ def street_system(k, u0, v0, w0x, w0y):
     # unknowns [psi, a]
     Jpp = Lk.copy(); Jpa = Id.astype(complex)
     Jap = dg(w0x) @ Dy - dg(w0y) @ Dxk
-    Jaa = 1j * k * Om * Id + dg(u0) @ Dxk + dg(v0) @ Dy - nu * Lk
+    Jaa = 1j * k * Om * Id + dg(u0) @ Dxk + dg(v0) @ Dy - nu * Lk + dg(sig.astype(complex))
     rows = np.r_[nI, nL, nO, iLs, iRs]; rows = np.unique(rows)
     # psi rows
     Pp = sp.lil_matrix((n, n), dtype=complex); Pp[nI, nI] = 1; Pp[nO, nO] = 1
@@ -203,6 +212,8 @@ def street_rhs(k, T):
         nLs_ = nL[street[nL] & ~xkend[nL]]
         r[nLs_] = LAT['ps%d' % k][nLs_] * np.exp(-1j * Phi[k][nLs_])
     ra = np.where(inS & ~np.isin(np.arange(n), np.r_[iLs, iRs]), -T, 0.0); r[n:] += ra
+    if NUD is not None:
+        r[n:] += np.where(inS & ~np.isin(np.arange(n), np.r_[iLs, iRs]), sig * NUD['om%d' % k] * np.exp(-1j * Phi[k]), 0.0)
     return r
 def street_fields(a, ps, Dxk):
     f = {}
