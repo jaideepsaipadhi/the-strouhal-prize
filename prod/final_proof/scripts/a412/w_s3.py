@@ -263,7 +263,7 @@ def at(field, xt, et):
     col = F[np.argmin(abs(dd))] if np.any(abs(dd) < 1e-14) else (w / dd) @ F / np.sum(w / dd)
     w2 = np.r_[0.5, np.ones(NE - 1), 0.5] * (-1) ** np.arange(NE + 1); d2 = eta2t(et) - te
     return col[np.argmin(abs(d2))] if np.any(abs(d2) < 1e-14) else np.sum(w2 * col / d2) / np.sum(w2 / d2)
-for xt in [130, 200, 500, 1000, 1500]:
+for xt in ([130, 200, 500, 1000, 1500] if KW >= 2 else []):
     eph = np.exp(1j * quad(lambda z: -Om / (1 - UC0 * np.sqrt(130.0 / z)), X0, xt)[0])
     e1 = 1.0 / np.sqrt(nu * xt)
     w1 = at(a[1], xt, e1) * eph; w2 = at(a[2], xt, e1) * eph ** 2

@@ -26,3 +26,21 @@ For each finite s-domain, the Chebyshev coefficients in s and in η were taken f
 1. W's accuracy target is about 10× in the mean field only. The mean solve (`solve_mean`) is a separate real Newton system, much cheaper than the street LUs. So **refine s for the mean alone**, or run the mean on a finer s-grid and interpolate it into the street solves, which only need it as coefficients (u0, v0, w0x, w0y). That avoids the street-LU blow-up.
 2. ps_k beyond x ≈ 150 needs either more s-resolution or a better lateral closure. It enters the velocity that the street and mean see, so check its effect on a_k before refining.
 3. A real residual estimate (strong equations at off-node points, as yest.py does for gal) is still needed for Y. The tails here say where to look first.
+
+## Mean-only resolution test (KW = 0; same Kg0/Kw0 inputs, prep regenerated per ND)
+`w_s3` now skips the street probes when KW < 2. Runtimes: ND 20 → 18 s, ND 26 → 33 s. ND 32 was still in its mean Newton after 26 min (RSS 3.7 GB) and was stopped.
+
+ND 20 against ND 26 (wconv, max |Δ| / max field):
+
+| x | 60–100 | 100–150 | 150–250 | 250–450 | 450–900 | 900–2000 |
+|---|---|---|---|---|---|---|
+| Wv | 5.4e-4 / 2.7 | 8.1e-4 / 3.1 | 1.8e-3 / 3.3 | 2.8e-3 / 3.6 | 3.9e-3 / 3.7 | 1.5e-2 / 3.8 |
+| phi | 1.9e-5 | 3.3e-5 | 1.3e-4 | 1.8e-3 | 2.5e-2 | 0.18 |
+
+At ND 26 the Wv s-tail is still 2e-4 to 2e-3: it **does not decay spectrally**. The largest Δ in [60, 100] sits at x = 61.7, η = ±1.25, i.e. at the inflow. In the later domains it sits mid-domain, again at η ≈ ±1.25.
+
+## Reading (revised)
+- The mean W is **not converging spectrally in s**. The discrepancy starts at the inflow x₀ = 60 and grows downstream to 0.4% in Wv and 25% in phi by x ≈ 1000.
+- The likely cause is an **inflow adjustment layer**: the inflow data W_in (sampled from gal at x = 60) is not consistent with W's parabolized evolution, so a thin layer forms that the s-grid does not resolve. Downstream drift of the deficit adds to it. Prep also resamples the lateral data per resolution, which may contribute.
+- So W's mean-field error is a **modelling/consistency** issue, not just resolution. More ND will not fix it, and the ND 32 runtime blow-up means it is not even affordable.
+- **Next:** (a) diagnose the inflow layer by comparing ∂_sWv at the inflow against the equation evaluated on W_in; (b) consider a smooth blend in place of a hard inflow (overlap gal and W over x ∈ [40, 60] with a partition of unity). The latter is already the intended coupling architecture, and it removes the inconsistency at the source.
