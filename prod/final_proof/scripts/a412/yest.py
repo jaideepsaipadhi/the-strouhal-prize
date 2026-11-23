@@ -29,7 +29,10 @@ def fields_at(r):
     return out
 def timeser(F, j):
     return sum((F[k][j][None, :] * np.exp(1j * k * Om * tt)[:, None]) for k in F).real
-rows = []
+rows = []; tailK = []; tailM = []; tailT = []
+_zone = getattr(core, 'zone', None); Mfull = core.M
+def band_M(r): return (_zone.M_in if (_zone is not None and r < _zone.r_d) else Mfull)
+kk_ = np.abs(np.fft.fftfreq(NTT, 1 / NTT)); mm_ = np.abs(np.fft.fftfreq(NTH, 1 / NTH))
 for (a_, b_) , pK in zip(els, p):
     h = b_ - a_; rs = a_ + (xg + 1) / 2 * h; ws = wg * h / 2; acc = 0.0; parts = np.zeros(3)
     for r, w in zip(rs, ws):
@@ -52,7 +55,16 @@ for (a_, b_) , pK in zip(els, p):
             Rh = np.fft.fft(res, axis=1) / NTH; mm = np.abs(np.fft.fftfreq(NTH, 1 / NTH)); E = (abs(Rh) ** 2).mean(0)
             print('   r=%.2f  res L2(theta) by |m|: <=16 %.1e  17-48 %.1e  49-128 %.1e  >128 %.1e' % (r, *[np.sqrt(E[(mm >= lo) & (mm <= hi)].sum() * 2 * np.pi * r) for lo, hi in ((0, 16), (17, 48), (49, 128), (129, 999))]), flush=True)
         if os.environ.get('PROF'): R2 = (res ** 2).mean(0); j = R2.argmax(); wake = np.sqrt(R2[(np.abs(np.angle(np.exp(1j*th))) < 0.35)].mean()); off = np.sqrt(R2[(np.abs(np.angle(np.exp(1j*th))) > 1.0)].mean()); print('   r=%.2f  rms res wake-sector(|th|<0.35) %.2e  off-wake(|th|>1) %.2e  peak th=%.2f' % (r, wake, off, th[j]), flush=True)
-        acc += w * r * (2 * np.pi / NTH) * (res ** 2).mean(0).sum()
+        Rh = np.fft.fft(np.fft.fft(res, axis=0) / NTT, axis=1) / NTH          # (k, m) coefficients of r_w at this r
+        Mb = band_M(r); inb = (kk_[:, None] <= K) & (mm_[None, :] <= Mb)
+        P2 = np.abs(Rh) ** 2 * 2 * np.pi * r                               # |.|^2 per mode on the circle
+        # in-band: Galerkin orthogonality ((h/pi p)^2); out of band: angular gain (r/m)^2 for |m| > Mb, none for |k| > K
+        wq = np.where(mm_[None, :] > Mb, (r / np.maximum(mm_[None, :], 1)) ** 2, 1.0) * np.ones_like(P2)
+        tailK.append(w * (P2 * (~inb) * wq ** 2).sum())
+        mt = (mm_[None, :] > Mb) & (kk_[:, None] <= K); kt = (kk_[:, None] > K)
+        tailM.append(w * (P2 * mt * wq ** 2).sum()); tailT.append(w * (P2 * kt * wq ** 2).sum())
+        if os.environ.get('TAILPROF'): print('   r=%.2f Mb=%d  m-tail %.1e  k-tail %.1e' % (r, Mb, np.sqrt((P2 * mt * wq ** 2).sum()), np.sqrt((P2 * kt * wq ** 2).sum())), flush=True)
+        acc += w * (P2 * inb).sum()
         parts += w * r * (2 * np.pi / NTH) * np.array([(dZt ** 2).mean(0).sum(), (adv ** 2).mean(0).sum(), (vis ** 2).mean(0).sum()])
     nK = np.sqrt(acc); eta = (h / (np.pi * pK)) ** 2 * nK
     rows.append((a_, b_, pK, nK, eta, np.sqrt(parts)))
@@ -69,4 +81,6 @@ for (a_, b_), pK, (a2, b2), p2 in zip(els[:-1], p, els[1:], p[1:]):
     eG = nu * (hh / (np.pi * min(pK, p2))) ** 1.5 * nG; etaG.append(eG)
     print('node r=%6.2f  ||[d_r w]||_L2(Gamma)=%.2e  eta_G=%.2e' % (R, nG, eG), flush=True)
 Y = np.sqrt(sum(rw[4] ** 2 for rw in rows) + sum(e ** 2 for e in etaG))
+Yt = np.sqrt(sum(tailK))
+print('tail (|k|>K, |m|>M_e) part: %.2e [m-tail %.2e, k-tail %.2e] ; Y total ~ %.2e' % (Yt, np.sqrt(sum(tailM)), np.sqrt(sum(tailT)), Y + Yt))
 print('Y estimate (r < %g, radial part only): %.2e' % (RMAX, Y))
