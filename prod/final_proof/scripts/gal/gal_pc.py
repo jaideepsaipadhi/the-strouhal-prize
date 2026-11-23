@@ -252,6 +252,9 @@ def _oseen_zone_memory(base, zt, bm, dtype, mode, detail, restart=None, defl_k=N
     lu = (K + 1) * float(np.sum(nms ** 2)) * fill * (cb + 4) * 1.1
     if dtype == "f32" and ZONE_K0_F64:          # final test: k = 0 factor in complex128 (16 + 4 B per entry)
         lu = (K * (cb + 4) + (16 + 4)) * float(np.sum(nms ** 2)) * fill * 1.1
+    if os.environ.get("GAL_PC_BLOCKTRI") == "1" and bm == 1:    # v97: dense block-tridiagonal LU, no fill, no index
+        lu = (K * cb + 16 * (1 if (dtype == "f32" and ZONE_K0_F64) else 0) + (cb if not (dtype == "f32" and ZONE_K0_F64) else 0)) \
+            * 3.0 * float(np.sum(nms ** 2))
     r = OSEEN_RANK(M)
     zw = (Nk * r * cb) if ZONE_WOOD == "stored" else nm * 3 * r * 16     # Z, or the (trace-row) P U
     wood = (K + 1) * (zw + r * r * 16 + nm * 3 * r * 16)
