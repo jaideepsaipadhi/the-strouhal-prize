@@ -1,0 +1,39 @@
+elem [  1.00,  1.45] p=10  ||r_w||=1.20e-03  (|d_t w| 1.7e-02 |u.grad w| 1.7e+00 |nu Lap w| 1.7e+00)  eta_K=2.43e-07
+elem [  1.45,  2.07] p=10  ||r_w||=3.34e-04  (|d_t w| 1.6e-02 |u.grad w| 6.5e-01 |nu Lap w| 6.5e-01)  eta_K=1.29e-07
+elem [  2.07,  2.92] p=10  ||r_w||=6.46e-05  (|d_t w| 2.8e-02 |u.grad w| 2.1e-01 |nu Lap w| 2.1e-01)  eta_K=4.79e-08
+elem [  2.92,  4.10] p=10  ||r_w||=9.61e-05  (|d_t w| 5.0e-02 |u.grad w| 1.3e-01 |nu Lap w| 1.2e-01)  eta_K=1.36e-07
+elem [  4.10,  5.74] p=10  ||r_w||=2.97e-05  (|d_t w| 8.5e-02 |u.grad w| 1.2e-01 |nu Lap w| 8.8e-02)  eta_K=8.05e-08
+elem [  5.74,  8.00] p=10  ||r_w||=2.62e-04  (|d_t w| 1.4e-01 |u.grad w| 1.6e-01 |nu Lap w| 7.2e-02)  eta_K=1.36e-06
+elem [  8.00, 10.00] p=10  ||r_w||=1.28e-03  (|d_t w| 1.6e-01 |u.grad w| 1.7e-01 |nu Lap w| 5.3e-02)  eta_K=5.17e-06
+elem [ 10.00, 12.00] p=10  ||r_w||=3.50e-03  (|d_t w| 1.8e-01 |u.grad w| 1.8e-01 |nu Lap w| 4.4e-02)  eta_K=1.42e-05
+elem [ 12.00, 14.00] p=10  ||r_w||=3.68e-03  (|d_t w| 1.9e-01 |u.grad w| 1.9e-01 |nu Lap w| 3.7e-02)  eta_K=1.49e-05
+elem [ 14.00, 16.00] p=10  ||r_w||=4.85e-04  (|d_t w| 1.9e-01 |u.grad w| 2.0e-01 |nu Lap w| 3.1e-02)  eta_K=1.97e-06
+elem [ 16.00, 18.00] p=10  ||r_w||=9.82e-04  (|d_t w| 2.0e-01 |u.grad w| 2.0e-01 |nu Lap w| 2.7e-02)  eta_K=3.98e-06
+elem [ 18.00, 20.00] p=10  ||r_w||=5.71e-04  (|d_t w| 1.9e-01 |u.grad w| 2.0e-01 |nu Lap w| 2.3e-02)  eta_K=2.31e-06
+elem [ 20.00, 22.00] p=10  ||r_w||=5.11e-04  (|d_t w| 1.9e-01 |u.grad w| 1.9e-01 |nu Lap w| 2.0e-02)  eta_K=2.07e-06
+elem [ 22.00, 24.00] p=10  ||r_w||=5.64e-04  (|d_t w| 1.9e-01 |u.grad w| 1.9e-01 |nu Lap w| 1.7e-02)  eta_K=2.28e-06
+elem [ 24.00, 27.00] p=10  ||r_w||=6.14e-04  (|d_t w| 2.2e-01 |u.grad w| 2.2e-01 |nu Lap w| 1.8e-02)  eta_K=5.60e-06
+elem [ 27.00, 30.00] p=10  ||r_w||=5.99e-04  (|d_t w| 2.1e-01 |u.grad w| 2.1e-01 |nu Lap w| 1.5e-02)  eta_K=5.46e-06
+elem [ 30.00, 33.00] p=10  ||r_w||=5.16e-04  (|d_t w| 2.0e-01 |u.grad w| 2.0e-01 |nu Lap w| 1.2e-02)  eta_K=4.70e-06
+elem [ 33.00, 36.00] p=10  ||r_w||=3.95e-04  (|d_t w| 1.9e-01 |u.grad w| 1.9e-01 |nu Lap w| 1.1e-02)  eta_K=3.60e-06
+elem [ 36.00, 39.00] p=10  ||r_w||=4.55e-04  (|d_t w| 1.8e-01 |u.grad w| 1.8e-01 |nu Lap w| 9.2e-03)  eta_K=4.15e-06
+elem [ 39.00, 42.00] p=10  ||r_w||=3.91e-04  (|d_t w| 1.7e-01 |u.grad w| 1.7e-01 |nu Lap w| 8.0e-03)  eta_K=3.57e-06
+elem [ 42.00, 45.00] p=10  ||r_w||=3.69e-04  (|d_t w| 1.6e-01 |u.grad w| 1.6e-01 |nu Lap w| 7.1e-03)  eta_K=3.36e-06
+elem [ 45.00, 48.00] p=10  ||r_w||=3.23e-04  (|d_t w| 1.5e-01 |u.grad w| 1.5e-01 |nu Lap w| 6.3e-03)  eta_K=2.94e-06
+elem [ 48.00, 52.00] p=10  ||r_w||=3.61e-04  (|d_t w| 1.7e-01 |u.grad w| 1.7e-01 |nu Lap w| 6.4e-03)  eta_K=5.86e-06
+elem [ 52.00, 56.00] p=10  ||r_w||=3.77e-04  (|d_t w| 1.5e-01 |u.grad w| 1.5e-01 |nu Lap w| 5.6e-03)  eta_K=6.12e-06
+elem [ 56.00, 60.00] p=10  ||r_w||=3.92e-04  (|d_t w| 1.5e-01 |u.grad w| 1.5e-01 |nu Lap w| 5.0e-03)  eta_K=6.36e-06
+elem [ 60.00, 64.00] p=10  ||r_w||=3.81e-04  (|d_t w| 1.4e-01 |u.grad w| 1.4e-01 |nu Lap w| 4.4e-03)  eta_K=6.18e-06
+elem [ 64.00, 68.00] p=10  ||r_w||=3.75e-04  (|d_t w| 1.3e-01 |u.grad w| 1.3e-01 |nu Lap w| 4.0e-03)  eta_K=6.07e-06
+elem [ 68.00, 72.00] p=10  ||r_w||=3.49e-04  (|d_t w| 1.2e-01 |u.grad w| 1.2e-01 |nu Lap w| 3.6e-03)  eta_K=5.66e-06
+elem [ 72.00, 76.00] p=10  ||r_w||=3.18e-04  (|d_t w| 1.2e-01 |u.grad w| 1.2e-01 |nu Lap w| 3.3e-03)  eta_K=5.15e-06
+elem [ 76.00, 80.00] p=10  ||r_w||=2.78e-04  (|d_t w| 1.1e-01 |u.grad w| 1.1e-01 |nu Lap w| 3.1e-03)  eta_K=4.50e-06
+elem [ 80.00, 84.00] p=10  ||r_w||=2.48e-04  (|d_t w| 1.1e-01 |u.grad w| 1.1e-01 |nu Lap w| 2.9e-03)  eta_K=4.03e-06
+elem [ 84.00, 88.00] p=10  ||r_w||=2.18e-04  (|d_t w| 1.0e-01 |u.grad w| 1.0e-01 |nu Lap w| 2.7e-03)  eta_K=3.53e-06
+elem [ 88.00, 92.00] p=10  ||r_w||=1.92e-04  (|d_t w| 9.6e-02 |u.grad w| 9.6e-02 |nu Lap w| 2.6e-03)  eta_K=3.11e-06
+elem [ 92.00, 96.00] p=10  ||r_w||=1.66e-04  (|d_t w| 9.1e-02 |u.grad w| 9.1e-02 |nu Lap w| 2.4e-03)  eta_K=2.69e-06
+elem [ 96.00,100.00] p=10  ||r_w||=1.59e-04  (|d_t w| 8.7e-02 |u.grad w| 8.7e-02 |nu Lap w| 2.3e-03)  eta_K=2.57e-06
+node r= 12.00  ||[d_r w]||_L2(Gamma)=8.99e-03  eta_G=5.78e-06
+node r= 20.00  ||[d_r w]||_L2(Gamma)=3.56e-04  eta_G=2.29e-07
+node r= 48.00  ||[d_r w]||_L2(Gamma)=4.78e-04  eta_G=5.65e-07
+Y estimate (r < 99, radial part only): 3.15e-05
