@@ -39,3 +39,15 @@ Max difference between paired runs, mean field only.
   - a_k (street vorticity) tails ≤ 1e-6 everywhere;
   - drag deficit at infinity 1.4003.
 - **Open, and structural:** ps1, ps3, ps5 are still unresolved for x > 300, with s-tail about 1/3 of max (max 0.03 for ps1). ps_k is demodulated by e^{−ikΦ(x)}, but its irrotational part (the street's algebraically decaying far field set by the lateral Biot–Savart data) is not locked to the wake phase. After demodulation it oscillates on the street wavelength, about 8, across s-domains hundreds long. Fix: split ψ_k = ψ_k^loc + ψ_k^harm. Solve only the locked part on the W grid, with homogeneous lateral data; ψ_k^harm comes from the exterior Biot–Savart map, evaluated analytically where it is needed (inside the wake, in the w0·∇ψ_k coupling and in the triads).
+
+## psi_k split (HSPLIT=1), result /tmp/Wk22.npz
+- **Split:** psi_k = e^{-ikPhi} H_k + psi_k^loc.
+  - H_k is harmonic and stored raw, not demodulated. It carries the inflow data and the lateral Biot–Savart data. Computed with one real Laplacian LU shared by all k.
+  - psi_k^loc solves the street system with homogeneous inflow and lateral data.
+  - H_k enters the vorticity equation as the forcing −e^{-ikPhi}(w0x ∂yH − w0y ∂xH), and enters the velocities used in the triads and the Reynolds source.
+- **Convergence:** warm start from Wk21, KW=6; |dSrc| 3.1e-10 after 7 outer passes.
+- **Tails:** every street field (a1..a6, ps1..ps6) has spectral tail ≤ 1e-5, and ≤ 2e-6 for x > 300. ps1 improved from 1e-2 to ≤ 1e-5.
+  - phi tail ≤ 1e-5.
+  - Wv tail ≤ 6e-4, i.e. about 1e-6 in ω.
+  - a1 picks up a small non-locked piece for x > 769 (tail ≈ 2–3e-6 out of max 6e-6). That piece is the H forcing; harmless at this level.
+- **Drag deficit at infinity:** 1.4003.

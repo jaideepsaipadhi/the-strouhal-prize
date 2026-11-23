@@ -205,12 +205,36 @@ def street_system(k, u0, v0, w0x, w0y):
     else: lu = spl.splu(Js, permc_spec=os.environ.get('LUPERM', 'COLAMD'))
     _nz = lu.nnz; print('LU k=%d: dim %d nnz(L+U) %.3e (%.2f GB)' % (k, J.shape[0], _nz, _nz * (8 if os.environ.get('LU32', '0') == '1' else 16) / 1e9), flush=True)
     return lu, sc, Dxk, rows
+# 505 HSPLIT: psi_k = e^{-ikPhi} H_k + psi_k^loc.  H_k is harmonic and stored RAW (not demodulated): it carries the inflow and
+# lateral (Biot-Savart) data, i.e. the irrotational far field that is not phase-locked to the wake.
+# psi_k^loc solves Lap_k psi^loc = -a_k with homogeneous data.
+HSPLIT = os.environ.get('HSPLIT', '0') == '1' and KW >= 1
+Hk, Hxd, Hyd = {}, {}, {}
+if HSPLIT:
+    _L0 = (Dx @ Dx + Dy @ Dy).tocsr()
+    _rowsH = np.unique(np.r_[nI, nL, nO, iLs, iRs])
+    _P = sp.csr_matrix((np.ones(len(np.r_[nI, nL, nO])), (np.r_[nI, nL, nO], np.r_[nI, nL, nO])), shape=(n, n))
+    _C = sp.lil_matrix((n, n)); _C[iLs, iLs] = 1; _C[iLs, iRs] = -1
+    _Cd = sp.csr_matrix((np.ones(len(iRs)), (iRs, iLs)), shape=(n, n)) @ DS - sel(iRs, DS)
+    _A = rowreplace(_L0, _rowsH, _P + _C.tocsr() + _Cd).tocsc()
+    _sc = 1 / np.maximum(abs(_A).max(axis=1).toarray().ravel(), 1e-300); _luH = spl.splu((dg(_sc) @ _A).tocsc())
+    _nLs = nL[street[nL] & ~xkend[nL]]
+    for k in range(1, KW + 1):
+        b = np.zeros(n, complex); b[nI] = ps_in[k]
+        if LAT is not None: b[_nLs] = LAT['ps%d' % k][_nLs]
+        Hk[k] = np.where(street, _luH.solve(b.real * _sc) + 1j * _luH.solve(b.imag * _sc), 0.0)
+        ph = np.exp(-1j * Phi[k]); Hxd[k] = np.where(street, ph * (Dx @ Hk[k]), 0.0); Hyd[k] = np.where(street, ph * (Dy @ Hk[k]), 0.0)
+        print('HSPLIT k=%d: |H| %.3e, |e^{-ikPhi} grad H| %.3e' % (k, abs(Hk[k]).max(), max(abs(Hxd[k]).max(), abs(Hyd[k]).max())), flush=True)
+    del _luH, _A, _L0
 def street_rhs(k, T):
     r = np.zeros(2 * n, complex)
     r[nI] = ps_in[k]; r[n:][nI] = om_in[k]
     if LAT is not None:
         nLs_ = nL[street[nL] & ~xkend[nL]]
         r[nLs_] = LAT['ps%d' % k][nLs_] * np.exp(-1j * Phi[k][nLs_])
+    if HSPLIT:
+        r[:n] = 0.0                                     # psi^loc: homogeneous inflow / lateral data
+        r[n:] -= np.where(inS & ~np.isin(np.arange(n), np.r_[iLs, iRs]), w0x * Hyd[k] - w0y * Hxd[k], 0.0)
     ra = np.where(inS & ~np.isin(np.arange(n), np.r_[iLs, iRs]), -T, 0.0); r[n:] += ra
     if NUD is not None:
         r[n:] += np.where(inS & ~np.isin(np.arange(n), np.r_[iLs, iRs]), sig * NUD['om%d' % k] * np.exp(-1j * Phi[k]), 0.0)
@@ -218,7 +242,7 @@ def street_rhs(k, T):
 def street_fields(a, ps, Dxk):
     f = {}
     for k in range(1, KW + 1):
-        f[k] = (a[k], Dy @ ps[k], -(Dxk[k] @ ps[k]), Dxk[k] @ a[k], Dy @ a[k])
+        f[k] = (a[k], Dy @ ps[k] + (Hyd[k] if HSPLIT else 0), -(Dxk[k] @ ps[k]) - (Hxd[k] if HSPLIT else 0), Dxk[k] @ a[k], Dy @ a[k])
         f[-k] = tuple(np.conj(v) for v in f[k])
     return f
 def triads(f):
@@ -242,6 +266,7 @@ if os.environ.get('WARM'):                              # 505: warm start (same 
     _Wm = np.load(os.environ['WARM']); phi, Wv = _Wm['phi'].copy(), _Wm['Wv'].copy()
     for k in range(1, KW + 1):
         if 'a%d' % k in _Wm.files: a[k] = _Wm['a%d' % k].astype(complex); ps[k] = _Wm['ps%d' % k].astype(complex)
+        if HSPLIT and 'H%d' % k not in _Wm.files: ps[k] = np.where(street, ps[k] - np.exp(-1j * Phi[k]) * Hk[k], 0.0)   # old full psi -> psi^loc
     _Dk = {k: (Dx + 1j * dg(np.where(street, kap[k], 0.0))).tocsr() for k in range(1, KW + 1)}
     Src = np.where(street, reynolds(street_fields(a, ps, _Dk)), 0.0); del _Dk
 print('n = %d nodes (ns %d, ne %d)' % (n, ns, ne), flush=True)
@@ -321,4 +346,4 @@ for xt in ([130, 200, 500, 1000, 1500] if KW >= 2 else []):
 P = phi.reshape(ns, ne); print('deficit at inf %.7f  (inflow %.7f)' % (P[-1, -1] - P[-1, 0], P[0, -1] - P[0, 0]))
 if os.environ.get('DUMP'):
     np.savez(os.environ['DUMP'], xf=xf, ef=ef, s1=s1, eta=eta, te=te, EMAP=BM, first=first, last=last, XE=np.array(XE), LL=LL, ND=ND, NDL=NDL, NE=NE, EM=EM,
-             Wv=Wv, phi=phi, Phi1=Phi1, KW=KW, **{'a%d' % k: a[k] for k in a}, **{'ps%d' % k: ps[k] for k in ps})
+             Wv=Wv, phi=phi, Phi1=Phi1, KW=KW, **{'a%d' % k: a[k] for k in a}, **{'ps%d' % k: ps[k] for k in ps}, **{'H%d' % k: Hk[k] for k in Hk})
