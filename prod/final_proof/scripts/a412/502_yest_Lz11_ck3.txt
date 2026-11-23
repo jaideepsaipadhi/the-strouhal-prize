@@ -1,0 +1,33 @@
+elem [  1.00,  1.45] p=10  ||r_w||=6.03e-04  (|d_t w| 1.7e-02 |u.grad w| 1.7e+00 |nu Lap w| 1.7e+00)  eta_K=1.22e-07
+elem [  1.45,  2.07] p=10  ||r_w||=1.80e-04  (|d_t w| 1.6e-02 |u.grad w| 6.5e-01 |nu Lap w| 6.5e-01)  eta_K=6.95e-08
+elem [  2.07,  2.92] p=10  ||r_w||=5.91e-05  (|d_t w| 2.8e-02 |u.grad w| 2.1e-01 |nu Lap w| 2.1e-01)  eta_K=4.38e-08
+elem [  2.92,  4.10] p=10  ||r_w||=7.18e-05  (|d_t w| 5.0e-02 |u.grad w| 1.3e-01 |nu Lap w| 1.2e-01)  eta_K=1.02e-07
+elem [  4.10,  5.74] p=10  ||r_w||=3.17e-05  (|d_t w| 8.5e-02 |u.grad w| 1.2e-01 |nu Lap w| 8.8e-02)  eta_K=8.59e-08
+elem [  5.74,  8.00] p=10  ||r_w||=1.79e-05  (|d_t w| 1.4e-01 |u.grad w| 1.6e-01 |nu Lap w| 7.2e-02)  eta_K=9.30e-08
+elem [  8.00, 10.00] p=10  ||r_w||=5.71e-05  (|d_t w| 1.6e-01 |u.grad w| 1.7e-01 |nu Lap w| 5.3e-02)  eta_K=2.32e-07
+elem [ 10.00, 12.00] p=10  ||r_w||=5.08e-04  (|d_t w| 1.8e-01 |u.grad w| 1.8e-01 |nu Lap w| 4.4e-02)  eta_K=2.06e-06
+elem [ 12.00, 14.00] p=10  ||r_w||=7.33e-04  (|d_t w| 1.9e-01 |u.grad w| 1.9e-01 |nu Lap w| 3.7e-02)  eta_K=2.97e-06
+elem [ 14.00, 16.00] p=10  ||r_w||=3.50e-04  (|d_t w| 1.9e-01 |u.grad w| 2.0e-01 |nu Lap w| 3.1e-02)  eta_K=1.42e-06
+elem [ 16.00, 18.00] p=10  ||r_w||=7.14e-04  (|d_t w| 2.0e-01 |u.grad w| 2.0e-01 |nu Lap w| 2.7e-02)  eta_K=2.89e-06
+elem [ 18.00, 20.00] p=10  ||r_w||=1.36e-04  (|d_t w| 1.9e-01 |u.grad w| 2.0e-01 |nu Lap w| 2.3e-02)  eta_K=5.53e-07
+elem [ 20.00, 22.00] p=10  ||r_w||=1.54e-04  (|d_t w| 1.9e-01 |u.grad w| 1.9e-01 |nu Lap w| 2.0e-02)  eta_K=6.23e-07
+elem [ 22.00, 24.00] p=10  ||r_w||=1.22e-04  (|d_t w| 1.9e-01 |u.grad w| 1.9e-01 |nu Lap w| 1.7e-02)  eta_K=4.96e-07
+elem [ 24.00, 27.00] p=10  ||r_w||=2.12e-04  (|d_t w| 2.2e-01 |u.grad w| 2.2e-01 |nu Lap w| 1.8e-02)  eta_K=1.93e-06
+elem [ 27.00, 30.00] p=10  ||r_w||=1.99e-04  (|d_t w| 2.1e-01 |u.grad w| 2.1e-01 |nu Lap w| 1.5e-02)  eta_K=1.82e-06
+node r=  1.45  ||[d_r w]||_L2(Gamma)=5.37e-04  eta_G=3.64e-08
+node r=  2.07  ||[d_r w]||_L2(Gamma)=5.46e-04  eta_G=6.02e-08
+node r=  2.92  ||[d_r w]||_L2(Gamma)=9.22e-05  eta_G=1.66e-08
+node r=  4.10  ||[d_r w]||_L2(Gamma)=1.28e-05  eta_G=3.74e-09
+node r=  5.74  ||[d_r w]||_L2(Gamma)=9.56e-06  eta_G=4.54e-09
+node r=  8.00  ||[d_r w]||_L2(Gamma)=1.87e-05  eta_G=1.20e-08
+node r= 10.00  ||[d_r w]||_L2(Gamma)=3.36e-04  eta_G=2.16e-07
+node r= 12.00  ||[d_r w]||_L2(Gamma)=3.92e-03  eta_G=2.52e-06
+node r= 14.00  ||[d_r w]||_L2(Gamma)=1.24e-03  eta_G=7.94e-07
+node r= 16.00  ||[d_r w]||_L2(Gamma)=2.33e-03  eta_G=1.50e-06
+node r= 18.00  ||[d_r w]||_L2(Gamma)=5.44e-04  eta_G=3.50e-07
+node r= 20.00  ||[d_r w]||_L2(Gamma)=3.56e-04  eta_G=2.29e-07
+node r= 22.00  ||[d_r w]||_L2(Gamma)=5.65e-05  eta_G=3.63e-08
+node r= 24.00  ||[d_r w]||_L2(Gamma)=5.56e-04  eta_G=3.57e-07
+node r= 27.00  ||[d_r w]||_L2(Gamma)=2.81e-04  eta_G=3.31e-07
+tail (|k|>K, |m|>M_e) part: 3.95e-05 [m-tail 3.92e-05, k-tail 5.59e-06] ; Y total ~ 4.60e-05
+Y estimate (r < 30, radial part only): 6.42e-06
