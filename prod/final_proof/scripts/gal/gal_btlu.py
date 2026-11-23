@@ -14,6 +14,11 @@ class BlockTriLU:
         A = sp.csr_matrix(A); off = np.asarray(offs, int); nb = len(off) - 1
         assert off[0] == 0 and off[-1] == A.shape[0] == A.shape[1]
         sl = [slice(off[i], off[i + 1]) for i in range(nb)]
+        Ac = A.tocoo(); bi = np.searchsorted(off, Ac.row, side="right") - 1; bj = np.searchsorted(off, Ac.col, side="right") - 1
+        bad = np.abs(bi - bj) > 1
+        if bad.any():                                   # structural check (values may underflow in f32)
+            raise AssertionError("BlockTriLU: %d nonzeros outside |dm| <= 1 (max |val| %.1e)" % (bad.sum(), abs(Ac.data[bad]).max()))
+        del Ac, bi, bj, bad
         tot = 0; self.D, self.Lw, self.Up = [], [None] * nb, [None] * nb
         blk = lambda i, j: A[sl[i], sl[j]].toarray().astype(dtype)
         for i in range(nb):
@@ -27,9 +32,6 @@ class BlockTriLU:
             if i < nb - 1:
                 self.Up[i] = blk(i, i + 1); tot += np.count_nonzero(self.Up[i])
             self.D.append(sla.lu_factor(Ai, check_finite=False))
-        assert tot >= A.nnz - 0, "block-tridiagonal assumption violated: matrix has entries outside |dm| <= 1"
-        if tot < A.nnz:
-            raise AssertionError("BlockTriLU: %d nonzeros outside the tridiagonal blocks" % (A.nnz - tot))
         self.off, self.sl, self.nb, self.dt = off, sl, nb, dtype
         nz = sum(d[0].size for d in self.D) + sum(x.size for x in self.Lw if x is not None) + sum(u.size for u in self.Up if u is not None)
         self.L = _Shim(dtype, nz // 2); self.U = _Shim(dtype, nz - nz // 2)
