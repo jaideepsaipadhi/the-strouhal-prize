@@ -39,6 +39,11 @@ for (a_, b_) , pK in zip(els, p):
         adv = timeser(F, 1) * timeser(F, 3) + timeser(F, 2) * timeser(F, 4)
         vis = nu * timeser(F, 5)
         res = dZt + adv - vis
+        if os.environ.get('KMSPEC'):
+            Rk = np.fft.fft(np.fft.fft(res, axis=0) / NTT, axis=1) / NTH; kk = np.abs(np.fft.fftfreq(NTT, 1 / NTT)); mm = np.abs(np.fft.fftfreq(NTH, 1 / NTH))
+            for klo, khi in ((0, 2), (3, 10)):
+                sel = (kk >= klo) & (kk <= khi)
+                print('   r=%.2f k%d-%d res: |m|<=48 %.1e  |m|>48 %.1e' % (r, klo, khi, *[np.sqrt((abs(Rk[sel][:, (mm <= 48) if b else (mm > 48)]) ** 2).sum() * 2 * np.pi * r) for b in (True, False)]), flush=True)
         if os.environ.get('KSPEC'):
             Rk = np.fft.fft(res, axis=0) / NTT; Ek = np.sqrt((abs(Rk) ** 2).sum(1) * 2 * np.pi * r / NTH)
             Wk = np.fft.fft(timeser(F, 0), axis=0) / NTT; Ak = np.sqrt((abs(Wk) ** 2).sum(1) * 2 * np.pi * r / NTH)
