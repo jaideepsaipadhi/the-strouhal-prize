@@ -51,3 +51,15 @@ Max difference between paired runs, mean field only.
   - Wv tail ≤ 6e-4, i.e. about 1e-6 in ω.
   - a1 picks up a small non-locked piece for x > 769 (tail ≈ 2–3e-6 out of max 6e-6). That piece is the H forcing; harmless at this level.
 - **Drag deficit at infinity:** 1.4003.
+
+## Off-node residual of W (RESID mode)
+- **Method:** w_s3 with RESID=dump interpolates the converged dump spectrally (barycentric, per s-domain × η) onto another grid and evaluates the strong residual of every W equation there, at interior rows only. Same-grid check: every residual ≤ 4e-10, so the residual formulas match the solver.
+- **Wk22 on ND30/NE60** (units of the respective equations):
+  - **Interior, x ≥ 60:**
+    - street vorticity equations a_k: ≤ 4e-6 (k=1), smaller for higher k;
+    - street ψ equations: ≤ 3e-5 (ps1, 150 < x < 400), mostly ≤ 1e-5;
+    - mean vorticity (R2/x²): ≤ 9e-6;
+    - mean ψ equation R1: 1e-5–1.3e-4, growing with x.
+  - **Blend zone [40, 60], weighted by (1−χ):** ≤ 3e-5 for k ≤ 3, but a4/a5 reach 1e-4 around x≈45–55. The nudge forces gal's higher-harmonic content, which W's ND20/NE40 space cannot represent there. Fix: project the nudge data onto W's polynomial space before nudging, or lower σ for k ≥ 4.
+  - **Corners:** raw maxima (≈1e-3) sit at the inflow-lateral corners (x=40, η=±8), and for R1 at the far lateral corner near x≈2000, η≈8. These are corner-compatibility effects of the boundary data. At x=40 the (1−χ) weight kills them; the far corner needs compatible lateral/outflow data.
+- **Verdict:** W's interior residual is at or below gal's Y≈3e-5 except a4/a5 in the blend zone (≈1e-4) and the far corner of R1.

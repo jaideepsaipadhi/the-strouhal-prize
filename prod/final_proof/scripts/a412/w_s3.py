@@ -270,6 +270,51 @@ if os.environ.get('WARM'):                              # 505: warm start (same 
     _Dk = {k: (Dx + 1j * dg(np.where(street, kap[k], 0.0))).tocsr() for k in range(1, KW + 1)}
     Src = np.where(street, reynolds(street_fields(a, ps, _Dk)), 0.0); del _Dk
 print('n = %d nodes (ns %d, ne %d)' % (n, ns, ne), flush=True)
+if os.environ.get('RESID'):                             # 505: off-node strong residual of a converged dump, spectrally interpolated to THIS grid
+    _R = np.load(os.environ['RESID'], allow_pickle=True)
+    def _bary(xn, xe):
+        m_ = len(xn) - 1; w = (-1.0) ** np.arange(m_ + 1); w[0] *= .5; w[-1] *= .5
+        D_ = xe[:, None] - xn[None, :]; hit = np.isclose(D_, 0, atol=1e-13); M_ = w / np.where(hit, 1, D_); M_ = M_ / M_.sum(1, keepdims=True)
+        for i_, j_ in zip(*np.nonzero(hit)): M_[i_] = 0; M_[i_, j_] = 1
+        return M_
+    neO = len(_R['eta']); Me_ = _bary(_R['te'], te)
+    def _interp(key):
+        out_ = np.zeros((ns, ne), dtype=_R[key].dtype); A_ = _R[key].reshape(-1, neO)
+        for d_ in range(len(first)):
+            fo, lo = int(_R['first'][d_]), int(_R['last'][d_])
+            out_[first[d_]:last[d_] + 1] = _bary(_R['s1'][fo:lo + 1], s1[first[d_]:last[d_] + 1]) @ A_[fo:lo + 1] @ Me_.T
+        return out_.ravel()
+    phi, Wv = _interp('phi'), _interp('Wv')
+    for k in range(1, KW + 1):
+        a[k] = np.where(street, _interp('a%d' % k), 0); ps[k] = np.where(street, _interp('ps%d' % k), 0)
+        if HSPLIT and 'H%d' % k in _R.files:
+            Hk[k] = np.where(street, _interp('H%d' % k), 0); ph_ = np.exp(-1j * Phi[k])
+            Hxd[k] = np.where(street, ph_ * (Dx @ Hk[k]), 0.0); Hyd[k] = np.where(street, ph_ * (Dy @ Hk[k]), 0.0)
+    Dk_ = {k: (Dx + 1j * dg(np.where(street, kap[k], 0.0))).tocsr() for k in range(1, KW + 1)}
+    fS = street_fields(a, ps, Dk_); Src = np.where(street, reynolds(fS), 0.0); T_ = triads(fS)
+    om0 = ix * Wv; u0 = 1 + eps * (B @ phi); v0 = -(Dx @ phi); w0x, w0y = Dx @ om0, Dy @ om0
+    Bp, Ap, BW, AW = B @ phi, A @ phi, B @ Wv, AmI @ Wv
+    R1 = B2 @ phi + NX * (AmI @ Ap) + nu * Wv
+    R2 = (1 + eps * Bp) * AW - eps * Ap * BW - B2 @ Wv - NX * ((A - 2 * Id) @ AW) - x2 * Src + sig * (Wv - NUD['W_g'] if NUD is not None else 0)
+    bc = np.zeros(n, bool); bc[np.r_[nI, nL, nF, iL, iR]] = True
+    intr = fin & ~bc; bands = list(zip(XE[:-1], XE[1:]))
+    res = {'R1': np.where(intr, R1, 0), 'R2/x2': np.where(intr, R2 / np.maximum(x2, 1), 0)}
+    intS = inS & ~np.isin(np.arange(n), np.r_[iLs, iRs])
+    for k in range(1, KW + 1):
+        Lk_ = (Dk_[k] @ Dk_[k] + Dy @ Dy)
+        ra_ = (1j * k * Om * a[k] + u0 * (Dk_[k] @ a[k]) + v0 * (Dy @ a[k]) - nu * (Lk_ @ a[k]) + sig * a[k]
+               + w0x * (Dy @ ps[k]) - w0y * (Dk_[k] @ ps[k]) + T_[k])
+        if HSPLIT and Hk: ra_ = ra_ + w0x * Hyd[k] - w0y * Hxd[k]
+        if NUD is not None: ra_ = ra_ - sig * NUD['om%d' % k] * np.exp(-1j * Phi[k])
+        res['a%d' % k] = np.where(intS, ra_, 0); res['ps%d' % k] = np.where(intS, Lk_ @ ps[k] + a[k], 0)
+    _t = np.clip((np.where(fin, xf, XNz) - X0) / max(XNz - X0, 1e-9), 0, 1); wgt = 1 - (1 - _t) ** 3 * (1 + 3 * _t + 6 * _t ** 2)   # (1 - chi)
+    for kk in list(res): xm_ = xf[np.argmax(abs(res[kk]) * fin)]; print('RESMAX %s at x=%.1f eta=%.2f' % (kk, xm_, ef[np.argmax(abs(res[kk]) * fin)]))
+    for kk in list(res): res[kk] = res[kk] * wgt
+    bands = [(40, 45), (45, 50), (50, 55), (55, 60)] + bands[1:]
+    for (x0_, x1_) in bands:
+        m_ = fin & (np.where(fin, xf, -1) >= x0_) & (np.where(fin, xf, -1) <= x1_)
+        print('RES x in [%g, %g]: ' % (x0_, x1_) + ' '.join('%s %.1e' % (kk, abs(v[m_]).max()) for kk, v in res.items()), flush=True)
+    sys.exit(0)
 import gc as _gc
 sysk = None
 for outer in range(OUTER):
