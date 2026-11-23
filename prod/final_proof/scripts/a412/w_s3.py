@@ -238,6 +238,12 @@ def reynolds(f):
 phi = np.zeros(n); Wv = np.zeros(n)
 for i in range(ns): phi[i * ne:(i + 1) * ne] = phi_in; Wv[i * ne:(i + 1) * ne] = W_in
 Src = np.zeros(n); a = {k: np.zeros(n, complex) for k in range(1, KW + 1)}; ps = {k: np.zeros(n, complex) for k in a}
+if os.environ.get('WARM'):                              # 505: warm start (same grid) from a previous dump: phi, Wv, a_k, ps_k and the Reynolds source
+    _Wm = np.load(os.environ['WARM']); phi, Wv = _Wm['phi'].copy(), _Wm['Wv'].copy()
+    for k in range(1, KW + 1):
+        if 'a%d' % k in _Wm.files: a[k] = _Wm['a%d' % k].astype(complex); ps[k] = _Wm['ps%d' % k].astype(complex)
+    _Dk = {k: (Dx + 1j * dg(np.where(street, kap[k], 0.0))).tocsr() for k in range(1, KW + 1)}
+    Src = np.where(street, reynolds(street_fields(a, ps, _Dk)), 0.0); del _Dk
 print('n = %d nodes (ns %d, ne %d)' % (n, ns, ne), flush=True)
 import gc as _gc
 sysk = None
@@ -280,7 +286,16 @@ for outer in range(OUTER):
             v = v + C2r(dv)
         for k in range(1, KW + 1): a[k] = v[(k - 1) * 2 * n:(k - 1) * 2 * n + n]; ps[k] = v[(k - 1) * 2 * n + n:k * 2 * n]
     f = street_fields(a, ps, Dxk); Snew = np.where(street, reynolds(f), 0.0)
-    dS = abs(Snew - Src).max(); bS = float(os.environ.get('RELAXS', 1)); Src = (1 - bS) * Src + bS * Snew
+    dS = abs(Snew - Src).max(); bS = float(os.environ.get('RELAXS', 1))
+    mA = int(os.environ.get('ANDERSON', 0))             # 505: Anderson mixing on the Reynolds source (outer map has |mu| >~ 1 at KW=6, X0=40)
+    if mA > 0:
+        _H = globals().setdefault('_AND_H', []); _H.append((Src.copy(), Snew - Src)); del _H[:-(mA + 1)]
+        if len(_H) > 1:
+            Fk = _H[-1][1]; dF = np.array([_H[i + 1][1] - _H[i][1] for i in range(len(_H) - 1)]).T; dX = np.array([_H[i + 1][0] - _H[i][0] for i in range(len(_H) - 1)]).T
+            gam = np.linalg.lstsq(dF, Fk, rcond=1e-10)[0]
+            Src = Src + bS * Fk - (dX + bS * dF) @ gam
+        else: Src = Src + bS * (Snew - Src)
+    else: Src = (1 - bS) * Src + bS * Snew
     print('outer %d: mean its %d, street its %d, |dSrc| %.3e' % (outer, itm, pic, dS), flush=True)
     if dS < 1e-11: break
 

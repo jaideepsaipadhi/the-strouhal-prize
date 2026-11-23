@@ -27,3 +27,15 @@ Max difference between paired runs, mean field only.
 ## Files
 - **Runs:** /tmp/Wn*, Wp*, Wq*, We56, Wr*, Ws26.
 - **Wrapper:** /tmp/wmean.sh. Env overrides: NET, NDLT, KWT, WPREV, X0W, XEW, XN, SIGN.
+
+## Coupled run with the street on (KW=6, ND20, NE40)
+- **Memory:** the LU32 wrapper kept `.L`/`.U` copies, doubling factor memory, which crashed KW=6 on the 7 GB box. Fixed; KW=6 now peaks at about 4.5 GB.
+- **Street fixed point:** plain iteration diverges at X0=40, including with damping, because there is a real eigenvalue slightly above 1. Replaced by Newton–Krylov (STREET_NK=1, matrix-free Jacobian via finite differences on the same map); 3–4 Newton steps reach 1e-12.
+- **Mean↔street outer loop:** it does not converge as a plain iteration at KW=6 (KW=2 contracts at about 0.55 per pass). With Anderson(4) and RELAXS=0.5 it converges cold in 12 passes, |dSrc| 1e-8, in 1 h 45 min.
+- **Lateral data:** the street-harmonic lateral data had come from the mean-only WPREV and was garbage (|ps1| up to 0.59). Regenerating it from the street run and warm-starting (WARM=) gives |dSrc| 2.4e-10 in 8 passes, about 75 min.
+- **Result (/tmp/Wk21):**
+  - phi tails ≤ 1e-5;
+  - Wv s-tails 2e-4–6e-4, i.e. about 1e-6 in ω;
+  - a_k (street vorticity) tails ≤ 1e-6 everywhere;
+  - drag deficit at infinity 1.4003.
+- **Open, and structural:** ps1, ps3, ps5 are still unresolved for x > 300, with s-tail about 1/3 of max (max 0.03 for ps1). ps_k is demodulated by e^{−ikΦ(x)}, but its irrotational part (the street's algebraically decaying far field set by the lateral Biot–Savart data) is not locked to the wake phase. After demodulation it oscillates on the street wavelength, about 8, across s-domains hundreds long. Fix: split ψ_k = ψ_k^loc + ψ_k^harm. Solve only the locked part on the W grid, with homogeneous lateral data; ψ_k^harm comes from the exterior Biot–Savart map, evaluated analytically where it is needed (inside the wake, in the w0·∇ψ_k coupling and in the triads).
