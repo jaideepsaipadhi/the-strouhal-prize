@@ -46,17 +46,35 @@ class BlockTriLU:
                 raise AssertionError("from_blocks: block (%d, %d) outside |dm| <= 1" % (m, dm))
         self.D, self.Lw, self.Up = [], [None] * nb, [None] * nb
         z = lambda i, j: np.zeros((sizes[i], sizes[j]), dtype)
+        import os, tempfile
+        mdir = os.environ.get("GAL_PC_MMAP", "")          # v97: out-of-core factors (file-backed, page-cache friendly)
+        fh = None; recs = []
+        if mdir:
+            os.makedirs(mdir, exist_ok=True)
+            fd, path = tempfile.mkstemp(dir=mdir, suffix=".btlu"); fh = os.fdopen(fd, "wb"); self._path = path
+        def spill(a):
+            if fh is None or a is None:
+                return a
+            a = np.ascontiguousarray(a); recs.append((fh.tell(), a.shape, a.dtype)); fh.write(a.tobytes()); return len(recs) - 1
+        Dkeep, Ukeep = None, None
         for i, m in enumerate(ms):
             Ai = B.pop((m, 0), None); Ai = z(i, i) if Ai is None else Ai.astype(dtype)
             if i > 0:
                 Ci = B.pop((m, -1), None)
                 if Ci is not None:
-                    X = cls._rsolve(self.D[i - 1], Ci.astype(dtype)); self.Lw[i] = X
-                    if self.Up[i - 1] is not None:
-                        Ai = Ai - X @ self.Up[i - 1]
+                    X = cls._rsolve(Dkeep, Ci.astype(dtype)); self.Lw[i] = spill(X)
+                    if Ukeep is not None:
+                        Ai = Ai - X @ Ukeep
             if i < nb - 1:
-                U_ = B.pop((m, 1), None); self.Up[i] = None if U_ is None else U_.astype(dtype)
-            self.D.append(sla.lu_factor(Ai, check_finite=False, overwrite_a=True))
+                U_ = B.pop((m, 1), None); Ukeep = None if U_ is None else U_.astype(dtype); self.Up[i] = spill(Ukeep)
+            Dkeep = sla.lu_factor(Ai, check_finite=False, overwrite_a=True)
+            self.D.append(Dkeep if fh is None else (spill(Dkeep[0]), Dkeep[1]))
+        if fh is not None:
+            fh.close()
+            mm = np.memmap(self._path, dtype=np.uint8, mode="r")
+            view = lambda r: None if r is None else np.ndarray(recs[r][1], recs[r][2], buffer=mm, offset=recs[r][0])
+            self.Lw = [view(r) for r in self.Lw]; self.Up = [view(r) for r in self.Up]
+            self.D = [(view(a), p) for a, p in self.D]; self._mm = mm
         self.off = off; self.sl = [slice(off[i], off[i + 1]) for i in range(nb)]; self.nb = nb; self.dt = dtype
         nz = sum(d[0].size for d in self.D) + sum(x.size for x in self.Lw if x is not None) + sum(u.size for u in self.Up if u is not None)
         self.L = _Shim(dtype, nz // 2); self.U = _Shim(dtype, nz - nz // 2)
@@ -79,3 +97,13 @@ class BlockTriLU:
                 Y[sl[i]] -= self.Up[i] @ Y[sl[i + 1]]
             Y[sl[i]] = sla.lu_solve(self.D[i], Y[sl[i]], check_finite=False)
         return Y[:, 0] if one else Y
+
+def _btlu_del(self):
+    p = getattr(self, "_path", None)
+    if p:
+        try:
+            self._mm = None; self.D = self.Lw = self.Up = None
+            import os; os.unlink(p)
+        except Exception:
+            pass
+BlockTriLU.__del__ = _btlu_del
