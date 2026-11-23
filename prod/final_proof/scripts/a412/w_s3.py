@@ -191,9 +191,9 @@ def street_system(k, u0, v0, w0x, w0y):
         Jd = J.tocsr(); bad = ~np.isfinite(Jd.data); print('street k', k, 'nonfinite entries', bad.sum(), 'zero rows', int((abs(Jd).sum(1).A.ravel() == 0).sum()), 'u0 nan', int(np.isnan(u0).sum()), 'w0x nan', int(np.isnan(w0x).sum()), flush=True)
     Js = (dg(sc) @ J).tocsc()
     if os.environ.get('LU32', '0') == '1':              # 477: single-precision LU + iterative refinement in double (halves memory)
-        lu0 = spl.splu(Js.astype(np.complex64))
+        lu0 = spl.splu(Js.astype(np.complex64), permc_spec=os.environ.get('LUPERM', 'COLAMD'))
         class _Ref:
-            def __init__(s_, lu_, A_): s_.lu, s_.A = lu_, A_; s_.L, s_.U = lu_.L, lu_.U
+            def __init__(s_, lu_, A_): s_.lu, s_.A = lu_, A_; s_.nnz = lu_.nnz   # 505: don't keep .L/.U copies (they double the factor memory)
             def solve(s_, b):
                 z = s_.lu.solve(b.astype(np.complex64)).astype(complex)
                 for _ in range(4):
@@ -202,8 +202,8 @@ def street_system(k, u0, v0, w0x, w0y):
                     z += s_.lu.solve(r_.astype(np.complex64)).astype(complex)
                 return z
         lu = _Ref(lu0, Js)
-    else: lu = spl.splu(Js)
-    print('LU k=%d: dim %d nnz(L+U) %.3e (%.2f GB)' % (k, J.shape[0], lu.L.nnz + lu.U.nnz, (lu.L.nnz + lu.U.nnz) * 16 / 1e9), flush=True)
+    else: lu = spl.splu(Js, permc_spec=os.environ.get('LUPERM', 'COLAMD'))
+    _nz = lu.nnz; print('LU k=%d: dim %d nnz(L+U) %.3e (%.2f GB)' % (k, J.shape[0], _nz, _nz * (8 if os.environ.get('LU32', '0') == '1' else 16) / 1e9), flush=True)
     return lu, sc, Dxk, rows
 def street_rhs(k, T):
     r = np.zeros(2 * n, complex)
@@ -242,7 +242,7 @@ print('n = %d nodes (ns %d, ne %d)' % (n, ns, ne), flush=True)
 import gc as _gc
 sysk = None
 for outer in range(OUTER):
-    sysk = None; _gc.collect()                          # 477: drop last outer's LUs before refactoring (peak memory)
+    sysk = None; lu = Lop = Jv = Gmap = z = None; _gc.collect()   # 477/505: drop last outer's LUs before refactoring (peak memory)
     phi, Wv, itm = solve_mean(Src, phi, Wv)
     om0 = ix * Wv; u0 = 1 + eps * (B @ phi); v0 = -(Dx @ phi); w0x, w0y = Dx @ om0, Dy @ om0
     sysk = {}
@@ -254,7 +254,31 @@ for outer in range(OUTER):
             lu, sc, _, _ = sysk[k]
             z = lu.solve(street_rhs(k, T[k]) * sc)
             dmax = max(dmax, abs(z[n:] - a[k]).max()); bR = float(os.environ.get('RELAX', 1)); ps[k], a[k] = (1 - bR) * ps[k] + bR * z[:n], (1 - bR) * a[k] + bR * z[n:]
-        if dmax < 1e-12: break
+        if os.environ.get('PICLOG'): print('  pic %d dmax %.3e' % (pic, dmax), flush=True)
+        if dmax < 1e-12 or not np.isfinite(dmax): break
+    if os.environ.get('STREET_NK'):                       # 505: Newton-Krylov on a - G(a); Picard G has eigenvalues outside the unit disc for X0=40
+        def Gmap(v):
+            aa = {k: v[(k - 1) * 2 * n:(k - 1) * 2 * n + n] for k in range(1, KW + 1)}; pp = {k: v[(k - 1) * 2 * n + n:k * 2 * n] for k in range(1, KW + 1)}
+            T_ = triads(street_fields(aa, pp, Dxk)); out = np.empty_like(v)
+            for k in range(1, KW + 1):
+                lu, sc, _, _ = sysk[k]; z = lu.solve(street_rhs(k, T_[k]) * sc)
+                out[(k - 1) * 2 * n:(k - 1) * 2 * n + n] = z[n:]; out[(k - 1) * 2 * n + n:k * 2 * n] = z[:n]
+            return out
+        pack = lambda: np.concatenate([np.r_[a[k], ps[k]] for k in range(1, KW + 1)])
+        R2c = lambda c: np.r_[c.real, c.imag]; C2r = lambda r_: r_[:len(r_) // 2] + 1j * r_[len(r_) // 2:]
+        v = pack()
+        for nit in range(12):
+            Fv = v - Gmap(v); nFv = abs(Fv).max(); print('  NK %d |F| %.3e' % (nit, nFv), flush=True)
+            if nFv < 1e-11: break
+            h = 1e-7 * max(1.0, abs(v).max())
+            def Jv(d_, v=v, Gv=v - Fv):
+                dc = C2r(d_); nd = abs(dc).max()
+                if nd == 0: return np.zeros_like(d_)
+                return R2c(dc - (Gmap(v + h * dc / nd) - Gv) * nd / h)
+            N2 = 2 * len(v); Lop = spl.LinearOperator((N2, N2), matvec=Jv, dtype=float)
+            dv, info = spl.gmres(Lop, -R2c(Fv), rtol=1e-3, restart=40, maxiter=3)
+            v = v + C2r(dv)
+        for k in range(1, KW + 1): a[k] = v[(k - 1) * 2 * n:(k - 1) * 2 * n + n]; ps[k] = v[(k - 1) * 2 * n + n:k * 2 * n]
     f = street_fields(a, ps, Dxk); Snew = np.where(street, reynolds(f), 0.0)
     dS = abs(Snew - Src).max(); bS = float(os.environ.get('RELAXS', 1)); Src = (1 - bS) * Src + bS * Snew
     print('outer %d: mean its %d, street its %d, |dSrc| %.3e' % (outer, itm, pic, dS), flush=True)
