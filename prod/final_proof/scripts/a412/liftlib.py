@@ -63,8 +63,20 @@ class Lift:
             ed = np.array([float(v) for v in os.environ['LIFT_POLY'].split(',')]); pd = int(os.environ.get('LIFT_PDEG', 10)); self._poly = []
             for a, b in zip(ed[:-1], ed[1:]):
                 t = np.cos(np.pi * (np.arange(4 * pd + 1) + .5) / (4 * pd + 1)); rr = a + (b - a) * (t + 1) / 2
-                p0 = self.fields_old(rr)[0]; sh = p0.shape[:-1]
-                c = np.linalg.lstsq(C.chebvander(t, pd), p0.reshape(-1, len(rr)).T, rcond=None)[0]
+                p0 = self.fields7(rr)[0]; sh = p0.shape[:-1]
+                # 506b: C^3 across elements: value and d1..d3 at both ends pinned to the septic (C^3) interpolant,
+                # remaining dofs by least squares (KKT system); derivatives taken w.r.t. t, d/dt = (b-a)/2 d/dr
+                E = self.fields7(np.array([a, b]))                     # (4, k, m, 2)
+                Vt = C.chebvander(t, pd); rows, rhs = [], []
+                for end, te in ((0, -1.0), (1, 1.0)):
+                    for d in range(4):
+                        e = np.zeros(pd + 1); e_ = C.chebder(np.eye(pd + 1), d) if d else np.eye(pd + 1)
+                        rows.append(np.array([C.chebval(te, e_[:, j]) if d else C.chebval(te, np.eye(pd + 1)[j]) for j in range(pd + 1)]))
+                        rhs.append(E[d][..., end].reshape(-1) * ((b - a) / 2) ** d)
+                Cc = np.array(rows); Rc = np.array(rhs)                 # (8, pd+1), (8, modes)
+                Kk = np.block([[2 * Vt.T @ Vt, Cc.T], [Cc, np.zeros((8, 8))]])
+                rhsK = np.vstack([2 * Vt.T @ p0.reshape(-1, len(rr)).T, Rc])
+                c = np.linalg.solve(Kk, rhsK)[:pd + 1]
                 cs = [c] + [C.chebder(c, d) * (2 / (b - a)) ** d for d in (1, 2, 3)]
                 self._poly.append((a, b, cs, sh))
             self._ed = ed

@@ -29,3 +29,19 @@ Elements r ∈ [10, 16] on Lz12m/ck3 (NTH 768, NTT 44):
 - **Fix:** the lift need not be accurate, only smooth and consistent, since gal corrects it. liftlib now has `LIFT_POLY=<element edges>`: ψ_L is projected per gal element (degree LIFT_PDEG=10) and every channel is an exact derivative of that polynomial (consistency 1e-11).
 - **New gal table:** /tmp/lift12p_z9_m128_poly.npz (same rq; differs from the old table by 1e-8 / 5e-7 / 3e-5 / 7e-4 in channels 0–3, and by 7.5e-6 in PT).
 - **Re-solve blocked on memory:** gal_newton from Lz12m/ck3 with the poly table is killed during preconditioner assembly at 6.3 GB, even with f32, k0 in f32 and GAL_PC_MMAP. The assembly peak happens before anything spills to disk. The Lz12m run itself was made in a session with more memory available. gal_pc now has GAL_PC_TRUST_MMAP=1 to skip the (stale) memory model when factors are file-backed, but the assembly transient still has to come down: build and spill one k-block at a time.
+
+## Re-solve with the polynomial lift: Ω is not stable under the lift's representation
+- **Assembly:** works with GAL_PC_BLOCKTRI=1 (dense block-tridiagonal build): f32, 6.15e8 nnz, 272 s, peak 5.9 GB.
+- **First polynomial lift (independent per-element LSQ):** derivative jumps at element edges (the max change sat exactly at r=12.00). Replaced by a C³-constrained fit: values and d1–d3 at both ends pinned to the septic interpolant, LSQ for the rest. Edge jumps 1e-11, channel consistency 1e-11. Versus the old table at gal's rq: 5e-6 / 2e-5 / 7e-5 / 1e-3 in channels 0–3.
+- **Newton from Lz12m/ck3 with the C³ polynomial lift:**
+
+| it | \|R\| | Ω | Cd | note |
+|---|---|---|---|---|
+| 0 | 2.7 | 0.3831331 | 1.405195 | |
+| 1 | 0.23 | 0.3816395 | 1.404702 | |
+| 2 | 0.14 | 0.3794133 | 1.398967 | λ=0.5; GMRES stalls near 2–3e-2, so the forcing floor was relaxed to 5e-2 |
+
+  Stopped after it 2.
+- **Reading:** a lift change of ~5e-6 in ψ_L, but 1e-3 in ∂r³ψ_L at sub-element scale (~0.17, comparable to the 0.1 table spacing), moves Ω by ≥ 1% and Newton leaves the quadratic regime.
+  - Either the old orbit's Ω depended on sub-element lift structure that gal cannot represent (then Ω = 0.38313 was not converged with respect to the lift, and the 2.5e-5 "refinement stability" was stability with a fixed lift), or the polynomial lift is wrong somewhere in a way the channel checks did not catch.
+  - Discriminating test: a third lift representation (e.g. septic-at-rq, LIFT_SEPTIC=1, same knots) and see whether Ω follows.
