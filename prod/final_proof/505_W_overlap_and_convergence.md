@@ -75,3 +75,17 @@ Max difference between paired runs, mean field only.
 - **Most likely source:** gal's own error at r≈50. Its angular tail grows like r beyond r≈30 (doc 503), and the higher harmonics are hit hardest.
 - **Fix:** move the overlap to where gal is accurate (x∈[25,40], i.e. X0=25, XN=40), not more W resolution. Check first by evaluating gal's residual estimator at r=25–40 vs 50.
 - **Engineering (all in w_s3/couple):** cross-grid warm start (also used by RESID); malloc_trim after each factorization; nudge sampling chunked; XK=1454 to keep KW=6 under 7 GB.
+
+## Resolution: W was coupled to the OLD gal orbit
+- **The input:** every W run until now took its inflow, lateral and nudge data from /tmp/Kg0/orbit.npz (SIZE 6,10,128,10,G12:7,Z~40:48; 277k unknowns, untruncated lift), not the refined Lz12m/ck3 (G8:2:24:3:48:4, Z~8:96, lift |m| ≤ 128, 725k).
+- **Old vs new gal in the blend zone:** they differ by
+  - 1.3% in the mean vorticity at x=40, falling to 0.25% at x=55;
+  - 2–7e-4 in the om_k.
+  - This is not a time-phase shift: no single complex factor removes it.
+  - Kg0's zone interface sat at r≈40–48, exactly where W took its data.
+- **Wk24, W re-solved against Lz12m/ck3** (same split grid, warm start from Wk23, XK=1454): |dSrc| 9.9e-8 after 6 passes.
+- **Off-node residual, ND30/NE60:**
+  - Blend zone [40,60]: every street equation ≤ 6e-6 (a4 1.5e-4 → 2.4e-6), mean ≤ 1e-6.
+  - At the former worst point (x=48, k=4) the nudge term is 4.4e-6, i.e. W and the refined gal agree to about 4e-7 in a4.
+  - x ≥ 60 unchanged: street ≤ 3e-5 (ps1), mean vorticity ≤ 9e-6, R1 ≤ 1.3e-4.
+- **Meaning:** W independently confirms the refined gal at r≈40–60 to ~1e-6. The overlap does not need to move. W's remaining contributions to Y are R1 (mean ψ equation, ≤ 1.3e-4, which needs converting to Y's norm) and the far lateral corner.
