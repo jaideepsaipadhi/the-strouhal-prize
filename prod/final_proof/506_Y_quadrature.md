@@ -45,3 +45,20 @@ Elements r ∈ [10, 16] on Lz12m/ck3 (NTH 768, NTT 44):
 - **Reading:** a lift change of ~5e-6 in ψ_L, but 1e-3 in ∂r³ψ_L at sub-element scale (~0.17, comparable to the 0.1 table spacing), moves Ω by ≥ 1% and Newton leaves the quadratic regime.
   - Either the old orbit's Ω depended on sub-element lift structure that gal cannot represent (then Ω = 0.38313 was not converged with respect to the lift, and the 2.5e-5 "refinement stability" was stability with a fixed lift), or the polynomial lift is wrong somewhere in a way the channel checks did not catch.
   - Discriminating test: a third lift representation (e.g. septic-at-rq, LIFT_SEPTIC=1, same knots) and see whether Ω follows.
+
+## Correction: the Ω drift was a setup mismatch, not the lift
+- **Septic is the bad representation:** a global C³ piecewise-degree-10 fit to ψ_L values only (no table derivative data; liftlib LIFT_POLY now does this) agrees with the OLD TABLE to 1e-6 in ∂r³ψ_L for r ≥ 48. The septic interpolant is the one that is off there (1e-3). The "C³ pinned to septic" lift therefore imported septic errors. The real table inconsistency is local: near r≈8–14, up to 5e-6 in ∂r² and 1e-4 in ∂r³. New table /tmp/lift12p_z9_m128_poly.npz differs from the old by 2.5e-8 / 2.5e-7 / 5.3e-6 / 1.3e-4 (channels 0–3), PT by 5.4e-6.
+- **The decisive control:** the unmodified old table with the same Newton setup, seeded from Lz12m/ck3, gives |R| = 0.52 at it 0, not the 1.1e-6 that run reported.
+
+| lift | \|R\| at it 0 from Lz12m/ck3 |
+|---|---|
+| none | 4.2 |
+| lift12p_z9 (untruncated) | 0.55 |
+| lift12p_z9_m128 (the documented one) | 0.52 |
+| m128 with poly P or poly PT | 0.52 |
+
+- **Consequences:**
+  - The 1% Ω drift in the poly-lift re-solve is an artifact of whatever differs between this setup and the one that produced Lz12m.
+  - The gal code is unchanged since then (git: only an env-gated gal_pc edit). The DtN/ssrc caches predate Lz12m.
+  - So the difference is in the environment of the original run, which is not recorded (orbit meta has size, zone, bc_m0, dtn modes, R, but not GAL_WAKELIFT or other env).
+- **Next:** recover that environment (or rebuild the orbit from Lz11 with the documented env and check |R| → 1e-6). Make gal_newton store the full GAL_* environment and the lift file hash in the orbit meta.

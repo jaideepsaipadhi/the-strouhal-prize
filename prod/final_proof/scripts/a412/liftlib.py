@@ -60,23 +60,29 @@ class Lift:
         import os
         from numpy.polynomial import chebyshev as C
         if not hasattr(self, '_poly'):
-            ed = np.array([float(v) for v in os.environ['LIFT_POLY'].split(',')]); pd = int(os.environ.get('LIFT_PDEG', 10)); self._poly = []
+            # 506c: ONE global piecewise-polynomial (degree pd per gal element), C^3 at interior edges, least squares to
+            # psi_L values only (all representations agree on psi_L to ~1e-8; the table's derivative channels are not trusted)
+            ed = np.array([float(v) for v in os.environ['LIFT_POLY'].split(',')]); pd = int(os.environ.get('LIFT_PDEG', 10)); ne_ = len(ed) - 1; nc = pd + 1
+            ns_ = 4 * pd + 1; t = np.cos(np.pi * (np.arange(ns_) + .5) / ns_); Vt = C.chebvander(t, pd)
+            data = []
             for a, b in zip(ed[:-1], ed[1:]):
-                t = np.cos(np.pi * (np.arange(4 * pd + 1) + .5) / (4 * pd + 1)); rr = a + (b - a) * (t + 1) / 2
-                p0 = self.fields7(rr)[0]; sh = p0.shape[:-1]
-                # 506b: C^3 across elements: value and d1..d3 at both ends pinned to the septic (C^3) interpolant,
-                # remaining dofs by least squares (KKT system); derivatives taken w.r.t. t, d/dt = (b-a)/2 d/dr
-                E = self.fields7(np.array([a, b]))                     # (4, k, m, 2)
-                Vt = C.chebvander(t, pd); rows, rhs = [], []
-                for end, te in ((0, -1.0), (1, 1.0)):
-                    for d in range(4):
-                        e = np.zeros(pd + 1); e_ = C.chebder(np.eye(pd + 1), d) if d else np.eye(pd + 1)
-                        rows.append(np.array([C.chebval(te, e_[:, j]) if d else C.chebval(te, np.eye(pd + 1)[j]) for j in range(pd + 1)]))
-                        rhs.append(E[d][..., end].reshape(-1) * ((b - a) / 2) ** d)
-                Cc = np.array(rows); Rc = np.array(rhs)                 # (8, pd+1), (8, modes)
-                Kk = np.block([[2 * Vt.T @ Vt, Cc.T], [Cc, np.zeros((8, 8))]])
-                rhsK = np.vstack([2 * Vt.T @ p0.reshape(-1, len(rr)).T, Rc])
-                c = np.linalg.solve(Kk, rhsK)[:pd + 1]
+                rr = a + (b - a) * (t + 1) / 2; p0 = self.fields7(rr)[0]; sh = p0.shape[:-1]; data.append(p0.reshape(-1, ns_).T)
+            N = ne_ * nc; A = np.zeros((ne_ * ns_, N)); Y = np.zeros((ne_ * ns_, data[0].shape[1]), complex)
+            for e in range(ne_):
+                A[e * ns_:(e + 1) * ns_, e * nc:(e + 1) * nc] = Vt; Y[e * ns_:(e + 1) * ns_] = data[e]
+            def drow(d, te, h):
+                return np.array([C.chebval(te, C.chebder(np.eye(nc)[j], d)) if d else C.chebval(te, np.eye(nc)[j]) for j in range(nc)]) * (2 / h) ** d
+            Ceq = []
+            for e in range(ne_ - 1):
+                hl, hr = ed[e + 1] - ed[e], ed[e + 2] - ed[e + 1]
+                for d in range(4):
+                    row = np.zeros(N); row[e * nc:(e + 1) * nc] = drow(d, 1.0, hl); row[(e + 1) * nc:(e + 2) * nc] = -drow(d, -1.0, hr); Ceq.append(row)
+            Ceq = np.array(Ceq); nq = len(Ceq)
+            Kk = np.block([[2 * A.T @ A, Ceq.T], [Ceq, np.zeros((nq, nq))]])
+            sol = np.linalg.solve(Kk, np.vstack([2 * A.T @ Y, np.zeros((nq, Y.shape[1]))]))[:N]
+            self._poly = []
+            for e, (a, b) in enumerate(zip(ed[:-1], ed[1:])):
+                c = sol[e * nc:(e + 1) * nc]
                 cs = [c] + [C.chebder(c, d) * (2 / (b - a)) ** d for d in (1, 2, 3)]
                 self._poly.append((a, b, cs, sh))
             self._ed = ed
