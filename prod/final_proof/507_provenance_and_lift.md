@@ -56,3 +56,19 @@ Stopped there (step-3 GMRES slow). Iterate in /tmp/Lp1/orbit.npz.
 | Lc2 (Wk25 g) | 0.3829440 | 0.121895 | 1.405165 |
 
 - **ΔΩ:** −3.8e-5 in pass 1, −1.5e-4 in pass 2. **Not contracting.** Either pass 2 carried a one-off W change (its lateral BS data now includes the street's harmonic part H, which Wk24's did not), or the gal↔W loop has a gain ≳ 1 in the mid-m (4–48) part of the k=1 row-A correction. Pass 3 distinguishes the two: no input changes except the loop itself.
+
+## Iteration 3 and the loop's instability
+- **Pass 3 (Lc2 → Wk26 → g₃):** with no other input changes, the k=1 gA increment grew 3× in every |m| band (m<4: 3.6e-3 → 1.1e-2; 4–16: 1.9e-3 → 6.3e-3; 16–48: 1.2e-3 → 3.9e-3). Successive increments (g₃−g₂ vs g₂−g₁) are parallel (cos 0.999) with ratio 3.26. **The plain gal↔W alternation has a dominant real eigenvalue μ ≈ +3.26 and diverges.** Pass 2's apparent ratio (0.55, cos 0.53) was polluted by its one-off lateral-data change. Damping cannot fix μ > 1.
+- **Secant step:** g* = g₂ − (g₃ − g₂)/(μ − 1), /tmp/gstar1.npz.
+  - Ls1 = gal with g*: /tmp/Ls1/orbit.npz, |R| 8.9e-6, Ω = 0.3831664, St = 0.121966, Cd = 1.405229.
+  - Ws1 = W against Ls1 (|dSrc| 1.0e-8), giving g(W(Ls1)).
+- **Fixed-point mismatch |g(W) − g|:** 5.41e-2 at g₂, 1.28e-2 at g* (4.2× smaller). The remaining mismatch is nearly orthogonal to the first one (cos 0.27). An Anderson(1) combination predicts only 1.13e-2, so the rest lies in directions not yet sampled.
+
+| orbit | g | Ω | Cd |
+|---|---|---|---|
+| Lz12m | Lg6 | 0.3831331 | 1.405195 |
+| Lc1 | g₁ (Wk24) | 0.3830947 | 1.405200 |
+| Lc2 | g₂ (Wk25) | 0.3829440 | 1.405165 |
+| Ls1 | g* (secant) | 0.3831664 | 1.405229 |
+
+- **Status:** the coupled Ω is not yet pinned below ~1e-4 relative. Each further fixed-point evaluation (gal + W + g) costs ~3 h on this machine, so closing the loop by Anderson/Broyden on g needs several more. The positive eigenvalue says the partition itself is ill-posed in one mode: the r=R correction g and gal's response reinforce each other. The better fix is structural: identify that mode (low-m, k=1 row A, i.e. the far-field ψ trace that both sides claim) and either let gal own it, by matching g only on the complement, or solve for it jointly.
