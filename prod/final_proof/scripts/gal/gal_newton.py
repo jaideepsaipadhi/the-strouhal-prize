@@ -967,6 +967,10 @@ def main(argv=None):
         meta0["gal_enrich"] = gal_core._env_enrich()                                       # v89
     import gal_bc as _gb                                    # v67b (313 / 309 sec.1.4): record the BC convention
     meta0.update(bc_m0=_gb.m0_edge(), dtn_k0=_gb.k0_dtn_mode(), dtn_knz=_gb.knz_dtn_mode())
+    meta0['env'] = {k: v for k, v in sorted(os.environ.items()) if k.startswith(('GAL_', 'LIFT_'))}   # 507: full provenance
+    if os.environ.get('GAL_WAKELIFT'):
+        import hashlib as _hl
+        with open(os.environ['GAL_WAKELIFT'], 'rb') as _f: meta0['wakelift_sha256'] = _hl.sha256(_f.read()).hexdigest()
     if meta0['dtn_knz'] == 'arb': meta0.update(dtn_knz_omega=_gb.knz_omega(), dtn_knz_omega_hex=float(_gb.knz_omega()).hex())   # v69 (326)
     status_file = a.out + ".status"
     stem = a.out[:-4] if a.out.endswith(".npz") else a.out
