@@ -218,7 +218,24 @@ def w_psi(k, x, y, which='psi'):
         out_[i] = np.sum(w2 * col / d2) / np.sum(w2 / d2)
     if which == 'om' and k == 0: return out_ / x
     if k == 0: return out_ + y
-    return out_ * np.exp(1j * k * np.array([np.interp(xx, Wd2['xf'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1], Wd2['Phi1'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1]) for xx in x]))
+    ph_ = np.exp(1j * k * np.array([np.interp(xx, Wd2['xf'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1], Wd2['Phi1'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1]) for xx in x]))
+    if which == 'psi' and ('H%d' % k) in Wd2.files:          # 508: HSPLIT -- psi_k = e^{-ik Phi} H_k + psi^loc; H stored raw
+        return out_ * ph_ + w_psi_raw(Wd2['H%d' % k], x, y)
+    return out_ * ph_
+def w_psi_raw(F, x, y):
+    s1, first, last, XE, NEw = Wd2['s1'], Wd2['first'], Wd2['last'], Wd2['XE'], int(Wd2['NE']); ns, ne = len(s1), NEw + 1; eta = Wd2['eta']
+    out_ = np.zeros(len(x), complex)
+    for i, (xx, yy) in enumerate(zip(x, y)):
+        st = np.log(xx / X0W); d = min(max(np.searchsorted(XE, xx) - 1, 0), len(XE) - 1)
+        idx = np.arange(first[d], last[d] + 1); sd = s1[idx]; Nn = len(idx) - 1
+        tt = 2 * (st - sd[0]) / (sd[-1] - sd[0]) - 1; tn = -np.cos(np.pi * np.arange(Nn + 1) / Nn)
+        w = np.r_[0.5, np.ones(Nn - 1), 0.5] * (-1) ** np.arange(Nn + 1); dd = tt - tn; dd[abs(dd) < 1e-13] = 1e-13
+        col = (w / dd) @ F.reshape(ns, ne)[idx] / np.sum(w / dd)
+        et = yy / np.sqrt(nu * xx); w2 = np.r_[0.5, np.ones(NEw - 1), 0.5] * (-1) ** np.arange(NEw + 1); BMw = float(Wd2['EMAP']) if 'EMAP' in Wd2.files else 0.0; EMw = float(Wd2['EM']) if 'EM' in Wd2.files else eta[-1]
+        tq = (np.arcsinh(et * np.sinh(BMw) / EMw) / BMw) if BMw > 0 else et / EMw; tnode = (Wd2['te'] if 'te' in Wd2.files else eta / EMw)
+        d2 = tq - tnode; d2[abs(d2) < 1e-13] = 1e-13
+        out_[i] = np.sum(w2 * col / d2) / np.sum(w2 / d2)
+    return out_
 cl = gb.closure_for(M, RP, 50.0)
 D = float(np.real(gb.drag_functional(core.basis, c, 0.04)[0][K]))
 gA = np.zeros((2 * K + 1, 2 * M + 1), complex); gB = np.zeros_like(gA)
