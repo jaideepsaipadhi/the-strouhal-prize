@@ -6,6 +6,7 @@ class Lift:
         z = np.load(fine); self.F = z['F'].astype(complex); self.rf = z['rf']; self.ML = int(z['ML']); self.KW = int(z['KW'])
     def fields(self, r):
         import os
+        if os.environ.get('LIFT_POLY'): return self.fields_poly(r)          # 506: one polynomial per gal element, exact derivatives
         if os.environ.get('LIFT_SEPTIC', '0') == '1': return self.fields7(r)   # 492 (corrected): septic is NOT closer to gal's lift; old default restored
         return self.fields_old(r)
     def fields7(self, r):
@@ -51,4 +52,27 @@ class Lift:
         out[1][..., ok] = herm5(A[1], B[1], A[2], B[2], A[3], B[3]) if False else herm3(A[1], B[1], A[2], B[2])
         out[2][..., ok] = herm3(A[2], B[2], A[3], B[3])
         out[3][..., ok] = (1 - t) * A[3] + t * B[3]
+        return out
+
+    def fields_poly(self, r):
+        """506: psi_L projected (Chebyshev LSQ, degree LIFT_PDEG, default 10) onto each gal element [e_i, e_{i+1}] listed in LIFT_POLY
+        (comma-separated radii); channels 1..3 are exact derivatives of that one polynomial, so u_L, omega_L, grad omega_L are consistent."""
+        import os
+        from numpy.polynomial import chebyshev as C
+        if not hasattr(self, '_poly'):
+            ed = np.array([float(v) for v in os.environ['LIFT_POLY'].split(',')]); pd = int(os.environ.get('LIFT_PDEG', 10)); self._poly = []
+            for a, b in zip(ed[:-1], ed[1:]):
+                t = np.cos(np.pi * (np.arange(4 * pd + 1) + .5) / (4 * pd + 1)); rr = a + (b - a) * (t + 1) / 2
+                p0 = self.fields_old(rr)[0]; sh = p0.shape[:-1]
+                c = np.linalg.lstsq(C.chebvander(t, pd), p0.reshape(-1, len(rr)).T, rcond=None)[0]
+                cs = [c] + [C.chebder(c, d) * (2 / (b - a)) ** d for d in (1, 2, 3)]
+                self._poly.append((a, b, cs, sh))
+            self._ed = ed
+        r = np.atleast_1d(np.asarray(r, float)); F = self.F
+        out = np.zeros((4, F.shape[2], F.shape[3], len(r)), complex)
+        idx = np.clip(np.searchsorted(self._ed, r, side='right') - 1, 0, len(self._poly) - 1)
+        inside = (r >= self._ed[0]) & (r <= self._ed[-1])
+        for i in np.unique(idx[inside]):
+            a, b, cs, sh = self._poly[i]; sel = inside & (idx == i); t = 2 * (r[sel] - a) / (b - a) - 1
+            for d in range(4): out[d][..., sel] = (C.chebvander(t, cs[d].shape[0] - 1) @ cs[d]).T.reshape(sh + (sel.sum(),))
         return out

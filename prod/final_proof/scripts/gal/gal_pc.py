@@ -1038,7 +1038,7 @@ def make_pc(x, size, memcap_gb=None, memcap=None, bm=None, trace=None, dtype=Non
         bm = OSEEN_DEFAULT_BM
     bmr = _resolve_bm(bm, M, allow0=(mode == "oseen"))
     need = pc_memory_gb(size, bmr, trace, dtype, mode)
-    if need > memcap_gb:
+    if need > memcap_gb and not (os.environ.get("GAL_PC_MMAP") and os.environ.get("GAL_PC_TRUST_MMAP") == "1"):   # 506: factors file-backed
         tab = ", ".join(f"bm={b}: {g:.3g}" for b, g in memory_table(size, trace=trace, dtype=dtype, mode=mode))
         raise GalPCMemoryError(
             f"gal_pc: preconditioner '{mode}' at size {size} (bm={bmr}, trace={trace or DEFAULT_TRACE}, "
