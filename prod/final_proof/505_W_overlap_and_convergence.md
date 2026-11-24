@@ -63,3 +63,15 @@ Max difference between paired runs, mean field only.
   - **Blend zone [40, 60], weighted by (1−χ):** ≤ 3e-5 for k ≤ 3, but a4/a5 reach 1e-4 around x≈45–55. The nudge forces gal's higher-harmonic content, which W's ND20/NE40 space cannot represent there. Fix: project the nudge data onto W's polynomial space before nudging, or lower σ for k ≥ 4.
   - **Corners:** raw maxima (≈1e-3) sit at the inflow-lateral corners (x=40, η=±8), and for R1 at the far lateral corner near x≈2000, η≈8. These are corner-compatibility effects of the boundary data. At x=40 the (1−χ) weight kills them; the far corner needs compatible lateral/outflow data.
 - **Verdict:** W's interior residual is at or below gal's Y≈3e-5 except a4/a5 in the blend zone (≈1e-4) and the far corner of R1.
+
+## Blend-zone residual: diagnosis (Wk23: [40,60] split into [40,50] + [50,60], XK=1454)
+- **Splitting [40,60] changed nothing:** a4/a5 off-node residual stays about 1.5e-4 at x≈50–55, so W's resolution is not the cause. In [40,50], gal's nudge data and W's a_k both have spectral tails ≤ 2e-6.
+- **Term breakdown** at the weighted maximum (x=52.8, k=4): |res| 2.1e-4 ≈ the nudge term σ(a − a_g) at 2.0e-4. Advection and iωk cancel to 1e-3 precision; the triads contribute 9e-5. Same picture for k=5. For k=1 the nudge term is only 4e-5.
+- **Meaning:** in the overlap, W (exact NS in wake coordinates) and gal disagree by |a_k − a_g| ≈ 2e-5 for k=4 (≈1% of the harmonic), and the nudge carries that disagreement as a forcing. In the composite field χ·gal + (1−χ)·W, the NS residual in the overlap is
+  - χ R_gal
+  - + (1−χ)·(W's PDE residual, which equals the nudge term)
+  - + commutator terms ∝ ∇χ·(W − gal).
+  So the W − gal mismatch itself is what Y sees. It is too large for k ≥ 4 at r≈50.
+- **Most likely source:** gal's own error at r≈50. Its angular tail grows like r beyond r≈30 (doc 503), and the higher harmonics are hit hardest.
+- **Fix:** move the overlap to where gal is accurate (x∈[25,40], i.e. X0=25, XN=40), not more W resolution. Check first by evaluating gal's residual estimator at r=25–40 vs 50.
+- **Engineering (all in w_s3/couple):** cross-grid warm start (also used by RESID); malloc_trim after each factorization; nudge sampling chunked; XK=1454 to keep KW=6 under 7 GB.

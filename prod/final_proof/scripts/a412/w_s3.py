@@ -262,10 +262,30 @@ def reynolds(f):
 phi = np.zeros(n); Wv = np.zeros(n)
 for i in range(ns): phi[i * ne:(i + 1) * ne] = phi_in; Wv[i * ne:(i + 1) * ne] = W_in
 Src = np.zeros(n); a = {k: np.zeros(n, complex) for k in range(1, KW + 1)}; ps = {k: np.zeros(n, complex) for k in a}
-if os.environ.get('WARM'):                              # 505: warm start (same grid) from a previous dump: phi, Wv, a_k, ps_k and the Reynolds source
-    _Wm = np.load(os.environ['WARM']); phi, Wv = _Wm['phi'].copy(), _Wm['Wv'].copy()
+def _bary(xn, xe):
+    m_ = len(xn) - 1; w = (-1.0) ** np.arange(m_ + 1); w[0] *= .5; w[-1] *= .5
+    D_ = xe[:, None] - xn[None, :]; hit = np.isclose(D_, 0, atol=1e-13); M_ = w / np.where(hit, 1, D_); M_ = M_ / M_.sum(1, keepdims=True)
+    for i_, j_ in zip(*np.nonzero(hit)): M_[i_] = 0; M_[i_, j_] = 1
+    return M_
+def _interp_from(R, key):
+    # spectral interpolation of a dump field onto this grid; old domains may be split (each new domain lies inside one old domain)
+    neO = len(R['eta']); Me_ = _bary(R['te'], te); A_ = R[key].reshape(-1, neO); out_ = np.zeros((ns, ne), dtype=R[key].dtype)
+    XEo = [float(v) for v in R['XE']]
+    for d_ in range(len(first)):
+        lo_, hi_ = (XE[d_], XE[d_ + 1]) if d_ < len(XE) - 1 else (XE[-1], np.inf)
+        do = (len(XEo) - 1) if not np.isfinite(hi_) else max(i for i in range(len(XEo) - 1) if XEo[i] <= lo_ + 1e-9)
+        fo, lo = int(R['first'][do]), int(R['last'][do])
+        sn = s1[first[d_]:last[d_] + 1]; so = R['s1'][fo:lo + 1]
+        Ms_ = np.eye(len(sn)) if (len(sn) == len(so) and np.allclose(sn, so, equal_nan=True)) else _bary(so, sn)
+        out_[first[d_]:last[d_] + 1] = Ms_ @ A_[fo:lo + 1] @ Me_.T
+    return out_.ravel()
+if os.environ.get('WARM'):                              # 505: warm start from a previous dump (same grid, or interpolated if the grid differs)
+    _Wm = np.load(os.environ['WARM'], allow_pickle=True)
+    _same = _Wm['phi'].shape == (n,) and list(map(float, _Wm['XE'])) == list(map(float, XE))
+    _g = (lambda kk: _Wm[kk].copy()) if _same else (lambda kk: _interp_from(_Wm, kk))
+    phi, Wv = _g('phi'), _g('Wv')
     for k in range(1, KW + 1):
-        if 'a%d' % k in _Wm.files: a[k] = _Wm['a%d' % k].astype(complex); ps[k] = _Wm['ps%d' % k].astype(complex)
+        if 'a%d' % k in _Wm.files: a[k] = np.where(street, _g('a%d' % k), 0).astype(complex); ps[k] = np.where(street, _g('ps%d' % k), 0).astype(complex)
         if HSPLIT and 'H%d' % k not in _Wm.files: ps[k] = np.where(street, ps[k] - np.exp(-1j * Phi[k]) * Hk[k], 0.0)   # old full psi -> psi^loc
     _Dk = {k: (Dx + 1j * dg(np.where(street, kap[k], 0.0))).tocsr() for k in range(1, KW + 1)}
     Src = np.where(street, reynolds(street_fields(a, ps, _Dk)), 0.0); del _Dk
@@ -278,12 +298,7 @@ if os.environ.get('RESID'):                             # 505: off-node strong r
         for i_, j_ in zip(*np.nonzero(hit)): M_[i_] = 0; M_[i_, j_] = 1
         return M_
     neO = len(_R['eta']); Me_ = _bary(_R['te'], te)
-    def _interp(key):
-        out_ = np.zeros((ns, ne), dtype=_R[key].dtype); A_ = _R[key].reshape(-1, neO)
-        for d_ in range(len(first)):
-            fo, lo = int(_R['first'][d_]), int(_R['last'][d_])
-            out_[first[d_]:last[d_] + 1] = _bary(_R['s1'][fo:lo + 1], s1[first[d_]:last[d_] + 1]) @ A_[fo:lo + 1] @ Me_.T
-        return out_.ravel()
+    _interp = lambda key: _interp_from(_R, key)
     phi, Wv = _interp('phi'), _interp('Wv')
     for k in range(1, KW + 1):
         a[k] = np.where(street, _interp('a%d' % k), 0); ps[k] = np.where(street, _interp('ps%d' % k), 0)
@@ -307,6 +322,12 @@ if os.environ.get('RESID'):                             # 505: off-node strong r
         if HSPLIT and Hk: ra_ = ra_ + w0x * Hyd[k] - w0y * Hxd[k]
         if NUD is not None: ra_ = ra_ - sig * NUD['om%d' % k] * np.exp(-1j * Phi[k])
         res['a%d' % k] = np.where(intS, ra_, 0); res['ps%d' % k] = np.where(intS, Lk_ @ ps[k] + a[k], 0)
+        if os.environ.get('RESTERMS') and k == int(os.environ['RESTERMS']):
+            _tt = np.clip((np.where(fin, xf, XNz) - X0) / (XNz - X0), 0, 1); _w = 1 - (1 - _tt) ** 3 * (1 + 3 * _tt + 6 * _tt ** 2)
+            _m = np.where(intS & (np.where(fin, xf, 0) < XNz), abs(ra_) * _w, 0); i0 = int(np.argmax(_m))
+            terms = dict(iwk=1j * k * Om * a[k], adv=u0 * (Dk_[k] @ a[k]) + v0 * (Dy @ a[k]), visc=-nu * (Lk_ @ a[k]), nud=sig * a[k] - (sig * NUD['om%d' % k] * np.exp(-1j * Phi[k]) if NUD is not None else 0),
+                         psi=w0x * (Dy @ ps[k]) - w0y * (Dk_[k] @ ps[k]), H=(w0x * Hyd[k] - w0y * Hxd[k]) if HSPLIT else 0 * a[k], tri=T_[k])
+            print('RESTERMS k=%d at x=%.2f eta=%.2f |res| %.2e: ' % (k, xf[i0], ef[i0], abs(ra_[i0])) + ' '.join('%s %.2e' % (kk, abs(v[i0])) for kk, v in terms.items()), flush=True)
     _t = np.clip((np.where(fin, xf, XNz) - X0) / max(XNz - X0, 1e-9), 0, 1); wgt = 1 - (1 - _t) ** 3 * (1 + 3 * _t + 6 * _t ** 2)   # (1 - chi)
     for kk in list(res): xm_ = xf[np.argmax(abs(res[kk]) * fin)]; print('RESMAX %s at x=%.1f eta=%.2f' % (kk, xm_, ef[np.argmax(abs(res[kk]) * fin)]))
     for kk in list(res): res[kk] = res[kk] * wgt
@@ -322,7 +343,10 @@ for outer in range(OUTER):
     phi, Wv, itm = solve_mean(Src, phi, Wv)
     om0 = ix * Wv; u0 = 1 + eps * (B @ phi); v0 = -(Dx @ phi); w0x, w0y = Dx @ om0, Dy @ om0
     sysk = {}
-    for k in range(1, KW + 1): sysk[k] = street_system(k, u0, v0, w0x, w0y); _gc.collect()
+    import ctypes as _ct
+    try: _trim = _ct.CDLL('libc.so.6').malloc_trim
+    except Exception: _trim = lambda *a_: None
+    for k in range(1, KW + 1): sysk[k] = street_system(k, u0, v0, w0x, w0y); _gc.collect(); _trim(0)   # 505: give freed factorization workspace back
     Dxk = {k: sysk[k][2] for k in sysk}
     for pic in range(int(os.environ.get('NPIC', 80))):
         f = street_fields(a, ps, Dxk); T = triads(f); dmax = 0

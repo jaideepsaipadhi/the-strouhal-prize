@@ -32,7 +32,8 @@ np.savez(os.path.join(out, 'inflow.npz'), **inf)
 XN = float(os.environ.get('XN', 0))
 if XN > 0:
     mN = fin & (np.where(fin, xf, 0) < XN)
-    oN = sample(xf[mN], yv[mN]); nn_ = len(xf)
+    _ix = np.where(mN)[0]; nn_ = len(xf); _parts = [sample(xf[_ix[i:i + 400]], yv[_ix[i:i + 400]]) for i in range(0, len(_ix), 400)]   # 505: chunked (memory)
+    oN = {k: tuple(np.concatenate([p[k][c] for p in _parts]) for c in range(len(_parts[0][k]))) for k in _parts[0]}
     nud = dict(mask=mN, W_g=np.zeros(nn_), phi_g=np.zeros(nn_))
     nud['W_g'][mN] = xf[mN] * np.real(oN[0][1]); nud['phi_g'][mN] = np.real(oN[0][0]) - yv[mN]
     for k in range(1, KW + 1):
