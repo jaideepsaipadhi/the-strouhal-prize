@@ -78,3 +78,25 @@ wake sector.
    matching to θ outside ±15°) and require gal to match only the smooth part.
 3. Working value until then: Ω = 0.383161 ± ~2e-6, St = 0.121964,
    Cd = 1.40522 ± 1e-5.
+
+## Test result: gal's own residual confirms it (yest.py on Ls4, NTH 768, NTT 44, NG 2)
+
+| r range | m-tail (\|m\| > 128) | k-tail | in-band radial Y |
+|---|---|---|---|
+| 16–40 | 5.1e-5 | 6.1e-6 | 4.2e-6 |
+| 40–80 | 4.2e-4 | 5.0e-7 | (incl.) |
+| 80–100 | 6.3e-4 | 1.4e-9 | 1.5e-6 |
+
+In-band, the r_w on r ∈ [80, 100] is only about 1.5× larger in the wake sector than off it (1.7e-5 vs 1.2e-5).
+The out-of-band part is a different matter. The m-tail (gal's angular truncation, which is exact per 506) grows outward with the
+narrowing wake. **The dominant Y is gal's m-tail for r > 40, at about 6e-4.** The "Y ≈ 3e-5" quoted
+earlier was for r < 40 (yest default RMAX=40) and understates the full-domain Y by an order of magnitude. The interface defect at
+r = R is the same mechanism seen through the coupling.
+
+## Remedy
+
+Raising M_out to 256 does not fit in 7.4 GB (PC nnz roughly doubles). The structural fix is to **move gal's
+outer boundary in to R ≈ 40** and let W own r > 40. W resolves the wake in (s, η) and its overlap already
+starts at X0 = 40. At r < 40 gal's m-tail is 5e-5. This needs: DtN/closure tables at R=40 (dtnk0_313,
+dtnk_326 builds), couple.py traces at RP=40 (it reads RP from the env already), and W's
+lateral/inflow data from the exterior representation on r > 40.
