@@ -118,6 +118,9 @@ def BS(k, tx, ty):
     return res
 # ---- harmonic part H_k from gal on two circles (fit c_m r^-|m| + d_m r^|m|; m = 0: c0 + G log r)
 RH = (0.4 * RP, 0.75 * RP) if RP < 60 else (25.0, 45.0); NH = 256; thh = 2 * np.pi * np.arange(NH) / NH; MH = 12
+if os.environ.get('RHS'): RH = tuple(float(v) for v in os.environ['RHS'].split(','))
+HMODE = os.environ.get('HMODE', 'cd')   # 'cd': c_m r^-|m| + d_m r^|m| on two circles (legacy); 'c': exterior-only LSQ over all circles
+MH = int(os.environ.get('MH', MH))
 Hc = {}
 for k in range(0, K + 1):
     hm = []
@@ -127,6 +130,16 @@ for k in range(0, K + 1):
         h = oo[k][0] - (ty if k == 0 else 0) - BS(k, tx, ty)
         hm.append(np.fft.fft(h) / NH)
     co = {}
+    if HMODE == 'c':
+        for m in range(-MH, MH + 1):
+            av = np.array([h_[m % NH] for h_ in hm])
+            if m == 0:
+                A_ = np.c_[np.ones(len(RH)), np.log(RH)]; s_ = np.linalg.lstsq(A_, av, rcond=None)[0]; co[0] = (s_[0], s_[1])
+            elif abs(m) <= int(os.environ.get('HD', 0)):     # low |m|: keep the r^|m| (uniform-stream / far-field) term
+                A_ = np.c_[np.array(RH) ** -abs(m), np.array(RH) ** abs(m)]; s_ = np.linalg.lstsq(A_, av, rcond=None)[0]; co[m] = (s_[0], s_[1])
+            else:
+                A_ = np.array(RH) ** -abs(m); co[m] = (np.dot(A_, av) / np.dot(A_, A_), 0.0)
+        Hc[k] = co; continue
     for m in range(-MH, MH + 1):
         a1, a2 = hm[0][m % NH], hm[1][m % NH]
         if m == 0:
@@ -279,6 +292,11 @@ for k in range(0, K + 1):
         if k == min(K, 2): np.savez(os.environ['TRDUMP'], **_TRD)
     if k > 0: gA[K - k] = np.conj(A_[::-1]); gB[K - k] = np.conj(B_[::-1])
 np.savez(os.path.join(out, 'g.npz'), gA=gA, gB=gB, K=K, M=M, Om=Om, D=D)
+if os.environ.get('GOWN'):
+    _Tg = gb.trace_coeffs(core.basis, c, RP); _T0 = gb._base_trace(RP, M); _gA = np.zeros_like(gA); _gB = np.zeros_like(gB)
+    for k in range(-K, K + 1):
+        _Tk = _Tg[K + k].T.copy() + (_T0 if k == 0 else 0); _gA[K + k], _gB[K + k] = cl.rows(k, Om, _Tk, D)
+    np.savez(os.environ['GOWN'], gA=_gA, gB=_gB, K=K, M=M, Om=Om, D=D)
 for k in range(3):
     sp_ = abs(gA[K + k]); print('k %d |gA| by |m| bands 0-8,9-16,17-32,33-48: %.2e %.2e %.2e %.2e' % (k, sp_[M:M + 9].max(), sp_[M + 9:M + 17].max(), sp_[M + 17:M + 33].max(), sp_[M + 33:].max()))
 # consistency: g on gal's own traces (what gal currently satisfies) vs g_ext
@@ -286,4 +304,5 @@ Tg = gb.trace_coeffs(core.basis, c, RP); T0 = gb._base_trace(RP, M); cur = np.lo
 for k in range(0, 4):
     Tk = Tg[K + k].T.copy() + (T0 if k == 0 else 0)
     print('k %d: max|g_A ext| %.4e  max|g_B ext| %.4e ; max|psi trace gal - ext| %.3e' % (k, abs(gA[K + k]).max(), abs(gB[K + k]).max(), abs(Tk[0] - Tsave[k][0]).max()))
+    _dd = abs(Tk - Tsave[k]); _dd[:, M] = 0; print('   excl m=0: max diff d=0..3 %s at m %s' % (np.round(_dd.max(1), 5), _dd.argmax(1) - M)); print('   T diff by derivative d=0..3 (max over m): ' + ' '.join('%.2e' % abs(Tk[d] - Tsave[k][d]).max() for d in range(4)) + '  |Tg| ' + ' '.join('%.1e' % abs(Tk[d]).max() for d in range(4)))
 print('Omega %.8f  D %.6f' % (Om, D))

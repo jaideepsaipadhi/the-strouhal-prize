@@ -182,3 +182,33 @@ RP = 40: off-strip ψ_ext = BS(sources) + H, with H fitted on circles r = 16, 30
 1/θ away from θ = 0, which is a k = 0 log/flux jump at the strip edge. The BS + H representation was built and
 validated for RP = 100 with circles at 25 and 45. At RP = 40 it is not valid as written. The next step is to
 re-derive the exterior representation for a small RP before running more passes.
+
+## R = 40 coupling: bug found, the mismatch shrinks, and the loop is near-neutral (Nov 25, later)
+
+- **Bug: the lift was counted twice.** The W environment inherited GAL_WAKELIFT_FINE. sample() in w_s1 adds the fine lift
+  field, but the R = 40 orbit already contains the lift (folded in by xfer40). So every couple sample was off by the lift:
+  nudge, inflow, lateral data and the H fit. This was the k = 0, m = ±1 trace error of 0.15–0.2 and the k = 1 strip error
+  of 0.3. It is correct at R = 100, where the lift is not in the state. Fixed by dropping GAL_WAKELIFT_FINE for R = 40 runs.
+- **Exterior fit (couple.py, new options).**
+  - HMODE=c: exterior-only H, least squares over RHS circles.
+  - HD=1: keep the r^|m| term for |m| ≤ 1, the uniform stream.
+  - Best setting: RHS=30,35,40 with HD=1.
+- **Mismatch with gal's own data at r = 40**, after re-running W (X0W = 38, pure inflow):
+
+  | | ‖g(W) − g40‖ | ψ trace error, k0 | ψ trace error, k1 |
+  |---|---|---|---|
+  | before the fix | 1.9 | | |
+  | after the fix | **0.128** | 1.8e-2 strip, 6e-3 off strip | 7e-3 strip, 2e-4 off strip |
+
+- **Pass 1, gal at R = 40 with this g.** Newton converged, |R| = 2e-6. Ω = 0.3843635 and Cd = 1.407589, a shift of
+  +1.2e-3 from 0.3831619.
+- **Pass 2.** W was solved against that orbit. Next-mismatch / previous-mismatch = 0.880, at cos 0.964 to the previous
+  mismatch, so the same direction. It is 70% k = 0, spread over m = 2–32 and localised at the wake crossing.
+  Picard contracts at about 0.88. Extrapolated naively, the fixed point would move Ω by about 1e-2. That contradicts the
+  R = 100 coupled value (0.383161).
+- **Reading.** The disagreement sits in the strip at x ≈ 40, only 2 units downstream of W's inflow. W starts there from
+  gal's own profile and then evolves differently from gal over those 2 units. In the near wake (x ≈ 38–40), W's
+  thin-wake coordinates and its slaved phase model, calibrated for the far wake (UC0·√(130/x)), are not
+  trustworthy. With the interface this close to W's inflow, the coupled fixed point inherits that error. **R = 40
+  coupling is blocked on W's validity in the near wake, not on the exterior construction.** The gal-only R = 40
+  result, driven by R = 100 data, stands. So does the R = 100 coupled result, Ω = 0.383161 ± ~2e-6.
