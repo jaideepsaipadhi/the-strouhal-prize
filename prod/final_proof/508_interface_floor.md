@@ -100,3 +100,22 @@ outer boundary in to R ≈ 40** and let W own r > 40. W resolves the wake in (s,
 starts at X0 = 40. At r < 40 gal's m-tail is 5e-5. This needs: DtN/closure tables at R=40 (dtnk0_313,
 dtnk_326 builds), couple.py traces at RP=40 (it reads RP from the env already), and W's
 lateral/inflow data from the exterior representation on r > 40.
+
+## Attempt: raise M_out in place (R = 100)
+
+- **Memory fits.** M=160 with zone Z16:96 gives PC nnz 6.71e8, peak 5.85 GB. M=144 with Z8:96 gives 6.72e8.
+- **Seed residual after prolongation (gal_core.residual, unweighted).** The Ls5 baseline at M=128 is 2.0e-6. Changes from it:
+
+  | change | \|R\| |
+  |---|---|
+  | zone Z8 → Z16 at M=128 | 7.0e-2 |
+  | M=160 (Z8) | 2.1e-1 |
+  | M=144 (Z8) | 2.1e-1 |
+
+  At M=144 the old bands stay at about 1e-3 (m ≤ 64: 1.2e-3, 65–96: 7.4e-4, 97–128: 6.2e-4). The new band 129–144 carries 3.75e-1, on radial dofs 55–70 (outer zone, inner elements).
+  So the "m-tail" moves into the band, as expected, and is large in raw coefficient norm.
+- **Newton cannot absorb it.** With both a zero-padded and a consistent M=160 g, GMRES stalls: rel 0.75 after
+  150 iterations at M=160, and 0.82 after 50 at M=144. The Oseen PC does not capture the new high-m modes well enough.
+  Untried: M-continuation in small steps, or a PC refresh with the new-mode block treated exactly.
+- **Conclusion so far:** raising M in place is memory-feasible but Newton-infeasible with the current PC.
+  Moving R to 40 is still the structural option.
