@@ -139,3 +139,19 @@ lateral/inflow data from the exterior representation on r > 40.
   The stall here looks like the same failure. Correcting R_129 needs the wide-in-m couplings that bm = 1 drops.
 - **Implication:** increasing M by any amount puts a band-edge forcing into the system that the bm = 1 PC cannot invert.
   Options are a wider PC band near the edge (bm ≥ 4 on the top modes only), or R → 40.
+
+## R = 40 subdomain test (option 3, first step)
+
+- **Driving data.** g at r = 40 is built from Ls5's own trace (gal + wake lift + base) using the same closure rows (/tmp/g40.py).
+  At r = 100 the same constructor reproduces gstar5 to 9e-9.
+- **Seed.** Ls5 + lift is LSQ-transferred to the R = 40 basis '6,10,128,10,G8:2:24:3,Z8.0:96' (20 elements; /tmp/xfer40.py),
+  with relative fit residual 8e-8. Seed |R| = 4.7e-2, mostly el 0 (k = 0, low m) and el 7–11. Trace rows are at 1e-5.
+- **Cost.** No wake lift is needed (the lift starts at x = 41). PC nnz is 1.91e8, build 74 s, rss 2.4 GB. That is about a third of the
+  R = 100 problem.
+- **Newton** (|R| by iteration): 4.7e-2 → 3.2e-3 → 9.5e-5 → 2.7e-6. Final Ω = 0.3831619 and Cd = 1.405214, against Ls5's
+  0.3831607 and 1.405215. Ω agrees to 1.2e-6. The restriction is consistent.
+- **Y on the R = 40 orbit** (yest, NTH 768, NTT 44, NG 2): m-tail 4.0e-5, k-tail 6.2e-6, radial 3e-7, **Y ≈ 4.1e-5**.
+  The R = 100 domain gives about 6.4e-4, so this is 15× smaller.
+- **Consequences.** gal at R = 40 has memory to spare. M = 192–256 is within reach, if the band-edge PC stall can be avoided.
+  W must then own r > 40. Its overlap and nudging, now on x ∈ [40, 60] from the R = 100 gal, has to come from the
+  R = 40 gal (x ≤ 40) and from W's own field. That is the remaining plumbing.
