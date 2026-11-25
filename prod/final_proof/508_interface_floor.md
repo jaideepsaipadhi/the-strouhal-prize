@@ -119,3 +119,23 @@ lateral/inflow data from the exterior representation on r > 40.
   Untried: M-continuation in small steps, or a PC refresh with the new-mode block treated exactly.
 - **Conclusion so far:** raising M in place is memory-feasible but Newton-infeasible with the current PC.
   Moving R to 40 is still the structural option.
+
+## M-continuation 128 → 136: the same stall, and the residual sits at m = 129
+
+- Seed |R| is 0.205 for 8 new modes, about the same as for 16 or 32 new modes. GMRES stalls the same way (rel 0.83 after 50 iterations).
+- Residual by |m| at M = 136, with the lift:
+
+  | \|m\| | 126 | 127 | 128 | 129 | 130 | 136 |
+  |---|---|---|---|---|---|---|
+  | residual | 1.5e-4 | 1.7e-4 | 1.8e-4 | **3.6e-1** | 3.7e-2 | 2.5e-2 |
+
+  By harmonic, the new band carries k = 0: 0.18, k = 1: 0.16, k = 2: 0.13, k = 3: 0.09, decaying in k. Radially it peaks on dofs 58–70.
+- **No lift:** the residual peaks at m = 128 and m = 129 (0.22 and 0.30). The spike is not the lift's doing.
+- **Extrapolating the spectrum into the new modes**, instead of zero padding, leaves m = 129 at 0.37 and worsens m ≥ 130 (|R| 0.287).
+  So R_129 is not set by the seed's value at m = 129. It is forcing from the band edge
+  (the |m − m'| ≤ 1 base-flow coupling and the wide-in-m nonlinear couplings acting on the M = 128 solution's edge
+  coefficients).
+- The PC keeps only |m − m'| ≤ 1 (bm = 1). gal_pc's header records that bm = 0 stalls at rel 0.86 in the far field.
+  The stall here looks like the same failure. Correcting R_129 needs the wide-in-m couplings that bm = 1 drops.
+- **Implication:** increasing M by any amount puts a band-edge forcing into the system that the bm = 1 PC cannot invert.
+  Options are a wider PC band near the edge (bm ≥ 4 on the top modes only), or R → 40.
