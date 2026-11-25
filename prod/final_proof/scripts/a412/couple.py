@@ -108,9 +108,16 @@ else:
 def BS(k, tx, ty):
     """psi of omega_k (all sources) at targets: -(1/2pi) int omega log|x - x'| dA'"""
     res = np.zeros(len(tx), complex)
-    srcs = [(PX[keepP], PY[keepP], Pom[k][keepP] * PdA[keepP])]
-    if wprev is not None and k == 0: srcs.append((WX[WdA > 0], WY[WdA > 0], Wom[k][WdA > 0] * WdA[WdA > 0]))
-    if wprev is not None and k in FA: srcs.append((FX, FY, FA[k] * FW))
+    if os.environ.get('HMODE') == 'trace':      # 508: exterior = BS of vorticity OUTSIDE r = RP + harmonic exterior extension of the gal trace
+        srcs = []
+        if wprev is not None and k == 0:
+            _o = (WdA > 0) & (np.hypot(WX, WY) > RP); srcs.append((WX[_o], WY[_o], Wom[k][_o] * WdA[_o]))
+        if wprev is not None and k in FA:
+            _o = np.hypot(FX, FY) > RP; srcs.append((FX[_o], FY[_o], FA[k][_o] * FW[_o]))
+    else:
+        srcs = [(PX[keepP], PY[keepP], Pom[k][keepP] * PdA[keepP])]
+        if wprev is not None and k == 0: srcs.append((WX[WdA > 0], WY[WdA > 0], Wom[k][WdA > 0] * WdA[WdA > 0]))
+        if wprev is not None and k in FA: srcs.append((FX, FY, FA[k] * FW))
     for sx, sy, q in srcs:
         for i in range(0, len(tx), 64):
             d2 = (tx[i:i + 64, None] - sx[None, :]) ** 2 + (ty[i:i + 64, None] - sy[None, :]) ** 2
@@ -130,6 +137,21 @@ for k in range(0, K + 1):
         h = oo[k][0] - (ty if k == 0 else 0) - BS(k, tx, ty)
         hm.append(np.fft.fft(h) / NH)
     co = {}
+    if HMODE == 'trace':     # gal's trace at r = RP in the closure convention (state + tabulated lift + base), minus BS of the outside vorticity
+        _Tg = gb.trace_coeffs(core.basis, c, RP)[K + k]; _L = gb._lift_trace(K, M)
+        if not np.isscalar(_L): _Tg = _Tg + _L[K + k]
+        if k == 0: _Tg = _Tg + gb._base_trace(RP, M).T
+        _txo, _tyo = RP * np.cos(thh), RP * np.sin(thh); _e = 1e-3
+        _b0 = np.fft.fft(BS(k, _txo, _tyo)) / NH
+        _b1 = (np.fft.fft(BS(k, (RP + _e) * np.cos(thh), (RP + _e) * np.sin(thh))) / NH - _b0) / _e
+        _y0 = np.fft.fft(_tyo) / NH if k == 0 else 0 * _b0; _y1 = np.fft.fft(np.sin(thh)) / NH if k == 0 else 0 * _b0
+        for m in range(-MH, MH + 1):
+            h0 = _Tg[M + m, 0] - _b0[m % NH] - _y0[m % NH]
+            if m == 0:
+                h1 = _Tg[M, 1] - _b1[0] - _y1[0]; Gm = RP * h1; co[0] = (h0 - Gm * np.log(RP), Gm)
+            else:
+                co[m] = (h0 * RP ** abs(m), 0.0)
+        Hc[k] = co; continue
     if HMODE == 'c':
         for m in range(-MH, MH + 1):
             av = np.array([h_[m % NH] for h_ in hm])
@@ -213,6 +235,8 @@ print('W done; rerun couple with WPREV to include W vorticity in BS/H.' if wprev
 Wd2 = np.load(wout)
 TRR = float(os.environ.get('TRR', RP))   # trace radius (diagnostic: may differ from gal's R)
 NTT = 4 * M + 4; tht = 2 * np.pi * np.arange(NTT) / NTT; dr = np.cos(np.pi * np.arange(9) / 8) * 0.5; rr = TRR + dr
+_ONE = os.environ.get('HMODE') == 'trace'
+if _ONE: dr = 0.5 * (np.cos(np.pi * np.arange(9) / 8) + 1.0); rr = TRR + dr   # one-sided [R, R+1]: the exterior form is valid only for r >= R
 def w_psi(k, x, y, which='psi'):
     """psi_k from the W solution at (x, y) inside the strip (barycentric in s per domain, in eta)."""
     s1, first, last, XE, LL, NEw = Wd2['s1'], Wd2['first'], Wd2['last'], Wd2['XE'], float(Wd2['LL']), int(Wd2['NE'])
@@ -275,14 +299,14 @@ for k in range(0, K + 1):
     Pm = np.fft.fft(P, axis=1) / NTT                           # (9, NTT) Fourier in theta
     Pm = np.concatenate([Pm[:, -M:], Pm[:, :M + 1]], axis=1)   # m = -M..M
     # radial derivatives at r = 100 from the 9-point Chebyshev fit
-    V = np.polynomial.chebyshev.chebfit(dr / 0.5, Pm, 8)
+    V = np.polynomial.chebyshev.chebfit((dr - 0.5) / 0.5 if _ONE else dr / 0.5, Pm, 8)
     T = np.zeros((4, 2 * M + 1), complex)
     for dd in range(4):
-        T[dd] = np.polynomial.chebyshev.chebval(0.0, np.polynomial.chebyshev.chebder(V, dd) if dd else V) / 0.5 ** dd
+        T[dd] = np.polynomial.chebyshev.chebval(-1.0 if _ONE else 0.0, np.polynomial.chebyshev.chebder(V, dd) if dd else V) / 0.5 ** dd
     if os.environ.get('OMTRACE', '1') == '1':
         POm = np.fft.fft(PO, axis=1) / NTT; POm = np.concatenate([POm[:, -M:], POm[:, :M + 1]], axis=1)
-        VO = np.polynomial.chebyshev.chebfit(dr / 0.5, POm, 8)
-        om_ = np.polynomial.chebyshev.chebval(0.0, VO); omr = np.polynomial.chebyshev.chebval(0.0, np.polynomial.chebyshev.chebder(VO, 1)) / 0.5
+        VO = np.polynomial.chebyshev.chebfit((dr - 0.5) / 0.5 if _ONE else dr / 0.5, POm, 8); _e = -1.0 if _ONE else 0.0
+        om_ = np.polynomial.chebyshev.chebval(_e, VO); omr = np.polynomial.chebyshev.chebval(_e, np.polynomial.chebyshev.chebder(VO, 1)) / 0.5
         mm = np.arange(-M, M + 1); Rr = RP
         T[2] = -om_ - T[1] / Rr + mm ** 2 * T[0] / Rr ** 2
         T[3] = -omr - T[2] / Rr + T[1] / Rr ** 2 + mm ** 2 * T[1] / Rr ** 2 - 2 * mm ** 2 * T[0] / Rr ** 3

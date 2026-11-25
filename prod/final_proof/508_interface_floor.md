@@ -241,3 +241,33 @@ interface does not help.
 
 (The sample-based TRDUMP comparison is not reliable at R = 100. Under GAL_WAKELIFT_FINE, sample() adds the fine lift, which
 differs from gal's tabulated lift trace near r = R. That gives a 0.39 spike at θ ≈ 8–13°, absent in row form. Use row-form comparisons.)
+
+## Correction: W is accurate in the near wake. The inward-growing defect comes from the exterior construction.
+
+Direct node-by-node comparison of W (Ws5) with gal (Ls5 + fine lift) at W's own nodes, max |W − gal|. Each entry is
+written as error / max|gal|.
+
+| x | ω_0 | ω_1 | ω_2 | ω_3 | ψ_0 | ψ_1 |
+|---|---|---|---|---|---|---|
+| 40–50 | 2.6e-5 / 5e-2 | 1.9e-5 / 6e-2 | 1.4e-5 / 2e-2 | 1.0e-5 / 9e-3 | 1.7e-5 | 5.4e-6 / 0.23 |
+| 50–60 | 5.5e-5 | 2.8e-5 | 3.1e-5 | 2.6e-5 | 2.8e-5 | 2.0e-5 |
+| 60–70 | 5.4e-5 | 3.9e-5 | 4.6e-5 | 3.3e-5 | 3.5e-5 | 6.5e-5 |
+| 70–85 | 4.2e-5 | 6.3e-5 | 5.1e-5 | 4.8e-5 | 2.3e-4 | 3.4e-4 |
+| 85–99 | 7.0e-5 | 6.9e-5 | 5.8e-5 | 5.6e-5 | 4.7e-4 | 1.2e-3 / 0.14 |
+
+W matches gal to about 1e-5 in the near wake. ψ agreement degrades downstream, which is consistent with gal's growing
+m-tail there. **So the previous section's conclusion ("W is inaccurate in the near wake") is wrong.** The row
+defect that grows inward (1.5e-3 at r = 100 to 1.6e-2 at r = 60) comes from the exterior construction ψ_ext = BS + H
+evaluated at r < RP: gal sources surround the target and H is extrapolated off its fit circles. W is not the cause.
+
+W's slaved phase law κ = −Ω/(1 − UC0√(130/x)) is about 10% off gal's local κ (−0.45 at x = 40, −0.43 at x = 95). This is
+harmless, because the residual phase is absorbed smoothly by the demodulated a_k.
+
+**Attempted fix: HMODE=trace** (couple.py). Sources are only the W vorticity at r > RP. H is the exterior harmonic
+extension of gal's closure-convention trace minus BS_out, using a one-sided radial stencil on [R, R+1]. At R = 100 this
+gives a defect of 1.1e-2, against 1.5e-3 for the legacy mode. Likely cause: BS_out is evaluated on the circle r = R, where
+strip sources touch the targets (near-singular log kernel), and that contaminates the fitted c_m. Not adopted. A fix would
+fit H off the strip only, or use near-singular quadrature for BS_out.
+
+Consequence for the R = 40 coupling: its blocker is the same exterior construction (lateral data and off-strip trace at
+small RP), not W.
