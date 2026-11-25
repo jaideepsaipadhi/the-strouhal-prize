@@ -21,7 +21,28 @@ stall at about 1.2e-3 to 1.5e-3. The four Ω values from Ls3 to Ls5 span
 The W stopping tolerances are |dSrc| ≈ 2e-9 and street NK |F| < 1e-11.
 The gal stopping tolerance is |R| ≈ 2e-6. Neither can produce a defect of 1e-3.
 
-## Mechanism
+## Correction (same day)
+
+The tail-sum argument below is wrong. couple.py samples the trace with
+NTT = 4M+4 and keeps only |m| ≤ M, so g and g(W) are both band-limited to
+|m| ≤ 128 and modes past the cutoff cannot enter F. F has a flat spectrum up
+to the cutoff: k=1 max |coefficient| is 7.5e-5, 9.1e-5, 5.6e-5, 5.1e-5 and
+3.6e-5 in the bands 1–16, 17–48, 49–80, 81–112 and 113–128. In physical
+space that is a band-limited spike at the wake crossing. So the disagreement
+is inside the resolved band.
+
+Working hypothesis (not proven): gal's angular truncation of the wake near
+r ≈ 40–100 feeds back nonlinearly into its resolved high-m modes. W inherits
+gal's field through the nudging zone and then evolves the wake at full
+resolution, so near the cutoff the two disagree within |m| ≤ M. The
+1.4e-2 matching the tail sum is a coincidence of scale.
+
+How to test it: compare gal's own off-node residual restricted to the wake
+sector at r ∈ [80, 100] against the 3e-5 average. If gal is under-resolved
+there, its residual is large there too. Raising M to about 160 or more would
+settle it, but that exceeds the 7.4G memory cap.
+
+## Mechanism (original argument, superseded by the correction above)
 
 Map the defect F = g(W) − g at g⁽⁴⁾ back to (t, θ) on r = R.
 
