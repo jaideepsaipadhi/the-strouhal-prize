@@ -155,3 +155,30 @@ lateral/inflow data from the exterior representation on r > 40.
 - **Consequences.** gal at R = 40 has memory to spare. M = 192–256 is within reach, if the band-edge PC stall can be avoided.
   W must then own r > 40. Its overlap and nudging, now on x ∈ [40, 60] from the R = 100 gal, has to come from the
   R = 40 gal (x ≤ 40) and from W's own field. That is the remaining plumbing.
+
+## Coupling W to the R = 40 gal: first passes (Nov 25)
+
+Code changes:
+- **couple.py, WPREV with a different origin.** WPREV's own origin X0P = XE_prev[0] is used for its s-coordinate and phase.
+  Before this, a moved X0W gave NaN street sources.
+- **couple.py, keepP.** gal's vortex sources are kept where WPREV has no coverage (x < X0P).
+- **couple.py, TRDUMP.** Optional dump of the ext and gal ψ traces in θ.
+- **w_s3.py, WARM across a moved origin.** The s-shift is ln(X0new/X0old), and demodulated keys get e^{-ikC} with
+  C = ∫_{X0new}^{X0old} κ₁. Upstream domains copy the old inflow column. Limitation: each new domain must still lie inside
+  one old domain. Dropping XE=50 broke that and gave NaN, discovered only after 2 h.
+- **Memory.** Three extra W domains OOM at 7.4 GB (5 street LUs at 0.38 GB plus NK). KW = 5 or no extra domains fits.
+
+Runs. All are compared with gal's own r = 40 data g40, whose norm is 1.16.
+
+| configuration | W converged | ‖g(W) − g40‖ | ψ trace ext − gal, k=1 |
+|---|---|---|---|
+| X0W = 24, nudge 24–34, KW = 5, cold + warm, 13 outer | \|dSrc\| 4.7e-7 | 1.88 | 0.30 in strip, 0.12 off strip |
+| X0W = 38, pure inflow (no nudge), cold, 5 outer | \|dSrc\| 1.3e-4 | 1.94 | 0.24 in strip, 0.22 off strip |
+
+The mismatch is the same size whether W starts 16 units or 2 units upstream of r = 40, and it is
+as large off the strip as in it. So the error is not in W's solution. It is in the exterior trace construction at
+RP = 40: off-strip ψ_ext = BS(sources) + H, with H fitted on circles r = 16, 30. W's lateral data uses the same
+ψ_ext. The H fit reports interior-type d_m (|d_m| RP^|m| = 0.07), and the angular profile of the mismatch decays like
+1/θ away from θ = 0, which is a k = 0 log/flux jump at the strip edge. The BS + H representation was built and
+validated for RP = 100 with circles at 25 and 45. At RP = 40 it is not valid as written. The next step is to
+re-derive the exterior representation for a small RP before running more passes.

@@ -267,17 +267,24 @@ def _bary(xn, xe):
     D_ = xe[:, None] - xn[None, :]; hit = np.isclose(D_, 0, atol=1e-13); M_ = w / np.where(hit, 1, D_); M_ = M_ / M_.sum(1, keepdims=True)
     for i_, j_ in zip(*np.nonzero(hit)): M_[i_] = 0; M_[i_, j_] = 1
     return M_
+def _ph(key):
+    # demodulated street fields carry e^{-ik Phi}; Phi starts at X0, so moving the origin shifts the phase by a constant
+    if key[0] not in 'ap' or not key[-1].isdigit() or key.startswith('phi') or XE[0] == float(_Wm['XE'][0]): return 1.0
+    C_ = quad(lambda z: -Om / (1 - UC0 * np.sqrt(130.0 / z)), XE[0], float(_Wm['XE'][0]))[0]
+    return np.exp(-1j * int(key[-1]) * C_)
 def _interp_from(R, key):
     # spectral interpolation of a dump field onto this grid; old domains may be split (each new domain lies inside one old domain)
     neO = len(R['eta']); Me_ = _bary(R['te'], te); A_ = R[key].reshape(-1, neO); out_ = np.zeros((ns, ne), dtype=R[key].dtype)
     XEo = [float(v) for v in R['XE']]
     for d_ in range(len(first)):
         lo_, hi_ = (XE[d_], XE[d_ + 1]) if d_ < len(XE) - 1 else (XE[-1], np.inf)
+        if lo_ < XEo[0] - 1e-9:                         # domain upstream of the old origin: copy the old inflow column
+            fo = int(R['first'][0]); out_[first[d_]:last[d_] + 1] = (A_[fo] @ Me_.T)[None, :] * _ph(key); continue
         do = (len(XEo) - 1) if not np.isfinite(hi_) else max(i for i in range(len(XEo) - 1) if XEo[i] <= lo_ + 1e-9)
         fo, lo = int(R['first'][do]), int(R['last'][do])
-        sn = s1[first[d_]:last[d_] + 1]; so = R['s1'][fo:lo + 1]
+        sn = s1[first[d_]:last[d_] + 1] + np.log(XE[0] / XEo[0]); so = R['s1'][fo:lo + 1]
         Ms_ = np.eye(len(sn)) if (len(sn) == len(so) and np.allclose(sn, so, equal_nan=True)) else _bary(so, sn)
-        out_[first[d_]:last[d_] + 1] = Ms_ @ A_[fo:lo + 1] @ Me_.T
+        out_[first[d_]:last[d_] + 1] = (Ms_ @ A_[fo:lo + 1] @ Me_.T) * _ph(key)
     return out_.ravel()
 if os.environ.get('WARM'):                              # 505: warm start from a previous dump (same grid, or interpolated if the grid differs)
     _Wm = np.load(os.environ['WARM'], allow_pickle=True)

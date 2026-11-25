@@ -61,6 +61,7 @@ if wprev is not None:
     # W quadrature weights (as ga_from_w)
     exec(open(os.path.join(here, 'ga_from_w.py')).read().split('D = np.load')[0])
     s1, first, last, XE, LL, NEw = Wd['s1'], Wd['first'], Wd['last'], Wd['XE'], float(Wd['LL']), int(Wd['NE'])
+    X0P = float(XE[0])   # WPREV's own origin (s = ln(x/X0P)); may differ from this run's X0W
     ns, ne = len(s1), NEw + 1; ws = np.zeros(ns)
     for d in range(len(XE)):
         idx = np.arange(first[d], last[d] + 1); N = len(idx) - 1; w = ccw(N)
@@ -89,10 +90,10 @@ if wprev is not None:
         idx = np.arange(first[d], last[d] + 1); Nn = len(idx) - 1; tn = -np.cos(np.pi * np.arange(Nn + 1) / Nn)
         xa, xb = XE[d], XE[d + 1]; NF = int(max(80, 12 * (xb - xa) / (2 * np.pi / (OmW / 0.95)) * KW))
         xg_ = np.linspace(xa, xb, NF + 1); xm = 0.5 * (xg_[1:] + xg_[:-1]); dxm = np.diff(xg_)
-        tt = 2 * (np.log(xm / X0W) - s1[idx[0]]) / (s1[idx[-1]] - s1[idx[0]]) - 1
+        tt = 2 * (np.log(xm / X0P) - s1[idx[0]]) / (s1[idx[-1]] - s1[idx[0]]) - 1
         wb = np.r_[0.5, np.ones(Nn - 1), 0.5] * (-1) ** np.arange(Nn + 1); dd = tt[:, None] - tn[None, :]; dd[abs(dd) < 1e-14] = 1e-14
         Bm = (wb / dd) / np.sum(wb / dd, axis=1, keepdims=True)          # (NF, Nn+1) barycentric
-        zz = np.linspace(X0W, xb, 20001); f_ = -OmW / (1 - UC0 * np.sqrt(130.0 / zz))
+        zz = np.linspace(X0P, xb, 20001); f_ = -OmW / (1 - UC0 * np.sqrt(130.0 / zz))
         Phz = np.concatenate([[0], np.cumsum(0.5 * (f_[1:] + f_[:-1]) * np.diff(zz))]); Ph = np.interp(xm, zz, Phz)
         for k in range(1, KWp + 1):
             Ak = Wd['a%d' % k].reshape(ns, ne)[idx]                         # (Nn+1, ne)
@@ -101,7 +102,7 @@ if wprev is not None:
         FW.append((dxm[:, None] * (we[None, :] * np.sqrt(nu * xm)[:, None])).ravel())
     FX, FY, FW = map(np.concatenate, (FX, FY, FW)); FA = {k: np.concatenate(FA[k]) for k in FA}
     print('fine street sources:', len(FX))
-    keepP = ~inW
+    keepP = ~(inW & (PX >= X0P))   # gal sources kept where WPREV has no coverage (x < its origin)
 else:
     keepP = np.ones_like(inW)
 def BS(k, tx, ty):
@@ -272,6 +273,10 @@ for k in range(0, K + 1):
         T[2] = -om_ - T[1] / Rr + mm ** 2 * T[0] / Rr ** 2
         T[3] = -omr - T[2] / Rr + T[1] / Rr ** 2 + mm ** 2 * T[1] / Rr ** 2 - 2 * mm ** 2 * T[0] / Rr ** 3
     A_, B_ = cl.rows(k, Om, T, D); gA[K + k] = A_; gB[K + k] = B_; Tsave[k] = T
+    if os.environ.get('TRDUMP'):
+        globals().setdefault('_TRD', {})['P%d' % k] = P[4]; _TRD['strip'] = strip; _TRD['th'] = tht
+        _gt = sample(RP * np.cos(tht), RP * np.sin(tht)); _TRD['G%d' % k] = _gt[k][0]
+        if k == min(K, 2): np.savez(os.environ['TRDUMP'], **_TRD)
     if k > 0: gA[K - k] = np.conj(A_[::-1]); gB[K - k] = np.conj(B_[::-1])
 np.savez(os.path.join(out, 'g.npz'), gA=gA, gB=gB, K=K, M=M, Om=Om, D=D)
 for k in range(3):
