@@ -212,3 +212,32 @@ re-derive the exterior representation for a small RP before running more passes.
   trustworthy. With the interface this close to W's inflow, the coupled fixed point inherits that error. **R = 40
   coupling is blocked on W's validity in the near wake, not on the exterior construction.** The gal-only R = 40
   result, driven by R = 100 data, stands. So does the R = 100 coupled result, Ω = 0.383161 ± ~2e-6.
+
+## Where to put R: the W–gal trade-off measured on the converged R = 100 coupled state (Ls5 / Ws5)
+
+**gal's m-tail residual by radius band** (yest, Ls5): 40–50: 1.1e-4, 50–60: 1.6e-4, 60–70: 2.6e-4, 70–80: 2.7e-4.
+Adding bands in quadrature with r < 40 (5.1e-5) gives the cumulative Y_gal(R):
+
+| R | 40 | 50 | 60 | 70 | 80 | 100 |
+|---|---|---|---|---|---|---|
+| Y_gal(R) | 5e-5 | 1.2e-4 | 2.0e-4 | 3.3e-4 | 4.3e-4 | 6.4e-4 |
+
+**W + exterior vs gal at radius r, in closure-row form.** couple.py now takes TRR, a trace radius separate from gal's R.
+g_ext comes from the converged W (Ws5). g_own comes from gal's own trace plus the lift (g40.py).
+
+| r | ‖g_ext − g_own‖ | ‖g_own‖ |
+|---|---|---|
+| 100 | 1.5e-3 | 1.01 (reproduces the earlier pass-5 figure) |
+| 80 | 3.9e-3 | 1.13 |
+| 60 | 1.6e-2 | 1.20 |
+| 40 | 0.13 | (W re-solved from x = 38; section above) |
+
+gal's own accuracy gets *worse* outward (the m-tail grows), yet the W–gal disagreement shrinks outward. So the
+disagreement comes from W, and it decays with distance downstream of W's start. W is inaccurate in the near wake, even
+inside its own nudging zone (r = 60 sits at the end of x ∈ [40, 60]). Moving R inward trades a slowly growing gal error
+for a fast-growing interface defect: ×10 from 100 to 60, against Y_gal ×3. **R ≈ 100 is near the optimum for the current W.**
+Lowering Y further requires a W that is accurate for x ≈ 40–60: a near-wake-valid phase model and coordinates. Moving the
+interface does not help.
+
+(The sample-based TRDUMP comparison is not reliable at R = 100. Under GAL_WAKELIFT_FINE, sample() adds the fine lift, which
+differs from gal's tabulated lift trace near r = R. That gives a 0.39 spike at θ ≈ 8–13°, absent in row form. Use row-form comparisons.)

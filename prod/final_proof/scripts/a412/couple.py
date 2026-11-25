@@ -211,7 +211,8 @@ if STAGE != 'post':
 print('W done; rerun couple with WPREV to include W vorticity in BS/H.' if wprev is None else '')
 # ---- 4. traces on r = 100 and g
 Wd2 = np.load(wout)
-NTT = 4 * M + 4; tht = 2 * np.pi * np.arange(NTT) / NTT; dr = np.cos(np.pi * np.arange(9) / 8) * 0.5; rr = RP + dr
+TRR = float(os.environ.get('TRR', RP))   # trace radius (diagnostic: may differ from gal's R)
+NTT = 4 * M + 4; tht = 2 * np.pi * np.arange(NTT) / NTT; dr = np.cos(np.pi * np.arange(9) / 8) * 0.5; rr = TRR + dr
 def w_psi(k, x, y, which='psi'):
     """psi_k from the W solution at (x, y) inside the strip (barycentric in s per domain, in eta)."""
     s1, first, last, XE, LL, NEw = Wd2['s1'], Wd2['first'], Wd2['last'], Wd2['XE'], float(Wd2['LL']), int(Wd2['NE'])
@@ -250,7 +251,7 @@ def w_psi_raw(F, x, y):
         d2 = tq - tnode; d2[abs(d2) < 1e-13] = 1e-13
         out_[i] = np.sum(w2 * col / d2) / np.sum(w2 / d2)
     return out_
-cl = gb.closure_for(M, RP, 50.0)
+cl = gb.closure_for(M, TRR, 50.0)
 D = float(np.real(gb.drag_functional(core.basis, c, 0.04)[0][K]))
 gA = np.zeros((2 * K + 1, 2 * M + 1), complex); gB = np.zeros_like(gA)
 Tsave = {}
@@ -288,7 +289,7 @@ for k in range(0, K + 1):
     A_, B_ = cl.rows(k, Om, T, D); gA[K + k] = A_; gB[K + k] = B_; Tsave[k] = T
     if os.environ.get('TRDUMP'):
         globals().setdefault('_TRD', {})['P%d' % k] = P[4]; _TRD['strip'] = strip; _TRD['th'] = tht
-        _gt = sample(RP * np.cos(tht), RP * np.sin(tht)); _TRD['G%d' % k] = _gt[k][0]
+        _gt = sample(TRR * np.cos(tht), TRR * np.sin(tht)); _TRD['G%d' % k] = _gt[k][0]
         if k == min(K, 2): np.savez(os.environ['TRDUMP'], **_TRD)
     if k > 0: gA[K - k] = np.conj(A_[::-1]); gB[K - k] = np.conj(B_[::-1])
 np.savez(os.path.join(out, 'g.npz'), gA=gA, gB=gB, K=K, M=M, Om=Om, D=D)
