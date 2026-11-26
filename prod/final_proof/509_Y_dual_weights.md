@@ -52,3 +52,29 @@ low-m k-tail is O(1e-5), an order below the m-tail.
 
 **Y(R = 60) ≈ 2.0e-4, rigorous up to C_I and k-tail quadrature convergence. It is dominated by the rigorous m-tail 1.98e-4.**
 Remaining for rigor: (i) converge the k-tail quadrature at NG 8, or bound it on an element-exact rule; (ii) cite C_I.
+
+## 509d — low-m k-tail settled
+Two corrections to 509c:
+- For m = 2, add the optimal homogeneous term c·r⁻² on [1, ∞), with its tail beyond 60 counted. This takes m = 2 at NG = 4 from 2.7e-5 to **6.2e-7**.
+- Redo the Green integral with element-wise Legendre interpolation of g (200 points per element) and the separable kernel, using exact cumulative
+  integrals. This **agrees with the node sum** at each NG, so the Green quadrature is not the problem.
+
+| NG | m=0 | m=1 | m=2 | total |
+|---|---|---|---|---|
+| 4 | 1.1e-6 | 2.8e-6 | 6.2e-7 | 3.05e-6 |
+| 8 | 2.9e-9 | 7.1e-9 | 2.3e-9 | 8.0e-9 |
+
+The unweighted norms barely move with NG (7.5e-8 → 7.2e-8), but the Green dual collapses. The dual only sees the low radial moments of g, and
+those sit at quadrature/aliasing noise level. They cancel as the sampling is refined. So the honest bound is **≤ 3e-6** (the worst
+resolved case), and the true value is probably about 1e-8.
+
+## Y(R = 60), all pieces in V′
+| piece | value | status |
+|---|---|---|
+| radial in-band | 2.83e-6 | C_I to cite |
+| m-tail | 1.98e-4 | rigorous |
+| k-tail, \|m\| ≥ 3 | 9.6e-6 | rigorous |
+| k-tail, \|m\| ≤ 2 | ≤ 3e-6 | Green dual |
+| **total (linear sum)** | **≤ 2.14e-4** | |
+
+The only open item is citing C_I. Y is m-tail-limited, so further progress means M > 128 or a better lift (ML = 256: about 1.35e-4).

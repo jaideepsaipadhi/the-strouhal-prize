@@ -96,7 +96,30 @@ if os.environ.get('KTW'):   # 509c exact-ish dual: h(r) = int_r^60 G_m(r,s) g(s)
         S, Rr = np.meshgrid(rs, rs)   # Rr[i,j]=r_i, S[i,j]=s_j
         Gm = np.where(S > Rr, (S * np.log(S / Rr)) if m == 0 else (S / (2 * m)) * ((S / Rr) ** m - (Rr / S) ** m), 0.0)
         H = np.einsum('ij,jk->ik', Gm * ws[None, :], G3[:, :, jc])
+        if m >= 2:   # optimal homogeneous r^-m term on [1,inf): minimise ||H + c r^-m||, tail beyond 60 adds |c|^2 * 2pi * 60^(2-2m)/(2m-2)
+            q = rs ** (-float(m)); Wt = 2 * np.pi * rs * ws; nq = (q * q * Wt).sum() + 2 * np.pi * 60.0 ** (2 - 2 * m) / (2 * m - 2)
+            c = -(q[:, None] * H * Wt[:, None]).sum(0) / nq; H = H + q[:, None] * c[None, :]
+            tot += (np.abs(c) ** 2).sum() * 2 * np.pi * 60.0 ** (2 - 2 * m) / (2 * m - 2); perm[int(m)] = perm.get(int(m), 0) + (np.abs(c) ** 2).sum() * 2 * np.pi * 60.0 ** (2 - 2 * m) / (2 * m - 2)
         v = (np.abs(H) ** 2 * (2 * np.pi * rs * ws)[:, None]).sum(); tot += v; perm[int(m)] = perm.get(int(m), 0) + v
+    # 509d: element-wise Legendre interpolation of g onto a fine grid, separable Green kernel, cumulative trapezoid (no node-kink error)
+    from numpy.polynomial import legendre as Lg
+    V = Lg.legvander(xg, NG - 1); Vi = np.linalg.inv(V); NF = 200; xf = np.linspace(-1, 1, NF); Vf = Lg.legvander(xf, NG - 1) @ Vi
+    nE = len(rs) // NG; rf = []; gf = []
+    for e in range(nE):
+        a0, b0 = els[e]; rf.append(a0 + (xf + 1) / 2 * (b0 - a0)); gf.append(np.einsum('fn,nkc->fkc', Vf, G3[e * NG:(e + 1) * NG]))
+    rf = np.concatenate(rf); gf = np.concatenate(gf); o_ = np.argsort(rf, kind='stable'); rf = rf[o_]; gf = gf[o_]
+    def cumR(f):   # int_r^Rmax f ds along rf
+        d = np.diff(rf)[:, None, None] * (f[1:] + f[:-1]) / 2; c = np.concatenate([np.zeros((1,) + f.shape[1:]), np.cumsum(d[::-1], 0)])[::-1]; return c
+    dr = np.gradient(rf); tot2 = 0.0; per2 = {}
+    for jc, m in enumerate(ms):
+        g_ = gf[:, :, jc]; R_ = rf[:, None]
+        if m == 0: H = cumR((rf[:, None] * np.log(rf)[:, None] * g_)[:, :, None])[:, :, 0] - np.log(R_) * cumR((rf[:, None] * g_)[:, :, None])[:, :, 0]
+        else: H = R_ ** (-m) / (2 * m) * cumR((rf[:, None] ** (m + 1) * g_)[:, :, None])[:, :, 0] - R_ ** m / (2 * m) * cumR((rf[:, None] ** (1 - m) * g_)[:, :, None])[:, :, 0]
+        Wt = 2 * np.pi * rf * dr; ex = 0.0
+        if m >= 2:
+            q = rf ** (-float(m)); tl = 2 * np.pi * 60.0 ** (2 - 2 * m) / (2 * m - 2); c = -(q[:, None] * H * Wt[:, None]).sum(0) / ((q * q * Wt).sum() + tl); H = H + q[:, None] * c[None, :]; ex = (np.abs(c) ** 2).sum() * tl
+        v = (np.abs(H) ** 2 * Wt[:, None]).sum() + ex; tot2 += v; per2[int(m)] = per2.get(int(m), 0) + v
+    print('509d low-m k-tail Green dual (element-interp): %.2e  by |m|: %s' % (np.sqrt(tot2), ' '.join('%d:%.1e' % (k, np.sqrt(v)) for k, v in sorted(per2.items()))))
     print('509c low-m k-tail Green dual bound: %.2e  by |m|: %s' % (np.sqrt(tot), ' '.join('%d:%.1e' % (k, np.sqrt(v)) for k, v in sorted(perm.items()))))
 if os.environ.get('KTW'): print('509b low-m k-tail pointwise-Green bound: %.2e' % np.sqrt((_AKMd['a'] ** 2).sum() / (2 * np.pi)))
 if os.environ.get('KTW'): print('509 k-tail V-prime: |m|>=3 weighted %.2e ; |m|<=2 unweighted %.2e, r^2-weighted %.2e' % tuple(np.sqrt(v) for v in _KTW))
