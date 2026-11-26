@@ -29,3 +29,21 @@ radial basis, with **gal's closure/DtN rows at r = R**, i.e. the exact annulus D
 1. Export from gal_core/gal_bc: the radial basis on [1, 60], the closure rows at R, and the DtN symbol, in the time-domain (per-k → per-t) form.
 2. Swap integ5c's dense inverses for banded LU per m.
 3. Re-measure the settled V′ defect on R60_4. Expect it near the interior level (1e-5), since there is no cut layer.
+
+## Quick test: drop the artificial velocity-Dirichlet condition at RO (BCR = nat1)
+Keep ψ = 0 at RO but free ψ_r. The IBP boundary term ν r ω φ_r then imposes ω = 0 naturally, which is a vorticity outflow condition. This adds 1 dof per m (127).
+Settled run, R60_4, C stepper, 150 steps, h_min 0.01:
+
+| | Dirichlet ψ = ψ_r = 0 (518) | natural (nat1) |
+|---|---|---|
+| last cell [13.99, 14] | 7.0e-2 | below the top 5 (< 4e-6) |
+| \|d\| at the wake exit θ = 0, last 0.03 | 4.2e5 | **3.3e-3** |
+| top cell | [13.99, 14]: 7.0e-2 | [8, 10]: 9.9e-5 |
+| **total V′ defect / ‖ψ_t‖** | 2.8e-3 | **4.7e-6** |
+
+**This confirms the correction.** The layer came from forcing *velocity* to zero on an outflow boundary. With a vorticity outflow condition the cut is harmless, and **the
+stepper's defect is 4.7e-6 V′-relative over the whole domain.** That is the level the certificate needs, since Y₀ and b need only about 10% relative accuracy.
+
+**What is still to bound.** The truncation of the *global* dynamics at RO is a modelling error, separate from the integrator defect. It is ψ = 0 versus the true far-field trace.
+It enters through the domain of dependence. Upstream and lateral influence decays like e^{−U d/ν}, which is negligible. Downstream it is carried out, and the
+certificate's Z2/Z3 machinery (456, 474) takes over beyond the mid zone. For the columns, put RO at the start of Z2's representation and glue there through A2's annulus.

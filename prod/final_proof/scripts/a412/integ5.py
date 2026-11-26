@@ -28,7 +28,8 @@ Bd = [np.asarray(B.eval(rq, d)) for d in range(4)]
 if Bd[0].shape[0] != len(rq): Bd = [b.T for b in Bd]                   # (nq, n)
 # dofs: nonzero on [1, RO], psi(RO) = psi_r(RO) = 0
 Bend = [np.asarray(B.eval(np.array([RO - 1e-12]), d)).reshape(-1) for d in range(2)]
-keep = np.where((np.abs(Bd[0]).max(0) + np.abs(Bd[2]).max(0) > 1e-14) & (np.abs(Bend[0]) < 1e-10) & (np.abs(Bend[1]) < 1e-10))[0]
+_bcR = os.environ.get('BCR', 'dir')   # 'dir': psi = psi_r = 0 at RO ; 'nat1': psi = 0 only (psi_r free: natural condition on omega)
+keep = np.where((np.abs(Bd[0]).max(0) + np.abs(Bd[2]).max(0) > 1e-14) & (np.abs(Bend[0]) < 1e-10) & ((np.abs(Bend[1]) < 1e-10) | (_bcR == 'nat1')))[0]
 Bd = [b[:, keep] for b in Bd]; nb = len(keep); ri = 1 / rq
 ms = np.arange(MM + 1)
 print('elements %d (r <= %g), dofs per m %d, quad radii %d' % (len(els), RO, nb, len(rq)), flush=True)
