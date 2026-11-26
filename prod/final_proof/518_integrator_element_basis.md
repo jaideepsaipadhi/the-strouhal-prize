@@ -88,3 +88,24 @@ period-runs (488) affordable.
   - resolve the layer in θ by examining the defect's angular distribution.
 
   If it is the tangency points, the Dirichlet cut is structurally bad there, and option (ii) (a different cut condition or Schwarz glue) is needed after all.
+
+## θ-distribution of the last-0.03 defect (THDIST, settled run, h_min 0.01)
+
+| θ (deg) | 0 | 30 | 60 | 80 | 90 | 100 | 120 | 150 | 180 | 270 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| \|d\| | **4.2e5** | 2.2e4 | 1.2e5 | 2.7e4 | 8.4e3 | 2.9e3 | 6.0e2 | 1.0e2 | 34 | 7.1e3 |
+
+The argmax is at θ = 1.9°.
+
+**Reading.** The defect is **not** at the tangency points ±90°. It peaks on the downstream centreline, where the outflow is strongest and the wake crosses the cut,
+and it falls by four orders towards the upstream side. So it is the **outflow layer where the wake exits**. This layer is thinner and harder than ν/U suggests, because it is
+coupled to the wake's narrow angular structure: width ~1 at r = 14, which is Δθ ≈ 0.07, near the m ≤ 128 limit, so the radial layer and the angular gradients interact.
+Refining radially alone does not converge, which matches what we saw.
+
+**Consequence.** A Dirichlet cut through the wake at r = 14 is structurally bad for a validated integrator. The defect concentrates at the exit point. 474's architecture has
+Z1 = the annulus 1 < r < b with b ≈ 7–15, so the cut crosses the wake by construction. The fix belongs at the architecture level:
+- **(a) A cut that the wake does not cross with a Dirichlet condition.** Use a non-reflecting or Oseen-outflow condition on the downstream arc, keeping Dirichlet only upstream.
+- **(b) Let Z1's outer data come from the mid zone (Schwarz glue, H4)** instead of zero. Then the trace at r = b matches the wake and no layer forms.
+
+Both change 456/474's Z1 lemma. (b) is the H4 item already listed as the only structural [O]. **This finding turns H4 from "structural" into "needed for the integrator to
+converge at all near the cut".**

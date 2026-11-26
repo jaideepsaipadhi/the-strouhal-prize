@@ -157,6 +157,10 @@ if __name__ == '__main__':
         Cw = [CP * ((b - a) / 2) ** 2 * np.sqrt(b / a) for a, b in els]
         cc = [(C_w * np.sqrt(((np.abs(d[i0:i0 + QG]) ** 2 * f2).sum(1) * 2 * np.pi * wr[i0:i0 + QG]).sum()), a, b) for i0, C_w, (a, b) in zip(range(0, len(rq), QG), Cw, els)]
         print('   top cells:', ' '.join('[%.3f,%.3f]:%.1e' % (a, b, v) for v, a, b in sorted(cc, reverse=True)[:5]), flush=True)
+        if os.environ.get('THDIST'):
+            sel = rq > RO - 0.03; dph = to_phys(d[sel]); th_ = 2 * np.pi * np.arange(NTG) / NTG; A = np.sqrt((dph ** 2 * wr[sel][:, None]).sum(0))
+            for a_ in (0, 30, 60, 80, 90, 100, 120, 150, 180, 270): j = int(round(a_ / 360 * NTG)) % NTG; print('     theta %3d deg: |d| %.2e' % (a_, A[j]), flush=True)
+            fph = to_phys(f[sel]); Af = np.sqrt((fph ** 2 * wr[sel][:, None]).sum(0)); print('     argmax |d| at %.1f deg; |omega_t| there %.2e, max %.2e' % (th_[A.argmax()] * 180 / np.pi, Af[A.argmax()], Af.max()), flush=True)
         pst = Bd[0] @ yd; npt = np.sqrt(((np.abs(pst) ** 2 * f2).sum(1) * 2 * np.pi * wr).sum())
         print('  V-prime (C(p) h^2) defect %.2e ; ||omega_t||_V-prime = ||psi_t||_L2 %.2e ; RATIO %.2e' % (ev(d), npt, ev(d) / npt), flush=True)
         wk = proj(d); wf = proj(f); print('  s=%.2f weak |<d,phi>|/|<f,phi>| %.2e' % (s, np.linalg.norm(wk) / np.linalg.norm(wf)), flush=True)
