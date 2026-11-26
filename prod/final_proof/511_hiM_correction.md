@@ -38,3 +38,19 @@ The NK approximate solution may be any function, so take x̄_new = x̄_gal + δ,
 - δ changes the interface data at r = 60. It must be included in the next W coupling pass, otherwise Ω drifts again (509g).
 - The decay estimate assumes a Gaussian wake profile at r ≈ 50. The street's vortex cores (size ~1) are narrower in angle than the mean wake
   (1/50 rad ≈ 0.02), so the decay may be slower, about e^{−(0.02 m)²/2}. That is still e^{−13} at m = 256, so the conclusion survives.
+
+## 5. Decay check (W's own spectrum, through the ML = 256 lift)
+max_k (m/r)²|ψ̂_{k,m}| from lift60_w (W-derived, ML = 256):
+
+| r | m = 64 | 96 | 128 | 160 | 192 | 224 | 256 |
+|---|---|---|---|---|---|---|---|
+| 45 | 6.7e-6 | 2.6e-6 | 4.3e-7 | 2.3e-7 | 6.4e-8 | 3.0e-8 | 2.5e-8 |
+| 50 | 3.0e-5 | 1.5e-5 | 3.5e-6 | 7.8e-7 | 7.2e-7 | 3.0e-7 | 1.1e-7 |
+| 58 | 2.5e-5 | 8.5e-6 | 5.1e-6 | 1.6e-6 | 4.7e-7 | 2.3e-7 | 1.4e-7 |
+
+**The §2 Gaussian estimate is wrong.** The decay is roughly exponential, e^{−m/37}, from m = 128 to m = 256 it drops by a factor of 17–35, not 1e9.
+Part of this may be the lift's σ/χ windows, which have finite smoothness and give algebraic tails. Either way, the content above 256 is about 1/20–1/35 of
+the content above 128.
+
+**Revised expectation for the δ correction.** The m-tail goes from 1.7e-4 to about **5e-6–1e-5**, and Y is then about 2–3e-5. That is **still below the 5e-5
+target**, but with a margin of about 2×, not orders of magnitude. The design in §3 stands.
