@@ -54,3 +54,25 @@ Both are mechanical.
 **Size, from the measured sup.** |(U − I_N U)·∇w| / |w_t| ≲ sup|U − I_N U| / |U| ≈ 1e-6 at NR 48 (2e-7 at NR 128), plus the analogous ∇Ω̄ term. So the true defect is
 **about 1e-6 relative, dominated by the background interpolation**. It is 20× above the SDC floor, but comfortably adequate: Y₀ and b need only about 10% relative accuracy,
 and the propagated error over a period is ≲ T·ρ-sum·δ ≈ 1e-4 relative.
+
+## First true-defect measurement (integ4.py, spectral background, coherent wall derivative)
+integ4 now evaluates gal + base + lift **exactly per angular mode** from the coefficients, with no point sampling: 4 s instead of 70 min. The wall row of ṽ_t is the
+derivative of the BC-determined wall vorticity, not the Lobatto node derivative. The node-derivative version gave a spurious defect of order 1.
+
+| NR | relative L²(step) defect, true U | with interpolated U |
+|---|---|---|
+| 48 | 7.2e-3 | 7.2e-3 |
+| 80 | 4.8e-4 | 4.8e-4 |
+
+(settled run of 150 steps, H 0.04, M 5, K 10, NT 384, 142 radial cells, QC 8, QS 4–6, NTP 1024)
+
+**Reading.**
+- **The true and interpolated U agree to 3 digits.** So (d), the background interpolation, is *not* the issue at this level, and the 517 table's estimate stands for later.
+- **The dominant defect is the off-node spatial truncation of the collocation solution itself.** Collocation enforces the PDE only at the 49 nodes, and between nodes the residual
+  is the radial truncation error. integ2/3's 1e-7 was a **nodal** defect, which misses this entirely. **Correction to 489/516: "stage 2 closed at 1e-7" was a nodal
+  statement. The true defect at NR 48 is 7e-3.**
+- **The rate is about ×15 per 32 extra nodes,** which extrapolates to NR ≈ 150 for 1e-6 and NR ≈ 180 for 1e-7. The dense Chebyshev cost grows like NR², so
+  1.2 s/step becomes about 12 s/step at NR 150, about 80 min per period-column. At 9.4e3 period-runs (488) that is infeasible.
+- **Design consequence.** The integrator should use **gal's own radial element basis**, C² piecewise degree 10 on the graded mesh, instead of one global Chebyshev
+  expansion on [1, 15]. gal's mesh already resolves the orbit, and its operators are banded, so cost is linear in the number of elements. It also makes the background
+  exactly representable, which kills (d) by construction.
