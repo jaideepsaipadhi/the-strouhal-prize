@@ -17,6 +17,12 @@ RO = float(os.environ.get('RO', 14.0)); MM = int(os.environ.get('MM', 128)); NTG
 H = float(os.environ.get('H', 0.04)); M = int(os.environ.get('M', 5)); K = int(os.environ.get('K', 10)); QG = int(os.environ.get('QG', 16)); nu = 0.04
 Om = float(np.load(orb)['x'][-1])
 els = [e for e in B.elems if e[1] <= RO + 1e-9]; xq, wq = L.leggauss(QG)
+if os.environ.get('GRADE'):   # 518: perturbation basis on a mesh graded toward the Dirichlet cut RO (outflow layer nu/U ~ 0.04)
+    sys.path.insert(0, os.path.join(here, '..', 'gal')); import gal_basis as _gb
+    hmin = float(os.environ.get('HMIN', 0.01)); r0 = els[-1][0]; cuts = [RO]; h = hmin
+    while cuts[-1] - h > r0 + 1e-9 and h < (RO - r0) / 2: cuts.append(cuts[-1] - h); h *= 2
+    nodes = sorted(set([e[0] for e in els] + cuts)); els = list(zip(nodes[:-1], nodes[1:]))
+    B = _gb.RadialBasis(els, int(os.environ.get('PG', 10)))
 rq = np.concatenate([(a + b) / 2 + (b - a) / 2 * xq for a, b in els]); wr = np.concatenate([(b - a) / 2 * wq for a, b in els]) * rq   # r dr weights
 Bd = [np.asarray(B.eval(rq, d)) for d in range(4)]
 if Bd[0].shape[0] != len(rq): Bd = [b.T for b in Bd]                   # (nq, n)
@@ -33,7 +39,7 @@ for m in ms:
     Lb = lapB(m); AA[m] = (Lb * wr[:, None]).T @ Lb
 # background (exact per mode at rq) on the NTG grid, per time harmonic
 t0 = time.time(); HT = {}
-ps = [np.tensordot(c_, B.eval(rq, dd), axes=([2], [1])) for dd in range(4)]
+ps = [np.tensordot(c_, core.basis.eval(rq, dd), axes=([2], [1])) for dd in range(4)]
 ur_, ut_, z_, z1_ = core._derive(ps, rq); zt_ = 1j * mv[None, :, None] * z_ / rq
 br, bt, bz, bz1 = core.base_fields(rq); ur_[KG] += br[KG]; ut_[KG] += bt[KG]; z1_[KG] += bz1[KG]; zt_[KG] += 1j * mv[:, None] * bz[KG] / rq
 Lf = g['_LIFTF']
@@ -121,8 +127,12 @@ if __name__ == '__main__':
         ys, yd = poly(W, s); d, f = strong_defect(ys, yd, t + s * H); D += w_ * n2(d); F += w_ * n2(f)
         rw = np.stack([MAS[m] @ yd[:, m] + nu * AA[m] @ ys[:, m] for m in ms], 1) + proj(Nmodes(ys, t + s * H)); rf_ = np.stack([MAS[m] @ yd[:, m] for m in ms], 1)
         P_, om_, omr_ = fields(ys); B4c = np.asarray(B.eval(rq, 4)); print('  discrete weak resid %.2e ; |B4| %.2e |B3| %.2e ; <-Lap psi_t,phi> vs Mass psi_t %.2e' % (np.linalg.norm(rw) / np.linalg.norm(rf_), np.abs(B4c).max(), np.abs(Bd[3]).max(), np.linalg.norm(proj(f) - rf_) / np.linalg.norm(rf_)), flush=True)
+        f2 = np.ones(MM + 1) * 2; f2[0] = 1; CP = {5: .19573, 6: .07703, 7: .03932, 8: .02306, 9: .01486, 10: .01029}[int(os.environ.get('PG', 10))]
+        ev = lambda A: np.sqrt(sum((C_w * np.sqrt(((np.abs(A[i0:i0 + QG]) ** 2 * f2).sum(1) * 2 * np.pi * wr[i0:i0 + QG]).sum())) ** 2 for i0, C_w in zip(range(0, len(rq), QG), Cw)))
+        Cw = [CP * ((b - a) / 2) ** 2 * np.sqrt(b / a) for a, b in els]
+        print('  V-prime (C(p) h^2) defect %.2e  vs ||omega_t||_V-prime %.2e  ratio %.2e' % (ev(d), ev(f), ev(d) / ev(f)), flush=True)
         wk = proj(d); wf = proj(f); print('  s=%.2f weak |<d,phi>|/|<f,phi>| %.2e' % (s, np.linalg.norm(wk) / np.linalg.norm(wf)), flush=True)
-        for lo, hi in ((1, 1.45), (1.45, 3), (3, 8), (8, 14.1)):
+        for lo, hi in ((1, 1.45), (1.45, 3), (3, 8), (8, 13.8), (13.8, 14.1)):
             sel = (rq >= lo) & (rq < hi); f2 = np.ones(MM + 1) * 2; f2[0] = 1
             print('     r %.2f-%.1f strong |d| %.2e  |f| %.2e' % (lo, hi, np.sqrt(((np.abs(d[sel]) ** 2 * f2).sum(1) * wr[sel]).sum()), np.sqrt(((np.abs(f[sel]) ** 2 * f2).sum(1) * wr[sel]).sum())), flush=True)
     print('RO %g MM %d: STRONG relative L2(step) defect %.3e  (|omega_t| %.3e)' % (RO, MM, np.sqrt(D / F), np.sqrt(F)), flush=True)
