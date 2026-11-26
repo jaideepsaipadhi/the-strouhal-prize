@@ -148,3 +148,25 @@ Y in V′ (NTH 1536, NG 4):
   with the lift would be needed before quoting Ω from this orbit. **Ω* stays 0.3831586 ± 1e-6 from R60_4, now with a caveat**: the lift choice moves Ω by about
   2e-6 at fixed g, so the true Ω uncertainty is ≈ 2e-6 until the coupled loop is closed with the lift.
 - **The lift lever is exhausted.** Y ≈ 1.9e-4 is the floor with M = 128.
+
+## 509h — coupled loop closed with the ML = 256 lift
+Fold: state + L (LSQ residual 8e-8), then the W pass (HMODE = c, RHS 45, 52, 60, HD 1). Then gal with the explicit lift.
+
+| step | g | max\|F_A\| | Ω (gal) |
+|---|---|---|---|
+| 509g | g60_mid | — | 0.3831569 |
+| W pass 1 | → F₁ | 1.45e-5 | |
+| gal at midpoint g + F₁/1.94 | | | 0.3831591 |
+| W pass 2 | → F₂ | 9.9e-6 | 0.38315910 |
+| gal at secant g + F₁/3.0 | | | **0.3831589** |
+
+- **F₂ ≈ −0.54 F₁ + 43% perpendicular.** With the lift folded explicitly, the oscillating mode is λ ≈ −2.0, not −0.94, so the midpoint overshoots. The secant
+  factor along F₁ is 1/(1 − λ) ≈ 1/3.0.
+- **Ω is not linear across these runs.** The 509g value at g60_mid (0.3831569) was reached from a seed 4 Newton iterations away. The two later runs are 1 iteration
+  each, with |R| ≈ 2e-6. That spread is solver-tolerance level, not coupling.
+- **Interface mismatch is now 1.1e-6** (was 2.7e-5 without the lift).
+
+**Ω* = 0.3831588 ± 1e-6** (St = 0.1219633, Cd = 1.405213). This is consistent with the lift-free 0.3831586, so **the ±1e-6 band survives the lift change.** The 509g
+shift of 1.7e-6 was a fixed-g artefact.
+
+Y on this orbit is as in 509g: ≤ 1.9e-4.
