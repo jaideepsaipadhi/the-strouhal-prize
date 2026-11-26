@@ -297,3 +297,14 @@ about 6.4e-4. Interface defect: 3.0e-4 and falling, against a 1.5e-3 floor at R 
 **Why R = 40 failed and R = 60 works.** The lift double count, then an interface only 2 units past W's inflow, which left a
 near-neutral loop (0.88). At R = 60, W runs 20 units of nudged overlap before the interface. The exterior fit with
 c-only plus the |m| ≤ 1 terms, on circles up to RP, is accurate.
+
+## R = 60 loop closed to ΔΩ ≈ 1e-6
+
+- **Pass 3** (plain Picard) gives Ω = 0.3831550. The mismatch history is 7.1e-4 → 3.0e-4 → 2.8e-4. In the last step F₂ ≈ −0.94 F₁ (cos −0.97),
+  the same oscillating mode (λ ≈ −0.94) seen at R = 100.
+- **Damped step.** g = g_W2 + F₂ / (1 − λ) with λ = −0.94, essentially the midpoint (/tmp/g60_mid.npz).
+  - gal then gives Ω = 0.3831592, Cd = 1.405213.
+  - W on that orbit gives a **mismatch of 2.7e-5**, 10× down. gal with W's new data gives Ω = 0.3831581.
+- **Fixed-point estimate** along the oscillating mode: Ω* ≈ 0.3831592 + (0.3831581 − 0.3831592)/1.94 = **0.3831586 ± ~1e-6**,
+  so St = Ω/π = 0.1219632 and Cd ≈ 1.405212. The R = 100 value (0.383161 ± 2e-6) is consistent within 2.5e-6.
+- **State of play at R = 60.** gal Y ≈ 2.0e-4, dominated by the m-tail. The interface mismatch is 2.7e-5. Both are below R = 100 (6.4e-4 and 1.5e-3).
