@@ -62,6 +62,10 @@ for (a_, b_) , pK in zip(els, p):
         wq = np.where(mm_[None, :] > Mb, (r / np.maximum(mm_[None, :], 1)) ** 2, 1.0) * np.ones_like(P2)
         tailK.append(w * (P2 * (~inb) * wq ** 2).sum())
         mt = (mm_[None, :] > Mb) & (kk_[:, None] <= K); kt = (kk_[:, None] > K)
+        if os.environ.get('PERK'):
+            _Rt = np.fft.ifft(Rh * mt, axis=0) * NTT                       # back to time samples, m-tail modes only
+            _Dk0 = globals().setdefault('_PT', {}); _Dk0['t'] = _Dk0.get('t', 0.0) + w * (np.abs(_Rt) ** 2 * 2 * np.pi * r * wq ** 2).sum(1)
+            _Dk = globals().setdefault('_PK', {}); _Dk['m'] = _Dk.get('m', 0.0) + w * (P2 * mt * wq ** 2).sum(1); _Dk['k'] = _Dk.get('k', 0.0) + w * (P2 * kt * wq ** 2).sum(1)
         tailM.append(w * (P2 * mt * wq ** 2).sum()); tailT.append(w * (P2 * kt * wq ** 2).sum())
         if os.environ.get('KTW'):   # 509: V'-weights for the k-tail: (r/|m|)^2 for |m| >= 3 (rigorous, factor (1-4/m^2)^-1/2), separate bins m<=2
             wk = np.where(mm_[None, :] >= 3, (r / np.maximum(mm_[None, :], 1)) ** 2 / np.sqrt(1 - 4.0 / np.maximum(mm_[None, :], 3) ** 2), 0.0)
@@ -126,6 +130,10 @@ if os.environ.get('KTW'):   # 509c exact-ish dual: h(r) = int_r^60 G_m(r,s) g(s)
     print('509d low-m k-tail Green dual (element-interp): %.2e  by |m|: %s' % (np.sqrt(tot2), ' '.join('%d:%.1e' % (k, np.sqrt(v)) for k, v in sorted(per2.items()))))
     print('509c low-m k-tail Green dual bound: %.2e  by |m|: %s' % (np.sqrt(tot), ' '.join('%d:%.1e' % (k, np.sqrt(v)) for k, v in sorted(perm.items()))))
 if os.environ.get('KTW'): print('509b low-m k-tail pointwise-Green bound: %.2e' % np.sqrt((_AKMd['a'] ** 2).sum() / (2 * np.pi)))
+if os.environ.get('PERK'):
+    pm = _PK['m']; kab = np.abs(kk_) if np.ndim(kk_) else kk_
+    print('510 m-tail sup_t %.2e  mean_t(rms) %.2e' % (np.sqrt(_PT['t'].max()), np.sqrt(_PT['t'].mean())))
+    print('510 m-tail per k-index:', ' '.join('%.1e' % np.sqrt(v) for v in pm), ' | l1_k(m-tail) %.2e  l2 %.2e' % (np.sqrt(pm).sum(), np.sqrt(pm.sum())))
 if os.environ.get('KTW'): print('509 k-tail V-prime: |m|>=3 weighted %.2e ; |m|<=2 unweighted %.2e, r^2-weighted %.2e' % tuple(np.sqrt(v) for v in _KTW))
 print('tail (|k|>K, |m|>M_e) part: %.2e [m-tail %.2e, k-tail %.2e] ; Y total ~ %.2e' % (Yt, np.sqrt(sum(tailM)), np.sqrt(sum(tailT)), Y + Yt))
 print('Y estimate (r < %g, radial part only): %.2e' % (RMAX, Y))
