@@ -359,3 +359,20 @@ against 2.0e-4 at R = 60, a gain that the bias outweighs.
   Reducing it further needs M > 128 for the gal part, which is blocked by the PC (see above), or moving more of the field into W,
   which is equivalent to a smaller R and biases Ω (R = 50 section). **Practical floor with current tools: Y ≈ 1.3–1.5e-4**, against
   2.0e-4 without the lift.
+
+## R = 60 makes the radial Y quadrature exact
+
+At R = 60 the lift is folded into gal's polynomial state, so r_ω has no tabulated (liftlib) component. Per element, r^p r_ω is then a polynomial in r
+times trigonometric polynomials, and Gauss quadrature of sufficient order is exact. The open radial item of doc 506 needed the exact
+Biot–Savart or polynomial lift. It is **dissolved by the R = 60 architecture**.
+
+R60_4 orbit, r < 60, NTH 768, NTT 44:
+
+| NG | radial Y |
+|---|---|
+| 6 | 1.78e-6 (under-integrated) |
+| 12 | **2.83e-6** |
+| 16 | **2.83e-6** (identical to all printed digits) |
+
+The tails (m-tail 1.99e-4, k-tail 6.2e-6) are exact trigonometric-polynomial norms (doc 506). So every quadrature in Y at
+R = 60 is now exact. **Y(R = 60) = 2.0e-4, with no quadrature caveat.** What remains non-rigorous in Y is the dual-norm weighting, not the numbers.
