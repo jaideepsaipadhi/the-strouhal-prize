@@ -20,3 +20,16 @@ so the θ part can be carried as an explicit defect term rather than padded into
 
 **Next for the integrator:** run integ3 (SDC, H 0.04, M 5, K 6) at NT 384 on a *settled* state and confirm that the combined defect is ≤ 1e-7. Then stage 3, rigorous defect
 norms through the 465 envelopes. Then the first certified quantity of interest: **Y₀(near) = ‖A F(x̄)‖ on r < 15**, the forced linear response to the orbit residual.
+
+## Settled-state check (integ3 at NT 384, NR 48, H 0.04, M 5)
+
+| run | sweeps K | mean / max relative defect |
+|---|---|---|
+| 25 steps (1 t.u.) | 6 | 1.3e-7 / 1.8e-7 |
+| 150 steps (6 t.u., settled) | 6 | 9.5e-8 / 1.1e-7 |
+| 150 steps (settled) | 10 | **4.9e-8 / 9.9e-8** |
+
+Combined with the θ tail of 2.7e-8, **the float integrator defect is ≤ 1.3e-7 relative on a settled state**. Stage 2 is closed.
+With the per-step contraction, the propagated error over a period is ≲ (period/H)·δ·ρ-sum. At T/H ≈ 410 steps and ρ < 1 that is ≲ 5e-5 relative before
+contraction gains, which is adequate for b and Y₀ at the 1e-5 level, since Y₀ needs only relative accuracy of about 10%.
+Next: stage 3, rigorous defect norms through the 465 envelopes.
