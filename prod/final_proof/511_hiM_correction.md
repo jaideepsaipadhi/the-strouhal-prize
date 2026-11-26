@@ -54,3 +54,45 @@ the content above 128.
 
 **Revised expectation for the δ correction.** The m-tail goes from 1.7e-4 to about **5e-6–1e-5**, and Y is then about 2–3e-5. That is **still below the 5e-5
 target**, but with a margin of about 2×, not orders of magnitude. The design in §3 stands.
+
+## 6. First build (delta.py): two findings, one retraction
+I built delta.py: Chebyshev in r on [40, 60] (NR 40 / 24), the exact strong residual of x̄ + δ in physical space, and a uniform-stream Oseen L₀
+(tridiagonal in m) used as a sweep preconditioner. It ran on R60_L3, the lifted orbit.
+
+**(a) Retraction of the lifted-orbit Y (509g/509h).** The ML = 256 fine lift is evaluated pointwise in wake coordinates, so it is not band-limited.
+Its residual has angular content far past 384. Same orbit, r ∈ [40, 60], (r/m)²-weighted V′:
+
+| NTH | 129–256 | 257–384 | 385–512 | 513–1024 |
+|---|---|---|---|---|
+| 768 (yest's 509 runs used 768 / 1536) | 1.75e-4 | 6.0e-5 (aliased) | — | — |
+| **2048** | 1.94e-4 | 1.15e-4 | 7.3e-5 | **2.18e-4** |
+
+The total over 40–60 is ≥ 3.2e-4 and still not converged in NTH. **509g's "Y ≤ 1.90e-4 with the lift" is wrong. The lifted orbit is worse, not better.**
+The lift-free orbit R60_4 is unaffected. Its fields are exactly band-limited to |m| ≤ 128, so the residual has |m| ≤ 256 < 384 = Nyquist at NTH 768. Its
+**Y ≤ 2.18e-4 (509e) stands, and R60_4 remains the reference orbit.** 509h's Ω* = 0.3831588 ± 1e-6 stays as a consistency check of Ω, which agrees with
+R60_4's value.
+
+**(b) The δ route fails by mechanism, not by tuning.** Three sweeps of the uniform-stream preconditioner on the hi band gave:
+
+| sweep | m-tail 129–256 | new in-band 3–128 created by δ |
+|---|---|---|
+| before | 1.75e-4 | — |
+| 1 | 2.69e-4 | 1.59e-4 |
+| 2 | 1.81e-4 | 1.62e-4 |
+| 3 | 1.11e-4 | 1.42e-4 |
+
+The killing number is the in-band residual δ creates, about 1.4–1.6e-4, which is as large as the tail it removes. U·∇ couples δ (|m| > 128) back into
+|m| ≤ 128 with O(1) strength, because the wake velocity itself has angular content out to about 128. That in-band part is no longer Galerkin-orthogonal, so it counts in full.
+A hi-band correction is therefore not separable from the gal modes. Absorbing it needs a joint solve, which is M = 256 gal.
+Block Gauss–Seidel between gal-with-δ-forcing and δ-with-gal-frozen would converge at a coupling ratio of about 0.8, so 10 or more gal re-solves.
+**Killed.**
+
+## 7. Where this leaves Y
+- Reference: **R60_4, Y ≤ 2.18e-4** (rigorous up to quadrature rounding), against a target of ≲ 5e-5 (510).
+- Neither cheap lever survives: a lift gives non-band-limited residual, and a hi-band δ couples back in-band.
+- The remaining honest options:
+  - **(i) M = 256 for the gal part.** This is blocked by the PC (block-tri at M = 256: memory about 4× the M = 128 LU, about 30 GB in f32), unless a cheaper PC
+    exists for the outer zone only.
+  - **(ii) Move R inward.** This biased Ω at R = 50 (508).
+  - **(iii) Sharpen b.** The 510 target used b ≥ 1/ν. If the certificate's b is closer to 10 in the H⁻¹ → H¹ pair, Y ≲ 3e-4 suffices and R60_4 already passes.
+    **(iii) costs nothing to check on paper and decides whether (i) is needed at all.**
