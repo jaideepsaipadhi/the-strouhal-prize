@@ -47,3 +47,23 @@ stepper's defect is 4.7e-6 V′-relative over the whole domain.** That is the le
 **What is still to bound.** The truncation of the *global* dynamics at RO is a modelling error, separate from the integrator defect. It is ψ = 0 versus the true far-field trace.
 It enters through the domain of dependence. Upstream and lateral influence decays like e^{−U d/ν}, which is negligible. Downstream it is carried out, and the
 certificate's Z2/Z3 machinery (456, 474) takes over beyond the mid zone. For the columns, put RO at the start of Z2's representation and glue there through A2's annulus.
+
+## Truncation test: RO = 14 vs RO = 20, one full period (410 steps), data supported in r < 7, ψ(T) compared on r < 7
+
+| outer condition | ‖ψ₁₄ − ψ₂₀‖ / ‖ψ₂₀‖ on r < 7 |
+|---|---|
+| nat1 (ψ = 0, ω = 0 natural) | **0.18** |
+| 'lap' (ψ_r = −mψ/r plus exterior potential energy in Mass) | 1.02, with norm growth; **treat as a bug or inconsistent boundary terms; do not use** |
+
+**Reading.** The near field after one period depends on the outer radius at the 20% level. The mechanism is physical, not numerical. In one period the disturbance is advected
+about 16 units downstream, past RO = 14. In the RO = 14 run that vorticity has left the domain. In the RO = 20 run it is still present at 14–20, and through Biot–Savart its induced velocity
+reaches r < 7 at order Γ/(2πd) ~ 10%. So **the columns cannot be computed on a near-only domain**. The integrator must carry the disturbance vorticity out to the mid zone's extent,
+X ≈ 100 downstream (456/474: Z2 weighted vorticity, x ≤ X), with the far→near coupling by multipoles/BS. That is exactly 488's design, which uses near elements plus the mid zone on
+Gauss nodes with analytic BS. The near-only stepper of 518–519 is the near block of that, validated to 4.7e-6, and it is not usable alone.
+
+**'lap' needs a proper derivation.** With φ(RO) ≠ 0, the IBP of the viscous and advective terms leaves boundary terms that the code does not include. The proper outer coupling is the
+mid zone itself, not a local condition.
+
+## Next
+Build the mid-zone block, the 467 kernels: weighted vorticity on x ∈ [7, 100] in a strip, advected by U, with velocity from analytic BS of the whole vorticity. Couple it to the near
+block through A2's annulus. The cost driver is the mid-zone size, about 1.5e3 unknowns per 488. In C that is small next to the near block.

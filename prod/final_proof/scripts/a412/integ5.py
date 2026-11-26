@@ -29,7 +29,7 @@ if Bd[0].shape[0] != len(rq): Bd = [b.T for b in Bd]                   # (nq, n)
 # dofs: nonzero on [1, RO], psi(RO) = psi_r(RO) = 0
 Bend = [np.asarray(B.eval(np.array([RO - 1e-12]), d)).reshape(-1) for d in range(2)]
 _bcR = os.environ.get('BCR', 'dir')   # 'dir': psi = psi_r = 0 at RO ; 'nat1': psi = 0 only (psi_r free: natural condition on omega)
-keep = np.where((np.abs(Bd[0]).max(0) + np.abs(Bd[2]).max(0) > 1e-14) & (np.abs(Bend[0]) < 1e-10) & ((np.abs(Bend[1]) < 1e-10) | (_bcR == 'nat1')))[0]
+keep = np.where((np.abs(Bd[0]).max(0) + np.abs(Bd[2]).max(0) > 1e-14) & (((np.abs(Bend[0]) < 1e-10) & ((np.abs(Bend[1]) < 1e-10) | (_bcR == 'nat1'))) | (_bcR == 'lap')))[0]
 Bd = [b[:, keep] for b in Bd]; nb = len(keep); ri = 1 / rq
 ms = np.arange(MM + 1)
 print('elements %d (r <= %g), dofs per m %d, quad radii %d' % (len(els), RO, nb, len(rq)), flush=True)
@@ -72,7 +72,17 @@ def proj(Nm):   # <N, phi_n> per m
 def Fexp(y, t):   # M^-1 (-<N>)
     b = -proj(Nmodes(y, t)); return np.stack([sla.lu_solve(MLU[m], b[:, m]) for m in ms], 1)
 def Fimp(y): return np.stack([sla.lu_solve(MLU[m], -nu * AA[m] @ y[:, m]) for m in ms], 1)
-MLU = {m: sla.lu_factor(MAS[m]) for m in ms}
+TT = {}
+if _bcR == 'lap':
+    v0 = Bend[0][keep]; v1 = Bend[1][keep]
+    for m in ms:   # null space of the single constraint c . (v1 + m/RO v0) = 0
+        a = v1 + m / RO * v0; Uq, Sq, Vt = np.linalg.svd(a[None, :]); TT[m] = Vt[1:].T
+    def _red(Mf, m): return TT[m].T @ Mf @ TT[m]
+    for m in ms:
+        MAS[m] = MAS[m] + m * np.outer(v0, v0)   # exterior potential-flow energy m |psi(RO)|^2 (global kinetic energy)
+        T_ = TT[m]; MAS_r = _red(MAS[m], m); AA_r = _red(AA[m], m)
+        TT[m] = (T_, MAS_r, AA_r)
+MLU = {m: sla.lu_factor(MAS[m]) for m in ms} if _bcR != 'lap' else None
 # SDC machinery (integ3)
 x = np.r_[-1, np.sort(np.real(L.legroots(L.legder([0] * (M - 1) + [1])))), 1]; tau = (x + 1) / 2; V = np.vander(tau, M, increasing=True)
 def lagr_int(a, b): P_ = np.linalg.inv(V); pw = np.arange(1, M + 1); return ((b ** pw - a ** pw) / pw) @ P_
@@ -122,8 +132,12 @@ def export(path, y0, nst):   # 518: dump everything the C stepper (integ5c.c) ne
         for d in range(4): np.ascontiguousarray(Bd[d], float).tofile(fh)                      # (nq, nb)
         np.ascontiguousarray((Bd[0] * wr[:, None]).T, float).tofile(fh)                      # proj (nb, nq)
         for m in ms:
-            Mi = np.linalg.inv(MAS[m]); Mi.tofile(fh); (-nu * Mi @ AA[m]).tofile(fh)
-            for d in ds: np.linalg.solve(MAS[m] + d * nu * AA[m], MAS[m]).tofile(fh)
+            if _bcR == 'lap':
+                T_, Mr, Ar = TT[m]; Mi = T_ @ np.linalg.inv(Mr) @ T_.T; Mi.tofile(fh); (-nu * Mi @ AA[m]).tofile(fh)
+                for d in ds: (T_ @ np.linalg.solve(Mr + d * nu * Ar, T_.T @ MAS[m])).tofile(fh)
+            else:
+                Mi = np.linalg.inv(MAS[m]); Mi.tofile(fh); (-nu * Mi @ AA[m]).tofile(fh)
+                for d in ds: np.linalg.solve(MAS[m] + d * nu * AA[m], MAS[m]).tofile(fh)
         for k in range(KO + 1):   # background real time-harmonic form: bg = sum_k Re(HT_k e^{ik Om t}); store HT_k + conj-partner folded: C_k (k>=1) as 2*HT_k for k>0 combined with -k
             for j in range(4):
                 A = HT[k][j] + (np.conj(HT[-k][j]) if k > 0 else 0) * 0   # keep exact: use Re(HT_k e) + Re(HT_-k e^-) = Re((HT_k + conj(HT_-k)) e)
@@ -133,7 +147,7 @@ def export(path, y0, nst):   # 518: dump everything the C stepper (integ5c.c) ne
     print('exported', path, 'd values', ds, flush=True)
 if __name__ == '__main__':
     if os.environ.get('INIT', 'smooth') == 'smooth':   # smooth data: psi0 = (r-1)^2 (RO-r)^2 exp(-(r-3)^2/2) * exp(-m/6), LSQ onto the basis
-        prof = (rq - 1) ** 2 * (RO - rq) ** 2 * np.exp(-(rq - 3) ** 2 / 2) / 100
+        prof = (rq - 1) ** 2 * np.clip(7 - rq, 0, None) ** 4 * np.exp(-(rq - 3) ** 2 / 2) / 1000   # 519: data supported in r < 7, same for every RO
         co, *_ = np.linalg.lstsq(Bd[0] * np.sqrt(wr)[:, None], prof * np.sqrt(wr), rcond=None)
         y = (co[:, None] * np.exp(-ms / 6.0)[None, :] * (1 + 0.3j * np.cos(ms))[None, :]).astype(complex)
     else:
@@ -143,6 +157,9 @@ if __name__ == '__main__':
     if os.environ.get('IMPORTW'):
         raw = np.fromfile(os.environ['IMPORTW']); W = [(raw[(2 * j) * nb * (MM + 1):(2 * j + 1) * nb * (MM + 1)] + 1j * raw[(2 * j + 1) * nb * (MM + 1):(2 * j + 2) * nb * (MM + 1)]).reshape(nb, MM + 1) for j in range(M)]
         t = (nst - 1) * H
+        if os.environ.get('DUMPF'):   # 519: final state psi on a fixed (r, m) grid for cross-domain comparison
+            rr = np.linspace(1.0, float(os.environ.get('RCMP', 7.0)), 400); Be = np.asarray(B.eval(rr, 0)); Be = Be if Be.shape[0] == len(rr) else Be.T
+            np.savez(os.environ['DUMPF'], r=rr, psi=Be[:, keep] @ W[-1]); print('dumped', os.environ['DUMPF'], flush=True); sys.exit()
     else:
         for n in range(nst - 1): y = step(y, t)[-1]; t += H
         print('%d steps in %.0fs' % (nst - 1, time.time() - t1), flush=True)
