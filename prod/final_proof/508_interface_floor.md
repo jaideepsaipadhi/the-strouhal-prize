@@ -353,3 +353,9 @@ against 2.0e-4 at R = 60, a gain that the bias outweighs.
   windows (χ(x) ramp on x = 41–46, σ(η) cut on |η| = 5–7.5) and the gal-part × lift products. Re-solving the coupled loop with the
   lift would bring Y to about 1.4e-4 at best, a 1.4× gain for a full re-plumb (lift-aware W coupling, closure traces with lift).
   Not pursued yet. Smoothing or widening the lift windows is the cheaper next probe.
+- **Window probe.** LIFT_CW = 12 (χ ramp over x = 41–53), LIFT_SA/SB = 3.5/7.9 (σ ramp) gives m-tail 1.32e-4 and Y 1.44e-4, against
+  1.35e-4 and 1.48e-4 with the default windows. **The windows are not the cause.** About 1.3e-4 of m-tail survives an ML = 256 lift
+  with smooth windows. That is the M = 128 truncation of the non-lift part (gal × gal and gal × lift products) in r ≈ 40–60.
+  Reducing it further needs M > 128 for the gal part, which is blocked by the PC (see above), or moving more of the field into W,
+  which is equivalent to a smaller R and biases Ω (R = 50 section). **Practical floor with current tools: Y ≈ 1.3–1.5e-4**, against
+  2.0e-4 without the lift.

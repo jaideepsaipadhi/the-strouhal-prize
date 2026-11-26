@@ -54,10 +54,11 @@ def zeta_W(x, y):
 def zeta_L_modes(r, NT):
     """angular coefficients (|m| <= ML) of zeta_L on the circle r, all k: (2K+1, 2ML+1) complex."""
     th = 2 * np.pi * np.arange(NT) / NT; x, y = r * np.cos(th), r * np.sin(th)
-    et = y / np.sqrt(nu * np.maximum(x, 1e-9)); live = (x >= X0W) & (np.abs(et) < 7.5)
+    et = y / np.sqrt(nu * np.maximum(x, 1e-9)); live = (x >= X0W) & (np.abs(et) < float(os.environ.get('LIFT_SB', 7.5)))
     out_ = np.zeros((2 * K + 1, 2 * ML + 1), complex)
     if not live.any(): return out_
-    cut = step((x[live] - X0W - 1) / 5) * (1 - step((np.abs(et[live]) - 5) / 2.5))
+    _cw = float(os.environ.get('LIFT_CW', 5)); _sa = float(os.environ.get('LIFT_SA', 5)); _sb = float(os.environ.get('LIFT_SB', 7.5))
+    cut = step((x[live] - X0W - 1) / _cw) * (1 - step((np.abs(et[live]) - _sa) / (_sb - _sa)))
     z = zeta_W(x[live], y[live]); mm = np.arange(-ML, ML + 1)
     E = np.exp(-1j * np.outer(mm, th[live])) / NT
     for k, v in z.items():
