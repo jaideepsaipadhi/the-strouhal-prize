@@ -308,3 +308,20 @@ c-only plus the |m| ≤ 1 terms, on circles up to RP, is accurate.
 - **Fixed-point estimate** along the oscillating mode: Ω* ≈ 0.3831592 + (0.3831581 − 0.3831592)/1.94 = **0.3831586 ± ~1e-6**,
   so St = Ω/π = 0.1219632 and Cd ≈ 1.405212. The R = 100 value (0.383161 ± 2e-6) is consistent within 2.5e-6.
 - **State of play at R = 60.** gal Y ≈ 2.0e-4, dominated by the m-tail. The interface mismatch is 2.7e-5. Both are below R = 100 (6.4e-4 and 1.5e-3).
+
+## R = 50 test: it converges, but Ω is biased
+
+Setup: gal '6,10,128,10,G8:2:24:3,Z8:96' (n = 185) at R = 50. W nudged on [40, 46]. Exterior HMODE = c, RHS = 38, 44, 50, HD = 1.
+
+| step | input g | Ω | mismatch at that input |
+|---|---|---|---|
+| gal driven by Ls5's r = 50 data | g50 | 0.3831589 | 2.25e-3 |
+| Picard | g_W1 | 0.3831924 | 1.33e-3 (ratio 0.59, cos −0.66) |
+| Anderson-1 | | 0.3831773 | 3.0e-4 |
+| Anderson-2 | | 0.3831768 | **9.6e-5** |
+
+The loop converges. Ω settles near **0.383177**, which is **+1.8e-5 off** the R = 60 and R = 100 values
+(0.3831586 and 0.383161, which agree to 2.5e-6). With a residual mismatch of 1e-4, the 1.8e-5 offset is a bias,
+not unconvergence. The likely cause is the same one as at R = 40, at a smaller scale: the interface sits only 4 units past the
+nudge end and 10 past W's inflow. **R ≈ 60 is the inner limit for the current W.** Y_gal(50) would be about 1.2e-4
+against 2.0e-4 at R = 60, a gain that the bias outweighs.
