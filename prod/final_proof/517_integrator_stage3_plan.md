@@ -36,3 +36,21 @@ Do not chase (d) in the stepper. Certify the **interpolated operator L̃(t)** (b
 2. (a) + (b) per-step rigorous L²_t(X*) defect norm (Taylor + exact Gauss), written into integ3 as a per-step δ_n.
 3. (c) padded-product tail per step.
 4. Float rounding: γ_k inflation as in certinv2 (56).
+
+## Revision (same day): no Z₁ transfer needed
+In collocation the stepper uses U only at the Chebyshev nodes. So the **true** defect, ṽ_t − L(t)ṽ with the true piecewise-polynomial U, can be evaluated
+directly at off-node quadrature points, and it automatically contains the interpolation mismatch. L̃ and the Z₁ transfer are unnecessary.
+
+The radial L² norm is exact with Gauss quadrature per cell, in ξ, on the union of gal element boundaries and lift nodes: 142 cells on [1, 15]. The integrand is
+polynomial in ξ on each cell, of degree ≈ 2(N + 22) + 3, so about 72 points per cell.
+
+**Cost problem.** integ4.py implements this, but sampling the true U at 2272 radii × 640 θ takes about 70 min, at the sampler's rate of about 350 points/s. That was too slow, so I
+stopped it. Two fixes:
+- sample U on ≥ 257 θ and pad spectrally, since U's angular content is ≤ ~128;
+- vectorise the gal/lift evaluation per cell.
+
+Both are mechanical.
+
+**Size, from the measured sup.** |(U − I_N U)·∇w| / |w_t| ≲ sup|U − I_N U| / |U| ≈ 1e-6 at NR 48 (2e-7 at NR 128), plus the analogous ∇Ω̄ term. So the true defect is
+**about 1e-6 relative, dominated by the background interpolation**. It is 20× above the SDC floor, but comfortably adequate: Y₀ and b need only about 10% relative accuracy,
+and the propagated error over a period is ≲ T·ρ-sum·δ ≈ 1e-4 relative.
