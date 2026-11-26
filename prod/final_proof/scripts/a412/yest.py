@@ -74,6 +74,9 @@ for (a_, b_) , pK in zip(els, p):
         acc += w * (P2 * inb).sum()
         parts += w * r * (2 * np.pi / NTH) * np.array([(dZt ** 2).mean(0).sum(), (adv ** 2).mean(0).sum(), (vis ** 2).mean(0).sum()])
     nK = np.sqrt(acc); eta = (h / (np.pi * pK)) ** 2 * nK
+    if os.environ.get('CIEXACT'):   # 509e: C(p) = sup ||phi - v||/||phi''|| on [-1,1], v = C^2 Hermite(phi,phi',0) + bubbles; weighted by sqrt(b/a)
+        _CP = {5: .19573, 6: .07703, 7: .03932, 8: .02306, 9: .01486, 10: .01029, 11: .00757, 12: .00586, 13: .00472, 14: .00393, 15: .00335, 16: .00290}
+        eta = _CP[int(pK)] * (h / 2) ** 2 * np.sqrt(b_ / a_) * nK
     rows.append((a_, b_, pK, nK, eta, np.sqrt(parts)))
     print('elem [%6.2f,%6.2f] p=%2d  ||r_w||=%.2e  (|d_t w| %.1e |u.grad w| %.1e |nu Lap w| %.1e)  eta_K=%.2e' % (a_, b_, pK, nK, *np.sqrt(parts), eta), flush=True)
 # interface terms
@@ -88,6 +91,7 @@ for (a_, b_), pK, (a2, b2), p2 in zip(els[:-1], p, els[1:], p[1:]):
     eG = nu * (hh / (np.pi * min(pK, p2))) ** 1.5 * nG; etaG.append(eG)
     print('node r=%6.2f  ||[d_r w]||_L2(Gamma)=%.2e  eta_G=%.2e' % (R, nG, eG), flush=True)
 Y = np.sqrt(sum(rw[4] ** 2 for rw in rows) + sum(e ** 2 for e in etaG))
+if os.environ.get('CIEXACT'): print('509e radial (C(p) exact, jumps vanish: e=e\'=0 at nodes): %.2e ; p used: %s' % (np.sqrt(sum(rw[4] ** 2 for rw in rows)), sorted(set(int(rw[2]) for rw in rows))))
 Yt = np.sqrt(sum(tailK))
 if os.environ.get('KTW'):   # 509c exact-ish dual: h(r) = int_r^60 G_m(r,s) g(s) s ds solves Delta_m h = g, h(60)=h'(60)=0; ||g||_{V'} <= ||h||
     rs = np.array([t[0] for t in _LOWm]); ws = np.array([t[1] for t in _LOWm]); ms = _LOWm[0][2]; G3 = np.stack([t[3] for t in _LOWm])   # (nr, k, mcol)

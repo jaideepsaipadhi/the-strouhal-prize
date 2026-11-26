@@ -78,3 +78,38 @@ resolved case), and the true value is probably about 1e-8.
 | **total (linear sum)** | **≤ 2.14e-4** | |
 
 The only open item is citing C_I. Y is m-tail-limited, so further progress means M > 128 or a better lift (ML = 256: about 1.35e-4).
+
+## 509e — C_I computed, not cited
+Test function: v = C² quintic Hermite on each element, with data (φ, φ′, 0) at the nodes, plus the L²-best bubbles (degree p). Two properties follow.
+- **v lies in gal's radial space.** The space is C² piecewise degree p with ψ = ψ_r = 0 at r = 1, and v matches φ, φ′ at the nodes. Any
+  common value is allowed for the second derivative, and I take 0.
+- **e = φ − v and e′ vanish at every node.** So the edge-jump terms of the residual pair with zero, and **η_G drops out exactly**.
+
+The constant is computed on the reference element:
+
+  C(p) = sup ‖e‖/‖φ″‖ on [−1, 1].
+
+It is a finite SVD in a Legendre basis for φ″, stable from N = 70 to N = 90 (scripts/a412/ci_const.py).
+
+| p | C(p) | vs old guess (2/πp)² |
+|---|---|---|
+| 5 | 0.196 | ×12 |
+| 8 | 0.0231 | ×3.6 |
+| 10 | 0.01029 | **×2.54** |
+| 16 | 0.0029 | ×1.8 |
+
+Per element, ‖e‖_{L²(r dr)} ≤ C(p)(h/2)²√(b/a) ‖φ″‖_{L²(r dr)}. Also ‖∂_r²φ‖ ≤ ‖D²φ‖ = ‖Δφ‖ on H²₀.
+
+**So the old (h/πp)² weight was optimistic by a factor of 2.5.** With the exact constant at p = 10, NG = 12, the radial piece is **6.78e-6** (was 2.83e-6).
+This is still about 3% of Y.
+
+## Y(R = 60), final
+| piece | value |
+|---|---|
+| m-tail | 1.98e-4 |
+| k-tail, \|m\| ≥ 3 | 9.6e-6 |
+| radial | 6.8e-6 |
+| k-tail, \|m\| ≤ 2 | ≤ 3e-6 |
+| **total (linear sum)** | **≤ 2.18e-4** |
+
+There is no cited constant left. Fully rigorous would still need: C(10) in interval arithmetic (a 90×6 SVD, easy), and outward-rounded quadrature.
