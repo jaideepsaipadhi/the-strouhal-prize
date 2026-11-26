@@ -125,3 +125,26 @@ tridiagonal in normalized Legendre polynomials. Its coefficients are 1/((2n+1)(2
 Schur test give τ ≤ 1.22e-4.
 
 **Combine.** ‖e‖ ≤ σ‖g_low‖ + τ‖g_high‖ ≤ √(σ² + τ²)‖g‖, so **C(10) ≤ 0.0102945**. The radial piece is unchanged: 6.78e-6 × 1.0001.
+
+## 509g — gal re-solved with the explicit ML = 256 lift (smooth windows)
+Setup: seed R60_4 − L, GAL_WAKELIFT = lift60_w (CW 12, σ 3.5/7.9), same g (g60_mid), no W pass.
+
+Newton converged in 4 iterations: |R| = 1.9e-6, **Ω = 0.3831569** (was 0.3831586), Cd = 1.405208.
+
+Y in V′ (NTH 1536, NG 4):
+
+| piece | value |
+|---|---|
+| m-tail | **1.69e-4** (was 1.98e-4) |
+| k-tail, \|m\| ≥ 3 | 9.4e-6 |
+| radial | 8.3e-6 |
+| k-tail, \|m\| ≤ 2 | 3.2e-6 |
+| **total (linear sum)** | **≤ 1.90e-4** (was 2.18e-4) |
+
+**Reading.**
+- **The m-tail gain is small.** The no-resolve split predicted 1.32e-4, but Newton re-equilibrates. gal's M = 128 correction picks back up most of the sharp
+  content that the lift carried. Net gain is only 13%. That confirms the m-tail is the M = 128 truncation of the gal-part products, not lift resolution.
+- **Ω moved by 1.7e-6.** This exceeds the ±1e-6 coupled band. g was not re-coupled, and the lift changes W's interface trace consistency. A W pass
+  with the lift would be needed before quoting Ω from this orbit. **Ω* stays 0.3831586 ± 1e-6 from R60_4, now with a caveat**: the lift choice moves Ω by about
+  2e-6 at fixed g, so the true Ω uncertainty is ≈ 2e-6 until the coupled loop is closed with the lift.
+- **The lift lever is exhausted.** Y ≈ 1.9e-4 is the floor with M = 128.
