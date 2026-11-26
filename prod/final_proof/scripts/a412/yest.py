@@ -66,6 +66,9 @@ for (a_, b_) , pK in zip(els, p):
         if os.environ.get('KTW'):   # 509: V'-weights for the k-tail: (r/|m|)^2 for |m| >= 3 (rigorous, factor (1-4/m^2)^-1/2), separate bins m<=2
             wk = np.where(mm_[None, :] >= 3, (r / np.maximum(mm_[None, :], 1)) ** 2 / np.sqrt(1 - 4.0 / np.maximum(mm_[None, :], 3) ** 2), 0.0)
             globals().setdefault('_KTW', [0.0, 0.0, 0.0])
+            _W = np.where(mm_ == 0, (r - 1) / 2 ** .5, np.where(mm_ == 1, r * np.log(r) / 2, r ** 2 / 6 ** .5))[None, :] * (mm_[None, :] <= 2) * kt
+            _L = globals().setdefault('_LOWm', []); _cols = np.where(mm_ <= 2)[0]; _L.append((r, w, mm_[_cols], (Rh * kt)[:, _cols]))
+            _D = globals().setdefault('_AKMd', {}); _D['a'] = _D.get('a', 0.0) + w * np.abs(Rh) * 2 * np.pi * r * _W   # 509b pointwise Green bound
             _KTW[0] += w * (P2 * kt * wk ** 2).sum(); _KTW[1] += w * (P2 * kt * (mm_[None, :] <= 2)).sum(); _KTW[2] += w * (P2 * kt * (mm_[None, :] <= 2) * r ** 4).sum()
         if os.environ.get('TAILPROF'): print('   r=%.2f Mb=%d  m-tail %.1e  k-tail %.1e' % (r, Mb, np.sqrt((P2 * mt * wq ** 2).sum()), np.sqrt((P2 * kt * wq ** 2).sum())), flush=True)
         acc += w * (P2 * inb).sum()
@@ -86,6 +89,16 @@ for (a_, b_), pK, (a2, b2), p2 in zip(els[:-1], p, els[1:], p[1:]):
     print('node r=%6.2f  ||[d_r w]||_L2(Gamma)=%.2e  eta_G=%.2e' % (R, nG, eG), flush=True)
 Y = np.sqrt(sum(rw[4] ** 2 for rw in rows) + sum(e ** 2 for e in etaG))
 Yt = np.sqrt(sum(tailK))
+if os.environ.get('KTW'):   # 509c exact-ish dual: h(r) = int_r^60 G_m(r,s) g(s) s ds solves Delta_m h = g, h(60)=h'(60)=0; ||g||_{V'} <= ||h||
+    rs = np.array([t[0] for t in _LOWm]); ws = np.array([t[1] for t in _LOWm]); ms = _LOWm[0][2]; G3 = np.stack([t[3] for t in _LOWm])   # (nr, k, mcol)
+    tot = 0.0; perm = {}
+    for jc, m in enumerate(ms):
+        S, Rr = np.meshgrid(rs, rs)   # Rr[i,j]=r_i, S[i,j]=s_j
+        Gm = np.where(S > Rr, (S * np.log(S / Rr)) if m == 0 else (S / (2 * m)) * ((S / Rr) ** m - (Rr / S) ** m), 0.0)
+        H = np.einsum('ij,jk->ik', Gm * ws[None, :], G3[:, :, jc])
+        v = (np.abs(H) ** 2 * (2 * np.pi * rs * ws)[:, None]).sum(); tot += v; perm[int(m)] = perm.get(int(m), 0) + v
+    print('509c low-m k-tail Green dual bound: %.2e  by |m|: %s' % (np.sqrt(tot), ' '.join('%d:%.1e' % (k, np.sqrt(v)) for k, v in sorted(perm.items()))))
+if os.environ.get('KTW'): print('509b low-m k-tail pointwise-Green bound: %.2e' % np.sqrt((_AKMd['a'] ** 2).sum() / (2 * np.pi)))
 if os.environ.get('KTW'): print('509 k-tail V-prime: |m|>=3 weighted %.2e ; |m|<=2 unweighted %.2e, r^2-weighted %.2e' % tuple(np.sqrt(v) for v in _KTW))
 print('tail (|k|>K, |m|>M_e) part: %.2e [m-tail %.2e, k-tail %.2e] ; Y total ~ %.2e' % (Yt, np.sqrt(sum(tailM)), np.sqrt(sum(tailT)), Y + Yt))
 print('Y estimate (r < %g, radial part only): %.2e' % (RMAX, Y))

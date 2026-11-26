@@ -34,3 +34,21 @@ It is unweighted. Pairing with φ needs a weight.
 Y(R = 60) ≤ 2.83e-6 (radial, C_I pending) + 1.98e-4 (m-tail, rigorous) + 9.6e-6 (k-tail, |m| ≥ 3, rigorous) + C₀,₁ · 8.3e-5 (open)
 + weak-residual term (about 1e-7). **Open lemma: C₀ and C₁**, the r⁻²-weighted Green's bounds for m = 0 and m = 1 on (1, ∞) with
 double Dirichlet data at r = 1. Alternatively, raise K. The |m| ≤ 2 part of the k-tail falls with K.
+
+## 509c — the |m| ≤ 2 k-tail closed by a Green's-function dual
+No Hardy constant is needed. ‖g‖_{(H²₀)′} = min{‖h‖ : Δ_m h = g distributionally}. Because r_ω is supported in r ≤ 60, *any* h with
+Δ_m h = g gives an upper bound. Take h(r) = ∫_r^{60} G_m(r,s) g(s) s ds, with h(60) = h′(60) = 0, where
+G_0 = s log(s/r) and G_m = (s/2m)[(s/r)^m − (r/s)^m]. The bound is ‖h‖ in the same Parseval norm yest uses (yest KTW=1, 509c line).
+
+| NG | m=0 | m=1 | m=2 | total |
+|---|---|---|---|---|
+| 2 | 5.7e-7 | 1.2e-6 | 9.8e-6 | 9.9e-6 |
+| 4 | 1.1e-6 | 2.8e-6 | 2.7e-5 | 2.8e-5 |
+
+This is **not yet quadrature-converged**: NG 2→4 moves it ×2.8. Unlike the m-tail, the k-tail residual is rough inside elements. Another route for
+m = 2 is the L² lemma: 0.354 × (r²-weighted data), which gives ≤ 2.9e-5 at NG = 2. Two more gains are available: the m = 2 bound is not
+optimal, since adding a c·r⁻² homogeneous term would lower it, and the 509b pointwise (L¹) route is far too lossy at 7.4e-4. Either way the
+low-m k-tail is O(1e-5), an order below the m-tail.
+
+**Y(R = 60) ≈ 2.0e-4, rigorous up to C_I and k-tail quadrature convergence. It is dominated by the rigorous m-tail 1.98e-4.**
+Remaining for rigor: (i) converge the k-tail quadrature at NG 8, or bound it on an element-exact rule; (ii) cite C_I.
