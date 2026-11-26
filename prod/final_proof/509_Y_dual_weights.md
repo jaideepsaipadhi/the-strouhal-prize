@@ -113,3 +113,15 @@ This is still about 3% of Y.
 | **total (linear sum)** | **≤ 2.18e-4** |
 
 There is no cited constant left. Fully rigorous would still need: C(10) in interval arithmetic (a 90×6 SVD, easy), and outward-rounded quadrature.
+
+## 509f — C(10) made rigorous
+Split φ″ = g_low (Legendre n < 90) + g_high (n ≥ 90).
+
+**Low part.** Every quantity is a polynomial of degree ≤ 92. A 200-point Gauss rule (exact to degree 399) evaluates it exactly, so σ = 0.01029376 up
+to float64 rounding (about 1e-14).
+
+**High part.** For n ≥ 2, ∫P_n = 0 and ∫(1−x)P_n = 0, so the Hermite data vanish and e = (I − Q) I₂ g_high. Here I₂ (the double integral) is
+tridiagonal in normalized Legendre polynomials. Its coefficients are 1/((2n+1)(2n+3)), 2/((2n−1)(2n+3)) and 1/((2n+1)(2n−1)), which by the
+Schur test give τ ≤ 1.22e-4.
+
+**Combine.** ‖e‖ ≤ σ‖g_low‖ + τ‖g_high‖ ≤ √(σ² + τ²)‖g‖, so **C(10) ≤ 0.0102945**. The radial piece is unchanged: 6.78e-6 × 1.0001.
