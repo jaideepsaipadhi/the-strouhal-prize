@@ -61,3 +61,30 @@ R60_4, smooth data, 20 steps.
 Port the integrator core to C (user preference, Nov 26): the banded per-m solves, the pseudo-spectral N with FFTW, and the SDC sweeps. The 16-element, p = 10, |m| ≤ 128 system is
 about 126 × 129 complex unknowns, so a C version should run a period in well under a minute. That makes the settled, properly normalised V′ defect and the later 9.4e3
 period-runs (488) affordable.
+
+## C stepper (integ5c.c) and the settled V′ defect
+- **Build.** integ5.py EXPORT dumps the static data: basis at the quadrature points, per-m Mass⁻¹, −νMass⁻¹A and (Mass + dνA)⁻¹Mass for the 6 SDC d-values, and the background
+  harmonics, about 270 MB. integ5c.c does the IMEX-SDC stepping in C, with FFTW (prototypes declared directly, linked against libfftw3.so.3), OpenMP on 2 cores, and the
+  background cached per Lobatto node time.
+- **Check.** It agrees with the Python stepper to **2.9e-12**.
+- **Speed.** About 0.6 s per step wall-clock at 16 elements × 126 dofs × 129 modes, so about 4 min per period, against 7.5 s per step in Python.
+- **Settled run** (R60_4, smooth start, 150 steps = 6 time units, h_min 0.01). The defect is the C(p)(h/2)²√(b/a)-weighted strong residual. It is normalised by
+  ‖ω_t‖_{V′} = ‖ψ_t‖_{L²}, using ⟨ω_t, φ⟩ = ⟨ψ_t, −Δφ⟩.
+
+| | value |
+|---|---|
+| total V′ defect / ‖ψ_t‖ | **2.8e-3** |
+| cell [13.99, 14.00] | 7.0e-2 (dominates) |
+| cell [13.97, 13.99] | 3.7e-3 |
+| cell [13.93, 13.97] | 2.0e-4 |
+| interior cells, r ≤ 13.9 | ≤ 1e-4 each, so the interior ratio is **≈ 5e-6** |
+
+  With h_min 0.02 the last cell gives 9.9e-2, and the ratio is 3.9e-3.
+- **Reading.** Away from the cut the integrator is at the 1e-5 level, which is adequate. The residue sits in the last 0.03 next to r = RO. Halving h_min lowers the
+  last-cell contribution only 1.4×, while its h² weight drops 4×. So the strong residual there *grows* as h shrinks. That is the signature of either roundoff in ψ'''' ~ (p²/h)⁴, or a non-smooth
+  corner behaviour of the Dirichlet-outflow problem, for example where the normal velocity U·n changes sign at θ = ±π/2 and the layer thickness ν/|U·n| blows up.
+  **Open:** tell these apart. Two tests:
+  - evaluate the last cell's residual in long double, which isolates roundoff;
+  - resolve the layer in θ by examining the defect's angular distribution.
+
+  If it is the tangency points, the Dirichlet cut is structurally bad there, and option (ii) (a different cut condition or Schwarz glue) is needed after all.

@@ -112,6 +112,24 @@ def strong_defect(y, yd, t):
     return d, omd
 def n2(Cm):   # L2 over (r, theta) from rfft-mode array (r, m>=0) with factor 2 for m>0
     f = np.ones(MM + 1) * 2; f[0] = 1; return ((np.abs(Cm) ** 2 * f[None, :]).sum(1) * 2 * np.pi * wr).sum()
+def export(path, y0, nst):   # 518: dump everything the C stepper (integ5c.c) needs; little-endian doubles
+    ds = sorted(set([round(H * (tau[m + 1] - tau[m]), 14) for m in range(M - 1)] + [round(H * QD[m, m], 14) for m in range(1, M)]))
+    hdr = np.array([nb, len(rq), MM, NTG, KO, M, K, nst, len(ds)], dtype=np.int64)
+    with open(path, 'wb') as fh:
+        hdr.tofile(fh); np.array([Om, nu, H], float).tofile(fh); tau.astype(float).tofile(fh); Q.astype(float).tofile(fh); QD.astype(float).tofile(fh); QE.astype(float).tofile(fh)
+        np.array(ds, float).tofile(fh); ri.astype(float).tofile(fh)
+        for d in range(4): np.ascontiguousarray(Bd[d], float).tofile(fh)                      # (nq, nb)
+        np.ascontiguousarray((Bd[0] * wr[:, None]).T, float).tofile(fh)                      # proj (nb, nq)
+        for m in ms:
+            Mi = np.linalg.inv(MAS[m]); Mi.tofile(fh); (-nu * Mi @ AA[m]).tofile(fh)
+            for d in ds: np.linalg.solve(MAS[m] + d * nu * AA[m], MAS[m]).tofile(fh)
+        for k in range(KO + 1):   # background real time-harmonic form: bg = sum_k Re(HT_k e^{ik Om t}); store HT_k + conj-partner folded: C_k (k>=1) as 2*HT_k for k>0 combined with -k
+            for j in range(4):
+                A = HT[k][j] + (np.conj(HT[-k][j]) if k > 0 else 0) * 0   # keep exact: use Re(HT_k e) + Re(HT_-k e^-) = Re((HT_k + conj(HT_-k)) e)
+                A = HT[k][j] + (np.conj(HT[-k][j]) if k > 0 else 0)
+                np.ascontiguousarray(A.real, float).tofile(fh); np.ascontiguousarray(A.imag, float).tofile(fh)
+        np.ascontiguousarray(y0.real, float).tofile(fh); np.ascontiguousarray(y0.imag, float).tofile(fh)
+    print('exported', path, 'd values', ds, flush=True)
 if __name__ == '__main__':
     if os.environ.get('INIT', 'smooth') == 'smooth':   # smooth data: psi0 = (r-1)^2 (RO-r)^2 exp(-(r-3)^2/2) * exp(-m/6), LSQ onto the basis
         prof = (rq - 1) ** 2 * (RO - rq) ** 2 * np.exp(-(rq - 3) ** 2 / 2) / 100
@@ -120,9 +138,16 @@ if __name__ == '__main__':
     else:
         rng = np.random.default_rng(1); y = (rng.standard_normal((nb, MM + 1)) + 0j) * np.exp(-ms / 6.0)[None, :] * 1e-2
     nst = int(os.environ.get('NSTEP', 150)); t = 0.0; t1 = time.time()
-    for n in range(nst - 1): y = step(y, t)[-1]; t += H
-    print('%d steps in %.0fs' % (nst - 1, time.time() - t1), flush=True)
-    W = step(y, t); sg, sw = L.leggauss(4); sg = (sg + 1) / 2; sw = sw / 2; D = F = 0.0
+    if os.environ.get('EXPORT'): export(os.environ['EXPORT'], y, nst); sys.exit()
+    if os.environ.get('IMPORTW'):
+        raw = np.fromfile(os.environ['IMPORTW']); W = [(raw[(2 * j) * nb * (MM + 1):(2 * j + 1) * nb * (MM + 1)] + 1j * raw[(2 * j + 1) * nb * (MM + 1):(2 * j + 2) * nb * (MM + 1)]).reshape(nb, MM + 1) for j in range(M)]
+        t = (nst - 1) * H
+    else:
+        for n in range(nst - 1): y = step(y, t)[-1]; t += H
+        print('%d steps in %.0fs' % (nst - 1, time.time() - t1), flush=True)
+        if os.environ.get('SAVEW'): np.concatenate([np.r_[w.real.ravel(), w.imag.ravel()] for w in step(y, t)]).tofile(os.environ['SAVEW'])
+        W = step(y, t)
+    sg, sw = L.leggauss(4); sg = (sg + 1) / 2; sw = sw / 2; D = F = 0.0
     for s, w_ in zip(sg, sw):
         ys, yd = poly(W, s); d, f = strong_defect(ys, yd, t + s * H); D += w_ * n2(d); F += w_ * n2(f)
         rw = np.stack([MAS[m] @ yd[:, m] + nu * AA[m] @ ys[:, m] for m in ms], 1) + proj(Nmodes(ys, t + s * H)); rf_ = np.stack([MAS[m] @ yd[:, m] for m in ms], 1)
@@ -130,7 +155,10 @@ if __name__ == '__main__':
         f2 = np.ones(MM + 1) * 2; f2[0] = 1; CP = {5: .19573, 6: .07703, 7: .03932, 8: .02306, 9: .01486, 10: .01029}[int(os.environ.get('PG', 10))]
         ev = lambda A: np.sqrt(sum((C_w * np.sqrt(((np.abs(A[i0:i0 + QG]) ** 2 * f2).sum(1) * 2 * np.pi * wr[i0:i0 + QG]).sum())) ** 2 for i0, C_w in zip(range(0, len(rq), QG), Cw)))
         Cw = [CP * ((b - a) / 2) ** 2 * np.sqrt(b / a) for a, b in els]
-        print('  V-prime (C(p) h^2) defect %.2e  vs ||omega_t||_V-prime %.2e  ratio %.2e' % (ev(d), ev(f), ev(d) / ev(f)), flush=True)
+        cc = [(C_w * np.sqrt(((np.abs(d[i0:i0 + QG]) ** 2 * f2).sum(1) * 2 * np.pi * wr[i0:i0 + QG]).sum()), a, b) for i0, C_w, (a, b) in zip(range(0, len(rq), QG), Cw, els)]
+        print('   top cells:', ' '.join('[%.3f,%.3f]:%.1e' % (a, b, v) for v, a, b in sorted(cc, reverse=True)[:5]), flush=True)
+        pst = Bd[0] @ yd; npt = np.sqrt(((np.abs(pst) ** 2 * f2).sum(1) * 2 * np.pi * wr).sum())
+        print('  V-prime (C(p) h^2) defect %.2e ; ||omega_t||_V-prime = ||psi_t||_L2 %.2e ; RATIO %.2e' % (ev(d), npt, ev(d) / npt), flush=True)
         wk = proj(d); wf = proj(f); print('  s=%.2f weak |<d,phi>|/|<f,phi>| %.2e' % (s, np.linalg.norm(wk) / np.linalg.norm(wf)), flush=True)
         for lo, hi in ((1, 1.45), (1.45, 3), (3, 8), (8, 13.8), (13.8, 14.1)):
             sel = (rq >= lo) & (rq < hi); f2 = np.ones(MM + 1) * 2; f2[0] = 1
