@@ -63,6 +63,10 @@ for (a_, b_) , pK in zip(els, p):
         tailK.append(w * (P2 * (~inb) * wq ** 2).sum())
         mt = (mm_[None, :] > Mb) & (kk_[:, None] <= K); kt = (kk_[:, None] > K)
         tailM.append(w * (P2 * mt * wq ** 2).sum()); tailT.append(w * (P2 * kt * wq ** 2).sum())
+        if os.environ.get('KTW'):   # 509: V'-weights for the k-tail: (r/|m|)^2 for |m| >= 3 (rigorous, factor (1-4/m^2)^-1/2), separate bins m<=2
+            wk = np.where(mm_[None, :] >= 3, (r / np.maximum(mm_[None, :], 1)) ** 2 / np.sqrt(1 - 4.0 / np.maximum(mm_[None, :], 3) ** 2), 0.0)
+            globals().setdefault('_KTW', [0.0, 0.0, 0.0])
+            _KTW[0] += w * (P2 * kt * wk ** 2).sum(); _KTW[1] += w * (P2 * kt * (mm_[None, :] <= 2)).sum(); _KTW[2] += w * (P2 * kt * (mm_[None, :] <= 2) * r ** 4).sum()
         if os.environ.get('TAILPROF'): print('   r=%.2f Mb=%d  m-tail %.1e  k-tail %.1e' % (r, Mb, np.sqrt((P2 * mt * wq ** 2).sum()), np.sqrt((P2 * kt * wq ** 2).sum())), flush=True)
         acc += w * (P2 * inb).sum()
         parts += w * r * (2 * np.pi / NTH) * np.array([(dZt ** 2).mean(0).sum(), (adv ** 2).mean(0).sum(), (vis ** 2).mean(0).sum()])
@@ -82,5 +86,6 @@ for (a_, b_), pK, (a2, b2), p2 in zip(els[:-1], p, els[1:], p[1:]):
     print('node r=%6.2f  ||[d_r w]||_L2(Gamma)=%.2e  eta_G=%.2e' % (R, nG, eG), flush=True)
 Y = np.sqrt(sum(rw[4] ** 2 for rw in rows) + sum(e ** 2 for e in etaG))
 Yt = np.sqrt(sum(tailK))
+if os.environ.get('KTW'): print('509 k-tail V-prime: |m|>=3 weighted %.2e ; |m|<=2 unweighted %.2e, r^2-weighted %.2e' % tuple(np.sqrt(v) for v in _KTW))
 print('tail (|k|>K, |m|>M_e) part: %.2e [m-tail %.2e, k-tail %.2e] ; Y total ~ %.2e' % (Yt, np.sqrt(sum(tailM)), np.sqrt(sum(tailT)), Y + Yt))
 print('Y estimate (r < %g, radial part only): %.2e' % (RMAX, Y))
