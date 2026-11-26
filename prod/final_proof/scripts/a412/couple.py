@@ -105,6 +105,12 @@ if wprev is not None:
     keepP = ~(inW & (PX >= X0P))   # gal sources kept where WPREV has no coverage (x < its origin)
 else:
     keepP = np.ones_like(inW)
+def BS_srcs(k):
+    out_ = []
+    if wprev is not None and k == 0:
+        _o = (WdA > 0); out_.append((WX[_o], WY[_o], Wom[k][_o] * WdA[_o]))
+    if wprev is not None and k in FA: out_.append((FX, FY, FA[k] * FW))
+    return out_
 def BS(k, tx, ty):
     """psi of omega_k (all sources) at targets: -(1/2pi) int omega log|x - x'| dA'"""
     res = np.zeros(len(tx), complex)
@@ -141,9 +147,17 @@ for k in range(0, K + 1):
         _Tg = gb.trace_coeffs(core.basis, c, RP)[K + k]; _L = gb._lift_trace(K, M)
         if not np.isscalar(_L): _Tg = _Tg + _L[K + k]
         if k == 0: _Tg = _Tg + gb._base_trace(RP, M).T
-        _txo, _tyo = RP * np.cos(thh), RP * np.sin(thh); _e = 1e-3
-        _b0 = np.fft.fft(BS(k, _txo, _tyo)) / NH
-        _b1 = (np.fft.fft(BS(k, (RP + _e) * np.cos(thh), (RP + _e) * np.sin(thh))) / NH - _b0) / _e
+        _txo, _tyo = RP * np.cos(thh), RP * np.sin(thh)
+        # exact Fourier coefficients of BS_out on r = RP (all sources at rho > RP): no near-singular quadrature
+        _b0 = np.zeros(NH, complex); _b1 = np.zeros(NH, complex)
+        for sx, sy, q in BS_srcs(k):
+            rho_ = np.hypot(sx, sy); phi_ = np.arctan2(sy, sx); ok = rho_ > RP; rho_, phi_, q_ = rho_[ok], phi_[ok], q[ok]
+            _b0[0] += -np.sum(q_ * np.log(rho_)) / (2 * np.pi)
+            for m in range(1, MH + 1):
+                w_ = q_ * (RP / rho_) ** m
+                cp = np.sum(w_ * np.exp(-1j * m * phi_)); cm = np.sum(w_ * np.exp(1j * m * phi_))
+                _b0[m % NH] += cp / (2 * m) / (2 * np.pi); _b0[-m % NH] += cm / (2 * m) / (2 * np.pi)
+                _b1[m % NH] += cp / (2 * RP) / (2 * np.pi); _b1[-m % NH] += cm / (2 * RP) / (2 * np.pi)
         _y0 = np.fft.fft(_tyo) / NH if k == 0 else 0 * _b0; _y1 = np.fft.fft(np.sin(thh)) / NH if k == 0 else 0 * _b0
         for m in range(-MH, MH + 1):
             h0 = _Tg[M + m, 0] - _b0[m % NH] - _y0[m % NH]

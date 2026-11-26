@@ -271,3 +271,29 @@ fit H off the strip only, or use near-singular quadrature for BS_out.
 
 Consequence for the R = 40 coupling: its blocker is the same exterior construction (lateral data and off-strip trace at
 small RP), not W.
+
+## R = 60 architecture works (Nov 25, evening)
+
+**Setup**
+- **gal.** R = 60, size '6,10,128,10,G8:2:24:3:48:4,Z8:96' (25 elements, PC nnz 3.06e8). The lift is folded into the state, transferred from Ls5 by xferR.py.
+- **W.** Unchanged grid (X0 = 40, XE 40, 50, 60, …), nudged on x ∈ [40, 55] (inside r < 60), KW = 6.
+- **Exterior.** HMODE = c, RHS = 45, 52, 60, HD = 1. Lift-fine is dropped (no double count).
+
+**Steps** (ΔΩ is measured from 0.3831607 at R = 100)
+
+| step | Ω | Cd | ΔΩ |
+|---|---|---|---|
+| gal at R = 60, driven by Ls5's own r = 60 data (g60) | 0.3831632 | 1.405221 | 2.5e-6 |
+| W pass 1 → ‖g(W) − g60‖ = **7.1e-4** (‖g60‖ 1.20). This is already below the R = 100 pass-5 floor of 1.5e-3. | | | |
+| gal pass 1 | 0.3831532 | 1.405202 | |
+| W pass 2: ‖F₁‖ = 3.0e-4, F₁/F₀ = **0.42**, cos 0.25. The loop contracts; no neutral mode, unlike R = 40. | | | |
+| gal pass 2 | 0.3831631 | 1.405220 | |
+
+Ω oscillates ±1e-5 while the mismatch shrinks geometrically, so Ω converges to about 0.383159 ± 5e-6.
+
+**Y on the R = 60 coupled orbit** (yest, r < 60): m-tail 1.98e-4, k-tail 6.2e-6, radial 1.7e-6, **Y ≈ 2.0e-4**. At R = 100 it was
+about 6.4e-4. Interface defect: 3.0e-4 and falling, against a 1.5e-3 floor at R = 100. So R = 60 beats R = 100 on both counts.
+
+**Why R = 40 failed and R = 60 works.** The lift double count, then an interface only 2 units past W's inflow, which left a
+near-neutral loop (0.88). At R = 60, W runs 20 units of nudged overlap before the interface. The exterior fit with
+c-only plus the |m| ≤ 1 terms, on circles up to RP, is accurate.
