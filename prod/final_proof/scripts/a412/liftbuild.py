@@ -12,10 +12,10 @@ Harmonic convention: field(t, theta) = sum_k sum_m c[k, m] e^{i(k Omega t + m th
 import os, sys, numpy as np
 wf, X0W, size, out = sys.argv[1], float(sys.argv[2]), sys.argv[3], sys.argv[4]
 ML = int(sys.argv[5]) if len(sys.argv) > 5 else 384
-os.environ['GAL_R'] = '100'
+os.environ['GAL_R'] = os.environ.get('LIFT_R', '100')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../gal')
 import gal_core as gc
-C = gc._core_for(size); K = C.K; rq = np.asarray(C.rq, float); R = 100.0; nu = 0.04
+C = gc._core_for(size); K = C.K; rq = np.asarray(C.rq, float); R = float(os.environ.get('LIFT_R', '100')); nu = 0.04
 Wd = np.load(wf); s1, first, last, XE = Wd['s1'], Wd['first'], Wd['last'], Wd['XE']; NEw = int(Wd['NE']); eta = Wd['eta']
 ns, ne = len(s1), NEw + 1
 KW = max(int(k[2:]) for k in Wd.files if k.startswith('ps') and k[2:].isdigit())

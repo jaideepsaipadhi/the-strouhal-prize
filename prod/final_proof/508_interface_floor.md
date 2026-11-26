@@ -335,3 +335,21 @@ against 2.0e-4 at R = 60, a gain that the bias outweighs.
 - **Where the m-tail actually lives at R = 60.** r 40–60 carries about 1.9e-4 of the 2.0e-4. That is the wake region x > 41, which the wake lift
   already covers. The lift table is band-limited to ML = 128 (lift12p_*_m128). A lift resolved to ML ≈ 256 from W's wake-coordinate
   fields would carry the sharp wake content analytically, leaving gal's correction smooth at M = 128. That is a cheaper lever than raising M.
+
+## High-ML lift at R = 60: first measurement
+
+- **Build.** liftbuild.py now takes LIFT_R (it was hardwired to R = 100). The lift is built from W60_5w (the R = 60 coupled W) with ML = 256:
+  /tmp/lift60_m256.npz plus _fine, in 5 s.
+- **No-resolve test.** The R = 60 orbit R60_4 has its old lift folded into the state. I split it as state = (R60_4 − L₂₅₆ on |m| ≤ 128) + L₂₅₆, with LSQ fit
+  residual 2.5e-7, and measured Y with yest (NTH 1536):
+
+  | | m-tail | k-tail | radial / in-band | Y |
+  |---|---|---|---|---|
+  | baseline (folded lift, M = 128) | 1.98e-4 | 6.2e-6 | 1.7e-6 | 2.00e-4 |
+  | explicit ML = 256 lift | **1.35e-4** | 6.2e-6 | 1.33e-5 | 1.48e-4 |
+
+  The in-band part rose because the gal part was not re-solved against the new lift.
+- **Reading.** The high-ML lift removes about a third of the m-tail. The rest is not W's resolution. The likely sources are the lift's own
+  windows (χ(x) ramp on x = 41–46, σ(η) cut on |η| = 5–7.5) and the gal-part × lift products. Re-solving the coupled loop with the
+  lift would bring Y to about 1.4e-4 at best, a 1.4× gain for a full re-plumb (lift-aware W coupling, closure traces with lift).
+  Not pursued yet. Smoothing or widening the lift windows is the cheaper next probe.
