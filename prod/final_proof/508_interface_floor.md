@@ -325,3 +325,13 @@ The loop converges. Ω settles near **0.383177**, which is **+1.8e-5 off** the R
 not unconvergence. The likely cause is the same one as at R = 40, at a smaller scale: the interface sits only 4 units past the
 nudge end and 10 past W's inflow. **R ≈ 60 is the inner limit for the current W.** Y_gal(50) would be about 1.2e-4
 against 2.0e-4 at R = 60, a gain that the bias outweighs.
+
+## Raising M at R = 60: the PC route
+
+- **Oseen PC (bm = 1) with M = 144.** The band-edge forcing problem is unchanged (above).
+- **'coupled' PC mode.** Unsupported with a Z zone token. Without the zone ('6,10,144,10,G8:2:24:3:48:4', 609835 dofs), assembly with
+  GAL_PC_MODE=coupled and BM=1 takes about 15 min per k-block (gal_jac.block einsum). It had reached k = 2 of 0..10 after 45 min, so about 3.5 h per
+  PC build before any GMRES. Stopped as infeasible.
+- **Where the m-tail actually lives at R = 60.** r 40–60 carries about 1.9e-4 of the 2.0e-4. That is the wake region x > 41, which the wake lift
+  already covers. The lift table is band-limited to ML = 128 (lift12p_*_m128). A lift resolved to ML ≈ 256 from W's wake-coordinate
+  fields would carry the sharp wake content analytically, leaving gal's correction smooth at M = 128. That is a cheaper lever than raising M.
