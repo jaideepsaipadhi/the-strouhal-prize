@@ -52,3 +52,28 @@ The run was stopped at k = 7.
 **Decisive check for (iii) and (i), next.** Compare one period-map application of integ6c, on a smooth start vector, against floq.py's / integ1's independent stepper on the same orbit, domain and data. 489's
 integ1 reproduced floq.py's 0.629. If they disagree, the operator is wrong. If they agree, it is the domain and BC. Until this is settled, **b cannot be estimated from these steppers, and the Y₀ proxies of 520/521
 carry an extra uncertainty factor of up to ~1.5–1.8 from possible spurious growth over one period.**
+
+## Correction: complex Arnoldi was invalid, but real Arnoldi confirms the spurious growth
+- **Why complex Arnoldi was wrong.** In rfft coefficients the period map is only **R-linear**: irfft drops the imaginary part of m = 0, and the background couples c_m with conj(c_m).
+  So complex Arnoldi (the runs above) is invalid. The real Arnoldi (arnoldi_r.py, (Re, Im) stacked, Im(m = 0) ≡ 0) converges to:
+  - k = 16: |μ| = **1.401, 1.401**, 1.154, 1.154, 0.958, 0.958, 0.886, 0.886;
+  - μ₁ = 1.359 + 0.342i, phase 0.039 cycles per period.
+- **Time step: ruled out.** One period on the top Ritz vector gives |Mx|/|x| = 1.4150 at H = 0.04 (410 steps) and **1.4150 at H = 0.02** (820 steps), identical to 4 digits.
+- **Where the mode lives:** |u|² shares by radius are 0.43 at r = 8–20, 0.40 at 20–40, 0.10 at 3–8, and only 0.014 at 44–48. 86% is in the wake sector at r < 36. It is low-m
+  (m = 1–5 carry 55%) and smooth. **It is an interior wake mode, not a boundary layer.**
+
+## Mechanism (most likely): the outer condition makes the wake *confined*
+m0free sets ψ_m(RO) = 0 for m ≥ 1, which means **u_r = imψ/r = 0 at RO**. For the perturbation the outer circle is impermeable: a closed box with an open-flow base state passing through it.
+Confined wakes have different, and less stable, global modes than free wakes. The true condition is the exterior potential match: ψ continuous with ψ_r(RO) = −|m|ψ/RO, and the exterior kinetic energy
+m|ψ(RO)|² in the mass form.
+
+My 519 'lap' attempt added both, but it omitted the viscous boundary term. Integrating ⟨νΔω, φ⟩ by parts twice with the natural ω_r = 0 and φ_r = −mφ/RO leaves **+ν m ω(RO) φ(RO)**, a
+rank-one, non-symmetric term per m. That is why 'lap' blew up.
+
+## Next
+Implement 'ext' correctly:
+- **Basis:** a per-m basis change at the RO vertex, V₀ → V₀ + α_m V₁ with α_m from the ψ_r condition, with V₁ eliminated. That keeps the banded SPD structure for Mass and the symmetric part of A.
+- **Boundary term:** the rank-one term ν m ω(RO)φ(RO) is treated explicitly in Fexp, or by Sherman–Morrison in the implicit solve.
+- **Checks:** the spurious pair should disappear, leaving the neutral 1 and 0.63.
+
+The per-m basis change also has to reach the quadrature evaluation. That means a per-m correction column in bmul, since only one dof changes.

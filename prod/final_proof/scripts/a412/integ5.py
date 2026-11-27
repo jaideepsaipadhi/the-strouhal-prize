@@ -240,6 +240,10 @@ if __name__ == '__main__':
                 sel = rq[:, None] * np.ones_like(X) > 36; L2o = np.sqrt((((ur ** 2 + ut ** 2) * rho ** 2 * dA)[sel]).sum())
                 print('  eta %.2f: |rho v|_L2 %.3e  |rho omega|_L2 (H1 seminorm) %.3e   [r>36 share of L2: %.2f]' % (eta, L2, H1, L2o / L2), flush=True)
             e2 = (ur ** 2 + ut ** 2) * dA; tot = e2.sum()
+            Em = ((np.abs(1j * ms * Pp[0] * ri[:, None]) ** 2 + np.abs(Pp[1]) ** 2) * wr[:, None]).sum(0); Em[1:] *= 2; Em /= Em.sum()
+            print('   m-spectrum of |u|^2: top', ' '.join('m%d:%.2f' % (m, Em[m]) for m in np.argsort(-Em)[:6]), flush=True)
+            Er = ((ur ** 2 + ut ** 2) * dA).sum(1)
+            for rlo, rhi in ((1, 3), (3, 8), (8, 20), (20, 40), (40, 44), (44, 46), (46, 48.1)): sel = (rq >= rlo) & (rq < rhi); print('   r %g-%g: %.3f' % (rlo, rhi, Er[sel].sum() / tot), flush=True)
             for nm, msk in (('wake |th|<20', np.abs(np.angle(np.exp(1j * th_))) < 0.35), ('lateral 20-120', (np.abs(np.angle(np.exp(1j * th_))) >= 0.35) & (np.abs(np.angle(np.exp(1j * th_))) < 2.1)), ('upstream >120', np.abs(np.angle(np.exp(1j * th_))) >= 2.1)):
                 for rlo, rhi in ((1, 36), (36, 56), (56, 60.1)):
                     sel = (rq >= rlo) & (rq < rhi); print('   %s r %g-%g: L2^2 share %.3f' % (nm, rlo, rhi, e2[np.ix_(sel, msk)].sum() / tot), flush=True)

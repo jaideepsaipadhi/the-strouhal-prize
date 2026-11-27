@@ -90,7 +90,8 @@ static void Fexp(const cplx *y, double t, cplx *out) {
     for (long i = 0; i < nq * NM; i++) tmp[i] = I * (double)(i % NM) * om[i] * ri[i / NM]; tophys(tmp, f2);
     for (long i = 0; i < nq * NM; i++) tmp[i] = I * (double)(i % NM) * P[0][i] * ri[i / NM]; tophys(tmp, f3);
     tophys(P[1], f4);
-    for (long i = 0; i < sz; i++) Nph[i] = bgc[0][i] * f1[i] + bgc[1][i] * f2[i] + f3[i] * bgc[2][i] - f4[i] * bgc[3][i];
+    { static int noom = -1; if (noom < 0) noom = getenv("NOOM") ? 1 : 0;
+      for (long i = 0; i < sz; i++) Nph[i] = bgc[0][i] * f1[i] + bgc[1][i] * f2[i] + (noom ? 0.0 : f3[i] * bgc[2][i] - f4[i] * bgc[3][i]); }
     if (SPS > 0) { tophys(om, f1); for (long q = 0; q < nq; q++) { double rr = 1.0 / ri[q]; if (rr <= SPR0) continue; double x = (rr - SPR0) / (SPR1 - SPR0); double sg = SPS * x * x;
         for (long j = 0; j < NTG; j++) Nph[q * NTG + j] += sg * f1[q * NTG + j]; } }   /* 522: absorbing sponge on omega */
     fftw_execute_dft_r2c(pr2c, Nph, spec);
