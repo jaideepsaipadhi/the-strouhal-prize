@@ -69,3 +69,30 @@ r = 30–36 carries "interior-type" harmonic content, r^{+|m|}, i.e. it is drive
 
 That is far too small to produce a trace mismatch of 8.5e-3. **So the inconsistency is (b): couple.py's source and exterior assembly when the fitting circles and the interface sit inside
 W's x-range near the body.** This needs an audit of couple.py's prep/post (BS_srcs, which vorticity it takes from gal vs W on the overlap, and the H-fit circles), and that is the next item.
+
+## Audit result: the cause is W's s-resolution near the body, not couple.py
+W vs gal time-mean vorticity on the overlap inside the disc (W nodes with r < 36):
+
+| W domain edges near the body | x 25–28 | 28–33 | 33–36 |
+|---|---|---|---|
+| 25, 36, 60, … (one domain over 25–36) | 1.3e-3 | 2.2e-3 | 3.2e-3 |
+| **25, 30, 36, 44, 52, 60, …** (far domains merged: 295, 559, 1057, 2000) | **4.0e-5** | **5.9e-5** | **7.6e-5** |
+
+max|ω_gal| is 0.06–0.10. The near wake varies fast in s = ln x at x ≈ 25–36. One Chebyshev domain of 17 nodes over [25, 36] was under-resolved, at 2–5% relative.
+couple.py's source split is fine.
+
+Post stage with the refined W (W36_3), as the R = 36 closure:
+
+| | R = 36, coarse W | **R = 36, refined W** | R = 60 (509h) |
+|---|---|---|---|
+| H-fit interior residue | 1.4e-3 | **1.0e-4** | 1.8e-5 |
+| max\|ψ trace gal − ext\| (k = 0 / 1) | 1.6e-3 / 8.5e-3 | **1.0e-4 / 1.0e-4** | ~1e-6 |
+| max\|F_A\| | 1.5e-1 | **8.7e-4** | 1.5e-5 |
+
+The mismatch is down 80× and the coupling is now iterable, but it is still about 60× above R = 60, set by W's accuracy at x ≈ 25–36: 6e-5 absolute against R = 60's ~1e-5 at x ≈ 40.
+W is memory-capped at 14 domain edges (7 GB). So more near-body resolution has to come from trading far domains, or from higher ND only in the first two domains.
+
+## Next
+1. Iterate the R = 36 coupling: secant on g, with gal Newton at R = 36 taking about 8 min, and W warm-started (same grid now) at about 20 min.
+2. Measure Ω*, and Y₀ via the 520 forced response on r ≤ 36 plus W's own residual. The expectation from 520 is about 6.5e-5 on gal's part.
+3. If F stalls near 1e-4, refine W's first domains: per-domain ND is not supported yet, so it needs a small change to w_s3.

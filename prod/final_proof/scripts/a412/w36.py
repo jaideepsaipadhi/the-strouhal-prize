@@ -2,7 +2,7 @@ import json,subprocess,sys,os,time,shutil
 S='6,10,128,10,G8:2:24:3,Z8:96'; O=sys.argv[1]; ORB=sys.argv[2]; WPREV=sys.argv[3]; WARM=sys.argv[4]; stage=sys.argv[5]
 e=json.load(open('/tmp/Ws1/wenv.json'))
 for k in ('NUDGE','INFLOW','DUMP','LAT'): e.pop(k,None)
-XE='25,36,60,83,114,156,215,295,406,559,769,1057,1454,2000'
+XE='25,30,36,44,52,60,83,114,156,215,295,559,1057,2000'
 e.update(ORB=ORB,SIZE=S,GAL_R='36',RP='36',X0W='25',XEW=XE,X0='25',XE=XE,XN='33',MALLOC_ARENA_MAX='2')
 e.pop('GAL_WAKELIFT',None); e.pop('LIFT',None); e.pop('GAL_WAKELIFT_FINE',None); e.update({k:os.environ[k] for k in ('HMODE','RHS','MH','OMTRACE','GOWN','HD','X0P') if k in os.environ})
 if 'prep' in stage:
