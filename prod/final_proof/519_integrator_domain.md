@@ -67,3 +67,23 @@ mid zone itself, not a local condition.
 ## Next
 Build the mid-zone block, the 467 kernels: weighted vorticity on x ∈ [7, 100] in a strip, advected by U, with velocity from analytic BS of the whole vorticity. Couple it to the near
 block through A2's annulus. The cost driver is the mid-zone size, about 1.5e3 unknowns per 488. In C that is small next to the near block.
+
+## Outer-radius convergence of the near field (nat1, one period, data in r < 7, compared on r < 7)
+Velocity norm (|ψ_r|² + m²|ψ|²/r²), which is gauge-free. Raw ψ overstates the m = 0 difference by its additive constant.
+
+| RO | vs RO = 60 |
+|---|---|
+| 14 | 9.1e-2 |
+| 20 | 6.3e-2 |
+| 36 | 2.8e-2 |
+
+These were the gal-mesh runs at RO = 36/60: 144/200 dofs per m, 10–17 min per period in C.
+- **Convergence is algebraic, about c/RO with c ≈ 2.5,** which extrapolates to about 4% still at RO = 60. This is the Biot–Savart far field of the vorticity that left: an algebraic tail,
+  not a truncation-resolution issue.
+- **Split by m (ψ metric):** m = 0 carries 80% of the RO = 14 difference and 52% of the RO = 36 one, and m = 1 carries 34% at RO = 36. So it is the **monopole and dipole** of the exited
+  vorticity, i.e. net circulation and impulse carried downstream.
+- **Consequence.** No finite polar domain gets the columns to 1% by size alone. The fix is the far→near multipole coupling already in 474, made explicit in the integrator:
+  - accumulate the circulation and dipole fluxes of ω leaving through r = RO;
+  - add their exterior potential, ψ_0 ∝ Γ log r and ψ_1 ∝ (p·e_θ)/r, as boundary data at RO.
+
+  That is a 2–4 dof-per-time-step exact correction, local in time, so it is cheap. It should take care of most of the c/RO tail, and the remaining m ≥ 2 part decays like RO^{−m}.
