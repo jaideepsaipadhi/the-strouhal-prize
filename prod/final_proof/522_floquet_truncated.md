@@ -130,3 +130,26 @@ and a sponge works there. Interior pieces carry over: the C stepper's FFT produc
 solve inside Fexp.
 
 That is the next build.
+
+## Velocity sponge: the spurious instability is gone
+- **Setup.** Rayleigh friction −σ(r)u on the perturbation *velocity*, with σ = (r − 36)²/12² on [36, 48]. In the ψ-Galerkin form it is the symmetric, kinetic-energy-dissipative term ∫σ(ψ′φ′ + m²ψφ/r²)r dr,
+  folded into A, so it is implicit and banded. m0free at RO = 48, R48_1 orbit, |m| ≤ 96, real Arnoldi, k = 16.
+- **Ritz values** (converged to about 1e-4 by k = 12–16):
+
+  **μ = 1.0892, 0.8647, 0.360 ± 0.431i (|μ| = 0.562), 0.078 ± 0.505i (0.511), 0.424…**
+
+- **Reading.**
+  - **The confined-wake pair (1.40) is gone.** The sponge absorbs the perturbation velocity before it reaches the impermeable m0free circle. This confirms 522's confinement diagnosis.
+  - **The spectrum now resembles the true one** (floq.py and 489: neutral 1, second pair 0.629), but the neutral mode sits at **1.089**, not 1. The phase mode ∂_t x̄ solves the linearisation only if x̄ solves *this* model's
+    equations. x̄ is gal's orbit at R = 48 with the W closure, and the model differs from that in the sponge layer and the outer condition. So the 9% shift measures the model mismatch on the slowest mode,
+    and the second complex pair, 0.562 vs 0.629, is off by about 11% as well.
+  - **The real multiplier 0.865 is new.** It is not among floq's leading multipliers, so it may be a sponge/boundary-related slow mode.
+- **Rough b, with caveats.** Bordering removes the neutral direction. The rest gives ‖(I − M)⁻¹‖ ≳ 1/(1 − 0.865) ≈ 7.4 from the real mode, and the transient factor Φ* plus the Duhamel factor T come on top,
+  so b ~ 7.4 × Φ*(~3–30) ~ 20–200. That is not yet an estimate to rely on: the 0.865 mode may be an artefact, and the model is about 10% off on the physical modes.
+
+## Status / next
+The ψ-Galerkin polar model with a velocity sponge is the first stable truncation. It is not quantitatively faithful at the 1% level: the neutral mode is 1.089, the second pair is 11% off.
+**Next.**
+1. Check σ and r₀ sensitivity (σ 0.5/2, r₀ 30/40) and RO = 60 against R60_4. If the spectrum moves toward (1, 0.629) as the sponge moves out and weakens, the model converges, and b can be read off at the converged
+   setting via ‖(I − M)⁻¹‖ on the bordered complement, computed by GMRES with this stepper.
+2. Otherwise go to the ω-formulation (above).

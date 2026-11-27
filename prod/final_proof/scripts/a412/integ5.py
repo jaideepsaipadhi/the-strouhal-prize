@@ -72,6 +72,10 @@ def proj(Nm):   # <N, phi_n> per m
 def Fexp(y, t):   # M^-1 (-<N>)
     b = -proj(Nmodes(y, t)); return np.stack([sla.lu_solve(MLU[m], b[:, m]) for m in ms], 1)
 def Fimp(y): return np.stack([sla.lu_solve(MLU[m], -nu * AA[m] @ y[:, m]) for m in ms], 1)
+if os.environ.get('VSPONGE'):   # 522: Rayleigh friction on the perturbation VELOCITY, -sigma(r) u, in an outer annulus: kinetic-energy dissipative, folded into A (implicit)
+    _s0 = float(os.environ['VSPONGE']); _r0 = float(os.environ.get('VSR0', RO - 12)); sig = _s0 * np.clip((rq - _r0) / (RO - _r0), 0, None) ** 2
+    for m in ms: AA[m] = AA[m] + ((Bd[1] * (wr * sig)[:, None]).T @ Bd[1] + m * m * (Bd[0] * (wr * sig * ri ** 2)[:, None]).T @ Bd[0]) / nu
+    print('velocity sponge %g on [%g, %g]' % (_s0, _r0, RO), flush=True)
 TT = {}
 if _bcR == 'ext':   # 522: exterior potential match. m>=1: psi_r(RO) = -m psi/RO (constraint), Mass += m v0 v0^T (exterior KE), A += m v0 lapRO^T (viscous bdry term, omega_r = 0)
     v0 = Bend[0][keep]; v1 = Bend[1][keep]; B2e = np.asarray(B.eval(np.array([RO - 1e-12]), 2)).reshape(-1)[keep]
