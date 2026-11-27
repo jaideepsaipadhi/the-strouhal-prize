@@ -18,7 +18,7 @@ extern void fftw_execute_dft_r2c(const fftw_plan, double *, cplx *);
 
 static long nb, nq, MM, NTG, KO, M, K, NST, ND, NM, NH;
 static double Om, nu, H, *tau, *Q, *QD, *QE, *dv, *ri, *Bd[4], *Pw, *Minv, *MinvA, *Sd, *Cre, *Cim;
-static fftw_plan pc2r, pr2c;
+static fftw_plan pc2r, pr2c; static fftw_plan p1c2r, p1r2c; static long HASB = 0; static double *bv0, *bv1, *bb2, bRO, *URre, *URim, PEN = 1.0;
 static cplx *spec; static double *phys;   /* work: nq x NH spectral, nq x NTG physical */
 
 static double *rd(FILE *f, long n) { double *a = malloc(n * sizeof(double)); if (fread(a, sizeof(double), n, f) != (size_t)n) { fprintf(stderr, "short read\n"); exit(1); } return a; }
@@ -65,6 +65,15 @@ static void Fexp(const cplx *y, double t, cplx *out) {
     cplx *b = P[0];   /* reuse: nb <= nq assumed */
     for (long n = 0; n < nb; n++) { cplx *bn = b + n * NM; memset(bn, 0, NM * sizeof(cplx)); const double *pw = Pw + n * nq;
         for (long q = 0; q < nq; q++) { double w = pw[q]; if (w == 0.0) continue; const cplx *tq = tmp + q * NM; for (long m = 0; m < NM; m++) bn[m] += w * tq[m]; } }
+    if (HASB) {   /* 522: upwind inflow penalty  rhs += RO * PEN * [min(U_r,0) omega](RO)_m  at the RO-vertex row */
+        static cplx *wm = NULL; static double *wph, *uph; if (!wm) { wm = malloc(NH * sizeof(cplx)); wph = malloc(NTG * 8); uph = malloc(NTG * 8); }
+        memset(wm, 0, NH * sizeof(cplx));
+        for (long m = 0; m < NM; m++) { cplx s = 0; double m2 = (double)(m * m); for (long n = 0; n < nb; n++) s += (bb2[n] + bv1[n] / bRO - m2 * bv0[n] / (bRO * bRO)) * y[n * NM + m]; wm[m] = -s; }
+        fftw_execute_dft_c2r(p1c2r, wm, wph);
+        for (long j = 0; j < NTG; j++) { double u = 0; for (long k = 0; k <= KO; k++) u += URre[k * NTG + j] * cos(k * Om * t) - URim[k * NTG + j] * sin(k * Om * t); uph[j] = (u < 0 ? u : 0) * wph[j]; }
+        fftw_execute_dft_r2c(p1r2c, uph, wm);
+        for (long m = 0; m < NM; m++) { cplx pm = wm[m] / (double)NTG * bRO * PEN; for (long n = 0; n < nb; n++) if (bv0[n] != 0.0) b[n * NM + m] -= bv0[n] * pm; }
+    }
     #pragma omp parallel for schedule(static)
     for (long m = 0; m < NM; m++) { const double *A = Minv + m * nb * nb;
         for (long i = 0; i < nb; i++) { cplx s = 0; const double *Ai = A + i * nb; for (long j = 0; j < nb; j++) s += Ai[j] * b[j * NM + m]; out[i * NM + m] = -s; } }
@@ -97,6 +106,11 @@ int main(int argc, char **argv) {
     long sz = nq * NTG; Cre = malloc((KO + 1) * 4 * sz * sizeof(double)); Cim = malloc((KO + 1) * 4 * sz * sizeof(double));
     for (long k = 0; k <= KO; k++) for (int j = 0; j < 4; j++) { double *a = rd(f, sz); memcpy(Cre + (k * 4 + j) * sz, a, sz * 8); free(a); a = rd(f, sz); memcpy(Cim + (k * 4 + j) * sz, a, sz * 8); free(a); }
     long ny = nb * NM; double *yr = rd(f, ny), *yi = rd(f, ny); fclose(f);
+    if (argc > 3) { FILE *g = fopen(argv[3], "rb"); long nbb; if (fread(&nbb, 8, 1, g) != 1 || nbb != nb) { fprintf(stderr, "bdry nb mismatch\n"); return 1; }
+        double *a = rd(g, 3 * nb + 1); bv0 = a; bv1 = a + nb; bb2 = a + 2 * nb; bRO = a[3 * nb];
+        URre = malloc((KO + 1) * NTG * 8); URim = malloc((KO + 1) * NTG * 8);
+        for (long k = 0; k <= KO; k++) { if (fread(URre + k * NTG, 8, NTG, g) != (size_t)NTG || fread(URim + k * NTG, 8, NTG, g) != (size_t)NTG) return 1; }
+        fclose(g); HASB = 1; if (getenv("PEN")) PEN = atof(getenv("PEN")); fprintf(stderr, "inflow penalty on, RO %g, PEN %g\n", bRO, PEN); }
     cplx *y = malloc(ny * sizeof(cplx)); for (long i = 0; i < ny; i++) y[i] = yr[i] + I * yi[i];
     if (nb > nq) { fprintf(stderr, "nb > nq\n"); return 1; }
     spec = malloc(nq * NH * sizeof(cplx)); phys = malloc(sz * sizeof(double));
@@ -104,6 +118,9 @@ int main(int argc, char **argv) {
     om = malloc(nq * NM * sizeof(cplx)); omr = malloc(nq * NM * sizeof(cplx)); tmp = malloc(nq * NM * sizeof(cplx));
     f1 = malloc(sz * 8); f2 = malloc(sz * 8); f3 = malloc(sz * 8); f4 = malloc(sz * 8); Nph = malloc(sz * 8);
     int n_ = (int)NTG; pc2r = fftw_plan_many_dft_c2r(1, &n_, (int)nq, spec, NULL, 1, (int)NH, f1, NULL, 1, (int)NTG, FFTW_ESTIMATE);
+    { int n1 = (int)NTG; cplx *ti = malloc(NH * sizeof(cplx)); double *to = malloc(NTG * 8);
+      p1c2r = fftw_plan_many_dft_c2r(1, &n1, 1, ti, NULL, 1, (int)NH, to, NULL, 1, (int)NTG, FFTW_ESTIMATE);
+      p1r2c = fftw_plan_many_dft_r2c(1, &n1, 1, to, NULL, 1, (int)NTG, ti, NULL, 1, (int)NH, FFTW_ESTIMATE); }
     pr2c = fftw_plan_many_dft_r2c(1, &n_, (int)nq, Nph, NULL, 1, (int)NTG, spec, NULL, 1, (int)NH, FFTW_ESTIMATE);
     /* SDC state */
     cplx **W = malloc(M * sizeof(cplx *)), **Wn = malloc(M * sizeof(cplx *)), **LI = malloc(M * sizeof(cplx *)), **NE = malloc(M * sizeof(cplx *)), **LIn = malloc(M * sizeof(cplx *)), **NEn = malloc(M * sizeof(cplx *));

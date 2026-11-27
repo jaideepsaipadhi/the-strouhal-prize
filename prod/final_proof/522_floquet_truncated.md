@@ -98,3 +98,35 @@ at RO for m ≥ 1. The same mechanism explains why 'allfree' was ill-posed (519)
 - add the result to the right-hand side at the v₀ (RO-vertex) dof for each m.
 
 The term is local in time and cheap, about one extra FFT per Fexp. Expected outcome: a stable, non-confining outer boundary, so the spurious |μ| = 1.40 pair goes and 1 and 0.63 remain.
+
+## Inflow penalty test (BCR = ext + upwind penalty at RO, explicit in Fexp; random unit start, T/10 = 41 steps)
+
+| PEN | ‖y(T/10)‖ |
+|---|---|
+| 0 | 9.7e2 |
+| 1 | 2.5e1 |
+| 5 | 1.8e2 |
+| 20 | overflow (explicit stiffness) |
+
+The penalty helps, 40× at PEN = 1, but nothing stabilises. In the ψ-Galerkin form the energy is kinetic, ⟨ω, ψ⟩, so the inflow flux ∮U·n ωψ is not sign-controlled by an ω-penalty.
+And explicit treatment of a strong penalty is stiff.
+
+## Conclusion of 522: stop patching outer conditions in the ψ-Galerkin polar model
+Every local ψ-condition I tried at RO fails one way or another:
+
+| condition | failure |
+|---|---|
+| Dirichlet velocity | cut layer at the wake exit (518) |
+| m0free | confinement, spurious \|μ\| = 1.40 |
+| allfree | ill-posed |
+| ext ± penalty | inflow-flux instability |
+
+The structural reason: in the stream-function form, the outer condition must do two jobs at once. It must let the perturbation's *velocity* through, which is elliptic and non-local, and it must prescribe
+*vorticity* on inflow, which is hyperbolic and angular. Per-mode conditions cannot do the second.
+
+**The formulation that separates the two jobs is the one 488 specified:** a vorticity unknown ω, with the velocity from the exact elliptic solve, i.e. Poisson for ψ with the exact exterior Laplace DtN ψ_r = −|m|ψ/R
+per mode. That is legitimate there because the elliptic problem has no inflow issue. The ω-equation, which is second-order advection–diffusion, gets a physical-space sponge or inflow ω = 0 near R,
+and a sponge works there. Interior pieces carry over: the C stepper's FFT products, banded solves, SDC and forcing all reuse. The change is the unknown (ω instead of ψ) and a per-mode Poisson
+solve inside Fexp.
+
+That is the next build.

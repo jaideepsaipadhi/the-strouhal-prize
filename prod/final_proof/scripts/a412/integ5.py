@@ -140,6 +140,18 @@ def strong_defect(y, yd, t):
     return d, omd
 def n2(Cm):   # L2 over (r, theta) from rfft-mode array (r, m>=0) with factor 2 for m>0
     f = np.ones(MM + 1) * 2; f[0] = 1; return ((np.abs(Cm) ** 2 * f[None, :]).sum(1) * 2 * np.pi * wr).sum()
+def export_bdry(path):   # 522: boundary data for the inflow penalty: v0, v1, B2 at RO (nb each), RO, and U_r(RO, theta) time harmonics (real form k = 0..KO)
+    rR = np.array([RO - 1e-12]); v0_ = np.asarray(B.eval(rR, 0)).reshape(-1)[keep]; v1_ = np.asarray(B.eval(rR, 1)).reshape(-1)[keep]; b2_ = np.asarray(B.eval(rR, 2)).reshape(-1)[keep]
+    psR = [np.tensordot(c_, core.basis.eval(rR, dd), axes=([2], [1])) for dd in range(4)]
+    ur_R, _, _, _ = core._derive(psR, rR); br_, _, _, _ = core.base_fields(rR); ur_R[KG] += br_[KG]
+    with open(path, 'wb') as fh:
+        np.array([nb], dtype=np.int64).tofile(fh); np.r_[v0_, v1_, b2_, RO].astype(float).tofile(fh)
+        for k in range(KO + 1):
+            A = np.zeros(NTG, complex); Am = np.zeros(NTG, complex)
+            A[np.mod(mv.astype(int), NTG)] += ur_R[k + KG][:, 0]; Am[np.mod(mv.astype(int), NTG)] += ur_R[-k + KG][:, 0]
+            P = np.fft.ifft(A) * NTG + (np.conj(np.fft.ifft(Am) * NTG) if k > 0 else 0)
+            P.real.astype(float).tofile(fh); P.imag.astype(float).tofile(fh)
+    print('boundary data exported', path, flush=True)
 def export(path, y0, nst):   # 518: dump everything the C stepper (integ5c.c) needs; little-endian doubles
     ds = sorted(set([round(H * (tau[m + 1] - tau[m]), 14) for m in range(M - 1)] + [round(H * QD[m, m], 14) for m in range(1, M)]))
     hdr = np.array([nb, len(rq), MM, NTG, KO, M, K, nst, len(ds)], dtype=np.int64)
@@ -232,6 +244,7 @@ if __name__ == '__main__':
     else:
         rng = np.random.default_rng(1); y = (rng.standard_normal((nb, MM + 1)) + 0j) * np.exp(-ms / 6.0)[None, :] * 1e-2
     nst = int(os.environ.get('NSTEP', 150)); t = 0.0; t1 = time.time()
+    if os.environ.get('EXPORTB'): export_bdry(os.environ['EXPORTB'])
     if os.environ.get('EXPORT'): export(os.environ['EXPORT'], y, nst); sys.exit()
     if os.environ.get('FORCE'): export_force(os.environ['FORCE'])
     if os.environ.get('ZERO0'): y = y * 0
