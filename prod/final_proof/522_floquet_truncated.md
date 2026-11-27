@@ -33,3 +33,22 @@ Ritz values settle by k ≈ 10–14:
 2. **The certificate's own architecture** (457 A1): global dynamics, with the far zone carried by the mid-zone weighted vorticity and Z3. This is the real answer for b, and the original plan of 474/488.
 
 Option 1 is cheap: a few lines in the C stepper's N plus one Arnoldi run, about 35 min. It is next.
+
+## Sponge test: the outer condition is not the cause
+I put the sponge (SPONGE = 2, quadratic on r ∈ [40, 48], all angles, acting on ω) in integ6c's N and ran the same Arnoldi.
+
+| k | \|μ₁\| … \|μ₅\| |
+|---|---|
+| 6 | 1.77, 1.66, 1.05, 1.02, 0.65 |
+| 7 | **1.81, 1.73, 1.09, 1.00, 1.00** |
+
+The run was stopped at k = 7.
+
+**The sponge makes the spurious multipliers larger.** So absorbing the inflow/outflow arc does not remove them, and the inflow-arc hypothesis is **killed**. Some candidates remain:
+- **(i) The time integrator.** SDC with K = 6 sweeps at H = 0.04 over 410 steps. Its stability was checked only through 150-step defect runs, never through period-map spectra.
+- **(ii) The m0free m = 0 natural condition.** It may admit a growing mean mode, but that would be one multiplier, not two complex pairs.
+- **(iii) A sign or term error in the linearisation N** (U·∇ω + u·∇Ω̄). The forced-response and defect tests would not catch this, because they check self-consistency, not the operator.
+
+**Decisive check for (iii) and (i), next.** Compare one period-map application of integ6c, on a smooth start vector, against floq.py's / integ1's independent stepper on the same orbit, domain and data. 489's
+integ1 reproduced floq.py's 0.629. If they disagree, the operator is wrong. If they agree, it is the domain and BC. Until this is settled, **b cannot be estimated from these steppers, and the Y₀ proxies of 520/521
+carry an extra uncertainty factor of up to ~1.5–1.8 from possible spurious growth over one period.**

@@ -16,6 +16,7 @@ extern void fftw_execute_dft_c2r(const fftw_plan, cplx *, double *);
 extern void fftw_execute_dft_r2c(const fftw_plan, double *, cplx *);
 #define FFTW_ESTIMATE (1U << 6)
 
+static double SPS = 0, SPR0 = 1e9, SPR1 = 1e9;
 static long nb, nq, MM, NTG, KO, M, K, NST, ND, NM, NH, KB; static long *CID; static long NF = 0, *KF; static double *FRe, *FIm;
 
 static double Om, nu, H, *tau, *Q, *QD, *QE, *dv, *ri, *Bd[4], *Pw, *Cre, *Cim;
@@ -90,6 +91,8 @@ static void Fexp(const cplx *y, double t, cplx *out) {
     for (long i = 0; i < nq * NM; i++) tmp[i] = I * (double)(i % NM) * P[0][i] * ri[i / NM]; tophys(tmp, f3);
     tophys(P[1], f4);
     for (long i = 0; i < sz; i++) Nph[i] = bgc[0][i] * f1[i] + bgc[1][i] * f2[i] + f3[i] * bgc[2][i] - f4[i] * bgc[3][i];
+    if (SPS > 0) { tophys(om, f1); for (long q = 0; q < nq; q++) { double rr = 1.0 / ri[q]; if (rr <= SPR0) continue; double x = (rr - SPR0) / (SPR1 - SPR0); double sg = SPS * x * x;
+        for (long j = 0; j < NTG; j++) Nph[q * NTG + j] += sg * f1[q * NTG + j]; } }   /* 522: absorbing sponge on omega */
     fftw_execute_dft_r2c(pr2c, Nph, spec);
     /* Nm (nq x NM) = spec / NTG ; b = Pw Nm (nb x NM) */
     for (long q = 0; q < nq; q++) for (long m = 0; m < NM; m++) tmp[q * NM + m] = spec[q * NH + m] / (double)NTG;
@@ -145,6 +148,7 @@ int main(int argc, char **argv) {
     for (int d = 0; d < 4; d++) { P[d] = malloc(nq * NM * sizeof(cplx)); }
     om = malloc(nq * NM * sizeof(cplx)); omr = malloc(nq * NM * sizeof(cplx)); tmp = malloc(nq * NM * sizeof(cplx));
     f1 = malloc(sz * 8); f2 = malloc(sz * 8); f3 = malloc(sz * 8); f4 = malloc(sz * 8); Nph = malloc(sz * 8);
+    if (getenv("SPONGE")) { SPS = atof(getenv("SPONGE")); SPR0 = atof(getenv("SPR0")); SPR1 = atof(getenv("SPR1")); fprintf(stderr, "sponge %g on [%g, %g]\n", SPS, SPR0, SPR1); }
     int n_ = (int)NTG; pc2r = fftw_plan_many_dft_c2r(1, &n_, (int)nq, spec, NULL, 1, (int)NH, f1, NULL, 1, (int)NTG, FFTW_ESTIMATE);
     pr2c = fftw_plan_many_dft_r2c(1, &n_, (int)nq, Nph, NULL, 1, (int)NTG, spec, NULL, 1, (int)NH, FFTW_ESTIMATE);
     /* SDC state */
