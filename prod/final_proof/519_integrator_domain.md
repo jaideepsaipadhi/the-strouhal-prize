@@ -105,3 +105,20 @@ These were the gal-mesh runs at RO = 36/60: 144/200 dofs per m, 10–17 min per 
 - **m ≥ 1 is what remains,** about 6% at RO = 14. It is the interior harmonic field Σ (r/s)^m of the vorticity *outside* RO, which no local condition can supply. Natural conditions on every m are
   ill-posed on the upstream arc. So the remaining tail needs **explicit tracking of the exited vorticity**: the mid-zone block, or at least its m = 1 dipole flux, as the next
   correction. That is the build listed in the Next section above.
+
+## m0free convergence in RO (one period, data in r < 7, velocity norm on r < 7, reference RO = 60 m0free)
+
+| RO | total | m = 0 | m = 1 | m ≥ 2 |
+|---|---|---|---|---|
+| 14 | 6.6e-2 | 7.0e-3 | 4.8e-2 | 4.4e-2 |
+| **36** | **2.8e-3** | 3.5e-4 | 1.6e-3 | 2.3e-3 |
+
+**Reading.**
+- **Once the artificial m = 0 constraint is gone, the tail is no longer algebraic.** The nat1 runs had RO 36 vs 60 at 2.8e-2. With m0free it is 2.8e-3, 10× better and
+  23× better than RO = 14. The earlier c/RO behaviour was almost entirely the m = 0 circulation over-determination feeding the other modes through advection.
+- **What is left for m ≥ 1 falls fast,** like the interior (r/s)^m factor of the exited vorticity. With r < 7 and s ≥ 36 that is ≤ 0.2 for m = 1 and squares for m = 2, and it is weighted
+  by how little vorticity has reached s in one period.
+- **Consequence.** For one-period columns, **a polar near domain to RO = 36 (gal's mesh, m0free outer condition) gives the near-field response to about 0.3%**, against a requirement of
+  about 10%. **The mid-zone block is not needed for the near block's columns at the one-period level.** It is still needed for multi-period runs (the Neumann tail,
+  k ≤ 13 periods), where the vorticity reaches s ≫ 36 and the far zone matters. And it is needed for Theorem A's causal slave.
+- **Cost:** RO = 36 has 145 dofs per m, about 10 min per period in C with the dense per-m solves.
