@@ -35,3 +35,26 @@ nudging window [X0, X0 + 15] has to sit inside gal's disc.
 3. **Measure** Y (509 machinery) and Y₀ (520 forced response) at R = 36, and Ω* against 0.3831586.
 
 Cost: each W pass ≈ 25 min, gal at R = 36 ≈ 10 min per Newton solve (smaller than R = 60), 3–4 passes in total, so about 2–3 h.
+
+## First R = 36 coupling attempt
+- **Seed** (xfer36.py). R60_4 restricted to R = 36, size '6,10,128,10,G8:2:24:3,Z8:96' (145 radial dofs). The LSQ fit is exact, 1.8e-15.
+- **Own-trace closure** (g36.py). gal at R = 36 with its own trace data converges at once, |R| = 2.9e-6, Ω unchanged.
+- **W** (w36.py). X0 = 25, nudge on [25, 33], 14 domain edges (15 or 17 edges are OOM-killed at the 7 GB cap), cold start (warm-start across re-cut domains gives NaN, as in 508).
+  It took 1787 s. The outer iterations converge: |dSrc| 2.7e-3 → 5.6e-5.
+- **Exterior construction / closure mismatch** (post stage, sources from the new W, X0P = 25):
+
+  | | R = 36 | R = 60 (509h) |
+  |---|---|---|
+  | H-fit "interior-type" residue (should be ~0) | **1.4e-3** | 1.8e-5 |
+  | max\|ψ trace gal − ext\|, k = 1 | **8.5e-3** | 1.1e-6 |
+  | max\|F_A\| (change in g) | 1.5e-1 of 1.7e-1 | 1.5e-5 |
+
+**Reading.** The R = 36 exterior construction is inconsistent at the 1e-2 level, so the coupling cannot be iterated yet. The H-fit diagnostic says the trace on the fitting circles
+r = 30–36 carries "interior-type" harmonic content, r^{+|m|}, i.e. it is driven by vorticity *outside* the circles that is not among the BS sources. Two candidates:
+- **(a) W's lateral strip is too narrow at x ≈ 25–40.** |η| ≤ 8 in parabolic coordinates. Close to the body the wake is broad relative to √(νx), so vorticity beyond the strip is missing from W's sources.
+- **(b) Double counting or omission in couple.py's source split** when the fitting circles sit inside W's x-range. At R = 60 the circles at 45–60 were also inside W's range, but the wake there
+  is narrow.
+
+**Next:**
+1. Measure gal's |ω| outside W's strip at x ∈ [25, 40], which checks (a). If it is significant, widen EM or start X0 later, for example X0 = 30 with R = 40.
+2. Otherwise audit couple.py's source assembly for the overlap.
