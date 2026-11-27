@@ -154,6 +154,27 @@ def export(path, y0, nst):   # 518: dump everything the C stepper (integ5c.c) ne
                 np.ascontiguousarray(A.real, float).tofile(fh); np.ascontiguousarray(A.imag, float).tofile(fh)
         np.ascontiguousarray(y0.real, float).tofile(fh); np.ascontiguousarray(y0.imag, float).tofile(fh)
     print('exported', path, 'd values', ds, flush=True)
+def export2(path, y0, nst):   # 519: banded variant for integ6c: dofs permuted by support; per m dense Mass, A (+ constraint index); C factors banded SPD itself
+    ds = sorted(set([round(H * (tau[m + 1] - tau[m]), 14) for m in range(M - 1)] + [round(H * QD[m, m], 14) for m in range(1, M)]))
+    supp = np.array([rq[np.abs(Bd[0][:, j]) + np.abs(Bd[2][:, j]) > 0].min() for j in range(nb)]); perm = np.argsort(supp, kind='stable')
+    v0 = Bend[0][keep]; iv0 = int(np.argmax(np.abs(v0))); assert np.sum(np.abs(v0) > 1e-12) == 1, 'v0 not a single vertex function'
+    ip = int(np.where(perm == iv0)[0][0])
+    kb = max(int(np.max(np.abs(np.subtract.outer(np.arange(nb), np.arange(nb)))[(np.abs(MAS[ms[-1]][np.ix_(perm, perm)]) + np.abs(AA[ms[-1]][np.ix_(perm, perm)])) > 0])), 1)
+    hdr = np.array([nb, len(rq), MM, NTG, KO, M, K, nst, len(ds), kb], dtype=np.int64)
+    with open(path, 'wb') as fh:
+        hdr.tofile(fh); np.array([Om, nu, H], float).tofile(fh); tau.astype(float).tofile(fh); Q.astype(float).tofile(fh); QD.astype(float).tofile(fh); QE.astype(float).tofile(fh)
+        np.array(ds, float).tofile(fh); ri.astype(float).tofile(fh)
+        for d in range(4): np.ascontiguousarray(Bd[d][:, perm], float).tofile(fh)
+        np.ascontiguousarray((Bd[0][:, perm] * wr[:, None]).T, float).tofile(fh)
+        cid = np.array([(-1 if (m == 0 and _bcR == 'm0free') or _bcR in ('nat1', 'dir', 'allfree') else ip) for m in ms], dtype=np.int64); cid.tofile(fh)
+        for m in ms:
+            np.ascontiguousarray(MAS[m][np.ix_(perm, perm)], float).tofile(fh); np.ascontiguousarray(AA[m][np.ix_(perm, perm)], float).tofile(fh)
+        for k in range(KO + 1):
+            for j in range(4):
+                A = HT[k][j] + (np.conj(HT[-k][j]) if k > 0 else 0)
+                np.ascontiguousarray(A.real, float).tofile(fh); np.ascontiguousarray(A.imag, float).tofile(fh)
+        y0p = y0[perm]; np.ascontiguousarray(y0p.real, float).tofile(fh); np.ascontiguousarray(y0p.imag, float).tofile(fh)
+    np.save(path + '.perm.npy', perm); print('exported2', path, 'kb', kb, 'd values', len(ds), flush=True)
 if __name__ == '__main__':
     if os.environ.get('INIT', 'smooth') == 'smooth':   # smooth data: psi0 = (r-1)^2 (RO-r)^2 exp(-(r-3)^2/2) * exp(-m/6), LSQ onto the basis
         prof = (rq - 1) ** 2 * np.clip(7 - rq, 0, None) ** 4 * np.exp(-(rq - 3) ** 2 / 2) / 1000   # 519: data supported in r < 7, same for every RO
@@ -163,8 +184,10 @@ if __name__ == '__main__':
         rng = np.random.default_rng(1); y = (rng.standard_normal((nb, MM + 1)) + 0j) * np.exp(-ms / 6.0)[None, :] * 1e-2
     nst = int(os.environ.get('NSTEP', 150)); t = 0.0; t1 = time.time()
     if os.environ.get('EXPORT'): export(os.environ['EXPORT'], y, nst); sys.exit()
+    if os.environ.get('EXPORT2'): export2(os.environ['EXPORT2'], y, nst); sys.exit()
     if os.environ.get('IMPORTW'):
-        raw = np.fromfile(os.environ['IMPORTW']); W = [(raw[(2 * j) * nb * (MM + 1):(2 * j + 1) * nb * (MM + 1)] + 1j * raw[(2 * j + 1) * nb * (MM + 1):(2 * j + 2) * nb * (MM + 1)]).reshape(nb, MM + 1) for j in range(M)]
+        raw = np.fromfile(os.environ['IMPORTW']); _pf = os.environ.get('IMPORTPERM'); W = [(raw[(2 * j) * nb * (MM + 1):(2 * j + 1) * nb * (MM + 1)] + 1j * raw[(2 * j + 1) * nb * (MM + 1):(2 * j + 2) * nb * (MM + 1)]).reshape(nb, MM + 1) for j in range(M)]
+        if _pf: _p = np.load(_pf); W = [w[np.argsort(_p)] for w in W]
         t = (nst - 1) * H
         if os.environ.get('DUMPF'):   # 519: final state psi on a fixed (r, m) grid for cross-domain comparison
             rr = np.linspace(1.0, float(os.environ.get('RCMP', 7.0)), 400); Be = np.asarray(B.eval(rr, 0)); Be = Be if Be.shape[0] == len(rr) else Be.T

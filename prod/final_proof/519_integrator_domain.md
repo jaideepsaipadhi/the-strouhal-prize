@@ -122,3 +122,20 @@ These were the gal-mesh runs at RO = 36/60: 144/200 dofs per m, 10–17 min per 
   about 10%. **The mid-zone block is not needed for the near block's columns at the one-period level.** It is still needed for multi-period runs (the Neumann tail,
   k ≤ 13 periods), where the vorticity reaches s ≫ 36 and the far zone matters. And it is needed for Theorem A's causal slave.
 - **Cost:** RO = 36 has 145 dofs per m, about 10 min per period in C with the dense per-m solves.
+
+## Banded C stepper (integ6c.c)
+- **Export (integ5.py EXPORT2).** The dofs are permuted by support position, which gives a symmetric band width kb = 15 at RO = 36. The file holds dense Mass and A per m plus the constraint index.
+  m0free means no constraint at m = 0 and ψ(RO) = 0 imposed by row/column replacement for m ≥ 1, which keeps the matrices SPD and banded.
+- **Solves.** C builds band storage and Cholesky-factors Mass and Mass + dνA (6 d-values) per m. The Mass⁻¹, implicit and −νA applications are banded solves and matvecs.
+- **Check.** It agrees with the dense stepper (integ5c) to **2.8e-12** over 5 steps at RO = 36.
+- **Speed.** 1.5× on the solve side: 5.9 vs 9.0 CPU-s for 5 steps. The remaining cost is the quadrature-point basis products and the FFTs, which are now the bottleneck.
+  A period at RO = 36 is about 4 min wall-clock on 2 cores.
+
+## Next: the first Y₀
+Y₀ = ‖A F(x̄)‖ in the monodromy route (456 §1, bordered):
+1. **Forcing.** Add a forcing term f(t) = −P F(x̄)(t) to the stepper, using the orbit residual's time harmonics at the quadrature points (yest's r_ω, restricted to r ≤ RO).
+2. **Forced period.** Compute g = ∫₀ᵀ Φ(T, s) f(s) ds as one forced period from v = 0.
+3. **Floquet solve.** Solve (I − M)v₀ = g, bordered with the phase condition, by GMRES. Each M-application is one unforced period, so about 4 min.
+4. **Distance.** Y₀ ≈ sup_t ‖v(t)‖_{H¹}.
+
+**Caveat.** The tail part of F (|m| > 128) needs MM = 256 in the stepper. That doubles NM, and NTG goes to 1024.
