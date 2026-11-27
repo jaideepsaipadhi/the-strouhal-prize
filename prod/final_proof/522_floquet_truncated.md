@@ -174,3 +174,21 @@ The ψ-Galerkin polar model with a velocity sponge is the first stable truncatio
 Run GMRES on the bordered (I − M) at the RO = 60 setting, with the phase condition against the neutral eigenvector, giving ‖(I − M)⁻¹‖ on the complement. Then apply the Duhamel and transient factors.
 From the spectrum alone, the non-neutral part gives ‖(I − M)⁻¹‖ ≥ 1/(1 − 0.656) ≈ 2.9 before non-normality. Then b ≈ Φ*·2.9·(1 + …), probably **b ≲ 30–60**. With Y₀ ≈ 2.6e-4 (R = 48) or 5.9e-4 (R = 60) and L = 4,
 that puts 2Y₀bL at roughly 0.06–0.28: **close to, and possibly inside, the closable regime.** This needs the actual GMRES number.
+
+## b from the Krylov data (no new runs)
+Singular values of (I − H̄) on the Krylov space (k = 13 or 16). These are a Ritz approximation of (I − M), so the smallest values are overestimates and the inverse norms are lower bounds.
+
+| setting | σ₁ (neutral) | σ₂ | σ₃ | ‖(I − M)⁻¹‖ on the complement |
+|---|---|---|---|---|
+| RO = 60, sponge on [48, 60] | 0.0040 | **0.223** | 0.570 | **≳ 4.5** |
+| RO = 48, sponge on [36, 48] | 0.0074 | 0.154 | 0.477 | ≳ 6.5 |
+
+- σ₂ = 0.223 at RO = 60 may belong to the conjugate partner of the slightly split near-neutral pair (0.988 ± 0.137i, not converged). If that partner is an artefact, the true σ₂ is closer to 1 − 0.656 ≈ 0.34, giving ‖(I − M)⁻¹‖ ≈ 3.
+- **Assembling b** with the 456 §1 Duhamel bound: sup_t|v| ≤ Φ*(‖(I − M)⁻¹‖Φ* + 1)·T·sup_t|f|, with T = 16.4 and Φ* ≈ 1.5–2 for the in-period transient. This gives **b ≈ 1.5·(3·1.5 + 1)·16.4 ≈ 135 to 2·(4.5·2 + 1)·16.4 ≈ 330.**
+  The factor T is the crude part. The measured forced responses saturate within about 5 time units (520), which suggests an effective T_eff ≈ 5 and **b_eff ≈ 40–100**.
+- **NK check (L = 4).** 2Y₀bL with Y₀ = 2.6e-4 (R = 48):
+  - b = 330: **0.69** (fails 2.8×);
+  - b = 135: 0.28 (fails narrowly);
+  - b_eff = 40–100: **0.08–0.21** (passes).
+
+  **The closure now hinges on replacing the crude T in the Duhamel bound by the true integrated decay** ∫₀^∞ ‖Φ(t, s)‖ ds on the bordered complement, which is measurable with the stepper. It no longer hinges on Y₀.
