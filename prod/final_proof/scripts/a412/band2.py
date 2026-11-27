@@ -15,7 +15,12 @@ th=2*np.pi*np.arange(NT)/NT
 ip=si.RegularGridInterpolator((gr,np.r_[gth,2*np.pi]),np.c_[G,G[:,:1]],bounds_error=False,fill_value=None)
 R,TH=np.meshgrid(np.clip(rq,gr[0],gr[-1]),th,indexing='ij'); e=ip(np.stack([R,TH],-1))/2
 X=R*np.cos(TH); Y=R*np.sin(TH); inNW=(R<=RN)|((X>=0)&(abs(Y)<=YW)); wpot=np.where(inNW,e+rho0,0.0)
-kap=np.sqrt(2*wpot/nu)
+import os
+if os.environ.get('ENV'):   # 545: envelope w (max over cell) for the bump spacing; wpot (the form) stays the point value
+  Ev=np.load(os.environ['ENV']); ipE=si.RegularGridInterpolator((gr,np.r_[gth,2*np.pi]),np.c_[Ev,Ev[:,:1]],bounds_error=False,fill_value=None)
+  wdes=np.where(inNW,np.maximum(ipE(np.stack([R,TH],-1)),wpot),0.0)
+else: wdes=wpot
+kap=np.sqrt(2*wdes/nu)
 # ---- operators on y (nb, NM) complex; real field u = sum_m c_m Re(C_m e^{im th})
 def Gop(y): return 2*np.pi*cm[None,:]*np.einsum('mij,jm->im',Ms,y)
 def Aop(y): return 2*np.pi*cm[None,:]*np.einsum('mij,jm->im',As,y)
@@ -87,3 +92,34 @@ if __name__=='__main__' and len(sys.argv)>3 and sys.argv[3]=='check':
   t0=time.time(); w,V=spla.lobpcg(Ko,X0,B=Go,M=To,largest=False,maxiter=int(sys.argv[4]) if len(sys.argv)>4 else 150,tol=1e-6,verbosityLevel=0)
   print('smallest eigenvalues of q on band complement (need >= 0):',np.round(np.sort(w),4),'%.0fs'%(time.time()-t0))
   np.save('/tmp/band_vecs.npy',V)
+def band_meta(cov_):
+  # recompute placement metadata (center r, theta, radial half-width, angular sigma) consistent with build_band
+  kr=kap.max(1); ikr=si.interp1d(rq,kr,bounds_error=False,fill_value=(kr[np.argmin(rq)],0.0))
+  knots=[1.0]; r=1.0
+  while r<rq.max():
+    k=max(ikr(r),1e-9)
+    if k<1e-6: break
+    r+=min(np.pi/(cov_*k),4.0); knots.append(r)
+  meta=[]
+  for i in range(1,len(knots)-1):
+    a,c,b=knots[i-1],knots[i],knots[i+1]; qi=np.argmin(abs(rq-c)); krow=kap[qi]
+    if krow.max()==0: continue
+    t=0.0
+    while t<2*np.pi-1e-12:
+      kk=krow[int(t/(2*np.pi)*NT)%NT]
+      if kk>0: dt=np.pi/(cov_*kk*c); meta.append((c,t,max(c-a,b-c),0.6*dt)); t+=dt
+      else: t+=2*np.pi/NT
+  return np.array(meta)
+if __name__=='__main__' and len(sys.argv)>3 and sys.argv[3]=='colour':
+  mt=band_meta(cov); n=len(mt); print('band',n)
+  xc=mt[:,0]*np.cos(mt[:,1]); yc=mt[:,0]*np.sin(mt[:,1])
+  for dt_ in (0.1,0.25):
+    rf=6*np.sqrt(nu*dt_)+1.0*dt_   # transport |U|<=1 (fine near wall where U small)
+    rad=np.maximum(mt[:,2],3*mt[:,3]*mt[:,0])+rf
+    D=np.hypot(xc[:,None]-xc[None,:],yc[:,None]-yc[None,:]); conf=D<(rad[:,None]+rad[None,:])
+    order=np.argsort(-conf.sum(1)); col=-np.ones(n,int)
+    for i in order:
+      used=set(col[conf[i]&(col>=0)]); c=0
+      while c in used: c+=1
+      col[i]=c
+    print('dt %.2f footprint %.2f: colours %d (max degree %d)'%(dt_,rf,col.max()+1,conf.sum(1).max()))
