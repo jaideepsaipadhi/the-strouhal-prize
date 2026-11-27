@@ -1,0 +1,39 @@
+H fit: max |d_m| 100^|m| (interior-type, should be ~0 once W supplies all vorticity) = 1.325e-01
+lateral Neumann data: max |sqrt(nu x)(u-1)| = 2.271e-02
+outer 0: mean its 4, street its 17, |dSrc| nan
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py:34: DeprecationWarning: `block_diag` is switching to the sparse array interface.
+
+        For the case where input arrays are numpy arrays, this function is
+        switching to returning a sparse array instead of sparse matrix.
+        Recover the sparse matrix return value by making one input a sparse matrix.
+        For example, block_diag([coo_matrix(A), B]).
+        Avoid this message for sparse array output using block_diag([coo_array(A), B]).
+        For more information, see the spmatrix to sparray migration guide
+        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+
+        This function will be changed no earlier than v1.20.
+        
+  Ds1 = sp.block_diag(Dblocks).tocsr()
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py:195: RuntimeWarning: overflow encountered in multiply
+  s_ += (f[j][1] * f[l][3] + f[j][2] * f[l][4]) * np.exp(1j * (pj + pl - Phi[k]))
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py:195: RuntimeWarning: invalid value encountered in add
+  s_ += (f[j][1] * f[l][3] + f[j][2] * f[l][4]) * np.exp(1j * (pj + pl - Phi[k]))
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py:195: RuntimeWarning: invalid value encountered in multiply
+  s_ += (f[j][1] * f[l][3] + f[j][2] * f[l][4]) * np.exp(1j * (pj + pl - Phi[k]))
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py:135: MatrixRankWarning: Matrix is exactly singular
+  d = spl.spsolve((dg(sc) @ J).tocsc(), -R * sc)
+Traceback (most recent call last):
+  File "/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py", line 208, in <module>
+    sysk = {k: street_system(k, u0, v0, w0x, w0y) for k in range(1, KW + 1)}
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py", line 171, in street_system
+    lu = spl.splu((dg(sc) @ J).tocsc())
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py", line 444, in splu
+    return _superlu.gstrf(N, A.nnz, A.data, indices, indptr,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          csc_construct_func=csc_construct_func,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          ilu=False, options=_options)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Factor is exactly singular
+

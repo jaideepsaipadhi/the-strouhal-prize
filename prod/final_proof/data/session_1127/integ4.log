@@ -1,0 +1,6 @@
+orbit sampled on 49x384 Chebyshev x Fourier grid in 55s; T = 16.3983, steps 410
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/integ3.py:36: ComplexWarning: Casting complex values to real discards the imaginary part
+  P_, L_, U_ = sla.lu(Q[1:, 1:].T); QD = np.zeros((M, M)); QD[1:, 1:] = U_.T         # lower triangular
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/integ3.py:39: ComplexWarning: Casting complex values to real discards the imaginary part
+  for j in range(m): QE[m, j] = tau[j + 1] - tau[j]
+cells 142, quad radii 2272

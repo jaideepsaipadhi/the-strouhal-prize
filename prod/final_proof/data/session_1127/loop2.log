@@ -1,0 +1,5 @@
+round 5: |g_ext - g_prev| = 2.165e-02
+round 5: R=4.166e-11 Om=0.3869014665 St=0.12315456 Cd=1.417823
+round 6: |g_ext - g_prev| = 1.328e-02
+round 6: R=2.511e-02 Om=0.3854376245 St=0.12268861 Cd=1.415657
+gal 6 not converged

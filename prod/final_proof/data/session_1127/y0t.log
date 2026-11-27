@@ -1,0 +1,30 @@
+forcing: 44 harmonics
+  t 0.04  |u|_L2 2.8387e-06  sup so far 2.8387e-06
+step 0 t 0.040  2.1s
+step 25 t 1.040  49.8s
+  t 1.68  |u|_L2 5.0505e-05  sup so far 5.0505e-05
+step 50 t 2.040  97.2s
+step 75 t 3.040  143.0s
+  t 3.32  |u|_L2 6.3548e-05  sup so far 6.3548e-05
+step 100 t 4.040  188.3s
+  t 4.96  |u|_L2 6.1978e-05  sup so far 6.5129e-05
+step 125 t 5.040  235.7s
+step 150 t 6.040  282.6s
+  t 6.60  |u|_L2 4.6884e-05  sup so far 6.5129e-05
+step 175 t 7.040  328.7s
+step 200 t 8.040  374.3s
+  t 8.24  |u|_L2 4.2539e-05  sup so far 6.5129e-05
+step 225 t 9.040  418.6s
+  t 9.88  |u|_L2 5.1781e-05  sup so far 6.5129e-05
+step 250 t 10.040  463.6s
+step 275 t 11.040  508.7s
+  t 11.52  |u|_L2 6.2949e-05  sup so far 6.5129e-05
+step 300 t 12.040  555.1s
+step 325 t 13.040  601.8s
+  t 13.16  |u|_L2 6.1978e-05  sup so far 6.5129e-05
+step 350 t 14.040  649.0s
+  t 14.80  |u|_L2 4.6887e-05  sup so far 6.5129e-05
+step 375 t 15.040  696.9s
+step 400 t 16.040  742.2s
+  t 16.40  |u|_L2 4.2427e-05  sup so far 6.5129e-05
+done 410 steps in 758.6s

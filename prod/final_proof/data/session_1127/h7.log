@@ -1,0 +1,3 @@
+fine street sources: 147675
+H fit: max |d_m| 100^|m| (interior-type, should be ~0 once W supplies all vorticity) = 8.878e-01
+lateral Neumann data: max |sqrt(nu x)(u-1)| = 2.829e-02

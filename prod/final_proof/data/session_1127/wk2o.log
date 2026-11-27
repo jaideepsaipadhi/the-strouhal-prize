@@ -1,0 +1,44 @@
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py:46: DeprecationWarning: `block_diag` is switching to the sparse array interface.
+
+        For the case where input arrays are numpy arrays, this function is
+        switching to returning a sparse array instead of sparse matrix.
+        Recover the sparse matrix return value by making one input a sparse matrix.
+        For example, block_diag([coo_matrix(A), B]).
+        Avoid this message for sparse array output using block_diag([coo_array(A), B]).
+        For more information, see the spmatrix to sparray migration guide
+        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+
+        This function will be changed no earlier than v1.20.
+        
+  Ds1 = sp.block_diag(Dblocks).tocsr()
+n = 11193 nodes (ns 273, ne 41)
+LU k=1: dim 22386 nnz(L+U) 4.403e+07 (0.35 GB)
+LU k=2: dim 22386 nnz(L+U) 4.480e+07 (0.36 GB)
+  NK 0 |F| 9.868e-03
+  NK 1 |F| 1.374e-05
+  NK 2 |F| 2.118e-08
+  NK 3 |F| 2.565e-11
+  NK 4 |F| 2.323e-14
+outer 0: mean its 3, street its 7, |dSrc| 9.645e-04
+LU k=1: dim 22386 nnz(L+U) 4.404e+07 (0.35 GB)
+LU k=2: dim 22386 nnz(L+U) 4.481e+07 (0.36 GB)
+  NK 0 |F| 3.361e-04
+  NK 1 |F| 2.254e-07
+  NK 2 |F| 3.109e-10
+  NK 3 |F| 3.334e-13
+outer 1: mean its 3, street its 7, |dSrc| 7.673e-05
+LU k=1: dim 22386 nnz(L+U) 4.404e+07 (0.35 GB)
+LU k=2: dim 22386 nnz(L+U) 4.481e+07 (0.36 GB)
+  NK 0 |F| 2.079e-05
+  NK 1 |F| 3.017e-08
+  NK 2 |F| 2.302e-11
+  NK 3 |F| 2.617e-14
+outer 2: mean its 3, street its 7, |dSrc| 4.613e-05
+LU k=1: dim 22386 nnz(L+U) 4.404e+07 (0.35 GB)
+LU k=2: dim 22386 nnz(L+U) 4.481e+07 (0.36 GB)
+  NK 0 |F| 7.211e-06
+  NK 1 |F| 9.038e-09
+  NK 2 |F| 8.811e-12
+outer 3: mean its 2, street its 7, |dSrc| 2.359e-05
+LU k=1: dim 22386 nnz(L+U) 4.404e+07 (0.35 GB)
+LU k=2: dim 22386 nnz(L+U) 4.481e+07 (0.36 GB)

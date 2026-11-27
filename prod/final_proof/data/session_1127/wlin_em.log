@@ -1,0 +1,21 @@
+n = 3774 nodes (ns 102, ne 37)
+outer 0: mean its 3, street its 19, |dSrc| 1.121e-04
+outer 1: mean its 3, street its 16, |dSrc| 8.377e-06
+outer 2: mean its 2, street its 14, |dSrc| 1.286e-06
+outer 3: mean its 2, street its 12, |dSrc| 1.619e-07
+outer 4: mean its 2, street its 10, |dSrc| 1.690e-08
+outer 5: mean its 2, street its 8, |dSrc| 1.491e-09
+outer 6: mean its 1, street its 6, |dSrc| 1.093e-10
+outer 7: mean its 1, street its 4, |dSrc| 6.613e-12
+spectral radius of the coupling loop G: 0.3423   (top |eig|: [0.3423 0.3423 0.3106 0.3106])
+sup-norm power estimate of ||G^8||^(1/8)-type growth: 1.1529
+block gain matrix (rows = output block, cols = input block; random-sign probes, lower bounds on the sup-norm block gains):
+             phi         W        k1        k2        k3
+   phi  0.000e+00  0.000e+00  2.110e+01  1.080e+00  2.410e-01
+     W  0.000e+00  0.000e+00  1.771e+02  5.413e+00  9.376e-01
+    k1  1.844e-01  8.082e-03  4.598e-02  1.135e+00  3.183e-02
+    k2  1.333e-02  8.975e-05  7.125e-01  0.000e+00  6.408e-01
+    k3  2.251e-03  6.716e-06  1.798e-02  5.325e-01  0.000e+00
+Perron root of the block-gain matrix (sup-norm, block-scaled loop gain): 2.5577
+probe: ||G^m v||^(1/m), m=1..8: [177.018   5.535   3.917   1.879   1.798   1.254   1.231   0.975]
+probe: ||G^m v||^(1/m), m=1..8: [101.258   2.332   1.842   1.023   0.952   0.738   0.681   0.631]

@@ -1,0 +1,76 @@
+fine street sources: 367483
+H fit: max |d_m| 100^|m| (interior-type, should be ~0 once W supplies all vorticity) = 5.279e-01
+lateral Neumann data: max |sqrt(nu x)(u-1)| = 1.656e-02
+lateral data: 34 nodes inside r < 100 replaced by gal values (k=1 change max 1.144e-02)
+prep done
+, |dSrc| 4.170e-06
+LU k=1: dim 12054 nnz(L+U) 2.110e+07 (0.34 GB)
+LU k=2: dim 12054 nnz(L+U) 2.112e+07 (0.34 GB)
+LU k=3: dim 12054 nnz(L+U) 2.097e+07 (0.34 GB)
+LU k=4: dim 12054 nnz(L+U) 2.086e+07 (0.33 GB)
+LU k=5: dim 12054 nnz(L+U) 2.080e+07 (0.33 GB)
+LU k=6: dim 12054 nnz(L+U) 2.070e+07 (0.33 GB)
+outer 5: mean its 2, street its 24, |dSrc| 1.826e-06
+LU k=1: dim 12054 nnz(L+U) 2.110e+07 (0.34 GB)
+LU k=2: dim 12054 nnz(L+U) 2.112e+07 (0.34 GB)
+LU k=3: dim 12054 nnz(L+U) 2.097e+07 (0.34 GB)
+LU k=4: dim 12054 nnz(L+U) 2.086e+07 (0.33 GB)
+LU k=5: dim 12054 nnz(L+U) 2.080e+07 (0.33 GB)
+LU k=6: dim 12054 nnz(L+U) 2.070e+07 (0.33 GB)
+outer 6: mean its 2, street its 22, |dSrc| 6.900e-07
+LU k=1: dim 12054 nnz(L+U) 2.110e+07 (0.34 GB)
+LU k=2: dim 12054 nnz(L+U) 2.112e+07 (0.34 GB)
+LU k=3: dim 12054 nnz(L+U) 2.097e+07 (0.34 GB)
+LU k=4: dim 12054 nnz(L+U) 2.086e+07 (0.33 GB)
+LU k=5: dim 12054 nnz(L+U) 2.080e+07 (0.33 GB)
+LU k=6: dim 12054 nnz(L+U) 2.070e+07 (0.33 GB)
+outer 7: mean its 2, street its 20, |dSrc| 2.267e-07
+LU k=1: dim 12054 nnz(L+U) 2.110e+07 (0.34 GB)
+LU k=2: dim 12054 nnz(L+U) 2.112e+07 (0.34 GB)
+LU k=3: dim 12054 nnz(L+U) 2.097e+07 (0.34 GB)
+LU k=4: dim 12054 nnz(L+U) 2.086e+07 (0.33 GB)
+LU k=5: dim 12054 nnz(L+U) 2.080e+07 (0.33 GB)
+LU k=6: dim 12054 nnz(L+U) 2.070e+07 (0.33 GB)
+outer 8: mean its 2, street its 17, |dSrc| 6.697e-08
+LU k=1: dim 12054 nnz(L+U) 2.110e+07 (0.34 GB)
+LU k=2: dim 12054 nnz(L+U) 2.112e+07 (0.34 GB)
+LU k=3: dim 12054 nnz(L+U) 2.097e+07 (0.34 GB)
+LU k=4: dim 12054 nnz(L+U) 2.086e+07 (0.33 GB)
+LU k=5: dim 12054 nnz(L+U) 2.080e+07 (0.33 GB)
+LU k=6: dim 12054 nnz(L+U) 2.070e+07 (0.33 GB)
+outer 9: mean its 2, street its 15, |dSrc| 1.774e-08
+LU k=1: dim 12054 nnz(L+U) 2.110e+07 (0.34 GB)
+LU k=2: dim 12054 nnz(L+U) 2.112e+07 (0.34 GB)
+LU k=3: dim 12054 nnz(L+U) 2.097e+07 (0.34 GB)
+LU k=4: dim 12054 nnz(L+U) 2.086e+07 (0.33 GB)
+LU k=5: dim 12054 nnz(L+U) 2.080e+07 (0.33 GB)
+LU k=6: dim 12054 nnz(L+U) 2.070e+07 (0.33 GB)
+outer 10: mean its 1, street its 13, |dSrc| 4.280e-09
+LU k=1: dim 12054 nnz(L+U) 2.110e+07 (0.34 GB)
+LU k=2: dim 12054 nnz(L+U) 2.112e+07 (0.34 GB)
+LU k=3: dim 12054 nnz(L+U) 2.097e+07 (0.34 GB)
+LU k=4: dim 12054 nnz(L+U) 2.086e+07 (0.33 GB)
+LU k=5: dim 12054 nnz(L+U) 2.080e+07 (0.33 GB)
+LU k=6: dim 12054 nnz(L+U) 2.070e+07 (0.33 GB)
+outer 11: mean its 1, street its 11, |dSrc| 9.528e-10
+PROBE x=  130 y=1: om1=+1.7081032e-02-2.7766768e-03j |om1|=1.7305248e-02 |om2|=1.5827e-04 x*om0(eta=1)=-2.7500715e+00
+PROBE x=  200 y=1: om1=+1.0716627e-03+7.0701808e-03j |om1|=7.1509383e-03 |om2|=1.2651e-04 x*om0(eta=1)=-3.5170062e+00
+PROBE x=  500 y=1: om1=-5.8333989e-06+2.0904120e-04j |om1|=2.0912257e-04 |om2|=1.7588e-07 x*om0(eta=1)=-3.7364859e+00
+PROBE x= 1000 y=1: om1=-2.4375279e-07-1.6680899e-06j |om1|=1.6858052e-06 |om2|=4.8958e-12 x*om0(eta=1)=-3.8000561e+00
+PROBE x= 1500 y=1: om1=-9.4365649e-09-2.2236008e-08j |om1|=2.4155513e-08 |om2|=7.7998e-13 x*om0(eta=1)=-3.8230563e+00
+deficit at inf 1.4004440  (inflow 1.4653951)
+
+fine street sources: 367483
+H fit: max |d_m| 100^|m| (interior-type, should be ~0 once W supplies all vorticity) = 5.279e-01
+lateral Neumann data: max |sqrt(nu x)(u-1)| = 1.656e-02
+lateral data: 34 nodes inside r < 100 replaced by gal values (k=1 change max 1.144e-02)
+
+[gal_bc] row-B DtN = symbol (auto; M=128, threshold 350)
+k 0 |gA| by |m| bands 0-8,9-16,17-32,33-48: 2.30e-02 1.90e-02 1.67e-02 3.21e-02
+k 1 |gA| by |m| bands 0-8,9-16,17-32,33-48: 1.18e-01 1.01e-01 8.05e-02 3.40e-02
+k 2 |gA| by |m| bands 0-8,9-16,17-32,33-48: 1.03e-03 1.77e-03 2.07e-03 1.94e-03
+k 0: max|g_A ext| 3.2142e-02  max|g_B ext| 1.5672e-04 ; max|psi trace gal - ext| 1.058e-01
+k 1: max|g_A ext| 1.1808e-01  max|g_B ext| 5.0022e-05 ; max|psi trace gal - ext| 2.086e-01
+k 2: max|g_A ext| 2.0671e-03  max|g_B ext| 2.1866e-06 ; max|psi trace gal - ext| 1.071e-04
+k 3: max|g_A ext| 3.5189e-04  max|g_B ext| 8.5442e-07 ; max|psi trace gal - ext| 6.347e-04
+Omega 0.38312322  D 1.405098

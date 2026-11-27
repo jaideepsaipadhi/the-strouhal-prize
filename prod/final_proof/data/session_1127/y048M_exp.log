@@ -1,0 +1,18 @@
+elements 22 (r <= 48), dofs per m 177, quad radii 352
+background in 1.6s
+  zone: r_d 8.0 M_in 96 ; tested-band share of |r_w|^2 1.000
+   forcing L2^2 share wake 0.278
+   forcing L2^2 share lateral 0.463
+   forcing L2^2 share upstream 0.259
+  weak projection m<=128: |<r_w,phi>| 5.593e-06  vs |<w_t,phi>| 1.676e+00  ratio 3.34e-06
+  weak projection m>128: |<r_w,phi>| 1.356e-04  vs |<w_t,phi>| 1.183e-03  ratio 1.15e-01
+  strong r_w L2 r 1.0-1.5: 1.518e-13
+  strong r_w L2 r 1.5-5.0: 7.476e-12
+  strong r_w L2 r 5.0-20.0: 1.914e-06
+  strong r_w L2 r 20.0-36.1: 8.739e-06
+force exported in 22s; |r_w| L2 (time-mean, r<=RO) 4.903e-05 ; m>128 part 4.864e-05
+exported2 /tmp/y048M.bin kb 15 d values 6
+
+real	0m26.274s
+user	0m24.572s
+sys	0m1.391s

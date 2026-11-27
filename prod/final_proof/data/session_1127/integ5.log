@@ -1,0 +1,4 @@
+elements 9 (r <= 14), dofs per m 71, quad radii 144
+background in 0.5s
+149 steps in 621s
+RO 14 MM 128: STRONG relative L2(step) defect 3.951e+00  (|omega_t| 8.388e-01)

@@ -1,0 +1,19 @@
+start                                  rss   0.03 GB  peak   0.03 GB
+imports                                rss   0.06 GB  peak   0.06 GB
+core built (n=174, nq=745)             rss   0.09 GB  peak   0.09 GB
+seed prolonged                         rss   0.14 GB  peak   0.14 GB
+unpacked                               rss   0.14 GB  peak   0.14 GB
+[gal_bc] row-B DtN = symbol (auto; M=128, threshold 350)
+residual 1                             rss   0.52 GB  peak   0.52 GB
+residual 2                             rss   0.53 GB  peak   0.53 GB
+jac_action 1                           rss   0.41 GB  peak   1.99 GB
+jac_action 2                           rss   0.41 GB  peak   1.99 GB
+  t=0s rss 0.41 GB
+  t=20s rss 0.43 GB
+  t=40s rss 0.66 GB
+  t=60s rss 1.75 GB
+  t=80s rss 2.12 GB
+  t=100s rss 3.03 GB
+  t=120s rss 4.03 GB
+  t=140s rss 4.48 GB
+  t=160s rss 5.59 GB

@@ -1,0 +1,19 @@
+n = 1386 nodes (ns 66, ne 21)
+outer 0: mean its 3, street its 14, |dSrc| 1.043e-04
+outer 1: mean its 3, street its 12, |dSrc| 4.202e-06
+outer 2: mean its 2, street its 10, |dSrc| 2.796e-07
+outer 3: mean its 2, street its 8, |dSrc| 1.335e-08
+outer 4: mean its 2, street its 6, |dSrc| 4.745e-10
+outer 5: mean its 1, street its 4, |dSrc| 1.232e-11
+outer 6: mean its 1, street its 2, |dSrc| 2.468e-13
+Ntot 13860
+nonzero columns 11350
+rho(G) = 0.3108
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_perron.py:21: RuntimeWarning: invalid value encountered in divide
+  w = Ab @ v; print('rho(|G|) (power) ~ %.4f   bracket [%.4f, %.4f]' % (lam, (w / v)[v > 1e-12].min(), (w / v)[v > 1e-12].max()))
+rho(|G|) (power) ~ 4.5027   bracket [4.5027, 4.5027]
+||G||_2 = 457.7119
+||D G D^-1||_2 balanced = 3.4036
+||(DGD^-1)^2||_2^(1/2) = 1.0274
+||(DGD^-1)^4||_2^(1/4) = 0.6737
+||(DGD^-1)^8||_2^(1/8) = 0.4913

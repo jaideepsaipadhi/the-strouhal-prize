@@ -1,0 +1,16 @@
+import json,subprocess,sys,os,time,shutil,numpy as np
+e=json.load(open('/tmp/Ws1/wenv.json'))
+for k in ('NUDGE','INFLOW','DUMP','LAT'): e.pop(k,None)
+e.update(STAGE='prep',ORB='/tmp/Ls2/orbit.npz',MALLOC_ARENA_MAX='2')
+t=time.time();r=subprocess.run([sys.executable,'couple.py','/tmp/Ls2/orbit.npz',e['SIZE'],'/tmp/Ws2','/tmp/Ws1/w.npz'],env=e,capture_output=True,text=True)
+print('prep rc',r.returncode,r.stderr[-1500:],'%.0fs'%(time.time()-t),flush=True)
+w=json.load(open('/tmp/Ws2/wenv.json')); print('OMEGA',w.get('OMEGA'),flush=True)
+w.update(HSPLIT='1',WARM='/tmp/Ws1.npz',ANDERSON='4',RELAXS='0.5',OUTER='5',XK='1454',MALLOC_ARENA_MAX='2')
+t=time.time();r=subprocess.run([sys.executable,'-u','w_s3.py'],env=w,capture_output=True,text=True)
+open('/tmp/Ws2/w.log','w').write(r.stdout+r.stderr); print('W rc',r.returncode,'%.0fs'%(time.time()-t),r.stderr[-800:],flush=True)
+d=w['DUMP']; print('dump',d,flush=True)
+shutil.copy(d,'/tmp/Ws2.npz')
+if os.path.abspath(d)!='/tmp/Ws2/w.npz': shutil.copy(d,'/tmp/Ws2/w.npz')
+e2=dict(e);e2['STAGE']='post'
+r=subprocess.run([sys.executable,'couple.py','/tmp/Ls2/orbit.npz',e['SIZE'],'/tmp/Ws2','/tmp/Ws1/w.npz'],env=e2,capture_output=True,text=True)
+print('post rc',r.returncode,r.stdout[-600:],r.stderr[-600:],flush=True)

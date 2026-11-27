@@ -1,0 +1,5 @@
+round 1: plain step |f|=6.983e-04
+round 1: R=5.004e-08 Om=0.3831340251 St=0.12195535 Cd=1.405110
+round 2: anderson m=1 gamma=[-0.044] |f|=8.282e-05
+round 2: R=4.925e-08 Om=0.3831324654 St=0.12195485 Cd=1.405101
+round 3: anderson m=2 gamma=[-0.012  0.191] |f|=4.468e-05

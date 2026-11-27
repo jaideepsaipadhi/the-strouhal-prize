@@ -1,0 +1,21 @@
+prep ok 36s
++U) 4.458e+07 (0.36 GB)
+  NK 0 |F| 7.144e-03
+  NK 1 |F| 6.169e-06
+  NK 2 |F| 7.076e-09
+  NK 3 |F| 6.501e-12
+outer 10: mean its 3, street its 7, |dSrc| 4.353e-04
+LU k=1: dim 22386 nnz(L+U) 4.404e+07 (0.35 GB)
+LU k=2: dim 22386 nnz(L+U) 4.481e+07 (0.36 GB)
+LU k=3: dim 22386 nnz(L+U) 4.457e+07 (0.36 GB)
+LU k=4: dim 22386 nnz(L+U) 4.439e+07 (0.36 GB)
+LU k=5: dim 22386 nnz(L+U) 4.475e+07 (0.36 GB)
+LU k=6: dim 22386 nnz(L+U) 4.458e+07 (0.36 GB)
+  NK 0 |F| 2.097e-02
+  NK 1 |F| 2.981e-05
+  NK 2 |F| 3.437e-08
+  NK 3 |F| 2.909e-11
+  NK 4 |F| 1.608e-14
+outer 11: mean its 4, street its 7, |dSrc| 1.272e-03
+rc 0 
+W 6308s

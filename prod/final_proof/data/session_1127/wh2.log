@@ -1,0 +1,35 @@
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py:46: DeprecationWarning: `block_diag` is switching to the sparse array interface.
+
+        For the case where input arrays are numpy arrays, this function is
+        switching to returning a sparse array instead of sparse matrix.
+        Recover the sparse matrix return value by making one input a sparse matrix.
+        For example, block_diag([coo_matrix(A), B]).
+        Avoid this message for sparse array output using block_diag([coo_array(A), B]).
+        For more information, see the spmatrix to sparray migration guide
+        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+
+        This function will be changed no earlier than v1.20.
+        
+  Ds1 = sp.block_diag(Dblocks).tocsr()
+HSPLIT k=1: |H| 2.250e-01, |e^{-ikPhi} grad H| 1.077e-01
+HSPLIT k=2: |H| 1.807e-02, |e^{-ikPhi} grad H| 1.038e-02
+n = 11193 nodes (ns 273, ne 41)
+LU k=1: dim 22386 nnz(L+U) 4.404e+07 (0.35 GB)
+LU k=2: dim 22386 nnz(L+U) 4.481e+07 (0.36 GB)
+  NK 0 |F| 4.710e-04
+  NK 1 |F| 6.970e-07
+  NK 2 |F| 4.501e-10
+  NK 3 |F| 1.539e-13
+outer 0: mean its 2, street its 7, |dSrc| 5.238e-05
+LU k=1: dim 22386 nnz(L+U) 4.404e+07 (0.35 GB)
+LU k=2: dim 22386 nnz(L+U) 4.481e+07 (0.36 GB)
+  NK 0 |F| 1.219e-05
+  NK 1 |F| 8.670e-09
+  NK 2 |F| 2.496e-12
+outer 1: mean its 2, street its 7, |dSrc| 1.621e-05
+PROBE x=  130 y=1: om1=+1.7046392e-02-2.6609655e-03j |om1|=1.7252832e-02 |om2|=1.9868e-04 x*om0(eta=1)=-2.7155329e+00
+PROBE x=  200 y=1: om1=+1.0185526e-03+7.0765793e-03j |om1|=7.1495052e-03 |om2|=1.3121e-04 x*om0(eta=1)=-3.5074618e+00
+PROBE x=  500 y=1: om1=-7.2389379e-06+2.0990802e-04j |om1|=2.1003280e-04 |om2|=1.7818e-07 x*om0(eta=1)=-3.7397660e+00
+PROBE x= 1000 y=1: om1=+2.1721819e-07-1.4317619e-06j |om1|=1.4481456e-06 |om2|=5.1868e-11 x*om0(eta=1)=-3.7996142e+00
+PROBE x= 1500 y=1: om1=+1.9734132e-06+5.7984307e-08j |om1|=1.9742648e-06 |om2|=2.2053e-10 x*om0(eta=1)=-3.8223962e+00
+deficit at inf 1.4004179  (inflow 1.5085758)

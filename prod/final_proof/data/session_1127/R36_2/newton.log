@@ -1,0 +1,12 @@
+[gal_newton] memory cap 7.4 GB (guard at 90%; cgroup unlimited), threads 1, GAL_PC=(gal_pc.make_pc)
+[gal_newton] DtN Omega anchor for the final solve: 0.383
+[gal_newton] Krylov workspace 0.46 GB (n=358283, restart 150, defl 2)
+[gal_newton] size=6,10,128,10,G8:2:24:3,Z8.0:96 n=358283 Re 50 -> 50
+[gal_bc] row-B DtN = symbol (auto; M=128, threshold 350)
+[gal_pc] oseen PC 6,10,128,10,G8:2:24:3,Z8.0:96: bm=1 f32 LU nnz=1.53e+08 (408/unknown) woodbury ranks [258, 257].. build 62s
+[Re=50 it   0] |R|=7.350e-04 k0=1.0e-03 k1=3.7e-04 k2=1.3e-04 k3-5=2.8e-05 k6-10=2.5e-05 ph=3e-19 Om=0.3831436174 St=0.12195840 Cd=1.405188 pc=OseenPC:0 dt=0.0s rss=1.94G mem=2.21G
+[Re=50 it   1] |R|=7.308e-05 k0=4.4e-05 k1=9.5e-05 k2=5.8e-05 k3-5=6.8e-05 k6-10=2.3e-05 ph=3e-18 Om=0.3831433625 St=0.12195832 Cd=1.405184 lam=1 gmres=21 eta=1.0e-01 defl=2 pc=OseenPC:1 dt=51.4s rss=1.94G mem=2.22G
+          gmres   50 rel~5.38e-01 (eta 3.0e-02) defl=2 110s
+          gmres  100 rel~2.73e-01 (eta 3.0e-02) defl=2 223s
+[Re=50 it   2] |R|=2.134e-06 k0=1.0e-06 k1=2.9e-06 k2=1.6e-06 k3-5=1.9e-06 k6-10=1.2e-06 ph=3e-18 Om=0.3831496250 St=0.12196031 Cd=1.405197 lam=1 gmres=140 eta=3.0e-02 defl=3 pc=OseenPC:2 dt=316.4s rss=1.94G mem=2.22G
+[gal_newton] done: converged=True |R|=2.134e-06 Re=50

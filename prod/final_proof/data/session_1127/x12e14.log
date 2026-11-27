@@ -1,0 +1,20 @@
+H fit: max |d_m| 100^|m| (interior-type, should be ~0 once W supplies all vorticity) = 4.441e-01
+lateral Neumann data: max |sqrt(nu x)(u-1)| = 2.844e-02
+outer 32: mean its 1, street its 8, |dSrc| 1.223e-11
+outer 33: mean its 1, street its 6, |dSrc| 6.269e-12
+PROBE x=  130 y=1: om1=+1.5466401e-02-7.3500395e-03j |om1|=1.7124037e-02 |om2|=2.0826e-04 x*om0(eta=1)=-2.8053051e+00
+PROBE x=  200 y=1: om1=+3.4234041e-03+6.1275499e-03j |om1|=7.0190145e-03 |om2|=1.7613e-04 x*om0(eta=1)=-3.5576560e+00
+PROBE x=  500 y=1: om1=+9.4334911e-05+1.7590348e-04j |om1|=1.9960238e-04 |om2|=1.3923e-07 x*om0(eta=1)=-3.7579040e+00
+PROBE x= 1000 y=1: om1=-1.1347124e-06-1.1879960e-06j |om1|=1.6428350e-06 |om2|=4.8801e-12 x*om0(eta=1)=-3.8103833e+00
+PROBE x= 1500 y=1: om1=-2.0990959e-08-5.9945263e-09j |om1|=2.1830133e-08 |om2|=5.4183e-14 x*om0(eta=1)=-3.8326788e+00
+deficit at inf 1.4007844  (inflow 1.8763182)
+W done; rerun couple with WPREV to include W vorticity in BS/H.
+[gal_bc] row-B DtN = symbol (auto; M=128, threshold 350)
+k 0 |gA| by |m| bands 0-8,9-16,17-32,33-48: 2.15e-01 9.13e-02 1.40e-01 1.49e-01
+k 1 |gA| by |m| bands 0-8,9-16,17-32,33-48: 1.56e-01 1.59e-01 1.52e-01 5.86e-02
+k 2 |gA| by |m| bands 0-8,9-16,17-32,33-48: 6.40e-04 1.51e-03 2.21e-03 2.08e-03
+k 0: max|g_A ext| 2.1507e-01  max|g_B ext| 1.3616e-04 ; max|psi trace gal - ext| 1.213e-01
+k 1: max|g_A ext| 1.5855e-01  max|g_B ext| 5.1261e-05 ; max|psi trace gal - ext| 4.277e-02
+k 2: max|g_A ext| 2.2123e-03  max|g_B ext| 2.1494e-06 ; max|psi trace gal - ext| 6.359e-05
+k 3: max|g_A ext| 2.4944e-04  max|g_B ext| 9.1587e-07 ; max|psi trace gal - ext| 6.383e-05
+Omega 0.38315869  D 1.404790

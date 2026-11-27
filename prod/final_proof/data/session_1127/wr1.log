@@ -1,0 +1,18 @@
+fine street sources: 147840
+H fit: max |d_m| 100^|m| (interior-type, should be ~0 once W supplies all vorticity) = 5.273e-01
+lateral Neumann data: max |sqrt(nu x)(u-1)| = 2.753e-02
+
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py:34: DeprecationWarning: `block_diag` is switching to the sparse array interface.
+
+        For the case where input arrays are numpy arrays, this function is
+        switching to returning a sparse array instead of sparse matrix.
+        Recover the sparse matrix return value by making one input a sparse matrix.
+        For example, block_diag([coo_matrix(A), B]).
+        Avoid this message for sparse array output using block_diag([coo_array(A), B]).
+        For more information, see the spmatrix to sparray migration guide
+        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+
+        This function will be changed no earlier than v1.20.
+        
+  Ds1 = sp.block_diag(Dblocks).tocsr()
+

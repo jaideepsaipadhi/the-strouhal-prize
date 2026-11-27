@@ -1,0 +1,9 @@
+basis 1459, grid 332x94, Y 11.82
+phase 0: # eig < 0.01 = 16  (lowest -0.1331; max|grad Om| 0.360)
+phase 1: # eig < 0.01 = 16  (lowest -0.1317; max|grad Om| 0.346)
+phase 2: # eig < 0.01 = 16  (lowest -0.1327; max|grad Om| 0.322)
+phase 3: # eig < 0.01 = 16  (lowest -0.1339; max|grad Om| 0.334)
+phase 4: # eig < 0.01 = 16  (lowest -0.1331; max|grad Om| 0.360)
+phase 5: # eig < 0.01 = 16  (lowest -0.1317; max|grad Om| 0.346)
+phase 6: # eig < 0.01 = 16  (lowest -0.1327; max|grad Om| 0.322)
+phase 7: # eig < 0.01 = 16  (lowest -0.1339; max|grad Om| 0.334)

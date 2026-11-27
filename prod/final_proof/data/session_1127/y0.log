@@ -1,0 +1,10 @@
+forcing: 44 harmonics
+  t 0.04  |u|_L2 2.6090e-03  sup so far 2.6090e-03
+step 0 t 0.040  1.9s
+step 25 t 1.040  50.3s
+  t 1.68  |u|_L2 8.4774e-02  sup so far 8.4774e-02
+step 50 t 2.040  99.3s
+step 75 t 3.040  146.2s
+  t 3.32  |u|_L2 1.5622e-01  sup so far 1.5622e-01
+step 100 t 4.040  193.4s
+  t 4.96  |u|_L2 2.2130e-01  sup so far 2.2130e-01

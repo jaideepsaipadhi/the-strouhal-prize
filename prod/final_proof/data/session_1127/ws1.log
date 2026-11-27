@@ -1,0 +1,75 @@
+/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_s3.py:46: DeprecationWarning: `block_diag` is switching to the sparse array interface.
+
+        For the case where input arrays are numpy arrays, this function is
+        switching to returning a sparse array instead of sparse matrix.
+        Recover the sparse matrix return value by making one input a sparse matrix.
+        For example, block_diag([coo_matrix(A), B]).
+        Avoid this message for sparse array output using block_diag([coo_array(A), B]).
+        For more information, see the spmatrix to sparray migration guide
+        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+
+        This function will be changed no earlier than v1.20.
+        
+  Ds1 = sp.block_diag(Dblocks).tocsr()
+HSPLIT k=1: |H| 2.249e-01, |e^{-ikPhi} grad H| 2.397e-01
+HSPLIT k=2: |H| 1.818e-02, |e^{-ikPhi} grad H| 1.008e-02
+HSPLIT k=3: |H| 4.934e-03, |e^{-ikPhi} grad H| 2.161e-02
+HSPLIT k=4: |H| 3.710e-04, |e^{-ikPhi} grad H| 3.693e-04
+HSPLIT k=5: |H| 1.208e-04, |e^{-ikPhi} grad H| 4.673e-04
+HSPLIT k=6: |H| 2.182e-05, |e^{-ikPhi} grad H| 3.310e-05
+n = 12054 nodes (ns 294, ne 41)
+LU k=1: dim 24108 nnz(L+U) 4.334e+07 (0.35 GB)
+LU k=2: dim 24108 nnz(L+U) 4.378e+07 (0.35 GB)
+LU k=3: dim 24108 nnz(L+U) 4.364e+07 (0.35 GB)
+LU k=4: dim 24108 nnz(L+U) 4.366e+07 (0.35 GB)
+LU k=5: dim 24108 nnz(L+U) 4.382e+07 (0.35 GB)
+LU k=6: dim 24108 nnz(L+U) 4.370e+07 (0.35 GB)
+  NK 0 |F| 2.847e-04
+  NK 1 |F| 1.497e-07
+  NK 2 |F| 1.011e-10
+  NK 3 |F| 7.151e-14
+outer 0: mean its 2, street its 7, |dSrc| 2.793e-05
+LU k=1: dim 24108 nnz(L+U) 4.334e+07 (0.35 GB)
+LU k=2: dim 24108 nnz(L+U) 4.378e+07 (0.35 GB)
+LU k=3: dim 24108 nnz(L+U) 4.364e+07 (0.35 GB)
+LU k=4: dim 24108 nnz(L+U) 4.366e+07 (0.35 GB)
+LU k=5: dim 24108 nnz(L+U) 4.382e+07 (0.35 GB)
+LU k=6: dim 24108 nnz(L+U) 4.370e+07 (0.35 GB)
+  NK 0 |F| 4.048e-07
+  NK 1 |F| 2.964e-10
+  NK 2 |F| 2.260e-13
+outer 1: mean its 2, street its 7, |dSrc| 1.397e-05
+LU k=1: dim 24108 nnz(L+U) 4.334e+07 (0.35 GB)
+LU k=2: dim 24108 nnz(L+U) 4.378e+07 (0.35 GB)
+LU k=3: dim 24108 nnz(L+U) 4.364e+07 (0.35 GB)
+LU k=4: dim 24108 nnz(L+U) 4.366e+07 (0.35 GB)
+LU k=5: dim 24108 nnz(L+U) 4.382e+07 (0.35 GB)
+LU k=6: dim 24108 nnz(L+U) 4.370e+07 (0.35 GB)
+  NK 0 |F| 3.860e-07
+  NK 1 |F| 2.259e-10
+  NK 2 |F| 1.585e-13
+outer 2: mean its 2, street its 7, |dSrc| 8.498e-08
+LU k=1: dim 24108 nnz(L+U) 4.334e+07 (0.35 GB)
+LU k=2: dim 24108 nnz(L+U) 4.378e+07 (0.35 GB)
+LU k=3: dim 24108 nnz(L+U) 4.364e+07 (0.35 GB)
+LU k=4: dim 24108 nnz(L+U) 4.366e+07 (0.35 GB)
+LU k=5: dim 24108 nnz(L+U) 4.382e+07 (0.35 GB)
+LU k=6: dim 24108 nnz(L+U) 4.370e+07 (0.35 GB)
+  NK 0 |F| 1.945e-08
+  NK 1 |F| 8.762e-12
+outer 3: mean its 2, street its 7, |dSrc| 3.846e-08
+LU k=1: dim 24108 nnz(L+U) 4.334e+07 (0.35 GB)
+LU k=2: dim 24108 nnz(L+U) 4.378e+07 (0.35 GB)
+LU k=3: dim 24108 nnz(L+U) 4.364e+07 (0.35 GB)
+LU k=4: dim 24108 nnz(L+U) 4.366e+07 (0.35 GB)
+LU k=5: dim 24108 nnz(L+U) 4.382e+07 (0.35 GB)
+LU k=6: dim 24108 nnz(L+U) 4.370e+07 (0.35 GB)
+  NK 0 |F| 6.057e-09
+  NK 1 |F| 4.984e-12
+outer 4: mean its 1, street its 7, |dSrc| 1.049e-08
+PROBE x=  130 y=1: om1=+1.7068856e-02-2.8647626e-03j |om1|=1.7307591e-02 |om2|=1.5855e-04 x*om0(eta=1)=-2.7507007e+00
+PROBE x=  200 y=1: om1=+1.1328174e-03+7.0577949e-03j |om1|=7.1481288e-03 |om2|=1.2651e-04 x*om0(eta=1)=-3.5197789e+00
+PROBE x=  500 y=1: om1=-6.0410730e-06+2.0929588e-04j |om1|=2.0938305e-04 |om2|=1.7893e-07 x*om0(eta=1)=-3.7388440e+00
+PROBE x= 1000 y=1: om1=-1.9374377e-06-1.0190583e-06j |om1|=2.1890968e-06 |om2|=2.5711e-10 x*om0(eta=1)=-3.7979314e+00
+PROBE x= 1500 y=1: om1=-1.4421839e-217+1.2068162e-216j |om1|=1.2154029e-216 |om2|=9.9725e-221 x*om0(eta=1)=-3.8214282e+00
+deficit at inf 1.4002865  (inflow 1.5082025)

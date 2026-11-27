@@ -1,0 +1,4 @@
+V0 GAMMA nu*int|omega|^2 = 6.918942e-01 | t 0.04  |u|_L2 9.3957e-01  sup so far 9.3957e-01 | t 16.40  |u|_L2 1.0647e+00  sup so far 1.0647e+00
+V5 GAMMA nu*int|omega|^2 = 5.024246e-01 | t 0.04  |u|_L2 9.9680e-01  sup so far 9.9680e-01 | t 16.40  |u|_L2 6.0788e-01  sup so far 9.9680e-01
+neutral GAMMA nu*int|omega|^2 = 4.214354e-01 | t 0.04  |u|_L2 9.9999e-01  sup so far 9.9999e-01 | t 16.40  |u|_L2 9.7544e-01  sup so far 9.9999e-01
+pair656 GAMMA nu*int|omega|^2 = 3.232338e-01 | t 0.04  |u|_L2 9.9860e-01  sup so far 9.9860e-01 | t 16.40  |u|_L2 5.5842e-01  sup so far 9.9860e-01

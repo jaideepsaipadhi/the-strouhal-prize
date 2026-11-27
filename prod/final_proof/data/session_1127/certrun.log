@@ -1,0 +1,27 @@
+== near field b=14 margin 1
+B=14 J=50 M=36 margin=1: #eig < 0.05 = 92   lowest -0.2401  (bound -sup s = -3.256)
+== near field b=14 margin 1.2
+B=14 J=50 M=36 margin=1.2: #eig < 0.05 = 103   lowest -0.3105  (bound -sup s = -3.907)
+== mid field [14,97]
+basis 1459, grid 332x94, Y 11.82
+phase 0: # eig < 0.01 = 16  (lowest -0.1331; max|grad Om| 0.360)
+phase 2: # eig < 0.01 = 16  (lowest -0.1327; max|grad Om| 0.322)
+phase 4: # eig < 0.01 = 16  (lowest -0.1331; max|grad Om| 0.360)
+phase 6: # eig < 0.01 = 16  (lowest -0.1327; max|grad Om| 0.322)
+== C_emb (s=0.95, N=160)
+m=3  C_m = 2.5055   (modes 159, lam_max 55057735663963.5)
+m=4  C_m = 2.4605   (modes 158, lam_max 25342232896806.5)
+m=5  C_m = 2.4340   (modes 158, lam_max 82260770851518.0)
+== Floquet scoping
+leading Floquet multipliers (270s):
+   1.01301 +0.17805i  |mu| 1.02854
+   1.01301 -0.17805i  |mu| 1.02854
+   0.24185 +0.58025i  |mu| 0.62863
+   0.24185 -0.58025i  |mu| 0.62863
+   0.00480 +0.47372i  |mu| 0.47374
+   0.00480 -0.47372i  |mu| 0.47374
+   -0.39689 +0.13124i  |mu| 0.41803
+   -0.39689 -0.13124i  |mu| 0.41803
+   0.40694 +0.00000i  |mu| 0.40694
+   -0.18858 +0.00021i  |mu| 0.18858
+summary -> /tmp/certrun/summary.txt

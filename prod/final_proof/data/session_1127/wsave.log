@@ -1,0 +1,15 @@
+n = 1386 nodes (ns 66, ne 21)
+outer 0: mean its 3, street its 14, |dSrc| 1.043e-04
+outer 1: mean its 3, street its 12, |dSrc| 4.202e-06
+outer 2: mean its 2, street its 10, |dSrc| 2.796e-07
+outer 3: mean its 2, street its 8, |dSrc| 1.335e-08
+outer 4: mean its 2, street its 6, |dSrc| 4.745e-10
+outer 5: mean its 1, street its 4, |dSrc| 1.232e-11
+outer 6: mean its 1, street its 2, |dSrc| 2.468e-13
+Ntot 13860
+nonzero columns 11350
+Traceback (most recent call last):
+  File "/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/w_saveG.py", line 17, in <module>
+    print('rho(G) = %.4f' % abs(ev).max())
+                            ~~~^^^^
+TypeError: bad operand type for abs(): 'list'

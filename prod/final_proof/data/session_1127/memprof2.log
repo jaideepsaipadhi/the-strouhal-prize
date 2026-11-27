@@ -1,0 +1,24 @@
+start                                  rss   0.03 GB  peak   0.03 GB
+imports                                rss   0.06 GB  peak   0.06 GB
+core built (n=174, nq=745)             rss   0.09 GB  peak   0.09 GB
+seed prolonged                         rss   0.14 GB  peak   0.14 GB
+unpacked                               rss   0.14 GB  peak   0.14 GB
+[gal_bc] row-B DtN = symbol (auto; M=128, threshold 350)
+residual 1                             rss   0.52 GB  peak   0.52 GB
+residual 2                             rss   0.53 GB  peak   0.53 GB
+jac_action 1                           rss   0.30 GB  peak   2.00 GB
+jac_action 2                           rss   0.30 GB  peak   2.00 GB
+  t=0s rss 0.30 GB
+  t=20s rss 0.43 GB
+  t=40s rss 0.68 GB
+  t=60s rss 1.08 GB
+  t=80s rss 1.54 GB
+  t=100s rss 2.37 GB
+  t=120s rss 2.44 GB
+  t=140s rss 3.56 GB
+  t=160s rss 3.95 GB
+  t=180s rss 2.88 GB
+  t=200s rss 2.69 GB
+[gal_pc] oseen PC 6,10,128,10,G12:7,X8.0:-0.44:w0.2,Z39.07692307692308:48: bm=1 f64 LU nnz=1.26e+08 (398/unknown) woodbury ranks [258, 257].. build 212s
+pc built                               rss   2.64 GB  peak   4.18 GB
+rss trace (s, GB): 0:0.30 100:2.37 200:2.69

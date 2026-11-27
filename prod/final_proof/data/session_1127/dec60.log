@@ -1,0 +1,86 @@
+  t 0.04  |u|_L2 9.7164e-01  sup so far 9.7164e-01
+step 0 t 0.040  1.0s
+step 25 t 1.040  25.5s
+  t 1.68  |u|_L2 9.8797e-01  sup so far 1.0045e+00
+step 50 t 2.040  50.1s
+step 75 t 3.040  72.7s
+  t 3.32  |u|_L2 9.6644e-01  sup so far 1.0045e+00
+step 100 t 4.040  98.4s
+  t 4.96  |u|_L2 9.9735e-01  sup so far 1.0045e+00
+step 125 t 5.040  125.4s
+step 150 t 6.040  153.3s
+  t 6.60  |u|_L2 1.0425e+00  sup so far 1.0425e+00
+step 175 t 7.040  179.4s
+step 200 t 8.040  206.3s
+  t 8.24  |u|_L2 1.1002e+00  sup so far 1.1002e+00
+step 225 t 9.040  234.7s
+  t 9.88  |u|_L2 1.1721e+00  sup so far 1.1721e+00
+step 250 t 10.040  264.4s
+step 275 t 11.040  290.0s
+  t 11.52  |u|_L2 1.2590e+00  sup so far 1.2590e+00
+step 300 t 12.040  316.2s
+step 325 t 13.040  343.4s
+  t 13.16  |u|_L2 1.3590e+00  sup so far 1.3590e+00
+step 350 t 14.040  370.4s
+  t 14.80  |u|_L2 1.4681e+00  sup so far 1.4681e+00
+step 375 t 15.040  397.3s
+step 400 t 16.040  427.1s
+  t 16.44  |u|_L2 1.5811e+00  sup so far 1.5811e+00
+step 425 t 17.040  454.1s
+step 450 t 18.040  477.9s
+  t 18.08  |u|_L2 1.6945e+00  sup so far 1.6945e+00
+step 475 t 19.040  503.6s
+  t 19.72  |u|_L2 1.8072e+00  sup so far 1.8072e+00
+step 500 t 20.040  529.8s
+step 525 t 21.040  554.2s
+  t 21.36  |u|_L2 1.9189e+00  sup so far 1.9189e+00
+step 550 t 22.040  578.2s
+  t 23.00  |u|_L2 2.0298e+00  sup so far 2.0298e+00
+step 575 t 23.040  603.3s
+step 600 t 24.040  625.1s
+  t 24.64  |u|_L2 2.1395e+00  sup so far 2.1395e+00
+step 625 t 25.040  645.3s
+step 650 t 26.040  665.1s
+  t 26.28  |u|_L2 2.2478e+00  sup so far 2.2478e+00
+step 675 t 27.040  686.3s
+  t 27.92  |u|_L2 2.3549e+00  sup so far 2.3549e+00
+step 700 t 28.040  706.7s
+step 725 t 29.040  727.6s
+  t 29.56  |u|_L2 2.4609e+00  sup so far 2.4609e+00
+step 750 t 30.040  748.0s
+step 775 t 31.040  769.7s
+  t 31.20  |u|_L2 2.5654e+00  sup so far 2.5654e+00
+step 800 t 32.040  790.0s
+  t 32.84  |u|_L2 2.6675e+00  sup so far 2.6675e+00
+step 825 t 33.040  809.8s
+step 850 t 34.040  829.4s
+  t 34.48  |u|_L2 2.7665e+00  sup so far 2.7665e+00
+step 875 t 35.040  849.3s
+step 900 t 36.040  869.7s
+  t 36.12  |u|_L2 2.8621e+00  sup so far 2.8621e+00
+step 925 t 37.040  891.0s
+  t 37.76  |u|_L2 2.9545e+00  sup so far 2.9545e+00
+step 950 t 38.040  911.8s
+step 975 t 39.040  933.0s
+  t 39.40  |u|_L2 3.0441e+00  sup so far 3.0441e+00
+step 1000 t 40.040  953.6s
+  t 41.04  |u|_L2 3.1318e+00  sup so far 3.1318e+00
+step 1025 t 41.040  974.4s
+step 1050 t 42.040  996.2s
+  t 42.68  |u|_L2 3.2183e+00  sup so far 3.2183e+00
+step 1075 t 43.040  1016.1s
+step 1100 t 44.040  1035.9s
+  t 44.32  |u|_L2 3.3044e+00  sup so far 3.3044e+00
+step 1125 t 45.040  1056.0s
+  t 45.96  |u|_L2 3.3904e+00  sup so far 3.3904e+00
+step 1150 t 46.040  1076.1s
+step 1175 t 47.040  1096.2s
+  t 47.60  |u|_L2 3.4760e+00  sup so far 3.4760e+00
+step 1200 t 48.040  1117.0s
+step 1225 t 49.040  1136.8s
+  t 49.20  |u|_L2 3.5591e+00  sup so far 3.5591e+00
+done 1230 steps in 1139.8s
+
+real	10m23.545s
+user	18m58.642s
+sys	0m1.393s

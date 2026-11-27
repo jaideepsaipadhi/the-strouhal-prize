@@ -1,0 +1,62 @@
+fine street sources: 123369
+H fit: max |d_m| 100^|m| (interior-type, should be ~0 once W supplies all vorticity) = 5.281e-01
+lateral Neumann data: max |sqrt(nu x)(u-1)| = 3.806e-03
+lateral data: 32 nodes inside r < 100 replaced by gal values (k=1 change max 7.749e-03)
+prep done
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 0: mean its 3, street its 26, |dSrc| 1.267e-04
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 1: mean its 3, street its 23, |dSrc| 3.742e-05
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 2: mean its 2, street its 22, |dSrc| 2.633e-05
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 3: mean its 2, street its 20, |dSrc| 1.570e-05
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 4: mean its 2, street its 19, |dSrc| 7.875e-06
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 5: mean its 2, street its 17, |dSrc| 3.371e-06
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 6: mean its 2, street its 16, |dSrc| 1.257e-06
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 7: mean its 2, street its 15, |dSrc| 4.146e-07
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 8: mean its 2, street its 13, |dSrc| 1.225e-07
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 9: mean its 2, street its 12, |dSrc| 3.279e-08
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 10: mean its 1, street its 11, |dSrc| 8.044e-09
+LU k=1: dim 16758 nnz(L+U) 4.207e+07 (0.67 GB)
+LU k=2: dim 16758 nnz(L+U) 4.189e+07 (0.67 GB)
+outer 11: mean its 1, street its 9, |dSrc| 1.831e-09
+PROBE x=  130 y=1: om1=+1.7047954e-02-2.6972195e-03j |om1|=1.7260004e-02 |om2|=1.9627e-04 x*om0(eta=1)=-2.7209134e+00
+PROBE x=  200 y=1: om1=+1.0380071e-03+7.0714806e-03j |om1|=7.1472580e-03 |om2|=1.2856e-04 x*om0(eta=1)=-3.5113851e+00
+PROBE x=  500 y=1: om1=-6.3227425e-06+2.0840058e-04j |om1|=2.0849647e-04 |om2|=1.5832e-07 x*om0(eta=1)=-3.7384196e+00
+PROBE x= 1000 y=1: om1=-3.4204278e-07-1.6414937e-06j |om1|=1.6767513e-06 |om2|=6.5821e-12 x*om0(eta=1)=-3.7974773e+00
+PROBE x= 1500 y=1: om1=-1.6623066e-08-1.6998929e-08j |om1|=2.3775826e-08 |om2|=7.7494e-14 x*om0(eta=1)=-3.8216463e+00
+deficit at inf 1.4047898  (inflow 1.4392878)
+
+fine street sources: 123369
+H fit: max |d_m| 100^|m| (interior-type, should be ~0 once W supplies all vorticity) = 5.281e-01
+lateral Neumann data: max |sqrt(nu x)(u-1)| = 3.806e-03
+lateral data: 32 nodes inside r < 100 replaced by gal values (k=1 change max 7.749e-03)
+
+[gal_bc] row-B DtN = symbol (auto; M=128, threshold 350)
+k 0 |gA| by |m| bands 0-8,9-16,17-32,33-48: 2.30e-02 1.90e-02 1.69e-02 3.23e-02
+k 1 |gA| by |m| bands 0-8,9-16,17-32,33-48: 1.18e-01 1.02e-01 8.06e-02 3.37e-02
+k 2 |gA| by |m| bands 0-8,9-16,17-32,33-48: 1.10e-03 1.88e-03 2.20e-03 2.06e-03
+k 0: max|g_A ext| 3.2328e-02  max|g_B ext| 9.9937e-05 ; max|psi trace gal - ext| 1.058e-01
+k 1: max|g_A ext| 1.1817e-01  max|g_B ext| 4.9936e-05 ; max|psi trace gal - ext| 2.088e-01
+k 2: max|g_A ext| 2.1956e-03  max|g_B ext| 2.2585e-06 ; max|psi trace gal - ext| 1.078e-04
+k 3: max|g_A ext| 2.8828e-04  max|g_B ext| 3.6093e-22 ; max|psi trace gal - ext| 6.109e-04
+Omega 0.38313247  D 1.405101
