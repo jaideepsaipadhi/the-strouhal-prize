@@ -32,7 +32,8 @@ eta2t = (lambda e: np.arcsinh(e * np.sinh(BM) / EM) / BM) if BM > 0 else (lambda
 # ---------------- s grid ----------------
 sv, Dblocks, dom_of = [], [], []
 for d in range(len(XE)):
-    D, tt = cheb(ND if d < len(XE) - 1 else NDL); tt = -tt; D = -D
+    _ndl = [int(v) for v in os.environ['NDLIST'].split(',')] if os.environ.get('NDLIST') else None   # 521: per-domain node counts
+    D, tt = cheb((_ndl[d] if _ndl and d < len(_ndl) else ND) if d < len(XE) - 1 else NDL); tt = -tt; D = -D
     if d < len(XE) - 1:
         sa, sb = np.log(XE[d] / X0), np.log(XE[d + 1] / X0)
         s = sa + (tt + 1) * (sb - sa) / 2; Ds = D * 2 / (sb - sa); tinf = np.zeros_like(tt)

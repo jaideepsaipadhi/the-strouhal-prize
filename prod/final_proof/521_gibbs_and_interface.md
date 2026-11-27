@@ -116,3 +116,26 @@ W is memory-capped at 14 domain edges (7 GB). So more near-body resolution has t
 consistent, and W is memory-capped. W's near-body s-resolution now plays the role M plays in gal: both are capped by the 7 GB memory limit. Next steps, in order:
 1. A W pass at the secant g, to confirm convergence (F₃), and Y₀ on gal's part at R = 36.
 2. Per-domain ND in w_s3, so the first two domains can be refined without new edges, which costs memory only where needed. Then repeat until Ω(R = 36) stops moving, and see whether it approaches 0.3831588.
+
+## Per-domain W refinement (NDLIST) and the R = 36 Ω
+- w_s3 now takes **NDLIST**, a list of per-domain node counts, passed through prep as well. Adding nodes near the body without removing any elsewhere is OOM-killed (12382 s-nodes, 7 GB).
+  The balanced version that runs uses 22, 22, 18 near the body and 12–16 far out; it took 723 s.
+- **Overlap accuracy against gal (R36_2), time-mean vorticity:**
+
+  | W | x 25–28 | 28–33 | 33–36 |
+  |---|---|---|---|
+  | W36_5 (17 nodes per domain) | 2.2e-5 | 2.0e-5 | 2.4e-5 |
+  | W36_6 (NDLIST) | 2.9e-5 | 4.7e-5 | 5.4e-5 |
+
+  **Refining W did not reduce the W–gal difference.** It is about 2–5e-5 either way, so near the body it is no longer W's s-resolution. Either gal near its own outer boundary (r ≈ 30–36) or the
+  W inflow/nudging model sets it. The exterior construction improved slightly: H-fit residue 5.2e-5, ψ trace mismatch 2.3e-5 / 4.1e-5 (k = 0 / 1).
+- **Coupling residual at the secant g:** F₃ = −0.26 F₁ + 34% perpendicular, with |F₃| = 2.3e-4. The W grid changed between passes, so the λ estimates are inconsistent (−2.2 vs −3.0).
+  The fixed point along F₁ lies at α* ≈ 0.25–0.31.
+- **Ω(α) is linear in the data, about −3.1e-5 per unit α,** which gives **Ω*(R = 36) ≈ 0.38315 ± 1e-6, robustly about 8e-6 below Ω*(R = 60) = 0.3831588 ± 1e-6.**
+
+**Status.** The R = 36 and R = 60 couplings disagree on Ω by about 8σ of their individual spreads. One interface placement carries a systematic error of order 1e-5. Candidates:
+- R = 36: W's inflow and nudging model at x = 25–33, or gal near its boundary.
+- R = 60: gal's Gibbs ringing at r ≈ 40–60, which 520–521 identified, could itself bias Ω.
+
+**Next decisive test: a third interface radius, R = 48,** with W from X0 = 36. If Ω(48) lies on a smooth curve between Ω(36) and Ω(60), the trend gives the R → interface-error-free extrapolation.
+If it sides with one of them, that one is right.
