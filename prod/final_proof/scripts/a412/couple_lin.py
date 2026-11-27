@@ -59,6 +59,9 @@ for it in range(NIT):
     tt=(n+1)*H; UR=UX*np.cos(thq)+UY*np.sin(thq); UT=-UX*np.sin(thq)+UY*np.cos(thq)
     F=UR*bg(tt,2)+UT*bg(tt,3)      # u.grad(Omega): bgc[2]=Omega_r, bgc[3]=Omega_th/r
     fsamp[n+1]=np.fft.rfft(F,axis=1)[:,:NM]/NTG
+  P0,P1,w=profiles(states[-1]); iR=np.argmin(abs(rq-RO))
+  print('disc Gamma(RO)=%.4f  strip circulation (r>RO) %.4f  overlap %.4f'%(2*np.pi*RO*np.real(-P1[iR,0]),(z*out).sum()*S.h**2,(z*inD).sum()*S.h**2),flush=True)
+  if os.environ.get('DIAG'): sys.exit()
   with open('/tmp/fs_%s.bin'%tag,'wb') as fh:
     np.array([NST+1,nq,NM],np.int64).tofile(fh)
     for j in range(NST+1): np.ascontiguousarray(fsamp[j].real).tofile(fh); np.ascontiguousarray(fsamp[j].imag).tofile(fh)

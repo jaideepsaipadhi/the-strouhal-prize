@@ -88,7 +88,11 @@ TT = {}
 if _bcR == 'ext':   # 522: exterior potential match. m>=1: psi_r(RO) = -m psi/RO (constraint), Mass += m v0 v0^T (exterior KE), A += m v0 lapRO^T (viscous bdry term, omega_r = 0)
     v0 = Bend[0][keep]; v1 = Bend[1][keep]; B2e = np.asarray(B.eval(np.array([RO - 1e-12]), 2)).reshape(-1)[keep]
     for m in ms:
-        if m == 0: TT[m] = (np.eye(nb), MAS[m], AA[m]); continue
+        if m == 0:
+            if os.environ.get('M0CIRC'):   # 566: m=0 exact exterior closure. Perturbation circulation at RO is conserved (Kelvin; irrotational exterior), = 0 for data with no circulation: psi_r(RO) = 0
+                Uq, Sq, Vt = np.linalg.svd(v1[None, :]); T_ = Vt[1:].T; TT[m] = (T_, T_.T @ MAS[m] @ T_, T_.T @ AA[m] @ T_)
+            else: TT[m] = (np.eye(nb), MAS[m], AA[m])
+            continue
         lapR = B2e + v1 / RO - m * m * v0 / RO ** 2
         MAS[m] = MAS[m] + m * np.outer(v0, v0); AA[m] = AA[m] + m * np.outer(v0, lapR)
         Uq, Sq, Vt = np.linalg.svd((v1 + m / RO * v0)[None, :]); T_ = Vt[1:].T
