@@ -175,6 +175,43 @@ def export2(path, y0, nst):   # 519: banded variant for integ6c: dofs permuted b
                 np.ascontiguousarray(A.real, float).tofile(fh); np.ascontiguousarray(A.imag, float).tofile(fh)
         y0p = y0[perm]; np.ascontiguousarray(y0p.real, float).tofile(fh); np.ascontiguousarray(y0p.imag, float).tofile(fh)
     np.save(path + '.perm.npy', perm); print('exported2', path, 'kb', kb, 'd values', len(ds), flush=True)
+def export_force(path, NTT=44):   # 519: orbit strong vorticity residual r_w(t, r, theta) at rq, as time harmonics of its theta-modes m <= MM
+    t0_ = time.time(); P = [np.tensordot(c_, core.basis.eval(rq, dd), axes=([2], [1])) for dd in range(5)]
+    m2 = (mv ** 2)[None, :, None]; r_ = rq[None, None, :]
+    W0 = -(P[2] + P[1] / r_ - m2 * P[0] / r_ ** 2)
+    Wr = -(P[3] + P[2] / r_ - P[1] / r_ ** 2 - m2 * P[1] / r_ ** 2 + 2 * m2 * P[0] / r_ ** 3)
+    Wrr = -(P[4] + P[3] / r_ - 2 * P[2] / r_ ** 2 + 2 * P[1] / r_ ** 3 - m2 * (P[2] / r_ ** 2 - 4 * P[1] / r_ ** 3 + 6 * P[0] / r_ ** 4))
+    LW = Wrr + Wr / r_ - m2 * W0 / r_ ** 2                       # (2K+1, 2M+1, nq), base flow has zero vorticity
+    tt_ = 2 * np.pi * np.arange(NTT) / (NTT * Om); kk = np.arange(-KG, KG + 1)
+    def phys_t(C):   # (k, m, q) -> (t, q, theta)
+        out = np.zeros((NTT, len(rq), NTG))
+        for it, t in enumerate(tt_):
+            Ck = (C * np.exp(1j * kk * Om * t)[:, None, None]).sum(0)    # (m, q)
+            A = np.zeros((NTG, len(rq)), complex); A[np.mod(mv.astype(int), NTG)] = Ck; out[it] = (np.fft.ifft(A, axis=0) * NTG).real.T
+        return out
+    Wt = phys_t(1j * kk[:, None, None] * Om * W0); Wph = phys_t(W0); LWp = phys_t(LW)
+    U = [np.stack([bg(t)[j] for t in tt_]) for j in range(4)]     # Ur, Ut, Wr_total, Wth/r total  (t, q, theta)
+    res = Wt + U[0] * U[2] + U[1] * U[3] - nu * LWp                  # strong residual r_w
+    Rm = np.fft.rfft(res, axis=2)[:, :, :MM + 1] / NTG               # (t, q, m)
+    Rk = np.fft.fft(Rm, axis=0) / NTT                                # (k, q, m), k = fftfreq order
+    kf = np.fft.fftfreq(NTT, 1 / NTT).astype(np.int64)
+    _z = getattr(core, 'zone', None); Mb_r = np.where((_z is not None) & (rq < (_z.r_d if _z is not None else 0)), (_z.M_in if _z is not None else 0), core.M)
+    tested = (np.arange(MM + 1)[None, :] <= Mb_r[:, None]) & (np.abs(kf)[:, None, None] <= KG)   # (k, q, m)
+    print('  zone: r_d %s M_in %s ; tested-band share of |r_w|^2 %.3f' % (getattr(_z, 'r_d', None), getattr(_z, 'M_in', None), (np.abs(Rk[tested]) ** 2).sum() / (np.abs(Rk) ** 2).sum()), flush=True)
+    fm = os.environ.get('FMASK')
+    if fm == 'tail': Rk = np.where(tested, 0, Rk)
+    elif fm == 'band': Rk = np.where(tested, Rk, 0)
+    Pw_ = (Bd[0] * wr[:, None]).T; Tm = np.fft.fft(np.fft.rfft(Wt, axis=2)[:, :, :MM + 1] / NTG, axis=0) / NTT
+    for lab, sl in (('m<=128', slice(0, 129)), ('m>128', slice(129, MM + 1))):
+        a = np.sqrt(sum((np.abs(Pw_ @ Rk[j][:, sl]) ** 2).sum() for j in range(NTT))); b_ = np.sqrt(sum((np.abs(Pw_ @ Tm[j][:, sl]) ** 2).sum() for j in range(NTT)))
+        print('  weak projection %s: |<r_w,phi>| %.3e  vs |<w_t,phi>| %.3e  ratio %.2e' % (lab, a, b_, a / max(b_, 1e-300)), flush=True)
+    for rlo, rhi in ((1, 1.5), (1.5, 5), (5, 20), (20, 36.1)):
+        sel = (rq >= rlo) & (rq < rhi); print('  strong r_w L2 r %.1f-%.1f: %.3e' % (rlo, rhi, np.sqrt(((np.abs(Rk[:, sel]) ** 2).sum(0) * (2 * np.pi * wr[sel])[:, None]).sum())), flush=True)
+    with open(path, 'wb') as fh:
+        np.array([NTT, len(rq), MM + 1], dtype=np.int64).tofile(fh); kf.tofile(fh)
+        for j in range(NTT): np.ascontiguousarray(Rk[j].real, float).tofile(fh); np.ascontiguousarray(Rk[j].imag, float).tofile(fh)
+    f2 = np.ones(MM + 1) * 2; f2[0] = 1
+    print('force exported in %.0fs; |r_w| L2 (time-mean, r<=RO) %.3e ; m>128 part %.3e' % (time.time() - t0_, np.sqrt(((np.abs(Rk) ** 2).sum(0) * f2 * (2 * np.pi * wr)[:, None]).sum()), np.sqrt(((np.abs(Rk[:, :, 129:]) ** 2).sum(0) * f2[129:] * (2 * np.pi * wr)[:, None]).sum())), flush=True)
 if __name__ == '__main__':
     if os.environ.get('INIT', 'smooth') == 'smooth':   # smooth data: psi0 = (r-1)^2 (RO-r)^2 exp(-(r-3)^2/2) * exp(-m/6), LSQ onto the basis
         prof = (rq - 1) ** 2 * np.clip(7 - rq, 0, None) ** 4 * np.exp(-(rq - 3) ** 2 / 2) / 1000   # 519: data supported in r < 7, same for every RO
@@ -184,6 +221,8 @@ if __name__ == '__main__':
         rng = np.random.default_rng(1); y = (rng.standard_normal((nb, MM + 1)) + 0j) * np.exp(-ms / 6.0)[None, :] * 1e-2
     nst = int(os.environ.get('NSTEP', 150)); t = 0.0; t1 = time.time()
     if os.environ.get('EXPORT'): export(os.environ['EXPORT'], y, nst); sys.exit()
+    if os.environ.get('FORCE'): export_force(os.environ['FORCE'])
+    if os.environ.get('ZERO0'): y = y * 0
     if os.environ.get('EXPORT2'): export2(os.environ['EXPORT2'], y, nst); sys.exit()
     if os.environ.get('IMPORTW'):
         raw = np.fromfile(os.environ['IMPORTW']); _pf = os.environ.get('IMPORTPERM'); W = [(raw[(2 * j) * nb * (MM + 1):(2 * j + 1) * nb * (MM + 1)] + 1j * raw[(2 * j + 1) * nb * (MM + 1):(2 * j + 2) * nb * (MM + 1)]).reshape(nb, MM + 1) for j in range(M)]

@@ -16,8 +16,16 @@ extern void fftw_execute_dft_c2r(const fftw_plan, cplx *, double *);
 extern void fftw_execute_dft_r2c(const fftw_plan, double *, cplx *);
 #define FFTW_ESTIMATE (1U << 6)
 
-static long nb, nq, MM, NTG, KO, M, K, NST, ND, NM, NH, KB; static long *CID;
+static long nb, nq, MM, NTG, KO, M, K, NST, ND, NM, NH, KB; static long *CID; static long NF = 0, *KF; static double *FRe, *FIm;
+
 static double Om, nu, H, *tau, *Q, *QD, *QE, *dv, *ri, *Bd[4], *Pw, *Cre, *Cim;
+static cplx *fcache[8]; static double ftimes[8]; static int nfc = 0, fnext = 0;
+static cplx *force_at(double t) {
+    for (int c = 0; c < nfc; c++) if (ftimes[c] == t) return fcache[c];
+    int c = fnext; fnext = (fnext + 1) % 8; if (nfc < 8) { nfc++; fcache[c] = malloc(nq * NM * sizeof(cplx)); }
+    ftimes[c] = t; cplx *o = fcache[c]; memset(o, 0, nq * NM * sizeof(cplx)); long S = nq * NM;
+    for (long j = 0; j < NF; j++) { cplx e = cexp(I * (double)KF[j] * Om * t); const double *a = FRe + j * S, *b = FIm + j * S; for (long i = 0; i < S; i++) o[i] += (a[i] + I * b[i]) * e; }
+    return o; }
 static fftw_plan pc2r, pr2c;
 static cplx *spec; static double *phys;   /* work: nq x NH spectral, nq x NTG physical */
 
@@ -85,6 +93,7 @@ static void Fexp(const cplx *y, double t, cplx *out) {
     fftw_execute_dft_r2c(pr2c, Nph, spec);
     /* Nm (nq x NM) = spec / NTG ; b = Pw Nm (nb x NM) */
     for (long q = 0; q < nq; q++) for (long m = 0; m < NM; m++) tmp[q * NM + m] = spec[q * NH + m] / (double)NTG;
+    if (NF) { cplx *fr = force_at(t); for (long i = 0; i < nq * NM; i++) tmp[i] += fr[i]; }
     cplx *b = P[0];   /* reuse: nb <= nq assumed */
     for (long n = 0; n < nb; n++) { cplx *bn = b + n * NM; memset(bn, 0, NM * sizeof(cplx)); const double *pw = Pw + n * nq;
         for (long q = 0; q < nq; q++) { double w = pw[q]; if (w == 0.0) continue; const cplx *tq = tmp + q * NM; for (long m = 0; m < NM; m++) bn[m] += w * tq[m]; } }
@@ -127,6 +136,9 @@ int main(int argc, char **argv) {
     long sz = nq * NTG; Cre = malloc((KO + 1) * 4 * sz * sizeof(double)); Cim = malloc((KO + 1) * 4 * sz * sizeof(double));
     for (long k = 0; k <= KO; k++) for (int j = 0; j < 4; j++) { double *a = rd(f, sz); memcpy(Cre + (k * 4 + j) * sz, a, sz * 8); free(a); a = rd(f, sz); memcpy(Cim + (k * 4 + j) * sz, a, sz * 8); free(a); }
     long ny = nb * NM; double *yr = rd(f, ny), *yi = rd(f, ny); fclose(f);
+    if (argc > 3) { FILE *g = fopen(argv[3], "rb"); long h3[3]; if (fread(h3, 8, 3, g) != 3) return 1; NF = h3[0]; if (h3[1] != nq || h3[2] != NM) { fprintf(stderr, "force dims mismatch\n"); return 1; }
+        KF = malloc(NF * 8); if (fread(KF, 8, NF, g) != (size_t)NF) return 1; long S = nq * NM; FRe = malloc(NF * S * 8); FIm = malloc(NF * S * 8);
+        for (long j = 0; j < NF; j++) { if (fread(FRe + j * S, 8, S, g) != (size_t)S || fread(FIm + j * S, 8, S, g) != (size_t)S) return 1; } fclose(g); fprintf(stderr, "forcing: %ld harmonics\n", NF); }
     cplx *y = malloc(ny * sizeof(cplx)); for (long i = 0; i < ny; i++) y[i] = yr[i] + I * yi[i];
     if (nb > nq) { fprintf(stderr, "nb > nq\n"); return 1; }
     spec = malloc(nq * NH * sizeof(cplx)); phys = malloc(sz * sizeof(double));
@@ -157,6 +169,8 @@ int main(int argc, char **argv) {
                 double d = rnd14(H * QD[m * M + m]); implicit(r_, d, Wn[m]); Fimp(Wn[m], LIn[m]); Fexp(Wn[m], t + tau[m] * H, NEn[m]); }
             cplx **sw = W; W = Wn; Wn = sw;
         }
+        { double E = 0; for (long m = 0; m < NM; m++) { cplx v[nb], w[nb]; gather(W[M - 1], m, v); bmatvec(Mb + m * nb * (KB + 1), v, w); cplx s = 0; for (long i = 0; i < nb; i++) s += conj(v[i]) * w[i]; E += (m ? 2.0 : 1.0) * creal(s); }
+          E = sqrt(2 * M_PI * E); static double Emax = 0; if (E > Emax) Emax = E; if (st % 41 == 0 || st == NST - 1) fprintf(stderr, "  t %.2f  |u|_L2 %.4e  sup so far %.4e\n", t + H, E, Emax); }
         if (st < NST - 1) { memcpy(y, W[M - 1], ny * sizeof(cplx)); t += H; }
         if (st % 25 == 0) { fprintf(stderr, "step %ld t %.3f  %.1fs\n", st, t, (double)(clock() - c0) / CLOCKS_PER_SEC); }
     }
