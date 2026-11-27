@@ -33,3 +33,32 @@ non-neutral Floquet factor, ≤ 1/(1 − 0.63) ≈ 2.7. The neutral, phase/Ω, d
 1. Weight the response directly. Compute sup_t ‖e^{−ηx}v‖ from the stored trajectory for η = 0.02–0.1, which is post-processing only.
 2. Redo 513's optimisation with this Y₀(η) and a b(η) estimate.
 3. Measure the H¹ part. The m-tail response is high-m, so |∇v| ~ (m/r)|v| ~ 4|v|.
+
+## Weighted norms and location of the response (final state, r ≤ 60)
+
+| η | ‖e^{−ηx⁺}v‖_{L²} | ‖e^{−ηx⁺}ω‖_{L²} (H¹ seminorm) |
+|---|---|---|
+| 0 | 5.6e-4 | 1.5e-3 |
+| 0.02 | 4.1e-4 | 1.1e-3 |
+| 0.05 | 3.8e-4 | 1.0e-3 |
+| 0.10 | 3.8e-4 | 9.9e-4 |
+
+Location of ‖v‖² and of the tail forcing ‖f‖²:
+
+| sector (θ) | response r 36–60 | forcing |
+|---|---|---|
+| wake \|θ\| < 20° | 0.45 | 0.22 |
+| lateral 20–120° | 0.14 | 0.50 |
+| upstream > 120° | 0.41 | 0.28 |
+
+99% of ‖v‖² lies at r > 36.
+
+**Reading.**
+- **The response is local and quasi-steady, not transported.** It sits where the forcing sits, at r = 36–60 in *every* sector, including upstream. It is not a wake-transport effect.
+- **The streamwise weight saturates at about 0.7× by η ≈ 0.05.** The upstream and lateral parts have x ≤ 0 and are not down-weighted. **513's weighted route gains at most 1.5× on Y₀ here.**
+- **The tail forcing is the out-of-band part of gal's products at r = 36–60 all around the circle.** It is the m-tail (|m| > 128) plus the k-tail (|k| > 10). Unweighted in L², it is not wake-confined.
+  The V′ weighting of 509, (r/m)² ≈ 0.06, made it look wake-dominated and small, but the NK norm sees the full L²/H¹ response.
+- **NK status.** Y₀ ≈ 6e-4 (L²) to 1.5e-3 (H¹), a one-period proxy, against a requirement of ≲ 1/(8bL) ≈ 1e-4 (b = 300) to 6e-4 (b = 50), with L = 4.
+  **It fails by 1.5–10×. There is no weighting lever.** The remaining lever is the out-of-band residual itself, i.e. resolution: M > 128 and K > 10 in gal at r ≈ 36–60
+  (511 §7(i)), which is blocked by the PC memory. Alternatively, move the gal/W interface inward, so the r ≳ 36 region is carried by W, which resolves the wake but must then resolve the
+  upstream and lateral annulus too.

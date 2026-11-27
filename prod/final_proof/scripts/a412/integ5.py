@@ -201,6 +201,10 @@ def export_force(path, NTT=44):   # 519: orbit strong vorticity residual r_w(t, 
     fm = os.environ.get('FMASK')
     if fm == 'tail': Rk = np.where(tested, 0, Rk)
     elif fm == 'band': Rk = np.where(tested, Rk, 0)
+    if os.environ.get('FSECT'):
+        Rt = np.fft.ifft(Rk, axis=0) * NTT; ph = np.fft.irfft(np.pad(Rt, ((0, 0), (0, 0), (0, NTG // 2 + 1 - (MM + 1)))) * NTG, NTG, axis=2)   # (t, q, theta)
+        th_ = 2 * np.pi * np.arange(NTG) / NTG; a_ = np.abs(np.angle(np.exp(1j * th_))); e2 = (ph ** 2).mean(0) * wr[:, None]; tot = e2.sum()
+        for nm, msk in (('wake', a_ < 0.35), ('lateral', (a_ >= 0.35) & (a_ < 2.1)), ('upstream', a_ >= 2.1)): print('   forcing L2^2 share %s %.3f' % (nm, e2[:, msk].sum() / tot), flush=True)
     Pw_ = (Bd[0] * wr[:, None]).T; Tm = np.fft.fft(np.fft.rfft(Wt, axis=2)[:, :, :MM + 1] / NTG, axis=0) / NTT
     for lab, sl in (('m<=128', slice(0, 129)), ('m>128', slice(129, MM + 1))):
         a = np.sqrt(sum((np.abs(Pw_ @ Rk[j][:, sl]) ** 2).sum() for j in range(NTT))); b_ = np.sqrt(sum((np.abs(Pw_ @ Tm[j][:, sl]) ** 2).sum() for j in range(NTT)))
@@ -228,6 +232,18 @@ if __name__ == '__main__':
         raw = np.fromfile(os.environ['IMPORTW']); _pf = os.environ.get('IMPORTPERM'); W = [(raw[(2 * j) * nb * (MM + 1):(2 * j + 1) * nb * (MM + 1)] + 1j * raw[(2 * j + 1) * nb * (MM + 1):(2 * j + 2) * nb * (MM + 1)]).reshape(nb, MM + 1) for j in range(M)]
         if _pf: _p = np.load(_pf); W = [w[np.argsort(_p)] for w in W]
         t = (nst - 1) * H
+        if os.environ.get('WEIGHT'):   # 520: weighted L2 / H1 of the final state
+            Pp, om, _ = fields(W[-1]); ur = to_phys(1j * ms * Pp[0] * ri[:, None]); ut = -to_phys(Pp[1]); wph = to_phys(om)
+            th_ = 2 * np.pi * np.arange(NTG) / NTG; X = rq[:, None] * np.cos(th_)[None, :]; dA = (wr[:, None] * 2 * np.pi / NTG)
+            for eta in (0.0, 0.02, 0.05, 0.1):
+                rho = np.exp(-eta * np.clip(X, 0, None)); L2 = np.sqrt(((ur ** 2 + ut ** 2) * rho ** 2 * dA).sum()); H1 = np.sqrt((wph ** 2 * rho ** 2 * dA).sum())
+                sel = rq[:, None] * np.ones_like(X) > 36; L2o = np.sqrt((((ur ** 2 + ut ** 2) * rho ** 2 * dA)[sel]).sum())
+                print('  eta %.2f: |rho v|_L2 %.3e  |rho omega|_L2 (H1 seminorm) %.3e   [r>36 share of L2: %.2f]' % (eta, L2, H1, L2o / L2), flush=True)
+            e2 = (ur ** 2 + ut ** 2) * dA; tot = e2.sum()
+            for nm, msk in (('wake |th|<20', np.abs(np.angle(np.exp(1j * th_))) < 0.35), ('lateral 20-120', (np.abs(np.angle(np.exp(1j * th_))) >= 0.35) & (np.abs(np.angle(np.exp(1j * th_))) < 2.1)), ('upstream >120', np.abs(np.angle(np.exp(1j * th_))) >= 2.1)):
+                for rlo, rhi in ((1, 36), (36, 56), (56, 60.1)):
+                    sel = (rq >= rlo) & (rq < rhi); print('   %s r %g-%g: L2^2 share %.3f' % (nm, rlo, rhi, e2[np.ix_(sel, msk)].sum() / tot), flush=True)
+            sys.exit()
         if os.environ.get('DUMPF'):   # 519: final state psi on a fixed (r, m) grid for cross-domain comparison
             rr = np.linspace(1.0, float(os.environ.get('RCMP', 7.0)), 400); Be = np.asarray(B.eval(rr, 0)); Be = Be if Be.shape[0] == len(rr) else Be.T
             np.savez(os.environ['DUMPF'], r=rr, psi=Be[:, keep] @ W[-1]); print('dumped', os.environ['DUMPF'], flush=True); sys.exit()
