@@ -15,3 +15,7 @@ def growth(alpha,Re,N=120,L=4.0):
   return (alpha*c.imag).max()
 for Re in (5,10,20,40):
   g=max(growth(a,Re) for a in np.linspace(0.1,2.0,20)); print('Re=%g  max temporal growth (units d/b) %.4f'%(Re,g))
+print('--- packet sliding through the band: total gain exponent = (d/b)*x * 2 * int g(s)/s ds, with (d/b)x = 4.9')
+al=np.linspace(0.02,2.5,60); g=np.array([max(growth(a,19.7),0) for a in al])
+I=np.trapezoid(g/al,al); print('int g(s)/s ds = %.3f  -> exponent %.2f, amplification %.1f'%(I,9.8*I,np.exp(9.8*I)))
+print('unstable band upper s = %.2f'%al[g>1e-4].max())
