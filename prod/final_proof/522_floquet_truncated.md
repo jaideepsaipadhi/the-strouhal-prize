@@ -77,3 +77,24 @@ Implement 'ext' correctly:
 - **Checks:** the spurious pair should disappear, leaving the neutral 1 and 0.63.
 
 The per-m basis change also has to reach the quadrature evaluation. That means a per-m correction column in bmul, since only one dof changes.
+
+## 'ext' outer condition implemented, and it blows up; the cause is identified
+**Implementation** (BCR = ext, dense integ5c path). For m ≥ 1:
+- constraint ψ_r(RO) = −mψ(RO)/RO, via a per-m null-space transform;
+- Mass += m v₀v₀ᵀ, the exterior kinetic energy, which follows exactly from integrating ⟨−Δψ_t, φ⟩ by parts with that constraint;
+- A += m v₀ (ΔB|_RO)ᵀ, the viscous boundary term from integrating ⟨νΔω, φ⟩ by parts twice with ω_r = 0.
+
+m = 0 is left free, as in m0free.
+
+**Result.** One period of real Arnoldi gives |μ| = 2.3e5, so the problem is unstable.
+
+**Diagnosis.** The viscous part is fine. The generalized eigenvalues of (−νA_eff, M_eff) all have negative real part, for m = 1, 2, 5, 20, 60. The growth is **advective**. With φ(RO) ≠ 0 the
+advection term ⟨U·∇ω, φ⟩ has boundary energy flux ½∮(U·n)ω². On the **inflow arc**, U·n < 0, that flux feeds energy in, because nothing prescribes ω there. m0free hid this, since its test functions vanish
+at RO for m ≥ 1. The same mechanism explains why 'allfree' was ill-posed (519).
+
+**Fix.** Add a weak inflow condition: an upwind boundary penalty −∮ min(U·n, 0) ω φ dθ at r = RO, which imposes ω = 0 on the inflow arc. It is angular, so it is computed in physical θ:
+- evaluate ω(RO, θ, t) and U_r(RO, θ, t);
+- FFT the product min(U_r, 0)·ω;
+- add the result to the right-hand side at the v₀ (RO-vertex) dof for each m.
+
+The term is local in time and cheap, about one extra FFT per Fexp. Expected outcome: a stable, non-confining outer boundary, so the spurious |μ| = 1.40 pair goes and 1 and 0.63 remain.
