@@ -58,3 +58,14 @@ r = 30–36 carries "interior-type" harmonic content, r^{+|m|}, i.e. it is drive
 **Next:**
 1. Measure gal's |ω| outside W's strip at x ∈ [25, 40], which checks (a). If it is significant, widen EM or start X0 later, for example X0 = 30 with R = 40.
 2. Otherwise audit couple.py's source assembly for the overlap.
+
+**Check (a): killed.** gal's |ω| outside W's strip |y| ≤ 8√(νx) is tiny:
+
+| x | max\|ω\| inside | max\|ω\| outside | ∫\|ω\| outside / total |
+|---|---|---|---|
+| 25 | 0.29 | 2.4e-5 | 1.5e-4 |
+| 30 | 0.25 | 2.7e-5 | 1.8e-4 |
+| 34 | 0.22 | 3.9e-5 | 7e-5 |
+
+That is far too small to produce a trace mismatch of 8.5e-3. **So the inconsistency is (b): couple.py's source and exterior assembly when the fitting circles and the interface sit inside
+W's x-range near the body.** This needs an audit of couple.py's prep/post (BS_srcs, which vorticity it takes from gal vs W on the overlap, and the H-fit circles), and that is the next item.
