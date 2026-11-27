@@ -175,7 +175,8 @@ int main(int argc, char **argv) {
                 double d = rnd14(H * QD[m * M + m]); implicit(r_, d, Wn[m]); Fimp(Wn[m], LIn[m]); Fexp(Wn[m], t + tau[m] * H, NEn[m]); }
             cplx **sw = W; W = Wn; Wn = sw;
         }
-        { double E = 0; for (long m = 0; m < NM; m++) { cplx v[nb], w[nb]; gather(W[M - 1], m, v); bmatvec(Mb + m * nb * (KB + 1), v, w); cplx s = 0; for (long i = 0; i < nb; i++) s += conj(v[i]) * w[i]; E += (m ? 2.0 : 1.0) * creal(s); }
+        { double E = 0, ENS = 0; for (long m = 0; m < NM; m++) { cplx v[nb], w[nb]; gather(W[M - 1], m, v); bmatvec(Mb + m * nb * (KB + 1), v, w); cplx s = 0; for (long i = 0; i < nb; i++) s += conj(v[i]) * w[i]; E += (m ? 2.0 : 1.0) * creal(s); { cplx z2 = 0; bmatvec(Ab + m * nb * (KB + 1), v, w); for (long i = 0; i < nb; i++) z2 += conj(v[i]) * w[i]; ENS += (m ? 2.0 : 1.0) * creal(z2); } }
+          { static double GI = 0; GI += H * 2 * M_PI * ENS; ENS = 0; if (st == NST - 1) fprintf(stderr, "  GAMMA nu*int|omega|^2 = %.6e\n", nu * GI); }
           E = sqrt(2 * M_PI * E); static double Emax = 0; if (E > Emax) Emax = E; if (st % 41 == 0 || st == NST - 1) fprintf(stderr, "  t %.2f  |u|_L2 %.4e  sup so far %.4e\n", t + H, E, Emax); }
         if (st < NST - 1) { memcpy(y, W[M - 1], ny * sizeof(cplx)); t += H; }
         if (st % 25 == 0) { fprintf(stderr, "step %ld t %.3f  %.1fs\n", st, t, (double)(clock() - c0) / CLOCKS_PER_SEC); }
