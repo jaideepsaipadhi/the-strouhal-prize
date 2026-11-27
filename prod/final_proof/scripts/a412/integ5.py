@@ -29,7 +29,7 @@ if Bd[0].shape[0] != len(rq): Bd = [b.T for b in Bd]                   # (nq, n)
 # dofs: nonzero on [1, RO], psi(RO) = psi_r(RO) = 0
 Bend = [np.asarray(B.eval(np.array([RO - 1e-12]), d)).reshape(-1) for d in range(2)]
 _bcR = os.environ.get('BCR', 'dir')   # 'dir': psi = psi_r = 0 at RO ; 'nat1': psi = 0 only (psi_r free: natural condition on omega)
-keep = np.where((np.abs(Bd[0]).max(0) + np.abs(Bd[2]).max(0) > 1e-14) & (((np.abs(Bend[0]) < 1e-10) & ((np.abs(Bend[1]) < 1e-10) | (_bcR == 'nat1'))) | (_bcR == 'lap')))[0]
+keep = np.where((np.abs(Bd[0]).max(0) + np.abs(Bd[2]).max(0) > 1e-14) & (((np.abs(Bend[0]) < 1e-10) & ((np.abs(Bend[1]) < 1e-10) | (_bcR == 'nat1'))) | (_bcR in ('lap', 'm0free', 'allfree'))))[0]
 Bd = [b[:, keep] for b in Bd]; nb = len(keep); ri = 1 / rq
 ms = np.arange(MM + 1)
 print('elements %d (r <= %g), dofs per m %d, quad radii %d' % (len(els), RO, nb, len(rq)), flush=True)
@@ -73,6 +73,15 @@ def Fexp(y, t):   # M^-1 (-<N>)
     b = -proj(Nmodes(y, t)); return np.stack([sla.lu_solve(MLU[m], b[:, m]) for m in ms], 1)
 def Fimp(y): return np.stack([sla.lu_solve(MLU[m], -nu * AA[m] @ y[:, m]) for m in ms], 1)
 TT = {}
+if _bcR == 'allfree':
+    for m in ms: TT[m] = (np.eye(nb), MAS[m], AA[m])
+if _bcR == 'm0free':   # 519: m = 0 fully natural at RO (no artificial circulation constraint); m >= 1: psi(RO) = 0 (as nat1)
+    v0 = Bend[0][keep]
+    for m in ms:
+        if m == 0: T_ = np.eye(nb)
+        else: Uq, Sq, Vt = np.linalg.svd(v0[None, :]); T_ = Vt[1:].T
+        TT[m] = (T_, T_.T @ MAS[m] @ T_, T_.T @ AA[m] @ T_)
+    _bcR_exp = 'lap'
 if _bcR == 'lap':
     v0 = Bend[0][keep]; v1 = Bend[1][keep]
     for m in ms:   # null space of the single constraint c . (v1 + m/RO v0) = 0
@@ -82,7 +91,7 @@ if _bcR == 'lap':
         MAS[m] = MAS[m] + m * np.outer(v0, v0)   # exterior potential-flow energy m |psi(RO)|^2 (global kinetic energy)
         T_ = TT[m]; MAS_r = _red(MAS[m], m); AA_r = _red(AA[m], m)
         TT[m] = (T_, MAS_r, AA_r)
-MLU = {m: sla.lu_factor(MAS[m]) for m in ms} if _bcR != 'lap' else None
+MLU = {m: sla.lu_factor(MAS[m]) for m in ms} if _bcR not in ('lap', 'm0free', 'allfree') else None
 # SDC machinery (integ3)
 x = np.r_[-1, np.sort(np.real(L.legroots(L.legder([0] * (M - 1) + [1])))), 1]; tau = (x + 1) / 2; V = np.vander(tau, M, increasing=True)
 def lagr_int(a, b): P_ = np.linalg.inv(V); pw = np.arange(1, M + 1); return ((b ** pw - a ** pw) / pw) @ P_
@@ -132,7 +141,7 @@ def export(path, y0, nst):   # 518: dump everything the C stepper (integ5c.c) ne
         for d in range(4): np.ascontiguousarray(Bd[d], float).tofile(fh)                      # (nq, nb)
         np.ascontiguousarray((Bd[0] * wr[:, None]).T, float).tofile(fh)                      # proj (nb, nq)
         for m in ms:
-            if _bcR == 'lap':
+            if _bcR in ('lap', 'm0free', 'allfree'):
                 T_, Mr, Ar = TT[m]; Mi = T_ @ np.linalg.inv(Mr) @ T_.T; Mi.tofile(fh); (-nu * Mi @ AA[m]).tofile(fh)
                 for d in ds: (T_ @ np.linalg.solve(Mr + d * nu * Ar, T_.T @ MAS[m])).tofile(fh)
             else:

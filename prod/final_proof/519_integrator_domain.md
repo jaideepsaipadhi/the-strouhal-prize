@@ -87,3 +87,21 @@ These were the gal-mesh runs at RO = 36/60: 144/200 dofs per m, 10–17 min per 
   - add their exterior potential, ψ_0 ∝ Γ log r and ψ_1 ∝ (p·e_θ)/r, as boundary data at RO.
 
   That is a 2–4 dof-per-time-step exact correction, local in time, so it is cheap. It should take care of most of the c/RO tail, and the remaining m ≥ 2 part decays like RO^{−m}.
+
+## Outer condition by mode (one period, velocity norm on r < 7)
+- **m0free:** m = 0 fully natural at RO; m ≥ 1 have ψ(RO) = 0.
+- **allfree:** every m fully natural at RO.
+
+| comparison | total | m = 0 | m ≥ 1 |
+|---|---|---|---|
+| nat1: 14 vs 36 | 9.5e-2 | 5.6e-2 | 7.7e-2 |
+| **m0free: 14 vs 36** | 6.3e-2 | **7.3e-3** | 6.3e-2 |
+| allfree: 14 vs 36 | 0.79 (ill-posed at small RO: natural conditions on the inflow arc) | | |
+| allfree vs m0free at RO 36 | 8.6e-3 | | |
+
+**Reading.**
+- **m = 0 is solved.** ψ₀(RO) = 0 imposed an artificial circulation constraint. Together with no-slip, ψ₀(1) = ψ₀′(1) = 0, it over-determines the m = 0 Poisson problem.
+  Freeing ψ₀ at RO is exact, since the m = 0 velocity u_θ = Γ(r)/2πr depends only on interior vorticity. That cuts the m = 0 discrepancy 8×. **Use m0free from now on.**
+- **m ≥ 1 is what remains,** about 6% at RO = 14. It is the interior harmonic field Σ (r/s)^m of the vorticity *outside* RO, which no local condition can supply. Natural conditions on every m are
+  ill-posed on the upstream arc. So the remaining tail needs **explicit tracking of the exited vorticity**: the mid-zone block, or at least its m = 1 dipole flux, as the next
+  correction. That is the build listed in the Next section above.
