@@ -139,3 +139,21 @@ consistent, and W is memory-capped. W's near-body s-resolution now plays the rol
 
 **Next decisive test: a third interface radius, R = 48,** with W from X0 = 36. If Ω(48) lies on a smooth curve between Ω(36) and Ω(60), the trend gives the R → interface-error-free extrapolation.
 If it sides with one of them, that one is right.
+
+## Tie-breaker: R = 48 (W from X0 = 36, nudge 36–44, RHS circles 42/45/48, 13 W edges, cold start 1093 s)
+| quantity | R = 36 | **R = 48** | R = 60 |
+|---|---|---|---|
+| gal own-trace solve | 2.9e-6 | 2.0e-6 | — |
+| H-fit interior residue | 5.2e-5 | **1.8e-5** | 1.8e-5 |
+| max\|ψ trace gal − ext\| (k = 0/1) | 2.3e-5 / 4.1e-5 | **1.5e-5 / 1.5e-5** | ~1e-6 |
+| max\|F_A\| first pass | 8.7e-4 | **4.3e-5** | 1.5e-5 |
+| Ω* | ≈ 0.38315 | **0.3831585** (secant, ±3e-7 from the λ range −2…−3) | 0.3831588 ± 1e-6 |
+| forced-response Y₀ proxy, sup_t ‖v‖_{L²}, r ≤ R | (6.5e-5 on r ≤ 36, from the R60 orbit) | **2.6e-4** | 5.9e-4 |
+
+**Verdict.** R = 48 agrees with R = 60 on Ω to 3e-7. **R = 36 is the outlier.** Its interface sits in the near wake, where W's inflow/nudging at x = 25–33 is not accurate enough, so its Ω bias
+of about −8e-6 is an artefact. **Ω* = 0.3831586 ± 1e-6 stands, now confirmed by two interface radii.**
+
+**Option-2 trade-off, quantified.** Moving the interface inward lowers gal's Gibbs-driven Y₀, from 5.9e-4 at R = 60 to 2.6e-4 at R = 48, about 1/R² or faster. But below R ≈ 45 the W-side
+interface accuracy degrades quickly. **R = 48 is the sweet spot with current tools: Y₀ ≈ 2.6e-4 (L²), a factor of 2.3 better than R = 60, with the interface still clean (F at 4e-5).**
+Against the NK requirement of about 1e-4 (b = 300) to 6e-4 (b = 50), R = 48 passes at b ≲ 120. Getting further needs a sharper b, which is the certificate side's job, or W's near-wake accuracy at
+x ≈ 30–40 improved, for its inflow model rather than its resolution.
