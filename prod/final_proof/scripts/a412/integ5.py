@@ -23,6 +23,14 @@ if os.environ.get('GRADE'):   # 518: perturbation basis on a mesh graded toward 
     while cuts[-1] - h > r0 + 1e-9 and h < (RO - r0) / 2: cuts.append(cuts[-1] - h); h *= 2
     nodes = sorted(set([e[0] for e in els] + cuts)); els = list(zip(nodes[:-1], nodes[1:]))
     B = _gb.RadialBasis(els, int(os.environ.get('PG', 10)))
+if os.environ.get('RREF'):   # 550: uniform refinement of the perturbation radial basis (element size <= RREF), degree PG
+    sys.path.insert(0, os.path.join(here, '..', 'gal')); import gal_basis as _gb
+    hm = float(os.environ['RREF']); nel = []
+    for a_, b_ in els:
+        k_ = max(1, int(np.ceil((b_ - a_) / hm))); e_ = np.linspace(a_, b_, k_ + 1); nel += list(zip(e_[:-1], e_[1:]))
+    if os.environ.get('RWALL'):   # extra grading at the wall
+        a0, b0 = nel[0]; g_ = [a0] + list(a0 + (b0 - a0) * np.array([0.1, 0.3, 0.6])) + [b0]; nel = list(zip(g_[:-1], g_[1:])) + nel[1:]
+    els = nel; B = _gb.RadialBasis(els, int(os.environ.get('PG', 8)))
 rq = np.concatenate([(a + b) / 2 + (b - a) / 2 * xq for a, b in els]); wr = np.concatenate([(b - a) / 2 * wq for a, b in els]) * rq   # r dr weights
 Bd = [np.asarray(B.eval(rq, d)) for d in range(4)]
 if Bd[0].shape[0] != len(rq): Bd = [b.T for b in Bd]                   # (nq, n)

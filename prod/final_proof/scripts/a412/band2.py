@@ -1,7 +1,8 @@
 # 544: adaptive band S = (radial cubic B-splines on adaptive knots, LSQ into gal basis) x (periodic Gaussian bumps in theta), on N u W.
 # Check: lambda_min of q(y) = nu y*Ay - y*Wy over y G-orthogonal to S (LOBPCG with constraints). Need lambda_min >= 0.
 import numpy as np, scipy.sparse.linalg as spla, scipy.interpolate as si, sys, time
-f='/tmp/y048M.bin'; h=np.fromfile(f,np.int64,10); nb,nq,MM,NTG,KO,M,K,NST,ND,KB=h; NM=MM+1
+import os
+f=os.environ.get('BFILE','/tmp/y048M.bin'); h=np.fromfile(f,np.int64,10); nb,nq,MM,NTG,KO,M,K,NST,ND,KB=h; NM=MM+1
 d=np.memmap(f,np.float64,'r'); o=(10*8+8*(3+M+3*M*M+ND))//8; ri=np.array(d[o:o+nq]); o+=nq
 B0=np.array(d[o:o+nq*nb]).reshape(nq,nb); o+=nq*nb; B1=np.array(d[o:o+nq*nb]).reshape(nq,nb); o+=3*nq*nb
 Pw=np.array(d[o:o+nb*nq]).reshape(nb,nq); o+=nb*nq+NM
