@@ -153,3 +153,24 @@ The ψ-Galerkin polar model with a velocity sponge is the first stable truncatio
 1. Check σ and r₀ sensitivity (σ 0.5/2, r₀ 30/40) and RO = 60 against R60_4. If the spectrum moves toward (1, 0.629) as the sponge moves out and weakens, the model converges, and b can be read off at the converged
    setting via ‖(I − M)⁻¹‖ on the bordered complement, computed by GMRES with this stepper.
 2. Otherwise go to the ω-formulation (above).
+
+## Sponge moved out: RO = 60 (R60_4 orbit, g60_mid closure, sponge σ = 1 on [48, 60]), real Arnoldi k = 13
+
+| | RO = 48, sponge on [36, 48] | **RO = 60, sponge on [48, 60]** | true (floq.py / 489) |
+|---|---|---|---|
+| top multiplier | 1.0892 (real) | **0.9883 ± 0.1369i, \|μ\| = 0.998** | 1 (neutral) |
+| next | 0.8647 (real) | **0.5766 ± 0.3136i, \|μ\| = 0.656** | — |
+| | \|0.562\| pair | **0.2938 ± 0.5549i, \|μ\| = 0.628** | **0.629** pair |
+
+**Reading.**
+- **The model converges as the sponge moves out.**
+  - The neutral mode is within 2e-3 of 1 in modulus. It shows as a slightly split complex pair, not yet fully converged at k = 13.
+  - The suspicious real 0.865 mode is gone, confirming it was a sponge artefact.
+  - **The physical second pair, |μ| = 0.628, matches floq.py's 0.629 to 0.2%.**
+- **A new pair at |μ| = 0.656** sits just above it. Either it is a genuine Floquet pair that floq.py, which had a different truncation, did not report, or it is a residual sponge mode. It matters for b, since 1/(1 − 0.656) ≈ 2.9.
+- **This is the first truncated linearisation that reproduces the physical spectrum: (≈1, 0.63).** It is usable for b, with the neutral direction removed by bordering.
+
+## Next: b from this model
+Run GMRES on the bordered (I − M) at the RO = 60 setting, with the phase condition against the neutral eigenvector, giving ‖(I − M)⁻¹‖ on the complement. Then apply the Duhamel and transient factors.
+From the spectrum alone, the non-neutral part gives ‖(I − M)⁻¹‖ ≥ 1/(1 − 0.656) ≈ 2.9 before non-normality. Then b ≈ Φ*·2.9·(1 + …), probably **b ≲ 30–60**. With Y₀ ≈ 2.6e-4 (R = 48) or 5.9e-4 (R = 60) and L = 4,
+that puts 2Y₀bL at roughly 0.06–0.28: **close to, and possibly inside, the closable regime.** This needs the actual GMRES number.
