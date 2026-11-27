@@ -96,3 +96,23 @@ W is memory-capped at 14 domain edges (7 GB). So more near-body resolution has t
 1. Iterate the R = 36 coupling: secant on g, with gal Newton at R = 36 taking about 8 min, and W warm-started (same grid now) at about 20 min.
 2. Measure Ω*, and Y₀ via the 520 forced response on r ≤ 36 plus W's own residual. The expectation from 520 is about 6.5e-5 on gal's part.
 3. If F stalls near 1e-4, refine W's first domains: per-domain ND is not supported yet, so it needs a small change to w_s3.
+
+## R = 36 coupled iteration
+| step | g | max\|F_A\| | Ω (gal, R = 36) |
+|---|---|---|---|
+| 0 | own trace | — | 0.3831592 |
+| W pass 1 (refined W, W36_3/4) | → F₁ | 8.7e-4 | |
+| gal at g₀ + F₁/2 | | | 0.3831436 |
+| W pass 2 (W36_5, warm) | → F₂ | 5.8e-4 | |
+| **gal at secant g₀ + F₁/3.19** | | | **0.3831496** |
+
+- F₂ = −0.59 F₁ + 34% perpendicular, so the oscillating mode is at **λ ≈ −2.2**, as at R = 60 with the lift (509h). The secant factor along F₁ is 1/(1 − λ) ≈ 1/3.19.
+- **The interface mismatch is now 4e-5 to 7e-5** in the ψ trace (k = 0, 1), against 1e-6 at R = 60.
+- **Ω disagrees with R = 60 by −9.2e-6**: 0.3831496 vs 0.3831588 ± 1e-6. This is the same kind of interface bias as R = 50 (+1.8e-5, 508), here with the opposite sign.
+  Both the R = 50 and R = 36 runs move the interface into the region where **W's near-body accuracy** is the limit: 6e-5 absolute vorticity mismatch at x = 25–36 (above), against about 1e-5 at x ≈ 40–55.
+  dΩ/dg is large: Ω moved 1.6e-5 for half of F₁. So W's own error of about 1e-4 in the trace translates to Ω errors of about 1e-5. **R = 60 remains the reference for Ω.**
+
+**Reading for option 2.** A smaller R does cut the Gibbs residual inside gal, by about 9× (520). But the W side then has to be accurate in the near wake x ≈ 25–40 at the 1e-6 level to keep Ω and the interface
+consistent, and W is memory-capped. W's near-body s-resolution now plays the role M plays in gal: both are capped by the 7 GB memory limit. Next steps, in order:
+1. A W pass at the secant g, to confirm convergence (F₃), and Y₀ on gal's part at R = 36.
+2. Per-domain ND in w_s3, so the first two domains can be refined without new edges, which costs memory only where needed. Then repeat until Ω(R = 36) stops moving, and see whether it approaches 0.3831588.
