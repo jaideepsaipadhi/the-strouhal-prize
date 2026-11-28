@@ -1,0 +1,47 @@
+# 575: linearised gal+W coupled map: disc (integ9c CVEC dtn1 + OSEEN row B + ABC affine row A from the exterior vorticity's induced psi)
+#      + wake strip (exterior perturbation vorticity, Oseen-like advection by W base, source -u.grad(Omega_W)).  Picard over the window.
+import numpy as np, os, sys, subprocess, time
+sys.path.insert(0,'/home/claude/work'); from stripbase import make
+EXE='/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/integ9c'
+f=sys.argv[1]; RO=float(sys.argv[2]); NIT=int(sys.argv[3]); cv=sys.argv[4]; out=sys.argv[5]
+h=np.fromfile(f,np.int64,10); nb,nq,MM,NTG,KO,M,K,NST,ND,KB=h; NM=MM+1
+d=np.memmap(f,np.float64,'r'); o=10; Om,_,H=np.array(d[o:o+3]); o+=3+M+3*M*M+ND; ri=np.array(d[o:o+nq]); o+=nq
+Bd=[np.array(d[o+k*nq*nb:o+(k+1)*nq*nb]).reshape(nq,nb) for k in range(3)]
+rq=1/ri; mv=np.arange(NM); cm=np.where(mv==0,1,2); o_=np.argsort(rq)
+CV=open(cv,'rb'); piv=np.fromfile(CV,np.int64,NM); CV.seek(8*NM+8*2*NM*nb); v0p=np.fromfile(CV,np.float64,1)[0]
+y0=np.fromfile(f,np.float64)[-2*nb*NM:]; Y0=(y0[:nb*NM]+1j*y0[nb*NM:]).reshape(nb,NM)
+S=make(x0=36.,x1=float(os.environ.get('X1','200')),Y=12.,h=0.25); Rs=np.hypot(S.X,S.Yg); Ts=np.arctan2(S.Yg,S.X); inD=Rs<=RO; out_=~inD
+Ro=Rs[out_]; To=Ts[out_]; Em=(RO/Ro)[None,:]**mv[1:,None]*np.exp(-1j*mv[1:,None]*To[None,:])/(2*mv[1:,None]); A2=S.h**2/(2*np.pi)
+def psi_ind(z): return np.r_[0,(Em@z[out_])*A2]            # psi_ind,m(R), m=0..MM (m=0 unused)
+def profiles(y):
+  P0=Bd[0]@y; P1=Bd[1]@y; w=-(Bd[2]@y+P1*ri[:,None]-(mv**2)[None,:]*P0*ri[:,None]**2); return P0,P1,w
+rs=rq[o_]
+def eval_pts(prof,r,th):
+  pr=np.array([np.interp(r,rs,prof[o_,m].real)+1j*np.interp(r,rs,prof[o_,m].imag) for m in range(NM)])
+  return np.real((cm[:,None]*pr*np.exp(1j*mv[:,None]*th[None,:])).sum(0))
+iR=np.argmin(abs(rq-RO))
+def ext_vel(y,P1,pind,r,th):   # exterior potential field of the DISC vorticity only: psi_d,m(R) = psi_m(R) - psi_ind,m(R)
+  pd=v0p*y[piv[1:],mv[1:]]-pind[1:]; m=mv[1:,None]; ps=pd[:,None]*(RO/r[None,:])**m; e=np.exp(1j*m*th[None,:])
+  ur=np.real((2*(1j*m/r[None,:])*ps*e).sum(0)); ut=np.real((2*(m/r[None,:])*ps*e).sum(0)); ut=ut+np.real(-P1[iR,0])*RO/r
+  return ur,ut
+def run_disc(Q):
+  with open('/tmp/abq.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[Q.real.ravel(),Q.imag.ravel()].ravel().tofile(fh)
+  env=dict(os.environ,DUMPALL='/tmp/abd.bin',ABC='/tmp/abq.bin',CVEC=cv,OSEEN=str(RO))
+  r=subprocess.run([EXE,f,out],env=env,capture_output=True,text=True)
+  A=np.fromfile('/tmp/abd.bin').reshape(NST,2,nb,NM); return [a[0]+1j*a[1] for a in A], r.stderr
+z0=sum(2*np.real(1j*k*S.Om*S.wb[k]) for k in range(1,len(S.wb))) if os.environ.get('ZPHASE') else np.zeros_like(S.X)
+Q=np.tile(2*psi_ind(z0)/v0p,(NST+1,1)); Q[:,0]=0; t0=time.time()
+for it in range(NIT+1):
+  states,err=run_disc(Q)
+  if it==NIT: break
+  z=z0.copy(); Qn=np.zeros_like(Q); Qn[0]=2*psi_ind(z)/v0p; dt=H/2
+  for n in range(NST):
+    yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
+    z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
+    ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[out_]=ur*np.cos(To)-ut*np.sin(To); ve[out_]=ur*np.sin(To)+ut*np.cos(To)
+    t=n*H
+    for sub in range(2): zn=S.step(z,t,dt,uext=(ue,ve)); zn[inD]=z[inD]; z=zn; t+=dt
+    Qn[n+1]=2*psi_ind(z)/v0p
+  Qn[:,0]=0; dq=np.linalg.norm(Qn-Q)/max(np.linalg.norm(Qn),1e-300); Q=Qn
+  print('sweep %d: |dQ|/|Q| %.2e  |Q| %.3e  strip circ %.4f  %.0fs'%(it,dq,np.linalg.norm(Q),(z*out_).sum()*S.h**2,time.time()-t0),flush=True)
+print([l for l in err.splitlines() if '_L2' in l][-1])
