@@ -11,8 +11,9 @@ rq=1/ri; mv=np.arange(NM); cm=np.where(mv==0,1,2); o_=np.argsort(rq)
 CV=open(cv,'rb'); piv=np.fromfile(CV,np.int64,NM); CV.seek(8*NM+8*2*NM*nb); v0p=np.fromfile(CV,np.float64,1)[0]
 y0=np.fromfile(f,np.float64)[-2*nb*NM:]; Y0=(y0[:nb*NM]+1j*y0[nb*NM:]).reshape(nb,NM)
 S=make(x0=36.,x1=float(os.environ.get('X1','200')),Y=12.,h=0.25); Rs=np.hypot(S.X,S.Yg); Ts=np.arctan2(S.Yg,S.X); inD=Rs<=RO; out_=~inD
-Ro=Rs[out_]; To=Ts[out_]; Em=(RO/Ro)[None,:]**mv[1:,None]*np.exp(-1j*mv[1:,None]*To[None,:])/(2*mv[1:,None]); A2=S.h**2/(2*np.pi)
-def psi_ind(z): return np.r_[0,(Em@z[out_])*A2]            # psi_ind,m(R), m=0..MM (m=0 unused)
+Ro=Rs[out_]; To=Ts[out_]
+Wf=np.clip((Rs-RO)/S.h+0.5,0,1); ob=Wf>0; Rb=Rs[ob]; Tb=Ts[ob]; Em=(RO/Rb)[None,:]**mv[1:,None]*np.exp(-1j*mv[1:,None]*Tb[None,:])/(2*mv[1:,None])*Wf[ob][None,:]; A2=S.h**2/(2*np.pi)   # 579: fractional cut-cell weights
+def psi_ind(z): return np.r_[0,(Em@z[ob])*A2]            # psi_ind,m(R), m=0..MM (m=0 unused)
 def profiles(y):
   P0=Bd[0]@y; P1=Bd[1]@y; w=-(Bd[2]@y+P1*ri[:,None]-(mv**2)[None,:]*P0*ri[:,None]**2); return P0,P1,w
 rs=rq[o_]
@@ -20,8 +21,11 @@ def eval_pts(prof,r,th):
   pr=np.array([np.interp(r,rs,prof[o_,m].real)+1j*np.interp(r,rs,prof[o_,m].imag) for m in range(NM)])
   return np.real((cm[:,None]*pr*np.exp(1j*mv[:,None]*th[None,:])).sum(0))
 iR=np.argmin(abs(rq-RO))
+o2=10+3+M+3*M*M+ND+nq+4*nq*nb; Pw=np.array(d[o2:o2+nb*nq]).reshape(nb,nq); jj=np.argmax(abs(Bd[0]),axis=1); wr=Pw[jj,np.arange(nq)]/Bd[0][np.arange(nq),jj]
+def psi_disc_(y):
+  P0,P1,w=profiles(y); return np.r_[0,((w[:,1:]*((rq/RO)[:,None]**mv[None,1:])*wr[:,None]).sum(0))/(2*mv[1:])]
 def ext_vel(y,P1,pind,r,th):   # exterior potential field of the DISC vorticity only: psi_d,m(R) = psi_m(R) - psi_ind,m(R)
-  pd=v0p*y[piv[1:],mv[1:]]-pind[1:]; m=mv[1:,None]; ps=pd[:,None]*(RO/r[None,:])**m; e=np.exp(1j*m*th[None,:])
+  pd=(psi_disc_(y)[1:] if os.environ.get('EXTBS') else v0p*y[piv[1:],mv[1:]]-pind[1:]); m=mv[1:,None]; ps=pd[:,None]*(RO/r[None,:])**m; e=np.exp(1j*m*th[None,:])
   ur=np.real((2*(1j*m/r[None,:])*ps*e).sum(0)); ut=np.real((2*(m/r[None,:])*ps*e).sum(0)); ut=ut+np.real(-P1[iR,0])*RO/r
   return ur,ut
 from scipy.interpolate import RegularGridInterpolator as RGI
