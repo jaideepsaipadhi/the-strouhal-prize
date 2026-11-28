@@ -55,6 +55,11 @@ static cplx qd(long m, double t) { double u = t / H; long j = (long)floor(u + 1e
 /* 576 BBC: row-B inhomogeneity g_m(t) (= strip omega_r - X omega on the strip arc), explicit: rhs_p += nu R v0p g_m */
 static long NBB = 0; static cplx *QBB = NULL;
 static cplx qb(long m, double t) { double u = t / H; long j = (long)floor(u); double w = u - j; if (j < 0) { j = 0; w = 0; } if (j >= NBB - 1) { j = NBB - 2; w = 1; } return (1 - w) * QBB[j * NM + m] + w * QBB[(j + 1) * NM + m]; }
+/* 586 M0FIX: m=0 trajectory prescribed (from the 1D u_theta solver): table (NFX x nb) at t = nH */
+static long NFX = 0; static cplx *M0T = NULL;
+static void m0at(double t, cplx *x) { double u = t / H; long j = (long)floor(u); double w = u - j; if (j < 0) { j = 0; w = 0; } if (j >= NFX - 1) { j = NFX - 2; w = 1; } for (long i = 0; i < nb; i++) x[i] = (1 - w) * M0T[j * nb + i] + w * M0T[(j + 1) * nb + i]; }
+static void m0dot(double t, cplx *x) { double u = t / H; long j = (long)floor(u + 1e-9); if (j < 0) j = 0; if (j >= NFX - 1) j = NFX - 2; for (long i = 0; i < nb; i++) x[i] = (M0T[(j + 1) * nb + i] - M0T[j * nb + i]) / H; }
+static double TNODE = 0;
 static long NGB = 0; static cplx *GBA = NULL; static cplx GA_NODE = 0;
 static cplx ga(double t) { double u = t / H; long j = (long)floor(u); double w = u - j; if (j < 0) { j = 0; w = 0; } if (j >= NGB - 1) { j = NGB - 2; w = 1; } return (1 - w) * GBA[j] + w * GBA[j + 1]; }
 static cplx gadot(double t) { double u = t / H; long j = (long)floor(u + 1e-9); if (j < 0) j = 0; if (j >= NGB - 1) j = NGB - 2; return (GBA[j + 1] - GBA[j]) / H; }
@@ -144,7 +149,8 @@ static void Fexp(const cplx *y, double t, cplx *out) {
         Tt(v, m);
         if (m == 0 && NGB) { long p = PIV[0]; cplx ad = gadot(t); for (long j = 0; j < nb; j++) if (j != p) v[j] -= bget(Mb, j, p) * ad; if (M0S) { v[PIV[1]] += OSR * M0V1 * ad * V0P; v[PIV[1]] -= (-nu * OSR) * V0P * LRg[p] * ad; } }   /* 581: OSE mass column of the lifted slope dof */
         cplx qdm = 0; if (NAB && m > 0) { qdm = qd(m, t); { cplx val = QSGN * (double)m * V0P * V0P * qdm; const double *sv_ = SV + m * nb; for (long j = 0; j < nb; j++) v[j] += sv_[j] * val; } ab_sub(v, m, 0.0, qdm); }   /* 577: Mass boundary term -R psi_tr phi with inhomogeneous row A: -Qdot v0, Q = m v0p q */
-        bsolve(LMf + m * nb * (KB + 1), v); msm(v, m); fill(v, m); if (m == 0 && NGB) v[PIV[0]] = gadot(t); if (NAB && m > 0) v[PIV[m]] += qdm; scatter(v, m, out); }
+        bsolve(LMf + m * nb * (KB + 1), v); msm(v, m); fill(v, m); if (m == 0 && NGB) v[PIV[0]] = gadot(t);
+        if (m == 0 && NFX) m0dot(t, v); if (NAB && m > 0) v[PIV[m]] += qdm; scatter(v, m, out); }
 }
 static void matm(const double *Abase, const cplx *y, cplx *out) {   /* per-m dense nb x nb */
     #pragma omp parallel for schedule(static)
@@ -156,7 +162,7 @@ static void Fimp(const cplx *y, cplx *out) {
     for (long m = 0; m < NM; m++) { cplx v[nb], w[nb]; gather(y, m, v); bmatvec(Ab + m * nb * (KB + 1), v, w); for (long i = 0; i < nb; i++) w[i] *= -nu;
         if (OSE && (m > 0 || FR0 || M0S)) { cplx a = 0; for (long j = 0; j < nb; j++) a += LRg[m * nb + j] * v[j]; w[BIX(m)] += -nu * (m - OSR / (2 * nu)) * V0P * a; }
         Tt(w, m);
-        bsolve(LMf + m * nb * (KB + 1), w); msm(w, m); fill(w, m); scatter(w, m, out); } }
+        bsolve(LMf + m * nb * (KB + 1), w); msm(w, m); fill(w, m); if (m == 0 && NFX) for (long i = 0; i < nb; i++) w[i] = 0; scatter(w, m, out); } }
 static int didx(double d) { for (int i = 0; i < ND; i++) if (fabs(dv[i] - d) < 1e-12) return i; fprintf(stderr, "d %g not found\n", d); exit(1); }
 static void implicit(const cplx *r, double d, cplx *out) {   /* S_d = (Mass + d nu A)^-1 Mass per m, stored after Minv, MinvA in export order */
     int k = didx(d);
@@ -170,7 +176,7 @@ static void implicit(const cplx *r, double d, cplx *out) {   /* S_d = (Mass + d 
         bsolve(LDf + (m * ND + k) * nb * (KB + 1), w);
         if (OSE && (m > 0 || FR0 || M0S)) { const double *zu = ZU + (m * ND + k) * nb, *wv = WV + m * nb; cplx a = 0; for (long j = 0; j < nb; j++) a += wv[j] * w[j];
             cplx al = a / (1.0 + GZ[m * ND + k]); for (long j = 0; j < nb; j++) w[j] -= al * zu[j]; }
-        fill(w, m); if (m == 0 && NGB) w[PIV[0]] = GA_NODE; if (NAB && m > 0) w[PIV[m]] += QN[m]; scatter(w, m, out); }
+        fill(w, m); if (m == 0 && NGB) w[PIV[0]] = GA_NODE; if (NAB && m > 0) w[PIV[m]] += QN[m]; if (m == 0 && NFX) m0at(TNODE, w); scatter(w, m, out); }
 }
 static double rnd14(double x) { return round(x * 1e14) / 1e14; }
 
@@ -238,6 +244,9 @@ int main(int argc, char **argv) {
     if (getenv("ABC")) { FILE *g = fopen(getenv("ABC"), "rb"); if (fread(&NAB, 8, 1, g) != 1) return 1; QAB = malloc(NAB * NM * sizeof(cplx)); double *tb = malloc(2 * NAB * NM * 8);
         if (fread(tb, 8, 2 * NAB * NM, g) != (size_t)(2 * NAB * NM)) return 1; fclose(g); for (long j = 0; j < NAB * NM; j++) QAB[j] = tb[2 * j] + I * tb[2 * j + 1];
         for (long m = 1; m < NM; m++) y[PIV[m] * NM + m] += QAB[m]; fprintf(stderr, "ABC: %ld samples\n", NAB); }
+    if (getenv("M0FIX")) { FILE *g = fopen(getenv("M0FIX"), "rb"); if (fread(&NFX, 8, 1, g) != 1) return 1; M0T = malloc(NFX * nb * sizeof(cplx)); double *tb = malloc(2 * NFX * nb * 8);
+        if (fread(tb, 8, 2 * NFX * nb, g) != (size_t)(2 * NFX * nb)) return 1; fclose(g); for (long j = 0; j < NFX * nb; j++) M0T[j] = tb[2 * j] + I * tb[2 * j + 1];
+        for (long i = 0; i < nb; i++) y[i * NM] = M0T[i]; fprintf(stderr, "M0FIX: %ld\n", NFX); }
     if (getenv("BBC")) { FILE *g = fopen(getenv("BBC"), "rb"); if (fread(&NBB, 8, 1, g) != 1) return 1; QBB = malloc(NBB * NM * sizeof(cplx)); double *tb = malloc(2 * NBB * NM * 8);
         if (fread(tb, 8, 2 * NBB * NM, g) != (size_t)(2 * NBB * NM)) return 1; fclose(g); for (long j = 0; j < NBB * NM; j++) QBB[j] = tb[2 * j] + I * tb[2 * j + 1]; fprintf(stderr, "BBC: %ld\n", NBB); }
     if (nb > nq) { fprintf(stderr, "nb > nq\n"); return 1; }
@@ -256,7 +265,7 @@ int main(int argc, char **argv) {
     for (long st = 0; st < NST; st++) {
         memcpy(W[0], y, ny * sizeof(cplx));
         for (int m = 0; m < M - 1; m++) { double d = rnd14(H * (tau[m + 1] - tau[m])); Fexp(W[m], t + tau[m] * H, fx);
-            for (long i = 0; i < ny; i++) r_[i] = W[m][i] + d * fx[i]; if (NGB) GA_NODE = ga(t + tau[m + 1] * H); if (NAB) for (long mm = 1; mm < NM; mm++) QN[mm] = qa(mm, t + tau[m + 1] * H); implicit(r_, d, W[m + 1]); }
+            for (long i = 0; i < ny; i++) r_[i] = W[m][i] + d * fx[i]; TNODE = t + tau[m + 1] * H; if (NGB) GA_NODE = ga(t + tau[m + 1] * H); if (NAB) for (long mm = 1; mm < NM; mm++) QN[mm] = qa(mm, t + tau[m + 1] * H); implicit(r_, d, W[m + 1]); }
         for (int kk = 0; kk < K; kk++) {
             for (int m = 0; m < M; m++) { Fimp(W[m], LI[m]); Fexp(W[m], t + tau[m] * H, NE[m]); }
             memcpy(Wn[0], y, ny * sizeof(cplx)); memcpy(LIn[0], LI[0], ny * sizeof(cplx)); memcpy(NEn[0], NE[0], ny * sizeof(cplx));
@@ -267,7 +276,7 @@ int main(int argc, char **argv) {
                     s -= H * QD[m * M + m] * LI[m][i];
                     for (int j = 0; j < m; j++) s += H * QE[m * M + j] * (NEn[j][i] - NE[j][i]);
                     r_[i] = s; }
-                double d = rnd14(H * QD[m * M + m]); if (NGB) GA_NODE = ga(t + tau[m] * H); if (NAB) for (long mm = 1; mm < NM; mm++) QN[mm] = qa(mm, t + tau[m] * H); implicit(r_, d, Wn[m]); Fimp(Wn[m], LIn[m]); Fexp(Wn[m], t + tau[m] * H, NEn[m]); }
+                double d = rnd14(H * QD[m * M + m]); TNODE = t + tau[m] * H; if (NGB) GA_NODE = ga(t + tau[m] * H); if (NAB) for (long mm = 1; mm < NM; mm++) QN[mm] = qa(mm, t + tau[m] * H); implicit(r_, d, Wn[m]); Fimp(Wn[m], LIn[m]); Fexp(Wn[m], t + tau[m] * H, NEn[m]); }
             cplx **sw = W; W = Wn; Wn = sw;
         }
         { double E = 0, ENS = 0; for (long m = 0; m < NM; m++) { cplx v[nb], w[nb]; gather(W[M - 1], m, v); bmatvec(Mb + m * nb * (KB + 1), v, w); cplx s = 0; for (long i = 0; i < nb; i++) s += conj(v[i]) * w[i]; E += (m ? 2.0 : 1.0) * creal(s); { cplx z2 = 0; bmatvec(Ab + m * nb * (KB + 1), v, w); for (long i = 0; i < nb; i++) z2 += conj(v[i]) * w[i]; ENS += (m ? 2.0 : 1.0) * creal(z2); } }

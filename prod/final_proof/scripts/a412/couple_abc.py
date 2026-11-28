@@ -54,7 +54,7 @@ def run_disc(Q):
   with open('/tmp/abq.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[Q.real.ravel(),Q.imag.ravel()].ravel().tofile(fh)
   env=dict(os.environ,DUMPALL='/tmp/abd.bin',ABC='/tmp/abq.bin',CVEC=cv,OSEEN=str(RO))
   if os.environ.get('GEXF'): env['GBC']=os.environ['GEXF']
-  if os.environ.get('PSI0K'):
+  if os.environ.get('PSI0K') or os.environ.get('M01D'):
     with open('/tmp/ab0k.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[A0.real,A0.imag].ravel().tofile(fh)
     env['GBC']='/tmp/ab0k.bin'
   if os.environ.get('KELVIN') and GAK is not None:
@@ -84,6 +84,12 @@ def om0prof(z):   # strip azimuthal-mean vorticity omega_0(r) on the annulus, bi
 A0=np.full(NST+1,Y0[piv[0],0]+0j); KAP=None; A0p=None; Gp=None; GKt=None
 for it in range(NIT+1):
   states,err=run_disc(Q)
+  if os.environ.get('M01D') and GKt is not None:   # 586: m=0 edge value psi_0(R) from the 1D velocity solver (forcing: disc m!=0 states; edge: Kelvin)
+    if 'M0S_' not in globals():
+      from m0lib import M0
+      M0S_=M0(f)
+    T_=M0S_.run([Y0]+states,np.real(GKt)/(2*np.pi*RO),Y0); A0new=T_[:,piv[0]]
+    print('   m0-1D: |dA0| %.3e'%abs(A0new-A0).max(),flush=True); A0=A0new
   if os.environ.get('PSI0K'):
     Gd=np.array([GRd(Y0)]+[GRd(st) for st in states])
     if GKt is not None and os.environ.get('PSI0K')=='2':
