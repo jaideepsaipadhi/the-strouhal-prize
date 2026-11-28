@@ -153,7 +153,8 @@ int main(int argc, char **argv) {
         fprintf(stderr, "CVEC: pivots m0 %ld m1 %ld\n", PIV[0], PIV[1]); }
     double *Tm = malloc(S * 8), *W1 = malloc(S * 8);
     for (long m = 0; m < NM; m++) { double *Ms = rd(f, S), *As = rd(f, S);
-        if (PIV) { long p = CID[m]; if (m > 0) for (long j = 0; j < nb; j++) As[p * nb + j] -= m * v0p * LR[m * nb + j];   /* drop export's nonsymmetric bdry term: natural omega(RO)=0 */
+        if (PIV && getenv("CVEC_ADDKE") && m > 0) { long p = PIV[m]; Ms[p * nb + p] += m * v0p * v0p; }   /* export without ext terms (m0free/nat1): add exterior potential KE m|psi(RO)|^2 */
+        if (PIV && !getenv("CVEC_ADDKE")) { long p = CID[m]; if (m > 0) for (long j = 0; j < nb; j++) As[p * nb + j] -= m * v0p * LR[m * nb + j];   /* drop export's nonsymmetric bdry term: natural omega(RO)=0 */
             for (long i = 0; i < nb; i++) for (long j = i + 1; j < nb; j++) { double a = 0.5 * (As[i * nb + j] + As[j * nb + i]); As[i * nb + j] = As[j * nb + i] = a; } }
         dense2band(Ms, Mb + m * BS, -1); dense2band(As, Ab + m * BS, -1);
         long piv = PIV ? PIV[m] : CID[m];

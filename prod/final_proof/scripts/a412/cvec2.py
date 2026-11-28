@@ -22,10 +22,10 @@ piv=np.zeros(NM,np.int64); S=np.zeros((NM,nb)); LR=np.zeros((NM,nb))
 for m in range(NM):
   LR[m]=v2+v1/RO-m*m*v0/RO**2            # Lap_m at RO (export added m v0 LR^T to A; integ8c CVEC removes it)
   if m==0:
-    if mode=='dtn': p=int(np.argmax(abs(v1))); c=v1            # u_theta(RO)=0
+    if mode in ('dtn','circ'): p=int(np.argmax(abs(v1))); c=v1            # u_theta(RO)=0
     else: p=ip; c=v0                                            # old: psi(RO)=0 only (gauge), circulation free
   else:
-    p=ip; c=v1+m/RO*v0 if mode in ('dtn','dtn1') else v0         # DtN  vs old wall psi(RO)=0
+    p=ip; c=v1+m/RO*v0 if mode in ('dtn','dtn1') else v0      # mode 'circ': m=0 Kelvin, m>=1 old wall         # DtN  vs old wall psi(RO)=0
   sv=-c/c[p]; sv[p]=0; piv[m]=p; S[m]=sv
 with open(out,'wb') as fh: piv.tofile(fh); S.tofile(fh); LR.tofile(fh); np.array([v0[ip]]).tofile(fh)
 print('mode',mode,'pivots m0,m1',piv[0],piv[1],'s1 nz',np.nonzero(S[1])[0],S[1][S[1]!=0])
