@@ -38,7 +38,7 @@ static double *rd(FILE *f, long n) { double *a = malloc(n * sizeof(double)); if 
 /* banded SPD (lower storage LB[i*(KB+1)+k] = A[i][i-k]) */
 static double *LMf, *LDf, *Ab, *Mb;
 static long *PIV = NULL; static double *SV = NULL;   /* 566 CVEC: per-m pivot and elimination vector, y_p = s.y */
-static double QSGN = 0;
+static double QSGN = 0; static long M0Q = -1; static double M0V1 = 0;
 static int FR0 = 0;   /* 576: m=0 fully free (gal: flux dof psi_0(R) free, row B at m=0) */
 static void Tt(cplx *w, long m) { if (FR0 && m == 0) return; if (!PIV) { if (CID[m] >= 0) w[CID[m]] = 0; return; } long p = PIV[m]; const double *s = SV + m * nb; cplx wp = w[p]; for (long j = 0; j < nb; j++) if (s[j] != 0) w[j] += s[j] * wp; w[p] = 0; }
 /* 568 GBC: affine m=0 condition y_p(t) = a(t) (prescribed u_theta(RO)), table a_n at t = n H, linear interpolation */
@@ -139,6 +139,7 @@ static void Fexp(const cplx *y, double t, cplx *out) {
     for (long m = 0; m < NM; m++) { cplx v[nb]; gather(b, m, v); for (long i = 0; i < nb; i++) v[i] = -v[i];
         if (OSE && (m > 0 || FR0)) { cplx om_m1 = (m - 1 >= 0) ? omR[m - 1] : conj(omR[1]), om_p1 = (m + 1 < NM) ? omR[m + 1] : 0; v[PIV[m]] += 0.25 * OSR * V0P * (om_m1 + om_p1); }
         if (NBB && m > 0) v[PIV[m]] += nu * OSR * V0P * qb(m, t);
+        if (M0Q >= 0 && m == 0) { cplx a = 0; for (long j = 0; j < nb; j++) a += LRg[j] * y[j * NM]; v[M0Q] += nu * OSR * M0V1 * a; }   /* 578: m=0 boundary term -nu R omega phi_r (omega(R) not forced to 0) */
         Tt(v, m);
         if (m == 0 && NGB) { long p = PIV[0]; cplx ad = gadot(t); for (long j = 0; j < nb; j++) if (j != p) v[j] -= bget(Mb, j, p) * ad; }
         cplx qdm = 0; if (NAB && m > 0) { qdm = qd(m, t); { cplx val = QSGN * (double)m * V0P * V0P * qdm; const double *sv_ = SV + m * nb; for (long j = 0; j < nb; j++) v[j] += sv_[j] * val; } ab_sub(v, m, 0.0, qdm); }   /* 577: Mass boundary term -R psi_tr phi with inhomogeneous row A: -Qdot v0, Q = m v0p q */
@@ -186,7 +187,7 @@ int main(int argc, char **argv) {
         if (fread(PIV, 8, NM, g) != (size_t)NM || fread(SV, 8, NM * nb, g) != (size_t)(NM * nb) || fread(LR, 8, NM * nb, g) != (size_t)(NM * nb) || fread(&v0p, 8, 1, g) != 1) return 1; fclose(g);
         fprintf(stderr, "CVEC: pivots m0 %ld m1 %ld\n", PIV[0], PIV[1]); }
     double *Tm = malloc(S * 8), *W1 = malloc(S * 8);
-    FR0 = getenv("FREE0") ? 1 : 0; QSGN = getenv("QSGN") ? atof(getenv("QSGN")) : 0.0;
+    FR0 = getenv("FREE0") ? 1 : 0; QSGN = getenv("QSGN") ? atof(getenv("QSGN")) : 0.0; if (getenv("M0Q")) { M0Q = atol(getenv("M0Q")); M0V1 = atof(getenv("M0V1")); }
     if (getenv("OSEEN")) { OSE = 1; OSR = atof(getenv("OSEEN")); LRg = LR; V0P = v0p; ZU = calloc(NM * ND * nb, 8); WV = calloc(NM * nb, 8); GZ = calloc(NM * ND, 8); ZM = calloc(NM * nb, 8); GM = calloc(NM, 8);
         if (!PIV) { fprintf(stderr, "OSEEN needs CVEC\n"); return 1; } fprintf(stderr, "OSEEN R=%g lam=%g\n", OSR, 1 / (2 * nu)); }
     for (long m = 0; m < NM; m++) { double *Ms = rd(f, S), *As = rd(f, S);
