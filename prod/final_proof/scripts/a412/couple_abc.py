@@ -42,6 +42,9 @@ def run_disc(Q):
   with open('/tmp/abq.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[Q.real.ravel(),Q.imag.ravel()].ravel().tofile(fh)
   env=dict(os.environ,DUMPALL='/tmp/abd.bin',ABC='/tmp/abq.bin',CVEC=cv,OSEEN=str(RO))
   if os.environ.get('GEXF'): env['GBC']=os.environ['GEXF']
+  if os.environ.get('PSI0K'):
+    with open('/tmp/ab0k.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[A0.real,A0.imag].ravel().tofile(fh)
+    env['GBC']='/tmp/ab0k.bin'
   if os.environ.get('KELVIN') and GAK is not None:
     with open('/tmp/abk.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[GAK.real,GAK.imag].ravel().tofile(fh)
     env['GBC']='/tmp/abk.bin'
@@ -59,10 +62,29 @@ G0=float(os.environ.get('GAM0','nan'))   # Gamma(R,0) of the initial data (exact
 def kel(z,lost=0.0):   # Kelvin with bookkeeping: Gamma(R,t) = Gamma(R,0) - [circ_strip(t)-circ_strip(0)] - (circulation lost through the strip's outflow)
   g0=G0 if np.isfinite(G0) else -circ(z0); GR=g0-(circ(z)-circ(z0))-lost; return -GR/(2*np.pi*RO*V1P)+0j
 GAK=np.full(NST+1,kel(z0)) if os.environ.get('KELVIN') else None
+GRd=lambda y: 2*np.pi*RO*np.real(-np.polynomial.legendre.Legendre(np.linalg.solve(Vl,(Bd[0]@y)[last_,0])).deriv()((RO-cl_)/hl)/hl)
+A0=np.full(NST+1,Y0[piv[0],0]+0j); KAP=None; A0p=None; Gp=None; GKt=None
 for it in range(NIT+1):
   states,err=run_disc(Q)
+  if os.environ.get('PSI0K'):
+    Gd=np.array([GRd(Y0)]+[GRd(st) for st in states])
+    if GKt is not None and os.environ.get('PSI0K')=='2':
+      # 581: a(t) = psi_0(R-d) - int_{R-d}^R u_theta dr, u_theta(r) = (Gamma_K - 2pi int_r^R omega_0 r' dr')/(2 pi r)   (lagged disc state, Kelvin Gamma_K)
+      dlt=float(os.environ.get('PDEL','3')); A0n=A0.copy()
+      for n_,st in enumerate([Y0]+states):
+        P0_,P1_,w_=profiles(st); w0=np.real(w_[:,0]); sel=rq>=RO-dlt; rr=rq[sel]; ww=w0[sel]; wt_=wr[sel]
+        i0=np.argmin(abs(rq-(RO-dlt))); psi_in=np.real(P0_[i0,0]); r_in=rq[i0]
+        rg=np.linspace(r_in,RO,200); om_g=np.interp(rg,rq[o_],w0[o_]); cum=np.r_[0,np.cumsum(0.5*(om_g[1:]*rg[1:]+om_g[:-1]*rg[:-1])*np.diff(rg))]; inner_to_R=cum[-1]-cum
+        ut_=(GKt[n_]-2*np.pi*inner_to_R)/(2*np.pi*rg); A0n[n_]=(psi_in-np.trapezoid(ut_,rg))/v0p
+      print('   psi0 (identity form) |dA0| %.3e  |A0| %.3e'%(abs(A0n-A0).max(),abs(A0n).max()),flush=True); RLX=float(os.environ.get('RLX','1')); A0=A0+RLX*(A0n-A0); A0[0]=Y0[piv[0],0]
+    elif GKt is not None:
+      if A0p is None: KAP=float(os.environ.get('KAP0','-0.01'))
+      else:
+        da=(A0-A0p).real; dg=Gd-Gp; KAP=(da*dg).sum()/max((dg*dg).sum(),1e-30) if (dg*dg).sum()>1e-12 else KAP
+      A0p=A0.copy(); Gp=Gd.copy(); A0=A0+KAP*(GKt-Gd); A0[0]=Y0[piv[0],0]
+      print('   psi0 update: kappa %.4g  |Gk-Gd| %.3e'%(KAP,np.abs(GKt-Gd).max()),flush=True)
   if it==NIT: break
-  lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); Qn[0]=2*psi_ind(z)/v0p; dt=H/2
+  GKn=np.zeros(NST+1); GKn[0]=-circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); Qn[0]=2*psi_ind(z)/v0p; dt=H/2
   for n in range(NST):
     yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
     z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
@@ -72,10 +94,12 @@ for it in range(NIT+1):
       U_,V_=S.vel(t); lost+=dt*(U_[-1]*z[-1]).sum()*S.h      # circulation flux out through x=x1
       zn=S.step(z,t,dt,uext=(ue,ve)); zn[inD]=z[inD]; z=zn; t+=dt
     Qn[n+1]=2*psi_ind(z)/v0p
+    GKn[n+1]=-circ(z)
     if os.environ.get('KELVIN'): GAKn[n+1]=kel(z,lost)
     if os.environ.get('BB'): GBn[n+1]=gB(z,states[n],yn)
   GBn[0]=GBn[1]; GBn[:,0]=0; GB=GBn if os.environ.get('BB') else None
   GAK=GAKn if os.environ.get('KELVIN') else None
+  GKt=GKn
   Qn[:,0]=0; dq=np.linalg.norm(Qn-Q)/max(np.linalg.norm(Qn),1e-300); Q=Qn
   print('sweep %d: |dQ|/|Q| %.2e  |Q| %.3e  strip circ %.4f  %.0fs'%(it,dq,np.linalg.norm(Q),(z*out_).sum()*S.h**2,time.time()-t0),flush=True)
 print([l for l in err.splitlines() if '_L2' in l][-1])

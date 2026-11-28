@@ -142,7 +142,7 @@ static void Fexp(const cplx *y, double t, cplx *out) {
         if (NBB && m > 0) v[PIV[m]] += nu * OSR * V0P * qb(m, t);
         if (M0Q >= 0 && m == 0) { cplx a = 0; for (long j = 0; j < nb; j++) a += LRg[j] * y[j * NM]; v[M0Q] += nu * OSR * M0V1 * a; }   /* 578: m=0 boundary term -nu R omega phi_r (omega(R) not forced to 0) */
         Tt(v, m);
-        if (m == 0 && NGB) { long p = PIV[0]; cplx ad = gadot(t); for (long j = 0; j < nb; j++) if (j != p) v[j] -= bget(Mb, j, p) * ad; if (M0S) v[PIV[1]] += OSR * M0V1 * ad * V0P; }
+        if (m == 0 && NGB) { long p = PIV[0]; cplx ad = gadot(t); for (long j = 0; j < nb; j++) if (j != p) v[j] -= bget(Mb, j, p) * ad; if (M0S) { v[PIV[1]] += OSR * M0V1 * ad * V0P; v[PIV[1]] -= (-nu * OSR) * V0P * LRg[p] * ad; } }   /* 581: OSE mass column of the lifted slope dof */
         cplx qdm = 0; if (NAB && m > 0) { qdm = qd(m, t); { cplx val = QSGN * (double)m * V0P * V0P * qdm; const double *sv_ = SV + m * nb; for (long j = 0; j < nb; j++) v[j] += sv_[j] * val; } ab_sub(v, m, 0.0, qdm); }   /* 577: Mass boundary term -R psi_tr phi with inhomogeneous row A: -Qdot v0, Q = m v0p q */
         bsolve(LMf + m * nb * (KB + 1), v); msm(v, m); fill(v, m); if (m == 0 && NGB) v[PIV[0]] = gadot(t); if (NAB && m > 0) v[PIV[m]] += qdm; scatter(v, m, out); }
 }
@@ -164,7 +164,8 @@ static void implicit(const cplx *r, double d, cplx *out) {   /* S_d = (Mass + d 
     for (long m = 0; m < NM; m++) { cplx v[nb], w[nb]; gather(r, m, v); bmatvec(Mb + m * nb * (KB + 1), v, w);
         if (OSE && (m > 0 || FR0 || M0S)) { cplx a = 0; for (long j = 0; j < nb; j++) a += LRg[m * nb + j] * v[j]; w[BIX(m)] += -nu * OSR * V0P * a; }
         Tt(w, m);
-        if (m == 0 && NGB) { long p = PIV[0]; for (long j = 0; j < nb; j++) if (j != p) w[j] -= (bget(Mb, j, p) + d * nu * bget(Ab, j, p)) * GA_NODE; }
+        if (m == 0 && NGB) { long p = PIV[0]; for (long j = 0; j < nb; j++) if (j != p) w[j] -= (bget(Mb, j, p) + d * nu * bget(Ab, j, p)) * GA_NODE;
+            if (M0S && OSE) w[PIV[1]] -= (-nu * OSR + d * nu * (-OSR / (2 * nu))) * V0P * LRg[p] * GA_NODE; }
         if (NAB && m > 0) ab_sub(w, m, d * nu, QN[m]);
         bsolve(LDf + (m * ND + k) * nb * (KB + 1), w);
         if (OSE && (m > 0 || FR0 || M0S)) { const double *zu = ZU + (m * ND + k) * nb, *wv = WV + m * nb; cplx a = 0; for (long j = 0; j < nb; j++) a += wv[j] * w[j];
