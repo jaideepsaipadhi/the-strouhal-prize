@@ -74,6 +74,13 @@ G0=float(os.environ.get('GAM0','nan'))   # Gamma(R,0) of the initial data (exact
 def kel(z,lost=0.0):   # Kelvin with bookkeeping: Gamma(R,t) = Gamma(R,0) - [circ_strip(t)-circ_strip(0)] - (circulation lost through the strip's outflow)
   g0=G0 if np.isfinite(G0) else -circ(z0); GR=g0-(circ(z)-circ(z0))-lost; return -GR/(2*np.pi*RO*V1P)+0j
 GAK=np.full(NST+1,kel(z0)) if os.environ.get('KELVIN') else None
+CONV=bool(os.environ.get('CONV')); Uc=0.98; mmC=np.arange(1,NM)[:,None]; xe=S.x[-1]
+if CONV:   # 588: far-wake conveyor beyond the strip end (line circulation parcels, advected at Uc)
+  if os.environ.get('ZPHASE'):
+    exec(open('/home/claude/work/far.py').read().split("res={}")[0].replace("print(","(lambda *a,**k: None)("))
+    xs_=np.arange(xe+1.0,3000,2.0); ys_=np.arange(-60,60,0.5); Xf_,Yf_=np.meshgrid(xs_,ys_,indexing='ij'); PX0=xs_.copy(); PG0=dwdt(Xf_,Yf_).sum(1)*0.5*2.0
+  else: PX0=np.zeros(0); PG0=np.zeros(0)
+qfar=lambda px,pg: np.r_[0,2*((RO/px[None,:])**mmC/(2*mmC)*pg[None,:]).sum(1)/(2*np.pi)/v0p] if len(px) else 0
 GRd=lambda y: 2*np.pi*RO*np.real(-np.polynomial.legendre.Legendre(np.linalg.solve(Vl,(Bd[0]@y)[last_,0])).deriv()((RO-cl_)/hl)/hl)
 ZST=[None]*(NST+1)
 def om0prof(z):   # strip azimuthal-mean vorticity omega_0(r) on the annulus, binned
@@ -112,7 +119,7 @@ for it in range(NIT+1):
   if it==NIT: break
   ZSTn=[None]*(NST+1); GKn=np.zeros(NST+1);
   if GKC: GT0=GRd(Y0)-GamM(z0,ANN)+GamM(z0,OWN)
-  GKn[0]=GRd(Y0) if GKC else -circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); Qn[0]=2*psi_ind(z)/v0p; dt=H/2
+  GKn[0]=GRd(Y0) if GKC else -circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); PX,PG=(PX0.copy(),PG0.copy()) if CONV else (None,None); Qn[0]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0); dt=H/2
   for n in range(NST):
     yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
     z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
@@ -121,12 +128,14 @@ for it in range(NIT+1):
       oc=Rs>RC; urc,utc=ext_vel_dec(yn,Rs[oc],Ts[oc]); ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[oc]=urc*np.cos(Ts[oc])-utc*np.sin(Ts[oc]); ve[oc]=urc*np.sin(Ts[oc])+utc*np.cos(Ts[oc])
     t=n*H
     for sub in range(2):
+      if CONV: U_c,_=S.vel(t); flc=(U_c[-1]*z[-1]).sum()*S.h*dt
       if GKC: zn=S.step(z,t,dt,uext=(ue,ve)); lost+=S.steplost
       else:
         U_,V_=S.vel(t); lost+=dt*(U_[-1]*z[-1]).sum()*S.h      # circulation flux out through x=x1
         zn=S.step(z,t,dt,uext=(ue,ve))
       zn[inD]=z[inD]; z=zn; t+=dt
-    Qn[n+1]=2*psi_ind(z)/v0p
+      if CONV: PX=np.r_[xe,PX+Uc*dt]; PG=np.r_[flc,PG]
+    Qn[n+1]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0)
     if os.environ.get('SANN'): ZSTn[n+1]=om0prof(z)
     if GKC: GKn[n+1]=GT0-GamM(z,OWN)-lost+GamM(z,ANN)
     elif os.environ.get('GCONS'):   # 582: Gamma(R) = Gamma_disc(r_c) + strip annulus circulation (r_c < r < R); r_c = RO-DOV
