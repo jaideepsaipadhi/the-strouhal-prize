@@ -17,7 +17,17 @@ def psi_ind(z): return np.r_[0,(Em@z[ob])*A2]            # psi_ind,m(R), m=0..MM
 def profiles(y):
   P0=Bd[0]@y; P1=Bd[1]@y; w=-(Bd[2]@y+P1*ri[:,None]-(mv**2)[None,:]*P0*ri[:,None]**2); return P0,P1,w
 rs=rq[o_]
-def eval_pts(prof,r,th):
+_EVP={}
+def eval_pts(prof,r,th):   # 589: cached linear-interp weights in r and e^{im theta} factors
+  key=(len(r),float(r[0]),float(th[0]))
+  if key not in _EVP:
+    from scipy.sparse import csr_matrix
+    j=np.clip(np.searchsorted(rs,r)-1,0,len(rs)-2); a=(r-rs[j])/(rs[j+1]-rs[j]); a=np.clip(a,0,1); n_=len(r)
+    Wm=csr_matrix((np.r_[1-a,a],(np.r_[np.arange(n_),np.arange(n_)],np.r_[j,j+1])),shape=(n_,len(rs)))
+    _EVP[key]=(Wm,(cm[:,None]*np.exp(1j*mv[:,None]*th[None,:])).T)
+  Wm,Ex=_EVP[key]; pr=Wm@prof[o_,:]          # (npts, NM)
+  return np.real((pr*Ex).sum(1))
+def eval_pts_old(prof,r,th):
   pr=np.array([np.interp(r,rs,prof[o_,m].real)+1j*np.interp(r,rs,prof[o_,m].imag) for m in range(NM)])
   return np.real((cm[:,None]*pr*np.exp(1j*mv[:,None]*th[None,:])).sum(0))
 iR=np.argmin(abs(rq-RO))
@@ -30,7 +40,15 @@ GKC=bool(os.environ.get('GKCONS'))
 if GKC:
   S.cons=True; S.ownmask=(Rs>RC).astype(float); INm=np.zeros_like(Rs,bool); INm[1:-1,1:-1]=True; OWN=INm&(Rs>RC); ANN=OWN&(Rs<=RO)
   GamM=lambda z,m: z[m].sum()*S.h**2
-def ext_vel_dec(y,r,th):   # 582: field of the disc-owned vorticity (r<RC) at r>RC: multipoles from RC
+_EVD={}
+def ext_vel_dec(y,r,th):   # 589: cached multipole matrices (same point set every call)
+  key=(len(r),float(r[0]),float(th[0]))
+  if key not in _EVD:
+    m=mv[1:,None]; E=(RC/r[None,:])**m*np.exp(1j*m*th[None,:]); _EVD[key]=(2*(1j*m/r[None,:])*E, 2*(m/r[None,:])*E, 1/(2*np.pi*r))
+  Ar,At,sw=_EVD[key]; P0_,P1_,w_=profiles(y); sel=rq<RC
+  pm=((w_[sel][:,1:]*((rq[sel]/RC)[:,None]**mv[None,1:])*wr[sel][:,None]).sum(0))/(2*mv[1:]); G=2*np.pi*(np.real(w_[sel,0])*wr[sel]).sum()
+  return np.real(pm@Ar), np.real(pm@At)+G*sw
+def ext_vel_dec_old(y,r,th):   # 582: field of the disc-owned vorticity (r<RC) at r>RC: multipoles from RC
   P0_,P1_,w_=profiles(y); sel=rq<RC; m=mv[1:,None]
   pm=((w_[sel][:,1:]*((rq[sel]/RC)[:,None]**mv[None,1:])*wr[sel][:,None]).sum(0))/(2*mv[1:]); G=2*np.pi*(np.real(w_[sel,0])*wr[sel]).sum()
   ps=pm[:,None]*(RC/r[None,:])**m; e=np.exp(1j*m*th[None,:])
