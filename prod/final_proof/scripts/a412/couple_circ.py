@@ -1,0 +1,69 @@
+# 575: linearised gal+W coupled map: disc (integ9c CVEC dtn1 + OSEEN row B + ABC affine row A from the exterior vorticity's induced psi)
+#      + wake strip (exterior perturbation vorticity, Oseen-like advection by W base, source -u.grad(Omega_W)).  Picard over the window.
+import numpy as np, os, sys, subprocess, time
+sys.path.insert(0,'/home/claude/work'); from stripbase import make
+EXE='/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/integ9c'
+f=sys.argv[1]; RO=float(sys.argv[2]); NIT=int(sys.argv[3]); cv=sys.argv[4]; out=sys.argv[5]
+h=np.fromfile(f,np.int64,10); nb,nq,MM,NTG,KO,M,K,NST,ND,KB=h; NM=MM+1
+d=np.memmap(f,np.float64,'r'); o=10; Om,_,H=np.array(d[o:o+3]); o+=3+M+3*M*M+ND; ri=np.array(d[o:o+nq]); o+=nq
+Bd=[np.array(d[o+k*nq*nb:o+(k+1)*nq*nb]).reshape(nq,nb) for k in range(3)]
+o2=o+4*nq*nb; Pw=np.array(d[o2:o2+nb*nq]).reshape(nb,nq); B0_=Bd[0]; jj=np.argmax(abs(B0_),axis=1); wr=Pw[jj,np.arange(nq)]/B0_[np.arange(nq),jj]
+rq=1/ri; mv=np.arange(NM); cm=np.where(mv==0,1,2); o_=np.argsort(rq)
+CV=open(cv,'rb'); piv=np.fromfile(CV,np.int64,NM); CV.seek(8*NM+8*2*NM*nb); v0p=np.fromfile(CV,np.float64,1)[0]
+y0=np.fromfile(f,np.float64)[-2*nb*NM:]; Y0=(y0[:nb*NM]+1j*y0[nb*NM:]).reshape(nb,NM)
+S=make(x0=36.,x1=float(os.environ.get('X1','200')),Y=12.,h=0.25); Rs=np.hypot(S.X,S.Yg); Ts=np.arctan2(S.Yg,S.X); inD=Rs<=RO; out_=~inD
+Ro=Rs[out_]; To=Ts[out_]; Em=(RO/Ro)[None,:]**mv[1:,None]*np.exp(-1j*mv[1:,None]*To[None,:])/(2*mv[1:,None]); A2=S.h**2/(2*np.pi)
+def psi_ind(z): return np.r_[0,(Em@z[out_])*A2]            # psi_ind,m(R), m=0..MM (m=0 unused)
+def profiles(y):
+  P0=Bd[0]@y; P1=Bd[1]@y; w=-(Bd[2]@y+P1*ri[:,None]-(mv**2)[None,:]*P0*ri[:,None]**2); return P0,P1,w
+rs=rq[o_]
+def eval_pts(prof,r,th):
+  pr=np.array([np.interp(r,rs,prof[o_,m].real)+1j*np.interp(r,rs,prof[o_,m].imag) for m in range(NM)])
+  return np.real((cm[:,None]*pr*np.exp(1j*mv[:,None]*th[None,:])).sum(0))
+iR=np.argmin(abs(rq-RO))
+def ext_vel(y,P1,pind,r,th):   # exterior potential field of the DISC vorticity only: psi_d,m(R) = psi_m(R) - psi_ind,m(R)
+  pd=v0p*y[piv[1:],mv[1:]]-pind[1:]; m=mv[1:,None]; ps=pd[:,None]*(RO/r[None,:])**m; e=np.exp(1j*m*th[None,:])
+  ur=np.real((2*(1j*m/r[None,:])*ps*e).sum(0)); ut=np.real((2*(m/r[None,:])*ps*e).sum(0)); ut=ut+np.real(-P1[iR,0])*RO/r
+  return ur,ut
+from scipy.interpolate import RegularGridInterpolator as RGI
+NTH=512; thc=2*np.pi*np.arange(NTH)/NTH; dl=0.25; lam=1/(2*0.04)
+P1x=(RO+dl)*np.cos(thc); P1y=(RO+dl)*np.sin(thc); P2x=(RO+2*dl)*np.cos(thc); P2y=(RO+2*dl)*np.sin(thc)
+mask=(P2x>=S.x[0]+0.5)&(abs(P2y)<=S.y[-1]-0.5)&(P1x>=S.x[0]+0.5)
+def omR(y):  # disc omega(R, theta) on the ring
+  P0,P1,w=profiles(y); wr=w[iR]; return np.real((cm[:,None]*wr[:,None]*np.exp(1j*mv[:,None]*thc[None,:])).sum(0))
+def gB(z,y,yprev):
+  I=RGI((S.x,S.y),z,bounds_error=False,fill_value=0.0); z1=I(np.c_[P1x,P1y]); z2=I(np.c_[P2x,P2y])
+  w0=omR(y); wt=(w0-omR(yprev))/H; wr_s=(-3*w0+4*z1-z2)/(2*dl); X=lam*(np.cos(thc)-1)*w0-wt
+  g=np.where(mask,wr_s-X,0.0); return np.fft.fft(g)[:NM]/NTH
+def psi_disc(y):   # BS of the disc vorticity at R, per m>=1: int omega_m (r/R)^m r/(2m) dr
+  P0,P1,w=profiles(y); return np.r_[0,((w[:,1:]*((rq/RO)[:,None]**mv[None,1:])*(wr/1.0)[:,None]).sum(0))/(2*mv[1:])]
+def gam_disc(y): P0,P1,w=profiles(y); return 2*np.pi*(w[:,0]*wr).sum()
+def run_disc(Q):
+  with open('/tmp/abq.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[Q.real.ravel(),Q.imag.ravel()].ravel().tofile(fh)
+  with open('/tmp/abg.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[GA.real,GA.imag].ravel().tofile(fh)
+  env=dict(os.environ,DUMPALL='/tmp/abd.bin',ABC='/tmp/abq.bin',CVEC=cv)
+  if not os.environ.get('NOGBC'): env['GBC']='/tmp/abg.bin'
+  if os.environ.get('BB') and GB is not None:
+    with open('/tmp/abb.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[GB.real.ravel(),GB.imag.ravel()].ravel().tofile(fh)
+    env['BBC']='/tmp/abb.bin'
+  r=subprocess.run([EXE,f,out],env=env,capture_output=True,text=True)
+  A=np.fromfile('/tmp/abd.bin').reshape(NST,2,nb,NM); return [a[0]+1j*a[1] for a in A], r.stderr
+z0=sum(2*np.real(1j*k*S.Om*S.wb[k]) for k in range(1,len(S.wb))) if os.environ.get('ZPHASE') else np.zeros_like(S.X)
+V1P=float(os.environ.get('V1P','0.3333333333333333'))
+Q=np.tile((psi_disc(Y0)+psi_ind(z0))/v0p,(NST+1,1)); Q[:,0]=0; GA=np.full(NST+1,((z0*out_).sum()*S.h**2)/(2*np.pi*RO*V1P)+0j); t0=time.time(); GB=None
+for it in range(NIT+1):
+  states,err=run_disc(Q)
+  if it==NIT: break
+  z=z0.copy(); GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); Qn[0]=(psi_disc(Y0)+psi_ind(z))/v0p; GAn=np.zeros(NST+1,complex); GAn[0]=(z*out_).sum()*S.h**2/(2*np.pi*RO*V1P); dt=H/2
+  for n in range(NST):
+    yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
+    z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
+    ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[out_]=ur*np.cos(To)-ut*np.sin(To); ve[out_]=ur*np.sin(To)+ut*np.cos(To)
+    t=n*H
+    for sub in range(2): zn=S.step(z,t,dt,uext=(ue,ve)); zn[inD]=z[inD]; z=zn; t+=dt
+    Qn[n+1]=(psi_disc(states[n])+psi_ind(z))/v0p; GAn[n+1]=(z*out_).sum()*S.h**2/(2*np.pi*RO*V1P)
+    if os.environ.get('BB'): GBn[n+1]=gB(z,states[n],yn)
+  GBn[0]=GBn[1]; GBn[:,0]=0; GB=GBn if os.environ.get('BB') else None
+  GA=GAn; Qn[:,0]=0; dq=np.linalg.norm(Qn-Q)/max(np.linalg.norm(Qn),1e-300); Q=Qn
+  print('sweep %d: |dQ|/|Q| %.2e  |Q| %.3e  strip circ %.4f  %.0fs'%(it,dq,np.linalg.norm(Q),(z*out_).sum()*S.h**2,time.time()-t0),flush=True)
+print([l for l in err.splitlines() if '_L2' in l][-1])

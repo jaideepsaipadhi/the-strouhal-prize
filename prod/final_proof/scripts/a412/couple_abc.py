@@ -24,17 +24,30 @@ def ext_vel(y,P1,pind,r,th):   # exterior potential field of the DISC vorticity 
   pd=v0p*y[piv[1:],mv[1:]]-pind[1:]; m=mv[1:,None]; ps=pd[:,None]*(RO/r[None,:])**m; e=np.exp(1j*m*th[None,:])
   ur=np.real((2*(1j*m/r[None,:])*ps*e).sum(0)); ut=np.real((2*(m/r[None,:])*ps*e).sum(0)); ut=ut+np.real(-P1[iR,0])*RO/r
   return ur,ut
+from scipy.interpolate import RegularGridInterpolator as RGI
+NTH=512; thc=2*np.pi*np.arange(NTH)/NTH; dl=0.25; lam=1/(2*0.04)
+P1x=(RO+dl)*np.cos(thc); P1y=(RO+dl)*np.sin(thc); P2x=(RO+2*dl)*np.cos(thc); P2y=(RO+2*dl)*np.sin(thc)
+mask=(P2x>=S.x[0]+0.5)&(abs(P2y)<=S.y[-1]-0.5)&(P1x>=S.x[0]+0.5)
+def omR(y):  # disc omega(R, theta) on the ring
+  P0,P1,w=profiles(y); wr=w[iR]; return np.real((cm[:,None]*wr[:,None]*np.exp(1j*mv[:,None]*thc[None,:])).sum(0))
+def gB(z,y,yprev):
+  I=RGI((S.x,S.y),z,bounds_error=False,fill_value=0.0); z1=I(np.c_[P1x,P1y]); z2=I(np.c_[P2x,P2y])
+  w0=omR(y); wt=(w0-omR(yprev))/H; wr_s=(-3*w0+4*z1-z2)/(2*dl); X=lam*(np.cos(thc)-1)*w0-wt
+  g=np.where(mask,wr_s-X,0.0); return np.fft.fft(g)[:NM]/NTH
 def run_disc(Q):
   with open('/tmp/abq.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[Q.real.ravel(),Q.imag.ravel()].ravel().tofile(fh)
   env=dict(os.environ,DUMPALL='/tmp/abd.bin',ABC='/tmp/abq.bin',CVEC=cv,OSEEN=str(RO))
+  if os.environ.get('BB') and GB is not None:
+    with open('/tmp/abb.bin','wb') as fh: np.array([NST+1],np.int64).tofile(fh); np.c_[GB.real.ravel(),GB.imag.ravel()].ravel().tofile(fh)
+    env['BBC']='/tmp/abb.bin'
   r=subprocess.run([EXE,f,out],env=env,capture_output=True,text=True)
   A=np.fromfile('/tmp/abd.bin').reshape(NST,2,nb,NM); return [a[0]+1j*a[1] for a in A], r.stderr
 z0=sum(2*np.real(1j*k*S.Om*S.wb[k]) for k in range(1,len(S.wb))) if os.environ.get('ZPHASE') else np.zeros_like(S.X)
-Q=np.tile(2*psi_ind(z0)/v0p,(NST+1,1)); Q[:,0]=0; t0=time.time()
+Q=np.tile(2*psi_ind(z0)/v0p,(NST+1,1)); Q[:,0]=0; t0=time.time(); GB=None
 for it in range(NIT+1):
   states,err=run_disc(Q)
   if it==NIT: break
-  z=z0.copy(); Qn=np.zeros_like(Q); Qn[0]=2*psi_ind(z)/v0p; dt=H/2
+  z=z0.copy(); GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); Qn[0]=2*psi_ind(z)/v0p; dt=H/2
   for n in range(NST):
     yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
     z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
@@ -42,6 +55,8 @@ for it in range(NIT+1):
     t=n*H
     for sub in range(2): zn=S.step(z,t,dt,uext=(ue,ve)); zn[inD]=z[inD]; z=zn; t+=dt
     Qn[n+1]=2*psi_ind(z)/v0p
+    if os.environ.get('BB'): GBn[n+1]=gB(z,states[n],yn)
+  GBn[0]=GBn[1]; GBn[:,0]=0; GB=GBn if os.environ.get('BB') else None
   Qn[:,0]=0; dq=np.linalg.norm(Qn-Q)/max(np.linalg.norm(Qn),1e-300); Q=Qn
   print('sweep %d: |dQ|/|Q| %.2e  |Q| %.3e  strip circ %.4f  %.0fs'%(it,dq,np.linalg.norm(Q),(z*out_).sum()*S.h**2,time.time()-t0),flush=True)
 print([l for l in err.splitlines() if '_L2' in l][-1])
