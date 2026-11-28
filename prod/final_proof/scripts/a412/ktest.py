@@ -14,3 +14,7 @@ for n in range(NST):
     U_,V_=S.vel(t); lost+=dt*(U_[-1]*z[-1]).sum()*S.h; zn=S.step(z,t,dt,uext=(ue,ve)); zn[inD]=z[inD]; z=zn; t+=dt
   if (n+1)%10==0 or n+1==NST: out.append((n+1, GR(YS[0])-(circ(z)-c0)-lost, GR(YS[n+1]), -circ(z), lost))
 for o_ in out: print('t=%.1f Kelvin target %.4f  exact Gamma(R) %.4f   -circ %.4f lost %.4f'%(o_[0]*H,o_[1],o_[2],o_[3],o_[4]))
+# GCONS check at end state
+rc=RO-2; ic=np.argmin(abs(rq-rc)); stn=YS[NST]; P1c=np.real(-(Bd[1]@stn)[ic,0]); Wa=np.clip((Rs-rq[ic])/S.h+0.5,0,1)*(1-Wf)
+print('GCONS: Gamma_d(rc)=%.4f  annulus=%.4f  sum=%.4f  exact Gamma(R)=%.4f   rq[ic]=%.3f'%(2*np.pi*rq[ic]*P1c,(z*Wa).sum()*S.h**2,2*np.pi*rq[ic]*P1c+(z*Wa).sum()*S.h**2,GR(YS[NST]),rq[ic]))
+P0x,P1x,wx=profiles(stn); s_=(rq>rq[ic]); print(' disc annulus circulation (exact state) %.4f'%(2*np.pi*(np.real(wx[s_,0])*wr[s_]).sum()))
