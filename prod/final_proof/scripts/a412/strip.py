@@ -24,7 +24,7 @@ class Strip:
     zx,zy=s.grad(z)
     U,V=s.vel(t); r=-(U*zx+V*zy)+nu*s.lap(z)
     if s.wb is not None:
-      u,v=s.bs(z)
+      u,v=s.bs(z*s.bsmask if getattr(s,'bsmask',None) is not None else z)
       if uext is not None: u=u+uext[0]; v=v+uext[1]
       wx,wy=s.wbgrad(t); r-=u*wx+v*wy
     r[0,:]=0; r[:,0]=0; r[:,-1]=0     # inflow and lateral: zeta fixed (0 here)
