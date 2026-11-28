@@ -39,6 +39,11 @@ static double *rd(FILE *f, long n) { double *a = malloc(n * sizeof(double)); if 
 static double *LMf, *LDf, *Ab, *Mb;
 static long *PIV = NULL; static double *SV = NULL;   /* 566 CVEC: per-m pivot and elimination vector, y_p = s.y */
 static void Tt(cplx *w, long m) { if (!PIV) { if (CID[m] >= 0) w[CID[m]] = 0; return; } long p = PIV[m]; const double *s = SV + m * nb; cplx wp = w[p]; for (long j = 0; j < nb; j++) if (s[j] != 0) w[j] += s[j] * wp; w[p] = 0; }
+/* 568 GBC: affine m=0 condition y_p(t) = a(t) (prescribed u_theta(RO)), table a_n at t = n H, linear interpolation */
+static long NGB = 0; static cplx *GBA = NULL; static cplx GA_NODE = 0;
+static cplx ga(double t) { double u = t / H; long j = (long)floor(u); double w = u - j; if (j < 0) { j = 0; w = 0; } if (j >= NGB - 1) { j = NGB - 2; w = 1; } return (1 - w) * GBA[j] + w * GBA[j + 1]; }
+static cplx gadot(double t) { double u = t / H; long j = (long)floor(u + 1e-9); if (j < 0) j = 0; if (j >= NGB - 1) j = NGB - 2; return (GBA[j + 1] - GBA[j]) / H; }
+static double bget(const double *B, long i, long j) { if (i < j) { long t_ = i; i = j; j = t_; } return (i - j <= KB) ? B[i * (KB + 1) + (i - j)] : 0.0; }
 static void fill(cplx *x, long m) { if (!PIV) return; long p = PIV[m]; const double *s = SV + m * nb; cplx a = 0; for (long j = 0; j < nb; j++) if (s[j] != 0) a += s[j] * x[j]; x[p] = a; }   /* per m: Mass factor, per (m,d) factor, A band, Mass band */
 static void dense2band(const double *A, double *B, long cidx) {
     for (long i = 0; i < nb; i++) for (long k = 0; k <= KB; k++) { long j = i - k; double v = (j >= 0) ? A[i * nb + j] : 0.0;
@@ -110,7 +115,8 @@ static void Fexp(const cplx *y, double t, cplx *out) {
         for (long q = 0; q < nq; q++) { double w = pw[q]; if (w == 0.0) continue; const cplx *tq = tmp + q * NM; for (long m = 0; m < NM; m++) bn[m] += w * tq[m]; } }
     #pragma omp parallel for schedule(static)
     for (long m = 0; m < NM; m++) { cplx v[nb]; gather(b, m, v); for (long i = 0; i < nb; i++) v[i] = -v[i]; Tt(v, m);
-        bsolve(LMf + m * nb * (KB + 1), v); fill(v, m); scatter(v, m, out); }
+        if (m == 0 && NGB) { long p = PIV[0]; cplx ad = gadot(t); for (long j = 0; j < nb; j++) if (j != p) v[j] -= bget(Mb, j, p) * ad; }
+        bsolve(LMf + m * nb * (KB + 1), v); fill(v, m); if (m == 0 && NGB) v[PIV[0]] = gadot(t); scatter(v, m, out); }
 }
 static void matm(const double *Abase, const cplx *y, cplx *out) {   /* per-m dense nb x nb */
     #pragma omp parallel for schedule(static)
@@ -126,7 +132,8 @@ static void implicit(const cplx *r, double d, cplx *out) {   /* S_d = (Mass + d 
     int k = didx(d);
     #pragma omp parallel for schedule(static)
     for (long m = 0; m < NM; m++) { cplx v[nb], w[nb]; gather(r, m, v); bmatvec(Mb + m * nb * (KB + 1), v, w); Tt(w, m);
-        bsolve(LDf + (m * ND + k) * nb * (KB + 1), w); fill(w, m); scatter(w, m, out); }
+        if (m == 0 && NGB) { long p = PIV[0]; for (long j = 0; j < nb; j++) if (j != p) w[j] -= (bget(Mb, j, p) + d * nu * bget(Ab, j, p)) * GA_NODE; }
+        bsolve(LDf + (m * ND + k) * nb * (KB + 1), w); fill(w, m); if (m == 0 && NGB) w[PIV[0]] = GA_NODE; scatter(w, m, out); }
 }
 static double rnd14(double x) { return round(x * 1e14) / 1e14; }
 
@@ -169,6 +176,9 @@ int main(int argc, char **argv) {
     FILE *dumpf = getenv("DUMPALL") ? fopen(getenv("DUMPALL"), "wb") : NULL;
     cplx *y = malloc(ny * sizeof(cplx)); for (long i = 0; i < ny; i++) y[i] = yr[i] + I * yi[i];
     if (PIV) for (long m = 0; m < NM; m++) { cplx v[nb]; gather(y, m, v); fill(v, m); scatter(v, m, y); }
+    if (getenv("GBC")) { FILE *g = fopen(getenv("GBC"), "rb"); if (fread(&NGB, 8, 1, g) != 1) return 1; GBA = malloc(NGB * sizeof(cplx)); double *tb = malloc(2 * NGB * 8);
+        if (fread(tb, 8, 2 * NGB, g) != (size_t)(2 * NGB)) return 1; fclose(g); for (long j = 0; j < NGB; j++) GBA[j] = tb[2 * j] + I * tb[2 * j + 1];
+        y[PIV[0] * NM + 0] = GBA[0]; fprintf(stderr, "GBC: %ld samples, a0 %g\n", NGB, creal(GBA[0])); }
     if (nb > nq) { fprintf(stderr, "nb > nq\n"); return 1; }
     spec = malloc(nq * NH * sizeof(cplx)); phys = malloc(sz * sizeof(double));
     for (int d = 0; d < 4; d++) { P[d] = malloc(nq * NM * sizeof(cplx)); }
@@ -185,7 +195,7 @@ int main(int argc, char **argv) {
     for (long st = 0; st < NST; st++) {
         memcpy(W[0], y, ny * sizeof(cplx));
         for (int m = 0; m < M - 1; m++) { double d = rnd14(H * (tau[m + 1] - tau[m])); Fexp(W[m], t + tau[m] * H, fx);
-            for (long i = 0; i < ny; i++) r_[i] = W[m][i] + d * fx[i]; implicit(r_, d, W[m + 1]); }
+            for (long i = 0; i < ny; i++) r_[i] = W[m][i] + d * fx[i]; if (NGB) GA_NODE = ga(t + tau[m + 1] * H); implicit(r_, d, W[m + 1]); }
         for (int kk = 0; kk < K; kk++) {
             for (int m = 0; m < M; m++) { Fimp(W[m], LI[m]); Fexp(W[m], t + tau[m] * H, NE[m]); }
             memcpy(Wn[0], y, ny * sizeof(cplx)); memcpy(LIn[0], LI[0], ny * sizeof(cplx)); memcpy(NEn[0], NE[0], ny * sizeof(cplx));
@@ -196,7 +206,7 @@ int main(int argc, char **argv) {
                     s -= H * QD[m * M + m] * LI[m][i];
                     for (int j = 0; j < m; j++) s += H * QE[m * M + j] * (NEn[j][i] - NE[j][i]);
                     r_[i] = s; }
-                double d = rnd14(H * QD[m * M + m]); implicit(r_, d, Wn[m]); Fimp(Wn[m], LIn[m]); Fexp(Wn[m], t + tau[m] * H, NEn[m]); }
+                double d = rnd14(H * QD[m * M + m]); if (NGB) GA_NODE = ga(t + tau[m] * H); implicit(r_, d, Wn[m]); Fimp(Wn[m], LIn[m]); Fexp(Wn[m], t + tau[m] * H, NEn[m]); }
             cplx **sw = W; W = Wn; Wn = sw;
         }
         { double E = 0, ENS = 0; for (long m = 0; m < NM; m++) { cplx v[nb], w[nb]; gather(W[M - 1], m, v); bmatvec(Mb + m * nb * (KB + 1), v, w); cplx s = 0; for (long i = 0; i < nb; i++) s += conj(v[i]) * w[i]; E += (m ? 2.0 : 1.0) * creal(s); { cplx z2 = 0; bmatvec(Ab + m * nb * (KB + 1), v, w); for (long i = 0; i < nb; i++) z2 += conj(v[i]) * w[i]; ENS += (m ? 2.0 : 1.0) * creal(z2); } }
