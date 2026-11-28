@@ -26,6 +26,10 @@ def psi_disc_(y):
   P0,P1,w=profiles(y); return np.r_[0,((w[:,1:]*((rq/RO)[:,None]**mv[None,1:])*wr[:,None]).sum(0))/(2*mv[1:])]
 DEC=bool(os.environ.get('DECOMP')); RC=RO-float(os.environ.get('DOV','0'))
 if DEC: S.bsmask=(Rs>RC).astype(float)
+GKC=bool(os.environ.get('GKCONS'))
+if GKC:
+  S.cons=True; S.ownmask=(Rs>RC).astype(float); INm=np.zeros_like(Rs,bool); INm[1:-1,1:-1]=True; OWN=INm&(Rs>RC); ANN=OWN&(Rs<=RO)
+  GamM=lambda z,m: z[m].sum()*S.h**2
 def ext_vel_dec(y,r,th):   # 582: field of the disc-owned vorticity (r<RC) at r>RC: multipoles from RC
   P0_,P1_,w_=profiles(y); sel=rq<RC; m=mv[1:,None]
   pm=((w_[sel][:,1:]*((rq[sel]/RC)[:,None]**mv[None,1:])*wr[sel][:,None]).sum(0))/(2*mv[1:]); G=2*np.pi*(np.real(w_[sel,0])*wr[sel]).sum()
@@ -89,7 +93,7 @@ for it in range(NIT+1):
         P0_,P1_,w_=profiles(st); w0=np.real(w_[:,0]); sel=rq>=RO-dlt; rr=rq[sel]; ww=w0[sel]; wt_=wr[sel]
         i0=np.argmin(abs(rq-(RO-dlt))); psi_in=np.real(P0_[i0,0]); r_in=rq[i0]
         rg=np.linspace(r_in,RO,200); om_g=np.interp(rg,rq[o_],w0[o_])
-        if os.environ.get('SANN') and ZST[n_] is not None: om_g=np.where(rg>r_in,ZST[n_](rg),om_g)   # 582: annulus omega_0 from the strip
+        if os.environ.get('SANN') and ZST[n_] is not None: om_g=np.where(rg>RC,ZST[n_](rg),om_g)   # 582: annulus omega_0 from the strip
         cum=np.r_[0,np.cumsum(0.5*(om_g[1:]*rg[1:]+om_g[:-1]*rg[:-1])*np.diff(rg))]; inner_to_R=cum[-1]-cum
         ut_=(GKt[n_]-2*np.pi*inner_to_R)/(2*np.pi*rg); A0n[n_]=(psi_in-np.trapezoid(ut_,rg))/v0p
       print('   psi0 (identity form) |dA0| %.3e  |A0| %.3e'%(abs(A0n-A0).max(),abs(A0n).max()),flush=True); RLX=float(os.environ.get('RLX','1')); A0=A0+RLX*(A0n-A0); A0[0]=Y0[piv[0],0]
@@ -100,18 +104,26 @@ for it in range(NIT+1):
       A0p=A0.copy(); Gp=Gd.copy(); A0=A0+KAP*(GKt-Gd); A0[0]=Y0[piv[0],0]
       print('   psi0 update: kappa %.4g  |Gk-Gd| %.3e'%(KAP,np.abs(GKt-Gd).max()),flush=True)
   if it==NIT: break
-  ZSTn=[None]*(NST+1); GKn=np.zeros(NST+1); GKn[0]=-circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); Qn[0]=2*psi_ind(z)/v0p; dt=H/2
+  ZSTn=[None]*(NST+1); GKn=np.zeros(NST+1);
+  if GKC: GT0=GRd(Y0)-GamM(z0,ANN)+GamM(z0,OWN)
+  GKn[0]=GRd(Y0) if GKC else -circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); Qn[0]=2*psi_ind(z)/v0p; dt=H/2
   for n in range(NST):
     yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
     z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
     ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[out_]=ur*np.cos(To)-ut*np.sin(To); ve[out_]=ur*np.sin(To)+ut*np.cos(To)
+    if DEC:
+      oc=Rs>RC; urc,utc=ext_vel_dec(yn,Rs[oc],Ts[oc]); ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[oc]=urc*np.cos(Ts[oc])-utc*np.sin(Ts[oc]); ve[oc]=urc*np.sin(Ts[oc])+utc*np.cos(Ts[oc])
     t=n*H
     for sub in range(2):
-      U_,V_=S.vel(t); lost+=dt*(U_[-1]*z[-1]).sum()*S.h      # circulation flux out through x=x1
-      zn=S.step(z,t,dt,uext=(ue,ve)); zn[inD]=z[inD]; z=zn; t+=dt
+      if GKC: zn=S.step(z,t,dt,uext=(ue,ve)); lost+=S.steplost
+      else:
+        U_,V_=S.vel(t); lost+=dt*(U_[-1]*z[-1]).sum()*S.h      # circulation flux out through x=x1
+        zn=S.step(z,t,dt,uext=(ue,ve))
+      zn[inD]=z[inD]; z=zn; t+=dt
     Qn[n+1]=2*psi_ind(z)/v0p
     if os.environ.get('SANN'): ZSTn[n+1]=om0prof(z)
-    if os.environ.get('GCONS'):   # 582: Gamma(R) = Gamma_disc(r_c) + strip annulus circulation (r_c < r < R); r_c = RO-DOV
+    if GKC: GKn[n+1]=GT0-GamM(z,OWN)-lost+GamM(z,ANN)
+    elif os.environ.get('GCONS'):   # 582: Gamma(R) = Gamma_disc(r_c) + strip annulus circulation (r_c < r < R); r_c = RO-DOV
       rc=RO-float(os.environ.get('DOV','2')); ic=np.argmin(abs(rq-rc)); stn=states[n]; P1c=np.real(-(Bd[1]@stn)[ic,0]); Wa=np.clip((Rs-rq[ic])/S.h+0.5,0,1)*(1-Wf)
       GKn[n+1]=2*np.pi*rq[ic]*P1c+(z*Wa).sum()*S.h**2
     else: GKn[n+1]=-circ(z)
