@@ -100,6 +100,13 @@ if CONV:   # 588: far-wake conveyor beyond the strip end (line circulation parce
     xs_=np.arange(xe+1.0,3000,2.0); ys_=np.arange(-60,60,0.5); Xf_,Yf_=np.meshgrid(xs_,ys_,indexing='ij'); PX0=xs_.copy(); PG0=dwdt(Xf_,Yf_).sum(1)*0.5*2.0
   else: PX0=np.zeros(0); PG0=np.zeros(0)
   if os.environ.get('ZIN'): PG0=_zi['g'].copy(); PX0=xe+np.arange(len(PG0))*Uc*(H/2)   # fixed conveyor grid, spacing Uc*dt
+PERX=bool(os.environ.get('PERX')); EMS=None; KH=int(os.environ.get('KH','180')); TP=NST*H
+def qhist(t):   # 593: periodic far-wake history: copies of the last-period emission record shifted by k T, k=1..KH
+  if EMS is None: return 0
+  st,g=EMS; g=g-g.mean()   # zero net shed circulation (592 Lemma)
+  kk=np.arange(1,KH+1); X=xe+Uc*(t-st[:,None]+kk[None,:]*TP)       # (nem, KH)
+  Wt=(g[:,None]*np.ones_like(X)).ravel(); Xr=X.ravel()
+  return np.r_[0,2*((RO/Xr[None,:])**mmC/(2*mmC)*Wt[None,:]).sum(1)/(2*np.pi)/v0p]
 qfar=lambda px,pg: np.r_[0,2*((RO/px[None,:])**mmC/(2*mmC)*pg[None,:]).sum(1)/(2*np.pi)/v0p] if len(px) else 0
 GRd=lambda y: 2*np.pi*RO*np.real(-np.polynomial.legendre.Legendre(np.linalg.solve(Vl,(Bd[0]@y)[last_,0])).deriv()((RO-cl_)/hl)/hl)
 ZST=[None]*(NST+1)
@@ -139,7 +146,7 @@ for it in range(NIT+1):
   if it==NIT: break
   ZSTn=[None]*(NST+1); GKn=np.zeros(NST+1);
   if GKC: GT0=GRd(Y0)-GamM(z0,ANN)+GamM(z0,OWN)
-  GKn[0]=GRd(Y0) if GKC else -circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); PX,PG=(PX0.copy(),PG0.copy()) if CONV else (None,None); Qn[0]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0); dt=H/2
+  GKn[0]=GRd(Y0) if GKC else -circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); em_t=[]; em_g=[]; PX,PG=(PX0.copy(),PG0.copy()) if CONV else (None,None); Qn[0]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0)+(qhist(0.0) if PERX else 0); dt=H/2
   for n in range(NST):
     yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
     z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
@@ -148,14 +155,14 @@ for it in range(NIT+1):
       oc=Rs>RC; urc,utc=ext_vel_dec(yn,Rs[oc],Ts[oc]); ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[oc]=urc*np.cos(Ts[oc])-utc*np.sin(Ts[oc]); ve[oc]=urc*np.sin(Ts[oc])+utc*np.cos(Ts[oc])
     t=n*H
     for sub in range(2):
-      if CONV: U_c,_=S.vel(t); flc=(U_c[-1]*z[-1]).sum()*S.h*dt
+      if CONV: U_c,_=S.vel(t); flc=(U_c[-1]*z[-1]).sum()*S.h*dt; em_t.append(t); em_g.append(flc)
       if GKC: zn=S.step(z,t,dt,uext=(ue,ve)); lost+=S.steplost
       else:
         U_,V_=S.vel(t); lost+=dt*(U_[-1]*z[-1]).sum()*S.h      # circulation flux out through x=x1
         zn=S.step(z,t,dt,uext=(ue,ve))
       zn[inD]=z[inD]; z=zn; t+=dt
       if CONV: PX=np.r_[xe,PX+Uc*dt]; PG=np.r_[flc,PG]
-    Qn[n+1]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0)
+    Qn[n+1]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0)+(qhist((n+1)*H) if PERX else 0)
     if os.environ.get('SANN'): ZSTn[n+1]=om0prof(z)
     if GKC: GKn[n+1]=GT0-GamM(z,OWN)-lost+GamM(z,ANN)
     elif os.environ.get('GCONS'):   # 582: Gamma(R) = Gamma_disc(r_c) + strip annulus circulation (r_c < r < R); r_c = RO-DOV
@@ -168,6 +175,7 @@ for it in range(NIT+1):
   GAK=GAKn if os.environ.get('KELVIN') else None
   GKt=GKn; ZST=ZSTn
   if os.environ.get('ZOUT'): np.savez(os.environ['ZOUT'],z=z,g=PG[:int(os.environ.get('NG','20000'))] if CONV else np.zeros(0),g0=PG[0] if CONV else 0)
+  if PERX: z0=z.copy(); EMS=(np.array(em_t),np.array(em_g))
   Qn[:,0]=0; dq=np.linalg.norm(Qn-Q)/max(np.linalg.norm(Qn),1e-300); Q=Qn
   print('sweep %d: |dQ|/|Q| %.2e  |Q| %.3e  strip circ %.4f  %.0fs'%(it,dq,np.linalg.norm(Q),(z*out_).sum()*S.h**2,time.time()-t0),flush=True)
 print([l for l in err.splitlines() if '_L2' in l][-1])
