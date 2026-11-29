@@ -1,3 +1,7 @@
+# 606 — CORRECTED (same day). Retraction: gal's R=48 orbit is **not** coupled to a purely linear exterior. Doc 419 supplies the exterior nonlinear sources as the boundary defect g = (gA, gB) (GAL_BC_G; the R48M176 meta shows GAL_BC_G=/tmp/g48_sec.npz). With g, the r≤R problem is exact, and the certified quantity is |g_computed − g_true|: a few hundred numbers for k ≤ 4 (419), bounded by Theorem A. The far-wake analysis below still matters, but in a different place. It governs (i) how accurately W/σ → g must be computed, and (ii) the **linearization** of g with respect to the interior, i.e. the Z₁/b coupling of 590–604, where Re_w ≈ 16 is scale-invariant and the k=1 convective gain reaches x≈72. It does not mean Y_true ≈ 20%. The original text is kept below for the record; its claim "Y_true ≫ Y_gal" is withdrawn.
+
+---
+
 # 606 — What gal's Y = 1.9e-6 certifies, and the exterior gap. The R=48 closure is linear Oseen about uniform flow (plus an Oseen wake source). The neglected exterior nonlinearity decays only like u_d/U ∝ x^{−1/2}, so it has to be handled analytically, through a far-wake expansion, and cannot be shrunk by moving R.
 
 ## gal's r=R closure (gal_bc.py)
