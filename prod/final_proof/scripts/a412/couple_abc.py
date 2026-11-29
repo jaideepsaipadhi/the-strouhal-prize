@@ -144,38 +144,39 @@ for it in range(NIT+1):
       A0p=A0.copy(); Gp=Gd.copy(); A0=A0+KAP*(GKt-Gd); A0[0]=Y0[piv[0],0]
       print('   psi0 update: kappa %.4g  |Gk-Gd| %.3e'%(KAP,np.abs(GKt-Gd).max()),flush=True)
   if it==NIT: break
-  ZSTn=[None]*(NST+1); GKn=np.zeros(NST+1);
-  if GKC: GT0=GRd(Y0)-GamM(z0,ANN)+GamM(z0,OWN)
-  GKn[0]=GRd(Y0) if GKC else -circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); em_t=[]; em_g=[]; PX,PG=(PX0.copy(),PG0.copy()) if CONV else (None,None); Qn[0]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0)+(qhist(0.0) if PERX else 0); dt=H/2
-  for n in range(NST):
-    yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
-    z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
-    ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[out_]=ur*np.cos(To)-ut*np.sin(To); ve[out_]=ur*np.sin(To)+ut*np.cos(To)
-    if DEC:
-      oc=Rs>RC; urc,utc=ext_vel_dec(yn,Rs[oc],Ts[oc]); ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[oc]=urc*np.cos(Ts[oc])-utc*np.sin(Ts[oc]); ve[oc]=urc*np.sin(Ts[oc])+utc*np.cos(Ts[oc])
-    t=n*H
-    for sub in range(2):
-      if CONV: U_c,_=S.vel(t); flc=(U_c[-1]*z[-1]).sum()*S.h*dt; em_t.append(t); em_g.append(flc)
-      if GKC: zn=S.step(z,t,dt,uext=(ue,ve)); lost+=S.steplost
-      else:
-        U_,V_=S.vel(t); lost+=dt*(U_[-1]*z[-1]).sum()*S.h      # circulation flux out through x=x1
-        zn=S.step(z,t,dt,uext=(ue,ve))
-      zn[inD]=z[inD]; z=zn; t+=dt
-      if CONV: PX=np.r_[xe,PX+Uc*dt]; PG=np.r_[flc,PG]
-    Qn[n+1]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0)+(qhist((n+1)*H) if PERX else 0)
-    if os.environ.get('SANN'): ZSTn[n+1]=om0prof(z)
-    if GKC: GKn[n+1]=GT0-GamM(z,OWN)-lost+GamM(z,ANN)
-    elif os.environ.get('GCONS'):   # 582: Gamma(R) = Gamma_disc(r_c) + strip annulus circulation (r_c < r < R); r_c = RO-DOV
-      rc=RO-float(os.environ.get('DOV','2')); ic=np.argmin(abs(rq-rc)); stn=states[n]; P1c=np.real(-(Bd[1]@stn)[ic,0]); Wa=np.clip((Rs-rq[ic])/S.h+0.5,0,1)*(1-Wf)
-      GKn[n+1]=2*np.pi*rq[ic]*P1c+(z*Wa).sum()*S.h**2
-    else: GKn[n+1]=-circ(z)
-    if os.environ.get('KELVIN'): GAKn[n+1]=kel(z,lost)
-    if os.environ.get('BB'): GBn[n+1]=gB(z,states[n],yn)
-  GBn[0]=GBn[1]; GBn[:,0]=0; GB=GBn if os.environ.get('BB') else None
-  GAK=GAKn if os.environ.get('KELVIN') else None
-  GKt=GKn; ZST=ZSTn
-  if os.environ.get('ZOUT'): np.savez(os.environ['ZOUT'],z=z,g=PG[:int(os.environ.get('NG','20000'))] if CONV else np.zeros(0),g0=PG[0] if CONV else 0)
-  if PERX: z0=z.copy(); EMS=(np.array(em_t),np.array(em_g))
+  for ip_ in range(int(os.environ.get('NPER','1')) if PERX else 1):   # 595: inner strip-only periods with the same disc trajectory
+    ZSTn=[None]*(NST+1); GKn=np.zeros(NST+1);
+    if GKC: GT0=GRd(Y0)-GamM(z0,ANN)+GamM(z0,OWN)
+    GKn[0]=GRd(Y0) if GKC else -circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); em_t=[]; em_g=[]; PX,PG=(PX0.copy(),PG0.copy()) if CONV else (None,None); Qn[0]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0)+(qhist(0.0) if PERX else 0); dt=H/2
+    for n in range(NST):
+      yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
+      z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
+      ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[out_]=ur*np.cos(To)-ut*np.sin(To); ve[out_]=ur*np.sin(To)+ut*np.cos(To)
+      if DEC:
+        oc=Rs>RC; urc,utc=ext_vel_dec(yn,Rs[oc],Ts[oc]); ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[oc]=urc*np.cos(Ts[oc])-utc*np.sin(Ts[oc]); ve[oc]=urc*np.sin(Ts[oc])+utc*np.cos(Ts[oc])
+      t=n*H
+      for sub in range(2):
+        if CONV: U_c,_=S.vel(t); flc=(U_c[-1]*z[-1]).sum()*S.h*dt; em_t.append(t); em_g.append(flc)
+        if GKC: zn=S.step(z,t,dt,uext=(ue,ve)); lost+=S.steplost
+        else:
+          U_,V_=S.vel(t); lost+=dt*(U_[-1]*z[-1]).sum()*S.h      # circulation flux out through x=x1
+          zn=S.step(z,t,dt,uext=(ue,ve))
+        zn[inD]=z[inD]; z=zn; t+=dt
+        if CONV: PX=np.r_[xe,PX+Uc*dt]; PG=np.r_[flc,PG]
+      Qn[n+1]=2*psi_ind(z)/v0p+(qfar(PX,PG) if CONV else 0)+(qhist((n+1)*H) if PERX else 0)
+      if os.environ.get('SANN'): ZSTn[n+1]=om0prof(z)
+      if GKC: GKn[n+1]=GT0-GamM(z,OWN)-lost+GamM(z,ANN)
+      elif os.environ.get('GCONS'):   # 582: Gamma(R) = Gamma_disc(r_c) + strip annulus circulation (r_c < r < R); r_c = RO-DOV
+        rc=RO-float(os.environ.get('DOV','2')); ic=np.argmin(abs(rq-rc)); stn=states[n]; P1c=np.real(-(Bd[1]@stn)[ic,0]); Wa=np.clip((Rs-rq[ic])/S.h+0.5,0,1)*(1-Wf)
+        GKn[n+1]=2*np.pi*rq[ic]*P1c+(z*Wa).sum()*S.h**2
+      else: GKn[n+1]=-circ(z)
+      if os.environ.get('KELVIN'): GAKn[n+1]=kel(z,lost)
+      if os.environ.get('BB'): GBn[n+1]=gB(z,states[n],yn)
+    GBn[0]=GBn[1]; GBn[:,0]=0; GB=GBn if os.environ.get('BB') else None
+    GAK=GAKn if os.environ.get('KELVIN') else None
+    GKt=GKn; ZST=ZSTn
+    if os.environ.get('ZOUT'): np.savez(os.environ['ZOUT'],z=z,g=PG[:int(os.environ.get('NG','20000'))] if CONV else np.zeros(0),g0=PG[0] if CONV else 0)
+    if PERX: z0=z.copy(); EMS=(np.array(em_t),np.array(em_g))
   Qn[:,0]=0; dq=np.linalg.norm(Qn-Q)/max(np.linalg.norm(Qn),1e-300)
   if os.environ.get('AND') and PERX and EMS is not None:   # 594: Anderson acceleration of the sweep fixed point (Q, A0, z0, emission record, Kelvin series)
     if 'AX' not in globals(): AX=[]; AF=[]
