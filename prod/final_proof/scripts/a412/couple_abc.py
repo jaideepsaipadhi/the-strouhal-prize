@@ -176,6 +176,22 @@ for it in range(NIT+1):
   GKt=GKn; ZST=ZSTn
   if os.environ.get('ZOUT'): np.savez(os.environ['ZOUT'],z=z,g=PG[:int(os.environ.get('NG','20000'))] if CONV else np.zeros(0),g0=PG[0] if CONV else 0)
   if PERX: z0=z.copy(); EMS=(np.array(em_t),np.array(em_g))
-  Qn[:,0]=0; dq=np.linalg.norm(Qn-Q)/max(np.linalg.norm(Qn),1e-300); Q=Qn
+  Qn[:,0]=0; dq=np.linalg.norm(Qn-Q)/max(np.linalg.norm(Qn),1e-300)
+  if os.environ.get('AND') and PERX and EMS is not None:   # 594: Anderson acceleration of the sweep fixed point (Q, A0, z0, emission record, Kelvin series)
+    if 'AX' not in globals(): AX=[]; AF=[]
+    def _pk(Q_,A_,z_,g_,G_): return np.r_[Q_.real.ravel(),Q_.imag.ravel(),A_.real,A_.imag,z_.ravel(),g_,np.real(G_)]
+    xo=_pk(Q,A0prev if 'A0prev' in globals() else A0,z0prev if 'z0prev' in globals() else z0,gprev if 'gprev' in globals() else EMS[1],GKprev if 'GKprev' in globals() else GKt)
+    xn=_pk(Qn,A0,z0,EMS[1],GKt); AX.append(xo); AF.append(xn-xo); mA=int(os.environ.get('AND'))
+    AX=AX[-mA:]; AF=AF[-mA:]
+    if len(AF)>1:
+      dF=np.array([AF[i+1]-AF[i] for i in range(len(AF)-1)]).T; dX=np.array([AX[i+1]-AX[i] for i in range(len(AX)-1)]).T
+      gam=np.linalg.lstsq(dF,AF[-1],rcond=None)[0]; xa=xn-(dX+dF)@gam
+      i0=0; nQ=Q.size
+      Qn=(xa[i0:i0+nQ]+1j*xa[i0+nQ:i0+2*nQ]).reshape(Q.shape); i0+=2*nQ
+      A0=xa[i0:i0+len(A0)]+1j*xa[i0+len(A0):i0+2*len(A0)]; i0+=2*len(A0)
+      z0=xa[i0:i0+z0.size].reshape(z0.shape); i0+=z0.size; gg=xa[i0:i0+len(EMS[1])]; i0+=len(EMS[1]); EMS=(EMS[0],gg); GKt=xa[i0:i0+len(GKt)]
+      print('   anderson: depth %d'%len(AF),flush=True)
+  A0prev=A0.copy(); z0prev=z0.copy(); gprev=EMS[1].copy() if EMS is not None else None; GKprev=np.real(GKt).copy()
+  Q=Qn
   print('sweep %d: |dQ|/|Q| %.2e  |Q| %.3e  strip circ %.4f  %.0fs'%(it,dq,np.linalg.norm(Q),(z*out_).sum()*S.h**2,time.time()-t0),flush=True)
 print([l for l in err.splitlines() if '_L2' in l][-1])
