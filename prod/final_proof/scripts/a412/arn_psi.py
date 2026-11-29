@@ -11,12 +11,15 @@ def apply(y):
 pack=lambda y: np.r_[y.real.ravel(),y.imag.ravel()]; unpack=lambda v: (v[:ny]+1j*v[ny:]).reshape(nb,NM)
 rng=np.random.default_rng(2); y0=np.load('/tmp/phallSF.npy')[0][:,:NM]
 v=pack(y0+0.3*np.linalg.norm(y0)/np.sqrt(ny)*(rng.standard_normal((nb,NM))+1j*rng.standard_normal((nb,NM)))); v/=np.linalg.norm(v)
-V=[v]; Hm=np.zeros((NK+1,NK)); t0=time.time()
-for k in range(NK):
+V=[v]; Hm=np.zeros((NK+1,NK)); t0=time.time(); k0=0
+if os.environ.get('RESUME'):
+  A=np.load(os.environ['RESUME']); V=list(A['V']); k0=A['H'].shape[1]; Hm[:k0+1,:k0]=A['H']
+for k in range(k0,NK):
   w=pack(apply(unpack(V[k])))
   for p in range(2):
     for j in range(k+1): c=V[j]@w; Hm[j,k]+=c; w=w-c*V[j]
   Hm[k+1,k]=np.linalg.norm(w); V.append(w/Hm[k+1,k])
+  sg=np.linalg.svd(np.eye(k+2)[:,:k+1]-Hm[:k+2,:k+1],compute_uv=False); print('  sigma(I-Psi):',np.round(sg[-4:],4),flush=True)
   ev,W=np.linalg.eig(Hm[:k+1,:k+1]); o=np.argsort(-abs(ev)); res=Hm[k+1,k]*abs(W[-1,:])
   print('k=%d %.0fs  mu:'%(k+1,time.time()-t0),' '.join('%.4f%+.4fi(r%.1e)'%(ev[j].real,ev[j].imag,res[j]) for j in o[:6]),flush=True)
   np.savez(os.environ.get('AOUT','/tmp/arn_psi.npz'),V=np.array(V),H=Hm[:k+2,:k+1])
