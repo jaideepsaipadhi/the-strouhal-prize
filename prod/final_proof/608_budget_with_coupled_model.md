@@ -27,5 +27,5 @@ Taking b ≈ 8.6, the measured slow-pair value:
    - (b) **cutting the phase defect.** Its sources are the history truncation (KH=180, mean-free), inner-strip periods (NPER), and the m=0 1D closure. 595 had |dQ| converging (6.8e-4 after 5 sweeps), so more sweeps/NPER may be cheap.
 3. The far-wake results of 604/605 bear on how accurate g has to be. They are not in this budget, because g is a constant input whose error goes into Y₀ (419: frozen-Ω mismatch about 3e-3 at R = 100; needs re-checking at R = 48).
 
-## Caveat on Y₀
-Y₀ = 4e-5 is the proxy for the orbit against its own model. Charging g's error into Y₀ (419's 2.8e-3 at R = 100 was against domain truncation) would dominate: 2·2.8e-3·17·47 ≈ 4.5. **The g error is the real binding constant**, and it has to be measured at R = 48 with the self-consistent g, as 419 itself said.
+## Caveat on Y₀ (corrected)
+An earlier version of this section charged 419's g error (2.8e-3) to Y₀. That number was R = 100 with g frozen from another orbit. At R = 48, g48_sec is the self-consistent secant closure against W (520/521), and the interface mismatch is F_A ≈ 4e-5. 527 lists it as Z₁ item (ii). It is already in the 526/527 budget (Y₀ in H¹ ≈ 3.6e-5). **The g error is not the binding item.** What binds is the rigorous versions of b and Z₁ (527 "remaining items").
