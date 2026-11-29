@@ -17,7 +17,7 @@ For time harmonic kω (ω = 2π/16.4 = 0.383), the local scaled wavenumber is α
 
   b ≤ 1.3U/(kω)  ⟺  x ≤ x_k ≈ **72/k² radii**  (k=1: 72; k=2: 18; k=3: 8).
 
-Beyond x_k every fixed frequency is stable, and it is damped faster and faster downstream. Spatial growth is ω_i·(u_d/b)/U = ω_i·0.79/b² = ω_i·4.9/x. Integrating from x ≈ 10 to x_1 = 72 gives at most e^{0.97·ln 7.2·(1/0.97)·0.48} ≈ 2.6 at peak ω_i; with ω_i varying along the band it is about 2. So **at each k the exterior reference L_ss(kω) is invertible, with a finite convective-gain constant of about 2–3**. Only k=1 and k=2 see any gain at all.
+Beyond x_k every fixed frequency is stable, and it is damped faster and faster downstream. Spatial growth is ω_i·(u_d/b)/U = ω_i·0.79/b² = ω_i·4.9/x. Integrating from x ≈ 10 to x_1 = 72 gives at most e^{0.48·ln 7.2} ≈ 2.6 at peak ω_i; with ω_i varying along the band it is about 2. So **at each k the exterior reference L_ss(kω) is invertible, with a finite convective-gain constant of about 2–3**. Only k=1 and k=2 see any gain at all.
 
 ## k=0 (mean flow)
 As α → 0, ω_i → 0. The steady similarity family has neutral directions: the amplitude C (drag, i.e. momentum deficit) and the virtual origin x₀ (translation). These are the exterior counterparts of the two neutral directions of 592 (phase, net circulation/momentum). In the coupled problem the body fixes them, so they must be carried as **explicit parameters** of the exterior ansatz w = w_ss(C, x₀) + correction, in a weighted space where the correction decays like x^{−1}. This is the standard Galdi/Farwig structure, here made constructive.
