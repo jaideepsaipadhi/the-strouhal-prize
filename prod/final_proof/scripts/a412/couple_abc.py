@@ -84,6 +84,7 @@ def run_disc(Q):
   r=subprocess.run([EXE,f,out],env=env,capture_output=True,text=True)
   A=np.fromfile('/tmp/abd.bin').reshape(NST,2,nb,NM); return [a[0]+1j*a[1] for a in A], r.stderr
 z0=sum(2*np.real(1j*k*S.Om*S.wb[k]) for k in range(1,len(S.wb))) if os.environ.get('ZPHASE') else np.zeros_like(S.X)
+if os.environ.get('ZIN'): _zi=np.load(os.environ['ZIN']); z0=_zi['z'].copy()
 Q=np.tile(2*psi_ind(z0)/v0p,(NST+1,1)); Q[:,0]=0; t0=time.time(); GB=None
 oo_=np.argsort(rq); last_=oo_[-16:]; xl=rq[last_]; al,bl=xl.min(),xl.max(); cl_=(al+bl)/2; hl=(bl-al)/2+1e-9; Vl=np.polynomial.legendre.legvander((xl-cl_)/hl,15)
 V1P=np.polynomial.legendre.Legendre(np.linalg.solve(Vl,Bd[0][last_,piv[0]])).deriv()((RO-cl_)/hl)/hl
@@ -98,6 +99,7 @@ if CONV:   # 588: far-wake conveyor beyond the strip end (line circulation parce
     exec(open('/home/claude/work/far.py').read().split("res={}")[0].replace("print(","(lambda *a,**k: None)("))
     xs_=np.arange(xe+1.0,3000,2.0); ys_=np.arange(-60,60,0.5); Xf_,Yf_=np.meshgrid(xs_,ys_,indexing='ij'); PX0=xs_.copy(); PG0=dwdt(Xf_,Yf_).sum(1)*0.5*2.0
   else: PX0=np.zeros(0); PG0=np.zeros(0)
+  if os.environ.get('ZIN'): PG0=_zi['g'].copy(); PX0=xe+np.arange(len(PG0))*Uc*(H/2)   # fixed conveyor grid, spacing Uc*dt
 qfar=lambda px,pg: np.r_[0,2*((RO/px[None,:])**mmC/(2*mmC)*pg[None,:]).sum(1)/(2*np.pi)/v0p] if len(px) else 0
 GRd=lambda y: 2*np.pi*RO*np.real(-np.polynomial.legendre.Legendre(np.linalg.solve(Vl,(Bd[0]@y)[last_,0])).deriv()((RO-cl_)/hl)/hl)
 ZST=[None]*(NST+1)
@@ -165,6 +167,7 @@ for it in range(NIT+1):
   GBn[0]=GBn[1]; GBn[:,0]=0; GB=GBn if os.environ.get('BB') else None
   GAK=GAKn if os.environ.get('KELVIN') else None
   GKt=GKn; ZST=ZSTn
+  if os.environ.get('ZOUT'): np.savez(os.environ['ZOUT'],z=z,g=PG[:int(os.environ.get('NG','20000'))] if CONV else np.zeros(0),g0=PG[0] if CONV else 0)
   Qn[:,0]=0; dq=np.linalg.norm(Qn-Q)/max(np.linalg.norm(Qn),1e-300); Q=Qn
   print('sweep %d: |dQ|/|Q| %.2e  |Q| %.3e  strip circ %.4f  %.0fs'%(it,dq,np.linalg.norm(Q),(z*out_).sum()*S.h**2,time.time()-t0),flush=True)
 print([l for l in err.splitlines() if '_L2' in l][-1])
