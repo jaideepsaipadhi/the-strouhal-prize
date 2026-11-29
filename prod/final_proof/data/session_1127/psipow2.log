@@ -1,0 +1,16 @@
+k 16  phase captured by Krylov span (G): 0.9988
+G-norm sigma all: [4.618  1.8475 1.8309 1.6987 1.5936 1.4561 1.3886 1.3154 1.2423 1.0168
+ 0.9957 0.9493 0.7634 0.5629 0.2824 0.0342]
+G-norm sigma, phase projected: [4.617  1.8475 1.8309 1.6987 1.5936 1.456  1.3886 1.3154 1.2423 1.0168
+ 0.9957 0.9492 0.7632 0.5628 0.2824]  1/smin=3.54
+smin vec r-share [np.float64(0.0), np.float64(0.13), np.float64(0.57), np.float64(0.24), np.float64(0.06)] m-share [0.08 0.11 0.11 0.1  0.07 0.06]
+ ritz 0.850+0.000i  G-cos with smin vec 0.00
+ ritz 0.872+0.203i  G-cos with smin vec 0.00
+ ritz 0.872-0.203i  G-cos with smin vec 0.00
+k=1 ||Psi^k x||/||x|| = 0.965
+k=2 ||Psi^k x||/||x|| = 1.027
+k=3 ||Psi^k x||/||x|| = 0.984
+k=4 ||Psi^k x||/||x|| = 0.928
+k=5 ||Psi^k x||/||x|| = 0.922
+k=6 ||Psi^k x||/||x|| = 0.757
+k=7 ||Psi^k x||/||x|| = 0.806
