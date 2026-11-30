@@ -63,3 +63,26 @@ Unweighted defect 2.5% (617, η = 0), Y₀ = 4e-5, Z₂ = 47:
 2. **Wake production in the decay norm.** The term (u·∇)Ω_W with |u| ≲ |x|^{−β}·(Biot–Savart of the decay norm) uses Biot–Savart from L^∞_β to L^∞_{β−1+...}. Classical 2D potential estimates, and here they are bounded because ω decays.
 3. **Coupling of the exterior to the disc through gA/gB** (419, Theorem A), in the same norms.
 4. **Z₂ in the decay norm.** It should be fine: products of decaying fields decay faster, which is the reverse of 555's problem with growth weights.
+
+## Piece 1: an analytic (non-sampled) bound for C_k(β)
+Split the sources.
+- **|y| ≥ |x|/2:** the ratio (|x|/|y|)^β ≤ 2^β, so this part is ≤ 2^β‖E_k‖_{L¹} ≤ 2^β/(ε_k(U + νε_k)) (Lemma R with η = 0).
+- **R₀ ≤ |y| < |x|/2:** here |x−y| ≥ |x|/2, so this part is ≤ (|x|/R₀)^β ∫_{|z|≥|x|/2}|E_k|. For the kernel tail, use e^{−ε r} ≤ e^{−ερ/2}e^{−εr/2} together with Lemma R at rate ε/2:
+  ∫_{r≥ρ}|E_k| ≤ (2/(ε_k U))·e^{−ε_kρ/2}·(1 + O(ε/λ)).
+  The resulting factor (|x|/R₀)^β e^{−ε_k|x|/4} peaks at |x| = 4β/ε_k.
+
+Together:
+  C_k(β) ≤ 2^β/ε_k + (2/ε_k)·(4β/(e·ε_k R₀))^β·(1 + O(ε/λ)).
+
+| k | analytic bound, β = ½ | computed C_k |
+|---|---|---|
+| 1 | 241 + 269 ≈ **510** | 188 |
+| 2 | ≈ 61 + 46 ≈ 107 | 45 |
+
+The bound is rigorous but about 2.5× loose. For the certificate, use interval quadrature of the explicit majorant instead, which recovers about 190.
+
+## A correction to piece 2's scope: isotropic decay is not enough for Biot–Savart
+With isotropic |ω| ≲ |y|^{−β}, β ≤ 1, the Biot–Savart integral ∫|ω|/|x−y| diverges at infinity. The true wake vorticity perturbation lives in the parabola |y| ≲ √(νx/U) with |ω| ~ x^{−1} there, and decays fast outside it. Then ∫ x^{−1}·√x·(1/x) dx converges. So the norm must be **anisotropic**: Galdi/Farwig weights (1 + r)^a(1 + r − x)^b, as in 00_THEOREM's wake weight W = √(1+r)·√(1+r−x₁), which the Re=65 apparatus already uses.
+- Lemma R_β has to be redone with W-type weights.
+- E_k is concentrated exactly in that parabola (its e^{λx}K₀ structure). So W-weighted constants should be no worse than the isotropic ones.
+- This is next.
