@@ -1,7 +1,7 @@
 # 594: disc-only Arnoldi on the periodic-exterior map Psi (Schur complement, 592/593)
 import numpy as np, os, subprocess, shutil, sys, time
 f='/tmp/c48U.bin'; cv='/tmp/cv48Ud1.bin'; NK=int(sys.argv[1]); h=np.fromfile(f,np.int64,10); nb,NM=h[0],h[2]+1; ny=nb*NM
-ENV=dict(os.environ,RO='48',MM='64',NTG='256',KO='10',BCR='ext',H='0.1',M='3',K='3',RREF='1.5',PG='10',RWALL='1',GAL_R='48',GAL_BC_G='/tmp/g48_M176.npz',GAL_BC_M0='DTN',GAL_RE='50',CONV='1',M01D='1',GKCONS='1',DECOMP='1',DOV='2',X1='100',PERX='1',NPER=os.environ.get('NPER','5'))
+ENV=dict(os.environ,RO='48',MM='64',NTG='256',KO='10',BCR='ext',H='0.1',M='3',K='3',RREF='1.5',PG='10',RWALL='1',GAL_R='48',GAL_BC_G='/tmp/g48_M176.npz',GAL_BC_M0='DTN',GAL_RE='50',CONV='1',M01D='1',GKCONS='1',DECOMP='1',DOV=os.environ.get('DOV','2'),X1=os.environ.get('X1','100'),PERX='1',NPER=os.environ.get('NPER','5'))
 for k in ('ZPHASE','ZIN','ZOUT'): ENV.pop(k,None)
 def apply(y):
   fe='/tmp/arnP.bin'; shutil.copy(f,fe); shutil.copy(f+'.perm.npy',fe+'.perm.npy')
