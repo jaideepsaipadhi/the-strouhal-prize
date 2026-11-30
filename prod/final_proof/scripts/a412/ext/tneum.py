@@ -1,6 +1,6 @@
 # 624: norms of T^j, T = A0^{-1} C (free Oseen inverse times wake production via Biot-Savart), W-weighted L2, x in [R0, X1]
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spl, sys, time
-nu=0.04; Om=2*np.pi/16.398; k=int(sys.argv[1]); R0=float(sys.argv[2]); X1=float(sys.argv[3]); Y=40.; dx=float(__import__('os').environ.get('DXX','0.5')); dy=0.5
+nu=0.04; Om=2*np.pi/16.398; k=int(sys.argv[1]); R0=float(sys.argv[2]); X1=float(sys.argv[3]); Y=float(__import__('os').environ.get('SYY','40')); dx=float(__import__('os').environ.get('DXX','0.5')); dy=float(__import__('os').environ.get('DYY','0.5'))
 x=np.arange(R0,X1+dx/2,dx); y=np.arange(-Y,Y+dy/2,dy); nx,ny=len(x),len(y); N=nx*ny
 Xg,Yg=np.meshgrid(x,y,indexing='ij'); xv=Xg+20; b=2*np.sqrt(nu*xv); d=1.4/(np.sqrt(np.pi)*b); Ub=1-d*np.exp(-(Yg/b)**2)
 dUdx=np.gradient(Ub,dx,axis=0); Vb=-np.cumsum(dUdx,axis=1)*dy; Vb-=Vb[:,ny//2][:,None]

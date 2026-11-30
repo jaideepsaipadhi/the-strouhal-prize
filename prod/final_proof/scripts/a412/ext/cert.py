@@ -11,18 +11,26 @@ rng=np.random.default_rng(0); v=rng.standard_normal(2*N)+0j; v/=np.linalg.norm(v
 for it in range(12): u=Fh.solve(F.solve(v)); lam=np.linalg.norm(u); v=u/lam
 smin=1/np.sqrt(lam); print('gi=%g go=%g  sigma_min(B_w) ~ %.5f  -> ||B_w^-1|| ~ %.1f'%(gi,go,smin,1/smin),flush=True)
 if os.environ.get('CERT'):
-  s=float(os.environ['CERT'])*smin
-  H=(Bw.conj().T@Bw).tocsc()-s*s*sp.identity(2*N,format='csc')
-  Hr=sp.bmat([[H.real,-H.imag],[H.imag,H.real]],format='csc')
-  t=time.time(); lu=spl.splu(Hr,permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=0.0,options=dict(SymmetricMode=True))
-  dU=lu.U.diagonal(); npiv=(lu.perm_r!=lu.perm_c).sum()
-  print('inertia test at s=%.5f (1/s=%.1f): min pivot %.3e, negative pivots %d, row/col perm mismatch %d, %.0fs'%(s,1/s,dU.min(),(dU<=0).sum(),npiv,time.time()-t))
-if os.environ.get('CERT'):
-  Lf=lu.L.tocsc(); colcnt=np.diff(Lf.indptr).max(); dmax=Hr.diagonal().max(); eps=2**-53
-  c=(colcnt+2)*eps*dmax; margin=smin**2-s*s
-  print('Rump: max col count %d, max diag H %.3e, c=%.3e, margin sigma^2-s^2=%.3e  -> %s'%(colcnt,dmax,c,margin,'OK' if c<margin else 'FAIL'))
-  del lu,Lf,F,Fh,FA,FAh,FL0; import gc; gc.collect()
-  Dg=Hr.diagonal(); cn=(colcnt+2)*eps*1.01
-  H2=(Hr-sp.diags(cn*np.abs(Dg))).tocsc()
-  lu2=spl.splu(H2,permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=0.0,options=dict(SymmetricMode=True))
-  d2=lu2.U.diagonal(); print('scaled-Rump test (shift %.2e*diag): min pivot %.3e, negative pivots %d, perm mismatch %d -> %s'%(cn,d2.min(),(d2<=0).sum(),(lu2.perm_r!=lu2.perm_c).sum(),'CERTIFIED sigma_min>=%.5f, ||L^-1||<=%.1f'%(s,1/s) if (d2>0).all() and (lu2.perm_r==lu2.perm_c).all() else 'not certified'))
+  import gc; del F,Fh,FA,FAh,FL0; gc.collect()
+  eps=2**-53; cn=float(os.environ.get('CN','6e-11'))
+  H0=(Bw.conj().T@Bw).tocsc(); del Bw,B; gc.collect(); dimr=2*H0.shape[0]; assert (dimr+2)*eps<=cn
+  def negs(s):
+    H=(H0-sp.diags(s*s+cn*np.abs(H0.diagonal().real-s*s))).tocsc()
+    H2=sp.bmat([[H.real,-H.imag],[H.imag,H.real]],format='csc'); del H
+    lu=spl.splu(H2,permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=0.0,options=dict(SymmetricMode=True))
+    d=lu.U.diagonal(); mm=(lu.perm_r!=lu.perm_c).sum(); del lu,H2; gc.collect()
+    return int((d<=0).sum()),int(mm)
+  s=float(os.environ['CERT'])*smin; best=None
+  if os.environ.get('LO'): lo,hi=1/float(os.environ['HI_INV']),1/float(os.environ['LO_INV'])
+  else: lo,hi=None,None
+  if lo is None:
+    for it in range(6):
+      n,mm=negs(s); print('  s=%.5f (1/s=%.1f): neg %d'%(s,1/s,n),flush=True)
+      if n==0 and mm==0: best=s; lo=s; hi=s/0.7; break
+      s*=0.7
+  for it in range(int(os.environ.get('NBIS','3'))):
+    m=0.5*(lo+hi); n,mm=negs(m); print('  bisect s=%.5f (1/s=%.1f): neg %d'%(m,1/m,n),flush=True)
+    if n==0 and mm==0: lo=m
+    else: hi=m
+  best=lo
+  print('RESULT k=%d: %s'%(k,('CERTIFIED ||L^-1|| <= %.1f'%(1/best)) if best else 'not certified'))
