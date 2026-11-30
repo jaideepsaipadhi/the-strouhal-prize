@@ -111,7 +111,7 @@ def qhist(t):   # 593: periodic far-wake history: copies of the last-period emis
   if DIP and len(EMS)>2:   # 615: street dipole, (R/(x+iy))^m ~ (R/x)^m (G - i m D/x)
     Dt=(EMS[2][:,None]*np.ones_like(X)).ravel(); out=out-DIP*1j*((RO/Xr[None,:])**mmC/2*Dt[None,:]/Xr[None,:]).sum(1)
   return np.r_[0,2*out/(2*np.pi)/v0p]
-DIP=float(os.environ.get('DIP','0'))
+DIP=float(os.environ.get('DIP','0')); TC=bool(os.environ.get('TC'))
 def qfar(px,pg,pd=None):
   if not len(px): return 0
   out=((RO/px[None,:])**mmC/(2*mmC)*pg[None,:]).sum(1)
@@ -158,13 +158,18 @@ for it in range(NIT+1):
     if GKC: GT0=GRd(Y0)-GamM(z0,ANN)+GamM(z0,OWN)
     GKn[0]=GRd(Y0) if GKC else -circ(z0); lost=0.0; z=z0.copy(); GAKn=np.zeros(NST+1,complex); GAKn[0]=kel(z0) if os.environ.get('KELVIN') else 0; GBn=np.zeros((NST+1,NM),complex); Qn=np.zeros_like(Q); em_t=[]; em_g=[]; em_d=[]; PX,PG=(PX0.copy(),PG0.copy()) if CONV else (None,None); PD=(PD0.copy() if CONV else None); Qn[0]=2*psi_ind(z)/v0p+(qfar(PX,PG,PD) if CONV else 0)+(qhist(0.0) if PERX else 0); dt=H/2
     for n in range(NST):
-      yn=Y0 if n==0 else states[n-1]; P0,P1,w=profiles(yn); pind=psi_ind(z)
-      z[inD]=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yn,P1,pind,Ro,To)
-      ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[out_]=ur*np.cos(To)-ut*np.sin(To); ve[out_]=ur*np.sin(To)+ut*np.cos(To)
-      if DEC:
-        oc=Rs>RC; urc,utc=ext_vel_dec(yn,Rs[oc],Ts[oc]); ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[oc]=urc*np.cos(Ts[oc])-utc*np.sin(Ts[oc]); ve[oc]=urc*np.sin(Ts[oc])+utc*np.cos(Ts[oc])
+      def _drive(yv):
+        P0,P1,w=profiles(yv); pind=psi_ind(z); zD=eval_pts(w,Rs[inD],Ts[inD]); ur,ut=ext_vel(yv,P1,pind,Ro,To)
+        ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[out_]=ur*np.cos(To)-ut*np.sin(To); ve[out_]=ur*np.sin(To)+ut*np.cos(To)
+        if DEC:
+          oc=Rs>RC; urc,utc=ext_vel_dec(yv,Rs[oc],Ts[oc]); ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[oc]=urc*np.cos(Ts[oc])-utc*np.sin(Ts[oc]); ve[oc]=urc*np.sin(Ts[oc])+utc*np.cos(Ts[oc])
+        return zD,ue,ve
+      yn=Y0 if n==0 else states[n-1]; DA=_drive(yn)
+      DB=_drive(states[n]) if (TC and n<len(states)) else DA   # 617: drive at t=(n+1)H for time-centred coupling
+      z[inD]=DA[0]; ue,ve=DA[1],DA[2]
       t=n*H
       for sub in range(2):
+        if TC: wB=0.25+0.5*sub; z[inD]=(1-wB)*DA[0]+wB*DB[0]; ue=(1-wB)*DA[1]+wB*DB[1]; ve=(1-wB)*DA[2]+wB*DB[2]
         if CONV: U_c,_=S.vel(t); flc=(U_c[-1]*z[-1]).sum()*S.h*dt; fld=(U_c[-1]*z[-1]*S.Yg[-1]).sum()*S.h*dt; em_t.append(t); em_g.append(flc); em_d.append(fld)
         if GKC: zn=S.step(z,t,dt,uext=(ue,ve)); lost+=S.steplost
         else:
