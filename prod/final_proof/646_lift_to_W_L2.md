@@ -38,3 +38,14 @@ Through the low-ξ resolvent factor this costs ≲ 242·5e-3·(local) — needs 
 (iv) 636 constants (frozen variance 0.02, window tail e^{−K²/2}) at x ≥ 100 instead of ≥ 2600: δ up to 0.17
      there, so use (1−0.17)⁻¹ = 1.20 locally — but only for the transfer constants, the main 158 term is certified;
 (v) sharper Schur weight (optional).
+
+## Addendum: power-weight Schur test functions (schurA.py, 9 sample points incl. (150,0), (2000,0))
+| h = W^α | max col | max row | Schur |
+|---|---|---|---|
+| α=0 | 272 | 207 | 237 |
+| −0.25 | 241 | 229 | 235 |
+| −0.5 | 214 | 258 | 235 |
+| −1 | 171 | 350 | 245 |
+More sample points raise the α=0 value from 227 to 237. Power weights only trade column against row: the floor is
+≈235. The modulus loss (235 vs 174 true) is intrinsic to dropping the k≥1 interference, not a test-function
+artefact. Use 240 in the transfer constants; totals of the main table move by < 1.
