@@ -44,3 +44,22 @@ Proposed way out, to be proved:
 
 ## Status
 Item 6 is now reduced to one explicit linear lemma (Lemma O, exact), a wake-production threshold with explicit constants, and one analytic question: is the vorticity L¹ source along a Gaussian wake summable? That decides whether a mixed L¹/weighted-L² norm closes both the far-field contraction and Z₂.
+
+## Check (i) done: the L¹ source along the wake is log-divergent
+∫|∂_yΩ_W| dy = (d/b)·∫|(e^{−z²})″| dz = 3.431·d/b = **16.9/x** per unit streamwise length. The L¹ source rate is therefore ≤ ‖u‖_{L∞(wake)}·16.9·ln(X/R₀). That is unbounded as X → ∞ (17 at X=200 from R₀=72, 45 at X=1000, 83 at X=10⁴).
+
+So a mixed norm with **unweighted L∞ control of u** does not close on its own. It needs the perturbation velocity to **decay** along the wake, at least like (ln x)^{−1−ε}, or better x^{−ε}. In the true problem the time-periodic Oseen wake perturbation does decay (its k ≠ 0 parts beyond the band, its k = 0 part like x^{−1/2}), so the right space is the **anisotropic Oseen-decay space** of Galdi/Farwig type, made quantitative:
+- u ≲ x^{−1/2} inside the wake parabola;
+- u ≲ |x|^{−1} outside it.
+
+Then the source sum is ∫ x^{−1/2}·16.9/x dx < ∞, which is ≈ 2·16.9/√R₀ = 2.4 at R₀ = 200.
+
+## Revised item-6 plan
+The norm is weighted L² (η ≈ 0.02) for the linear contraction (Lemma O), intersected with an Oseen-decay sup norm (x^{1/2}|u| in the wake, |x||u| outside) for the induction and production terms and for Z₂.
+
+What is needed:
+1. **The free Oseen period map is bounded in the decay norm.** This follows from the explicit Oseen fundamental solution; it is classical (Oseen 1910 kernel bounds, Galdi's book), so constants can be computed.
+2. **Production ≤ 2.4·sup(x^{1/2}|u|)** in L¹ of vorticity (computed above).
+3. **The weighted-L² and decay norms close together.**
+
+That is the concrete analytic programme for the unbounded domain. It is now stated with explicit numbers, and no step is known to fail.
