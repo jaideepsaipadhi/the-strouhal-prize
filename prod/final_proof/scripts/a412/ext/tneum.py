@@ -12,7 +12,14 @@ else:
   x=np.arange(R0,X1+dx/2,dx); y=np.arange(-Y,Y+dy/2,dy)
 nx,ny=len(x),len(y); N=nx*ny
 Xg,Yg=np.meshgrid(x,y,indexing='ij'); xv=Xg+20; b=2*np.sqrt(nu*xv); d=1.4/(np.sqrt(np.pi)*b); Ub=1-d*np.exp(-(Yg/b)**2)
-dUdx=np.gradient(Ub,x,axis=0); hyv=np.gradient(y); Vb=-np.cumsum(dUdx*hyv[None,:],axis=1); Vb-=Vb[:,ny//2][:,None]
+if __import__('os').environ.get('WB'):   # 637: base mean flow from W's computed mean vorticity
+  from scipy.interpolate import LinearNDInterpolator
+  _z=np.load(__import__('subprocess').run(['bash','-c','find /home/claude/the-strouhal-prize -path "*W48_1/w.npz" | head -1'],capture_output=True,text=True).stdout.strip(),allow_pickle=True)
+  _ok=np.isfinite(_z['xf'])&(_z['xf']<3000); _iW=LinearNDInterpolator(np.c_[np.log(_z['xf'][_ok]),_z['ef'][_ok]],_z['Wv'][_ok])
+  _om=np.nan_to_num(_iW(np.log(Xg),Yg/np.sqrt(nu*Xg))/Xg)
+  hy_=np.gradient(y); _cum=np.cumsum((_om*hy_[None,:])[:,::-1],axis=1)[:,::-1]   # int_y^Y omega
+  Ub=1.0+_cum-0.5*(_om*hy_[None,:])
+hyv=np.gradient(y); dUdx=np.gradient(Ub,x,axis=0); Vb=-np.cumsum(dUdx*hyv[None,:],axis=1); Vb-=Vb[:,ny//2][:,None]
 OmW=np.gradient(Vb,x,axis=0)-np.gradient(Ub,y,axis=1); dOx=np.gradient(OmW,x,axis=0); dOy=np.gradient(OmW,y,axis=1)
 I1=sp.identity(nx); J1=sp.identity(ny)
 def D1g(z):
