@@ -25,3 +25,12 @@ The price is in the slow block: weighted norms change b. 520 found the streamwis
 ## Next
 1. Measure the tail directly in the weighted norm: re-evaluate the 612 iterates with weight e^{−2ηx} for η = 0.01, 0.02. This costs nothing extra if the iterates are saved; save them in the next run.
 2. Convert b to the weighted norm properly: σ_min of the block-Krylov Ĩ − H̃ re-whitened with the weighted Gram matrix. No new Ψ applications are needed, since V and W are saved (/tmp/blk_VW.npy).
+
+## Step 2 done (wsig.py, no new Ψ runs): b in weighted norms
+| η | 0 | 0.01 | 0.02 | 0.03 |
+|---|---|---|---|---|
+| 1/σ_min(I−Ψ) on the 18-vector block space | 8.89 | 9.18 | 10.53 | 14.14 |
+
+- The η=0 row reproduces 611 (8.95) independently, with velocity synthesized on a θ grid.
+- The weight costs only +3% at η=0.01 and +18% at η=0.02, much less than the crude e^{ηR} conversion (×2.6). The slow block lives at r ≲ 30, where the weight is mild.
+- So **η = 0.02, b_w ≈ 10.5** is the working choice, provided the complement tail contracts in that norm. A rerun saving the iterates is in progress (defl2.py, k up to 5).
