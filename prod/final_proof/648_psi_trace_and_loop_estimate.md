@@ -21,3 +21,7 @@ the operator is continuous across the cut. A sharp Schur split there sees the fu
   upper block, rather than a sharp Schur cut. Then b ≈ max(b_D, b_F) + (small)·b_D·b_F.
 Needs: the far-field certificate on [60, 1000] (cheap: same code, R0 = 60) and the disc-side production norm
 restricted to x ≤ 60–70.
+
+## Addendum: far-field box from x = 60
+cert.py, PH+WB, dx=2, dy=0.75, k=1 on [60, 1000]: estimate 159.9, **CERTIFIED ‖𝓛₁⁻¹‖ ≤ 160.5** (vs 158.5 from 100).
+Moving the cut upstream by 40 costs ~1%. The overlapping split is affordable on the far-field side.
