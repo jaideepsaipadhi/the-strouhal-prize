@@ -13,9 +13,14 @@ def add(w):
   for _ in range(2):
     for q in V: w=w-ip(q,w)*q
   n=np.sqrt(ip(w,w)); V.append(w/n); return n
-for s in S: add(s)
-W=[]; t0=time.time()
-for blk in range(NB):
+import os
+if os.environ.get('BLKRES'):
+  d=np.load('/tmp/blk_VW.npy',allow_pickle=True).item(); V=list(d['V']); W=list(d['W']); B0=len(W)//3
+else:
+  B0=0; W=[]
+  for s in S: add(s)
+t0=time.time()
+for blk in range(B0,B0+NB):
   for j in range(3*blk,3*blk+3):
     W.append(pp(a['apply'](V[j]))); add(W[-1].copy())
     np.save('/tmp/blk_VW.npy',dict(V=V,W=W),allow_pickle=True)
