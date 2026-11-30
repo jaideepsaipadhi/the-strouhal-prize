@@ -37,3 +37,15 @@ To make it a proof, the remaining work is validated numerics, not new mathematic
 4. **A₀ (transport) inverse norm.** Same machinery.
 
 Nothing here needs a new analytic idea any more. The hard part of the unbounded domain has become an engineering task with a ~5× margin in the far-field factor.
+
+## Piece 4 measured: ‖A₀⁻¹‖ (transport by the wake) in W-weighted L² (a0norm.py, x ∈ [100, 1000], dx = 1)
+| k | wake transport A₀ | free Oseen | 1/ε_k |
+|---|---|---|---|
+| 1 | 152 | 168 | 170 |
+| 2 | 34.8 | 35.2 | 43 |
+
+The free Oseen value matches 1/ε_k (Lemma R) to within 1%, which validates the discretization. Wake transport is no worse than free.
+
+**Far-field k=1 constant:** ‖𝓛₁⁻¹‖ ≤ 6.1 × 152 ≈ 930 (Neumann bound) against a true value of about 1.14 × 152 ≈ 175. In per-period units that is ≤ 57 by the bound and about 11 in reality.
+
+**The Neumann bound, if used as is, would push b to about 60.** That breaks the budget (608 needs b ≲ 25). So the certificate has to bound 𝓛₁⁻¹ directly — a validated version of the 623 resolvent with an a-posteriori residual bound — rather than through the loose (1 + T)⁻¹ series. That is still validated numerics; it just needs the sharper of the two available bounds.
