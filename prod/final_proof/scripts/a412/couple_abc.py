@@ -10,7 +10,7 @@ Bd=[np.array(d[o+k*nq*nb:o+(k+1)*nq*nb]).reshape(nq,nb) for k in range(3)]
 rq=1/ri; mv=np.arange(NM); cm=np.where(mv==0,1,2); o_=np.argsort(rq)
 CV=open(cv,'rb'); piv=np.fromfile(CV,np.int64,NM); CV.seek(8*NM+8*2*NM*nb); v0p=np.fromfile(CV,np.float64,1)[0]
 y0=np.fromfile(f,np.float64)[-2*nb*NM:]; Y0=(y0[:nb*NM]+1j*y0[nb*NM:]).reshape(nb,NM)
-S=make(x0=36.,x1=float(os.environ.get('X1','200')),Y=12.,h=float(os.environ.get('SH','0.25'))); Rs=np.hypot(S.X,S.Yg); Ts=np.arctan2(S.Yg,S.X); inD=Rs<=RO-float(os.environ.get('DOV','0')); out_=Rs>RO   # 580: disc vorticity handed over only for r<=RO-DOV; strip owns the annulus
+S=make(x0=36.,x1=float(os.environ.get('X1','200')),Y=float(os.environ.get('SY','12')),h=float(os.environ.get('SH','0.25'))); Rs=np.hypot(S.X,S.Yg); Ts=np.arctan2(S.Yg,S.X); inD=Rs<=RO-float(os.environ.get('DOV','0')); out_=Rs>RO   # 580: disc vorticity handed over only for r<=RO-DOV; strip owns the annulus
 Ro=Rs[out_]; To=Ts[out_]
 Wf=np.clip((Rs-RO)/S.h+0.5,0,1); ob=Wf>0; Rb=Rs[ob]; Tb=Ts[ob]; Em=(RO/Rb)[None,:]**mv[1:,None]*np.exp(-1j*mv[1:,None]*Tb[None,:])/(2*mv[1:,None])*Wf[ob][None,:]; A2=S.h**2/(2*np.pi)   # 579: fractional cut-cell weights
 def psi_ind(z): return np.r_[0,(Em@z[ob])*A2]            # psi_ind,m(R), m=0..MM (m=0 unused)
