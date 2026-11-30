@@ -32,5 +32,6 @@ if os.environ.get('CERT'):
     m=0.5*(lo+hi); n,mm=negs(m); print('  bisect s=%.5f (1/s=%.1f): neg %d'%(m,1/m,n),flush=True)
     if n==0 and mm==0: lo=m
     else: hi=m
-  best=lo
+  n,mm=negs(lo); best=lo if (n==0 and mm==0) else None
+  print('  verify lo s=%.5f: neg %d'%(lo,n))
   print('RESULT k=%d: %s'%(k,('CERTIFIED ||L^-1|| <= %.1f'%(1/best)) if best else 'not certified'))

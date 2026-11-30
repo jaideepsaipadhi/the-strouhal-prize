@@ -36,3 +36,15 @@ To make this rigorous, bound ū − w_ss in W·|∇Ω| norm from the orbit. That
 | k ≥ 5 | Lemma R plus a small wake correction |
 | k = 0 | A2 |
 | interface to the disc block | OPEN (Schur coupling at x ≈ 100) |
+
+## Stretched-grid attempt for the tail (same day)
+**Grid.** x spacing 1.5 → 3.8 (XS = 1600). y spacing 0.75 for |y| < 15, growing to 3, out to Y = 60. N = 7.3e4, real dim 2.9e5.
+
+**ω→ω norm (power iteration, lnorm.py).** 137.8 on [100, 1000] and **137.9 on [100, 2600]**. So the tail beyond x = 1000 adds nothing (consistent with ‖T‖ ≈ 0.09 there). The ~5% offset from the uniform grid's 145.5 is discretization sensitivity.
+
+**Block certificate: FAILS on this grid.**
+- 12–14 negative pivots persist at every s down to 1/s = 1366.
+- So the scaled block operator B_w has spurious near-null modes on the stretched grid that the ω→ω map does not see. These are likely odd–even/checkerboard modes of the central first-derivative stencils in the coarse outer region, or a mis-scaling of ψ under the quadrature weights. The inverse-power estimate (0.00726) never found them in 12 iterations.
+- **Bug fixed in the process.** With a supplied bracket, the bisection did not test its lower end, so the printed "CERTIFIED ≤ 200" from the first stretched run is **void**. The code now always verifies the endpoint.
+
+**Next step.** Either stabilize the discretization (staggered ψ/ω, or one-sided/upwind first derivatives in the coarse region) so B_w has no spurious kernel, or certify the ω→ω Schur map directly via a factorization of A₀ − C_y Δ⁻¹, using an iterative inertia argument instead of the block. **For now the certified k=1 result stands only on the uniform grid [100, 1000] (≤ 159.2).**
