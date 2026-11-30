@@ -21,7 +21,7 @@ Wt=(np.sqrt(1+np.hypot(Xg,Yg))*np.sqrt(1+np.hypot(Xg,Yg)-Xg)).ravel(); Wi=1/Wt
 def T(v): w=v*Wi; psi=-FL.solve(w); return Wt*FA.solve(Cy@psi)
 def Th(v): u=FAh.solve(Wt*v); g=Cy.conj().T@u; return Wi*(-FL.solve(g))   # Lap symmetric
 rng=np.random.default_rng(0)
-for j in (1,2,3,4):
+for j in tuple(int(c) for c in __import__("os").environ.get("JS","1,2,3,4").split(",")):
   v=rng.standard_normal(N)+1j*rng.standard_normal(N); v/=np.linalg.norm(v); s=0
   for it in range(12):
     u=v
