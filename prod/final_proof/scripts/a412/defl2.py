@@ -17,5 +17,6 @@ print('deflation dim',len(Q),flush=True)
 rng=np.random.default_rng(5); nb,NM=ph.shape
 y=(rng.standard_normal((nb,NM))+1j*rng.standard_normal((nb,NM)))*np.exp(-np.arange(NM)/12.)[None,:]
 y=Pp(y); n0=np.sqrt(ip(y,y))
-for k in range(1,5):
-  y=Pp(a['apply'](y)); print('k=%d ratio %.4f'%(k,np.sqrt(ip(y,y))/n0),flush=True)
+Ys=[y]
+for k in range(1,6):
+  y=Pp(a["apply"](y)); Ys.append(y); np.save("/tmp/defl2_Y.npy",np.array(Ys)); print('k=%d ratio %.4f'%(k,np.sqrt(ip(y,y))/n0),flush=True)
