@@ -23,12 +23,18 @@ def D2g(z):
   n=len(z); hm=np.r_[z[1]-z[0],np.diff(z)]; hp=np.r_[np.diff(z),z[-1]-z[-2]]
   return sp.diags([(2/(hm*(hm+hp)))[1:],-2/(hm*hp),(2/(hp*(hm+hp)))[:-1]],[-1,0,1])
 Dx=sp.kron(D1g(x),J1).tocsr(); Dy=sp.kron(I1,D1g(y)).tocsr(); Lap=(sp.kron(D2g(x),J1)+sp.kron(I1,D2g(y))).tocsc()
+if __import__('os').environ.get('PH'):   # 630: phase-factored envelope, d/dx -> d/dx + i kap, kap = -k Om / U
+  kap=-k*Om; Ix=sp.identity(nx)
+  D1p=(D1g(x).tocsr().astype(complex)+1j*kap*Ix); D2p=(D2g(x).tocsr().astype(complex)+2j*kap*D1g(x).tocsr()-kap**2*Ix)
+  Dx=sp.kron(D1p,J1).tocsr(); Lap=(sp.kron(D2p,J1)+sp.kron(I1,D2g(y))).tocsc()
 sponge=np.clip((Xg-(X1-60))/60,0,1)**2
 # A0 includes the base advection by the full wake U,V (transport part; skew, not 'production'); C = production only
 A0=(1j*k*Om*sp.identity(N)+sp.diags(Ub.ravel())@Dx+sp.diags(Vb.ravel())@Dy-nu*Lap+sp.diags(sponge.ravel())).tocsc()
-FA=spl.splu(A0); FAh=spl.splu(A0.conj().T.tocsc()); FL0=spl.splu(Lap)
+FA=spl.splu(A0); FAh=spl.splu(A0.conj().T.tocsc()); FL0=spl.splu(Lap.astype(complex) if __import__('os').environ.get('PH') else Lap)
 class _FL:
-  def solve(self,w): return FL0.solve(np.ascontiguousarray(w.real))+1j*FL0.solve(np.ascontiguousarray(w.imag))
+  def solve(self,w):
+    if __import__('os').environ.get('PH'): return FL0.solve(np.ascontiguousarray(w.astype(complex)))
+    return FL0.solve(np.ascontiguousarray(w.real))+1j*FL0.solve(np.ascontiguousarray(w.imag))
 FL=_FL()
 Cy=sp.diags(dOx.ravel())@Dy-sp.diags(dOy.ravel())@Dx
 Qw=np.sqrt(np.outer(np.gradient(x),np.gradient(y))).ravel(); Wt=(np.sqrt(1+np.hypot(Xg,Yg))*np.sqrt(1+np.hypot(Xg,Yg)-Xg)).ravel()*Qw; Wi=1/Wt
