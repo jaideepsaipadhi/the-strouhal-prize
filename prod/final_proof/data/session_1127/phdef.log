@@ -1,0 +1,3 @@
+NIT=4 NPER=5  defect 0.0453  (|Psi phi|/|phi| 1.0064)
+NIT=7 NPER=5  defect 0.0459  (|Psi phi|/|phi| 1.0064)
+NIT=4 NPER=9  defect 0.0452  (|Psi phi|/|phi| 1.0064)
