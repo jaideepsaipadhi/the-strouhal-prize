@@ -49,3 +49,9 @@ The free Oseen value matches 1/ε_k (Lemma R) to within 1%, which validates the 
 **Far-field k=1 constant:** ‖𝓛₁⁻¹‖ ≤ 6.1 × 152 ≈ 930 (Neumann bound) against a true value of about 1.14 × 152 ≈ 175. In per-period units that is ≤ 57 by the bound and about 11 in reality.
 
 **The Neumann bound, if used as is, would push b to about 60.** That breaks the budget (608 needs b ≲ 25). So the certificate has to bound 𝓛₁⁻¹ directly — a validated version of the 623 resolvent with an a-posteriori residual bound — rather than through the loose (1 + T)⁻¹ series. That is still validated numerics; it just needs the sharper of the two available bounds.
+
+## Direct operator norm (lnorm.py): ‖𝓛₁⁻¹‖_{W,L²} = 151 (full wake coupling, x ∈ [100, 1000], dx = 1)
+- That is **below** free Oseen (168) and equal to transport-only (152): the production term does not increase the worst-case k=1 response at all.
+- Per period: 151/16.4 ≈ 9.2.
+- So the certificate should use a validated version of this direct number (≈151, with rigorous inflation) and not the Neumann series. The Neumann series is still useful as the existence argument: it shows the inverse exists, with crude bound 930.
+- **Budget:** a far-field contribution of ≈ 9 per period is in line with the disc block (≈ 9–11), so overall b ≈ 15–20, where 621's table gives a 3–6× margin.
