@@ -17,3 +17,13 @@ the only model of the mean. Its error against the true exterior mean has two par
    the error is the dropped harmonics' stress, ~|a7|², tiny given the ~geometric harmonic decay.
 Neither has been turned into a field-wide bound yet. Both are a-posteriori residual estimates for a 1D-marching
 (parabolic in x) solver, so a residual → error bound comes from the same transit/energy machinery (Lemma O).
+
+## Addendum: the W base error is already measured (505, 637)
+W is a resolved solver (spectral in s-domains × Chebyshev in η, mean + 6 street harmonics), not a parabolized model.
+Its interior residual is ≤ gal's Y ≈ 3e-5 except a4/a5 in the blend zone (~1e-4); resolution convergence gives
+1e-4 to 2e-3 in the mean (505; 637 quotes ≲ 2e-3). Take ΔU ≤ 2e-3:
+base part of the closure defect ≤ 0.51·2e-3 = 0.10% (k=1), 0.16% (k=2), 0.21% (k=3).
+**The closure residual is dominated by the street coupling (≤ 1%), total ≈ 1.1–1.2% for k ≤ 3.**
+Still to make rigorous: 505's convergence numbers are self-convergence (fine vs coarse), i.e. indicative, not
+an a-posteriori error bound; the residual→error step needs the Lemma-O/transit inverse bound for the mean
+(k=0) operator, which is A2's marching (621).
