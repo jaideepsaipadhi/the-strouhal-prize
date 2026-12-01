@@ -34,3 +34,17 @@ vorticity is relaxed to the disc vorticity over an overlap band with a smooth we
 read-out at the edge), and the disc's exterior source S counts only strip vorticity at r > 12.
 The phase-like multiplier appearing at 0.97–1.01 in every coupled version (and in no uncoupled one, 679) says the
 coupled architecture is right. What remains is the interface discretization.
+
+## v3 (overlap hand-over; cpl_setup3.py / cpl_step3.py)
+Strip on [8, 48] × [−6, 6] (1,025 nodes). Strip ω is slaved to the disc ζ evaluated at INTERIOR points for r ≤ 10
+(43 nodes, no trace ψ″ read-out). Strip nodes with 10 < r ≤ 12 evolve freely. Only strip ω at r > 12 feeds the
+disc's exterior source S and the strip's own Biot–Savart. Strip ψ on the box edge = disc ψ (inside r ≤ 12) or its
+harmonic continuation (outside) + strip Biot–Savart.
+Ritz (4 blocks, residual 9e-3): **μ = 1.201** (peaked at x = 13, y = 0), 0.822, 0.75 pair; no multiplier near 1.
+So the spurious unstable mode MOVES WITH THE HAND-OVER (x = 12 → 13) and survives all four interface treatments.
+New prime suspect: **the strip's central differences at cell Péclet number U·h/ν = 1/0.04 = 25 (dx = 1).** In the
+strong near-wake shear (x ≈ 10–16, mean axis velocity 0.12 → 0.6), central differencing at Pe_h ≫ 2 has non-physical
+growing modes. Stand-alone (x ≥ 12, inflow ω = 0) they were not excited (687: max μ 0.45). Coupled to the disc's
+vorticity flux they are.
+Next: an upwind-biased (or phase-factored, as in the far field) strip discretization, or dy = 0.25 / dx = 0.5 near the
+hand-over, then re-run. Each run is ~55 min.
