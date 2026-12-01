@@ -48,3 +48,16 @@ growing modes. Stand-alone (x ≥ 12, inflow ω = 0) they were not excited (687:
 vorticity flux they are.
 Next: an upwind-biased (or phase-factored, as in the far field) strip discretization, or dy = 0.25 / dx = 0.5 near the
 hand-over, then re-run. Each run is ~55 min.
+
+## v3 with the strip→disc feedback switched OFF (S = 0): the spurious mode is NOT a loop
+With S = 0 the system is block-triangular (disc drives strip). Ritz (3 blocks, residual 5e-2, not converged):
+|μ| ≈ 1.30 (peak x = 8, y = 0), 1.06 (x = 9), … The unstable mode survives without any feedback. It lives in the
+STRIP between x ≈ 8 and 13, i.e. in the strip as discretized there, driven from the slaved disc nodes.
+Reading: the strip now starts at the downstream end of the recirculation bubble (mean axis velocity 0.12 at x = 8).
+That is the wavemaker region of the cylinder wake: the near-wake there is absolutely, not convectively, unstable
+about the mean flow. A strip with free ω there and a crude Biot–Savart (box ψ, central differences at cell Péclet 25)
+hosts its own global mode. (687's strip alone started at x = 12 and was stable; v3's starts at 8.)
+**Design consequence: the polar/Cartesian hand-over must sit downstream of the wavemaker, where the wake is only
+convectively unstable (x ≳ 15–20). The whole absolutely-unstable region must lie in ONE discretization (the polar
+disc).** That means disc r ≤ 20 (|m| ≤ 4r = 80: 161 modes × ~45 radial ≈ 7.2e3) plus a strip from x ≈ 16. Total ≈ 8e3,
+about 2× the cost per run (≈ 2 h for five periods).
