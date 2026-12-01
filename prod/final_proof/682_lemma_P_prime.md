@@ -26,3 +26,14 @@ via a few Lanczos steps + residual bound, Kahan), which needs only forward/adjoi
 O(10²) of them, not O(n). That costs ~minutes per t, at a handful of t values plus a Lipschitz-in-t argument.
 Rigorous Lanczos upper bounds need the residual of the extremal Ritz vector and a gap estimate (Kahan–Parlett–Jiang):
 standard, and cheap at this size.
+
+## Correction (same day) to the last section
+Lanczos/power iteration on U*U gives LOWER bounds on ‖U‖. Kahan-type residual bounds certify that SOME eigenvalue is
+near a Ritz value, not that the extremal one has been found. An UPPER bound on ‖U(T,t)‖ needs either the inertia of
+s₀²I − U*U (dense U: the monodromy cost again) or a product of certified per-step norms (sparse: ‖L⁻¹R‖ ≤ σ iff
+R*R − σ²L*L ≼ 0, an inertia test). The per-step route multiplies 128 factors and reproduces the crude e^{sT}.
+**So M is not cheaply certifiable as claimed.** Status: Lemma P is proved; its input M is the open item, and P′ is
+too loose. Options: (i) certify M on a dense near-body propagator at a few t, which is the cost we wanted to avoid but
+only for 2–3 values of t, each one dense product; (ii) find a Lyapunov-type weighted norm in which the near-body
+propagator is contractive (then M ≤ norm-equivalence constant). (ii) is the mathematical route, and it is the same
+object as a "good norm" for the slow-pair complement.
