@@ -19,3 +19,18 @@ the disc amplifies.
 v2 (running): strip ψ on the box boundary = exterior-harmonic continuation of the disc's ψ_m(R)(R/r)^{|m|} + the strip's
 own Biot–Savart (cpl_bc.py). This makes ψ globally consistent across the interface.
 Success criterion: a multiplier at ≈ 1 (phase mode) and no spurious |μ| > 1.
+
+## v2 result (global ψ continuation on the strip boundary)
+Ritz (4 blocks, residual 1.7e-2): **μ = 1.376 + 0.080i** (spurious, again peaked at the strip inflow x = 12, y ≈ −1),
+**0.973 + 0.007i** (phase-like mode, 2.7% off 1), then 0.88, 0.77. Block-norm growth per period is erratic
+(7.8, 2.5, 1.4, 0.6, 2.3), consistent with an interface instability.
+The spurious inflow mode survives all three ψ treatments, so its cause is the INFLOW coupling itself, not the ψ
+condition. Two suspects:
+(1) ζ_disc at r = 12 is read from the trace ψ″ degree of freedom (c₁₈), which is weakly determined by the Galerkin rows
+    there and is handed to the strip as hard Dirichlet data: a high-index DAE loop through S back into the disc;
+(2) the sharp line hand-over at x = 12 against the circle r = 12 (they touch only at y = 0; up to 1.4 apart at |y| = 6).
+Fix to try next: an OVERLAP hand-over as couple_abc does (DOV): the strip starts at x ≈ 8 inside the disc, the strip
+vorticity is relaxed to the disc vorticity over an overlap band with a smooth weight (no hard Dirichlet data, no ψ″
+read-out at the edge), and the disc's exterior source S counts only strip vorticity at r > 12.
+The phase-like multiplier appearing at 0.97–1.01 in every coupled version (and in no uncoupled one, 679) says the
+coupled architecture is right. What remains is the interface discretization.
