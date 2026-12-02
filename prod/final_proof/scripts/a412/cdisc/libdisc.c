@@ -188,7 +188,7 @@ int disc_init(const char *fn) {
     tau = rd(f, M); Q = rd(f, M * M); QD = rd(f, M * M); QE = rd(f, M * M); dv = rd(f, ND); ri = rd(f, nq); if (getenv("SDC_H")) H = atof(getenv("SDC_H"));
     if (getenv("SDC_FILE")) { FILE *g = fopen(getenv("SDC_FILE"), "rb"); long mm_, nd_; if (fread(&mm_, 8, 1, g) != 1) return 1; M = mm_; tau = rd(g, M); Q = rd(g, M * M); QD = rd(g, M * M); QE = rd(g, M * M);
         if (fread(&nd_, 8, 1, g) != 1) return 1; ND = nd_; free(dv); dv = rd(g, ND); fclose(g); fprintf(stderr, "SDC override: M=%ld ND=%ld\n", M, ND); }
-    dv = realloc(dv, (ND + 7) * 8); dv[ND] = rnd14(H / 2); dv[ND + 1] = rnd14(2 * H / 3); dv[ND + 2] = rnd14(2 * H / 6); dv[ND + 3] = rnd14(2 * H / 12); dv[ND + 4] = rnd14(2 * H / 24); dv[ND + 5] = rnd14(2 * H / 48); dv[ND + 6] = 1.0; ND += 7;   /* 696: extra factor for CN (d = H/2) */
+    dv = realloc(dv, (ND + 9) * 8); dv[ND] = rnd14(H / 2); dv[ND + 1] = rnd14(2 * H / 3); dv[ND + 2] = rnd14(2 * H / 6); dv[ND + 3] = rnd14(2 * H / 12); dv[ND + 4] = rnd14(2 * H / 24); dv[ND + 5] = rnd14(2 * H / 48); dv[ND + 6] = 1.0; dv[ND + 7] = 0.25; dv[ND + 8] = 4.0; ND += 9;   /* 696: extra factor for CN (d = H/2) */
     for (int d = 0; d < 4; d++) Bd[d] = rd(f, nq * nb);
     Pw = rd(f, nb * nq);
     CID = malloc(NM * sizeof(long)); if (fread(CID, sizeof(long), NM, f) != (size_t)NM) return 1;
@@ -386,3 +386,9 @@ void disc_norms(const double *xre, const double *xim, double *out) { long ny = n
     implicit(x, 1.0, z); memcpy(QN, qs, sizeof(cplx) * NM); GA_NODE = gs; NFX = nfx;
     double d = 0; for (long m = 0; m < NM; m++) { cplx a[nb], b[nb]; gather(z, m, a); gather(x, m, b); cplx c[nb]; bmatvec(Mb + m * nb * (KB + 1), b, c); cplx s1 = 0; for (long i = 0; i < nb; i++) s1 += conj(c[i]) * a[i]; d += (m ? 2.0 : 1.0) * creal(s1); }
     out[0] = e; out[1] = v; out[2] = d; free(x); free(z); }
+/* 703: resolvent low-pass  z = (M + tau nu A)^{-1} M x  (tau must be in dv) with the stepper's boundary rows, zero data */
+void disc_filt(const double *xre, const double *xim, double tau_, double *out) { long ny = ny_; cplx *x = malloc(ny * sizeof(cplx)), *z = malloc(ny * sizeof(cplx));
+    for (long i = 0; i < ny; i++) x[i] = xre[i] + I * xim[i];
+    cplx qs[4096]; memcpy(qs, QN, sizeof(cplx) * NM); cplx gs = GA_NODE; for (long m = 0; m < NM; m++) QN[m] = 0; GA_NODE = 0; long nfx = NFX; NFX = 0;
+    implicit(x, tau_, z); memcpy(QN, qs, sizeof(cplx) * NM); GA_NODE = gs; NFX = nfx;
+    for (long i = 0; i < ny; i++) { out[i] = creal(z[i]); out[ny + i] = cimag(z[i]); } free(x); free(z); }
