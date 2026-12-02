@@ -22,10 +22,10 @@ for st in range(int(os.environ.get('NS','40'))):
     Fn=[F(Wn[m],(st+tau[m])*H) for m in range(M)]; out=[]
     from numpy.polynomial import polynomial as Pn
     def dfun(sx):
-      l=np.zeros(M); il=np.zeros(M)
-      for j in range(M):
+      l=np.zeros(M); il=np.zeros(M); J0=1 if os.environ.get('RADAU') else 0
+      for j in range(J0,M):
         c=np.array([1.0])
-        for k in range(M):
+        for k in range(J0,M):
           if k!=j: c=Pn.polymul(c,np.array([-tau[k],1.0]))/(tau[j]-tau[k])
         l[j]=Pn.polyval(sx,c); il[j]=Pn.polyval(sx,Pn.polyint(c))
       p=y0+H*sum(il[j]*Fn[j] for j in range(M)); dp=sum(l[j]*Fn[j] for j in range(M)); return dp-F(p,(st+sx)*H),p
