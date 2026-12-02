@@ -43,3 +43,18 @@ Consequences:
 - Or the missing tail contribution, ∫ from R_c to 48, must be added back: as a known source for the residual, and as
   an exterior coupling for the linearization.
 The strip's 24% phase residual (b) is a separate defect and still needs the resolution test.
+
+## Correction to the comparison above (same day)
+"The R = 48 orbit has residual 1.9e-6" was not like-for-like. That number is from the converged run's meta, under
+its own closure file. Re-evaluated now (r48m.py) on the R = 48 core with the setup I can actually reproduce:
+- Core.residual(c, Ω): |R| = 0.232 (|c| = 4.08, relative 5.7%), concentrated in interior radial rows j ≈ 49–61;
+- top-level gal_core.residual(x, size): 0.125;
+- the meta's own environment cannot be reproduced: its GAL_BC_G file (/tmp/g48_sec.npz) now holds M = 48 data and
+  fails to broadcast against M = 176. That file has been overwritten since the orbit was converged.
+So the reproducible R = 48 baseline is ~6% relative, not 1e-6, and the R = 20 refit's 185% is ~30× worse than that
+baseline rather than ~1e6×. The qualitative conclusion (small-R cores are not restrictions of the orbit's equations)
+stands. But **I can no longer reproduce the orbit's certified residual in this session**, which matters well beyond
+this item: Y₀ = 4e-5 was computed under the original closure file. Truncating to |m| ≤ 128 leaves the residual
+unchanged at 0.23; |m| ≤ 80 raises it to 1.14.
+Action needed: recover or regenerate the exact closure file (g48_sec for M = 176) the orbit was converged with,
+before any further consistency tests, and before the Y₀ reduction.
