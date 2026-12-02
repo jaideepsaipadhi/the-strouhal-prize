@@ -26,3 +26,20 @@
 (c) The refit truncation |m| ≤ 80 at r = 20 (the 4r rule), and the strip ψ read-out.
 Every interface fix so far has been chasing (a)/(b): an operator that is not the true linearization cannot reproduce
 μ = 1 whatever the coupling. This test is the right gate before any further coupling work.
+
+## Test (a) done: the R = 20 core's equations are NOT the R = 48 orbit's equations
+gal_core.Core(make_basis(7, 8), K = 10, M = 80) under GAL_R = 20, residual of the refit orbit state (trace rows j = 19, 20
+excluded): **relative interior residual 1.85**; by harmonic |R| = 4.17 (k = 0), 0.090 (k = 1), 0.057 (k = 2).
+The R = 48 orbit has residual 1.9e-6 in its own core. So restricting the orbit to r ≤ 20 does not give a solution of
+gal's r ≤ 20 equations, even in the interior rows. The dominant defect is at k = 0, the mean, consistent with gal's
+pressure reconstruction by a radial integral from the outer boundary (_accum_pressure_tail): its interior rows
+depend on the domain end, so the r ≤ 20 linearization is not the restriction of the r ≤ 48 one.
+**This explains every inner-disc result since 675** (missing or shifted phase mode, closure sensitivity): all of them
+used linearizations of a different problem.
+Consequences:
+- An inner-disc block must be built as a restriction of the R = 48 core's Jacobian (rows with r ≤ R_c of the true
+  orbit's linearization, with the pressure-tail coupling to r > R_c kept as an explicit coupling term), not as a
+  fresh small-R gal core.
+- Or the missing tail contribution, ∫ from R_c to 48, must be added back: as a known source for the residual, and as
+  an exterior coupling for the linearization.
+The strip's 24% phase residual (b) is a separate defect and still needs the resolution test.
