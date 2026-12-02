@@ -40,3 +40,13 @@ The rigorous pieces added are all cheap and mathematical: the symmetry identity 
 Next: write R4 into the existing couple_abc coupling (linear, one solve per step), restricted to the half-period with
 the reflection R applied at the end. Validate on the known Floquet data: Φ must have eigenvalue +1 (phase), and the
 slow pair of Ψ must appear as the squares of Φ's eigenvalues.
+
+## Correction (on inspection of couple_abc / integ9c)
+- **R2 is already in use.** The disc state is m = 0 … MM (NM = 65) complex coefficients of real fields. The ±m
+  conjugate symmetry is already exploited, so there is no further ×2.
+  Revised: R1·R3 ≈ 7×, R4 ≥ 7×, batching 5–10× ⇒ ~250–1000× overall; the estimate becomes ~2–8 h here.
+- **R4 is real engineering, not a patch.** couple_abc drives the C disc stepper integ9c through a subprocess per Picard
+  sweep, exchanging the exterior data (abq/ab0k/abk/abb files) with the Python strip. integ9c takes one state vector.
+  A one-solve-per-step, multi-right-hand-side linear map needs a new C driver that holds integ9c's disc operators
+  (CVEC pivots, the OSEEN row B, the ABC row A) and the strip operator in one system. That is a few days of careful C
+  work, validated against arn_psi's Floquet values (slow pair 0.86–0.88 ± 0.16–0.20i) and Φ's eigenvalue +1.
