@@ -185,7 +185,10 @@ int disc_init(const char *fn) {
     FILE *f = fopen(fn, "rb"); long hdr[10]; if (fread(hdr, sizeof(long), 10, f) != 10) return 1; KB = hdr[9];
     nb = hdr[0]; nq = hdr[1]; MM = hdr[2]; NTG = hdr[3]; KO = hdr[4]; M = hdr[5]; K = hdr[6]; NST = hdr[7]; ND = hdr[8]; NM = MM + 1; NH = NTG / 2 + 1;
     double *s3 = rd(f, 3); Om = s3[0]; nu = s3[1]; H = s3[2];
-    tau = rd(f, M); Q = rd(f, M * M); QD = rd(f, M * M); QE = rd(f, M * M); dv = rd(f, ND); ri = rd(f, nq); dv = realloc(dv, (ND + 6) * 8); dv[ND] = rnd14(H / 2); dv[ND + 1] = rnd14(2 * H / 3); dv[ND + 2] = rnd14(2 * H / 6); dv[ND + 3] = rnd14(2 * H / 12); dv[ND + 4] = rnd14(2 * H / 24); dv[ND + 5] = rnd14(2 * H / 48); ND += 6;   /* 696: extra factor for CN (d = H/2) */
+    tau = rd(f, M); Q = rd(f, M * M); QD = rd(f, M * M); QE = rd(f, M * M); dv = rd(f, ND); ri = rd(f, nq); if (getenv("SDC_H")) H = atof(getenv("SDC_H"));
+    if (getenv("SDC_FILE")) { FILE *g = fopen(getenv("SDC_FILE"), "rb"); long mm_, nd_; if (fread(&mm_, 8, 1, g) != 1) return 1; M = mm_; tau = rd(g, M); Q = rd(g, M * M); QD = rd(g, M * M); QE = rd(g, M * M);
+        if (fread(&nd_, 8, 1, g) != 1) return 1; ND = nd_; free(dv); dv = rd(g, ND); fclose(g); fprintf(stderr, "SDC override: M=%ld ND=%ld\n", M, ND); }
+    dv = realloc(dv, (ND + 7) * 8); dv[ND] = rnd14(H / 2); dv[ND + 1] = rnd14(2 * H / 3); dv[ND + 2] = rnd14(2 * H / 6); dv[ND + 3] = rnd14(2 * H / 12); dv[ND + 4] = rnd14(2 * H / 24); dv[ND + 5] = rnd14(2 * H / 48); dv[ND + 6] = 1.0; ND += 7;   /* 696: extra factor for CN (d = H/2) */
     for (int d = 0; d < 4; d++) Bd[d] = rd(f, nq * nb);
     Pw = rd(f, nb * nq);
     CID = malloc(NM * sizeof(long)); if (fread(CID, sizeof(long), NM, f) != (size_t)NM) return 1;
@@ -372,3 +375,14 @@ void disc_F(const double *yre, const double *yim, double t, double *out) { long 
 void disc_nodes(double *out) { long ny = ny_; for (int m = 0; m < M; m++) for (long i = 0; i < ny; i++) { out[m * 2 * ny + i] = creal(W_[m][i]); out[m * 2 * ny + ny + i] = cimag(W_[m][i]); } }
 void disc_tau(double *out) { for (int m = 0; m < M; m++) out[m] = tau[m]; }
 void disc_setK(long k) { K = k; }
+
+/* 701b: weak-form defect norms. For a full vector x: out[0] = x^* Mb x (energy), out[1] = x^* (Mb + nu Ab) x (V norm^2),
+   out[2] = (Mb x)^* (M + nu A)^{-1} (Mb x) via implicit(.,1)  (V' norm^2 of the weak residual Mb x, boundary rows as in the stepper) */
+void disc_norms(const double *xre, const double *xim, double *out) { long ny = ny_; cplx *x = malloc(ny * sizeof(cplx)), *z = malloc(ny * sizeof(cplx));
+    for (long i = 0; i < ny; i++) x[i] = xre[i] + I * xim[i];
+    double e = 0, v = 0; for (long m = 0; m < NM; m++) { cplx a[nb], b[nb], c[nb]; gather(x, m, a); bmatvec(Mb + m * nb * (KB + 1), a, b); bmatvec(Ab + m * nb * (KB + 1), a, c);
+        cplx s1 = 0, s2 = 0; for (long i = 0; i < nb; i++) { s1 += conj(a[i]) * b[i]; s2 += conj(a[i]) * c[i]; } double w = m ? 2.0 : 1.0; e += w * creal(s1); v += w * (creal(s1) + nu * creal(s2)); }
+    cplx qs[4096]; memcpy(qs, QN, sizeof(cplx) * NM); cplx gs = GA_NODE; for (long m = 0; m < NM; m++) QN[m] = 0; GA_NODE = 0; long nfx = NFX; NFX = 0;
+    implicit(x, 1.0, z); memcpy(QN, qs, sizeof(cplx) * NM); GA_NODE = gs; NFX = nfx;
+    double d = 0; for (long m = 0; m < NM; m++) { cplx a[nb], b[nb]; gather(z, m, a); gather(x, m, b); cplx c[nb]; bmatvec(Mb + m * nb * (KB + 1), b, c); cplx s1 = 0; for (long i = 0; i < nb; i++) s1 += conj(c[i]) * a[i]; d += (m ? 2.0 : 1.0) * creal(s1); }
+    out[0] = e; out[1] = v; out[2] = d; free(x); free(z); }
