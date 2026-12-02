@@ -392,3 +392,5 @@ void disc_filt(const double *xre, const double *xim, double tau_, double *out) {
     cplx qs[4096]; memcpy(qs, QN, sizeof(cplx) * NM); cplx gs = GA_NODE; for (long m = 0; m < NM; m++) QN[m] = 0; GA_NODE = 0; long nfx = NFX; NFX = 0;
     implicit(x, tau_, z); memcpy(QN, qs, sizeof(cplx) * NM); GA_NODE = gs; NFX = nfx;
     for (long i = 0; i < ny; i++) { out[i] = creal(z[i]); out[ny + i] = cimag(z[i]); } free(x); free(z); }
+void disc_Fe(const double *yre, const double *yim, double t, double *out) { long ny = ny_; cplx *y = malloc(ny * sizeof(cplx)), *a = malloc(ny * sizeof(cplx));
+    for (long i = 0; i < ny; i++) y[i] = yre[i] + I * yim[i]; Fexp(y, t, a); for (long i = 0; i < ny; i++) { out[i] = creal(a[i]); out[ny + i] = cimag(a[i]); } free(y); free(a); }
