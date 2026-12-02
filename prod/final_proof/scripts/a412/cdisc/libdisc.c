@@ -365,3 +365,10 @@ void disc_step_bdf2k(long st, int k) { long ny = ny_; cplx *y = YS; double hs = 
         for (long i = 0; i < ny; i++) r_[i] = (4.0 * y[i] - ZP[i]) / 3.0 + d * (2.0 * HE1[i] - HE0[i]);
         memcpy(ZP, y, ny * sizeof(cplx)); implicit(r_, d, y);
         cplx *sw_ = HE0; HE0 = HE1; HE1 = sw_; } }
+/* 700: defect measurement helpers */
+void disc_F(const double *yre, const double *yim, double t, double *out) { long ny = ny_; cplx *y = malloc(ny * sizeof(cplx)), *a = malloc(ny * sizeof(cplx)), *b = malloc(ny * sizeof(cplx));
+    for (long i = 0; i < ny; i++) y[i] = yre[i] + I * yim[i];
+    Fexp(y, t, a); Fimp(y, b); for (long i = 0; i < ny; i++) { cplx s = a[i] + b[i]; out[i] = creal(s); out[ny + i] = cimag(s); } free(y); free(a); free(b); }
+void disc_nodes(double *out) { long ny = ny_; for (int m = 0; m < M; m++) for (long i = 0; i < ny; i++) { out[m * 2 * ny + i] = creal(W_[m][i]); out[m * 2 * ny + ny + i] = cimag(W_[m][i]); } }
+void disc_tau(double *out) { for (int m = 0; m < M; m++) out[m] = tau[m]; }
+void disc_setK(long k) { K = k; }
