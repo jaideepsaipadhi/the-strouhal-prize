@@ -338,6 +338,7 @@ if os.environ.get('RESID'):                             # 505: off-node strong r
             print('RESTERMS k=%d at x=%.2f eta=%.2f |res| %.2e: ' % (k, xf[i0], ef[i0], abs(ra_[i0])) + ' '.join('%s %.2e' % (kk, abs(v[i0])) for kk, v in terms.items()), flush=True)
     _t = np.clip((np.where(fin, xf, XNz) - X0) / max(XNz - X0, 1e-9), 0, 1); wgt = 1 - (1 - _t) ** 3 * (1 + 3 * _t + 6 * _t ** 2)   # (1 - chi)
     for kk in list(res): xm_ = xf[np.argmax(abs(res[kk]) * fin)]; print('RESMAX %s at x=%.1f eta=%.2f' % (kk, xm_, ef[np.argmax(abs(res[kk]) * fin)]))
+    if os.environ.get('DUMPRES'): np.savez(os.environ['DUMPRES'], xf=xf, yv=yv, ef=ef, Phi1=Phi1, ns=ns, ne=ne, **res)
     for kk in list(res): res[kk] = res[kk] * wgt
     bands = [(40, 45), (45, 50), (50, 55), (55, 60)] + bands[1:]
     for (x0_, x1_) in bands:
