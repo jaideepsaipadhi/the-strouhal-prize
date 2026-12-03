@@ -34,3 +34,15 @@ and peak at s₀ = 0.
 ## Status
 The redesign the user approved turned out unnecessary. The boundary closure is fine in the norm it was built for. The cost is re-measuring
 the disc and gluing parts of Y at one level higher, which is cheap here, and running the dense constants in G_W.
+
+## Y at the new level (vorticity H⁻¹ of the residual)
+| piece | old (V′ = ‖Δ⁻¹r‖) | new (‖∇Δ⁻¹r‖) |
+|---|---|---|
+| strip 48–150 | 1.24e-5 | **1.16e-5** (whm1.py) |
+| gluing, orbit velocity (‖∇h‖ of the ψ-level residual h) | 2.39e-5 | **1.59e-5** (glue3.py) |
+| gluing, production + ν terms | 1.9e-6 | ≲ 2e-6 (same order) |
+| disc (yest48: radial η, m-tail, k-tail) | 1.52e-5 | **not yet**: yest48's duals are V′ (Green solve h with ‖g‖_{V′} ≤ ‖h‖) |
+
+The disc is the open piece. Its dominant part is the k-tail at |m| ≥ 3 (8.9e-6 in V′). The H⁻¹/V′ ratio for an angular mode is
+≈ |ξ| = √(m²/r² + k_r²). That is ≲ 1 at large r for low m, but up to m/r_c near the cylinder for high m, so the disc Y could rise by
+2–5×. yest48 needs its KTW/CIEXACT duals redone with ‖∇h‖ (h is already computed: Green solve plus one derivative). That is the next step.

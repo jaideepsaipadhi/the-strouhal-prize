@@ -15,7 +15,7 @@ for d in (4.,):
   prof=np.array([(np.log(r/R) if m==0 else (r/R)**abs(m)/(2*abs(m))) for m in ms])*chi[None,:]   # (nm, nr)
   def field_theta(C, mlist):   # C (len(mlist), nr) complex -> (nr, NTH) complex via FFT
     S=np.zeros((len(r),NTH),complex); S[:,np.mod(mlist,NTH)]+=C.T; return np.fft.ifft(S,axis=1)*NTH
-  acc=dict(U=0,O=0,T=0,P=0,D=0)
+  acc=dict(U=0,O=0,T=0,P=0,D=0,G=0)
   for t in tt:
     ek=np.exp(1j*ks*Om*t); Cm=(dA*ek[:,None]).sum(0)[:,None]*prof; Ctm=((dA*(1j*ks*Om*ek)[:,None]).sum(0))[:,None]*prof
     P=field_theta(Cm,ms).real; Pt=field_theta(Ctm,ms).real
@@ -27,6 +27,7 @@ for d in (4.,):
     advO=ur*Pr+ut/r[:,None]*Pth
     prod=np.hypot(Pr,Pth/r[:,None])*np.abs(Wb)      # |u_c| |Omega_bar|: flux-form bound of the production term in V'
     wt=wr[:,None]*(2*np.pi/NTH)
+    hO=Pt+advO; acc['G']+=((np.gradient(hO,r,axis=0)**2+(np.gradient(hO,th,axis=1)/r[:,None])**2)*wt).sum()/NT
     acc['U']+=((Pt+advU)**2*wt).sum()/NT; acc['O']+=((Pt+advO)**2*wt).sum()/NT; acc['T']+=(Pt**2*wt).sum()/NT
     acc['P']+=(prod**2*wt).sum()/NT; acc['D']+=((advO-advU)**2*wt).sum()/NT
-  print('d=%g  uniform-U %.3e  orbit-U %.3e  (d_t alone %.3e)  difference %.3e  production |u||Om| %.3e   max|Om_bar| on annulus %.3f'%(d,*[np.sqrt(acc[k]) for k in 'UOTDP'],np.abs(Wb).max()),flush=True)
+  print('grad of orbit-U residual (vorticity H^-1 level) %.3e'%np.sqrt(acc['G'])); print('d=%g  uniform-U %.3e  orbit-U %.3e  (d_t alone %.3e)  difference %.3e  production |u||Om| %.3e   max|Om_bar| on annulus %.3f'%(d,*[np.sqrt(acc[k]) for k in 'UOTDP'],np.abs(Wb).max()),flush=True)
