@@ -4,7 +4,7 @@ import numpy as np, os, sys, ctypes as C, time
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from ldisc import LDisc, P
 from scipy.sparse.linalg import LinearOperator, eigsh
 f='/tmp/c48U.bin'; cv='/tmp/cv48Ud1.bin'; h=np.fromfile(f,np.int64,10); nb,NM,NST,KB=h[0],h[2]+1,h[7],h[9]; ny=nb*NM
-D=LDisc(f,dict(CVEC=cv,OSEEN='48')); D._step_api(); D.tables(NST+1,NST+1); L=D.L; L.disc_stepT.argtypes=[C.c_long,P,P]
+D=LDisc(f,dict(CVEC=cv) if os.environ.get('NOOSE') else dict(CVEC=cv,OSEEN='48')); D._step_api(); D.tables(NST+1,NST+1); L=D.L; L.disc_stepT.argtypes=[C.c_long,P,P]
 CVf=open(cv,'rb'); PIV=np.fromfile(CVf,np.int64,NM); SV=np.fromfile(CVf,np.float64,NM*nb).reshape(NM,nb)
 # mass matrices: read from c48U.bin export (dense Ms per m) -- same as libdisc reads; offset as in disc_init
 d=np.memmap(f,np.float64,'r'); M_,ND=h[5],h[8]; o=10+3+M_+3*M_*M_+ND; nq=h[1]; o+=nq+4*nq*nb+nb*nq; o+= NM  # CID (longs, same width)
