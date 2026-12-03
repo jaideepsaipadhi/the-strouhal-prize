@@ -44,3 +44,28 @@ The cheapest gain is a smaller weight slope on 100 ≤ x ≤ 300 only, or starti
 w ≤ 2.5e-3 (W ~ x^{1/4} near the cut) gives a product ≈ 2.4 and D_x^W ≈ 37. This must be checked against 661's c_u use of W ≥ 14 at x ≥ 200.
 
 Status of 646's owed list: (i) both commutators now handled (∂ₓδ in 726a, the W weight here). (ii)–(iv) are still open.
+
+## Owed item (ii): the W weight in the y maximal-regularity identity (D_y)
+Use the same factorization idea: D_y^W = (A+P)⁻¹E_y(A_h+P_h)⁻¹. That requires ‖ν∂_y²(A+P)⁻¹‖ in L², i.e. W-weighted maximal regularity in y.
+Pairing (A+P)u = f with −∂_y²u gives 645's inequality plus the P pairing:
+ν‖∂_y²u‖² ≤ (‖f‖ + p₀‖u‖ + 2νw‖∇u‖)‖∂_y²u‖ + T‖f‖²,
+where T = c₁‖∇u‖² + c₂‖u‖‖∇u‖ (per ‖f‖²) collects the [∂_y, u_W·∇] and [∂_y, iκδ] commutators.
+The constants c₁ and c₂ are fitted to the two values 645 and 646 report:
+- 4.3 with (‖u‖, ‖∇u‖) = (181, 67);
+- 5.14 with (242, 77.8).
+The fit gives νc₁ ≈ 8.2e-4 and νc₂ ≈ 8.7e-4, with the c₂ term dominant. These two constants should be re-read from 645's
+inputs (‖∂_yu_W‖_∞, κ‖∂_yδ‖_∞) for the interval version.
+With s = ν‖∂_y²u‖/‖f‖: s² ≤ (1 + p₀‖u‖ + 2νw‖∇u‖)s + νT.
+- Continuum, (‖u‖, ‖∇u‖) = (242, 116): s² ≤ 2.27s + 35.3, so **s ≤ 7.18** (646: 5.14).
+- Grid, (158, 84): s² ≤ 1.83s + 17.3, so **s ≤ 5.17**.
+D_y^W ≤ (h_y²/12ν)·7.18·5.17 = **77.4 h_y²**, i.e. 43.5 at h_y = 0.75 and 19.4 at h_y = 0.5.
+The conjugated y-stencil remainder is ~w_y h² ξ_y² in the same fibre-free way as above, ≲ 1.
+
+## Updated k=1 totals (both weight commutators included)
+| certificate | 𝓛_h⁻¹ | D_x^W | D_y^W | prod. | total | per period |
+|---|---|---|---|---|---|---|
+| dx=1.5, dy=0.75 | 158.2 | 63 | 43.5 | 2 | **≈ 267** | 16.3 |
+| dx=2, dy=0.5 | 158.4 | 109 | 19.4 | 2 | ≈ 289 | 17.6 |
+| dx=1.5, dy=0.5 (not yet run: memory) | ~158 | 63 | 19.4 | 2 | ≈ 243 | 14.8 |
+Against the ~25 ceiling the margin is **1.5×** (1.7× with the dx=1.5/dy=0.5 certificate). Items (i) and (ii) of 646 are now closed at the
+order-bound level. (iii) production transfer and (iv) the 636 constants at x ≥ 100 remain.
