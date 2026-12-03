@@ -177,3 +177,33 @@ def psi_adj(yb,NP=14,tol=1e-11,verbose=True):
     if verbose: print('adj period %d  |dY0b|/|Y0b| %.2e'%(p,d),flush=True)
     if d<tol: break
   return Y0b
+
+# ---------------- 729: Anderson acceleration of the period fixed points ----------------
+_KEYS=['z0','emg','GK','states','Qtab']
+def c2v(c): return np.concatenate([np.ascontiguousarray(c[k]).view(np.float64).ravel() if np.iscomplexobj(c[k]) else c[k].ravel() for k in _KEYS])
+_shp={'z0':((N,),False),'emg':((2*NST,),False),'GK':((NT,),False),'states':((NST,nb,NM),True),'Qtab':((NT,NM),True)}
+def v2c(v):
+  c={}; o=0
+  for k in _KEYS:
+    sh,cx=_shp[k]; n=int(np.prod(sh))*(2 if cx else 1); a=v[o:o+n]; o+=n
+    c[k]=(a.view(np.complex128) if cx else a).reshape(sh).copy()
+  return c
+def anderson(G,v0,m=6,NP=30,tol=1e-11,verbose=True,tag=''):
+  """x_{k+1} from type-II Anderson on residual f=G(x)-x. G returns (gx, aux); stops on |f|/|gx| < tol."""
+  X=[];F=[]; x=v0; aux=None
+  for k in range(NP):
+    gx,aux=G(x); f=gx-x; r=np.linalg.norm(f)/max(np.linalg.norm(gx),1e-300)
+    if verbose: print('%s AA it %d  |G(x)-x|/|G(x)| %.2e'%(tag,k,r),flush=True)
+    if r<tol: return gx,aux,k
+    X.append(gx); F.append(f); X=X[-(m+1):]; F=F[-(m+1):]
+    if len(F)==1: x=gx; continue
+    dF=np.array([F[i+1]-F[i] for i in range(len(F)-1)]).T; dX=np.array([X[i+1]-X[i] for i in range(len(X)-1)]).T
+    g,*_=np.linalg.lstsq(dF,f,rcond=None); x=gx-dX@g
+  return gx,aux,NP
+def psi_fwd_aa(Y0,**kw):
+  DC.tables(NT,NT); _,c=period_fwd(Y0,zero_carry(),A0const=True)
+  def G(v): y,c=period_fwd(Y0,v2c(v)); return c2v(c),y
+  _,y,k=anderson(G,c2v(c),tag='fwd',**kw); return y
+def psi_adj_aa(yb,**kw):
+  def G(v): Y0b,cb=period_adj(yb,v2c(v)); return c2v(cb),Y0b
+  _,Y0b,k=anderson(G,c2v(zero_carry()),tag='adj',**kw); return Y0b
