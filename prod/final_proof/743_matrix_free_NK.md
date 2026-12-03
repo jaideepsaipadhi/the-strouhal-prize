@@ -55,3 +55,24 @@ disc-only map (no deflation yet) for n = 1, 2, 4 is running now. It bounds the t
 - The rate 0.85 is set by whatever is not deflated. Deflating r ≈ 50–100 directions instead of 1 is cheap (Arnoldi, ≈ 2r maps) and should
   steepen the decay. Measuring σ₂…σ_k of Sⁿ (Lanczos k ≈ 20) and the leading Floquet multipliers comes next. It fixes N and r, and with
   them the real cost.
+
+## Measured: leading Floquet multipliers of the disc-only period map (floq.py, ARPACK k = 24, 33 min)
+|μ| = 0.9937, 0.9817, 0.9643, 0.9572, 0.9417, 0.9143, 0.8825, 0.8468, 0.8079, 0.7902 (×2), 0.7663, 0.7226, 0.6819 (×2), 0.6774,
+0.6456 (×2), 0.6420, 0.6313, 0.5849, 0.5827 (×2), 0.5796.
+
+**Reading.**
+- There is no clean gap. The slow multipliers form a dense band, which is what transport through the disc looks like.
+- Deflating r = 24 leaves ρ ≈ 0.58 per period. With the transient (σ ≲ 10), ‖(MQ)^N‖ < 0.3 needs **N ≈ 7**. That is much better than the
+  N ≈ 24 of the undeflated estimate.
+- Cost at r ≈ 30, N ≈ 7:
+  - Arnoldi on M and M\*: ≈ 2·(30 + 40) ≈ 140 maps;
+  - Z₁ Lanczos: 25·2N ≈ 350;
+  - b: ≈ 350;
+  - Z₂: ≈ 150.
+  Total ≈ **1e3 coupled period maps ≈ 60 CPU-h**, against 1.8e3: **≈ 30× cheaper**. That is feasible on this machine in ~1.5 days of
+  wall time, or 30 min on a 128-core node.
+- **The catch is b.** The deflated block costs ‖(I − Λ)⁻¹‖ ≥ 1/(1 − μ_max). The disc-only map has μ = 0.9937 and 0.9817, i.e. 160 and 55.
+  That is far above the b ≈ 9–17 budget (amplitude mode 0.94). These are the disc-only (zero exterior data) multipliers, though. The
+  coupled Ψ has the exterior closure and its own spectrum: phase μ = 1 is handled by the border, the amplitude mode is 0.94 (523/524).
+  Whether the coupled band also has unbordered multipliers above 0.95 decides b. That is the first thing to compute: Arnoldi on the
+  coupled Ψ (cpladj period map), ≈ 100 period maps.
