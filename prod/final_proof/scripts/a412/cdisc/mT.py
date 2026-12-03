@@ -17,6 +17,11 @@ if os.environ.get('ADDKE'):
 if os.environ.get('NORM')=='V':
   o2=10+3+M_+3*M_*M_+ND+nq+4*nq*nb+nb*nq+NM
   for m in range(NM): Ms[m]=Ms[m]+1e-6*np.array(d[o2+2*m*nb*nb:o2+2*m*nb*nb+nb*nb]).reshape(nb,nb)
+if os.environ.get('NORM')=='W':   # 740: vorticity L^2 (enstrophy) Gram from the exported quadrature
+  _o=10+3+M_+3*M_*M_+ND; _ri=np.array(d[_o:_o+nq]); _o+=nq; _Bd=[np.array(d[_o+k*nq*nb:_o+(k+1)*nq*nb]).reshape(nq,nb) for k in range(4)]; _wq=np.load('/tmp/quadw.npy')
+  for m in range(NM):
+    Om=-(_Bd[2]+_ri[:,None]*_Bd[1]-(m*m)*(_ri**2)[:,None]*_Bd[0]); w_=1.0 if m==0 else 2.0
+    Ms[m]=w_*(Om.T@(_wq[:,None]*Om))+1e-10*Ms[m]
 Pm=[]; Nf=[]
 for m in range(NM):
   p=PIV[m]; idx=np.r_[0:p,p+1:nb]; Pmat=np.zeros((nb,nb-1)); Pmat[idx,np.arange(nb-1)]=1; Pmat[p,:]=SV[m][idx]+SV[m][p]*0
