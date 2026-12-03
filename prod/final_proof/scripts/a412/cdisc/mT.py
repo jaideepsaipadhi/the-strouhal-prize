@@ -9,11 +9,14 @@ CVf=open(cv,'rb'); PIV=np.fromfile(CVf,np.int64,NM); SV=np.fromfile(CVf,np.float
 # mass matrices: read from c48U.bin export (dense Ms per m) -- same as libdisc reads; offset as in disc_init
 d=np.memmap(f,np.float64,'r'); M_,ND=h[5],h[8]; o=10+3+M_+3*M_*M_+ND; nq=h[1]; o+=nq+4*nq*nb+nb*nq; o+= NM  # CID (longs, same width)
 Ms=[]; 
-for m in range(NM): Ms.append(np.array(d[o:o+nb*nb]).reshape(nb,nb)); o+=2*nb*nb
+for m in range(NM): Ms.append(np.array(d[o+(nb*nb if os.environ.get('NORM')=='V' else 0):o+nb*nb+(nb*nb if os.environ.get('NORM')=='V' else 0)]).reshape(nb,nb)); o+=2*nb*nb
 # P_m: R^{nb-1} -> R^nb, insert pivot = sv . x (fill)
 v0p=np.fromfile(open(cv,'rb'),np.float64)[NM+2*NM*nb]
 if os.environ.get('ADDKE'):
   for m in range(1,NM): Ms[m]=Ms[m].copy(); Ms[m][PIV[m],PIV[m]]+=m*v0p**2
+if os.environ.get('NORM')=='V':
+  o2=10+3+M_+3*M_*M_+ND+nq+4*nq*nb+nb*nq+NM
+  for m in range(NM): Ms[m]=Ms[m]+1e-6*np.array(d[o2+2*m*nb*nb:o2+2*m*nb*nb+nb*nb]).reshape(nb,nb)
 Pm=[]; Nf=[]
 for m in range(NM):
   p=PIV[m]; idx=np.r_[0:p,p+1:nb]; Pmat=np.zeros((nb,nb-1)); Pmat[idx,np.arange(nb-1)]=1; Pmat[p,:]=SV[m][idx]+SV[m][p]*0
