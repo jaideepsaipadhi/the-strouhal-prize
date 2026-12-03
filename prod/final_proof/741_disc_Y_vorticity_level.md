@@ -29,3 +29,10 @@ L² and has to be recomputed in vorticity L². So this is not yet a verdict.
   refined basis (gal_newton, 4.6 GB peak), which is feasible here.
 - Use the exact first-derivative interpolation constant in place of (h/πp). That is ≈ 0.5–0.7× for p = 10 (to be computed as in 509f).
 - Interface jumps: already small (≤ 1.7e-6 each).
+
+## Correction: the radial constant was optimistic
+For H¹ test functions the right element constant is the Legendre projection bound ‖φ − Π_pφ‖_{L²(K)} ≤ (h/2)/√((p+1)(p+2))·‖φ′‖.
+At p = 10 that is h/23.0, versus the h/31.4 used above. Matching C¹ across nodes, as the Galerkin space requires, costs a little more
+(patch constant). Corrected radial: ≈ 2.63e-5·1.37 ≈ **3.6e-5**. Disc ≈ **5.1e-5**, total Y ≈ **8.6e-5** (1.3× the old-norm budget).
+The "exact constant" lever is therefore gone. The real lever is radial resolution in the wake band 20 ≤ r ≤ 40: p = 12 should cut ‖r_w‖
+there by roughly an order of magnitude if the orbit is resolved, and that needs a new orbit solve.
