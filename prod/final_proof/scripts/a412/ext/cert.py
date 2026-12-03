@@ -2,6 +2,8 @@
 import numpy as np, sys, os, time
 exec(open('tneum.py').read().split("rng=np.random")[0])
 gi=float(os.environ.get('GI','1.0')); go=float(os.environ.get('GO','1.0')); g=gi
+if os.environ.get('PSIPHYS'):   # 730: stream function in physical variables
+  _ph=np.exp(1j*kap*Xg).ravel(); Lap=(sp.diags(np.conj(_ph))@(sp.kron(D2g(x),J1)+sp.kron(I1,D2g(y)))@sp.diags(_ph)).tocsc()
 B=sp.bmat([[A0,Cy],[sp.identity(N),Lap]],format='csc')
 Dout=sp.diags(np.r_[Wt,go*Wt]); Din_inv=sp.diags(np.r_[Wi,Wi/gi])
 Bw=(Dout@B@Din_inv).tocsc()
