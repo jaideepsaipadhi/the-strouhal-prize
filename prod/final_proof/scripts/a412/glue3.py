@@ -2,7 +2,7 @@
 import numpy as np, sys, os
 fa,fb=sys.argv[1],sys.argv[2]; ORB=sys.argv[3] if len(sys.argv)>3 else '/tmp/R48M176d/orbit.npz'
 os.environ.update(RO='48',MM='64',NTG='256',KO='10',BCR='ext',H='0.1',M='3',K='3',RREF='1.5',PG='10',RWALL='1',GAL_R='48',GAL_BC_G='/tmp/g48_M176.npz',GAL_BC_M0='DTN',GAL_RE='50')
-_argv=sys.argv; sys.argv=['i',ORB,'6,10,176,10,G8:2:24:3,Z8.0:96','none']
+_argv=sys.argv; sys.argv=['i',ORB,os.environ.get('OSIZE','6,10,176,10,G8:2:24:3,Z8.0:96'),'none']
 _g={'__file__':os.path.abspath('integ5.py'),'__name__':'x'}; exec(open('integ5.py').read().split("for k in range(-KO, KO + 1):")[0],_g); sys.argv=_argv
 rq=_g['rq']; mvO=_g['mv'].astype(int); KGO=_g['KG']; OmO=_g['Om']; urO=_g['ur_']; utO=_g['ut_']; zO=_g['z_'].copy(); zO[KGO]+=_g['bz'][KGO]
 a=np.load(fa); b=np.load(fb); K=int(b['K']); M=int(b['M']); Om=float(b['Om']); R=48.; nu=0.04

@@ -33,3 +33,8 @@ still has to be recomputed in the new norm (dense run).
 Caveat: the gluing and strip terms were measured with the round-4 orbit (d). The closure g₄ is unchanged and the orbit moved by
 ≲ 1e-6 at r = 48, so they should carry over, but they should be re-run on f for the record.
 Next levers if needed: the m-tail (M = 176 → 200+, memory-bound), and the outer 3-wide elements (G8:2, which OOMs without mmap; now feasible).
+
+## Re-run on the refined orbit f (caveat closed)
+glue3.py with the orbit-f velocity and vorticity (OSIZE = 9,10,176,10,G8:2:40:3): the ∇-level transport residual is **1.593e-5** (1.590e-5
+on d) and production is 1.18e-6, both unchanged to 3 digits. The strip residual (wvprime/whm1) depends only on W and not on the disc orbit,
+so 1.16e-5 stands. **Total Y ≈ 5.5e-5 confirmed on orbit f.**
