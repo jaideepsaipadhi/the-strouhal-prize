@@ -19,10 +19,9 @@ is computable.
 | 144 | 20 | 18.35 | 16.73 |
 | 150 | 14 | 18.38 | 16.78 |
 | 154 | 10 | 18.37 | 16.82 |
-All 16 starts (Δs ≈ 1.0), in steps: s₀ = 0, 10, 21, 31, 41, 51, 62, 72, 82, 92, 103, 113, 133, 144, 150, 154 →
-‖Ũ(T,s₀)‖_E = 18.01, 18.03, 18.07, 18.09, 18.12, 18.15, 18.17, 18.20, 18.22, 18.23, 18.26, 18.27, 18.32, 18.35, 18.38, 18.37.
-The values increase monotonically and gently in s₀. **max = 18.38 ⇒ m̃ ≤ 18.4 (all 16 starts computed).** (The grid has s₀ = 123 from
-the first batch, 18.3, and 150/154 near the end, so the largest gap is 1.0 in time.)
+All 16 starts (Δs ≈ 1.0), in steps: s₀ = 0, 10, 21, 31, 41, 51, 62, 72, 82, 92, 103, 113, 123, 133, 144, 150, 154 →
+‖Ũ(T,s₀)‖_E = 18.01, 18.03, 18.07, 18.09, 18.12, 18.15, 18.17, 18.20, 18.22, 18.23, 18.26, 18.27, 18.30, 18.32, 18.35, 18.38, 18.37.
+The values increase monotonically and gently in s₀. **max = 18.38 ⇒ m̃ ≤ 18.4 (all 16 starts computed).** (17 starts; the largest gap is 1.1 in time, so the gap factor is e^{1.05·1.1} = 3.2: M_T ≲ 59.)
 
 **Where the growth sits.** The top singular vector of the 1-step map is low m (m = 1, 2, 3 carry 49%, 30% and 11% of the input energy).
 Its coefficients are concentrated on the last element's dofs near r = 48, the Oseen boundary rows.
