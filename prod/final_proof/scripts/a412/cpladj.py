@@ -188,17 +188,24 @@ def v2c(v):
     sh,cx=_shp[k]; n=int(np.prod(sh))*(2 if cx else 1); a=v[o:o+n]; o+=n
     c[k]=(a.view(np.complex128) if cx else a).reshape(sh).copy()
   return c
-def anderson(G,v0,m=6,NP=30,tol=1e-11,verbose=True,tag=''):
-  """x_{k+1} from type-II Anderson on residual f=G(x)-x. G returns (gx, aux); stops on |f|/|gx| < tol."""
+def anderson(G,v0,m=4,NP=30,tol=1e-11,verbose=True,tag=''):
+  """type-II Anderson on f=G(x)-x, memory-light: Gram matrix of residual differences, no dense difference arrays."""
   X=[];F=[]; x=v0; aux=None
   for k in range(NP):
-    gx,aux=G(x); f=gx-x; r=np.linalg.norm(f)/max(np.linalg.norm(gx),1e-300)
+    gx,aux=G(x); f=gx-x; r=np.linalg.norm(f)/max(np.linalg.norm(gx),1e-300); del x
     if verbose: print('%s AA it %d  |G(x)-x|/|G(x)| %.2e'%(tag,k,r),flush=True)
     if r<tol: return gx,aux,k
     X.append(gx); F.append(f); X=X[-(m+1):]; F=F[-(m+1):]
-    if len(F)==1: x=gx; continue
-    dF=np.array([F[i+1]-F[i] for i in range(len(F)-1)]).T; dX=np.array([X[i+1]-X[i] for i in range(len(X)-1)]).T
-    g,*_=np.linalg.lstsq(dF,f,rcond=None); x=gx-dX@g
+    n=len(F)-1
+    if n==0: x=gx.copy(); continue
+    Gm=np.zeros((n,n)); b=np.zeros(n)
+    for i in range(n):
+      di=F[i+1]-F[i]; b[i]=di@f
+      for j in range(i,n): Gm[i,j]=Gm[j,i]=di@(F[j+1]-F[j])
+      del di
+    g=np.linalg.lstsq(Gm+1e-14*np.trace(Gm)*np.eye(n),b,rcond=None)[0]
+    x=gx.copy()
+    for i in range(n): x-=g[i]*(X[i+1]-X[i])
   return gx,aux,NP
 def psi_fwd_aa(Y0,**kw):
   DC.tables(NT,NT); _,c=period_fwd(Y0,zero_carry(),A0const=True)

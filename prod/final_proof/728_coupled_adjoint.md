@@ -36,3 +36,14 @@ Forward: 16 Picard periods on Y = fill(tv) (|Δy|/|y| per period: 1.4, 2.4, 2.3,
 Observation that matters for cost: both iterations show the same profile — ~8 periods of transport transient (strip
 flush-out, nilpotent-like) followed by geometric decay at ≈0.2–0.5/period. Picard to 1e-10 needs ~25 periods; the
 tail is a handful of slow modes, so Anderson/GMRES on the carry should cut Ψ and Ψ\* to ~12 periods each. Not done yet.
+
+## 729 addendum: Anderson on the period carry does not pay
+Type-II Anderson (m=4, memory-light Gram form) on the full carry vector (z0, emissions, Γ, states, Q table), forward, Y = fill(tv).
+Residual |G(x) − x|/|G(x)| per iteration:
+1.73, .94, .18, .25, .08, .12, .032, .015, 7.7e-3, 4.7e-3, 2.8e-3.
+That is ≈0.6 per iteration after the transient. It is no better than plain Picard, whose |Δy| reached 2e-5 at period 14.
+The reason is structural: the carry dynamics is dominated by transport through the strip and the emission history. That is a
+shift-like (nearly nilpotent) operator, and Anderson extrapolation gains little on it.
+Decision: keep plain Picard, about 16 periods for 1e-5 and about 25 for 1e-10. For the dense columns this matters less, because
+697's interface factorization Ψ = Ψ₀ + G_T(I−L)⁻¹F̃Γ₀ already removes the per-column period iteration. The period loop is only needed
+for the few right-hand sides (F, and the adjoint data for Y₀/Φ*).
