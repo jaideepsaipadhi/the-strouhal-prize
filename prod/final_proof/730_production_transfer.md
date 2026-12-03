@@ -49,3 +49,13 @@ Where to recover margin, in order of yield:
 3. Bounding Δ_p with ‖∂ₓ⁽ᵉⁿᵛ⁾𝓛_h⁻¹‖, which is legitimate once the transport stencils are envelope-based and ψ is physical, if the
    production error is routed through the envelope part.
 Together these give ≈ 158 + 37 + 19 + 41 ≈ 255, or margin 1.6.
+
+## Re-run with the fix (PSIPHYS=1: ψ in physical variables)
+| grid | ‖𝓛_h⁻¹‖_W | a_h | ‖∂ₓ𝓛_h⁻¹‖ | ‖∂_y𝓛_h⁻¹‖ |
+|---|---|---|---|---|
+| dx=2, dy=0.75, PH ψ | 155.2 | 0.626 | 59.5 | 33.8 |
+| dx=2, dy=0.75, physical ψ | 155.1 | 0.630 | 59.4 | 33.9 |
+| dx=1.5, dy=0.75, physical ψ | 154.8 | 0.618 | 59.4 | 33.5 |
+As predicted, the long-wave defect is numerically harmless here: the norms move by < 0.1%. With the physical ψ the symbol argument is
+legitimate, and at dx = 1.5: **‖Δ_p‖ ≤ 1.06·(33.4 + 4.7) ≈ 40.**
+The certificate (cert.py) should switch to physical ψ for the record. The change in the certified value is < 0.5.

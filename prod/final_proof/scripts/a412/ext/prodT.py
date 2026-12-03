@@ -1,7 +1,14 @@
 # 730: grid norms for the production transfer: a_h = ||L_h^-1 M_|gradOm| ||_W,  c_h = ||grad_phys L_h^-1||_W,  ||L_h^-1||_W
 exec(open('/home/claude/work/ext/tneum.py').read().split("rng=np.random")[0])
 import scipy.sparse.linalg as spl
-FLh=spl.splu(Lap.conj().T.tocsc().astype(complex))
+import os
+if os.environ.get('PSIPHYS'):
+  LP=(sp.kron(D2g(x),J1)+sp.kron(I1,D2g(y))).tocsc(); FP=spl.splu(LP); FPh=spl.splu(LP.T.tocsc()); ph=np.exp(1j*kap*Xg).ravel()
+  class _FP:
+    def __init__(s,F): s.F=F
+    def solve(s,w): v=ph*w; return np.conj(ph)*(s.F.solve(np.ascontiguousarray(v.real))+1j*s.F.solve(np.ascontiguousarray(v.imag)))
+  FL=_FP(FP); FLh=_FP(FPh)
+else: FLh=spl.splu(Lap.conj().T.tocsc().astype(complex))
 CyH=Cy.conj().T.tocsr()
 def Tu(z): return FA.solve(Cy@(-FL.solve(z)))
 def TuH(z): return -FLh.solve(CyH@FAh.solve(z))
