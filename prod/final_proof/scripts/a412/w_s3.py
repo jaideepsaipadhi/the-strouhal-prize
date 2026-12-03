@@ -342,6 +342,12 @@ if os.environ.get('RESID'):                             # 505: off-node strong r
     bands = [(40, 45), (45, 50), (50, 55), (55, 60)] + bands[1:]
     for (x0_, x1_) in bands:
         m_ = fin & (np.where(fin, xf, -1) >= x0_) & (np.where(fin, xf, -1) <= x1_)
+        if os.environ.get('RESL2'):
+            XX = np.where(fin, xf, np.nan).reshape(ns, ne); YY = yv.reshape(ns, ne)
+            dxA = np.abs(np.gradient(XX, axis=0)); dyA = np.abs(np.gradient(YY, axis=1)); wA = np.nan_to_num(dxA * dyA).ravel()
+            edge = np.abs(ef) > 0.9 * EM
+            print('RESL2 x in [%g, %g]: ' % (x0_, x1_) + ' '.join('%s %.1e' % (kk, np.sqrt((abs(v[m_]) ** 2 * wA[m_]).sum())) for kk, v in res.items())
+                  + ' | edge(|eta|>0.9EM) ps1 %.1e  interior ps1 %.1e' % (np.sqrt((abs(res['ps1'][m_ & edge]) ** 2 * wA[m_ & edge]).sum()), np.sqrt((abs(res['ps1'][m_ & ~edge]) ** 2 * wA[m_ & ~edge]).sum())), flush=True)
         print('RES x in [%g, %g]: ' % (x0_, x1_) + ' '.join('%s %.1e' % (kk, abs(v[m_]).max()) for kk, v in res.items()), flush=True)
     sys.exit(0)
 import gc as _gc
