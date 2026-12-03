@@ -394,3 +394,104 @@ void disc_filt(const double *xre, const double *xim, double tau_, double *out) {
     for (long i = 0; i < ny; i++) { out[i] = creal(z[i]); out[ny + i] = cimag(z[i]); } free(x); free(z); }
 void disc_Fe(const double *yre, const double *yim, double t, double *out) { long ny = ny_; cplx *y = malloc(ny * sizeof(cplx)), *a = malloc(ny * sizeof(cplx));
     for (long i = 0; i < ny; i++) y[i] = yre[i] + I * yim[i]; Fexp(y, t, a); for (long i = 0; i < ny; i++) { out[i] = creal(a[i]); out[ny + i] = cimag(a[i]); } free(y); free(a); }
+
+/* 727: discrete adjoint of the (homogeneous, linear) Radau/Lobatto SDC disc step, w.r.t. <a,b> = Re sum conj(a_i) b_i over the full
+   complex nb x NM state.  Per-m block maps (Fimp, implicit_d, Fexp post-solve) are materialised as dense real nb x nb matrices by probing;
+   the m-coupling part of Fexp (bmul, curl, FFT products with the base flow, Pw projection, Oseen m+-1 terms) is transposed by hand. */
+static double *PostM = NULL, *FimpM = NULL; static double *ImpM[16]; static double ImpD[16]; static int nImp = 0;
+static void post_lin(cplx *v, long m) { Tt(v, m); bsolve(LMf + m * nb * (KB + 1), v); msm(v, m); fill(v, m);
+    if (m == 0 && NGB) v[PIV[0]] = 0; if (m == 0 && NFX) for (long i = 0; i < nb; i++) v[i] = 0; }
+static void adj_probe(int kind, double d, double *Mout) {   /* Mout[m][i*nb+j] = column j */
+    long ny = ny_; cplx *e = calloc(ny, sizeof(cplx)), *o = malloc(ny * sizeof(cplx)), *o0 = malloc(ny * sizeof(cplx));
+    cplx ga_s = GA_NODE; cplx qn_s[4096]; memcpy(qn_s, QN, sizeof(qn_s)); GA_NODE = 0; memset(QN, 0, sizeof(QN));
+    if (kind == 1) implicit(e, d, o0); else memset(o0, 0, ny * sizeof(cplx));
+    for (long j = 0; j < nb; j++) { for (long m = 0; m < NM; m++) e[j * NM + m] = 1;
+        if (kind == 0) Fimp(e, o); else implicit(e, d, o);
+        for (long m = 0; m < NM; m++) { e[j * NM + m] = 0; for (long i = 0; i < nb; i++) Mout[m * nb * nb + i * nb + j] = creal(o[i * NM + m] - o0[i * NM + m]); } }
+    GA_NODE = ga_s; memcpy(QN, qn_s, sizeof(qn_s)); free(e); free(o); free(o0);
+}
+static void adj_init(void) {
+    if (PostM) return; if (FR0 || M0S || M0Q >= 0 || NF || NFS || SPS > 0 || getenv("NONLIN")) { fprintf(stderr, "adjoint: unsupported flags\n"); exit(1); }
+    long S = nb * nb; PostM = malloc(NM * S * 8); FimpM = malloc(NM * S * 8);
+    #pragma omp parallel for schedule(static)
+    for (long m = 0; m < NM; m++) { cplx v[nb]; for (long j = 0; j < nb; j++) { memset(v, 0, sizeof v); v[j] = 1; post_lin(v, m); for (long i = 0; i < nb; i++) PostM[m * S + i * nb + j] = creal(v[i]); } }
+    adj_probe(0, 0, FimpM);
+}
+static double *impM(double d) { for (int k = 0; k < nImp; k++) if (ImpD[k] == d) return ImpM[k];
+    ImpD[nImp] = d; ImpM[nImp] = malloc(NM * nb * nb * 8); adj_probe(1, d, ImpM[nImp]); return ImpM[nImp++]; }
+static void blockT(const double *Mb_, const cplx *z, cplx *out, int acc) {   /* out_m (+)= M_m^T z_m */
+    #pragma omp parallel for schedule(static)
+    for (long m = 0; m < NM; m++) { const double *A = Mb_ + m * nb * nb; cplx s[nb]; memset(s, 0, sizeof s);
+        for (long i = 0; i < nb; i++) { cplx zi = z[i * NM + m]; if (zi == 0) continue; const double *Ai = A + i * nb; for (long j = 0; j < nb; j++) s[j] += Ai[j] * zi; }
+        for (long j = 0; j < nb; j++) { if (acc) out[j * NM + m] += s[j]; else out[j * NM + m] = s[j]; } }
+}
+static cplx *aV = NULL, *aP[4], *aT, *aOm, *aOmr; static double *aN, *ag;
+static void c2rT(const double *f, cplx *C) {   /* C (nq x NM) = adjoint of tophys */
+    memcpy(Nph, f, nq * NTG * 8); fftw_execute_dft_r2c(pr2c, Nph, spec);
+    for (long q = 0; q < nq; q++) for (long m = 0; m < NM; m++) { cplx s = spec[q * NH + m]; C[q * NM + m] = (m == 0) ? creal(s) : 2.0 * s; }
+}
+static void FexpT(const cplx *z, double t, cplx *out) {
+    long ny = ny_, sz = nq * NTG;
+    if (!aV) { aV = malloc(ny * sizeof(cplx)); for (int d = 0; d < 4; d++) aP[d] = malloc(nq * NM * sizeof(cplx)); aT = malloc(nq * NM * sizeof(cplx));
+        aOm = malloc(nq * NM * sizeof(cplx)); aOmr = malloc(nq * NM * sizeof(cplx)); aN = malloc(sz * 8); ag = malloc(sz * 8); }
+    blockT(PostM, z, aV, 0);
+    for (long i = 0; i < ny; i++) out[i] = 0;
+    if (OSE) { double c = 0.25 * OSU * OSR * V0P; cplx s[NM], ob[NM]; for (long m = 0; m < NM; m++) { s[m] = (m > 0) ? aV[BIX(m) * NM + m] : 0; ob[m] = 0; }
+        for (long m = 1; m < NM; m++) { ob[m - 1] += c * s[m]; if (m + 1 < NM) ob[m + 1] += c * s[m]; }
+        for (long m = 0; m < NM; m++) for (long j = 0; j < nb; j++) out[j * NM + m] -= LRg[m * nb + j] * ob[m]; }
+    /* tmpbar = -Pw^T vbar */
+    #pragma omp parallel for schedule(static)
+    for (long q = 0; q < nq; q++) { cplx *tq = aT + q * NM; for (long m = 0; m < NM; m++) tq[m] = 0;
+        for (long n = 0; n < nb; n++) { double w = Pw[n * nq + q]; if (w == 0.0) continue; const cplx *vn = aV + n * NM; for (long m = 0; m < NM; m++) tq[m] -= w * vn[m]; } }
+    for (long q = 0; q < nq; q++) { cplx *s = spec + q * NH; memset(s, 0, NH * sizeof(cplx)); for (long m = 0; m < NM; m++) s[m] = aT[q * NM + m] / (double)NTG * (m == 0 ? 1.0 : 0.5); }
+    fftw_execute_dft_c2r(pc2r, spec, aN);
+    bg_at(t); static int noom = -1; if (noom < 0) noom = getenv("NOOM") ? 1 : 0;
+    for (long i = 0; i < sz; i++) ag[i] = bgc[0][i] * aN[i]; c2rT(ag, aOmr);
+    for (long i = 0; i < sz; i++) ag[i] = bgc[1][i] * aN[i]; c2rT(ag, aOm);
+    for (long i = 0; i < nq * NM; i++) aOm[i] *= -I * (double)(i % NM) * ri[i / NM];
+    if (noom) { memset(aP[0], 0, nq * NM * sizeof(cplx)); memset(aP[1], 0, nq * NM * sizeof(cplx)); }
+    else { for (long i = 0; i < sz; i++) ag[i] = bgc[2][i] * aN[i]; c2rT(ag, aP[0]); for (long i = 0; i < nq * NM; i++) aP[0][i] *= -I * (double)(i % NM) * ri[i / NM];
+           for (long i = 0; i < sz; i++) ag[i] = -bgc[3][i] * aN[i]; c2rT(ag, aP[1]); }
+    memset(aP[2], 0, nq * NM * sizeof(cplx)); memset(aP[3], 0, nq * NM * sizeof(cplx));
+    for (long q = 0; q < nq; q++) { double r1 = ri[q], r2 = r1 * r1, r3 = r2 * r1;
+        for (long m = 0; m < NM; m++) { long i = q * NM + m; double m2 = (double)(m * m); cplx ob = aOm[i], orb = aOmr[i];
+            aP[2][i] -= ob; aP[1][i] -= r1 * ob; aP[0][i] += m2 * r2 * ob;
+            aP[3][i] -= orb; aP[2][i] -= r1 * orb; aP[1][i] += (r2 + m2 * r2) * orb; aP[0][i] -= 2 * m2 * r3 * orb; } }
+    #pragma omp parallel for schedule(static)
+    for (long n = 0; n < nb; n++) { cplx *on = out + n * NM;
+        for (int d = 0; d < 4; d++) { const double *B = Bd[d]; const cplx *Pd = aP[d];
+            for (long q = 0; q < nq; q++) { double b = B[q * nb + n]; if (b == 0.0) continue; const cplx *pq = Pd + q * NM; for (long m = 0; m < NM; m++) on[m] += b * pq[m]; } } }
+}
+/* in place: x <- S_st^T x, S_st the linear part of disc_step(st) */
+void disc_stepT(long st, double *xre, double *xim) {
+    adj_init(); long ny = ny_; double t = st * H; int Mn = (int)M;
+    cplx *yb = calloc(ny, sizeof(cplx)), *r = malloc(ny * sizeof(cplx)), *tmp_ = malloc(ny * sizeof(cplx));
+    cplx *Wb[Mn], *LIb[Mn], *NEb[Mn], *LInb[Mn], *NEnb[Mn], *Wnb[Mn];
+    for (int m = 0; m < Mn; m++) { Wb[m] = calloc(ny, sizeof(cplx)); LIb[m] = calloc(ny, sizeof(cplx)); NEb[m] = calloc(ny, sizeof(cplx)); LInb[m] = calloc(ny, sizeof(cplx)); NEnb[m] = calloc(ny, sizeof(cplx)); Wnb[m] = calloc(ny, sizeof(cplx)); }
+    for (long i = 0; i < ny; i++) Wnb[Mn - 1][i] = xre[i] + I * xim[i];   /* output = W_{K}[M-1] */
+    for (int kk = K - 1; kk >= 0; kk--) {
+        for (int m = 0; m < Mn; m++) { memset(LIb[m], 0, ny * sizeof(cplx)); memset(NEb[m], 0, ny * sizeof(cplx)); memset(LInb[m], 0, ny * sizeof(cplx)); memset(NEnb[m], 0, ny * sizeof(cplx)); }
+        for (int m = Mn - 1; m >= 1; m--) {
+            blockT(FimpM, LInb[m], Wnb[m], 1); FexpT(NEnb[m], t + tau[m] * H, tmp_); for (long i = 0; i < ny; i++) Wnb[m][i] += tmp_[i];
+            double d = rnd14(H * QD[m * M + m]); blockT(impM(d), Wnb[m], r, 0);
+            for (long i = 0; i < ny; i++) { cplx rb = r[i]; yb[i] += rb;
+                for (int j = 0; j < Mn; j++) { LIb[j][i] += H * Q[m * M + j] * rb; NEb[j][i] += H * Q[m * M + j] * rb; }
+                for (int j = 1; j < m; j++) { LInb[j][i] += H * QD[m * M + j] * rb; LIb[j][i] -= H * QD[m * M + j] * rb; }
+                LIb[m][i] -= H * QD[m * M + m] * rb;
+                for (int j = 0; j < m; j++) { NEnb[j][i] += H * QE[m * M + j] * rb; NEb[j][i] -= H * QE[m * M + j] * rb; } } }
+        for (long i = 0; i < ny; i++) { LIb[0][i] += LInb[0][i]; NEb[0][i] += NEnb[0][i]; yb[i] += Wnb[0][i]; }
+        for (int j = 0; j < Mn; j++) { blockT(FimpM, LIb[j], Wb[j], 0); FexpT(NEb[j], t + tau[j] * H, tmp_); for (long i = 0; i < ny; i++) Wb[j][i] += tmp_[i]; }
+        for (int m = 0; m < Mn; m++) { cplx *s_ = Wb[m]; Wb[m] = Wnb[m]; Wnb[m] = s_; memset(Wb[m], 0, ny * sizeof(cplx)); }   /* Wnb now holds bar of this sweep's input */
+    }
+    for (int m = Mn - 2; m >= 0; m--) { double d = rnd14(H * (tau[m + 1] - tau[m])); blockT(impM(d), Wnb[m + 1], r, 0);
+        FexpT(r, t + tau[m] * H, tmp_); for (long i = 0; i < ny; i++) Wnb[m][i] += r[i] + d * tmp_[i]; }
+    for (long i = 0; i < ny; i++) { yb[i] += Wnb[0][i]; xre[i] = creal(yb[i]); xim[i] = cimag(yb[i]); }
+    for (int m = 0; m < Mn; m++) { free(Wb[m]); free(LIb[m]); free(NEb[m]); free(LInb[m]); free(NEnb[m]); free(Wnb[m]); } free(yb); free(r); free(tmp_);
+}
+void disc_adjtest(int kind, int tr, double t, double d, const double *xre, const double *xim, double *out) {   /* 727 debug: op or its adjoint */
+    adj_init(); long ny = ny_; cplx *x = malloc(ny * sizeof(cplx)), *o = malloc(ny * sizeof(cplx)); for (long i = 0; i < ny; i++) x[i] = xre[i] + I * xim[i];
+    if (kind == 0) { if (tr) blockT(FimpM, x, o, 0); else Fimp(x, o); }
+    else if (kind == 1) { if (tr) FexpT(x, t, o); else Fexp(x, t, o); }
+    else { if (tr) blockT(impM(d), x, o, 0); else { GA_NODE = 0; memset(QN, 0, sizeof(QN)); implicit(x, d, o); } }
+    for (long i = 0; i < ny; i++) { out[i] = creal(o[i]); out[ny + i] = cimag(o[i]); } free(x); free(o);
+}
