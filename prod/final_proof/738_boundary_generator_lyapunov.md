@@ -29,3 +29,18 @@ coordinates. It sets K_m = R⁻¹ − I, so L_m = −K_m is the viscous + Oseen-
   everything computed so far. It is a decision for later, not something to do silently.
 - **Recommendation stands (737).** Run the NK in the step-augmented G_K (K = 2). It is cheap and keeps the stepper, and it absorbs most of
   the transient: 14.4 → 2.49 at K = 1. The per-m data above predict the residual transient: ‖R‖_E ≤ 4.3, which decays with m.
+
+## Addendum: the missing energy is not the exterior potential energy
+Test: add β·m|ψ_p|² to the Gram, the exterior potential-flow energy of a boundary value ψ(R) up to normalisation, and scan β.
+
+| β | 0.01 | 0.1 | 1 | 10 | 100 |
+|---|---|---|---|---|---|
+| one-step gain | 14.45 | 14.76 | 17.60 | 35.0 | 102 |
+
+The gain only gets worse. The worst input has small ψ(R) (0.04), and the step manufactures a large one (5.9). So weighting ψ(R) penalises
+the output, not the input. In the continuum, a sheet just inside R whose ψ(R) is small induces only a small exterior field. A one-step jump
+to ψ(R) = O(1) is therefore not physical: the energy is created by the discrete closure (CVEC fill plus Oseen rank-one rows), not moved in
+from an uncounted exterior.
+This strengthens 738's conclusion. The exact fix is a closure redesign, and in the meantime G_K is the norm to use. The kept-space columns
+of the dense run are smooth and do not live on this near-null set, so the artefact enters only through the sup-type constants: m̃, Γ, Γ*, Φ*.
+Those are exactly the ones G_K handles.
