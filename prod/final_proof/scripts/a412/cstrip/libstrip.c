@@ -85,3 +85,37 @@ void ls_step(double *Z,long NV,double t,double dt,const double *UE,const double 
   for(long v=0;v<NV;v++){ double *z=Z+v*N,*a=S1+v*N,*b=S2+v*N,*c=S3+v*N,*d=S4+v*N; for(long q=0;q<N;q++) z[q]+=dt/6*(a[q]+2*b[q]+2*c[q]+d[q]);
     if(lost) lost[v]=dt/6*(L[v*4]+2*L[v*4+1]+2*L[v*4+2]+L[v*4+3]); }
   free(L); }
+
+/* 728: adjoint of the cons-form strip step w.r.t. sum_q a_q b_q (plain l2 on the grid), inputs (z, ue, ve), outputs (z', lost). */
+static double *Gx,*Gy,*gfx,*gfy,*gux,*guy;
+static void bsT(double *zb){   /* zb += bsm * K^T(gux,guy); K odd => K^T = -K */
+  memset(pad,0,px*py*8); for(long i=0;i<nx;i++) for(long j=0;j<ny;j++) pad[i*py+j]=gux[i*ny+j];
+  fftw_execute(pf); for(long i=0;i<px*nc;i++) tmpc[i]=spec[i]*FKX[i];
+  memset(pad,0,px*py*8); for(long i=0;i<nx;i++) for(long j=0;j<ny;j++) pad[i*py+j]=guy[i*ny+j];
+  fftw_execute(pf); for(long i=0;i<px*nc;i++) spec[i]=spec[i]*FKY[i]+tmpc[i]; fftw_execute(pbx);
+  for(long i=0;i<nx;i++) for(long j=0;j<ny;j++){ long q=i*ny+j; zb[q]-=(bsm?bsm[q]:1)*pad[i*py+j]/(px*py); } }
+/* given rbar (N) and lbar: zb += R^T, ueb/veb += (if non-NULL). base at t already. */
+static void rhsT(const double *rb,double lb,double *zb,double *ueb,double *veb){
+  if(!CONS){ fprintf(stderr,"rhsT: cons only\n"); exit(1); }
+  if(!Gx){ Gx=malloc(N*8); Gy=malloc(N*8); gfx=malloc(N*8); gfy=malloc(N*8); gux=malloc(N*8); guy=malloc(N*8); }
+  memset(Gx,0,N*8); memset(Gy,0,N*8);
+  for(long j=0;j<ny;j++){ long q=(nx-1)*ny+j; double c=Ut[q]*rb[q]/h; zb[q]-=c; zb[q-ny]+=c; }
+  for(long i=1;i<nx-1;i++) for(long j=1;j<ny-1;j++){ double m=rb[i*ny+j]; Gx[i*ny+j]-=m/h; Gx[(i-1)*ny+j]+=m/h; Gy[i*(ny-1)+j]-=m/h; Gy[i*(ny-1)+j-1]+=m/h; }
+  if(lb!=0){ for(long j=1;j<ny-1;j++){ double o1=own?own[1*ny+j]:1, o2=own?own[(nx-2)*ny+j]:1; Gx[j]-=h*lb*o1; Gx[(nx-2)*ny+j]+=h*lb*o2; }
+    for(long i=1;i<nx-2;i++){ double o1=own?own[i*ny+ny-2]:1, o2=own?own[i*ny+1]:1; Gy[i*(ny-1)+ny-2]+=h*lb*o1; Gy[i*(ny-1)]-=h*lb*o2; } }
+  memset(gfx,0,N*8); memset(gfy,0,N*8);
+  for(long i=0;i<nx-1;i++) for(long j=0;j<ny;j++){ long q=i*ny+j; double g=Gx[q]; gfx[q+ny]+=0.5*g; gfx[q]+=0.5*g; zb[q+ny]-=nu*g/h; zb[q]+=nu*g/h; }
+  for(long i=0;i<nx;i++) for(long j=0;j<ny-1;j++){ long q=i*ny+j; double g=Gy[i*(ny-1)+j]; gfy[q+1]+=0.5*g; gfy[q]+=0.5*g; zb[q+1]-=nu*g/h; zb[q]+=nu*g/h; }
+  for(long q=0;q<N;q++){ zb[q]+=Ut[q]*gfx[q]+Vt[q]*gfy[q]; gux[q]=Wt[q]*gfx[q]; guy[q]=Wt[q]*gfy[q]; }
+  if(ueb) for(long q=0;q<N;q++){ ueb[q]+=gux[q]; veb[q]+=guy[q]; }
+  bsT(zb); }
+/* ZB (NV x N): in zbar', out zbar.  UEB/VEB (NV x N) accumulated (+=) if non-NULL.  LB: NV lost-bars or NULL. */
+void ls_stepT(double *ZB,long NV,double t,double dt,double *UEB,double *VEB,const double *LB){
+  double *kb=malloc(N*8),*w1=malloc(N*8),*w2=malloc(N*8),*w3=malloc(N*8);
+  for(long v=0;v<NV;v++){ double *z=ZB+v*N,*ue=UEB?UEB+v*N:NULL,*ve=VEB?VEB+v*N:NULL; double lb=LB?LB[v]:0;
+    memset(w3,0,N*8); base_at(t+dt); for(long q=0;q<N;q++) kb[q]=dt/6*z[q]; rhsT(kb,dt/6*lb,w3,ue,ve);           /* w4bar */
+    memset(w2,0,N*8); base_at(t+dt/2); for(long q=0;q<N;q++) kb[q]=dt/3*z[q]+dt*w3[q]; rhsT(kb,dt/3*lb,w2,ue,ve);  /* w3bar */
+    memset(w1,0,N*8); for(long q=0;q<N;q++) kb[q]=dt/3*z[q]+dt/2*w2[q]; rhsT(kb,dt/3*lb,w1,ue,ve);              /* w2bar */
+    for(long q=0;q<N;q++){ z[q]+=w3[q]+w2[q]+w1[q]; kb[q]=dt/6*(z[q]-w3[q]-w2[q]-w1[q])+dt/2*w1[q]; }
+    base_at(t); rhsT(kb,dt/6*lb,z,ue,ve); }
+  free(kb);free(w1);free(w2);free(w3); }

@@ -417,8 +417,9 @@ static void adj_init(void) {
     for (long m = 0; m < NM; m++) { cplx v[nb]; for (long j = 0; j < nb; j++) { memset(v, 0, sizeof v); v[j] = 1; post_lin(v, m); for (long i = 0; i < nb; i++) PostM[m * S + i * nb + j] = creal(v[i]); } }
     adj_probe(0, 0, FimpM);
 }
+static void data_cols(double d, int k);
 static double *impM(double d) { for (int k = 0; k < nImp; k++) if (ImpD[k] == d) return ImpM[k];
-    ImpD[nImp] = d; ImpM[nImp] = malloc(NM * nb * nb * 8); adj_probe(1, d, ImpM[nImp]); return ImpM[nImp++]; }
+    ImpD[nImp] = d; ImpM[nImp] = malloc(NM * nb * nb * 8); adj_probe(1, d, ImpM[nImp]); data_cols(d, nImp); return ImpM[nImp++]; }
 static void blockT(const double *Mb_, const cplx *z, cplx *out, int acc) {   /* out_m (+)= M_m^T z_m */
     #pragma omp parallel for schedule(static)
     for (long m = 0; m < NM; m++) { const double *A = Mb_ + m * nb * nb; cplx s[nb]; memset(s, 0, sizeof s);
@@ -462,6 +463,30 @@ static void FexpT(const cplx *z, double t, cplx *out) {
         for (int d = 0; d < 4; d++) { const double *B = Bd[d]; const cplx *Pd = aP[d];
             for (long q = 0; q < nq; q++) { double b = B[q * nb + n]; if (b == 0.0) continue; const cplx *pq = Pd + q * NM; for (long m = 0; m < NM; m++) on[m] += b * pq[m]; } } }
 }
+
+/* 728: adjoint w.r.t. the boundary data tables QAB (NAB x NM) and GBA (NGB) */
+static cplx *QBb = NULL, *GBb = NULL; static int DACC = 0; static double *colQ[16], *colG[16], *colFQ = NULL, *colFG = NULL;
+static void data_cols(double d, int k) {   /* implicit data columns for d (slot k) */
+    long ny = ny_; cplx *e = calloc(ny, sizeof(cplx)), *o = malloc(ny * sizeof(cplx)); cplx ga_s = GA_NODE; cplx qn_s[4096]; memcpy(qn_s, QN, sizeof(qn_s));
+    long nfx = NFX; NFX = 0; GA_NODE = 1; for (long m = 0; m < NM; m++) QN[m] = 1; implicit(e, d, o);
+    colQ[k] = malloc(NM * nb * 8); colG[k] = malloc(nb * 8);
+    for (long m = 0; m < NM; m++) for (long i = 0; i < nb; i++) colQ[k][m * nb + i] = creal(o[i * NM + m]);
+    for (long i = 0; i < nb; i++) colG[k][i] = creal(o[i * NM]);
+    NFX = nfx; GA_NODE = ga_s; memcpy(QN, qn_s, sizeof(qn_s)); free(e); free(o); }
+static void fexp_cols(void) { if (colFQ) return; colFQ = calloc(NM * nb, 8); colFG = calloc(nb, 8);
+    for (long m = 1; m < NM; m++) { cplx v[nb]; memset(v, 0, sizeof v); double val = QSGN * (double)m * V0P * V0P; const double *sv_ = SV + m * nb;
+        for (long j = 0; j < nb; j++) v[j] += sv_[j] * val; ab_sub(v, m, 0.0, 1.0); bsolve(LMf + m * nb * (KB + 1), v); msm(v, m); fill(v, m); v[PIV[m]] += 1;
+        for (long i = 0; i < nb; i++) colFQ[m * nb + i] = creal(v[i]); }
+    { cplx v[nb]; memset(v, 0, sizeof v); long p = PIV[0]; for (long j = 0; j < nb; j++) if (j != p) v[j] -= bget(Mb, j, p);
+      bsolve(LMf, v); msm(v, 0); fill(v, 0); v[p] = 1; for (long i = 0; i < nb; i++) colFG[i] = creal(v[i]); } }
+static void dslot(double u, long nmax, long *j, double *w) { long jj = (long)floor(u); double ww = u - jj; if (jj < 0) { jj = 0; ww = 0; } if (jj >= nmax - 1) { jj = nmax - 2; ww = 1; } *j = jj; *w = ww; }
+static void dslotd(double u, long nmax, long *j) { long jj = (long)floor(u + 1e-9); if (jj < 0) jj = 0; if (jj >= nmax - 1) jj = nmax - 2; *j = jj; }
+static void impT_data(double d, double tn, const cplx *wb) { if (!DACC) return; int k = -1; for (int i = 0; i < nImp; i++) if (ImpD[i] == d) k = i; double *cq = colQ[k], *cg = colG[k];
+    if (NAB) { long j; double w; dslot(tn / H, NAB, &j, &w); for (long m = 1; m < NM; m++) { cplx a = 0; for (long i = 0; i < nb; i++) a += cq[m * nb + i] * wb[i * NM + m]; QBb[j * NM + m] += (1 - w) * a; QBb[(j + 1) * NM + m] += w * a; } }
+    if (NGB) { long j; double w; dslot(tn / H, NGB, &j, &w); cplx a = 0; for (long i = 0; i < nb; i++) a += cg[i] * wb[i * NM]; GBb[j] += (1 - w) * a; GBb[j + 1] += w * a; } }
+static void fexpT_data(double t, const cplx *zb) { if (!DACC) return; fexp_cols();
+    if (NAB) { long j; dslotd(t / H, NAB, &j); for (long m = 1; m < NM; m++) { cplx a = 0; for (long i = 0; i < nb; i++) a += colFQ[m * nb + i] * zb[i * NM + m]; QBb[(j + 1) * NM + m] += a / H; QBb[j * NM + m] -= a / H; } }
+    if (NGB) { long j; dslotd(t / H, NGB, &j); cplx a = 0; for (long i = 0; i < nb; i++) a += colFG[i] * zb[i * NM]; GBb[j + 1] += a / H; GBb[j] -= a / H; } }
 /* in place: x <- S_st^T x, S_st the linear part of disc_step(st) */
 void disc_stepT(long st, double *xre, double *xim) {
     adj_init(); long ny = ny_; double t = st * H; int Mn = (int)M;
@@ -472,19 +497,19 @@ void disc_stepT(long st, double *xre, double *xim) {
     for (int kk = K - 1; kk >= 0; kk--) {
         for (int m = 0; m < Mn; m++) { memset(LIb[m], 0, ny * sizeof(cplx)); memset(NEb[m], 0, ny * sizeof(cplx)); memset(LInb[m], 0, ny * sizeof(cplx)); memset(NEnb[m], 0, ny * sizeof(cplx)); }
         for (int m = Mn - 1; m >= 1; m--) {
-            blockT(FimpM, LInb[m], Wnb[m], 1); FexpT(NEnb[m], t + tau[m] * H, tmp_); for (long i = 0; i < ny; i++) Wnb[m][i] += tmp_[i];
-            double d = rnd14(H * QD[m * M + m]); blockT(impM(d), Wnb[m], r, 0);
+            blockT(FimpM, LInb[m], Wnb[m], 1); FexpT(NEnb[m], t + tau[m] * H, tmp_); fexpT_data(t + tau[m] * H, NEnb[m]); for (long i = 0; i < ny; i++) Wnb[m][i] += tmp_[i];
+            double d = rnd14(H * QD[m * M + m]); blockT(impM(d), Wnb[m], r, 0); impT_data(d, t + tau[m] * H, Wnb[m]);
             for (long i = 0; i < ny; i++) { cplx rb = r[i]; yb[i] += rb;
                 for (int j = 0; j < Mn; j++) { LIb[j][i] += H * Q[m * M + j] * rb; NEb[j][i] += H * Q[m * M + j] * rb; }
                 for (int j = 1; j < m; j++) { LInb[j][i] += H * QD[m * M + j] * rb; LIb[j][i] -= H * QD[m * M + j] * rb; }
                 LIb[m][i] -= H * QD[m * M + m] * rb;
                 for (int j = 0; j < m; j++) { NEnb[j][i] += H * QE[m * M + j] * rb; NEb[j][i] -= H * QE[m * M + j] * rb; } } }
         for (long i = 0; i < ny; i++) { LIb[0][i] += LInb[0][i]; NEb[0][i] += NEnb[0][i]; yb[i] += Wnb[0][i]; }
-        for (int j = 0; j < Mn; j++) { blockT(FimpM, LIb[j], Wb[j], 0); FexpT(NEb[j], t + tau[j] * H, tmp_); for (long i = 0; i < ny; i++) Wb[j][i] += tmp_[i]; }
+        for (int j = 0; j < Mn; j++) { blockT(FimpM, LIb[j], Wb[j], 0); FexpT(NEb[j], t + tau[j] * H, tmp_); fexpT_data(t + tau[j] * H, NEb[j]); for (long i = 0; i < ny; i++) Wb[j][i] += tmp_[i]; }
         for (int m = 0; m < Mn; m++) { cplx *s_ = Wb[m]; Wb[m] = Wnb[m]; Wnb[m] = s_; memset(Wb[m], 0, ny * sizeof(cplx)); }   /* Wnb now holds bar of this sweep's input */
     }
-    for (int m = Mn - 2; m >= 0; m--) { double d = rnd14(H * (tau[m + 1] - tau[m])); blockT(impM(d), Wnb[m + 1], r, 0);
-        FexpT(r, t + tau[m] * H, tmp_); for (long i = 0; i < ny; i++) Wnb[m][i] += r[i] + d * tmp_[i]; }
+    for (int m = Mn - 2; m >= 0; m--) { double d = rnd14(H * (tau[m + 1] - tau[m])); blockT(impM(d), Wnb[m + 1], r, 0); impT_data(d, t + tau[m + 1] * H, Wnb[m + 1]);
+        FexpT(r, t + tau[m] * H, tmp_); fexpT_data(t + tau[m] * H, r); for (long i = 0; i < ny; i++) Wnb[m][i] += r[i] + d * tmp_[i]; }
     for (long i = 0; i < ny; i++) { yb[i] += Wnb[0][i]; xre[i] = creal(yb[i]); xim[i] = cimag(yb[i]); }
     for (int m = 0; m < Mn; m++) { free(Wb[m]); free(LIb[m]); free(NEb[m]); free(LInb[m]); free(NEnb[m]); free(Wnb[m]); } free(yb); free(r); free(tmp_);
 }
@@ -495,3 +520,7 @@ void disc_adjtest(int kind, int tr, double t, double d, const double *xre, const
     else { if (tr) blockT(impM(d), x, o, 0); else { GA_NODE = 0; memset(QN, 0, sizeof(QN)); implicit(x, d, o); } }
     for (long i = 0; i < ny; i++) { out[i] = creal(o[i]); out[ny + i] = cimag(o[i]); } free(x); free(o);
 }
+
+/* 728: data-bar accumulators: disc_dacc(1) zeroes and enables; disc_dget(qre_im (2*NAB*NM), gre_im (2*NGB)) reads */
+void disc_dacc(int on) { DACC = on; free(QBb); free(GBb); QBb = calloc(NAB * NM + 1, sizeof(cplx)); GBb = calloc(NGB + 1, sizeof(cplx)); }
+void disc_dget(double *q, double *g) { for (long i = 0; i < NAB * NM; i++) { q[2 * i] = creal(QBb[i]); q[2 * i + 1] = cimag(QBb[i]); } for (long i = 0; i < NGB; i++) { g[2 * i] = creal(GBb[i]); g[2 * i + 1] = cimag(GBb[i]); } }
