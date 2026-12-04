@@ -52,3 +52,6 @@ floqc.Eadj / EmvT: 728's period_adj with the carried states replaced by their m 
 and pack transposes included.
 Dot test on random 337 592-vectors: ⟨E v, w⟩ = ⟨v, Eᵀw⟩ to **1.8e-13**. Forward 69 s, adjoint 108 s.
 Started: Arnoldi on Eᵀ (left Floquet vectors, k = 20), for the spectral projector Π of the deflation.
+Left Floquet vectors (floqcT.py, Arnoldi on Eᵀ, 149 matvecs): the spectrum agrees with the right one to all printed digits (1.6763 pair, 1 ×2,
+0.9937, …, 0.7979), a second consistency check on Eᵀ. Deflation set for nkmf (|μ| > 0.6, physical, non-phase): 1.676 pair, 0.967 pair, 0.957,
+0.884 pair, 0.815 pair, 0.798, plus the phase Jordan block.
