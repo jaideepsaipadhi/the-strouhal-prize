@@ -31,7 +31,10 @@ if os.environ.get('WY','1')=='1':
   M=lambda x: Dm(K_.EQn(Di(x),2)); MT=lambda y: DiT(K_.EQnT(DmT(y),2))
 else:
   M=lambda x: d*K_.EQn(x/d,2); MT=lambda y: K_.EQnT(y/d,2)/d
-x=K_.Rp(np.random.default_rng(3).standard_normal(K_.n)); x/=np.linalg.norm(x); t0=time.time()
+if os.environ.get('COMP')=='1':   # 751: complement of the m=0 edge channel
+  msk=np.ones(K_.n); msk[0:344]=0; msk[F.nY:F.nY+344]=0; msk[sl['F']]=0; msk[sl['GK']]=0
+  M0_,MT0_=M,MT; M=lambda x: msk*M0_(msk*x); MT=lambda y: msk*MT0_(msk*y)
+x=K_.Rp(np.random.default_rng(3).standard_normal(K_.n)); x=x*(msk if os.environ.get('COMP')=='1' else 1); x/=np.linalg.norm(x); t0=time.time()
 bk=lambda v:' '.join('%s=%.1e'%(k,np.linalg.norm(v[q])) for k,q in [('Y',slice(0,2*F.nY))]+list(sl.items()))
 for it in range(int(os.environ.get('IT','7'))):
   y=M(x); g=np.linalg.norm(y); x=MT(y); x/=np.linalg.norm(x)
