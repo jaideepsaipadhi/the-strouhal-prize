@@ -1,0 +1,39 @@
+# 745 — Drop the Schur map: shoot on the extended one-period map E. One period per matvec, no Picard, no factorization.
+
+## Why
+The NK operator so far is the Schur map Ψ: the disc map with the exterior made periodic by Picard over ≈ 16 periods. A matrix-free NK on Ψ
+(743) therefore costs ≈ 16 disc + strip periods per matvec. 697's interface factorization brings that to ≈ 2–3, but it needs a low-rank
+precompute of (I − L)⁻¹ and is a sizeable build.
+The extended map E: (Y, carry) ↦ (y_T, carry_out) of 744 (floqc.py) costs **one period per matvec, ≈ 64 s on 2 cores**. Its fixed points
+are exactly the periodic orbits: Y = y_T, with the carry (strip state, emissions, Γ record, m = 0 forcing, Q table) equal to its own
+one-period update. That is the periodicity the Schur map imposes by Picard. So NK can be posed on
+
+  **F(X) = E(X) − X,  X = (Y, z₀, emg, GK, F_{m=0}, Q),  dim 337 592 (real).**
+
+The adjoint of E is 728's period_adj with Y₀ ← y_T chained in (the same dot-tested pieces).
+
+## The spectrum of DE (744) for I − DE
+| multipliers | origin | treatment |
+|---|---|---|
+| 1.676 e^{±2πi·0.199}, 0.967 e^{±2πi·0.388}, 0.957 | Γ-record / m = 0 edge-solver loop | harmless for I − DE: \|1 − μ\| = 1.66, 1.85, 0.043 |
+| **1.000 ×2** | Γ record (87–92%), plus strip z₀ and Q table | **must be bordered**, like the phase: an invariant (circulation conservation, Kelvin) or a bookkeeping gauge of the record. Identify which and add the matching constraint |
+| 0.994, 0.982, 0.964, 0.942, … | Im(m = 0) disc dofs (unphysical) | restrict X to the real subspace |
+| 1 (phase) | time translation | border, as before |
+
+After bordering three neutral directions and restricting to real fields, the smallest |1 − μ| is the 0.957 mode, so ‖(I − DE)⁻¹‖ ≳ 23.
+
+## Cost of the matrix-free NK on E (743's construction with M → DE)
+- deflation of the slow and unstable set: r ≈ 20, Arnoldi on DE and DE\*, ≈ 100 matvecs;
+- Z₁ = ‖(DE·Q)^N‖, N ≈ 8: Lanczos ≈ 25 × 2N = 400 matvecs;
+- b: ≈ 400 matvecs;
+- Z₂: ≈ 150.
+**≈ 1.05e3 period matvecs ≈ 19 h wall on this machine (≈ 37 CPU-h), against 1.8e3 CPU-h for the dense route: ≈ 50×.**
+No dense columns, no kept-space truncation, no Picard, no factorization precompute.
+
+## What changes elsewhere
+- **Y** must be measured for the extended residual: disc (as now) plus the strip and exterior periodicity residuals. These already are the
+  strip / gluing / far pieces of 723/732/733, now as components of F(X).
+- **Norm on X**: vorticity L² on Y (740), and the matching vorticity norms for the strip state z₀. The emission, Γ and Q records are linear
+  functionals of the states, so they can be weighted by the operator norms of their source maps.
+- **Z₂** acts only through the disc and strip nonlinearities, as before.
+Next: identify the two μ = 1 directions (a circulation functional test), then the deflated-Neumann driver on E.
