@@ -46,3 +46,9 @@ Next: identify the two μ = 1 directions (a circulation functional test), then t
 - Treatment: the usual bordering with the period as an extra unknown plus a phase condition, as the Schur route already does. **No new
   invariant (Kelvin or gauge) needs bordering.**
 So the extended-shooting NK needs exactly what the old one did: phase + period bordering, plus the restriction to real m = 0 coefficients.
+
+## 746: adjoint of E built and validated
+floqc.Eadj / EmvT: 728's period_adj with the carried states replaced by their m = 0 forcing profiles (m0T_F), and Y₀ ← y_T chained. Fill
+and pack transposes included.
+Dot test on random 337 592-vectors: ⟨E v, w⟩ = ⟨v, Eᵀw⟩ to **1.8e-13**. Forward 69 s, adjoint 108 s.
+Started: Arnoldi on Eᵀ (left Floquet vectors, k = 20), for the spectral projector Π of the deflation.

@@ -61,3 +61,39 @@ if __name__=='__main__':
   vals,vecs=eigs(LinearOperator((n_,n_),matvec=mv,dtype=float),k=int(os.environ.get('KF','20')),which='LM',ncv=int(os.environ.get('NCV','45')),tol=1e-6)
   o=np.argsort(-abs(vals)); vals=vals[o]; np.save('/tmp/floqc_vals.npy',vals); np.save('/tmp/floqc_vecs.npy',vecs[:,o])
   print('coupled |mu|:',np.array2string(abs(vals),precision=4)); print('arg/2pi:',np.array2string(np.angle(vals)/2/np.pi,precision=3)); print('(%d matvecs, %.0fs)'%(cnt[0],time.time()-t0))
+
+# ---------------- 746: adjoint of the extended map E ----------------
+import inspect
+def m0T_F(A0b):   # like cpladj.m0T but returns bars of the carried forcing F (n>=1) instead of states
+  Y0b=np.zeros((nb,NM),complex); uRb=np.zeros(NT); Fb=np.zeros((NT,Nr)); ub=np.zeros(Nr)
+  Y0b[PIV[0],0]+=A0b[0]
+  for n in range(NST-1,-1,-1):
+    ub+=A.I_q.T@(A._PfW*A0b[n+1].real)
+    for k in range(M.sub-1,-1,-1):
+      a=(k+0.5)/M.sub; rb=A._LUT@ub; uRb[n]+=rb[-1]*(1-(k+1)/M.sub); uRb[n+1]+=rb[-1]*(k+1)/M.sub; rb[0]=0; rb[-1]=0
+      ub=A._AexT@rb; Fb[n]-=M.dt*(1-a)*rb; Fb[n+1]-=M.dt*a*rb
+  uRb[0]+=ub[-1]; ub[0]=0; ub[-1]=0; g=np.zeros(nq); g[o_]=(A.I_r.T@ub)
+  Y0b[:,0]+=-(Bd[1].T@g)
+  yr,yi=A._fT(0.0,jnp.asarray(Fb[0])); Y0b+=np.asarray(yr)+1j*np.asarray(yi)
+  return Y0b,Fb[1:].copy(),uRb/(2*np.pi*RO)
+_src=inspect.getsource(A.period_adj).replace('def period_adj(','def _padjE(')
+_src=_src.replace("cin=zero_carry()","cin=zero_carry(); cin['states']=np.zeros((NST,Nr))")
+_src=_src.replace("a,b_,c_=m0T(Gb)","a,b_,c_=m0T_F(Gb)")
+A.m0T_F=m0T_F; A.Nr=Nr; exec(_src,vars(A)); _padjE=A._padjE
+def Eadj(yb,cb):
+  """(Y_T bar, carry-out bars with F) -> (Y0 bar, carry-in bars with F)"""
+  st=np.zeros((NST,nb,NM),complex)
+  for n in range(NST):
+    yr,yi=A._fT((n+1)*M.H,jnp.asarray(cb['F'][n])); st[n]=np.asarray(yr)+1j*np.asarray(yi)
+  cbs=dict(z0=cb['z0'],emg=cb['emg'],GK=cb['GK'],states=st,Qtab=cb['Qtab'])
+  Y0b,cin=_padjE(yb,cbs); cin['F']=cin.pop('states'); return Y0b,cin
+def packT_Y(Yb):   # transpose of unpackY (z -> filled Y): Yb -> z-bar (real packed)
+  Yb=fill_mT(Yb); Z=np.stack([Yb[idx[m],m] for m in range(NM)]).ravel(); return np.r_[Z.real,Z.imag]
+def unpackT_Y(zb):  # transpose of packY (Y -> z): z-bar -> Y bar (pivot entries 0)
+  z=(zb[:nY]+1j*zb[nY:2*nY]).reshape(NM,nb-1); Y=np.zeros((nb,NM),complex)
+  for m in range(NM): Y[idx[m],m]=z[m]
+  return Y
+def EmvT(w):   # transpose of the packed operator v -> pack(E(unpack(v)))
+  yb=unpackT_Y(w[:2*nY]); _,cb=unpack(np.r_[np.zeros(2*nY),w[2*nY:]])
+  Y0b,cin=Eadj(yb,cb); return np.r_[packT_Y(Y0b),pack(np.zeros((nb,NM),complex),cin)[2*nY:]]
+def Emv(v): Y,c=unpack(v); y,co=Efwd(Y,c); return pack(y,co)
