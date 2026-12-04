@@ -67,3 +67,22 @@ Left Floquet vectors (floqcT.py, Arnoldi on Eᵀ, 149 matvecs): the spectrum agr
 - Deflation basis: dim 13 (5 pairs/reals + phase, Im(m = 0) excluded). Rerunning ‖(P⊥E)²‖ and ‖(P⊥E)⁴‖ now.
 - Caveat: the packed Euclidean norm mixes Y with carry blocks of very different scales. The real NK norm (vorticity L² on Y and z₀, weighted
   records) has to be fixed before the numbers are final.
+
+## 748 result: ‖(P⊥E)²‖ = 1.21e4 in the packed Euclidean norm (Lanczos, 75 min)
+With the orthogonal Schur deflation (dim 13), the two-period map on the complement has norm 1.2e4. In this coordinate system the Neumann
+series does not converge.
+This is a property of the coordinates, not yet of the operator. The packed vector stacks:
+- ψ-basis coefficients of Y;
+- strip vorticity samples z₀;
+- emission and Γ scalars;
+- m = 0 forcing profiles F;
+- complex Q-table entries.
+Their natural scales differ by orders of magnitude, and E moves mass between blocks: for example, a unit F profile feeds the m = 0 edge
+solver, which sets A₀ and hence Y. A Euclidean norm then reports huge "growth" from block rescaling. The 1e2–3e4 eigenvalue condition
+numbers above come from the same source.
+**The extended-shooting route cannot be costed until the NK norm on X is fixed.**
+- Y in vorticity L² (740), via the per-m Cholesky factor of G_W;
+- z₀ in grid vorticity L²;
+- each derived record weighted by the operator norm of the map that produces it from (Y, z₀). Then records cannot be large unless the
+  states are, and the norm is equivalent to the state norm on the invariant graph of the record maps.
+The k = 4 run was stopped; it measures the same artefact.
