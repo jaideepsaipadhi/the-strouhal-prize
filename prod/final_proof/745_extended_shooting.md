@@ -37,3 +37,12 @@ No dense columns, no kept-space truncation, no Picard, no factorization precompu
   functionals of the states, so they can be weighted by the operator norms of their source maps.
 - **Z₂** acts only through the disc and strip nonlinearities, as before.
 Next: identify the two μ = 1 directions (a circulation functional test), then the deflated-Neumann driver on E.
+
+## The two μ = 1 directions identified (mu1.py)
+- Both eigenvectors carry a Γ record GK(t) that is one sinusoidal cycle per period (≈ −0.08 → +0.095 → −0.09), i.e. d/dt of the orbit's
+  circulation record: **the phase (time-translation) mode**.
+- The two ARPACK vectors are nearly parallel: cos angle 0.947. That is a **defective Jordan block at μ = 1**, not two independent neutral
+  modes. It is the standard structure for a period map with a fixed period: the generalised vector is ∂/∂Ω, the period direction.
+- Treatment: the usual bordering with the period as an extra unknown plus a phase condition, as the Schur route already does. **No new
+  invariant (Kelvin or gauge) needs bordering.**
+So the extended-shooting NK needs exactly what the old one did: phase + period bordering, plus the restriction to real m = 0 coefficients.
