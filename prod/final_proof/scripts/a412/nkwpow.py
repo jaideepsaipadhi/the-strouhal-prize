@@ -5,7 +5,7 @@ F=K_.F; F.DC.tables(F.NT,F.NT)
 o=2*F.nY; sl={}
 for k,sh,cx in F.KEYS:
   m=int(np.prod(sh))*(2 if cx else 1); sl[k]=slice(o,o+m); o+=m
-s=float(os.environ.get('S','0.05')); d=np.ones(K_.n); d[sl['F']]=s; d[sl['GK']]=float(os.environ.get('SGK','1'))
+KK=int(os.environ.get('KK','2')); s=float(os.environ.get('S','0.05')); d=np.ones(K_.n); d[sl['F']]=s; d[sl['GK']]=float(os.environ.get('SGK','1'))
 # 750b: Y block in vorticity L^2 (per-m Cholesky of P^T G_W P, as mT.py NORM=W); z0 in grid vorticity L^2 (sqrt cell area)
 if os.environ.get('WY','1')=='1':
   f='/tmp/c48U.bin'; h=np.fromfile(f,np.int64,10); nb,NM=h[0],h[2]+1; dm=np.memmap(f,np.float64,'r'); M_,ND,nq=h[5],h[8],h[1]
@@ -28,7 +28,7 @@ if os.environ.get('WY','1')=='1':
   def Di(x): return appY(x,Lti)/d
   def DmT(x): return d*appY(x,Lt,True)
   def DiT(x): return appY(x/d,Lti,True)
-  M=lambda x: Dm(K_.EQn(Di(x),2)); MT=lambda y: DiT(K_.EQnT(DmT(y),2))
+  M=lambda x: Dm(K_.EQn(Di(x),KK)); MT=lambda y: DiT(K_.EQnT(DmT(y),KK))
 else:
   M=lambda x: d*K_.EQn(x/d,2); MT=lambda y: K_.EQnT(y/d,2)/d
 if os.environ.get('COMP')=='1':   # 751: complement of the m=0 edge channel
