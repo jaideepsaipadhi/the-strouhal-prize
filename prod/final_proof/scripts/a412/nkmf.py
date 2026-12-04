@@ -18,8 +18,17 @@ phase=[j for j in range(len(mu)) if abs(mu[j]-1)<1e-6]
 Vp=V[:,phase]; Wp=W[:,[int(np.argmin(abs(muT-mu[j]))) for j in phase]]
 VV=np.c_[Vr,Vp]; WW=np.c_[Wl,Wp]; Gm=np.linalg.inv(WW.conj().T@VV)
 print('deflated (|mu|>%.2f, physical, non-phase):'%rho, np.array2string(abs(lam),precision=4), ' + phase block', len(phase), flush=True)
-def Pi(x):  return np.real(VV@(Gm@(WW.conj().T@x)))
-def PiT(x): return np.real(WW@(Gm.conj().T@(VV.conj().T@x)))
+# 748: spectral projectors are ill-conditioned here (eigenvalue condition 1e3-3e4, |w^T v| ~ 3e-5..9e-3), so use the ORTHOGONAL
+# projector onto the right invariant subspace (Schur form): P = U U^T, U orthonormal real basis of span(Re V, Im V) for the deflated set.
+if os.environ.get('ORTHO','1')=='1':
+  B=np.c_[VV.real,VV.imag]; U_,sv,_=np.linalg.svd(B,full_matrices=False); U=U_[:,sv>1e-8*sv[0]]
+  for j in range(U.shape[1]): U[im0,j]=0
+  U,_=np.linalg.qr(U); print('orthonormal deflation basis dim',U.shape[1],flush=True)
+  def Pi(x): return U@(U.T@x)
+  PiT=Pi
+else:
+  def Pi(x):  return np.real(VV@(Gm@(WW.conj().T@x)))
+  def PiT(x): return np.real(WW@(Gm.conj().T@(VV.conj().T@x)))
 def Q(x):  return Rp(x-Pi(x))
 def QT(x): x=Rp(x); return x-PiT(x)
 def EQn(x,k):

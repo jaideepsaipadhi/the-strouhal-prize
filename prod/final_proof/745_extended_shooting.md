@@ -55,3 +55,15 @@ Started: Arnoldi on Eᵀ (left Floquet vectors, k = 20), for the spectral projec
 Left Floquet vectors (floqcT.py, Arnoldi on Eᵀ, 149 matvecs): the spectrum agrees with the right one to all printed digits (1.6763 pair, 1 ×2,
 0.9937, …, 0.7979), a second consistency check on Eᵀ. Deflation set for nkmf (|μ| > 0.6, physical, non-phase): 1.676 pair, 0.967 pair, 0.957,
 0.884 pair, 0.815 pair, 0.798, plus the phase Jordan block.
+
+## 748: the spectral (oblique) projector is unusable here. Switching to the Schur form.
+- The first nkmf run, with the oblique projector Π = V(WᴴV)⁻¹Wᴴ, gave ‖(EQ)²‖ ≈ 3e26.
+- Diagnosis: the left eigenvectors are the conjugates of the Eᵀ eigenvectors, so the pairing is wᵀv, not wᴴv. With that fixed, the cosines
+  |wᵀv|/(|w||v|) are only 3e-5 to 9e-3 in the packed Euclidean norm (0.957 mode: 5.4e-5). Eigenvalue condition numbers are therefore
+  1e2–3e4: the coupled map is strongly non-normal in this coordinate scaling, and an oblique deflation multiplies everything by that.
+- Fix: use the orthogonal projector P = UUᵀ onto the right invariant subspace (Schur form). U is invariant, so P⊥EP = 0 and
+  (P⊥EP⊥)ⁿ = P⊥EⁿP⊥. The inverse is block-triangular, A = [[(I − T₁₁)⁻¹, (I − T₁₁)⁻¹T₁₂(I − T₂₂)⁻¹], [0, (I − T₂₂)⁻¹]], with T₂₂ = P⊥EP⊥
+  handled by Neumann. Only orthogonal projections appear, so no condition numbers enter. Left vectors are not needed at all.
+- Deflation basis: dim 13 (5 pairs/reals + phase, Im(m = 0) excluded). Rerunning ‖(P⊥E)²‖ and ‖(P⊥E)⁴‖ now.
+- Caveat: the packed Euclidean norm mixes Y with carry blocks of very different scales. The real NK norm (vorticity L² on Y and z₀, weighted
+  records) has to be fixed before the numbers are final.
