@@ -1,0 +1,39 @@
+# 747: matrix-free NK pieces on the extended map E: deflated Neumann inverse and Lanczos estimates of Z1 = ||(E Q)^N Q|| and b = ||A||.
+# Uses right/left Floquet vectors from floqc.py / floqcT.py. Real-field restriction: Im(m=0) of Y is projected out.
+import numpy as np, sys, os, time
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.argv=['x']; import floqc as F
+from scipy.sparse.linalg import LinearOperator, eigsh
+n=337592; nY=F.nY; nbm=F.nb-1
+im0=slice(nY, nY+nbm)                          # Im(m=0) block of packed Y
+def Rp(v): v=v.copy(); v[im0]=0; return v       # orthogonal projector onto real fields (self-transpose)
+mu=np.load('/tmp/floqc_vals.npy'); V=np.load('/tmp/floqc_vecs.npy')
+muT=np.load('/tmp/floqcT_vals.npy'); W=np.load('/tmp/floqcT_vecs.npy')
+rho=float(os.environ.get('RHO','0.6')); N=int(os.environ.get('NN','8'))
+def physical(vec): return np.linalg.norm(vec[im0])/np.linalg.norm(vec) < 0.5
+keep=[j for j in range(len(mu)) if abs(mu[j])>rho and physical(V[:,j]) and abs(mu[j]-1)>1e-6]
+# match left vectors to right eigenvalues (E^T has the same spectrum)
+kl=[int(np.argmin(abs(muT-mu[j]))) for j in keep]
+Vr=V[:,keep]; Wl=W[:,kl]; lam=mu[keep]
+phase=[j for j in range(len(mu)) if abs(mu[j]-1)<1e-6]
+Vp=V[:,phase]; Wp=W[:,[int(np.argmin(abs(muT-mu[j]))) for j in phase]]
+VV=np.c_[Vr,Vp]; WW=np.c_[Wl,Wp]; Gm=np.linalg.inv(WW.conj().T@VV)
+print('deflated (|mu|>%.2f, physical, non-phase):'%rho, np.array2string(abs(lam),precision=4), ' + phase block', len(phase), flush=True)
+def Pi(x):  return np.real(VV@(Gm@(WW.conj().T@x)))
+def PiT(x): return np.real(WW@(Gm.conj().T@(VV.conj().T@x)))
+def Q(x):  return Rp(x-Pi(x))
+def QT(x): x=Rp(x); return x-PiT(x)
+def EQn(x,k):
+  for _ in range(k): x=F.Emv(Q(x))
+  return x
+def EQnT(x,k):
+  for _ in range(k): x=QT(F.EmvT(x))
+  return x
+def top_sv(fwd,adj,tag,ncv=12):
+  t0=time.time(); op=LinearOperator((n,n),matvec=lambda x: adj(fwd(x)),dtype=float)
+  s=np.sqrt(eigsh(op,k=1,which='LA',ncv=ncv,tol=1e-3,maxiter=30)[0][0]); print('%s = %.4f  (%.0fs)'%(tag,s,time.time()-t0),flush=True); return s
+if __name__=='__main__':
+  F.DC.tables(F.NT,F.NT)
+  what=os.environ.get('WHAT','Z1')
+  if what=='Z1': top_sv(lambda x: Q(EQn(x,N)), lambda x: EQnT(QT(x),N), '||(EQ)^%d Q||'%N)
+  if what=='SN':
+    for k in [int(a) for a in os.environ.get('KS','1,2,4').split(',')]: top_sv(lambda x: EQn(x,k), lambda x: EQnT(x,k), '||(EQ)^%d||'%k)
