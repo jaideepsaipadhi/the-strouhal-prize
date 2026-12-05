@@ -65,6 +65,9 @@ def Efwd_inline(Y0,c):
     for it in range(1+int(os.environ.get('PC','0'))):   # PC>0: predictor-corrector, CN forcing (F_n, F_{n+1})
       fz=0.0 if os.environ.get('NOF')=='1' else 1.0; u=edge(un,fz*Fc,fz*Fn1); uq=np.interp(np.asarray(rq),rM,u)
       if KELV: DC.setg(n+1,-uR1/V1P)
+      elif os.environ.get('RELAX'):   # 773: single m=0 dynamics: psi0(R) pivot relaxed toward Kelvin edge swirl
+        kap=float(os.environ['RELAX']); iE=int(np.argmax(np.asarray(M.rs))); B1=np.asarray(M.Bd[1])[iE]
+        DC.setg(n+1,y[PIV[0],0]+kap*M.H*(uR1+B1@y[:,0]))
       elif os.environ.get('EDGEV')=='1':   # 771: pivot chosen so the disc's u_theta = -psi_r at the outermost quad radius equals the 1-D/Kelvin value there
         iE=int(np.argmax(np.asarray(M.rs))); B1=np.asarray(M.Bd[1])[iE]; p0=PIV[0]; yc=y[:,0]; uE=np.interp(float(np.asarray(M.rs)[iE]),np.asarray(rM),u)
         DC.setg(n+1,(-uE-(B1@yc-B1[p0]*yc[p0]))/B1[p0])
