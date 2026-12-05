@@ -32,3 +32,18 @@ Where the m = 0 closure stands:
 Next: before any new closure, check what libdisc's m = 0 natural boundary term is with the dtn file. That is the
 566 A-symmetrisation for m = 0: does libdisc apply it, or only CVEC's elimination? If it doesn't, port 566's fix
 into libdisc for m = 0 and re-run the slope-pivot variant.
+
+## 772b — With libdisc's M0S mode (Oseen row B on the m=0 vertex test) still unstable; this matches 580
+M0S=1 + dtn cvec + Kelvin cut: power growth ≈ 2.2 per period over 6 periods (first step ×13). 580 had already
+found that the slope-pivot m = 0 form is worse than the vertex-Dirichlet form even with exact data (2.5 % vs 0.5 %),
+and that the weak-form bookkeeping for the slope pivot "is off somewhere": adding the missing Mass boundary term
+destroyed it. So the slope route is closed until that weak-form error is found. The vertex-Dirichlet form, ψ₀(R) as
+the pivot, is the accurate one (580: 0.57 % with exact data), and m0lib is its model. 769 shows that the model's
+separately forced 1-D profile creates the 1.22 pair.
+
+Proposed next closure (580's own plan, made dynamic). Keep ψ₀(R) as the vertex pivot, but drive it from the
+**disc's own** swirl instead of a second, separately forced profile:
+  A0(t_{n+1}) = −∫₁^R u_θ^{disc}(r, t_n) dr + κ·H·(u_R^{Kelvin} − u_θ^{disc}(R)),
+i.e. the disc's identity plus a relaxation of its edge swirl toward the Kelvin value. There is a single m = 0
+dynamics, so there is no double-counted forcing. Test on the same two diagnostics, phase multiplier and largest
+other modulus, scanning κ.
