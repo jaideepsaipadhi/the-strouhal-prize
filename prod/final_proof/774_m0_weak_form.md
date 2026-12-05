@@ -70,3 +70,22 @@ unchanged. The next cheap test separates (b)/(d) from (c): rerun the homogeneous
 coefficient sign of the implicit Oseen term flipped (one character in l.163/171/218 for m = 0 only). If the growth
 turns into decay, the m = 0 vertex-row sign is the 580 weak-form error, and the slope-pivot Kelvin closure (773's
 only remaining option) becomes testable.
+
+## 775 — Not the Oseen row: the m=0 vertex instability survives flipping or removing it
+libdisc now has env M0SG (default 1, unchanged), which scales the implicit Oseen terms (b)+(d) on the m = 0 vertex
+row, including its Sherman–Morrison vectors. The homogeneous M0S power test (u_R ≡ 0):
+
+| M0SG | per-period growth |
+|---|---|
+| +1 (as built) | ≈ 2.0–2.2 |
+| −1 | ≈ 2.7 (k=1 ×55) |
+| 0 (no Oseen on m = 0) | ≈ 2.0 |
+
+The growth is insensitive to the Oseen row, so its source is elsewhere in the free-vertex m = 0 equation: the
+explicit (c) cos θ coupling, which M0SG does not scale, or the linearized advection tested against the vertex
+function. Physically, with no-slip at r = 1, u_θ(R) = 0 and a free ψ₀(R), the m = 0 swirl can only decay apart from
+the m±1 coupling through the base. A ×2 per period growth confined to the last elements' vertex dofs is a
+discretization defect of the slope-pivot form, consistent with 580's finding. So the slope-pivot closure cannot
+be made usable by tuning the boundary row alone. It needs either an exact audit of every term on the vertex
+test equation, or a different m = 0 formulation, e.g. a velocity–vorticity m = 0 block with u_θ as the unknown,
+where Kelvin is a plain Dirichlet condition.
