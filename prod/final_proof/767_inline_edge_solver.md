@@ -31,3 +31,12 @@
 
 Next: (a) INLINE with NOGK to separate the Kelvin loop from the edge-solver lag; (b) an implicit, predictor–corrector
 forcing in the inline edge step to remove the one-step lag.
+
+## 767b — INLINE + NOGK (Kelvin feedback cut), 60 matvecs
+Multipliers: 1.2122 (pair, −0.188 ± 1.197i), **1.0266** (real, phase), 0.8885 (pair), 0.8829 (pair), 0.8542.
+- The unstable pair is unchanged without Kelvin (1.218 → 1.212). So it is not the Kelvin loop. It sits in the
+  m = 0 edge-solver ↔ disc coupling itself: the remaining one-step forcing lag, or the edge model.
+- The phase multiplier goes 0.9956 → 1.0266 without Kelvin. With Kelvin on it is 0.44 % from 1, so the Kelvin
+  closure *helps* the phase mode in the inline scheme. This is the opposite of the lagged-E reading in 766.3.
+Next: remove the one-step lag (predictor–corrector: step the disc with predicted g, recompute F(n+1),
+Crank–Nicolson edge step with (F_n, F_{n+1}), redo the disc step).
