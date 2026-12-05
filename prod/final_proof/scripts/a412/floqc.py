@@ -19,7 +19,7 @@ def m0run_F(Y0r,Y0i,Fprev,GK):
   A0=jnp.concatenate([jnp.array([Y0[PIV[0],0]]),tab+0j]); return jnp.real(A0),jnp.imag(A0)
 m0F=jax.jit(m0run_F); forc=jax.jit(forcing_j)
 def Efwd(Y0,c):
-  A0r,A0i=m0F(Y0.real,Y0.imag,c['F'],c['GK']); A0=np.asarray(A0r)+1j*np.asarray(A0i)
+  A0r,A0i=m0F(Y0.real,Y0.imag,c['F'],c['GK']*(0.0 if os.environ.get('NOGK')=='1' else 1.0)); A0=np.asarray(A0r)+1j*np.asarray(A0i)
   for j in range(NT): DC.setg(j,A0[j]); DC.setq(j,c['Qtab'][j])
   z=c['z0'].copy(); Qt=np.zeros((NT,NM),complex); GK=np.zeros(NT); emg=np.zeros(2*NST); lost=0.0
   g0=float(GRd_j(Y0.real)); GT0=g0-mANN@z+mOWN@z; GK[0]=g0
