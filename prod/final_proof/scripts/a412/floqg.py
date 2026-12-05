@@ -10,4 +10,4 @@ def mv(x):
 op=LinearOperator((K_.n,K_.n),matvec=mv,dtype=float)
 try: vals,vecs=eigs(op,k=8,which='LM',ncv=24,tol=1e-4,v0=K_.Rp(np.random.default_rng(4).standard_normal(K_.n)),maxiter=5)
 except ArpackNoConvergence as e: vals,vecs=e.eigenvalues,e.eigenvectors; print('partial',len(vals))
-o=np.argsort(-abs(vals)); vals=vals[o]; print('multipliers',vals,'\n|.|',abs(vals),flush=True); np.save('/tmp/floqg_vals.npy',vals); np.save('/tmp/floqg_vecs.npy',vecs[:,o])
+o=np.argsort(-abs(vals)); vals=vals[o]; print('multipliers',vals,'\n|.|',abs(vals),flush=True); np.save(''+os.environ.get('OUT','/tmp/floqg')+'_vals.npy',vals); np.save(''+os.environ.get('OUT','/tmp/floqg')+'_vecs.npy',vecs[:,o])

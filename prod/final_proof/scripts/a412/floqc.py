@@ -34,6 +34,32 @@ def Efwd(Y0,c):
     GK[n+1]=GT0-mOWN@z-lost+mANN@z
     DC.setq(n+1,Qt[n+1]); DC.step(n); y=DC.get(); F[n]=np.asarray(forc((n+1)*M.H,y))
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
+
+# 767: INLINE m=0 edge solve: step the 1-D edge solver alongside the disc, with forcing from the CURRENT state
+# (one-step lag H instead of one-period lag) and u_theta(R) from the current Kelvin GK. Removes the waveform-relaxation lag.
+def Efwd_inline(Y0,c):
+  Pf=np.asarray(M.Pfit[PIV[0]]); Wm=np.asarray(M.W); Aex=np.asarray(Aexj); LU=np.asarray(LUj)
+  z=c['z0'].copy(); Qt=np.zeros((NT,NM),complex); GK=np.zeros(NT); emg=np.zeros(2*NST); lost=0.0
+  g0=float(GRd_j(Y0.real)); GT0=g0-mANN@z+mOWN@z; GK[0]=g0; nogk=0.0 if os.environ.get('NOGK')=='1' else 1.0
+  u=np.interp(rM,rsM,np.real(-(np.asarray(Mf_Bd[1])@Y0)[oM,0])); u[0]=0; u[-1]=nogk*GK[0]/(2*np.pi*RO)
+  pr,pi_=psiQ_jit(z); Qt[0]=np.asarray(pr)+1j*np.asarray(pi_)+CHIST[0]@cen(c['emg']); Qt[0,0]=0
+  for j in range(NT): DC.setq(j,c['Qtab'][j])
+  DC.setg(0,Y0[PIV[0],0]); DC.setq(0,Qt[0])
+  y=fill_m(Y0); y[PIV[1:],np.arange(1,NM)]+=Qt[0,1:]
+  DC.begin(y); DC.set(y); F=np.zeros((NST,Nr)); Fc=np.asarray(forc(0.0,y))
+  for n in range(NST):
+    zD,ue,ve=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z[inI]=zD
+    for s_ in range(2):
+      i=2*n+s_; emg[i]=UL[i].ravel()@z.reshape(SH)[-1]; Z=z.reshape((1,)+SH).copy(); lost+=LS.step(Z,EMT[i],dt,ue[None],ve[None])[0]; z=Z.ravel(); z[inI]=zD
+    pr,pi_=psiQ_jit(z); Qt[n+1]=np.asarray(pr)+1j*np.asarray(pi_)+CFAR[n]@emg+CHIST[n+1]@cen(c['emg']); Qt[n+1,0]=0
+    GK[n+1]=GT0-mOWN@z-lost+mANN@z
+    uR0=nogk*GK[n]/(2*np.pi*RO); uR1=nogk*GK[n+1]/(2*np.pi*RO)
+    for k in range(M.sub):
+      rhs=Aex@u-M.dt*Fc; rhs[0]=0; rhs[-1]=(1-(k+1)/M.sub)*uR0+((k+1)/M.sub)*uR1; u=LU@rhs
+    uq=np.interp(np.asarray(rq),rM,u); DC.setg(n+1,Pf@(uq*Wm))
+    DC.setq(n+1,Qt[n+1]); DC.step(n); y=DC.get(); Fc=np.asarray(forc((n+1)*M.H,y)); F[n]=Fc
+  return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
+if os.environ.get('INLINE')=='1': Efwd=Efwd_inline
 # packing (real)
 idx=[np.r_[0:PIV[m],PIV[m]+1:nb] for m in range(NM)]
 def packY(Y): Z=np.stack([Y[idx[m],m] for m in range(NM)]).ravel(); return np.r_[Z.real,Z.imag]
