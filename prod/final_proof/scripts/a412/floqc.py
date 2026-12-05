@@ -54,10 +54,16 @@ def Efwd_inline(Y0,c):
     pr,pi_=psiQ_jit(z); Qt[n+1]=np.asarray(pr)+1j*np.asarray(pi_)+CFAR[n]@emg+CHIST[n+1]@cen(c['emg']); Qt[n+1,0]=0
     GK[n+1]=GT0-mOWN@z-lost+mANN@z
     uR0=nogk*GK[n]/(2*np.pi*RO); uR1=nogk*GK[n+1]/(2*np.pi*RO)
-    for k in range(M.sub):
-      rhs=Aex@u-M.dt*Fc; rhs[0]=0; rhs[-1]=(1-(k+1)/M.sub)*uR0+((k+1)/M.sub)*uR1; u=LU@rhs
-    uq=np.interp(np.asarray(rq),rM,u); DC.setg(n+1,Pf@(uq*Wm))
-    DC.setq(n+1,Qt[n+1]); DC.step(n); y=DC.get(); Fc=np.asarray(forc((n+1)*M.H,y)); F[n]=Fc
+    def edge(u0,Fa,Fb):
+      uu=u0.copy()
+      for k in range(M.sub):
+        a=(k+0.5)/M.sub; rhs=Aex@uu-M.dt*((1-a)*Fa+a*Fb); rhs[0]=0; rhs[-1]=(1-(k+1)/M.sub)*uR0+((k+1)/M.sub)*uR1; uu=LU@rhs
+      return uu
+    un=u.copy(); yn=y.copy(); Fn1=Fc
+    for it in range(1+int(os.environ.get('PC','0'))):   # PC>0: predictor-corrector, CN forcing (F_n, F_{n+1})
+      u=edge(un,Fc,Fn1); uq=np.interp(np.asarray(rq),rM,u); DC.setg(n+1,Pf@(uq*Wm))
+      DC.setq(n+1,Qt[n+1]); DC.set(yn); DC.step(n); y=DC.get(); Fn1=np.asarray(forc((n+1)*M.H,y))
+    Fc=Fn1; F[n]=Fc
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
 if os.environ.get('INLINE')=='1': Efwd=Efwd_inline
 # packing (real)
