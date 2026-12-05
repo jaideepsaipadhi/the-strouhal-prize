@@ -7,7 +7,7 @@ os.environ.update(RO='48',MM='64',NTG='256',KO='10',BCR='ext',H='0.1',M='3',K='3
 sys.path.insert(0,'/home/claude/work'); sys.path.insert(0,'/home/claude/work/cstrip')
 sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a412/cdisc')
 from stripbase import make; from lstrip import LStrip; from ldisc import LDisc
-f='/tmp/c48U.bin'; cv='/tmp/cv48Ud1.bin'; RO=48.
+f='/tmp/c48U.bin'; cv=os.environ.get('CVF','/tmp/cv48Ud1.bin'); RO=48.
 h=np.fromfile(f,np.int64,10); nb,nq,MM,NTG,KO,M,K,NST,ND,KB=h; NM=MM+1
 d=np.memmap(f,np.float64,'r'); o=10; Om,_,H=np.array(d[o:o+3]); o+=3+M+3*M*M+ND; ri=np.array(d[o:o+nq]); o+=nq
 Bd=[np.array(d[o+k*nq*nb:o+(k+1)*nq*nb]).reshape(nq,nb) for k in range(3)]

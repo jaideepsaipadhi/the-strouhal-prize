@@ -44,8 +44,10 @@ def Efwd_inline(Y0,c):
   u=np.interp(rM,rsM,np.real(-(np.asarray(Mf_Bd[1])@Y0)[oM,0])); u[0]=0; u[-1]=nogk*GK[0]/(2*np.pi*RO)
   pr,pi_=psiQ_jit(z); Qt[0]=np.asarray(pr)+1j*np.asarray(pi_)+CHIST[0]@cen(c['emg']); Qt[0,0]=0
   for j in range(NT): DC.setq(j,c['Qtab'][j])
-  DC.setg(0,Y0[PIV[0],0]); DC.setq(0,Qt[0])
+  KELV=os.environ.get('KELV')=='1'; V1P=0.6666666666666666   # 772: m=0 slope pivot (CVF dtn file), psi_r(R) = -u_theta(R) = -Kelvin, implicit GBC row
+  DC.setg(0,(-nogk*GK[0]/(2*np.pi*RO)/V1P) if KELV else Y0[PIV[0],0]); DC.setq(0,Qt[0])
   y=fill_m(Y0); y[PIV[1:],np.arange(1,NM)]+=Qt[0,1:]
+  if KELV: y[PIV[0],0]=-nogk*GK[0]/(2*np.pi*RO)/V1P
   DC.begin(y); DC.set(y); F=np.zeros((NST,Nr)); Fc=np.asarray(forc(0.0,y))
   for n in range(NST):
     zD,ue,ve=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z[inI]=zD
@@ -62,7 +64,8 @@ def Efwd_inline(Y0,c):
     un=u.copy(); yn=y.copy(); Fn1=Fc
     for it in range(1+int(os.environ.get('PC','0'))):   # PC>0: predictor-corrector, CN forcing (F_n, F_{n+1})
       fz=0.0 if os.environ.get('NOF')=='1' else 1.0; u=edge(un,fz*Fc,fz*Fn1); uq=np.interp(np.asarray(rq),rM,u)
-      if os.environ.get('EDGEV')=='1':   # 771: pivot chosen so the disc's u_theta = -psi_r at the outermost quad radius equals the 1-D/Kelvin value there
+      if KELV: DC.setg(n+1,-uR1/V1P)
+      elif os.environ.get('EDGEV')=='1':   # 771: pivot chosen so the disc's u_theta = -psi_r at the outermost quad radius equals the 1-D/Kelvin value there
         iE=int(np.argmax(np.asarray(M.rs))); B1=np.asarray(M.Bd[1])[iE]; p0=PIV[0]; yc=y[:,0]; uE=np.interp(float(np.asarray(M.rs)[iE]),np.asarray(rM),u)
         DC.setg(n+1,(-uE-(B1@yc-B1[p0]*yc[p0]))/B1[p0])
       else: DC.setg(n+1,Pf@(uq*Wm))
