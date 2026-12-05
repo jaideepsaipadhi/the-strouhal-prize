@@ -50,3 +50,23 @@ Next, in that order (each a cheap power-growth test, ~10 min):
    from cvec2's endpoint fit (v1[337]).
 2. Read libdisc's M0S block (l.217–220) against (b)–(d): the injection index is PIV[1] = 337 (the vertex), the weight
    vector wv = LR with wv[q0] = 0. Compare the signs with the derivation.
+
+## 774b — Checks
+1. Vertex function at R: from cvec2's exact endpoint fit, v0 is nonzero only at dof 337 and v1 only at dof 338
+   (= 2/3). So φ_r(R) = 0 exactly for the vertex test, and the natural ω-term νRΔψφ_r vanishes as assumed.
+2. libdisc's M0S implements (b)+(c)+(d) on index BIX(0) = PIV[1] = 337 (l.146, 163, 171, 174, 177), and (a) at
+   l.150 as `v[PIV[1]] += OSR·M0V1·ȧ·V0P`. M0V1 is set only through env M0Q/M0V1, so in 772b's runs (a) was absent.
+   It is identically zero anyway when u_R ≡ 0.
+3. The growing direction of the homogeneous M0S run (u_R ≡ 0, Kelvin cut; 7 periods, ≈ 2.0 per period;
+   `powgrow.py`, /tmp/pg_x.npy): Y is dominated by **m = 0** (0.16, against ≤ 0.03 for every m ≥ 1), and its largest
+   coefficients are dofs 337, 329, 321, 313, 305, i.e. **the vertex ψ₀(R) and the vertex dofs of the last few
+   elements** (stride 8 = element size). So the instability is the free m = 0 vertex equation near R. The
+   derivation above gives that equation a dissipative (b) = νRλω(R) term. A growth of ≈ 2 per period from a single
+   free boundary dof means its boundary contribution has the wrong sign or scale for m = 0.
+
+The m ≥ 1 version of the same row (574) was validated with the DtN test direction (vertex + slope combination
+through s). For m = 0 the test is the pure vertex, and the m-dependent terms c_m = m − R/(2ν) and V0P carry over
+unchanged. The next cheap test separates (b)/(d) from (c): rerun the homogeneous M0S power test with the m = 0
+coefficient sign of the implicit Oseen term flipped (one character in l.163/171/218 for m = 0 only). If the growth
+turns into decay, the m = 0 vertex-row sign is the 580 weak-form error, and the slope-pivot Kelvin closure (773's
+only remaining option) becomes testable.

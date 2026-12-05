@@ -5,3 +5,4 @@ x=K_.Rp(np.random.default_rng(11).standard_normal(K_.n)); x/=np.linalg.norm(x); 
 for k in range(1,int(os.environ.get('KMAX','16'))+1):
   x=K_.Rp(F.Emv(x)); r=np.linalg.norm(x); L+=np.log(r); x/=r
   print('k %2d step ratio %.4f  geo-mean %.4f  (%.0fs)'%(k,r,np.exp(L/k),time.time()-t0),flush=True)
+np.save('/tmp/pg_x.npy',x)
