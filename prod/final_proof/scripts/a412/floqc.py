@@ -73,6 +73,11 @@ def Efwd_inline(Y0,c):
         DC.setg(n+1,(-uE-(B1@yc-B1[p0]*yc[p0]))/B1[p0])
       else: DC.setg(n+1,Pf@(uq*Wm))
       DC.setq(n+1,Qt[n+1]); DC.set(yn); DC.step(n); y=DC.get(); Fn1=np.asarray(forc((n+1)*M.H,y))
+    if os.environ.get('M0BLK')=='1':   # 776: the 1-D swirl solver IS the disc's m=0 block: overwrite m=0 with psi0 = -int_1^r u dr
+      global _PB0
+      if '_PB0' not in globals() or _PB0 is None: _PB0=np.linalg.pinv(np.asarray(M.Bd[0]))
+      rMa=np.asarray(rM); ps=-np.concatenate([[0.0],np.cumsum(0.5*(u[1:]+u[:-1])*np.diff(rMa))])
+      y=y.copy(); y[:,0]=_PB0@np.interp(np.asarray(M.rs),rMa,ps); DC.set(y); Fn1=np.asarray(forc((n+1)*M.H,y))
     Fc=Fn1; F[n]=Fc
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
 if os.environ.get('INLINE')=='1': Efwd=Efwd_inline
