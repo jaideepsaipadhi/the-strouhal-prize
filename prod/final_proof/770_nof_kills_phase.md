@@ -36,3 +36,10 @@ to the outer element), or make the 1-D solver *be* the disc's m = 0 block, with 
 
 Next: variant A0 = edge-local fit (outer element only), measured on the same two diagnostics: phase multiplier,
 and the largest modulus among the remaining modes.
+
+## 771 — Edge-value pivot (EDGEV=1) is violently unstable
+Variant: at each step the m = 0 pivot is chosen so that the disc's u_θ = −ψ_r at the outermost quadrature radius
+equals the 1-D/Kelvin value there, using the current (one-step-lagged) other coefficients. Arnoldi gives
+multipliers of order 1e141. Imposing a Dirichlet-type edge value through the slope pivot with an explicit lag is a
+numerically unstable boundary treatment, so the variant is dead as posed. An edge-value closure would have to
+enter implicitly: an affine row inside the disc solve (the GBC row of 568), not a pivot overwrite between steps.

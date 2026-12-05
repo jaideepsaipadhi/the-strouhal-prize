@@ -61,7 +61,11 @@ def Efwd_inline(Y0,c):
       return uu
     un=u.copy(); yn=y.copy(); Fn1=Fc
     for it in range(1+int(os.environ.get('PC','0'))):   # PC>0: predictor-corrector, CN forcing (F_n, F_{n+1})
-      fz=0.0 if os.environ.get('NOF')=='1' else 1.0; u=edge(un,fz*Fc,fz*Fn1); uq=np.interp(np.asarray(rq),rM,u); DC.setg(n+1,Pf@(uq*Wm))
+      fz=0.0 if os.environ.get('NOF')=='1' else 1.0; u=edge(un,fz*Fc,fz*Fn1); uq=np.interp(np.asarray(rq),rM,u)
+      if os.environ.get('EDGEV')=='1':   # 771: pivot chosen so the disc's u_theta = -psi_r at the outermost quad radius equals the 1-D/Kelvin value there
+        iE=int(np.argmax(np.asarray(M.rs))); B1=np.asarray(M.Bd[1])[iE]; p0=PIV[0]; yc=y[:,0]; uE=np.interp(float(np.asarray(M.rs)[iE]),np.asarray(rM),u)
+        DC.setg(n+1,(-uE-(B1@yc-B1[p0]*yc[p0]))/B1[p0])
+      else: DC.setg(n+1,Pf@(uq*Wm))
       DC.setq(n+1,Qt[n+1]); DC.set(yn); DC.step(n); y=DC.get(); Fn1=np.asarray(forc((n+1)*M.H,y))
     Fc=Fn1; F[n]=Fc
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
