@@ -7,3 +7,5 @@ _g={'__file__':os.path.abspath('integ5.py'),'__name__':'x'}; exec(open('integ5.p
 rq=_g['rq']; mv=_g['mv'].astype(int); KG=_g['KG']; Om=_g['Om']; z=_g['z_'].copy(); z[KG]+=_g['bz'][KG]
 print('z_ shape',z.shape,'KG',KG,'Om',Om,'rq',rq.min(),rq.max(),'mv',mv[:5],len(mv))
 np.savez('/tmp/orbz.npz',z=z,rq=rq,mv=mv,KG=KG,Om=Om)
+ps=_g['ps']; print('ps',type(ps),len(ps),[getattr(p,'shape',None) for p in ps[:3]]); ps=np.array(ps)
+np.savez('/tmp/orbps.npz',ps=ps,rq=rq,mv=mv,KG=KG,Om=Om,z=z)
