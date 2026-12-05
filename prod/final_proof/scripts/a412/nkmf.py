@@ -5,7 +5,10 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.argv=['x']; i
 from scipy.sparse.linalg import LinearOperator, eigsh
 n=337592; nY=F.nY; nbm=F.nb-1
 im0=slice(nY, nY+nbm)                          # Im(m=0) block of packed Y
-def Rp(v): v=v.copy(); v[im0]=0; return v       # orthogonal projector onto real fields (self-transpose)
+# 754: strip lateral-boundary rows (i=1..nx-2, j=0,ny-1) are frozen Dirichlet data (libstrip rhs sets r=0 there):
+# identity on those dofs -> ~510 spurious mu=1 modes. Perturbations must vanish there; restrict exactly (invariant subspace).
+_o=2*nY; _Z=np.zeros(F.SH,bool); _Z[1:-1,0]=True; _Z[1:-1,-1]=True; bdz=_o+np.flatnonzero(_Z.ravel())
+def Rp(v): v=v.copy(); v[im0]=0; v[bdz]=0; return v       # orthogonal projector onto admissible real fields (self-transpose)
 mu=np.load('/tmp/floqc_vals.npy'); V=np.load('/tmp/floqc_vecs.npy')
 muT=np.load('/tmp/floqcT_vals.npy'); W=np.load('/tmp/floqcT_vecs.npy')
 rho=float(os.environ.get('RHO','0.6')); N=int(os.environ.get('NN','8'))
@@ -22,7 +25,7 @@ print('deflated (|mu|>%.2f, physical, non-phase):'%rho, np.array2string(abs(lam)
 # projector onto the right invariant subspace (Schur form): P = U U^T, U orthonormal real basis of span(Re V, Im V) for the deflated set.
 if os.environ.get('ORTHO','1')=='1':
   B=np.c_[VV.real,VV.imag]; U_,sv,_=np.linalg.svd(B,full_matrices=False); U=U_[:,sv>1e-8*sv[0]]
-  for j in range(U.shape[1]): U[im0,j]=0
+  for j in range(U.shape[1]): U[im0,j]=0; U[bdz,j]=0
   U,_=np.linalg.qr(U); print('orthonormal deflation basis dim',U.shape[1],flush=True)
   def Pi(x): return U@(U.T@x)
   PiT=Pi

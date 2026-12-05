@@ -15,4 +15,4 @@ try: vals,vecs=eigs(op,k=k,which='LM',ncv=int(os.environ.get('NCV','36')),tol=1e
 except ArpackNoConvergence as e: vals,vecs=e.eigenvalues,e.eigenvectors; print('partial: %d converged'%len(vals),flush=True)
 o=np.argsort(-abs(vals)); vals,vecs=vals[o],vecs[:,o]
 print('deflated-map multipliers |mu|:',np.array2string(abs(vals),precision=4)); print(vals)
-np.save('/tmp/floqd_vals.npy',vals); np.save('/tmp/floqd_vecs.npy',vecs); print('matvecs',cnt[0],flush=True)
+np.save('/tmp/floqd2_vals.npy',vals); np.save('/tmp/floqd2_vecs.npy',vecs); print('matvecs',cnt[0],flush=True)
