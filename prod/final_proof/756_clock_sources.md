@@ -32,3 +32,11 @@ carries over, since the new columns are rank-2 additions.
 
 Next: check how the earlier final-proof docs posed the exterior (whether T was already meant to be fixed, with
 St argued separately) before building (i).
+
+## Check against the architecture (154, 530, 602)
+The architecture always meant Ω to be an unknown: 154 has "unknowns (c, Ω), phase condition is the extra row";
+530 has F(x₀, Ω) = Φ_{2π/Ω}(x₀) − x₀ bordered by the phase condition; and 602 lists the phase condition among the
+items that carry over. So the drift is in the coupled/extended implementation (696 → 744–755), which inherited a
+prescribed strip base and a fixed-period history from couple_abc. The NK built on E must go back to the
+architecture: route (i), with the strip base and history kernels phase-locked to the disc unknowns and Ω bordered.
+That is now the blocking item for the matrix-free route, ahead of cost.
