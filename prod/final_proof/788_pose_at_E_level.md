@@ -30,3 +30,21 @@ Still needed:
 
 Practical note from 787: for these inner products a Ψ or E application only needs the Picard records to ~1e-6,
 not 1e-11, which is ~7 periods instead of 16 (≈ 5 min per Ψ application now).
+
+## 788b — How to get w_E · r_Y: one adjoint period paired with the space–time residual
+The disc residual of the orbit is a space–time field, the strong vorticity residual r_w(r, θ, t) of yest48h.py
+(742's Y). Its effect on the period map is r_Y = ∫₀ᵀ U(T, s) Π R(s) ds, with U the linearized coupled propagator
+and Π the projection into the disc basis. Hence
+
+  w_E · r_ext = ∫₀ᵀ (U(T, s)ᵀ w_E) · Π R(s) ds.
+
+The left factor is **one adjoint period** seeded with w_E (period_adj, with the step-wise adjoint disc states
+recorded: the per-step bars `yb` inside period_adj's loop). The right factor is the residual sampled at the step
+times and projected with the disc mass matrix. Cost: one adjoint period (≈ 2–3 min after 787) plus 164 residual
+evaluations (yest48h's fields_at on the quadrature radii). This gives the exact phase content of the orbit
+residual, which decides whether 785's split norm costs anything.
+
+Interpretation, for the record: U(T, s)ᵀ w_E is the period-sensitivity field (how a vorticity perturbation
+injected at time s shifts the phase at T). The scalar is the phase drift that the orbit's residual induces over
+one period. It is the same quantity as the sensitivity of the Strouhal number to the residual, which makes it
+a natural statement to certify.
