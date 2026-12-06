@@ -31,3 +31,19 @@ Next: regression hunt, mechanism first. Run one period of couple_abc (589 config
 from the identical phase-mode input, and compare block by block (the Q tables, A0, GK, the strip state at x = 50,
 100) to find where they part. Candidates in order: the m0lib JAX edge solver vs couple_abc's M01D, the CHIST/CFAR
 far-wake kernels vs the conveyor, and the DOV/overlap handling in drive_jit.
+
+## 780b — Caveat: the comparison is not like-for-like; the "regression" is unproven
+1. 696 validated cplstep (the per-step Schur map underlying cpladj/floqc) against couple_abc to **2.0e-5** on a
+   test vector. So cpladj *is* the couple_abc model of that time, and a large regression inside cpladj is unlikely.
+2. The 587/589 defects are velocity defects against phaseall's ∂_t x̄, with the boundary (pivot) values carried
+   consistently. 766/780 measure **vorticity**, because the pivot value of Ψ's output is not the row-A–inclusive
+   ψ(R) of the unconstrained ẏ fit. Measured in velocity on the same run, the defect is 0.55 / 0.45 / 0.42 / 0.53 /
+   0.54 (r < 10 … 48). That is dominated by the harmonic (r^m) part carried by the pivot and row-A data, so it is a
+   representation mismatch, not dynamics.
+3. So 3.6 % (vorticity, this map) and 1.5 % (velocity, 589) are different measures. The Rayleigh quotients also
+   differ in kind: 1.02 here is on vorticity; 0.997–0.999 there is on velocity at r < 20.
+
+What stands: the phase mode is present in the coupled linearization to a few per cent (766), and E's real mode
+near 1 is it (767). What is withdrawn from 780: the claim that cpladj regressed relative to couple_abc. A clean
+comparison needs Ψ's output pivot augmented with its final Q row (y_p = s·y + Q_T), then velocity against
+phaseall's ∂_t x̄(T), which is exactly 589's measure.
