@@ -117,6 +117,19 @@ def discT(n,yb):
   return (r+1j*i).reshape(nb,NM),(qb[0::2]+1j*qb[1::2]).reshape(NT,NM),gb[0::2]+1j*gb[1::2]
 def zero_carry(): return dict(z0=np.zeros(N),emg=np.zeros(2*NST),GK=np.zeros(NT),states=np.zeros((NST,nb,NM),complex),Qtab=np.zeros((NT,NM),complex))
 # ---------------- forward period (linear) ----------------
+import os as _os
+if _os.environ.get('M0NP','1')=='1':   # 787: numpy m0run (identical math, 6e-14), 32 s -> 4 s per period
+  import m0np as _m0np
+  _m0run_np,_=_m0np.build(__import__(__name__))
+  m0run_jit=lambda Y0r,Y0i,Str,Sti,GK: _m0run_np(Y0r+1j*Y0i,Str+1j*Sti,GK)
+  import scipy.sparse as _sp   # 787: numpy drive (identical math, 4e-15), 0.052 -> 0.015 s/call; adjoint still via jax drive_j
+  _EVW=_sp.csr_matrix(EVW); _B=[np.asarray(b) for b in Bd]; _ri=np.asarray(ri); _mv=np.asarray(mv); _oj=np.asarray(o_j); _EVX=np.asarray(EVX)
+  _selj=np.asarray(selj); _fac=((np.asarray(rq)[sel]/RC)[:,None]**_mv[None,1:])*np.asarray(wr)[sel][:,None]
+  _Ar=np.asarray(Arj); _At=np.asarray(Atj); _sw=np.asarray(swj); _ocI=np.asarray(ocI); _cO=np.asarray(cOj); _sO=np.asarray(sOj); _wrs=np.asarray(wr)[sel]
+  def drive_jit(yr,yi):
+    y=np.asarray(yr)+1j*np.asarray(yi); P0=_B[0]@y; P1=_B[1]@y; w=-(_B[2]@y+P1*_ri[:,None]-(_mv**2)[None,:]*P0*_ri[:,None]**2)
+    zD=np.real(((_EVW@w[_oj,:])*_EVX).sum(1)); ws=w[_selj]; pm=(ws[:,1:]*_fac).sum(0)/(2*_mv[1:]); G=2*np.pi*(np.real(ws[:,0])*_wrs).sum()
+    ur=np.real(pm@_Ar); ut=np.real(pm@_At)+G*_sw; ue=np.zeros(N); ve=np.zeros(N); ue[_ocI]=ur*_cO-ut*_sO; ve[_ocI]=ur*_sO+ut*_cO; return zD,ue,ve
 def period_fwd(Y0,c,A0const=False):
   if A0const: A0=np.full(NT,Y0[PIV[0],0]+0j)
   else: A0r,A0i=m0run_jit(Y0.real,Y0.imag,c['states'].real,c['states'].imag,c['GK']); A0=np.asarray(A0r)+1j*np.asarray(A0i)
