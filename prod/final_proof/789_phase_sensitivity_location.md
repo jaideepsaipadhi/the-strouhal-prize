@@ -19,3 +19,27 @@ residual that reaches the disc through Q in m = 1, 2. So the split-norm check re
 with r_glue the gluing residual (glue3.py, at the overlap), projected onto m = 1, 2 near r = 40–48. That is a
 much smaller computation than the full space–time pairing of 788b: one gluing-residual evaluation, no adjoint
 period.
+
+## 789b — Correction: the physical sensitivity field M⁻¹w is also concentrated at the body
+Solving with the disc mass matrix per m (pivot-reduced, the energy block of c48U), the physical field x = M⁻¹w_Y
+has, by radial band (norm shares; bands overlap in square, so shares do not sum to 1):
+
+| r band | velocity share | vorticity share |
+|---|---|---|
+| [1, 2) | 0.43 | **0.94** |
+| [2, 5) | 0.38 | 0.011 |
+| [5, 10) | 0.17 | 0.002 |
+| [10, 35) | ≤ 0.13 | ≤ 0.002 |
+| [35, 44) | 0.05 | 0.001 |
+| [44, 48] | **0.78** | **0.33** |
+
+So the period-sensitivity field has two lobes:
+- a near-body vorticity lobe at r < 2, the classical wavemaker region of the cylinder wake (Giannetti–Luchini);
+- an edge lobe at r ≈ 44–48, the boundary-data channel of 789.
+
+The raw-coefficient picture of 789 saw only the edge lobe, because a dual vector's coefficients are dominated by
+the outermost test functions. 789's reduction "only the gluing residual matters" is **withdrawn**. The phase
+check must pair the sensitivity field with **both** the near-body disc residual (742: 2.0e-5, which yest48h shows
+is concentrated near the wall) and the interface residual. That is 788b's full space–time pairing again. The
+saving that survives: only two radial windows, r < 5 and r > 40, need the residual evaluated, since the field is
+< 1 % elsewhere.
