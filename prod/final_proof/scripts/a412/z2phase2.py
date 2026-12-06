@@ -31,6 +31,7 @@ for j in range(len(mu)):
   dirs['E mode %.3f%+.3fi'%(mu[j].real,mu[j].imag)]=proj_w(np.real(V[:,j]))
 for j in range(0,len(mu2),2): dirs['band %.3f'%abs(mu2[j])]=proj_w(np.real(V2[:,j]))
 dirs['phase v_E (w-projected)']=proj_w(np.real(V[:,jph]))
+SAVE=[]
 for name,x in dirs.items():
   x=x/np.linalg.norm(x[:2*F.nY]); Y0=F.unpackY(x[:2*F.nY]); _,c=F.unpack(x)
   y,co=F.Efwd(Y0,c)   # states not returned by floqc; rerun with cpladj to get states
@@ -42,4 +43,5 @@ for name,x in dirs.items():
     dY=np.zeros((nb,NM),complex)
     for m in range(NM): dY[:,m]=Pms[m]@(Mred[m]@(Pms[m].T@Bm[:,m]))
     tot+=np.real(np.vdot(lam[n],H*dY)); acc+=H*dY
+  SAVE.append((name,acc.copy(),tot)); np.save('/tmp/z2save.npy',np.array(SAVE,dtype=object),allow_pickle=True)
   print('%-11s |D2| (unprop) %.3e  |w.D2|/gamma %.3e  ratio %.2f'%(name,np.linalg.norm(acc),abs(tot)/gam,abs(tot)/gam/np.linalg.norm(acc)),flush=True)
