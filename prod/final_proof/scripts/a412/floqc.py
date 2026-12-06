@@ -4,7 +4,7 @@ import numpy as np, sys, os, time
 import cpladj as A
 from cpladj import *
 import jax, jax.numpy as jnp
-Nr=len(M.r)
+Nr=len(M.r); DIAG=[]
 def m0run_F(Y0r,Y0i,Fprev,GK):
   Y0=Y0r+1j*Y0i; uR=GK/(2*np.pi*RO)
   u=jnp.interp(rM,rsM,jnp.real(-(Mf_Bd[1]@Y0)[oM,0])); u=u.at[0].set(0).at[-1].set(uR[0])
@@ -51,10 +51,12 @@ def Efwd_inline(Y0,c):
   DC.begin(y); DC.set(y); F=np.zeros((NST,Nr)); Fc=np.asarray(forc(0.0,y))
   for n in range(NST):
     zD,ue,ve=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z[inI]=zD
+    lost_prev=lost
     for s_ in range(2):
       i=2*n+s_; emg[i]=UL[i].ravel()@z.reshape(SH)[-1]; Z=z.reshape((1,)+SH).copy(); lost+=LS.step(Z,EMT[i],dt,ue[None],ve[None])[0]; z=Z.ravel(); z[inI]=zD
     pr,pi_=psiQ_jit(z); Qt[n+1]=np.asarray(pr)+1j*np.asarray(pi_)+CFAR[n]@emg+CHIST[n+1]@cen(c['emg']); Qt[n+1,0]=0
-    GK[n+1]=GT0-mOWN@z-lost+mANN@z
+    GK[n+1]=GT0-mOWN@z-(lost_prev if os.environ.get('LOSTLAG')=='1' else lost)+mANN@z
+    DIAG.append((GT0,float(mOWN@z),float(lost),float(mANN@z)))
     uR0=nogk*GK[n]/(2*np.pi*RO); uR1=nogk*GK[n+1]/(2*np.pi*RO)
     def edge(u0,Fa,Fb):
       uu=u0.copy()
