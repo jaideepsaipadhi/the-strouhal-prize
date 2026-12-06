@@ -17,3 +17,15 @@ the unbordered operator can never close the budget (needs b ≲ 10.5).
 Next (running): the same estimator on the spectral complement of the phase mode
 (PROJ=1, P = I − v wᵀ/(wᵀv)), which is the operator bordering actually inverts.
 Budget closes if that b ≲ 10.5 (2·Y₀·b·Z₂ < (1−Z₁)², Y₀=4e-5, Z₂=118 phase-inclusive, Z₁=0.47).
+
+## Addendum: spectral-complement run (PROJ=1)
+- it 0: forward 6.31 (fresh x = P(it-0 adjoint output)), adjoint Neumann grows to |y| ≈ 9.2e3 by k=5.
+- Earlier un-renormalised attempt: forward 7.4e3 at k=5.
+Interpretation: the oblique projector P = I − v wᵀ/(wᵀv) has ‖P‖ = 1/cos γ = 1806, so any error in the
+computed eigenpair (v, w) leaks back into the phase direction amplified by ~1806/|1−μ| ≈ 4e4. The
+complement measurement is numerically ill-posed at this cos γ; it cannot certify b. Killed.
+
+Conclusion: b must be measured on the **bordered** operator itself ([I−QE, c_Ω; ℓᵀ, 0] with the doc-785
+split norm), which is well conditioned by construction — not via an oblique projector. That needs the
+E-level c_Ω column (pending task). Until then b for the budget is unpinned; the unbordered value (≈4e4)
+is confirmed fatal and the only route is bordering.

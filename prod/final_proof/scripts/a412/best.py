@@ -28,3 +28,4 @@ for it in range(int(os.environ.get('NIT','5'))):
   z=neu(MT,y/np.linalg.norm(y)); est=np.sqrt(np.linalg.norm(z)*b_lo)
   print('it %d  b >= %.3f   power est sqrt(|A^T A x|) %.3f  (%.0fs)'%(it,b_lo,est,time.time()-t0),flush=True)
   x=z/np.linalg.norm(z); np.save(ck,x)
+  if os.environ.get('PROJ')=='1': print('    |P x| = %.1f'%np.linalg.norm(P(x)),flush=True); x=P(x); x/=np.linalg.norm(x)
