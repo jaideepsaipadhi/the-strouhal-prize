@@ -28,3 +28,30 @@ Reading.
 Consequence. With ℓ = w_E (787/788's recommendation) the corrections satisfy w_E·x = 0, which suppresses x's
 component along v_E only up to γ. The 9.5× case is therefore genuinely in play. Budget it as Z₂_R ≤ 10·Z₂ until a
 sup over the constrained space is measured (a small Lanczos on the bilinear form restricted to w_E^⊥).
+
+## 791b — Wider sample (z2phase2.py): all of E's Floquet vectors and the deflated band, projected to w_E·x = 0
+Directions with negligible disc content (‖D²‖ ≲ 1e-19: record-only modes, the Im(m=0) pair) are dropped. The
+"1.000" frozen-row modes are inadmissible (754).
+
+| direction (w-projected) | ‖D²‖ | ‖w·D²‖/γ | ratio |
+|---|---|---|---|
+| 0.524 ± 1.592i | 0.074 | 0.14 | 1.9 |
+| −0.738 ± 0.625i | 0.97 | 2.5 | 2.6 |
+| 0.176 ± 0.866i | 0.69 | 1.4 | 2.0 |
+| 0.584 ± 0.569i | 5.66 | 23.3 | 4.1 |
+| 0.792 ± 0.099i | 3.05 | **74.4** | 24 |
+| band 0.787 | 1.01 | 2.2 | 2.1 |
+| band 0.777 | 0.19 | 7.2 | 37 |
+| band 0.773 | 0.75 | 3.7 | 4.9 |
+| band 0.721 | 1.35 | 14.4 | 10.7 |
+| band 0.609 / 0.585 / 0.571 | 0.41 / 0.67 / 0.89 | 0.77 / 6.6 / 3.2 | 1.9 / 9.8 / 3.6 |
+| phase v_E (unprojected, 791) | 4.81 | 45.9 | 9.5 |
+
+The per-direction ratio is not the relevant number. Z₂ is a supremum, so compare the largest phase term with the
+largest bulk term over the sample. Max ‖w·D²‖/γ = 74 (the 0.792 pair), against max ‖D²‖ = 5.7 (the 0.584 pair).
+**Z₂ in the split norm ≈ 13 × the bulk Z₂** on this sample. The w-projection does not remove the effect: the
+0.792 pair (slow, oscillatory, near-body) carries a large phase component at second order.
+
+Budget revision: Z₂_R ≲ 15·Z₂ (sample sup 13, plus margin) until a true constrained sup (Lanczos on the
+second-order form, needing a second-order adjoint) is available. Against the earlier ×10 placeholder, this is
+the honest figure.
