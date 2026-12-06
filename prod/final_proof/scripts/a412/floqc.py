@@ -57,6 +57,8 @@ def Efwd_inline(Y0,c):
     pr,pi_=psiQ_jit(z); Qt[n+1]=np.asarray(pr)+1j*np.asarray(pi_)+CFAR[n]@emg+CHIST[n+1]@cen(c['emg']); Qt[n+1,0]=0
     GK[n+1]=GT0-mOWN@z-(lost_prev if os.environ.get('LOSTLAG')=='1' else lost)+mANN@z
     DIAG.append((GT0,float(mOWN@z),float(lost),float(mANN@z)))
+    SYNC=os.environ.get('SYNC')=='1'   # 778: inventory refreshed from post-step disc; edge uses extrapolated GK
+    if SYNC: GK[n+1]=GK[n]+(GK[n]-GK[n-1] if n>0 else 0.0)
     uR0=nogk*GK[n]/(2*np.pi*RO); uR1=nogk*GK[n+1]/(2*np.pi*RO)
     def edge(u0,Fa,Fb):
       uu=u0.copy()
@@ -80,6 +82,8 @@ def Efwd_inline(Y0,c):
       if '_PB0' not in globals() or _PB0 is None: _PB0=np.linalg.pinv(np.asarray(M.Bd[0]))
       rMa=np.asarray(rM); ps=-np.concatenate([[0.0],np.cumsum(0.5*(u[1:]+u[:-1])*np.diff(rMa))])
       y=y.copy(); y[:,0]=_PB0@np.interp(np.asarray(M.rs),rMa,ps); DC.set(y); Fn1=np.asarray(forc((n+1)*M.H,y))
+    if SYNC:
+      zD2,_,_=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z[inI]=zD2; GK[n+1]=GT0-mOWN@z-lost+mANN@z
     Fc=Fn1; F[n]=Fc
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
 if os.environ.get('INLINE')=='1': Efwd=Efwd_inline
