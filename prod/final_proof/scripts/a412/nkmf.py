@@ -15,21 +15,20 @@ rho=float(os.environ.get('RHO','0.6')); N=int(os.environ.get('NN','8'))
 def physical(vec): return np.linalg.norm(vec[im0])/np.linalg.norm(vec) < 0.5
 keep=[j for j in range(len(mu)) if abs(mu[j])>rho and physical(V[:,j]) and abs(mu[j]-1)>1e-6]
 # match left vectors to right eigenvalues (E^T has the same spectrum)
-for _j in list(keep):
-  if abs(mu[_j].imag)>1e-9 and not any(abs(mu[i]-np.conj(mu[_j]))<1e-8 for i in keep):
-    _c=int(np.argmin(abs(mu-np.conj(mu[_j])))); 
-    if abs(mu[_c]-np.conj(mu[_j]))<1e-6: keep.append(_c)
-    else: keep.remove(_j)   # 795: no conjugate partner computed -> cannot form a real spectral projector
 kl=[int(np.argmin(abs(muT-mu[j]))) for j in keep]
 Vr=V[:,keep]; Wl=W[:,kl]; lam=mu[keep]
 phase=[j for j in range(len(mu)) if abs(mu[j]-1)<1e-6]
 Vp=V[:,phase]; Wp=W[:,[int(np.argmin(abs(muT-mu[j]))) for j in phase]]
 VV=np.c_[Vr,Vp]
+# 795: E is real, so an unpaired complex mode's partner is the conjugate vector (right and left)
+_add=[i for i,j in enumerate(keep) if abs(mu[j].imag)>1e-9 and not any(abs(mu[i2]-np.conj(mu[j]))<1e-8 for i2 in keep)]
 # 795: unique left matching (duplicates for the mu=1 pair made W^T V singular)
 _used=set(); _kk=[]
 for _m in np.r_[lam,mu[phase]]:
   _o=[int(i) for i in np.argsort(abs(muT-_m)) if int(i) not in _used]; _used.add(_o[0]); _kk.append(_o[0])
 WW=W[:,_kk]
+if _add:
+  VV=np.c_[VV,np.conj(Vr[:,_add])]; WW=np.c_[WW,np.conj(WW[:,_add])]; print('added conjugates of',np.round(lam[_add],4),flush=True)
 # 795: left eigvecs satisfy E^T w = mu w, so biorthogonality is w^T v (no conjugate). Default fixed.
 if os.environ.get('CONJBUG')=='1': WW=WW.conj()
 Gm=np.linalg.inv(WW.T@VV); print('|Gm| = %.3e  cond(W^T V) = %.3e'%(np.linalg.norm(Gm,2),np.linalg.cond(WW.T@VV)),flush=True)

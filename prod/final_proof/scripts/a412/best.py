@@ -9,6 +9,14 @@ def neu(op,x,tol=2e-3,kmax=70):
     if nt<tol*np.linalg.norm(y) and k>10: break
   return y
 ck=os.environ.get('CK','/tmp/best_x.npy')
+if os.environ.get('RANGEQ')=='1':
+  # 795b: range(Q) in D-coords = {u : WW^T D^-1 u = 0, Rp-admissible}; orthogonal projector Pp onto it (norm 1)
+  _L=np.c_[np.real(np.stack([DiT(K_.WW[:,i]) for i in range(K_.WW.shape[1])],1)),np.imag(np.stack([DiT(K_.WW[:,i]) for i in range(K_.WW.shape[1])],1))]
+  _ex=np.zeros(K_.n,bool); _ex[K_.im0]=True; _ex[K_.bdz]=True
+  _L[_ex]=0; _Lq=np.linalg.qr(_L[:,np.linalg.svd(_L,compute_uv=False)>1e-10*np.linalg.norm(_L)])[0]
+  def Pp(u): u=u.copy(); u[_ex]=0; return u-_Lq@(_Lq.T@u)
+  _neu0=neu; neu=lambda op,v: Pp(_neu0(op,Pp(v)))
+  print('RANGEQ: constraints',_Lq.shape[1],flush=True)
 if os.environ.get('PROJ')=='1':
   _V=np.load('/tmp/floqc_vecs.npy'); _mu=np.load('/tmp/floqc_vals.npy'); _muT=np.load('/tmp/floqcT_vals.npy'); _W=np.load('/tmp/floqcT_vecs.npy')
   _j=np.argmin(abs(_mu-0.9574)); _k=np.argmin(abs(_muT-_mu[_j]))
