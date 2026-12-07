@@ -22,10 +22,17 @@ else:
   x=np.zeros(K_.n)
   for target in (0.792+0.099j,0.584-0.569j,-0.738+0.625j):
     j=np.argmin(abs(mu-target)); x+=Dm(K_.Q(np.real(V[:,j])))/np.linalg.norm(Dm(K_.Q(np.real(V[:,j]))))
-x=P(x) if os.environ.get('PROJ')=='1' else x; x/=np.linalg.norm(x); t0=time.time()
+x=P(x) if os.environ.get('PROJ')=='1' else x
+if os.environ.get('YONLY')=='1':
+  PY=lambda u: np.concatenate([u[:2*F.nY],0*u[2*F.nY:]])
+  if not os.path.exists(ck): x=np.load(os.environ['YSEED'])
+  _neu=neu; neu=lambda op,v: PY(_neu(op,PY(v)))
+  x=PY(x); print('Y-only: b_Psi = ||[(I-M)^-1]_YY|| (Schur complement)',flush=True)
+x/=np.linalg.norm(x); t0=time.time()
 for it in range(int(os.environ.get('NIT','5'))):
   y=neu(M,x); b_lo=np.linalg.norm(y); print('it %d forward ||A x|| = %.3f  (%.0fs)'%(it,b_lo,time.time()-t0),flush=True)
   z=neu(MT,y/np.linalg.norm(y)); est=np.sqrt(np.linalg.norm(z)*b_lo)
   print('it %d  b >= %.3f   power est sqrt(|A^T A x|) %.3f  (%.0fs)'%(it,b_lo,est,time.time()-t0),flush=True)
   x=z/np.linalg.norm(z); np.save(ck,x)
+  if os.environ.get('RENQ')=='1': x=Dm(K_.Q(Di(x))); print('    |Qx| %.3f'%np.linalg.norm(x),flush=True); x/=np.linalg.norm(x)
   if os.environ.get('PROJ')=='1': print('    |P x| = %.1f'%np.linalg.norm(P(x)),flush=True); x=P(x); x/=np.linalg.norm(x)

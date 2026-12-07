@@ -15,11 +15,24 @@ rho=float(os.environ.get('RHO','0.6')); N=int(os.environ.get('NN','8'))
 def physical(vec): return np.linalg.norm(vec[im0])/np.linalg.norm(vec) < 0.5
 keep=[j for j in range(len(mu)) if abs(mu[j])>rho and physical(V[:,j]) and abs(mu[j]-1)>1e-6]
 # match left vectors to right eigenvalues (E^T has the same spectrum)
+for _j in list(keep):
+  if abs(mu[_j].imag)>1e-9 and not any(abs(mu[i]-np.conj(mu[_j]))<1e-8 for i in keep):
+    _c=int(np.argmin(abs(mu-np.conj(mu[_j])))); 
+    if abs(mu[_c]-np.conj(mu[_j]))<1e-6: keep.append(_c)
+    else: keep.remove(_j)   # 795: no conjugate partner computed -> cannot form a real spectral projector
 kl=[int(np.argmin(abs(muT-mu[j]))) for j in keep]
 Vr=V[:,keep]; Wl=W[:,kl]; lam=mu[keep]
 phase=[j for j in range(len(mu)) if abs(mu[j]-1)<1e-6]
 Vp=V[:,phase]; Wp=W[:,[int(np.argmin(abs(muT-mu[j]))) for j in phase]]
-VV=np.c_[Vr,Vp]; WW=np.c_[Wl,Wp]; Gm=np.linalg.inv(WW.conj().T@VV)
+VV=np.c_[Vr,Vp]
+# 795: unique left matching (duplicates for the mu=1 pair made W^T V singular)
+_used=set(); _kk=[]
+for _m in np.r_[lam,mu[phase]]:
+  _o=[int(i) for i in np.argsort(abs(muT-_m)) if int(i) not in _used]; _used.add(_o[0]); _kk.append(_o[0])
+WW=W[:,_kk]
+# 795: left eigvecs satisfy E^T w = mu w, so biorthogonality is w^T v (no conjugate). Default fixed.
+if os.environ.get('CONJBUG')=='1': WW=WW.conj()
+Gm=np.linalg.inv(WW.T@VV); print('|Gm| = %.3e  cond(W^T V) = %.3e'%(np.linalg.norm(Gm,2),np.linalg.cond(WW.T@VV)),flush=True)
 print('deflated (|mu|>%.2f, physical, non-phase):'%rho, np.array2string(abs(lam),precision=4), ' + phase block', len(phase), flush=True)
 # 748: spectral projectors are ill-conditioned here (eigenvalue condition 1e3-3e4, |w^T v| ~ 3e-5..9e-3), so use the ORTHOGONAL
 # projector onto the right invariant subspace (Schur form): P = U U^T, U orthonormal real basis of span(Re V, Im V) for the deflated set.
@@ -30,8 +43,8 @@ if os.environ.get('ORTHO','1')=='1':
   def Pi(x): return U@(U.T@x)
   PiT=Pi
 else:
-  def Pi(x):  return np.real(VV@(Gm@(WW.conj().T@x)))
-  def PiT(x): return np.real(WW@(Gm.conj().T@(VV.conj().T@x)))
+  def Pi(x):  return np.real(VV@(Gm@(WW.T@x)))
+  def PiT(x): return np.real(WW@(Gm.T@(VV.T@x)))
 def Q(x):  return Rp(x-Pi(x))
 def QT(x): x=Rp(x); return x-PiT(x)
 def EQn(x,k):

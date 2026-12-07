@@ -6,6 +6,7 @@ o=2*F.nY; sl={}
 for k,sh,cx in F.KEYS:
   m=int(np.prod(sh))*(2 if cx else 1); sl[k]=slice(o,o+m); o+=m
 KK=int(os.environ.get('KK','2')); s=float(os.environ.get('S','0.05')); d=np.ones(K_.n); d[sl['F']]=s; d[sl['GK']]=float(os.environ.get('SGK','1'))
+d[sl['emg']]=float(os.environ.get('WEMG','1')); d[sl['Qtab']]=float(os.environ.get('WQ','1'))
 # 750b: Y block in vorticity L^2 (per-m Cholesky of P^T G_W P, as mT.py NORM=W); z0 in grid vorticity L^2 (sqrt cell area)
 if os.environ.get('WY','1')=='1':
   f='/tmp/c48U.bin'; h=np.fromfile(f,np.int64,10); nb,NM=h[0],h[2]+1; dm=np.memmap(f,np.float64,'r'); M_,ND,nq=h[5],h[8],h[1]
@@ -22,7 +23,7 @@ if os.environ.get('WY','1')=='1':
     for part in (0,nm):
       Z=v[part:part+nm].reshape(NM,nb-1); o[part:part+nm]=np.stack([(T[m].T if tr else T[m])@Z[m] for m in range(NM)]).ravel()
     return o
-  cell=np.sqrt(abs(np.diff(np.asarray(F.S.x)).mean()*np.diff(np.asarray(F.S.y)).mean()))
+  cell=float(os.environ['CELL']) if 'CELL' in os.environ else np.sqrt(abs(np.diff(np.asarray(F.S.x)).mean()*np.diff(np.asarray(F.S.y)).mean()))
   d[0:2*F.nY]=1; d[slice(2*F.nY,2*F.nY+F.N)]=cell; print('cell',cell,flush=True)
   def Dm(x): return appY(d*x,Lt)
   def Di(x): return appY(x,Lti)/d
