@@ -76,10 +76,18 @@ def Efwd_inline(Y0,c):
         rr=np.asarray(rM); h1=rr[-1]-rr[-2]; upp=(2*uu[-1]-5*uu[-2]+4*uu[-3]-uu[-4])/h1**2; up=(3*uu[-1]-4*uu[-2]+uu[-3])/(2*h1)
         return upp+up/rr[-1]-uu[-1]/rr[-1]**2
       uR1=uR0+M.H*(float(os.environ.get('VK','1'))*M.nu*_Lu(u)-Fc[-1])
+    SK2=os.environ.get('SELFK')=='2'   # 812b: u(R) evolved by the 1-D PDE row itself (one-sided, backward Euler) = implicit circulation flux
+    if SK2 and n==0:
+      global _LU2
+      rr=np.asarray(rM); h1=rr[-1]-rr[-2]; Nn=len(rr); Aim2=np.linalg.inv(LU).copy(); row=np.zeros(Nn)
+      row[-1]=2/h1**2+3/(2*h1)/rr[-1]-1/rr[-1]**2; row[-2]=-5/h1**2-4/(2*h1)/rr[-1]; row[-3]=4/h1**2+1/(2*h1)/rr[-1]; row[-4]=-1/h1**2
+      Aim2[-1]=-M.dt*M.nu*row; Aim2[-1,-1]+=1.0; _LU2=np.linalg.inv(Aim2)
     def edge(u0,Fa,Fb):
       uu=u0.copy()
       for k in range(M.sub):
-        a=(k+0.5)/M.sub; rhs=Aex@uu-M.dt*((1-a)*Fa+a*Fb); rhs[0]=0; rhs[-1]=(1-(k+1)/M.sub)*uR0+((k+1)/M.sub)*uR1; uu=LU@rhs
+        a=(k+0.5)/M.sub; rhs=Aex@uu-M.dt*((1-a)*Fa+a*Fb); rhs[0]=0
+        if SK2: rhs[-1]=uu[-1]-M.dt*((1-a)*Fa[-1]+a*Fb[-1]); uu=_LU2@rhs
+        else: rhs[-1]=(1-(k+1)/M.sub)*uR0+((k+1)/M.sub)*uR1; uu=LU@rhs
       return uu
     un=u.copy(); yn=y.copy(); Fn1=Fc
     for it in range(1+int(os.environ.get('PC','0'))):   # PC>0: predictor-corrector, CN forcing (F_n, F_{n+1})
@@ -109,6 +117,7 @@ def Efwd_inline(Y0,c):
     if SYNC:
       zD2,_,_=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z[inI]=zD2; GK[n+1]=GT0-mOWN@z-lost+mANN@z
     if SELFK: _uRs[0]=uR1; GK[n+1]=uR1*2*np.pi*RO/max(nogk,1e-300)
+    if os.environ.get('SELFK')=='2': GK[n+1]=u[-1]*2*np.pi*RO
     Fc=Fn1; F[n]=Fc
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
 if os.environ.get('INLINE')=='1': Efwd=Efwd_inline

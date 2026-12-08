@@ -19,3 +19,10 @@ Robin-type row replacing the Dirichlet row at R) or from the disc's smooth spect
 
 State of the proof budget: Y (α_r ≈ 0.03) and Z₂ (α₂ ≈ 10–12, threshold-level) are estimated; Z₁ is blocked
 by this one datum, which must reach ~1e-3·(1/σ-alignment) accuracy along the amplified directions.
+
+## 812b — implicit version also fails
+SELFK=2: u(R) evolved by the 1-D PDE row itself at r = R (one-sided second-order stencil, backward Euler, inside the
+1-D solve's matrix) instead of a Dirichlet datum. Period 0: u_K mean 2.8e5 — blow-up again. With a single m = 0
+dynamics (M0BLK) and no exterior anchor, the edge circulation has nothing restoring it; one-sided boundary closures
+feed a growing m = 0 mode. The edge datum has to come from the exterior (strip) — i.e. the fix is accuracy of the
+strip's Γ(R) (584's open item: conservative-strip circulation ~1e-3 early, ~1 % at T/2), not a local closure.
