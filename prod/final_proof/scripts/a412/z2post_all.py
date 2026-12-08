@@ -1,6 +1,6 @@
 import os, numpy as np; os.environ['IT']='0'; os.environ['KK']='1'
 exec(open('nkwpow.py').read())
-sig={1:665.8,2:282.5,3:152.1,4:87.6}; T={}
+sig={2:327.5,6:38.6}; T={}
 for i in sig:
   f='/tmp/z2save_v%d.npy'%i
   if not os.path.exists(f): continue
