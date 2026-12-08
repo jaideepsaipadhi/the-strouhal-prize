@@ -51,9 +51,16 @@ def Efwd_inline(Y0,c):
   DC.begin(y); DC.set(y); F=np.zeros((NST,Nr)); Fc=np.asarray(forc(0.0,y))
   for n in range(NST):
     zD,ue,ve=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z[inI]=zD
-    lost_prev=lost
-    for s_ in range(2):
-      i=2*n+s_; emg[i]=UL[i].ravel()@z.reshape(SH)[-1]; Z=z.reshape((1,)+SH).copy(); lost+=LS.step(Z,EMT[i],dt,ue[None],ve[None])[0]; z=Z.ravel(); z[inI]=zD
+    lost_prev=lost; IMPL=os.environ.get('IMPL')=='1'; z_s=z.copy(); lost_s=lost; zD_s,ue_s,ve_s=zD,ue,ve
+    def strip(zD,ue,ve):
+      global _emg_tmp
+      zz=z_s.copy(); ll=lost_s; zz[inI]=zD_s
+      for s_ in range(2):
+        i=2*n+s_; a=(s_+0.5)/2 if IMPL else 0.0
+        zDa=(1-a)*zD_s+a*zD; uea=(1-a)*ue_s+a*ue; vea=(1-a)*ve_s+a*ve
+        emg[i]=UL[i].ravel()@zz.reshape(SH)[-1]; Z=zz.reshape((1,)+SH).copy(); ll+=LS.step(Z,EMT[i],dt,uea[None],vea[None])[0]; zz=Z.ravel(); zz[inI]=zDa
+      return zz,ll
+    z,lost=strip(zD,ue,ve)
     pr,pi_=psiQ_jit(z); Qt[n+1]=np.asarray(pr)+1j*np.asarray(pi_)+CFAR[n]@emg+CHIST[n+1]@cen(c['emg']); Qt[n+1,0]=0
     GK[n+1]=GT0-mOWN@z-(lost_prev if os.environ.get('LOSTLAG')=='1' else lost)+mANN@z
     DIAG.append((GT0,float(mOWN@z),float(lost),float(mANN@z)))
@@ -77,6 +84,10 @@ def Efwd_inline(Y0,c):
         DC.setg(n+1,(-uE-(B1@yc-B1[p0]*yc[p0]))/B1[p0])
       else: DC.setg(n+1,Pf@(uq*Wm))
       DC.setq(n+1,Qt[n+1]); DC.set(yn); DC.step(n); y=DC.get(); Fn1=np.asarray(forc((n+1)*M.H,y))
+      if os.environ.get('IMPL')=='1' and it<int(os.environ.get('PC','0')):   # 810: re-drive the strip from the new disc state (CN-averaged), refresh Qt/GK
+        zD1,ue1,ve1=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z,lost=strip(zD1,ue1,ve1)
+        pr,pi_=psiQ_jit(z); Qt[n+1]=np.asarray(pr)+1j*np.asarray(pi_)+CFAR[n]@emg+CHIST[n+1]@cen(c['emg']); Qt[n+1,0]=0
+        GK[n+1]=GT0-mOWN@z-lost+mANN@z; uR1=nogk*GK[n+1]/(2*np.pi*RO)
     if os.environ.get('M0BLK')=='1':   # 776: the 1-D swirl solver IS the disc's m=0 block: overwrite m=0 with psi0 = -int_1^r u dr
       global _PB0
       if '_PB0' not in globals() or _PB0 is None: _PB0=np.linalg.pinv(np.asarray(M.Bd[0]))
