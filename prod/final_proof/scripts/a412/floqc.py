@@ -37,6 +37,7 @@ def Efwd(Y0,c):
 
 # 767: INLINE m=0 edge solve: step the 1-D edge solver alongside the disc, with forcing from the CURRENT state
 # (one-step lag H instead of one-period lag) and u_theta(R) from the current Kelvin GK. Removes the waveform-relaxation lag.
+MISM=[]
 def Efwd_inline(Y0,c):
   Pf=np.asarray(M.Pfit[PIV[0]]); Wm=np.asarray(M.W); Aex=np.asarray(Aexj); LU=np.asarray(LUj)
   z=c['z0'].copy(); Qt=np.zeros((NT,NM),complex); GK=np.zeros(NT); emg=np.zeros(2*NST); lost=0.0
@@ -84,6 +85,9 @@ def Efwd_inline(Y0,c):
         DC.setg(n+1,(-uE-(B1@yc-B1[p0]*yc[p0]))/B1[p0])
       else: DC.setg(n+1,Pf@(uq*Wm))
       DC.setq(n+1,Qt[n+1]); DC.set(yn); DC.step(n); y=DC.get(); Fn1=np.asarray(forc((n+1)*M.H,y))
+      if os.environ.get('MISM')=='1':
+        iE_=int(np.argmax(np.asarray(M.rs))); rE_=float(np.asarray(M.rs)[iE_]); B1_=np.asarray(M.Bd[1])[iE_]
+        MISM.append((n,it,float(np.real(-B1_@y[:,0])),float(np.interp(rE_,np.asarray(rM),u))))
       if os.environ.get('IMPL')=='1' and it<int(os.environ.get('PC','0')):   # 810: re-drive the strip from the new disc state (CN-averaged), refresh Qt/GK
         zD1,ue1,ve1=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z,lost=strip(zD1,ue1,ve1)
         pr,pi_=psiQ_jit(z); Qt[n+1]=np.asarray(pr)+1j*np.asarray(pi_)+CFAR[n]@emg+CHIST[n+1]@cen(c['emg']); Qt[n+1,0]=0
