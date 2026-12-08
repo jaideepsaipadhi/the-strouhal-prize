@@ -68,6 +68,14 @@ def Efwd_inline(Y0,c):
     SYNC=os.environ.get('SYNC')=='1'   # 778: inventory refreshed from post-step disc; edge uses extrapolated GK
     if SYNC: GK[n+1]=GK[n]+(GK[n]-GK[n-1] if n>0 else 0.0)
     uR0=nogk*GK[n]/(2*np.pi*RO); uR1=nogk*GK[n+1]/(2*np.pi*RO)
+    SELFK=os.environ.get('SELFK')=='1'   # 812: Kelvin edge swirl from the exact circulation flux at r=R: d u(R)/dt = nu*L u(R) - F(R)
+    if SELFK:
+      if n==0: _uRs=[nogk*GK[0]/(2*np.pi*RO)]
+      uR0=_uRs[0]
+      def _Lu(uu):
+        rr=np.asarray(rM); h1=rr[-1]-rr[-2]; upp=(2*uu[-1]-5*uu[-2]+4*uu[-3]-uu[-4])/h1**2; up=(3*uu[-1]-4*uu[-2]+uu[-3])/(2*h1)
+        return upp+up/rr[-1]-uu[-1]/rr[-1]**2
+      uR1=uR0+M.H*(float(os.environ.get('VK','1'))*M.nu*_Lu(u)-Fc[-1])
     def edge(u0,Fa,Fb):
       uu=u0.copy()
       for k in range(M.sub):
@@ -85,6 +93,7 @@ def Efwd_inline(Y0,c):
         DC.setg(n+1,(-uE-(B1@yc-B1[p0]*yc[p0]))/B1[p0])
       else: DC.setg(n+1,Pf@(uq*Wm))
       DC.setq(n+1,Qt[n+1]); DC.set(yn); DC.step(n); y=DC.get(); Fn1=np.asarray(forc((n+1)*M.H,y))
+      if SELFK: uR1=uR0+M.H*(float(os.environ.get('VK','1'))*0.5*M.nu*(_Lu(un)+_Lu(u))-0.5*(Fc[-1]+Fn1[-1]))
       if os.environ.get('MISM')=='1':
         iE_=int(np.argmax(np.asarray(M.rs))); rE_=float(np.asarray(M.rs)[iE_]); B1_=np.asarray(M.Bd[1])[iE_]
         MISM.append((n,it,float(np.real(-B1_@y[:,0])),float(np.interp(rE_,np.asarray(rM),u))))
@@ -99,6 +108,7 @@ def Efwd_inline(Y0,c):
       y=y.copy(); y[:,0]=_PB0@np.interp(np.asarray(M.rs),rMa,ps); DC.set(y); Fn1=np.asarray(forc((n+1)*M.H,y))
     if SYNC:
       zD2,_,_=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z[inI]=zD2; GK[n+1]=GT0-mOWN@z-lost+mANN@z
+    if SELFK: _uRs[0]=uR1; GK[n+1]=uR1*2*np.pi*RO/max(nogk,1e-300)
     Fc=Fn1; F[n]=Fc
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
 if os.environ.get('INLINE')=='1': Efwd=Efwd_inline
