@@ -15,4 +15,4 @@ for it in range(int(os.environ.get('NI','8'))):
   h=Di_(np.r_[u,np.zeros(NT_-nY)]); acc=accof(h); da=Dpack(acc); val=np.linalg.norm(da)
   c=F.unpackT_Y(DmT_(np.r_[da,np.zeros(NT_-nY)])[:nY]); cd={n:c for n in range(NST)}; LAMS[:]=[cd]
   g=hvp(h,0); G=DiT_(np.r_[g[:nY],np.zeros(NT_-nY)])[:nY]; u=G/np.linalg.norm(G)
-  print('it %d  |D2[h,h]|_D/|h|^2 = %.4e'%(it,val),flush=True)
+  np.save('/tmp/z2full_u.npy',u); print('it %d  |D2[h,h]|_D/|h|^2 = %.4e'%(it,val),flush=True)
