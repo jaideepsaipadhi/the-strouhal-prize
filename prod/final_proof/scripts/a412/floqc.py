@@ -118,6 +118,8 @@ def Efwd_inline(Y0,c):
       zD2,_,_=[np.asarray(a) for a in drive_jit(y.real,y.imag)]; z[inI]=zD2; GK[n+1]=GT0-mOWN@z-lost+mANN@z
     if SELFK: _uRs[0]=uR1; GK[n+1]=uR1*2*np.pi*RO/max(nogk,1e-300)
     if os.environ.get('SELFK')=='2': GK[n+1]=u[-1]*2*np.pi*RO
+    if os.environ.get('KINST')=='1':   # 813b: instantaneous Kelvin: disc circulation inside RC + strip annulus RC<r<=RO (no inventory, no 'lost')
+      _P0,_P1,_w=CP.profiles(y); GK[n+1]=2*np.pi*float((np.real(_w[CP.sel,0])*CP.wr[CP.sel]).sum())+float(mANN@z)
     Fc=Fn1; F[n]=Fc
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
 if os.environ.get('INLINE')=='1': Efwd=Efwd_inline

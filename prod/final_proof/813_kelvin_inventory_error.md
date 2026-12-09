@@ -21,3 +21,12 @@ Fix direction (rigorous, not calibration): take the annulus vorticity from the d
 (2π∫_{RC}^{RO} ω₀ r dr, exact quadrature) in both GT0 and the running inventory, so the strip grid only supplies
 r > RO and the outflow. The calibrated fit above (6× reduction) shows the size of the prize but is not admissible
 in a proof.
+
+## 813b — instantaneous Kelvin (no inventory) is far worse
+KINST=1: Γ(R) = Γ_disc(RC) (2π∫₁^{RC} ω₀ r dr from the disc vorticity, cplstep's G) + Σ_ann ω_strip. No time
+accumulation, no 'lost'. Along the phase mode: 807 %, 61 %, 49 % (periods 0–2), corr 0.93, mean offset 5.8e-4.
+So the strip's annulus vorticity and the disc's vorticity are not mutually consistent at the few-10 % level in the
+overlap: the inventory works (2 %) only because it is self-consistent *within* the strip over time. The overlap
+annulus is where the two discretisations disagree, and that disagreement is what any Kelvin formula inherits.
+Net: three alternatives tried (sub-cell circle weights, local flux closures, instantaneous split) — all worse than
+the inventory's 2 %. Getting Γ(R) to 1e-3 requires the disc and strip to agree on the overlap vorticity itself.
