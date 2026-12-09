@@ -102,6 +102,8 @@ def Efwd_inline(Y0,c):
       else: DC.setg(n+1,Pf@(uq*Wm))
       DC.setq(n+1,Qt[n+1]); DC.set(yn); DC.step(n); y=DC.get(); Fn1=np.asarray(forc((n+1)*M.H,y))
       if SELFK: uR1=uR0+M.H*(float(os.environ.get('VK','1'))*0.5*M.nu*(_Lu(un)+_Lu(u))-0.5*(Fc[-1]+Fn1[-1]))
+      if os.environ.get('KINST')=='2':
+        _P0,_P1,_w=CP.profiles(y); uR1=nogk*2*np.pi*float((np.real(_w[:,0])*CP.wr).sum())/(2*np.pi*RO)
       if os.environ.get('MISM')=='1':
         iE_=int(np.argmax(np.asarray(M.rs))); rE_=float(np.asarray(M.rs)[iE_]); B1_=np.asarray(M.Bd[1])[iE_]
         MISM.append((n,it,float(np.real(-B1_@y[:,0])),float(np.interp(rE_,np.asarray(rM),u))))
@@ -120,6 +122,8 @@ def Efwd_inline(Y0,c):
     if os.environ.get('SELFK')=='2': GK[n+1]=u[-1]*2*np.pi*RO
     if os.environ.get('KINST')=='1':   # 813b: instantaneous Kelvin: disc circulation inside RC + strip annulus RC<r<=RO (no inventory, no 'lost')
       _P0,_P1,_w=CP.profiles(y); GK[n+1]=2*np.pi*float((np.real(_w[CP.sel,0])*CP.wr[CP.sel]).sum())+float(mANN@z)
+    if os.environ.get('KINST')=='2':   # 814: Stokes: Gamma(R) = enclosed disc vorticity (body circulation 0 by no-slip)
+      _P0,_P1,_w=CP.profiles(y); GK[n+1]=2*np.pi*float((np.real(_w[:,0])*CP.wr).sum())
     Fc=Fn1; F[n]=Fc
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
 if os.environ.get('INLINE')=='1': Efwd=Efwd_inline
