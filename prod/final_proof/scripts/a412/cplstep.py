@@ -35,6 +35,9 @@ def drive(y):
   ur=np.real(pm@Ar); ut=np.real(pm@At)+G*sw; ue=np.zeros_like(S.X); ve=np.zeros_like(S.X); ue[oc]=ur*cO-ut*sO; ve[oc]=ur*sO+ut*cO
   return zD,ue,ve
 INm=np.zeros_like(Rs,bool); INm[1:-1,1:-1]=True; OWN=INm&(Rs>RC); ANN=OWN&(Rs<=RO); GamM=lambda z,m: z[m].sum()*S.h**2
+import os as _os
+if _os.environ.get('SMASK')=='1':   # 813: fractional (sub-cell) weight for the r=RO circle in the Kelvin inventory, removes staircase error
+  _f=np.clip((Rs-RO)/S.h+0.5,0.0,1.0); ANN=OWN.astype(float)*(1.0-_f)
 oo_=np.argsort(rq); last_=oo_[-16:]; xl=rq[last_]; al,bl=xl.min(),xl.max(); cl_=(al+bl)/2; hl=(bl-al)/2+1e-9; Vl=np.polynomial.legendre.legvander((xl-cl_)/hl,15)
 GRd=lambda y: 2*np.pi*RO*np.real(-np.polynomial.legendre.Legendre(np.linalg.solve(Vl,(Bd[0]@y)[last_,0])).deriv()((RO-cl_)/hl)/hl)
 Uc=0.98; mmC=np.arange(1,NM)[:,None]; xe=S.x[-1]; KH=180; TP=NST*H
