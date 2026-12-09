@@ -26,8 +26,8 @@ for i in range(1,7):
 V=np.load('/tmp/floqc_vecs.npy'); mu=np.load('/tmp/floqc_vals.npy'); V2=np.load('/tmp/floqd2_vecs.npy'); mu2=np.load('/tmp/floqd2_vals.npy')
 B=[]; names=[]
 for t in (1.0,0.792+0.099j,0.584-0.569j,0.176-0.866j): j=np.argmin(abs(mu-t)); B.append(np.real(V[:,j])); names.append('E%.3f'%abs(mu[j]))
-for t in (0.585,0.571,0.721): j=np.argmin(abs(abs(mu2)-t)); B.append(np.real(V2[:,j])); names.append('band%.3f'%t)
-for i in (1,3): B.append(np.load('/tmp/v%draw.npy'%i)); names.append('v%d'%i)
+for t in ((0.585,0.571,0.721,0.777,0.773,0.609) if __import__('os').environ.get('BIG')=='1' else (0.585,0.571,0.721)): j=np.argmin(abs(abs(mu2)-t)); B.append(np.real(V2[:,j])); names.append('band%.3f'%t)
+for i in ((1,2,3,4,5,6) if __import__('os').environ.get('BIG')=='1' else (1,3)): B.append(np.load('/tmp/v%draw.npy'%i)); names.append('v%d'%i)
 ST=[]
 for x in B:
   x=x/np.linalg.norm(x[:2*F.nY]); Y0=F.unpackY(x[:2*F.nY]); _,cc=A.period_fwd(Y0,A.zero_carry()); ST.append(np.concatenate([Y0[None],cc['states']],0).astype(np.complex64)); del cc; import gc; gc.collect()
@@ -57,4 +57,4 @@ for a in range(m):
         for i in range(6): tots[i]+=np.real(np.vdot(LAMS[i][n],H*dY))
     else: acc,tots=qrun(ST[a],ST[b])
     ACC[a,b]=ACC[b,a]=acc; TOT[a,b]=TOT[b,a]=tots
-  print('row',a,names[a],flush=True); np.savez('/tmp/z2bil.npz',ACC=ACC,TOT=TOT,names=names,done=a)
+  print('row',a,names[a],flush=True); np.savez(('/tmp/z2bil_big.npz' if __import__('os').environ.get('BIG')=='1' else '/tmp/z2bil.npz'),ACC=ACC,TOT=TOT,names=names,done=a)
