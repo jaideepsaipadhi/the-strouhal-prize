@@ -1,0 +1,1 @@
+for s in /tmp/hstar_v6.npy /tmp/hstar_v3.npy none; do U0=$s NI=14 IW=1 ORTHO=0 CELL=0.816 WEMG=6.57 WQ=0.153 BETA=0.1 S=0.132 SGK=0.229 WSMOOTH=0 python -u z2full.py 2>&1 | grep --line-buffered "it " | sed "s#^#$s #" >> /tmp/z2seeds.log; done

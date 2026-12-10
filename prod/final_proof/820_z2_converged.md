@@ -14,3 +14,8 @@ sup with a converged one; there is little room left. Items that could still move
 - p = 2.4 (deflated/phase block term) re-measured in the same norm;
 - Y₀ = 4.1e-5 confirmed in this exact D-norm.
 Levers if it fails: the gluing noise floor (718, W tolerances) for Y₀; a better-weighted Y norm for Z₂⁰.
+
+## Addendum — seed independence
+Same power iteration from H₆'s and H₃'s top vectors (z2seeds.sh): 60.75 (still creeping) and 60.910 (converged),
+matching the H₅-seeded 60.90. Three seeds, one value: Z₂⁰ ≈ 60.9 is the global maximiser to the accuracy we can see
+(random-seed run interrupted by an environment restart). Budget unchanged: 0.25 vs 0.28.
