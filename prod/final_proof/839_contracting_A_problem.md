@@ -18,3 +18,8 @@ So the natural contracting 𝒜 is *P plus a low-rank correction along J⁻¹'s 
 - Z₁ = ‖I − 𝒜J‖ is then certified by the 827-style random-start KW bound.
 
 Next: GKL on J⁻¹ (inner GMRES both ways) to get the top ~10 singular triples and see whether the space-time σ's mirror the Floquet ones.
+
+## Addendum: with bm = 0 you can't even solve with J
+Right-preconditioned deflated GMRES (gal_newton.gmres_defl, restart 200) on J s = R(x̄) with the bm = 0 PC: after **400 iterations (22 min), relative residual 0.61**. So the GKL-on-J⁻¹ plan above can't run with bm = 0 either. Every space-time inverse operation (Y = ‖J⁻¹R‖, the J⁻¹ singular subspace, any 𝒜) needs at least the bm = 1 PC, which gal_newton converged with in 38 iterations. That PC needs:
+- production size on a box with ≥ 12–16 GB (7.6 GB f64 plus Krylov workspace); or
+- a reduced size at f32 (6,10,120,10,…,Z8.0:64: 3.3 GB). NK would then run at that resolution, with the truncation to production pushed into Y and the tail estimates.
