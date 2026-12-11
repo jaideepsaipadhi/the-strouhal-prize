@@ -38,6 +38,7 @@ def Efwd(Y0,c):
 # 767: INLINE m=0 edge solve: step the 1-D edge solver alongside the disc, with forcing from the CURRENT state
 # (one-step lag H instead of one-period lag) and u_theta(R) from the current Kelvin GK. Removes the waveform-relaxation lag.
 MISM=[]
+RESGL=[]
 def Efwd_inline(Y0,c):
   Pf=np.asarray(M.Pfit[PIV[0]]); Wm=np.asarray(M.W); Aex=np.asarray(Aexj); LU=np.asarray(LUj)
   z=c['z0'].copy(); Qt=np.zeros((NT,NM),complex); GK=np.zeros(NT); emg=np.zeros(2*NST); lost=0.0
@@ -124,6 +125,11 @@ def Efwd_inline(Y0,c):
       _P0,_P1,_w=CP.profiles(y); GK[n+1]=2*np.pi*float((np.real(_w[CP.sel,0])*CP.wr[CP.sel]).sum())+float(mANN@z)
     if os.environ.get('KINST')=='2':   # 814: Stokes: Gamma(R) = enclosed disc vorticity (body circulation 0 by no-slip)
       _P0,_P1,_w=CP.profiles(y); GK[n+1]=2*np.pi*float((np.real(_w[:,0])*CP.wr).sum())
+    if os.environ.get('RESG')=='1':   # 834: residual of the exact circulation-flux equation at r=R along the model trajectory
+      def _Lr(uu):
+        rr=np.asarray(rM); h1=rr[-1]-rr[-2]; upp=(2*uu[-1]-5*uu[-2]+4*uu[-3]-uu[-4])/h1**2; up=(3*uu[-1]-4*uu[-2]+uu[-3])/(2*h1)
+        return upp+up/rr[-1]-uu[-1]/rr[-1]**2
+      RESGL.append(((u[-1]-un[-1])/M.H, M.nu*0.5*(_Lr(un)+_Lr(u)), 0.5*(Fc[-1]+Fn1[-1]), u[-1]))
     Fc=Fn1; F[n]=Fc
   return y,dict(z0=z,emg=emg,GK=GK,F=F,Qtab=Qt)
 if os.environ.get('INLINE')=='1': Efwd=Efwd_inline
