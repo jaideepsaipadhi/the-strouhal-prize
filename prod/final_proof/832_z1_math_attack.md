@@ -36,3 +36,17 @@ Z₁ reduces to η = ‖Aδ‖ restricted to range(A). It is measured at ≈ 0.0
 - 5 more forward applications (u₅–u₉);
 - a tail argument;
 - implementation of Lemma 2's forward δ evaluator: a model trajectory plus resw-type full-domain residual plus one forced model period. This replaces the "inline − lagged" proxy with the true defect.
+
+## Correction (same day): Lemma 3 as stated is vacuous
+A = (I − M)⁻¹ is a bijection on the spectral complement, so range(A) is the *whole* space and "η = sup over range(A)" is just ‖Aδ‖. The 0.03 measured on u₁–u₄ is a property of those particular vectors, not of a subspace. The correct two-step bound is a split along A's top singular block. Write P₉ = U₉U₉ᵀ (A's top 9 left singular vectors) and A = U₉Σ₉V₉ᵀ + A_t with ‖A_t‖ ≤ 23.8 (827). Then
+  (Aδ)² = Aδ·U₉Σ₉V₉ᵀδ + Aδ·A_tδ,
+  ‖(Aδ)²‖ ≤ ‖AδU₉‖·‖Σ₉V₉ᵀδ‖ + ‖Aδ‖·‖A_tδ‖.
+- First term: ‖AδU₉‖ ≈ 0.03·(at most 3) is measured; ‖Σ₉V₉ᵀδ‖ ≈ 5 per 807. Product ≈ 0.15–0.45. Fine.
+- Second term: ‖A_tδ‖ ≤ 23.8‖δ‖. Even with ‖δ‖ ≈ 0.05 that is about 1.2, and ‖Aδ‖ is about 5. **Not small.** Higher powers don't rescue it unless ‖A_tδ‖ < 1 with margin.
+
+So the true remaining sup is **‖A_t δ‖, the tail of A composed with the true defect**:
+- It is < 1 iff ‖δ‖ < 1/23.8 ≈ 0.042 in the D-norm.
+- 807's proxy gaps ‖ΔΨ'h‖ were 0.02–0.53 on unit inputs, so the *proxy* δ fails on v₃ and v₅. The true δ is unknown.
+- Lemma 2 gives forward evaluation of the true δh. But a sup over h needs δᵀ, i.e. the adjoint of the true field action, which is the same blocker as 831.
+
+Net: the mathematical attack reduces everything to **one number, ‖δ_true‖ ≲ 0.04** (true closure defect of the one-period model in the D-norm). Its sup needs either an adjoint of the true residual operator or an a-priori closure-error estimate. That estimate is analytic work on the Kelvin edge datum: 812–814 traced the 2 % to the disc/strip overlap inconsistency, and an a-priori bound on that inconsistency would close Z₁ without any transposes.
