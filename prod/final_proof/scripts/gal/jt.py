@@ -144,3 +144,52 @@ def rowsT_an(core, Om, W):
             al = -core.nu*1j*np.pi
             G[K, M+1] += s*np.conj(al)*E3w; G[K, M-1] += -s*np.conj(al)*E3w
     return G
+
+# ---------------------------------------------------------------- transpose of the Oseen preconditioner (zone layout)
+import scipy.linalg as _sla
+def _sbH(P, f, h):
+    import gal_pc as GP
+    lu = f["lu"]; g = (h*np.conj(f["dc"])[:, None]) if h.ndim == 2 else h*np.conj(f["dc"])
+    sh = g.shape; g = g.reshape(sh[0], -1)
+    LH = lambda b: lu.solve(np.ascontiguousarray(b.astype(lu.L.dtype)), trans='H').astype(complex)
+    if f.get("Beq") is not None:
+        BH = f["Beq"].conj().T
+        q = g.copy()
+        for _ in range(GP.ZONE_REFINE): q = g + q - BH @ LH(q)
+        w = LH(q)
+    else:
+        w = LH(g)
+    return (w*np.conj(f["dr"])[:, None]).reshape(sh)
+
+def _solve_kH(P, k, h):
+    f = P.fac[k]; hc = np.asarray(h, complex)[P._zidx]
+    S_H = lambda v: _sbH(P, f, v.reshape(-1, 1)).ravel()
+    if f["wood"] is not None:
+        Z, Vc, cf = f["wood"]
+        hc = hc - Vc.conj().T @ _sla.lu_solve(cf, Z.conj().T @ hc, trans=2)
+        g = S_H(hc)
+    elif f.get("iwood") is not None:
+        rr, U, Vc, cf = f["iwood"]
+        a = S_H(hc)
+        e = Vc.conj().T @ _sla.lu_solve(cf, U.conj().T @ a[rr], trans=2)
+        g = S_H(hc - e)
+    else:
+        g = S_H(hc)
+    out = np.zeros(len(P._zpos), complex); out[P._zidx] = g
+    return out
+
+def PT(P, hv):
+    """Adjoint of P.apply (OseenPC, zone layout) in the real packed inner product."""
+    C = P.C; K, M, n = C.K, C.M, C.n; zl = P.zl
+    hy, hw = np.asarray(hv[:-1], float), float(hv[-1])
+    t = (hw - P.z @ hy)/P.schur
+    ybar = hy + P.phi*t; vlast = -t
+    mu = GJ.pack_adjoint(zl.unpack(np.ones(zl.L)))[zl._rowmask]
+    G = np.asarray(zl.unpack(ybar/mu))                       # pack^T
+    G = gf.P_S(gf.make_real(G), -1)                           # self-adjoint projections
+    G[K+1:] += np.conj(G[:K][::-1, ::-1]); G[:K] = 0          # conj-fill^T
+    Rb = np.zeros_like(G)
+    for k in range(K+1):
+        Rb[K+k] = _solve_kH(P, k, G[K+k].ravel()).reshape(2*M+1, n)
+    out = np.empty(len(hv)); out[:-1] = GJ.pack_adjoint(Rb)[zl._rowmask]; out[-1] = vlast
+    return out
