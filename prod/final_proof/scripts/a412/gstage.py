@@ -33,6 +33,11 @@ if side == 'W':
         u, info = spl.gmres(L, b, rtol=1e-10, restart=300, maxiter=2, callback=lambda r: it.__setitem__(0, it[0] + 1), callback_type='pr_norm')
         print('W gmres its', it[0], 'info', info, flush=True); return M_(u)
     X = unflat(dict(np.load(fin)))
+    if op == 'fwdOm':   # 847: dy = -A^{-1} (J_d dd + d_Om res), d_Om res by central FD of the rebuilt residual
+        h = 1e-4 * GW['Om']; rp = W.build(dict(GW, Om=GW['Om'] + h)); rm = W.build(dict(GW, Om=GW['Om'] - h))
+        rO = jax.tree_util.tree_map(lambda a, b: (a - b) / (2 * h), rp(S['y0'], S['d0']), rm(S['y0'], S['d0']))
+        print('W |d_Om res| %.3e' % np.linalg.norm(S['rpack'](rO)), flush=True)
+        dy = gm(S['mv'], S['pc'], -Dsc * (S['rpack'](Jd(X)) + S['rpack'](rO))); np.savez(fout, **flat(S['yunpack'](dy))); sys.exit(0)
     if op == 'fwd':
         dy = gm(S['mv'], S['pc'], -Dsc * S['rpack'](Jd(X))); np.savez(fout, **flat(S['yunpack'](dy)))
     else:
@@ -101,6 +106,8 @@ elif op == 'Y':      # dy -> dd_Y = prep_Y dy
 elif op == 'G':      # (P, dy) -> dg
     T = unflat(X); fP, _ = LIN(lambda P_: post(P_, ypk(yZ), yZ), PZ); fY, _ = LIN(lambda y: post(PZ, ypk(y), y), yZ)
     np.savez(fout, g=np.asarray(fP(T['P']) + fY(T['y'])))
+elif op == 'GY':     # dy -> dg (y path only)
+    T = unflat(X); fY, _ = LIN(lambda y: post(PZ, ypk(y), y), yZ); np.savez(fout, g=np.asarray(fY(T['y'])))
 elif op == 'GT':     # wg -> (Pbar from post, ybar from post)
     w = jnp.asarray(X['g']); _, tP = LIN(lambda P_: post(P_, ypk(yZ), yZ), PZ, True); _, tY = LIN(lambda y: post(PZ, ypk(y), y), yZ, True)
     np.savez(fout, **flat({'Pb': TV(tP, w), 'yb': TV(tY, w)}))
@@ -109,4 +116,15 @@ elif op == 'YT':     # dbar -> ybar contribution through prep_Y
 elif op == 'PT':     # (Pb, dbar) -> dc_bar = P^T (Pb + prep_P^T dbar)
     T = unflat(X); _, tP = LIN(lambda P_: prep(P_, ypk(yZ)), PZ, True); Pb2 = TV(tP, T['db'])
     Pt = jax.tree_util.tree_map(lambda a, b: a + b, T['Pb'], Pb2); np.savez(fout, dc=P_T(Pt))
+elif op == 'Om':     # 847: explicit Omega derivative of prep (street phase) and post (closure rows) at the base state
+    P0 = unflat(flat(P_from_dc(np.asarray(G.c))))
+    Wp = np.load('/tmp/cplW176c/w.npz'); Wc = np.load('/tmp/cplW176d/w.npz')
+    yb = lambda Wq: {kk: jnp.asarray(Wq[kk]) for kk in yZ}
+    yp0, y0 = ypk(yb(Wp)), yb(Wc); Om0, Ph0 = G.Om, [p.copy() for p in G.Phs]; h = 1e-4 * Om0
+    def at(Om):
+        G.Om = Om; G.Phs = [p * Om / Om0 for p in Ph0]; return prep(P0, yp0), post(P0, yp0, y0)
+    dp, gp = at(Om0 + h); dm, gm_ = at(Om0 - h); G.Om, G.Phs = Om0, Ph0
+    dd = jax.tree_util.tree_map(lambda a, b: (a - b) / (2 * h), dp, dm); gO = (gp - gm_) / (2 * h)
+    print('C |dd_Om| %.3e |g_Om explicit| %.3e' % (np.sqrt(sum(float(jnp.sum(abs(v) ** 2)) for v in jax.tree_util.tree_leaves(dd))), float(jnp.linalg.norm(gO))), flush=True)
+    np.savez(fout, **flat({'dd': dd}), gO=np.asarray(gO))
 print('C', op, 'done', flush=True)

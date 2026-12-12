@@ -30,6 +30,17 @@ def gammaT(wf, out):
         if i == NIT: break
         run('C', 'YT', T + '/db.npz', T + '/zz.npz'); z = L(T + '/zz.npz')
     np.savez(T + '/pt.npz', **Pb, **{'db/' + k: v for k, v in acc.items()}); run('C', 'PT', T + '/pt.npz', out)
+def gammaOm(out):   # 847: d g / d Omega (all explicit Omega paths, frozen grids), with the same self-coupling Picard
+    run('C', 'Om', T + '/none.npz', T + '/om.npz'); O = L(T + '/om.npz')
+    np.savez(T + '/ddO.npz', **{k[3:]: v for k, v in O.items() if k.startswith('dd/')})
+    run('W', 'fwdOm', T + '/ddO.npz', T + '/dy0.npz'); dy0 = L(T + '/dy0.npz'); dy = dict(dy0)
+    for i in range(NIT):
+        np.savez(T + '/dyi.npz', **dy); run('C', 'Y', T + '/dyi.npz', T + '/ddy.npz'); run('W', 'fwd', T + '/ddy.npz', T + '/e.npz')
+        e = L(T + '/e.npz'); new = add(dy0, e); print('  self-coupling iter %d: %.3e' % (i, nrm(add(new, dy, -1)) / nrm(new)), flush=True); dy = new
+    np.savez(T + '/pg.npz', **{'P/' + k: v for k, v in {}.items()}, **{'y/' + k: v for k, v in dy.items()})
+    run('C', 'GY', T + '/pg.npz', T + '/gy.npz'); gO = O['gO'] + L(T + '/gy.npz')['g']
+    print('|g_Om| = %.4e (explicit %.4e)' % (np.linalg.norm(gO), np.linalg.norm(O['gO'])), flush=True); np.save(out, gO)
+if __name__ == '__main__' and os.environ.get('OMCOL'): gammaOm(T + '/gOm.npy'); sys.exit(0)
 if __name__ == '__main__':
     rng = np.random.default_rng(0); sh = (21, 353, int(os.environ.get('NC', '0')) or np.load('/tmp/gam/nc.npy').item())
     dc = (rng.standard_normal(sh) + 1j * rng.standard_normal(sh)) * 1e-3; np.savez(T + '/dc.npz', dc=dc)
