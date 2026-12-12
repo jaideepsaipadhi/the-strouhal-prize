@@ -291,17 +291,30 @@ class Reduced:
                     if pdir:
                         A22 = sp.load_npz(os.path.join(pdir, 'A22_%02d.npz' % k)).tocsc(); A12 = sp.load_npz(os.path.join(pdir, 'A12_%02d.npz' % k)).tocsr()
                         self.log(f"[galred] PC k={k}: A22/A12 replaced by probed exact-mean blocks")
+                        f21 = os.path.join(pdir, 'A21_%02d.npz' % min(k, 2))
+                        if os.path.exists(f21):                    # 859: exact-mean interface columns of A21 (affine in k)
+                            P1 = sp.load_npz(os.path.join(pdir, 'A21_01.npz')); P2 = sp.load_npz(os.path.join(pdir, 'A21_02.npz'))
+                            Pk = sp.load_npz(f21) if k <= 2 else (P1 + (k - 1)*(P2 - P1))
+                            pc_ = np.unique(Pk.tocsc().nonzero()[1]); keep = np.ones(A21.shape[1]); keep[pc_] = 0
+                            A21 = (A21.tocsc() @ sp.diags(keep) + Pk.tocsc()).tocsr()
+                            self.log(f"[galred] PC k={k}: A21 interface columns ({len(pc_)}) replaced by probed blocks")
                     if cf: self.log(f"[galred] PC k={k}: " + (f"blocks saved to {cf}" if _pc_cache_save(cf, tag, A11, A21, A22, A12) else "disk low, blocks NOT cached"))
                 pdt = np.complex64 if os.environ.get('RED_PC_F32', '0') == '1' else np.complex128     # v101: PC in single precision
                 self.log(f"[galred] PC k={k}: split dims inner {A11.shape[0]} (nnz {A11.nnz/A11.shape[0]:.0f}/row), outer {A22.shape[0]}, RSS {self._rss():.1f} GB")
                 self.log(f"[galred] PC k={k}: outer block nnz {A22.nnz/A22.shape[0]:.0f}/row (sparse LU)")
                 lu1 = spla.splu(A11.astype(pdt), permc_spec='COLAMD')
                 if k == 0: self.odof = np.concatenate([np.full(Wj.shape[1], j) for j, (Wj, b_) in enumerate(zip(self.W, self.isband)) if not b_])
+                schur = os.environ.get('RED_SCHUR') == '1'       # 859: exact interface Schur complement instead of SGS
+                if schur:
+                    A12c = A12.tocsc(); cols = np.unique(A12c.nonzero()[1])
+                    Z = lu1.solve(A12c[:, cols].toarray().astype(lu1.L.dtype)).astype(complex)
+                    corr = sp.csr_matrix(A21 @ Z); corr = sp.csr_matrix((corr.data, cols[corr.indices], corr.indptr), shape=A22.shape)
+                    A22 = (A22 - corr).tocsc(); del Z, corr, A12c
                 lu2 = _BorderBandLU(A22, self.odof, self.dofcen); del A22   # v101: banded + bordered boundary (trace) rows
                 self.log(f"[galred] PC k={k}: outer banded LU kl {lu2.kl} ku {lu2.ku}, border {lu2.nS}, {lu2.gb:.2f} GB")
                 if os.environ.get('RED_PC_F32') == '1': A21 = A21.astype(np.complex64); A12 = A12.astype(np.complex64)   # 858
                 self.log(f"[galred] PC k={k}: A21 nnz {A21.nnz} A12 nnz {A12.nnz} border {lu2.nS}")
-                self.split.append((lu1, lu2, A21, A12)); self.lu.append(None)
+                self.split.append((lu1, lu2, A21, A12, schur)); self.lu.append(None)
                 bpe = 8 if pdt == np.complex64 else 16
                 gb = ((lu1.L.nnz + lu1.U.nnz)*bpe + (A21.nnz + A12.nnz)*16)/2**30 + lu2.gb
                 dimA = A11.shape[0] + len(self.oo); per = (lu1.L.nnz + lu1.U.nnz)/A11.shape[0]
@@ -326,11 +339,11 @@ class Reduced:
             z = self.Wm.conj().T @ c[K + k].reshape(nm*n)
             if self.lu[k] is None and self.split[k] is None: return
             if self.lu[k] is None:                                   # split PC: block lower Gauss-Seidel
-                lu1, lu2, A21, A12 = self.split[k]                   # symmetric block Gauss-Seidel
+                lu1, lu2, A21, A12, schur = self.split[k]            # symmetric block Gauss-Seidel / exact Schur (859)
                 b1, b2 = z[self.ii], z[self.oo]
                 f1 = lambda r: lu1.solve(r.astype(lu1.L.dtype)).astype(complex); f2 = lambda r: lu2.solve(r)
                 x1 = f1(b1); x2 = f2(b2 - A21 @ x1)
-                if os.environ.get('RED_SGS', '1') == '1': x1 = f1(b1 - A12 @ x2)
+                if schur or os.environ.get('RED_SGS', '1') == '1': x1 = f1(b1 - A12 @ x2)
                 xs = np.empty_like(z); xs[self.ii] = x1; xs[self.oo] = x2
                 u = self.Wm @ xs
             else:
