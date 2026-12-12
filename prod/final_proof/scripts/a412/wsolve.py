@@ -55,15 +55,31 @@ def setup(G):
             out[o:o + 4 * n] = np.r_[z[:n].real, z[:n].imag, z[n:].real, z[n:].imag]; o += 4 * n
         return out
     mv = lambda v: Dsc * mv0(v)
-    return dict(Dsc=Dsc, mv0=mv0, N=N, mv=mv, mvT=mvT, pc=pc, ypack=ypack, yunpack=yunpack, rpack=rpack, runpack=runpack, y0=y0, d0=d0, res=res, Jy=Jy)
+    mvTs = lambda w: mvT(Dsc * np.asarray(w, float))          # (D J)^T
+    def pcT(v):
+        out = np.empty_like(v); out[:2 * n] = lum.solve((v[:2 * n]).astype(np.float32), trans='T').astype(float); o = 2 * n
+        for k in range(1, KW + 1):
+            r = v[o:o + 4 * n]; rc = np.r_[r[:n] + 1j * r[n:2 * n], r[2 * n:3 * n] + 1j * r[3 * n:]]
+            if k in sk: lu = sk[k][0]; z = lu.solve(rc.astype(np.complex64), trans='H').astype(complex)
+            else: z = rc
+            out[o:o + 4 * n] = np.r_[z[:n].real, z[:n].imag, z[n:].real, z[n:].imag]; o += 4 * n
+        return out
+    return dict(mvTs=mvTs, pcT=pcT, Dsc=Dsc, mv0=mv0, N=N, mv=mv, mvT=mvT, pc=pc, ypack=ypack, yunpack=yunpack, rpack=rpack, runpack=runpack, y0=y0, d0=d0, res=res, Jy=Jy)
 def solve(S, b, tol=1e-10, trans=False):
     N = S['N']; it = [0]
     if not trans:
         A = spl.LinearOperator((N, N), matvec=lambda v: S['mv'](S['pc'](v)))
         u, info = spl.gmres(A, b, rtol=tol, restart=int(W.os.environ.get('RST', 300)), maxiter=int(W.os.environ.get('MAXR', 1)), callback=lambda r: (it.__setitem__(0, it[0] + 1), print('  it', it[0], 'rel %.3e' % r, flush=True) if it[0] % 10 == 0 else None), callback_type='pr_norm')
         return S['pc'](u), info, it[0]
-    raise NotImplementedError
+    A = spl.LinearOperator((N, N), matvec=lambda v: S['mvTs'](S['pcT'](v)))
+    u, info = spl.gmres(A, b, rtol=tol, restart=int(W.os.environ.get('RST', 300)), maxiter=int(W.os.environ.get('MAXR', 1)), callback=lambda r: (it.__setitem__(0, it[0] + 1), print('  itT', it[0], 'rel %.3e' % r, flush=True) if it[0] % 10 == 0 else None), callback_type='pr_norm')
+    return S['pcT'](u), info, it[0]
 if __name__ == '__main__':
     G = W.load('/tmp/cplW176d/wenv.json', '/tmp/cplW176d/w.npz'); t = time.time(); S = setup(G); print('setup %.0fs N %d' % (time.time() - t, S['N']), flush=True)
     rng = np.random.default_rng(0); x = rng.standard_normal(S['N']); b = S['mv'](x)
+    if W.os.environ.get('TRANS'):
+        b = S['mvTs'](x); t = time.time(); y, info, its = solve(S, b, trans=True)
+        print('gmresT info', info, 'its', its, '%.0fs' % (time.time() - t), 'rel err %.2e' % (np.linalg.norm(y - x) / np.linalg.norm(x)), flush=True)
+        # dot test of the scaled operator
+        u = rng.standard_normal(S['N']); v = rng.standard_normal(S['N']); print('dot test (DJ): %.10e %.10e' % (u @ S['mv'](v), S['mvTs'](u) @ v)); raise SystemExit
     t = time.time(); y, info, its = solve(S, b); print('gmres info', info, 'its', its, '%.0fs' % (time.time() - t), 'rel err %.2e' % (np.linalg.norm(y - x) / np.linalg.norm(x)), 'resid %.2e' % (np.linalg.norm(S['mv'](y) - b) / np.linalg.norm(b)), flush=True)

@@ -41,3 +41,10 @@ Random-solution test (N = 291,018):
 The block diagnostic (pcdiag): mean block exact to 2e-4; street blocks k ≤ 3 to 6 % (the triad self-coupling through conj(f_k) and the f32 LU). The strongest leak is k = 1 into the mean through the Reynolds source (x² row weight). GMRES absorbs both.
 
 Next: the transpose solve J_yᵀ (vjp plus LU solves with trans = 'T'/'H'), then the prep and post maps.
+
+## Addendum 2: transpose solve
+(D J_y)ᵀ w = c by GMRES with PCᵀ: mean f32 LU solve(trans='T'), street LUs solve(trans='H'), since the real adjoint of a complex-linear block is its conjugate transpose.
+- **40 its, 73 s.** Preconditioned residual 5.5e-11; ‖w − x‖/‖x‖ = 1.3e-4.
+- **Dot test of the scaled operator:** ⟨u, DJv⟩ = ⟨(DJ)ᵀu, v⟩ = 2.2094085903e2 both ways.
+
+So the W block of Γ is available both ways at about 1 min per application: δy = −J_y⁻¹ J_d δd and its transpose. Remaining: prep (x → d) and post ((y, x) → g), plus Ω.
