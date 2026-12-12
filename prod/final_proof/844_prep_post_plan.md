@@ -17,3 +17,5 @@ Split for Γ and Γᵀ:
 3. **Ω:** one input direction, as a column by FD of the full coupling (2 runs) or by jvp once 2 is in jax.
 
 Then Γ = post_x + post_y·(−J_y⁻¹)·J_d·prep_x, and Γᵀ is its transpose, each factor available both ways.
+
+**Check on production:** gpts.E(δc) against the production sampler w_s1.sample(c + δc) − sample(c), on the converged orbit's core, at points in the nudging zone, near the wake axis and off-axis (r 20–44), for k = 0, 1, 2. Relative agreement 2e-13 (ψ, k = 0), ≤ 1.4e-14 elsewhere. The point-evaluation side of Γ is exact and available both ways.
