@@ -25,3 +25,19 @@ Remaining pieces of Γ = ∂g/∂x:
 1. The tangent W solve δy = −J_y⁻¹ J_d δd, and its transpose. GMRES preconditioned by the existing block LUs: the mean Newton J and the six street LUs.
 2. **prep** x ↦ d (gal sampling at inflow and nudging nodes; Biot–Savart lateral data from gal plus W vorticity) and **post** (y, x) ↦ g (exterior traces at r = 48 → closure rows). Both are linear in their arguments apart from the BS self-coupling through W. Tangents and transposes are explicit.
 3. Ω-dependence (κ_k, Φ_k, ikΩ): one extra input direction, by jvp in Om.
+
+## Addendum: the tangent W solve works (wsolve.py)
+GMRES (right-preconditioned, restart 300) on the row-scaled tangent D·J_y δy = D·b. Each block is scaled as w_s3 scales it: mean sc, street sc_k. The PC is block-Jacobi:
+- the mean Newton J (assembled from w_s3.solve_mean's own code, f32 LU);
+- the six street LUs (street_system), with the f64 refinement copies dropped so all six fit: rss 5.1 GB.
+
+Random-solution test (N = 291,018):
+
+| PC | GMRES | result |
+|---|---|---|
+| street LUs k ≤ 3 only (k ≥ 4 identity) | 250 its | prec. residual 8e-2, too weak |
+| **all six street LUs** | **39 its, 45 s** | prec. residual 1.8e-8; true scaled residual 1.9e-6; ‖δy − x‖/‖x‖ = 5e-4 (f32 LU floor + conditioning; iterative refinement will tighten it) |
+
+The block diagnostic (pcdiag): mean block exact to 2e-4; street blocks k ≤ 3 to 6 % (the triad self-coupling through conj(f_k) and the f32 LU). The strongest leak is k = 1 into the mean through the Reynolds source (x² row weight). GMRES absorbs both.
+
+Next: the transpose solve J_yᵀ (vjp plus LU solves with trans = 'T'/'H'), then the prep and post maps.
