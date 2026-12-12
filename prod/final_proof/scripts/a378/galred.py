@@ -49,13 +49,14 @@ class _BandLU:
         P = abs(A); self.p = np.asarray(reverse_cuthill_mckee((P + P.T).tocsr(), symmetric_mode=True))
         A = A[self.p][:, self.p].tocoo(); d = A.row - A.col
         self.kl, self.ku, self.n = int(max(d.max(), 0)), int(max((-d).max(), 0)), n
-        ab = np.zeros((2*self.kl + self.ku + 1, n), complex)
+        f32 = os.environ.get('RED_BAND_F32') == '1'                 # 858: single-precision band LU (PC only)
+        ab = np.zeros((2*self.kl + self.ku + 1, n), np.complex64 if f32 else complex)
         ab[self.kl + self.ku + A.row - A.col, A.col] = A.data
-        self.lu, self.piv, info = lapack.zgbtrf(ab, self.kl, self.ku)
+        self.lu, self.piv, info = (lapack.cgbtrf if f32 else lapack.zgbtrf)(ab, self.kl, self.ku)
         if info != 0: raise RuntimeError(f"zgbtrf info {info}")
-        self.gb = self.lu.nbytes/2**30; self._trs = lapack.zgbtrs
+        self.gb = self.lu.nbytes/2**30; self._trs = lapack.cgbtrs if f32 else lapack.zgbtrs; self._dt = self.lu.dtype
     def solve(self, b):
-        x, info = self._trs(self.lu, self.kl, self.ku, np.asarray(b, complex)[self.p], self.piv)
+        x, info = self._trs(self.lu, self.kl, self.ku, np.asarray(b)[self.p].astype(self._dt), self.piv); x = x.astype(complex)
         out = np.empty_like(x); out[self.p] = x
         return out
 
@@ -238,7 +239,10 @@ class Reduced:
             rows.append(mi*n + j); cols.append(off + ci); vals.append(Wj[mi, ci]); off += Wj.shape[1]
         Wm = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nm*n, off))
         self.Wm = Wm; self.lu = []
+        KSET = [int(t) for t in os.environ['RED_KSET'].split(',')] if os.environ.get('RED_KSET') else None   # 858 test: build only these k
         for k in range(K + 1):
+            if KSET is not None and k not in KSET and k != 0:
+                self.split.append(None); self.lu.append(None); continue
             bmk = int(os.environ.get('RED_BM', '1')) if k <= int(os.environ.get('RED_BM1_KMAX', '999')) else 0   # v120: m-bandwidth knob (test)
             self.log(f"[galred] PC k={k}: start, RSS {self._rss():.1f} GB")
             cdir = os.environ.get('PC_CACHE_DIR'); cf = None; hit = False      # v112: per-k split blocks saved to disk
@@ -283,6 +287,10 @@ class Reduced:
                     for j0 in range(0, Wo.shape[1], cs):                  # A22 = Wo^H B Wo, column chunks -> bounded transient
                         parts.append((WoH @ (B @ Wo[:, j0:j0 + cs])).tocsc())
                     A22 = sp.hstack(parts).tocsc(); del parts, WoH, B
+                    pdir = os.environ.get('RED_PROBE_DIR')          # 858: exact-mean outer blocks from coloured probing of J0
+                    if pdir:
+                        A22 = sp.load_npz(os.path.join(pdir, 'A22_%02d.npz' % k)).tocsc(); A12 = sp.load_npz(os.path.join(pdir, 'A12_%02d.npz' % k)).tocsr()
+                        self.log(f"[galred] PC k={k}: A22/A12 replaced by probed exact-mean blocks")
                     if cf: self.log(f"[galred] PC k={k}: " + (f"blocks saved to {cf}" if _pc_cache_save(cf, tag, A11, A21, A22, A12) else "disk low, blocks NOT cached"))
                 pdt = np.complex64 if os.environ.get('RED_PC_F32', '0') == '1' else np.complex128     # v101: PC in single precision
                 self.log(f"[galred] PC k={k}: split dims inner {A11.shape[0]} (nnz {A11.nnz/A11.shape[0]:.0f}/row), outer {A22.shape[0]}, RSS {self._rss():.1f} GB")
@@ -291,6 +299,8 @@ class Reduced:
                 if k == 0: self.odof = np.concatenate([np.full(Wj.shape[1], j) for j, (Wj, b_) in enumerate(zip(self.W, self.isband)) if not b_])
                 lu2 = _BorderBandLU(A22, self.odof, self.dofcen); del A22   # v101: banded + bordered boundary (trace) rows
                 self.log(f"[galred] PC k={k}: outer banded LU kl {lu2.kl} ku {lu2.ku}, border {lu2.nS}, {lu2.gb:.2f} GB")
+                if os.environ.get('RED_PC_F32') == '1': A21 = A21.astype(np.complex64); A12 = A12.astype(np.complex64)   # 858
+                self.log(f"[galred] PC k={k}: A21 nnz {A21.nnz} A12 nnz {A12.nnz} border {lu2.nS}")
                 self.split.append((lu1, lu2, A21, A12)); self.lu.append(None)
                 bpe = 8 if pdt == np.complex64 else 16
                 gb = ((lu1.L.nnz + lu1.U.nnz)*bpe + (A21.nnz + A12.nnz)*16)/2**30 + lu2.gb
@@ -314,6 +324,7 @@ class Reduced:
         out = np.zeros_like(c)
         def one(k):                                                  # v116: harmonics are independent -> threads
             z = self.Wm.conj().T @ c[K + k].reshape(nm*n)
+            if self.lu[k] is None and self.split[k] is None: return
             if self.lu[k] is None:                                   # split PC: block lower Gauss-Seidel
                 lu1, lu2, A21, A12 = self.split[k]                   # symmetric block Gauss-Seidel
                 b1, b2 = z[self.ii], z[self.oo]
