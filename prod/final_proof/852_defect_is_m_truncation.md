@@ -40,3 +40,14 @@ The B = 1 entry is 0 exactly, which confirms that the bm=1 PC is the exact inver
    - The k-coupling defect (0.2–0.8 on these vectors) then remains, and outer GMRES has to absorb it.
    - The closure rows stay in m-space, as the m-local part plus a Woodbury correction, as in the current PC.
 4. **Cheapest test before building:** a per-k GMRES on J₀ restricted to one k (spatial dimension 27k), preconditioned by the bm=1 block, gives the iteration count without any new factorisation. If that converges in tens of iterations, the nested 𝒜 = GMRES_k(J₀) as PC for outer GMRES(J) may already be enough. No new code is needed beyond restricting to one k.
+
+## Addendum: the cheapest test (item 4) fails
+GMRES on J₀ (time-mean base: k-diagonal, all m) with the bm=1 PC, random b (gm0mean.py):
+- 40 its: relative residual 0.90 (137 s).
+- 120 its (restart 120): 0.60 (418 s).
+
+Compare full J: 0.90 after 200 its (848). So even with the harmonic coupling removed entirely, the wake mean-flow operator at |m| ≲ 40 is not solvable with the |Δm| ≤ 1 preconditioner. This confirms the split above.
+
+The 𝒜 problem on this box is now a single, classical one: a good per-k preconditioner for Oseen advection by a wide-band (in m) mean flow.
+
+Next: the physical-θ low-order sparse per-k factor (item 3). It needs the k-block D_k as an explicit operator in (θ, r), built from the same Stokes-pairing rows.
