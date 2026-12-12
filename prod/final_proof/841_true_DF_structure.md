@@ -26,3 +26,10 @@ Next on this box:
 1. Decompose couple.py's input data and count it exactly. That count is Γ_W's column count.
 2. Time one couple run at the production setup.
 3. Check whether w_s3's Newton Jacobian can serve as a tangent-W. If it can, Γᵀ follows by transposing the sparse W system, with no FD and no big machine.
+
+## Addendum: a tangent W is feasible without FD
+w_s3.solve_mean is a Newton solve with an explicit sparse Jacobian J = [[J11, J12], [J21, J22]] (BC and interface rows replaced in-matrix). At convergence that J *is* the mean block of the tangent W. The street systems (street_system(k, u₀, v₀, …)) are linear sparse solves given the mean. Their coupling back to the mean goes through the Reynolds-stress source Src (triads and reynolds, quadratic and explicit). The coupling to gal and Biot–Savart is linear sampling and quadrature.
+
+So the tangent exterior is one block-sparse linear system: mean (J) plus K_W street blocks plus explicit quadratic-coupling Jacobians plus BS. Its transpose is the sparse transpose. **Γ and Γᵀ become sparse solves, with no FD and no big machine for this step.**
+
+Cost: code days, in the same style as 837 (hand adjoint of explicit pieces, dot tests at small W size, then production). That is the next build.
