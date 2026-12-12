@@ -69,10 +69,11 @@ def street_src(G, a_k, k):
         Ak = a_k.reshape(G.nsW, G.neW)[idx]
         out.append(((Bm @ Ak) * jnp.exp(1j * k * Ph)[:, None]).ravel())
     return jnp.concatenate(out)
-def bs(tx, ty, sx, sy, q, ch=64):
+def bs(tx, ty, sx, sy, q, ch=int(os.environ.get("BSCH", 16))):
     """psi = -(1/2pi) sum q log|t - s|  (chunked over targets)."""
     nt = len(tx); pad = (-nt) % ch; tx_ = np.r_[tx, np.zeros(pad)].reshape(-1, ch); ty_ = np.r_[ty, np.zeros(pad)].reshape(-1, ch)
     sxj, syj = jnp.asarray(sx), jnp.asarray(sy)
+    @jax.checkpoint
     def f(_, t):
         d2 = (t[0][:, None] - sxj[None, :]) ** 2 + (t[1][:, None] - syj[None, :]) ** 2
         return None, -(jnp.log(jnp.maximum(d2, 1e-300)) / 2) @ q / (2 * np.pi)
