@@ -64,7 +64,7 @@ class _BandLU:
     def solve(self, b):
         x, info = self._trs(self.lu, self.kl, self.ku, np.asarray(b)[self.p].astype(self._dt), self.piv); x = x.astype(complex)
         mm_ = getattr(self.lu, '_mmap', None)                        # 859: drop the mapped factor pages after use
-        if mm_ is not None:
+        if mm_ is not None and os.environ.get('RED_MMAP_KEEP') != '1':
             import mmap as _mm
             try: mm_.madvise(_mm.MADV_DONTNEED)
             except Exception: pass
@@ -94,7 +94,8 @@ class _BorderBandLU:
         b = np.asarray(b, complex); bP, bS = b[self.P], b[self.S]
         y = self.band.solve(bP)
         if self.nS:
-            xS = sla.lu_solve(self.sc, bS - self.Asp @ y); xP = self.band.solve(bP - self.Aps @ xS)
+            xS = sla.lu_solve(self.sc, bS - self.Asp @ y)
+            xP = (y - self.Z @ xS) if getattr(self, 'Z', None) is not None else self.band.solve(bP - self.Aps @ xS)   # 862: one band solve
         else:
             xS, xP = bS[:0], y
         x = np.empty_like(b); x[self.P] = xP; x[self.S] = xS
@@ -268,6 +269,8 @@ class Reduced:
                 l2 = _BorderBandLU.__new__(_BorderBandLU); l2.band = bd; l2.S, l2.P = d_['S'], d_['P']; l2.Aps = d_['Aps']
                 l2.Asp = sp.load_npz(os.path.join(ld, 'k%02d_Asp.npz' % k)); l2.nS = len(l2.S); l2.sc = (d_['sclu'], d_['scpiv']) if l2.nS else None
                 l2.kl, l2.ku, l2.gb = bd.kl, bd.ku, 0.0
+                if os.environ.get('RED_PRE_Z') == '1' and l2.nS:          # 862: Z = App^{-1} Aps once, then one band solve per apply
+                    l2.Z = np.column_stack([bd.solve(l2.Aps[:, i]) for i in range(l2.nS)])
                 self.split.append((lu1, l2, sp.load_npz(os.path.join(ld, 'k%02d_A21.npz' % k)), sp.load_npz(os.path.join(ld, 'k%02d_A12.npz' % k)), bool(d_['schur'])))
                 self.lu.append(None); self.log(f"[galred] PC k={k}: loaded from {ld}, RSS {self._rss():.1f} GB"); continue
             if KSET is not None and k not in KSET and k != 0:
@@ -381,7 +384,7 @@ class Reduced:
         def one(k):                                                  # v116: harmonics are independent -> threads
             z = self.Wm.conj().T @ c[K + k].reshape(nm*n)
             if self.lu[k] is None and self.split[k] is None: return
-            if not np.any(c[K + k]): return                          # 861: skip harmonics absent from the input
+            if np.abs(c[K + k]).max() <= float(os.environ.get('RED_SKIP_TOL', '-1'))*np.abs(c).max(): return   # 861: diagnostics only (reduced space leaks ~1e-6 across k)
             if self.lu[k] is None:                                   # split PC: block lower Gauss-Seidel
                 lu1, lu2, A21, A12, schur = self.split[k]            # symmetric block Gauss-Seidel / exact Schur (859)
                 b1, b2 = z[self.ii], z[self.oo]

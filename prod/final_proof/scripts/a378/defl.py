@@ -18,5 +18,5 @@ for k in [int(t) for t in os.environ.get('KS','0,1,2,3,4,5,6,7,8,9,10').split(',
         H[j+1,j]=np.linalg.norm(w);V[j+1]=w/H[j+1,j]
     ev,Y=np.linalg.eig(H[:m,:m]);sel=np.abs(1-ev)>TH
     U=np.real(V[:m].T@Y[:,sel]);U=np.c_[U,np.imag(V[:m].T@Y[:,sel])];U,_s,_=np.linalg.svd(U,full_matrices=False);U=U[:,_s>1e-8*_s[0]]
-    out[k]=U;np.save('/tmp/gam/defl_U%02d.npy'%k,U.astype(np.float32))
+    np.save('/tmp/gam/ritz_%02d.npy'%k,ev)
     print('k=%d  %.0fs  |1-ev|>%.1f: %d of %d   max|1-ev| %.2f   min|ev| %.3f  dim U %d'%(k,time.time()-t,TH,sel.sum(),m,np.abs(1-ev).max(),np.abs(ev).min(),U.shape[1]),flush=True)
