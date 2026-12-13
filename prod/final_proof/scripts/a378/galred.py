@@ -381,6 +381,7 @@ class Reduced:
         def one(k):                                                  # v116: harmonics are independent -> threads
             z = self.Wm.conj().T @ c[K + k].reshape(nm*n)
             if self.lu[k] is None and self.split[k] is None: return
+            if not np.any(c[K + k]): return                          # 861: skip harmonics absent from the input
             if self.lu[k] is None:                                   # split PC: block lower Gauss-Seidel
                 lu1, lu2, A21, A12, schur = self.split[k]            # symmetric block Gauss-Seidel / exact Schur (859)
                 b1, b2 = z[self.ii], z[self.oo]
