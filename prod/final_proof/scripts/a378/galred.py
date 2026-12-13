@@ -54,9 +54,20 @@ class _BandLU:
         ab[self.kl + self.ku + A.row - A.col, A.col] = A.data
         self.lu, self.piv, info = (lapack.cgbtrf if f32 else lapack.zgbtrf)(ab, self.kl, self.ku)
         if info != 0: raise RuntimeError(f"zgbtrf info {info}")
-        self.gb = self.lu.nbytes/2**30; self._trs = lapack.cgbtrs if f32 else lapack.zgbtrs; self._dt = self.lu.dtype
+        md = os.environ.get('RED_BAND_MMAP')                       # 859: keep band factors on disk (page cache), not in RSS
+        if md:
+            import uuid; os.makedirs(md, exist_ok=True); fn = os.path.join(md, 'band_%s.npy' % uuid.uuid4().hex)
+            with open(fn, 'wb') as fh_:
+                np.save(fh_, np.asfortranarray(self.lu)); fh_.flush(); os.fsync(fh_.fileno()); os.posix_fadvise(fh_.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+            del self.lu; self.lu = np.load(fn, mmap_mode='r')
+        self.gb = (0 if md else self.lu.nbytes)/2**30; self._trs = lapack.cgbtrs if f32 else lapack.zgbtrs; self._dt = self.lu.dtype
     def solve(self, b):
         x, info = self._trs(self.lu, self.kl, self.ku, np.asarray(b)[self.p].astype(self._dt), self.piv); x = x.astype(complex)
+        mm_ = getattr(self.lu, '_mmap', None)                        # 859: drop the mapped factor pages after use
+        if mm_ is not None:
+            import mmap as _mm
+            try: mm_.madvise(_mm.MADV_DONTNEED)
+            except Exception: pass
         out = np.empty_like(x); out[self.p] = x
         return out
 
@@ -74,6 +85,7 @@ class _BorderBandLU:
         Z = np.column_stack([self.band.solve(self.Aps[:, i]) for i in range(len(self.S))]) if len(self.S) else np.zeros((len(self.P), 0))
         Sc = A[self.S][:, self.S].toarray() - self.Asp @ Z
         self.sc = sla.lu_factor(Sc) if len(self.S) else None
+        if os.environ.get('RED_C64_COUPLING') == '1': self.Aps = self.Aps.astype(np.complex64); self.Asp = self.Asp.astype(np.complex64)
         self.kl, self.ku = self.band.kl, self.band.ku
         self.gb = self.band.gb + (self.Aps.nbytes + Sc.nbytes)/2**30
         self.nS = len(self.S)
@@ -241,6 +253,23 @@ class Reduced:
         self.Wm = Wm; self.lu = []
         KSET = [int(t) for t in os.environ['RED_KSET'].split(',')] if os.environ.get('RED_KSET') else None   # 858 test: build only these k
         for k in range(K + 1):
+            ld = os.environ.get('RED_LOAD_DIR')
+            if ld and os.path.exists(os.path.join(ld, 'k%02d.npz' % k)):
+                if k == 0:
+                    ci = np.concatenate([np.full(Wj.shape[1], bool(b_)) for Wj, b_ in zip(self.W, self.isband)])
+                    self.ii, self.oo = np.nonzero(ci)[0], np.nonzero(~ci)[0]
+                    self.split = []
+                d_ = np.load(os.path.join(ld, 'k%02d.npz' % k)); A11 = sp.load_npz(os.path.join(ld, 'k%02d_A11.npz' % k))
+                import scipy.sparse.linalg as spla
+                lu1 = spla.splu(A11, permc_spec='COLAMD'); del A11
+                bd = _BandLU.__new__(_BandLU); bd.lu = np.load(str(d_['bandfile']), mmap_mode='r'); bd.p = d_['p']; bd.piv = d_['piv']
+                bd.kl, bd.ku = int(d_['kl']), int(d_['ku']); bd._dt = np.dtype(str(d_['dt'])); from scipy.linalg import lapack as _lp
+                bd._trs = _lp.cgbtrs if bd._dt == np.complex64 else _lp.zgbtrs; bd.gb = 0.0
+                l2 = _BorderBandLU.__new__(_BorderBandLU); l2.band = bd; l2.S, l2.P = d_['S'], d_['P']; l2.Aps = d_['Aps']
+                l2.Asp = sp.load_npz(os.path.join(ld, 'k%02d_Asp.npz' % k)); l2.nS = len(l2.S); l2.sc = (d_['sclu'], d_['scpiv']) if l2.nS else None
+                l2.kl, l2.ku, l2.gb = bd.kl, bd.ku, 0.0
+                self.split.append((lu1, l2, sp.load_npz(os.path.join(ld, 'k%02d_A21.npz' % k)), sp.load_npz(os.path.join(ld, 'k%02d_A12.npz' % k)), bool(d_['schur'])))
+                self.lu.append(None); self.log(f"[galred] PC k={k}: loaded from {ld}, RSS {self._rss():.1f} GB"); continue
             if KSET is not None and k not in KSET and k != 0:
                 self.split.append(None); self.lu.append(None); continue
             bmk = int(os.environ.get('RED_BM', '1')) if k <= int(os.environ.get('RED_BM1_KMAX', '999')) else 0   # v120: m-bandwidth knob (test)
@@ -307,14 +336,26 @@ class Reduced:
                 schur = os.environ.get('RED_SCHUR') == '1'       # 859: exact interface Schur complement instead of SGS
                 if schur:
                     A12c = A12.tocsc(); cols = np.unique(A12c.nonzero()[1])
-                    Z = lu1.solve(A12c[:, cols].toarray().astype(lu1.L.dtype)).astype(complex)
-                    corr = sp.csr_matrix(A21 @ Z); corr = sp.csr_matrix((corr.data, cols[corr.indices], corr.indptr), shape=A22.shape)
-                    A22 = (A22 - corr).tocsc(); del Z, corr, A12c
+                    parts_ = []
+                    for c0_ in range(0, len(cols), 64):          # chunked: bounded transient
+                        cc_ = cols[c0_:c0_ + 64]; Zc = lu1.solve(A12c[:, cc_].toarray().astype(lu1.L.dtype))
+                        Cc = sp.coo_matrix(A21 @ Zc); parts_.append((Cc.row, cc_[Cc.col], Cc.data)); del Zc, Cc
+                    corr = sp.csr_matrix((np.concatenate([p_[2] for p_ in parts_]), (np.concatenate([p_[0] for p_ in parts_]), np.concatenate([p_[1] for p_ in parts_]))), shape=A22.shape)
+                    A22 = (A22 - corr).tocsc(); del corr, A12c, parts_; import gc as _gc; _gc.collect()
                 lu2 = _BorderBandLU(A22, self.odof, self.dofcen); del A22   # v101: banded + bordered boundary (trace) rows
                 self.log(f"[galred] PC k={k}: outer banded LU kl {lu2.kl} ku {lu2.ku}, border {lu2.nS}, {lu2.gb:.2f} GB")
-                if os.environ.get('RED_PC_F32') == '1': A21 = A21.astype(np.complex64); A12 = A12.astype(np.complex64)   # 858
+                if os.environ.get('RED_PC_F32') == '1' or os.environ.get('RED_C64_COUPLING') == '1': A21 = A21.astype(np.complex64); A12 = A12.astype(np.complex64)   # 858/859
                 self.log(f"[galred] PC k={k}: A21 nnz {A21.nnz} A12 nnz {A12.nnz} border {lu2.nS}")
                 self.split.append((lu1, lu2, A21, A12, schur)); self.lu.append(None)
+                sd = os.environ.get('RED_SAVE_DIR')                   # 859: build-and-dump (worker), load later (main)
+                if sd:
+                    bd = lu2.band; fnb = getattr(bd.lu, 'filename', None)
+                    np.savez(os.path.join(sd, 'k%02d.npz' % k), bandfile=str(fnb), p=bd.p, piv=bd.piv, kl=bd.kl, ku=bd.ku, dt=str(bd._dt),
+                             S=lu2.S, P=lu2.P, Aps=lu2.Aps, sclu=(lu2.sc[0] if lu2.nS else np.zeros(0)), scpiv=(lu2.sc[1] if lu2.nS else np.zeros(0)), schur=schur)
+                    sp.save_npz(os.path.join(sd, 'k%02d_A11.npz' % k), A11.tocsc()); sp.save_npz(os.path.join(sd, 'k%02d_A21.npz' % k), A21.tocsr())
+                    sp.save_npz(os.path.join(sd, 'k%02d_A12.npz' % k), A12.tocsr()); sp.save_npz(os.path.join(sd, 'k%02d_Asp.npz' % k), sp.csr_matrix(lu2.Asp))
+                    self.split[-1] = None
+                    self.log(f"[galred] PC k={k}: dumped to {sd}")
                 bpe = 8 if pdt == np.complex64 else 16
                 gb = ((lu1.L.nnz + lu1.U.nnz)*bpe + (A21.nnz + A12.nnz)*16)/2**30 + lu2.gb
                 dimA = A11.shape[0] + len(self.oo); per = (lu1.L.nnz + lu1.U.nnz)/A11.shape[0]
@@ -327,6 +368,8 @@ class Reduced:
             proj = self.pc_gb + gb*(K - k)                       # v101: memory guard (fail cleanly, never OOM)
             self.log(f"[galred] PC k={k}: dim {dimA}, LU {gb:.2f} GB ({per:.0f}/row), total {self.pc_gb:.1f} GB, projected {proj:.0f} GB, "
                      f"RSS {self._rss():.1f} GB ({_t.time()-t1:.0f}s)")
+            if os.environ.get('RED_SAVE_DIR') and self.lu[k] is None:
+                lu1 = lu2 = A21 = A12 = None; import gc as _gc; _gc.collect()
             _trim_heap(); self.log(f"[galred] PC k={k}: RSS after heap trim {self._rss():.1f} GB")   # v114: return freed block memory to the OS
             if proj > float(os.environ.get('PC_MEM_GB', '200')):
                 raise SystemExit(f"ABORT (PC memory): projected {proj:.0f} GB > PC_MEM_GB; set RED_BM1_KMAX lower")
