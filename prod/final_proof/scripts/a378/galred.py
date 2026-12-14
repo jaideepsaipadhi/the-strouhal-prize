@@ -255,6 +255,9 @@ class Reduced:
         KSET = [int(t) for t in os.environ['RED_KSET'].split(',')] if os.environ.get('RED_KSET') else None   # 858 test: build only these k
         for k in range(K + 1):
             ld = os.environ.get('RED_LOAD_DIR')
+            LKS = [int(t) for t in os.environ['RED_LOAD_KSET'].split(',')] if os.environ.get('RED_LOAD_KSET') else None
+            if ld and LKS is not None and k not in LKS and k != 0:
+                self.split.append(None); self.lu.append(None); continue
             if ld and os.path.exists(os.path.join(ld, 'k%02d.npz' % k)):
                 if k == 0:
                     ci = np.concatenate([np.full(Wj.shape[1], bool(b_)) for Wj, b_ in zip(self.W, self.isband)])
