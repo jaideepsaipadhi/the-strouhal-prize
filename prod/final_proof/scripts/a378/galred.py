@@ -338,6 +338,33 @@ class Reduced:
                     if adir and k == 1 and os.path.exists(os.path.join(adir, 'A11_01.npz')):
                         A11 = sp.load_npz(os.path.join(adir, 'A11_01.npz')).tocsc(); A21 = sp.load_npz(os.path.join(adir, 'A21f_01.npz')).tocsr()
                         self.log(f"[galred] PC k={k}: A11/A21 replaced by probed exact-mean blocks")
+                    prw = os.environ.get('RED_PROWS')               # 877: exact pressure-harmonic rows (k=1) from real adjoints
+                    if prw and k == 1:
+                        import pickle, glob as _gl
+                        A11 = A11.tolil(); A12 = A12.tolil(); A21 = A21.tolil(); A22 = A22.tolil(); nr = 0
+                        for f_ in sorted(_gl.glob(prw)):
+                            res = pickle.load(open(f_, 'rb'))
+                            tr_ = lambda a: np.where(np.abs(a) > 1e-12*np.abs(a).max(), a, 0)
+                            if not hasattr(self, '_Psym'):             # per-dof symmetric projector in W coordinates (harmonic 1)
+                                import gal_fourier as _gf; par = self.C.zone.parity if self.C.zone is not None else -1; nm_ = 2*self.M + 1
+                                PS = []
+                                for j_, Wj in enumerate(self.W):
+                                    Z_ = np.zeros((2*self.K + 1, nm_, Wj.shape[1]), complex); Z_[self.K + 1] = Wj; Z_[self.K - 1] = np.conj(Wj[::-1])
+                                    Z_ = _gf.P_S(_gf.make_real(Z_), par)[self.K + 1]
+                                    PS.append(np.linalg.lstsq(Wj, Z_, rcond=None)[0])
+                                self._Psym = sp.block_diag(PS).tocsr()
+                                ci_ = np.concatenate([np.full(Wj.shape[1], bool(b_)) for Wj, b_ in zip(self.W, self.isband)])
+                                self._ii_, self._oo_ = np.nonzero(ci_)[0], np.nonzero(~ci_)[0]
+                            def fixrow(new_i, new_o, old_i, old_o):    # keep the old row's antisymmetric part: new + old - old o P_sym
+                                full = np.zeros(self._Psym.shape[0], complex); full[self._ii_] = old_i; full[self._oo_] = old_o
+                                fp = self._Psym.T @ full
+                                return new_i + old_i - fp[self._ii_], new_o + old_o - fp[self._oo_]
+                            for t, (ra, rb) in res['i'].items():
+                                ra, rb = fixrow(ra, rb, A11[t, :].toarray().ravel(), A12[t, :].toarray().ravel()); A11[t, :] = tr_(ra)[None, :]; A12[t, :] = tr_(rb)[None, :]; nr += 1
+                            for t, (ra, rb) in res['o'].items():
+                                ra, rb = fixrow(ra, rb, A21[t, :].toarray().ravel(), A22[t, :].toarray().ravel()); A21[t, :] = tr_(ra)[None, :]; A22[t, :] = tr_(rb)[None, :]; nr += 1
+                        A11 = A11.tocsc(); A12 = A12.tocsr(); A21 = A21.tocsr(); A22 = A22.tocsc()
+                        self.log(f"[galred] PC k={k}: {nr} pressure-harmonic rows replaced by exact adjoint rows")
                     if cf: self.log(f"[galred] PC k={k}: " + (f"blocks saved to {cf}" if _pc_cache_save(cf, tag, A11, A21, A22, A12) else "disk low, blocks NOT cached"))
                 nz_ = float(os.environ.get('RED_NOISE', '0'))           # 876: rounding-sensitivity test
                 if nz_ > 0:
