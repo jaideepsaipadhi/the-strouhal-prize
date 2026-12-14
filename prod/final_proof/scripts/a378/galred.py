@@ -262,6 +262,7 @@ class Reduced:
                     self.split = []
                 d_ = np.load(os.path.join(ld, 'k%02d.npz' % k)); A11 = sp.load_npz(os.path.join(ld, 'k%02d_A11.npz' % k))
                 import scipy.sparse.linalg as spla
+                if os.environ.get('RED_PC_F32') == '1': A11 = A11.astype(np.complex64)
                 lu1 = spla.splu(A11, permc_spec='COLAMD'); del A11
                 bd = _BandLU.__new__(_BandLU); bd.lu = np.load(str(d_['bandfile']), mmap_mode='r'); bd.p = d_['p']; bd.piv = d_['piv']
                 bd.kl, bd.ku = int(d_['kl']), int(d_['ku']); bd._dt = np.dtype(str(d_['dt'])); from scipy.linalg import lapack as _lp
