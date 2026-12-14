@@ -339,6 +339,11 @@ class Reduced:
                         A11 = sp.load_npz(os.path.join(adir, 'A11_01.npz')).tocsc(); A21 = sp.load_npz(os.path.join(adir, 'A21f_01.npz')).tocsr()
                         self.log(f"[galred] PC k={k}: A11/A21 replaced by probed exact-mean blocks")
                     if cf: self.log(f"[galred] PC k={k}: " + (f"blocks saved to {cf}" if _pc_cache_save(cf, tag, A11, A21, A22, A12) else "disk low, blocks NOT cached"))
+                nz_ = float(os.environ.get('RED_NOISE', '0'))           # 876: rounding-sensitivity test
+                if nz_ > 0:
+                    rg_ = np.random.default_rng(int(os.environ.get('RED_NOISE_SEED', '0')) + k)
+                    for M_ in (A11, A12, A21, A22): M_.data = M_.data*(1 + nz_*(rg_.standard_normal(M_.data.shape) + 1j*rg_.standard_normal(M_.data.shape)))
+                    self.log(f"[galred] PC k={k}: multiplicative noise {nz_:g} on all blocks")
                 pdt = np.complex64 if os.environ.get('RED_PC_F32', '0') == '1' else np.complex128     # v101: PC in single precision
                 self.log(f"[galred] PC k={k}: split dims inner {A11.shape[0]} (nnz {A11.nnz/A11.shape[0]:.0f}/row), outer {A22.shape[0]}, RSS {self._rss():.1f} GB")
                 self.log(f"[galred] PC k={k}: outer block nnz {A22.nnz/A22.shape[0]:.0f}/row (sparse LU)")
