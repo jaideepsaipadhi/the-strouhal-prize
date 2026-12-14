@@ -334,6 +334,10 @@ class Reduced:
                             pc_ = np.unique(Pk.tocsc().nonzero()[1]); keep = np.ones(A21.shape[1]); keep[pc_] = 0
                             A21 = (A21.tocsc() @ sp.diags(keep) + Pk.tocsc()).tocsr()
                             self.log(f"[galred] PC k={k}: A21 interface columns ({len(pc_)}) replaced by probed blocks")
+                    adir = os.environ.get('RED_A11_DIR')            # 875: exact-mean A11 / full A21 probed (harmonic 1 only)
+                    if adir and k == 1 and os.path.exists(os.path.join(adir, 'A11_01.npz')):
+                        A11 = sp.load_npz(os.path.join(adir, 'A11_01.npz')).tocsc(); A21 = sp.load_npz(os.path.join(adir, 'A21f_01.npz')).tocsr()
+                        self.log(f"[galred] PC k={k}: A11/A21 replaced by probed exact-mean blocks")
                     if cf: self.log(f"[galred] PC k={k}: " + (f"blocks saved to {cf}" if _pc_cache_save(cf, tag, A11, A21, A22, A12) else "disk low, blocks NOT cached"))
                 pdt = np.complex64 if os.environ.get('RED_PC_F32', '0') == '1' else np.complex128     # v101: PC in single precision
                 self.log(f"[galred] PC k={k}: split dims inner {A11.shape[0]} (nnz {A11.nnz/A11.shape[0]:.0f}/row), outer {A22.shape[0]}, RSS {self._rss():.1f} GB")
