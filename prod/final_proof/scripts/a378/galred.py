@@ -336,16 +336,16 @@ class Reduced:
                             self.log(f"[galred] PC k={k}: A21 interface columns ({len(pc_)}) replaced by probed blocks")
                     adir = os.environ.get('RED_A11_DIR')            # 875/878: exact-mean A11 / full A21 probed at k=1 (and 2): affine in k
                     KEX = int(os.environ.get('RED_KEX', '1'))
-                    if adir and 1 <= k <= KEX and os.path.exists(os.path.join(adir, 'A11_01.npz')):
+                    if adir and 0 <= k <= KEX and os.path.exists(os.path.join(adir, 'A11_01.npz')) and (k > 0 or os.path.exists(os.path.join(adir, 'A11_00.npz'))):
                         L_ = lambda nm_: sp.load_npz(os.path.join(adir, nm_))
-                        if k == 1 or not os.path.exists(os.path.join(adir, 'A11_02.npz')):
-                            A11 = L_('A11_01.npz').tocsc(); A21 = L_('A21f_01.npz').tocsr()
+                        if k <= 1 or not os.path.exists(os.path.join(adir, 'A11_02.npz')):
+                            A11 = L_('A11_%02d.npz' % k).tocsc(); A21 = L_('A21f_%02d.npz' % k).tocsr()
                         else:
                             a1, a2 = L_('A11_01.npz'), L_('A11_02.npz'); A11 = (a1 + (k - 1)*(a2 - a1)).tocsc(); del a1, a2
                             b1, b2 = L_('A21f_01.npz'), L_('A21f_02.npz'); A21 = (b1 + (k - 1)*(b2 - b1)).tocsr(); del b1, b2
                         self.log(f"[galred] PC k={k}: A11/A21 replaced by probed exact-mean blocks")
                     prw = os.environ.get('RED_PROWS')               # 877: exact pressure-harmonic rows (k=1) from real adjoints
-                    if prw and 1 <= k <= KEX:
+                    if prw and 0 <= k <= KEX:
                         import pickle, glob as _gl
                         A11 = A11.tolil(); A12 = A12.tolil(); A21 = A21.tolil(); A22 = A22.tolil(); nr = 0
                         for f_ in sorted(_gl.glob(prw)):
@@ -355,19 +355,24 @@ class Reduced:
                                 self._Psym_k = k             # per-dof symmetric projector in W coordinates (harmonic 1)
                                 import gal_fourier as _gf; par = self.C.zone.parity if self.C.zone is not None else -1; nm_ = 2*self.M + 1
                                 PS = []
+                                def _T(Wj):
+                                    Z_ = np.zeros((2*self.K + 1, nm_, Wj.shape[1]), complex); Z_[self.K + k] = Wj
+                                    if k > 0: Z_[self.K - k] = np.conj(Wj[::-1])
+                                    return _gf.P_S(_gf.make_real(Z_), par)[self.K + k]
                                 for j_, Wj in enumerate(self.W):
-                                    Z_ = np.zeros((2*self.K + 1, nm_, Wj.shape[1]), complex); Z_[self.K + k] = Wj; Z_[self.K - k] = np.conj(Wj[::-1])
-                                    Z_ = _gf.P_S(_gf.make_real(Z_), par)[self.K + k]
+                                    Z_ = _T(Wj) if k > 0 else (_T(Wj) - 1j*_T(1j*Wj))     # k=0: 2x complex-linear part of P_S o make_real = parity projector
                                     PS.append(np.linalg.lstsq(Wj, Z_, rcond=None)[0])
-                                self._Psym = sp.block_diag(PS).tocsr()
+                                self._Psym = sp.block_diag(PS).tocsr()   # k=0: complex-linear row is fixed by its values on the real subspace
                                 ci_ = np.concatenate([np.full(Wj.shape[1], bool(b_)) for Wj, b_ in zip(self.W, self.isband)])
                                 self._ii_, self._oo_ = np.nonzero(ci_)[0], np.nonzero(~ci_)[0]
                             def fixrow(new_i, new_o, old_i, old_o):    # keep the old row's antisymmetric part: new + old - old o P_sym
                                 full = np.zeros(self._Psym.shape[0], complex); full[self._ii_] = old_i; full[self._oo_] = old_o
                                 fp = self._Psym.T @ full
                                 return new_i + old_i - fp[self._ii_], new_o + old_o - fp[self._oo_]
-                            if res['i'] and isinstance(next(iter(res['i'].values())), dict):     # 878: per-k rows (k=1,2) -> affine in k
-                                pick = lambda d: (d[1][0] + (k - 1)*(d[2][0] - d[1][0]), d[1][1] + (k - 1)*(d[2][1] - d[1][1]))
+                            if res['i'] and isinstance(next(iter(res['i'].values())), dict):     # 878: per-k rows; exact k if stored, else affine from k=1,2
+                                d0_ = next(iter(res['i'].values()))
+                                if k not in d0_ and not (1 in d0_ and 2 in d0_ and k >= 1): continue
+                                pick = lambda d: d[k] if k in d else (d[1][0] + (k - 1)*(d[2][0] - d[1][0]), d[1][1] + (k - 1)*(d[2][1] - d[1][1]))
                                 res = {'i': {t: pick(d) for t, d in res['i'].items()}, 'o': {t: pick(d) for t, d in res['o'].items()}}
                             for t, (ra, rb) in res['i'].items():
                                 ra, rb = fixrow(ra, rb, A11[t, :].toarray().ravel(), A12[t, :].toarray().ravel()); A11[t, :] = tr_(ra)[None, :]; A12[t, :] = tr_(rb)[None, :]; nr += 1
@@ -385,6 +390,7 @@ class Reduced:
                 self.log(f"[galred] PC k={k}: split dims inner {A11.shape[0]} (nnz {A11.nnz/A11.shape[0]:.0f}/row), outer {A22.shape[0]}, RSS {self._rss():.1f} GB")
                 self.log(f"[galred] PC k={k}: outer block nnz {A22.nnz/A22.shape[0]:.0f}/row (sparse LU)")
                 if os.environ.get('RED_KEEPBLK'): self.__dict__.setdefault('_blk', {})[k] = (A11.tocsr(), A12.tocsr(), A21.tocsr(), A22.tocsr())   # 878 diagnostics
+                if os.environ.get('RED_BLKONLY'): self.split.append(None); self.lu.append(None); continue   # blocks only, no factorisation
                 if os.environ.get('RED_A11_DENSE'):                 # 878: probed exact A11 is ~10% dense -> dense LU (0.7 GB c64) beats splu fill
                     import scipy.linalg as _sl
                     class _DLU:                                         # c64 dense LU + iterative refinement against the exact c128 sparse A11

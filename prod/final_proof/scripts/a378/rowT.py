@@ -7,14 +7,19 @@ R=Reduced(S,r_d=8.0,M_in=96,n=40,s=1.2,m0=16,log=lambda m:None);C=R.C;K,M,n=R.K,
 c,Om=gc.unpack_x(x,S);c0=np.zeros_like(c);c0[K]=c[K];x0=gc.pack_x(c0,Om,S)
 zl=C.zone;par=zl.parity
 mu=GJ.pack_adjoint(gf.unpack(np.ones(zl._rowmask.shape),K,M,par),par).reshape(zl._rowmask.shape)
-def h_multi(w,KS=(0,1,2)):
+def _adj(Gset):
     G=np.zeros((2*K+1,nm,n),complex)
-    for k_ in KS: G[K+k_]=w.reshape(nm,n)
+    for k_,ww in Gset.items(): G[K+k_]=ww.reshape(nm,n)
     xb=np.zeros(len(x));xb[:-1]=GJ.pack_adjoint(G,par)[zl._rowmask]
     g=jt.jacT(x0,xb,S)
     P=np.zeros(zl._rowmask.shape);P[zl._rowmask]=g[:-1]
-    Gh=gf.unpack(P/mu,K,M,par);Gh=gf.P_S(gf.make_real(Gh),par)
-    return {k_:(Gh[K].reshape(-1) if k_==0 else (Gh[K+k_]+np.conj(Gh[K-k_][::-1])).reshape(-1)) for k_ in KS}
+    return gf.P_S(gf.make_real(gf.unpack(P/mu,K,M,par)),par)
+def h_multi(w,KS=(0,1,2)):
+    Gh=_adj({k_:w for k_ in KS})
+    H={k_:(Gh[K+k_]+np.conj(Gh[K-k_][::-1])).reshape(-1) for k_ in KS if k_>0}
+    if 0 in KS:      # k=0: the adjoint only sees the real functional Re(w^H out_0); imaginary part from a second adjoint with i*w
+        Gi=_adj({0:1j*w});H[0]=(Gh[K]-1j*Gi[K]).reshape(-1)
+    return H
 def h_of(w):
     G=np.zeros((2*K+1,nm,n),complex);G[K+KK]=w.reshape(nm,n)
     xb=np.zeros(len(x));xb[:-1]=GJ.pack_adjoint(G,par)[zl._rowmask]
