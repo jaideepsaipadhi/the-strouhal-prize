@@ -32,3 +32,17 @@ Bisect the multi-k defect with k = 0 forced cheap (exact blocks only for k liste
 - A mapped dense LU reproduces lu_solve exactly in a small test (500 × 500).
 
 **Suspects still open:** the mmap path at scale, OPENBLAS 2 threads, chunk 512. The plan is to rerun with all three switched back to the 878 settings (no mmap, 1 thread, chunk 64) and then re-enable them one at a time.
+
+## Culprit found: OPENBLAS_NUM_THREADS=2
+Single-k k = 2 random-vector check, ‖(I − PJ₀)u‖_{H¹} (bis.py):
+
+| mmap | threads | chunk | result |
+|---|---|---|---|
+| yes | 1 | 64 | 4.4e-7 |
+| yes | 1 | 512 | 4.4e-7 |
+| yes | 2 | 512 | **15.4** (reproducible) |
+
+- The mmap'd dense LU and chunk 512 are both fine.
+- Two OpenBLAS threads corrupt the result somewhere in the pipeline. Standalone dense LU, zgbtrf/zgbtrs and lu_solve on the mmap'd factor are all correct under 2 threads, so the bad kernel is elsewhere and not yet identified.
+- The box default is OPENBLAS_NUM_THREADS=1. **Never override it.**
+- So doc 880's 1.06e5 coupled number came from the threading bug and is void. The k = 0, 1, 2 coupled run is restarted at 1 thread.
