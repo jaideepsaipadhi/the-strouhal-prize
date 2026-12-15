@@ -398,6 +398,10 @@ class Reduced:
                             from types import SimpleNamespace as _NS
                             s_.A = As
                             s_.f = _sl.lu_factor(As.astype(np.complex64).toarray(), overwrite_a=True, check_finite=False)
+                            md_ = os.environ.get('RED_DLU_MMAP')          # park the dense factor on disk (page cache is reclaimable)
+                            if md_:
+                                fn_ = os.path.join(md_, 'dlu_k%02d_%d.npy' % (k, os.getpid())); np.save(fn_, s_.f[0])
+                                s_.f = (np.load(fn_, mmap_mode='r'), s_.f[1])
                             s_.L = s_.U = _NS(dtype=np.dtype(complex), nnz=As.shape[0]**2//4)
                         def solve(s_, r, trans='N'):
                             t_ = {'N': 0, 'T': 1, 'H': 2}[trans]; M_ = (lambda q: s_.A @ q) if t_ == 0 else ((lambda q: (s_.A.T @ q.conj()).conj()) if t_ == 2 else (lambda q: s_.A.T @ q))
@@ -413,8 +417,9 @@ class Reduced:
                 if schur:
                     A12c = A12.tocsc(); cols = np.unique(A12c.nonzero()[1])
                     parts_ = []
-                    for c0_ in range(0, len(cols), 64):          # chunked: bounded transient
-                        cc_ = cols[c0_:c0_ + 64]; Zc = lu1.solve(A12c[:, cc_].toarray().astype(lu1.L.dtype))
+                    CH_ = int(os.environ.get("RED_SCHUR_CHUNK", "64"))
+                    for c0_ in range(0, len(cols), CH_):          # chunked: bounded transient
+                        cc_ = cols[c0_:c0_ + CH_]; Zc = lu1.solve(A12c[:, cc_].toarray().astype(lu1.L.dtype))
                         Cc = sp.coo_matrix(A21 @ Zc); parts_.append((Cc.row, cc_[Cc.col], Cc.data)); del Zc, Cc
                     corr = sp.csr_matrix((np.concatenate([p_[2] for p_ in parts_]), (np.concatenate([p_[0] for p_ in parts_]), np.concatenate([p_[1] for p_ in parts_]))), shape=A22.shape)
                     A22 = (A22 - corr).tocsc(); del corr, A12c, parts_; import gc as _gc; _gc.collect()
