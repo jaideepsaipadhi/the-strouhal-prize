@@ -334,23 +334,30 @@ class Reduced:
                             pc_ = np.unique(Pk.tocsc().nonzero()[1]); keep = np.ones(A21.shape[1]); keep[pc_] = 0
                             A21 = (A21.tocsc() @ sp.diags(keep) + Pk.tocsc()).tocsr()
                             self.log(f"[galred] PC k={k}: A21 interface columns ({len(pc_)}) replaced by probed blocks")
-                    adir = os.environ.get('RED_A11_DIR')            # 875: exact-mean A11 / full A21 probed (harmonic 1 only)
-                    if adir and k == 1 and os.path.exists(os.path.join(adir, 'A11_01.npz')):
-                        A11 = sp.load_npz(os.path.join(adir, 'A11_01.npz')).tocsc(); A21 = sp.load_npz(os.path.join(adir, 'A21f_01.npz')).tocsr()
+                    adir = os.environ.get('RED_A11_DIR')            # 875/878: exact-mean A11 / full A21 probed at k=1 (and 2): affine in k
+                    KEX = int(os.environ.get('RED_KEX', '1'))
+                    if adir and 1 <= k <= KEX and os.path.exists(os.path.join(adir, 'A11_01.npz')):
+                        L_ = lambda nm_: sp.load_npz(os.path.join(adir, nm_))
+                        if k == 1 or not os.path.exists(os.path.join(adir, 'A11_02.npz')):
+                            A11 = L_('A11_01.npz').tocsc(); A21 = L_('A21f_01.npz').tocsr()
+                        else:
+                            a1, a2 = L_('A11_01.npz'), L_('A11_02.npz'); A11 = (a1 + (k - 1)*(a2 - a1)).tocsc(); del a1, a2
+                            b1, b2 = L_('A21f_01.npz'), L_('A21f_02.npz'); A21 = (b1 + (k - 1)*(b2 - b1)).tocsr(); del b1, b2
                         self.log(f"[galred] PC k={k}: A11/A21 replaced by probed exact-mean blocks")
                     prw = os.environ.get('RED_PROWS')               # 877: exact pressure-harmonic rows (k=1) from real adjoints
-                    if prw and k == 1:
+                    if prw and 1 <= k <= KEX:
                         import pickle, glob as _gl
                         A11 = A11.tolil(); A12 = A12.tolil(); A21 = A21.tolil(); A22 = A22.tolil(); nr = 0
                         for f_ in sorted(_gl.glob(prw)):
                             res = pickle.load(open(f_, 'rb'))
                             tr_ = lambda a: np.where(np.abs(a) > 1e-12*np.abs(a).max(), a, 0)
-                            if not hasattr(self, '_Psym'):             # per-dof symmetric projector in W coordinates (harmonic 1)
+                            if getattr(self, '_Psym_k', None) != k:
+                                self._Psym_k = k             # per-dof symmetric projector in W coordinates (harmonic 1)
                                 import gal_fourier as _gf; par = self.C.zone.parity if self.C.zone is not None else -1; nm_ = 2*self.M + 1
                                 PS = []
                                 for j_, Wj in enumerate(self.W):
-                                    Z_ = np.zeros((2*self.K + 1, nm_, Wj.shape[1]), complex); Z_[self.K + 1] = Wj; Z_[self.K - 1] = np.conj(Wj[::-1])
-                                    Z_ = _gf.P_S(_gf.make_real(Z_), par)[self.K + 1]
+                                    Z_ = np.zeros((2*self.K + 1, nm_, Wj.shape[1]), complex); Z_[self.K + k] = Wj; Z_[self.K - k] = np.conj(Wj[::-1])
+                                    Z_ = _gf.P_S(_gf.make_real(Z_), par)[self.K + k]
                                     PS.append(np.linalg.lstsq(Wj, Z_, rcond=None)[0])
                                 self._Psym = sp.block_diag(PS).tocsr()
                                 ci_ = np.concatenate([np.full(Wj.shape[1], bool(b_)) for Wj, b_ in zip(self.W, self.isband)])
@@ -359,6 +366,9 @@ class Reduced:
                                 full = np.zeros(self._Psym.shape[0], complex); full[self._ii_] = old_i; full[self._oo_] = old_o
                                 fp = self._Psym.T @ full
                                 return new_i + old_i - fp[self._ii_], new_o + old_o - fp[self._oo_]
+                            if res['i'] and isinstance(next(iter(res['i'].values())), dict):     # 878: per-k rows (k=1,2) -> affine in k
+                                pick = lambda d: (d[1][0] + (k - 1)*(d[2][0] - d[1][0]), d[1][1] + (k - 1)*(d[2][1] - d[1][1]))
+                                res = {'i': {t: pick(d) for t, d in res['i'].items()}, 'o': {t: pick(d) for t, d in res['o'].items()}}
                             for t, (ra, rb) in res['i'].items():
                                 ra, rb = fixrow(ra, rb, A11[t, :].toarray().ravel(), A12[t, :].toarray().ravel()); A11[t, :] = tr_(ra)[None, :]; A12[t, :] = tr_(rb)[None, :]; nr += 1
                             for t, (ra, rb) in res['o'].items():
@@ -374,7 +384,24 @@ class Reduced:
                 pdt = np.complex64 if os.environ.get('RED_PC_F32', '0') == '1' else np.complex128     # v101: PC in single precision
                 self.log(f"[galred] PC k={k}: split dims inner {A11.shape[0]} (nnz {A11.nnz/A11.shape[0]:.0f}/row), outer {A22.shape[0]}, RSS {self._rss():.1f} GB")
                 self.log(f"[galred] PC k={k}: outer block nnz {A22.nnz/A22.shape[0]:.0f}/row (sparse LU)")
-                lu1 = spla.splu(A11.astype(pdt), permc_spec='COLAMD')
+                if os.environ.get('RED_KEEPBLK'): self.__dict__.setdefault('_blk', {})[k] = (A11.tocsr(), A12.tocsr(), A21.tocsr(), A22.tocsr())   # 878 diagnostics
+                if os.environ.get('RED_A11_DENSE'):                 # 878: probed exact A11 is ~10% dense -> dense LU (0.7 GB c64) beats splu fill
+                    import scipy.linalg as _sl
+                    class _DLU:                                         # c64 dense LU + iterative refinement against the exact c128 sparse A11
+                        def __init__(s_, As):
+                            from types import SimpleNamespace as _NS
+                            s_.A = As
+                            s_.f = _sl.lu_factor(As.astype(np.complex64).toarray(), overwrite_a=True, check_finite=False)
+                            s_.L = s_.U = _NS(dtype=np.dtype(complex), nnz=As.shape[0]**2//4)
+                        def solve(s_, r, trans='N'):
+                            t_ = {'N': 0, 'T': 1, 'H': 2}[trans]; M_ = (lambda q: s_.A @ q) if t_ == 0 else ((lambda q: (s_.A.T @ q.conj()).conj()) if t_ == 2 else (lambda q: s_.A.T @ q))
+                            g = lambda q: _sl.lu_solve(s_.f, q.astype(np.complex64), trans=t_, check_finite=False).astype(complex)
+                            r = np.asarray(r, complex); x = g(r)
+                            for _ in range(int(os.environ.get('RED_A11_REFINE', '2'))): x = x + g(r - M_(x))
+                            return x
+                    lu1 = _DLU(A11)
+                else:
+                    lu1 = spla.splu(A11.astype(pdt), permc_spec='COLAMD')
                 if k == 0: self.odof = np.concatenate([np.full(Wj.shape[1], j) for j, (Wj, b_) in enumerate(zip(self.W, self.isband)) if not b_])
                 schur = os.environ.get('RED_SCHUR') == '1'       # 859: exact interface Schur complement instead of SGS
                 if schur:

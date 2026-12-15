@@ -7,6 +7,14 @@ R=Reduced(S,r_d=8.0,M_in=96,n=40,s=1.2,m0=16,log=lambda m:None);C=R.C;K,M,n=R.K,
 c,Om=gc.unpack_x(x,S);c0=np.zeros_like(c);c0[K]=c[K];x0=gc.pack_x(c0,Om,S)
 zl=C.zone;par=zl.parity
 mu=GJ.pack_adjoint(gf.unpack(np.ones(zl._rowmask.shape),K,M,par),par).reshape(zl._rowmask.shape)
+def h_multi(w,KS=(0,1,2)):
+    G=np.zeros((2*K+1,nm,n),complex)
+    for k_ in KS: G[K+k_]=w.reshape(nm,n)
+    xb=np.zeros(len(x));xb[:-1]=GJ.pack_adjoint(G,par)[zl._rowmask]
+    g=jt.jacT(x0,xb,S)
+    P=np.zeros(zl._rowmask.shape);P[zl._rowmask]=g[:-1]
+    Gh=gf.unpack(P/mu,K,M,par);Gh=gf.P_S(gf.make_real(Gh),par)
+    return {k_:(Gh[K].reshape(-1) if k_==0 else (Gh[K+k_]+np.conj(Gh[K-k_][::-1])).reshape(-1)) for k_ in KS}
 def h_of(w):
     G=np.zeros((2*K+1,nm,n),complex);G[K+KK]=w.reshape(nm,n)
     xb=np.zeros(len(x));xb[:-1]=GJ.pack_adjoint(G,par)[zl._rowmask]
@@ -14,7 +22,12 @@ def h_of(w):
     P=np.zeros(zl._rowmask.shape);P[zl._rowmask]=g[:-1]
     Gh=gf.unpack(P/mu,K,M,par);Gh=gf.P_S(gf.make_real(Gh),par)
     return (Gh[K+KK]+np.conj(Gh[K-KK][::-1])).reshape(-1)
-if __name__=='__main__' and os.environ.get('ROWS')!='1':
+if os.environ.get('TESTMULTI')=='1':
+    rng=np.random.default_rng(0);xr=rng.standard_normal(len(x));xr[-1]=0;cs,_=gc.unpack_x(xr,S);xs=gc.pack_x(cs,0.0,S);cs,_=gc.unpack_x(xs,S)
+    out,_=gc.unpack_x(GJ.jac_action(x0,xs,S),S)
+    w=np.zeros(nm*n,complex);w[rng.integers(nm*n)]=1.0;w[rng.integers(nm*n)]+=1j;H=h_multi(w)
+    for k_ in (0,1,2): print(k_,'forward',np.vdot(w,out[K+k_].reshape(-1)),'adjoint',np.vdot(H[k_],cs[K+k_].reshape(-1)),flush=True)
+if __name__=='__main__' and os.environ.get('ROWS')!='1' and os.environ.get('TESTMULTI')!='1':
     rng=np.random.default_rng(0);xr=rng.standard_normal(len(x));xr[-1]=0;cr,_=gc.unpack_x(xr,S)
     cs=np.zeros_like(cr);cs[K+KK]=cr[K+KK];cs[K-KK]=cr[K-KK];xs=gc.pack_x(cs,0.0,S);cs,_=gc.unpack_x(xs,S)
     out,_=gc.unpack_x(GJ.jac_action(x0,xs,S),S)
