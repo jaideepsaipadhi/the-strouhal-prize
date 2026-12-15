@@ -336,7 +336,7 @@ class Reduced:
                             self.log(f"[galred] PC k={k}: A21 interface columns ({len(pc_)}) replaced by probed blocks")
                     adir = os.environ.get('RED_A11_DIR')            # 875/878: exact-mean A11 / full A21 probed at k=1 (and 2): affine in k
                     KEX = int(os.environ.get('RED_KEX', '1'))
-                    if adir and 0 <= k <= KEX and os.path.exists(os.path.join(adir, 'A11_01.npz')) and (k > 0 or os.path.exists(os.path.join(adir, 'A11_00.npz'))):
+                    if adir and 0 <= k <= KEX and (KSET is None or k in KSET) and os.path.exists(os.path.join(adir, 'A11_01.npz')) and (k > 0 or os.path.exists(os.path.join(adir, 'A11_00.npz'))):
                         L_ = lambda nm_: sp.load_npz(os.path.join(adir, nm_))
                         if k <= 1 or not os.path.exists(os.path.join(adir, 'A11_02.npz')):
                             A11 = L_('A11_%02d.npz' % k).tocsc(); A21 = L_('A21f_%02d.npz' % k).tocsr()
@@ -345,7 +345,7 @@ class Reduced:
                             b1, b2 = L_('A21f_01.npz'), L_('A21f_02.npz'); A21 = (b1 + (k - 1)*(b2 - b1)).tocsr(); del b1, b2
                         self.log(f"[galred] PC k={k}: A11/A21 replaced by probed exact-mean blocks")
                     prw = os.environ.get('RED_PROWS')               # 877: exact pressure-harmonic rows (k=1) from real adjoints
-                    if prw and 0 <= k <= KEX:
+                    if prw and 0 <= k <= KEX and (KSET is None or k in KSET):
                         import pickle, glob as _gl
                         A11 = A11.tolil(); A12 = A12.tolil(); A21 = A21.tolil(); A22 = A22.tolil(); nr = 0
                         for f_ in sorted(_gl.glob(prw)):

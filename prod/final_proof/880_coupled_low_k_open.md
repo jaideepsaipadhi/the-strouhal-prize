@@ -23,3 +23,12 @@ What is known so far:
 
 ## Next
 Bisect the multi-k defect with k = 0 forced cheap (exact blocks only for k listed in RED_KSET), and compare the A12/A21 that the single-k and multi-k builds assemble at k = 2.
+
+## Bisection so far (same session)
+- **The blocks are identical.** At k = 2, A12 and A21 assembled by the single-k build (KSET = 2, KEX = 3, prows12) and by the multi-k build (KSET = 0,1,2, ORTH_BLOCKS, prows0 + prows12) match exactly (relative difference 0). So the defect is in the factorisation or apply path, not in block assembly. The "nnz 363612" in older logs was printed before the row replacement.
+- **Exact blocks now only for k in RED_KSET** (galred.py). The bisection runs needed this, otherwise k = 0 is built exact too and the run OOMs.
+- **Single-k k = 2 with RED_DLU_MMAP** (no ORTH, OPENBLAS 2 threads, chunk 512): random-vector ratio is 15.4. The 878 configuration gave about 1e-3 on random vectors. ORTH_BLOCKS is therefore not the cause.
+- **The same run without MMAP OOMs at 6.3 GB.** 878's k = 2 run peaked at 4.8 GB, so the current single-k build also uses more memory than it did then.
+- A mapped dense LU reproduces lu_solve exactly in a small test (500 × 500).
+
+**Suspects still open:** the mmap path at scale, OPENBLAS 2 threads, chunk 512. The plan is to rerun with all three switched back to the 878 settings (no mmap, 1 thread, chunk 64) and then re-enable them one at a time.
