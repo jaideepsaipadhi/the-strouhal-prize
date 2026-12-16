@@ -61,6 +61,11 @@ class _BandLU:
                 np.save(fh_, np.asfortranarray(self.lu)); fh_.flush(); os.fsync(fh_.fileno()); os.posix_fadvise(fh_.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
             del self.lu; self.lu = np.load(fn, mmap_mode='r')
         self.gb = (0 if md else self.lu.nbytes)/2**30; self._trs = lapack.cgbtrs if f32 else lapack.zgbtrs; self._dt = self.lu.dtype
+    def __getstate__(self):                                          # 883: picklable (drop the LAPACK handle)
+        d = dict(self.__dict__); d.pop('_trs', None); return d
+    def __setstate__(self, d):
+        from scipy.linalg import lapack
+        self.__dict__.update(d); self._trs = lapack.cgbtrs if self._dt == np.complex64 else lapack.zgbtrs
     def solve(self, b):
         x, info = self._trs(self.lu, self.kl, self.ku, np.asarray(b)[self.p].astype(self._dt), self.piv); x = x.astype(complex)
         mm_ = getattr(self.lu, '_mmap', None)                        # 859: drop the mapped factor pages after use

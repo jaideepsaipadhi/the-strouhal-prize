@@ -3,7 +3,24 @@ from galred import *
 import numpy as np,redT,h1gram
 S='6,10,176,10,G8:2:24:3,Z8.0:96';x=np.load('/tmp/R48M176d/orbit.npz')['x'];c_,Om_=gc.unpack_x(x,S);gc.set_phase_ref(S,c_)
 R=Reduced(S,r_d=8.0,M_in=96,n=40,s=1.2,m0=16,log=print);K=R.K
-c0=np.zeros_like(c_);c0[K]=c_[K];y0=R.red(gc.pack_x(c0,Om_,S));R.build_pc(y0);yv=R.red(x);HG=h1gram.H1Gram(R)
+c0=np.zeros_like(c_);c0[K]=c_[K];y0=R.red(gc.pack_x(c0,Om_,S))
+import pickle,dluw
+PK='/tmp/gam/pcdump.pkl'
+if os.path.exists(PK):
+    st=pickle.load(open(PK,'rb'));R.__dict__.update(st);print('PC loaded from dump',flush=True)
+else:
+    R.build_pc(y0)
+    for i,sv in enumerate(R.split):
+        if sv is None: continue
+        l1=sv[0]
+        if hasattr(l1,'f') and hasattr(l1.f[0],'filename'):
+            sv=list(sv);sv[0]=dluw.DLUw(l1.A,l1.f[0].filename,l1.f[1],l1.L.dtype);R.split[i]=tuple(sv)
+    keep={k_:R.__dict__[k_] for k_ in ('split','lu','ii','oo') if k_ in R.__dict__}
+    try: pickle.dump(keep,open(PK,'wb'),protocol=5);print('PC dumped',os.path.getsize(PK)/1e9,'GB',flush=True)
+    except Exception as e:
+        print('dump failed',e,flush=True)
+        if os.path.exists(PK): os.remove(PK)
+yv=R.red(x);HG=h1gram.H1Gram(R)
 print('READY',flush=True)
 os.makedirs('/tmp/gam/cmd',exist_ok=True)
 while True:
