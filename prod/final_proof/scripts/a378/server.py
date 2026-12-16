@@ -7,7 +7,12 @@ c0=np.zeros_like(c_);c0[K]=c_[K];y0=R.red(gc.pack_x(c0,Om_,S))
 import pickle,dluw
 PK='/tmp/gam/pcdump.pkl'
 if os.path.exists(PK):
-    st=pickle.load(open(PK,'rb'));R.__dict__.update(st);print('PC loaded from dump',flush=True)
+    st=pickle.load(open(PK,'rb'));R.__dict__.update(st)
+    import scipy.sparse as _sp;_n=R.n;_nm=2*R.M+1;rows,cols,vals=[],[],[];off=0
+    for j,Wj in enumerate(R.W):
+        mi,ci=np.nonzero(np.abs(Wj)>0);rows.append(mi*_n+j);cols.append(off+ci);vals.append(Wj[mi,ci]);off+=Wj.shape[1]
+    R.Wm=_sp.csr_matrix((np.concatenate(vals),(np.concatenate(rows),np.concatenate(cols))),shape=(_nm*_n,off))
+    print('PC loaded from dump',flush=True)
 else:
     R.build_pc(y0)
     for i,sv in enumerate(R.split):
