@@ -14,3 +14,8 @@ Let E = I − P_b·DF on |k| ≤ 2 plus Ω, where P_b is the border-Schur PC bui
 
 ## Next
 Measure ‖E^d‖ for d = 8, 16 with checkpointing of the power-iteration vector after every step, so restarts don't lose work.
+
+## Update: ‖E⁸‖
+Checkpointed power iteration (99_Epow_ck.py), started from the E-worst vector: 0.210, 1.013, 1.466 (still rising).
+
+So ‖E⁸‖ > 1.46, while ρ(E)⁸ ≈ 0.05. The non-normal transient is at least ~30× at d = 8, and the Neumann polynomial needs d ≳ 20–30. A d = 16 run follows automatically and checkpoints after every power step.
