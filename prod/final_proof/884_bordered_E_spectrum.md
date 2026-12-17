@@ -19,3 +19,19 @@ Measure ‖E^d‖ for d = 8, 16 with checkpointing of the power-iteration vector
 Checkpointed power iteration (99_Epow_ck.py), started from the E-worst vector: 0.210, 1.013, 1.466 (still rising).
 
 So ‖E⁸‖ > 1.46, while ρ(E)⁸ ≈ 0.05. The non-normal transient is at least ~30× at d = 8, and the Neumann polynomial needs d ≳ 20–30. A d = 16 run follows automatically and checkpoints after every power step.
+
+## Update: ‖E⁸‖ converged, ‖E¹⁶‖ < 1
+Checkpointed power iteration (H¹ with Ω weight):
+- ‖E⁸‖: 0.210, 1.013, 1.466, 1.476 → **≈ 1.48**
+- ‖E¹⁶‖: 0.0152, 0.0839, 0.0851 → **≈ 0.085**
+
+So on the bordered |k| ≤ 2 system, the fixed linear operator
+
+  𝒜₁₆ = Σ_{j<16} E^j P_b,  with I − 𝒜₁₆·DF = E¹⁶,
+
+has **‖I − 𝒜₁₆ DF‖_{H¹} ≈ 0.085 < 1**. This is the first low-k coupled Z₁-type quantity below 1. Applying 𝒜₁₆ costs 16 × (PD + J).
+
+Still open:
+- Harmonics k ≥ 3 (to be checked with blocks extrapolated from k = 1, 2).
+- The full Γ/DF_true.
+- Rigorous enclosure.
