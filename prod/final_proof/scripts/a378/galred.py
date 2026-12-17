@@ -343,7 +343,7 @@ class Reduced:
                     KEX = int(os.environ.get('RED_KEX', '1'))
                     if adir and 0 <= k <= KEX and (KSET is None or k in KSET) and os.path.exists(os.path.join(adir, 'A11_01.npz')) and (k > 0 or os.path.exists(os.path.join(adir, 'A11_00.npz'))):
                         L_ = lambda nm_: sp.load_npz(os.path.join(adir, nm_))
-                        if k <= 1 or not os.path.exists(os.path.join(adir, 'A11_02.npz')):
+                        if k <= 1 or os.path.exists(os.path.join(adir, 'A11_%02d.npz' % k)) or not os.path.exists(os.path.join(adir, 'A11_02.npz')):
                             A11 = L_('A11_%02d.npz' % k).tocsc(); A21 = L_('A21f_%02d.npz' % k).tocsr()
                         else:
                             a1, a2 = L_('A11_01.npz'), L_('A11_02.npz'); A11 = (a1 + (k - 1)*(a2 - a1)).tocsc(); del a1, a2
@@ -377,7 +377,13 @@ class Reduced:
                             if res['i'] and isinstance(next(iter(res['i'].values())), dict):     # 878: per-k rows; exact k if stored, else affine from k=1,2
                                 d0_ = next(iter(res['i'].values()))
                                 if k not in d0_ and not (1 in d0_ and 2 in d0_ and k >= 1): continue
-                                pick = lambda d: d[k] if k in d else (d[1][0] + (k - 1)*(d[2][0] - d[1][0]), d[1][1] + (k - 1)*(d[2][1] - d[1][1]))
+                                def pick(d):                                  # 885: exact if stored, else linear in k within the parity class
+                                    if k in d: return d[k]
+                                    ks_ = sorted(j for j in d if j > 0 and j % 2 == k % 2)
+                                    if len(ks_) >= 2:
+                                        a_, b_ = ks_[-2], ks_[-1]; f_ = (k - b_)/(b_ - a_)
+                                        return (d[b_][0] + f_*(d[b_][0] - d[a_][0]), d[b_][1] + f_*(d[b_][1] - d[a_][1]))
+                                    return (d[1][0] + (k - 1)*(d[2][0] - d[1][0]), d[1][1] + (k - 1)*(d[2][1] - d[1][1]))
                                 res = {'i': {t: pick(d) for t, d in res['i'].items()}, 'o': {t: pick(d) for t, d in res['o'].items()}}
                             for t, (ra, rb) in res['i'].items():
                                 ra, rb = fixrow(ra, rb, A11[t, :].toarray().ravel(), A12[t, :].toarray().ravel()); A11[t, :] = tr_(ra)[None, :]; A12[t, :] = tr_(rb)[None, :]; nr += 1
