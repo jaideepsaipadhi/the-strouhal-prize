@@ -353,7 +353,7 @@ class Reduced:
                     if prw and 0 <= k <= KEX and (KSET is None or k in KSET):
                         import pickle, glob as _gl
                         A11 = A11.tolil(); A12 = A12.tolil(); A21 = A21.tolil(); A22 = A22.tolil(); nr = 0
-                        for f_ in sorted(_gl.glob(prw)):
+                        for f_ in sorted(_gl.glob(prw % k if '%d' in prw else prw)):
                             res = pickle.load(open(f_, 'rb'))
                             tr_ = lambda a: np.where(np.abs(a) > 1e-12*np.abs(a).max(), a, 0)
                             if getattr(self, '_Psym_k', None) != k:
