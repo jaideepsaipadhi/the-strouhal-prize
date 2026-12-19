@@ -23,6 +23,11 @@ for j in idofs:
 ncol=max(col.values())+1;loc={j:np.nonzero(odof==j)[0] for j in idofs};T=max(len(v) for v in loc.values())
 PART,NPART=int(os.environ.get('PART',0)),int(os.environ.get('NPART',1));print('outer dofs',len(idofs),'colours',ncol,'T',T,flush=True)
 dt=[('r','<i4'),('c','<i4'),('v','<c8')];f11=open('/tmp/gam/probe/A12_k%d_p%d.bin'%(KK,PART),'ab');f21=open('/tmp/gam/probe/A22_k%d_p%d.bin'%(KK,PART),'ab');t0=time.time();p=0;idx=0
+PG='/tmp/gam/probe/A22_k%d_p%d.prog'%(KK,PART);done=-1
+if os.path.exists(PG):
+    done,o1,o2=map(int,open(PG).read().split());f11.truncate(o1);f21.truncate(o2);f11.seek(0,2);f21.seek(0,2);print('resume after idx',done,flush=True)
+else: f11.truncate(0);f21.truncate(0)
+
 for cc in range(ncol):
   dj=[j for j in idofs if col[j]==cc]
   for t in range(T):
@@ -30,6 +35,7 @@ for cc in range(ncol):
     if not owners: continue
     idx+=1
     if idx%NPART!=PART: continue
+    if idx<=done: continue
     v=np.zeros(len(oo),complex);own=np.full(n,-1)
     for j,oc in owners:
         v[oc]=1.0
@@ -38,6 +44,6 @@ for cc in range(ncol):
     Rk=GJ.jac_array(C,c0,Om,dc,real=False)[K+KK].reshape(nm*n)
     r1=Rk[ri];o1=own[idof];m1=(o1>=0)&(np.abs(r1)>0);a=np.empty(int(m1.sum()),dtype=dt);a['r']=np.nonzero(m1)[0];a['c']=o1[m1];a['v']=r1[m1];a.tofile(f11);f11.flush()
     r2=WoH@Rk;o2=own[odof];m2=(o2>=0)&(np.abs(r2)>0);a=np.empty(int(m2.sum()),dtype=dt);a['r']=np.nonzero(m2)[0];a['c']=o2[m2];a['v']=r2[m2];a.tofile(f21);f21.flush()
-    p+=1
+    p+=1;open(PG+'.t','w').write('%d %d %d'%(idx,f11.tell(),f21.tell()));os.replace(PG+'.t',PG)
     if p%100==0: print('probe %d %.0fs'%(p,time.time()-t0),flush=True)
 np.save('/tmp/gam/probe/A22meta.npy',np.array([len(ii),len(oo)]));print('done',flush=True)
