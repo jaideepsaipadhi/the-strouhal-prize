@@ -42,3 +42,16 @@ Use E_ω = I − ω P_b DF = (1 − ω)I + ωE.
 - **Earlier k ≤ 3 result:** the value ρ = 0.84 in doc 887 was probably the same left-half-plane cluster.
 
 **Running next:** a power iteration for ‖E_ω¹⁶‖ (cmd889/60_Ew.py).
+
+## Result: ‖E_ω¹⁶‖ at ω = 0.73, k ≤ 4, bordered, H¹ norm
+Power iteration on (E_ω¹⁶)*E_ω¹⁶:
+
+| iteration | estimate |
+|---|---|
+| 0 (random start) | 6.6e-6 |
+| 1 | 3.395e-3 |
+| 2 | **3.404e-3** (converged) |
+
+So 𝒜 = ω Σ_{j<16} E_ωʲ P_b gives ‖I − 𝒜·DF‖ ≈ 3.4e-3 on the k ≤ 4 truncated problem.
+For comparison, the undamped iteration had ρ ≈ 1.06.
+This is still a floating-point estimate on the truncated harmonic set, not an enclosure. Harmonics k ≥ 5 are not yet in.
