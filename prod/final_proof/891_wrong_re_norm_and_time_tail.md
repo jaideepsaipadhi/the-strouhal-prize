@@ -1,5 +1,7 @@
 # 891 — Corrections: Z₀ was measured at the wrong Reynolds number, the residual norm was mispaired, and K = 10 has no time tail
 
+> **Update (892):** the localised tail lemma asked for at the end is done (unrefereed): the tail starts at k₀ ≈ 11–14, not 51, and the harmonics decouple exponentially. Core size N ≈ 20–25.
+
 Three findings from starting step 1 of 890. The first invalidates the Z₀ numbers of 882–889.
 
 ## 1. Wrong viscosity (a bug of ours)
