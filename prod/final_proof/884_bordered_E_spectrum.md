@@ -1,5 +1,7 @@
 # 884 — Bordered |k| ≤ 2: ‖E‖ = 3.33, but ρ(E) ≈ 0.69 — the obstruction is transient, not spectral
 
+> **CORRECTION (891):** every operator number below was measured at Re = 65 (ν = 2/65) on the Re = 50 orbit, because GAL_RE was unset. Treat the values as invalid for Re 50; the method stands.
+
 Let E = I − P_b·DF on |k| ≤ 2 plus Ω, where P_b is the border-Schur PC built on PD (the deflated GS from 882), and DF = [J g_Ω; φᵀ 0]. The exact adjoint passes the dot test (758.41364609 vs 758.41364617).
 
 ## Results

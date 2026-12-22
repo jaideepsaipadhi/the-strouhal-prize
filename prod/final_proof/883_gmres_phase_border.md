@@ -1,5 +1,7 @@
 # 883 — Why the coupled |k| ≤ 2 defect stays above 1: GMRES, the phase mode, and bordering
 
+> **CORRECTION (891):** every operator number below was measured at Re = 65 (ν = 2/65) on the Re = 50 orbit, because GAL_RE was unset. Treat the values as invalid for Re 50; the method stands.
+
 ## Infrastructure
 - server.py now dumps the built PC (protocol-5 pickle, 2.7 GB) and reloads it, so an environment restart no longer costs the 2 h build.
 - `_BandLU` is picklable, and DLUw is a picklable mmap'd dense inner LU.

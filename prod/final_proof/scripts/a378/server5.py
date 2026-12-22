@@ -1,7 +1,8 @@
-import os,sys,time,glob,io,traceback,contextlib; os.environ.update(GAL_R='48',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
+import os,sys,time,glob,io,traceback,contextlib; os.environ.update(GAL_R='48',GAL_RE='50',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
 from galred import *
 import numpy as np,redT,h1gram
-S='6,10,176,10,G8:2:24:3,Z8.0:96';x=np.load('/tmp/R48M176d/orbit.npz')['x'];c_,Om_=gc.unpack_x(x,S);gc.set_phase_ref(S,c_)
+S='6,10,176,10,G8:2:24:3,Z8.0:96';x=np.load('/tmp/R48M176d/orbit.npz')['x'];import json as _js;_m=_js.loads(str(np.load('/tmp/R48M176d/orbit.npz',allow_pickle=True)['meta']));assert abs(gc.NU-2/_m['Re'])<1e-12,('Re mismatch',gc.NU,_m['Re'])
+c_,Om_=gc.unpack_x(x,S);gc.set_phase_ref(S,c_)
 R=Reduced(S,r_d=8.0,M_in=96,n=40,s=1.2,m0=16,log=print);K=R.K
 c0=np.zeros_like(c_);c0[K]=c_[K];y0=R.red(gc.pack_x(c0,Om_,S))
 import pickle,dluw

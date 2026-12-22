@@ -1,5 +1,5 @@
 """875: exact-mean A11 (inner rows) and A21 (outer rows) for ALL inner columns, harmonic k=1 only, by radially coloured probing of J0."""
-import os,sys; os.environ.update(GAL_R='48',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
+import os,sys; os.environ.update(GAL_R='48',GAL_RE='50',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
 from galred import *
 import numpy as np,time,scipy.sparse as sp,gal_jac as GJ
 S='6,10,176,10,G8:2:24:3,Z8.0:96';x=np.load('/tmp/R48M176d/orbit.npz')['x']

@@ -1,5 +1,5 @@
 """870: GKL estimate of ||I - A3 J|| (true k-coupled reduced J, phase row on), A3 = 868's two-level + outer deflation."""
-import os,sys,glob,time; os.environ.update(GAL_R='48',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
+import os,sys,glob,time; os.environ.update(GAL_R='48',GAL_RE='50',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
 from galred import *
 import numpy as np,scipy.sparse as sp,scipy.sparse.linalg as spla,redT,gc as _g
 S='6,10,176,10,G8:2:24:3,Z8.0:96';x=np.load('/tmp/R48M176d/orbit.npz')['x'];c_,Om_=gc.unpack_x(x,S);gc.set_phase_ref(S,c_)

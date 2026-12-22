@@ -1,5 +1,7 @@
 # 882 — Deflating the k = 1 Schur operator: ‖I − PJ‖_{H¹} on |k| ≤ 2 goes 17.9 → 6.5 (GS) → ≈ 3.3 (40-dim deflation)
 
+> **CORRECTION (891):** every operator number below was measured at Re = 65 (ν = 2/65) on the Re = 50 orbit, because GAL_RE was unset. Treat the values as invalid for Re 50; the method stands.
+
 ## Spectrum of M = A₁⁻¹C₁A₀₂⁻¹C₂ (40-step Arnoldi, H¹ inner product, reorthogonalised)
 - Converged Ritz moduli: 1.663 ×2, 1.616, 1.406, 1.212 ×2, 1.163 ×2, then 0.868 ×2 and 0.80 ×2.
 - So **eight eigenvalues have |λ| > 1**, and the rest of the spectrum does not drop quickly: the 9th and 10th are still 0.87.

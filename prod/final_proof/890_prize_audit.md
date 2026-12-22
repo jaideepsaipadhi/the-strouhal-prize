@@ -1,5 +1,7 @@
 # 890 — Audit: every term of the NK inequality, with its status (2026-12-19)
 
+> **CORRECTION (891):** Z0-a is invalid (measured at Re 65). Z0-d is negative at K = 10 (446, 530, 684). Z0-b's "probably good enough" is withdrawn. Z2-a must use the H²/L² pair. Read 891 before using the ranking or the order below.
+
 The route is the 840 one: Re = 50, space-time Newton–Kantorovich, gal near field at R = 48, with Option-E exterior coupling.
 
 Status labels:

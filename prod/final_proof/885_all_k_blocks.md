@@ -1,5 +1,7 @@
 # 885 — Exact per-k blocks extended to every harmonic k = 0…10
 
+> **CORRECTION (891):** every operator number below was measured at Re = 65 (ν = 2/65) on the Re = 50 orbit, because GAL_RE was unset. Treat the values as invalid for Re 50; the method stands.
+
 ## Data
 - Exact pressure rows at k = 3, 4: rowT34.py, 1,240 adjoints.
 - Exact inner A11/A21 at k = 3, 4: probeA11k.py, ~2 h each.

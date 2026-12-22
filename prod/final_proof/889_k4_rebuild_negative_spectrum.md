@@ -1,5 +1,7 @@
 # 889 — k ≤ 4 rebuilt; the ρ ≈ 1 modes are at λ ≈ −1, not +1, and damping fixes them
 
+> **CORRECTION (891):** every operator number below was measured at Re = 65 (ν = 2/65) on the Re = 50 orbit, because GAL_RE was unset. Treat the values as invalid for Re 50; the method stands.
+
 ## Rebuild
 The container was replaced and /tmp was lost, so every exact block was re-probed:
 - A22/A12 with probe22p.py, rewritten from doc 858: 19 colours, 1508 probes per k.

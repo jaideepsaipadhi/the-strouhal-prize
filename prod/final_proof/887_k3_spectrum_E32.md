@@ -1,5 +1,7 @@
 # 887 — k ≤ 3 deflated PC: ρ(E) ≈ 0.84, ‖E³²‖ ≈ 0.084 < 1
 
+> **CORRECTION (891):** every operator number below was measured at Re = 65 (ν = 2/65) on the Re = 50 orbit, because GAL_RE was unset. Treat the values as invalid for Re 50; the method stands.
+
 Follows doc 886 (same PC: exact blocks k = 0..3, deflated GS PD with 40-dim FOM correction, bordered DF, H¹ norm).
 
 ## Spectrum of E (30-step Arnoldi in the H¹ inner product)

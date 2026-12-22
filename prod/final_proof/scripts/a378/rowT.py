@@ -1,5 +1,5 @@
 """877: exact rows of the reduced per-k block J0_k (k=1) by real adjoints: phi(c) = h^H c on symmetric inputs."""
-import os,sys,time; os.environ.update(GAL_R='48',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/gal')
+import os,sys,time; os.environ.update(GAL_R='48',GAL_RE='50',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/gal')
 from galred import *
 import numpy as np,scipy.sparse as sp,gal_jac as GJ,gal_fourier as gf,jt
 S='6,10,176,10,G8:2:24:3,Z8.0:96';x=np.load('/tmp/R48M176d/orbit.npz')['x']

@@ -1,6 +1,6 @@
 """874: does a streamwise exponential weight e^{-beta x} tame the transient amplification of I - PJ?
 Ratio ||Bv||_w / ||v||_w on the top H1 singular vector v (P alone), density |u|^2 + |omega|^2."""
-import os,sys,time; os.environ.update(GAL_R='48',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
+import os,sys,time; os.environ.update(GAL_R='48',GAL_RE='50',GAL_BC_M0='DTN'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
 from galred import *
 import numpy as np
 S='6,10,176,10,G8:2:24:3,Z8.0:96';x=np.load('/tmp/R48M176d/orbit.npz')['x'];c_,Om_=gc.unpack_x(x,S);gc.set_phase_ref(S,c_)

@@ -1,5 +1,7 @@
 # 886 — Coupled bordered measurement on k ≤ 3 (exact blocks k = 0..3)
 
+> **CORRECTION (891):** every operator number below was measured at Re = 65 (ν = 2/65) on the Re = 50 orbit, because GAL_RE was unset. Treat the values as invalid for Re 50; the method stands.
+
 Setup: same as doc 884, harmonic set extended to KS = (0,1,2,3), exact inner/pressure
 blocks for every k in the set (per-k checks ‖(I−PJ₀)u‖ ≤ 1.4e-6). Bordered DF, H¹ (doc-510) norm,
 power iteration on (E^d)*E^d with E = I − P_b·DF.

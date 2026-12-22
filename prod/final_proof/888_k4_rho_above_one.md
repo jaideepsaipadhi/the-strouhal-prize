@@ -1,5 +1,7 @@
 # 888 — k ≤ 4: deflated-GS PC loses contraction (ρ(E) ≈ 1.02)
 
+> **CORRECTION (891):** every operator number below was measured at Re = 65 (ν = 2/65) on the Re = 50 orbit, because GAL_RE was unset. Treat the values as invalid for Re 50; the method stands.
+
 Same construction as 886/887 with KS = (0,1,2,3,4), exact blocks for every k (A11_04, prowsk_4).
 PC dumped to disk (4.5 GB pickle; reload in minutes, survives box restarts).
 

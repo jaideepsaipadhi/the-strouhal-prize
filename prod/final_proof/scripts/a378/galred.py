@@ -6,6 +6,7 @@ F_red(y) = [Q_j^T R_packed[:, j]]_j (+ phase row),  J_red v = Q^T J (Q v)  -- ga
 import numpy as np, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); SC = os.path.dirname(HERE)
 sys.path[:0] = [os.path.join(SC, 'gal'), os.path.join(SC, 'a377')]
+if 'GAL_RE' not in os.environ: raise SystemExit('[galred] set GAL_RE explicitly (gal_core silently defaults to 65; docs 858-889 were measured at the wrong Re, see 891)')
 import gal_core as gc, gal_fourier as gf, gal_jac as gj
 import hbasis as hb
 def _kept_band(C, Om, k, bm):

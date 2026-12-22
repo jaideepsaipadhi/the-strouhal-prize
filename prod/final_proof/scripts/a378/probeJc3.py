@@ -1,6 +1,6 @@
 """866: Galerkin coarse operator J_c = Q_c^T J Q_c on a coarse reduced basis (M_in 24, n 16, m0 8, ORTH_BLOCKS),
 restricted to harmonics k <= 2, FULL k-coupled J at the orbit. Coloured probing (radial distance-2)."""
-import os,sys; os.environ.update(GAL_R='48',GAL_BC_M0='DTN',RED_ORTH_BLOCKS='1'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
+import os,sys; os.environ.update(GAL_R='48',GAL_RE='50',GAL_BC_M0='DTN',RED_ORTH_BLOCKS='1'); sys.path.insert(0,'/home/claude/the-strouhal-prize/prod/final_proof/scripts/a378')
 from galred import *
 import numpy as np,time,gal_fourier as gf
 S='6,10,176,10,G8:2:24:3,Z8.0:96';x=np.load('/tmp/R48M176d/orbit.npz')['x']
