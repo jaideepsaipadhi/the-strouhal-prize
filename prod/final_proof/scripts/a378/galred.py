@@ -9,6 +9,12 @@ sys.path[:0] = [os.path.join(SC, 'gal'), os.path.join(SC, 'a377')]
 if 'GAL_RE' not in os.environ: raise SystemExit('[galred] set GAL_RE explicitly (gal_core silently defaults to 65; docs 858-889 were measured at the wrong Re, see 891)')
 import gal_core as gc, gal_fourier as gf, gal_jac as gj
 import hbasis as hb
+def _svd(A, full_matrices=False):
+    """gesdd, falling back to the slower but robust gesvd (894: gesdd failed to converge at K=10, Re 50)"""
+    try: return np.linalg.svd(A, full_matrices=full_matrices)
+    except np.linalg.LinAlgError:
+        import scipy.linalg as _sl
+        return _sl.svd(A, full_matrices=full_matrices, lapack_driver='gesvd')
 def _kept_band(C, Om, k, bm):
     """v101: gal_pc._closure_parts(...)[:2] without its dense (nm, nm, n) einsums and the unused low-rank part."""
     import gal_jac as J, gal_bc as bc
@@ -162,7 +168,7 @@ class Reduced:
             return np.array(cols).T
         def orth(A):
             if not np.isfinite(A).all(): raise ValueError(f"orth: {(~np.isfinite(A)).sum()} non-finite entries")
-            try: U, sv, _ = np.linalg.svd(A, full_matrices=False)
+            try: U, sv, _ = _svd(A, full_matrices=False)
             except np.linalg.LinAlgError:                        # v101: gesdd can fail to converge; QR + gesvd fallback
                 import scipy.linalg as sla
                 Qa, Ra = np.linalg.qr(A); Ur, sv, _ = sla.svd(Ra, full_matrices=False, lapack_driver='gesvd'); U = Qa @ Ur
@@ -179,7 +185,7 @@ class Reduced:
             for g in np.unique(clab):
                 cols = np.nonzero(clab == g)[0]; rows = np.nonzero(lab[:nr_] == g)[0]
                 if len(rows) == 0: continue
-                Ug, svg, _ = np.linalg.svd(A[np.ix_(rows, cols)], full_matrices=False)
+                Ug, svg, _ = _svd(A[np.ix_(rows, cols)], full_matrices=False)
                 parts.append((rows, Ug, svg))
             smax = max(p[2].max() for p in parts)
             keep = [(rows, Ug[:, svg > tol*smax]) for rows, Ug, svg in parts]
@@ -211,7 +217,7 @@ class Reduced:
                 fl = band if key == 'band' else [v for e in key for v in Hcols[e]]
                 if key == 'band': Wk = np.array(fl).T                     # v101: exact selection (keeps Wm sparse)
                 else:
-                    U, sv, _ = np.linalg.svd(np.array(fl).T, full_matrices=False); Wk = U[:, sv > tol*sv.max()]
+                    U, sv, _ = _svd(np.array(fl).T, full_matrices=False); Wk = U[:, sv > tol*sv.max()]
                 cache[key] = (orth_blocks(packcols(fl)), Wk)
                 log(f"[galred] basis set {key if key == 'band' else key[:3]} built ({len(cache)} sets, dof {j}/{C.n})")
             self.Q.append(cache[key][0]); self.W.append(cache[key][1]); self.isband.append(key == 'band')
