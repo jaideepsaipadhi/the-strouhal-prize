@@ -122,6 +122,7 @@ class PC:
         x=((self.A0[s].T@y.conj())+k*(self.D[s].T@y.conj())).conj()+rows.conj().T@yi
         return self.Q.conj().T@x if k==0 else x
     def factor(self,k):
+        self.dt=np.complex128 if k<2 else np.complex64
         t0=time.time();A=self.block(k);o=self.cls(k);n=self.n;PD=set(self.PD);ne=max(max(x) for x in self.sup if x)+1
         G=[[] for _ in range(ne)]
         for j in range(n):
@@ -156,21 +157,21 @@ class PC:
         e1=np.linalg.norm(self.solve(k,b,0)-x)/np.linalg.norm(x);e2=np.linalg.norm(self.solve(k,b)-x)/np.linalg.norm(x)
         self.log('k=%d factor %.0fs  %.0f MB  err raw %.1e refined %.1e'%(k,time.time()-t0,sz/1e6,e1,e2))
     def _s0(self,d,b):
-        b=(d['rs']*b).astype(self.dt);G=d['G'];y=[]
+        b=(d['rs']*b).astype(d['Z'].dtype);G=d['G'];y=[]
         for e,g in enumerate(G):
             t=b[g]
             if e: cu,Lo=d['L'][e-1];t=t-Lo@y[-1][cu]
             y.append(sla.lu_solve(d['S'][e],t,check_finite=False))
         for e in range(len(G)-2,-1,-1): cu,Uo=d['U'][e];y[e]=y[e]-Uo@y[e+1][cu]
-        ya=np.concatenate(y);xp=sla.lu_solve(d['Sp'],(b[d['ip']]-d['Apa']@ya),check_finite=False).astype(self.dt)
+        ya=np.concatenate(y);xp=sla.lu_solve(d['Sp'],(b[d['ip']]-d['Apa']@ya),check_finite=False).astype(d['Z'].dtype)
         x=np.empty(len(b),complex);x[d['ga']]=ya-d['Z']@xp;x[d['ip']]=xp;return d['cs']*x
     def solve(self,k,b,nit=None):
         d=self.F[k];x=self._s0(d,b)
-        for _ in range(self.nit if nit is None else nit): x=x+self._s0(d,b-self.Av(k,x))
+        for _ in range((self.nit+(1<k<6)) if nit is None else nit): x=x+self._s0(d,b-self.Av(k,x))
         return x
     def _s0H(self,d,g):
-        g=(d['cs']*g).astype(self.dt);G=d['G'];of=np.concatenate([[0],np.cumsum([len(q) for q in G])]);ya=g[d['ga']]
-        w=sla.lu_solve(d['Sp'],g[d['ip']]-d['Z'].conj().T@ya,trans=2,check_finite=False).astype(self.dt);ya=ya-d['Apa'].conj().T@w
+        g=(d['cs']*g).astype(d['Z'].dtype);G=d['G'];of=np.concatenate([[0],np.cumsum([len(q) for q in G])]);ya=g[d['ga']]
+        w=sla.lu_solve(d['Sp'],g[d['ip']]-d['Z'].conj().T@ya,trans=2,check_finite=False).astype(d['Z'].dtype);ya=ya-d['Apa'].conj().T@w
         y=[ya[of[e]:of[e+1]].copy() for e in range(len(G))]
         for e in range(len(G)-1): cu,Uo=d['U'][e];y[e+1][cu]-=Uo.conj().T@y[e]
         for e in range(len(G)-1,-1,-1):
@@ -179,5 +180,5 @@ class PC:
         x=np.empty(len(g),complex);x[d['ga']]=np.concatenate(y);x[d['ip']]=w;return d['rs']*x
     def solveH(self,k,b,nit=None):
         d=self.F[k];x=self._s0H(d,b)
-        for _ in range(self.nit if nit is None else nit): x=x+self._s0H(d,b-self.AHv(k,x))
+        for _ in range((self.nit+(1<k<6)) if nit is None else nit): x=x+self._s0H(d,b-self.AHv(k,x))
         return x
