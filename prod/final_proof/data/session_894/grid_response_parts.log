@@ -1,0 +1,5 @@
+class 0: N 16121 nnz A0 15.0M D 14.8M
+class 1: N 16254 nnz A0 15.1M D 15.0M
+[gal_bc] row-B DtN = symbol (auto; M=240, threshold 350)
+wall   l1: fine 1.53e-05 coarse 3.52e-06 | coarse per k 2e-06 4e-07 1e-07 9e-08 3e-08 1e-08 dOm -1.1e-08 its 18
+trace  l1: fine 3.20e-05 coarse 3.35e-04 | coarse per k 2e-04 4e-05 2e-05 1e-05 4e-06 2e-06 dOm 1.2e-06 its 20

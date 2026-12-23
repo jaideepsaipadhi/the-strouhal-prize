@@ -1,8 +1,8 @@
 import os,sys
 MF=int(sys.argv[1]);p=int(sys.argv[2]);os.environ['GAL_BC_G']='/tmp/g48_M%d.npz'%MF;NEW=bool(os.environ.get('NEWG'))
 from common import *
-S=(os.environ.get('NEWG','8').split(',')[0]+',%d,%d,1,G8:2,Z8.0:%s' if NEW else '6,%d,%d,1,G8:2:24:3,Z8.0:%s')%(p,MF,sys.argv[3]);C=gc._core_for(S);z=np.load(OUT+'/fine_p%d_M%d_K%s.npz'%(p,MF,sys.argv[4]));R=z['R'];n=C.n;rq,wq=np.asarray(C.rq),np.asarray(C.wq);E=z['E']*.04      # E = Stokes field with A E = projected residual
-el=C.basis.elems;am=abs(np.arange(-MF,MF+1));b=[(0,15),(16,47),(48,96),(97,128),(129,176),(177,208),(209,240),(241,272)];T=np.zeros((len(el),len(b)));kk=np.zeros((len(el),4))
+S=(os.environ.get('NEWG','8').split(',')[0]+',%d,%d,1,'+os.environ.get('GR','G8:2')+',Z8.0:%s' if NEW else '6,%d,%d,1,G8:2:24:3,Z8.0:%s')%(p,MF,sys.argv[3]);C=gc._core_for(S);z=np.load(OUT+'/fine_p%d_M%d_K%s.npz'%(p,MF,sys.argv[4]));R=z['R'];n=C.n;rq,wq=np.asarray(C.rq),np.asarray(C.wq);E=z['E']*.04      # E = Stokes field with A E = projected residual
+el=C.basis.elems;am=abs(np.arange(-MF,MF+1));b=[(0,15),(16,47),(48,96),(97,128),(129,176),(177,208),(209,240),(241,272),(273,304)];T=np.zeros((len(el),len(b)));kk=np.zeros((len(el),4))
 ei=np.array([next(i for i,e in enumerate(el) if e[0]-1e-12<=r<=e[1]) for r in rq])
 for a in range(0,len(rq),16):
     r=rq[a:a+16];Ar,At=C.test_fields(r)

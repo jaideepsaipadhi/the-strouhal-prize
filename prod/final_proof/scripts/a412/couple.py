@@ -307,8 +307,10 @@ for k in range(0, K + 1):
         P[i] = v
         wo = np.zeros(NTT, complex)
         if k <= KW and strip.any():
-            wv2 = w_psi(k, tx[strip], ty[strip], 'om')
-            if wv2 is not None: wo[strip] = chi * wv2
+            e0_, e1_ = [float(v) for v in os.environ.get('OMCHI', '4.5,7.5').split(',')]     # 899: vorticity trace has its own cutoff; it is still ~1e-2 at eta = 4.5
+            so_ = (tx >= X0W) & (etaT <= e1_); wv2 = w_psi(k, tx[so_], ty[so_], 'om')
+            zo_ = np.clip((etaT[so_] - e0_) / (e1_ - e0_), 0, 1)
+            if wv2 is not None: wo[so_] = (1 - zo_ ** 3 * (10 - 15 * zo_ + 6 * zo_ ** 2)) * wv2
         PO[i] = wo
     Pm = np.fft.fft(P, axis=1) / NTT                           # (9, NTT) Fourier in theta
     Pm = np.concatenate([Pm[:, -M:], Pm[:, :M + 1]], axis=1)   # m = -M..M
