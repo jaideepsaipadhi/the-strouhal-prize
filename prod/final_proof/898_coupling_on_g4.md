@@ -15,7 +15,7 @@ Residual = (output g) − (input g), weighted 10/|m| for g_A and 2600/|m| for g_
 
 - **g_B.** The concern of 895 is settled: the old g_B data were stale. Unweighted, the mismatch fell from 2.6e-4 to 9.7e-7 in one round.
 - The mixing predicts a residual of 2.1e-5 at the final input. It has not been evaluated by a sixth W solve. I take **Y_join ≈ 2e-5**.
-- Final Ω = 0.383158229 (coupled) against 0.383157789 (old closure). Total movement 8.2e-4 in ℓ¹.
+- Final Ω = 0.383158307 (coupled) against 0.383157789 (old closure). Total movement 8.2e-4 in ℓ¹.
 - Convergence of the loop says nothing about W's own discretisation error, which is not re-measured here.
 
 ## 2. First information on Γ
