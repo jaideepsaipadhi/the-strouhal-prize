@@ -1,5 +1,7 @@
 # 898 — Inner/outer coupling on grid g4: five rounds, last step 1.35e-5; both matching conditions recorded separately
 
+> **Correction (899):** the vorticity data used here had a wrong cutoff; the converged closure is off by an amount that moves the orbit by 8.4e-5.
+
 Floating point. One round: orbit → exterior solver W (recipe of 842; `cplrun.sh`) → closure data g = (g_A, g_B) → Anderson mixing weighted by the gains of 895 (`mixg.py`) → Newton on the orbit. Driver `cplloop.sh`, about 45 minutes a round on 2 CPUs. g now extends to |m| = 240 (before: zero beyond 128).
 
 ## 1. Convergence

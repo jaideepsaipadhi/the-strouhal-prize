@@ -6,7 +6,7 @@ el=C.basis.elems;am=abs(np.arange(-MF,MF+1));b=[(0,15),(16,47),(48,96),(97,128),
 ei=np.array([next(i for i,e in enumerate(el) if e[0]-1e-12<=r<=e[1]) for r in rq])
 for a in range(0,len(rq),16):
     r=rq[a:a+16];Ar,At=C.test_fields(r)
-    for k in range(14):
+    for k in range(min(14,E.shape[0])):
         q=(abs(np.einsum('mrj,mj->mr',Ar,E[k]))**2+abs(np.einsum('mrj,mj->mr',At,E[k]))**2)*(2*np.pi*wq[a:a+16]*r)*(2 if k else 1)
         for i in range(len(r)):
             for t,(u,v) in enumerate(b): T[ei[a+i],t]+=q[(am>=u)&(am<=v),i].sum()
