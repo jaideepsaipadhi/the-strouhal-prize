@@ -1,0 +1,15 @@
+class 0: N 9715 nnz A0 7.8M D 6.4M
+class 1: N 9789 nnz A0 7.9M D 6.5M
+entry: |A dg|_H2 per unit |dg| (dg = pair of +-m entries, unit l2 norm, k>0 counted once)
+[gal_bc] row-B DtN = symbol (auto; M=176, threshold 350)
+gA k=1 m= 1  gain 1.023e+01  (P only 1.645e+01)  dOm 1.0e-01  captured 1.00  its 21 123s
+gA k=0 m= 1  gain 1.546e+00  (P only 1.291e+00)  dOm -1.2e-02  captured 1.00  its 22 119s
+gA k=1 m= 2  gain 1.246e+00  (P only 1.447e+00)  dOm 1.9e-03  captured 1.00  its 20 127s
+gA k=1 m= 4  gain 8.933e-01  (P only 8.932e-01)  dOm -5.2e-04  captured 1.00  its 18 114s
+gA k=0 m= 4  gain 6.442e-01  (P only 6.349e-01)  dOm -3.7e-04  captured 1.00  its 19 111s
+gA k=2 m= 2  gain 1.255e+00  (P only 1.255e+00)  dOm 1.3e-04  captured 1.00  its 15 84s
+gA k=1 m= 8  gain 6.432e-01  (P only 6.428e-01)  dOm -3.2e-04  captured 1.00  its 18 98s
+gA k=1 m=24  gain 1.819e+00  (P only 1.360e+00)  dOm -1.3e-02  captured 0.46  its 22 116s
+gB k=1 m= 1  gain 2.613e+03  (P only 3.232e+03)  dOm 2.4e+01  captured 1.00  its 22 119s
+gB k=0 m= 1  gain 1.450e+03  (P only 9.825e+02)  dOm -1.3e+01  captured 1.00  its 22 117s
+gB k=1 m= 2  gain 1.736e+03  (P only 3.139e+03)  dOm -1.8e+01  captured 1.00  its 21 107s

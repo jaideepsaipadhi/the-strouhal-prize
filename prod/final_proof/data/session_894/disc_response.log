@@ -1,0 +1,15 @@
+class 0: N 9715 nnz A0 7.8M D 6.4M
+class 1: N 9789 nnz A0 7.9M D 6.5M
+[gal_bc] row-B DtN = symbol (auto; M=208, threshold 350)
+setup
+   start bulk residual (diag-scaled) 1.69e-05 trace 1.79e-05 | m<=48,96,128,176,208: 1.1e-05 3.4e-06 1.0e-06 6.5e-07 1.2e-05
+fine part |y|: Stokes 4.366e-04  H1 8.351e-05  H2 4.446e-04  dOm 0.00e+00 | by k: 3.1e-04 1.5e-04 1.4e-04 1.3e-04 9.4e-05 9.5e-05 1.1e-04 9.4e-05 | |m|<=96 3.3e-04 97-176 4.5e-05 >176 2.9e-04
+   after fine bulk residual (diag-scaled) 5.41e-05 trace 1.34e-04 | m<=48,96,128,176,208: 9.3e-06 2.0e-05 3.9e-06 3.7e-05 3.2e-05
+[gal_bc] row-B DtN = symbol (auto; M=176, threshold 350)
+   coarse solve: 30 its res 1e-05  |P r|_H2 4.431e-04 -> |A r|_H2 5.068e-04  dOm -2.97e-06
+coarse part |y|: Stokes 3.788e-04  H1 3.367e-04  H2 5.068e-04  dOm -2.97e-06 | by k: 3.3e-04 2.5e-04 1.7e-04 1.4e-04 9.0e-05 9.0e-05 9.5e-05 7.1e-05 | |m|<=96 4.4e-04 97-176 2.5e-04 >176 0.0e+00
+   after coarse bulk residual (diag-scaled) 7.08e-05 trace 9.53e-05 | m<=48,96,128,176,208: 2.3e-05 1.7e-05 1.2e-05 5.2e-05 3.7e-05
+TOTAL it 0 |y|: Stokes 5.780e-04  H1 3.430e-04  H2 6.722e-04  dOm -2.97e-06 | by k: 4.5e-04 2.9e-04 2.2e-04 1.9e-04 1.3e-04 1.3e-04 1.4e-04 1.2e-04 | |m|<=96 5.5e-04 97-176 2.6e-04 >176 2.9e-04
+  370s
+fine part |y|: Stokes 1.756e-03  H1 1.131e-03  H2 2.089e-03  dOm 0.00e+00 | by k: 1.0e-03 1.1e-03 9.8e-04 7.8e-04 5.0e-04 3.5e-04 3.0e-04 2.1e-04 | |m|<=96 1.4e-03 97-176 1.3e-03 >176 8.9e-04
+   after fine bulk residual (diag-scaled) 5.35e-04 trace 5.72e-04 | m<=48,96,128,176,208: 2.9e-04 2.5e-04 9.3e-05 2.4e-04 2.7e-04
