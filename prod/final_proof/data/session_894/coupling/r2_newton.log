@@ -1,0 +1,17 @@
+class 0: N 16121 nnz A0 15.0M D 14.8M
+class 1: N 16254 nnz A0 15.1M D 15.0M
+ctx ready
+starting guess outside the reduced space: 6.3e-16 (removed)
+[gal_bc] row-B DtN = symbol (auto; M=240, threshold 350)
+F 6.2s
+Pinv 16.8s
+gap 5.3s
+it 0  |P F|_H2 2.328e-04  per k: 4e-05 2e-04 5e-06 3e-06 1e-06 3e-07 1e-07 5e-09 2e-09 2e-09 5e-10 4e-10 1e-10 8e-11 4e-11 2e-11 8e-12  phase 2.0e-10 Om 0.383156737079
+   gmres 5 6.69e-01
+   gmres 10 2.16e-01
+   gmres 15 3.20e-02
+   gmres 20 2.99e-03
+   gmres 22 9.19e-04
+   22 its 698s
+it 1  |P F|_H2 2.190e-07  per k: 6e-08 1e-07 8e-08 9e-08 7e-08 4e-08 4e-08 1e-08 1e-08 3e-09 3e-09 1e-09 5e-10 2e-10 9e-11 4e-11 1e-11  phase 8.9e-10 Om 0.383158781405
+ALLDONE
