@@ -72,12 +72,16 @@ def prof(u,A):
             for i in range(len(r)): Ff[k,b[a+i]]+=d[i];Uu[k,b[a+i]]+=e[i];Hh[k,b[a+i]]+=g[i]
     for nm,T in (('forcing |f|^2',Ff),('response |u|^2 (L2)',Uu),('response |vort|^2',Hh)):
         log('  %s total %.3e | shells %s: %s | k: %s'%(nm,T.sum(),ed,' '.join('%.3f'%x for x in T.sum(0)/T.sum()),' '.join('%.3f'%x for x in T.sum(1)[:6]/T.sum())))
-    np.savez(OUT+'/worstA_K%d.npz'%K,u=u,A=A,Ff=Ff,Uu=Uu,Hh=Hh)
+    np.savez(OUT+'/worstA_K%d%s.npz'%(K,os.environ.get('RMAX','')),u=u,A=A,Ff=Ff,Uu=Uu,Hh=Hh)
 RS=RGram(S,X_.GS);mask=np.ones(S.N)
 for k in range(K+1):
     o=S.o[cl(k)]
     for q in S.C.basis.trace_idx[:2]: mask[S.off[k]+o[q]:S.off[k]+o[q+1]]=0
-u=mask*rnd(6)[:-1];wt=np.repeat([1.]+[2.]*K,S.dims)
+RM=float(os.environ.get('RMAX','99'));el=S.C.basis.elems;sup=PC._sup(type('Q',(),dict(C=S.C,n=S.n))());cutd=[j for j in range(S.n) if sup[j] and max(el[e][1] for e in sup[j])>RM]
+for k in range(K+1):
+    o=S.o[cl(k)]
+    for q in cutd: mask[S.off[k]+o[q]:S.off[k]+o[q+1]]=0
+log('forcing restricted to r < %.1f: %d of %d radial dofs dropped'%(RM,len(cutd),S.n));u=mask*rnd(6)[:-1];wt=np.repeat([1.]+[2.]*K,S.dims)
 for it in range(NIT):
     t=time.time();u=u/np.sqrt(np.vdot(u,RS.app(u)).real);f=mask*RS.app(u)/wt;_,A=run(M(np.concatenate([X_.Pinv(f),[0]])),D,F,True);Gy=ga(A);n=np.sqrt((Gy@A.conj()).real)
     prof(u,A)
