@@ -1,0 +1,11 @@
+class 0: N 9715 nnz A0 7.8M D 6.4M
+class 1: N 9789 nnz A0 7.9M D 6.5M
+m=0 flux dof row kept (Galerkin)
+[gal_bc] row-B DtN = symbol (auto; M=176, threshold 350)
+m=0 swirl ring r=43 width 0.5                  gain 1.692e+01  (P only 4.29e+01) dOm 1.8e-01 its 21 123s
+m=0 swirl ring r=43 width 2                    gain 2.422e+01  (P only 7.27e+01) dOm 2.9e-01 its 21 128s
+m=0 swirl ring r=20 width 0.5                  gain 4.667e+01  (P only 6.66e+01) dOm -4.5e-01 its 22 157s
+m=0 swirl ring r=3 width 0.5                   gain 3.771e+02  (P only 5.99e+02) dOm -3.8e+00 its 21 150s
+m=0 swirl ring r=43 width 2, flux row dropped  gain 3.465e+03  (P only 3.66e+03) dOm -3.0e+01 its 22 150s
+cross-stream blob at x=-40 size 1              gain 1.724e+02  (P only 1.42e+02) dOm 1.0e+00 its 22 153s
+cross-stream blob at x=-20 size 1              gain 1.785e+02  (P only 1.92e+02) dOm 1.6e+00 its 22 136s

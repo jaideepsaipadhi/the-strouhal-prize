@@ -51,12 +51,20 @@ class Space:
     def gram(self,kind='H1'):
         """per (parity,|m|) radial Gram; returns function z -> per-k quadratic form pieces.  H1: velocity H1;  S: <A y_i,A y_j>"""
         C=self.C;rq,wq=np.asarray(C.rq),np.asarray(C.wq);n=self.n;M=self.M;G=np.zeros((M+1,n,n))
-        if kind=='H1':
+        if kind=='L2':
+            E=[np.asarray(C.basis.eval(rq,d)) for d in range(2)];W=(2*np.pi*wq*rq)[:,None]
+            for m in range(M+1): t=m*E[0]/rq[:,None];G[m]=(t*W).T@t+(E[1]*W).T@E[1]
+        elif kind=='H1':
             E=[np.asarray(C.basis.eval(rq,d)) for d in range(3)];W=(2*np.pi*wq*rq)[:,None];ir=(1/rq)[:,None];A=lambda a,b:(a*W).T@b
             for m in range(M+1):                                 # |u|^2+|grad u|^2, u=(im f/r,-f')
                 ur=m*E[0]*ir;ut=E[1];dr=m*(E[1]*ir-E[0]*ir**2);dt=E[2];a=(m*ur-ut)*ir;b=(m*ut-ur)*ir   # |(d_th u_r-u_th)/r|, |(d_th u_th+u_r)/r|
                 G[m]=A(ur,ur)+A(ut,ut)+A(dr,dr)+A(dt,dt)+A((m*m*E[0]*ir-E[1])*ir,(m*m*E[0]*ir-E[1])*ir)+A(m*(E[1]-E[0]*ir)*ir,m*(E[1]-E[0]*ir)*ir)
+        elif kind=='W':                                          # |grad vorticity|^2 = |Laplacian u|^2
+            E=[np.asarray(C.basis.eval(rq,d)) for d in range(4)];W=(2*np.pi*wq*rq)[:,None];ir=(1/rq)[:,None]
+            for m in range(M+1):
+                z=E[2]+E[1]*ir-m*m*E[0]*ir**2;z1=E[3]+E[2]*ir-E[1]*ir**2-m*m*E[1]*ir**2+2*m*m*E[0]*ir**3;t=m*z*ir;G[m]=(z1*W).T@z1+(t*W).T@t
         else:
+            wq=wq*(rq<float(os.environ.get('RCUT','1e9')))        # RCUT: L2 forcing supported in r<RCUT
             for a in range(0,len(rq),16):
                 r=rq[a:a+16];W=(2*np.pi*wq[a:a+16]*r)[:,None];Ar,At=C.test_fields(r)
                 for m in range(M+1): G[m]+=((Ar[M+m].conj()*W).T@Ar[M+m]+(At[M+m].conj()*W).T@At[M+m]).real
