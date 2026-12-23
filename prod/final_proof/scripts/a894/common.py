@@ -6,9 +6,10 @@ SC=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path[:0]=[SC+
 os.environ.setdefault('GAL_BC_G',SC+'/../data/session_1127/g48_M176.npz')
 from galred import *
 import numpy as np,scipy.sparse as sp,gal_jac as GJ,gal_fourier as gf,time
-KO=10;SPEC='6,10,176,%d,G8:2:24:3,Z8.0:96';OUT=os.environ.get('B894','/tmp/b894');os.makedirs(OUT,exist_ok=True)
+KO=10;SPEC=os.environ.get('SPEC','6,10,176,%d,G8:2:24:3,Z8.0:96');SPEC0='6,10,176,%d,G8:2:24:3,Z8.0:96';OUT=os.environ.get('B894','/tmp/b894');os.makedirs(OUT,exist_ok=True)
 XF=SC+'/../data/session_1127/R48M176/orbit.npz'
 def orbit(K):
+    if SPEC!=SPEC0: z=np.load(OUT+'/orbit_init.npz');return padK(z['c'],K),float(z['Om'])      # new grid: interpolated by newgrid.py
     x=np.load(XF)['x'];c,Om=gc.unpack_x(x,SPEC%KO);cp=np.zeros((2*K+1,)+c.shape[1:],complex);q=min(K,KO);cp[K-q:K+q+1]=c[KO-q:KO+q+1]
     assert abs(gc.NU-.04)<1e-15;return cp,Om
 def bases(R):

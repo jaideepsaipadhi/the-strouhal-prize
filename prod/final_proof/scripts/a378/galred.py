@@ -199,7 +199,8 @@ class Reduced:
         Hcols = {}
         for e in outer:
             re = np.sqrt(el[e][0]*el[e][1]); thc = th - 2*np.pi*(th > np.pi)          # centre theta at 0
-            B = hb.basis_rderivs(re, thc, m0, n, s, nu)[0]                             # (Nb, NT)
+            _w = os.environ.get('RED_WOUT' if re >= 24 else 'RED_WIN'); m0_, n_, s_ = (m0, n, s) if not _w else (int(_w.split(',')[0]), int(_w.split(',')[1]), float(_w.split(',')[2]))   # 896: richer angular basis for r > 24
+            B = hb.basis_rderivs(re, thc, m0_, n_, s_, nu)[0]                             # (Nb, NT)
             F = B @ E.T                                                                # (Nb, 2M+1)
             back = F @ np.exp(1j*np.outer(mm, th)); self.trunc[e] = np.abs(back - B).max()/np.abs(B).max()
             Hcols[e] = list(F)

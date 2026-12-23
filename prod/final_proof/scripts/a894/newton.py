@@ -5,6 +5,7 @@ cp,Om=orbit(K);cref=cp.copy();gc.set_phase_ref(SPEC%K,cref)
 for f in (f0,OUT+'/orbit_K20.npz'):
     if os.path.exists(f): z=np.load(f);cp,Om=padK(z['c'],K),float(z['Om']);break
 X=Ctx(K,cp,Om);S=X.S;log('ctx ready')
+c1=S.coef(S.proj(X.c));log('starting guess outside the reduced space: %.1e (removed)'%(np.linalg.norm(X.c-c1)/np.linalg.norm(c1)));X.base(c1,X.Om)      # updates live in the space, so anything outside it would stay frozen
 def FF():
     r,ph=S.F(X.x);return r,ph
 t=time.time();r,ph=FF();log('F %.1fs'%(time.time()-t));t=time.time();p=X.Pinv(r);log('Pinv %.1fs'%(time.time()-t));t=time.time();S.gapply(X.G,p);log('gap %.1fs'%(time.time()-t))

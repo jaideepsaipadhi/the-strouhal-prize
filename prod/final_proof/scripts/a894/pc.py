@@ -22,15 +22,16 @@ class PC:
         self.E=np.stack([b.eval(np.array([b.nodes[-1]]),d)[0] for d in range(4)],0)
         for s in (0,1):
             if not any((k%2)==s for k in (ks if ks is not None else range(self.K+1))): continue
-            N=self.o[s][-1];r_,c_,v_=[],[],[]
+            N=self.o[s][-1];r_,c_,v_=[],[],[];g0=np.zeros(N,complex)
             for f in sorted(glob.glob('%s/A_s%d_p*.npz'%(OUT,s))):
                 if f.endswith('.t.npz'): continue
                 z=np.load(f);r_.append(z['r']);c_.append(z['c']);v_.append(z['v'])
-            c=np.concatenate(c_);assert len(np.unique(c))==N,('columns probed',len(np.unique(c)),N)
+                if 'g0' in z.files: g0[z['cc']]=z['g0']
+            self.__dict__.setdefault('g0',{})[s]=g0;c=np.concatenate(c_);assert len(np.unique(c))==N,('columns probed',len(np.unique(c)),N)
             A=sp.csr_matrix((np.concatenate(v_),(np.concatenate(r_),c)),shape=(N,N));del r_,c_,v_,c
             m=abs(A).max();A.data[abs(A.data)<1e-17*m]=0;A.eliminate_zeros()
             V,T,o=self.V[s],self.T[s],self.o[s];r_,c_,v_=[],[],[]
-            if s==1:                                              # probed with the m=0 test entry doubled: remove the extra copy (exact m=0 rows from probe0.py)
+            if s==1 and not os.path.exists(OUT+'/VTEST'):                                              # probed with the m=0 test entry doubled: remove the extra copy (exact m=0 rows from probe0.py)
                 Y=np.full((N,n),np.nan,complex)
                 for f in sorted(glob.glob(OUT+'/m0_p*.npz')):
                     if not f.endswith('.t.npz'): z=np.load(f);Y[z['cols']]=z['Y']
@@ -87,6 +88,8 @@ class PC:
     def _m0(self,s):
         """Galerkin row (m=0, ti0): (a,d) with row = a+k d.  Recovered from the probed A0 (harmonic 0) minus the k=0 closure; the fit residual checks the closure."""
         if s not in self.__dict__.setdefault('_m0c',{}):
+            if os.path.exists(OUT+'/VTEST'):                      # probe2.py: V-tested, closure off, raw (m=0,ti0) Galerkin row stored
+                Dm=np.load(OUT+'/D.npy',mmap_mode='r');V=self.V[s];t=self.ti[0];self._m0c[s]=(V[t].conj().T[:,self.M],self.g0[s],np.concatenate([Dm[self.M,t,j]*V[j][self.M] for j in range(self.n)]));return self._m0c[s]
             t=self.ti[0];o,V,T=self.o[s],self.V[s],self.T[s];Rt=self.A0[s][o[t]:o[t+1]].toarray();M=self.M
             c0=self._closure0(s);t0=T[t].conj().T[:,M];E=Rt-c0;nn=(t0.conj()@t0).real
             a=(t0.conj()@E)/nn if nn>1e-20 else np.zeros(E.shape[1],complex);fit=np.linalg.norm(E-np.outer(t0,a))/np.linalg.norm(Rt)
