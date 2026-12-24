@@ -238,11 +238,15 @@ if os.environ.get('LATGAL', '1') == '1':
     if len(ins):
         og = gg['sample_chunked'](xf[ins], yv[ins], 400)
         old1 = LATd['ps1'][ins].copy() if 'ps1' in LATd else None
-        LATd['phi'][ins] = np.real(og[0][0]) - yv[ins]
+        # 903: smooth hand-over in r instead of a jump at RP (the jump, ~6e-5 at k = 1, put a kink in W's lateral data and stalled its convergence)
+        from scipy.special import erf as _erf
+        be_ = 0.5 * (1 + _erf((rL[ins] - (RP - 2.8)) / 0.9)) if os.environ.get('LATBLEND', '1') == '1' else np.zeros(len(ins))   # weight of the exterior value
+        _m = rL[ins] > RP - 6; print('lateral gal-ext, r > RP-6: phi %.1e' % abs(np.real(og[0][0])[_m] - yv[ins][_m] - LATd['phi'][ins][_m]).max(), ' '.join('ps%d %.1e' % (k, abs(og[k][0][_m] - LATd['ps%d' % k][ins][_m]).max()) for k in range(1, KW + 1)))
+        LATd['phi'][ins] = (1 - be_) * (np.real(og[0][0]) - yv[ins]) + be_ * LATd['phi'][ins]
         if 'phiy' in LATd:
             pos = ins[np.sign(ef[ins]) > 0]; jp = np.isin(ins, pos)
-            LATd['phiy'][pos] = np.sqrt(nu * xf[pos]) * (np.real(og[0][2])[jp] - 1.0)
-        for k in range(1, KW + 1): LATd['ps%d' % k][ins] = og[k][0]
+            LATd['phiy'][pos] = (1 - be_[jp]) * np.sqrt(nu * xf[pos]) * (np.real(og[0][2])[jp] - 1.0) + be_[jp] * LATd['phiy'][pos]
+        for k in range(1, KW + 1): LATd['ps%d' % k][ins] = (1 - be_) * og[k][0] + be_ * LATd['ps%d' % k][ins]
         print('lateral data: %d nodes inside r < %g replaced by gal values (k=1 change max %.3e)' % (len(ins), RP, abs(LATd['ps1'][ins] - old1).max() if old1 is not None else 0))
 np.savez(os.path.join(out, 'lat.npz'), **LATd)
 # ---- 3. run W
@@ -286,7 +290,9 @@ def w_psi(k, x, y, which='psi'):
         out_[i] = np.sum(w2 * col / d2) / np.sum(w2 / d2)
     if which == 'om' and k == 0: return out_ / x
     if k == 0: return out_ + y
-    ph_ = np.exp(1j * k * np.array([np.interp(xx, Wd2['xf'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1], Wd2['Phi1'][np.isfinite(Wd2['xf'])][::Wd2['NE'] + 1]) for xx in x]))
+    # 903: exact phase.  It was np.interp between W nodes: piecewise linear, error ~1e-6 in psi_1 but ~1e-5 in d psi_1/dr, grid dependent.
+    b2_ = float(os.environ.get('UC0', 0.0245)) * np.sqrt(130.0); PP_ = lambda z: z + 2 * b2_ * np.sqrt(z) + 2 * b2_ ** 2 * np.log(np.sqrt(z) - b2_)
+    ph_ = np.exp(-1j * k * Om * (PP_(np.asarray(x)) - PP_(X0W)))
     if which == 'psi' and ('H%d' % k) in Wd2.files:          # 508: HSPLIT -- psi_k = e^{-ik Phi} H_k + psi^loc; H stored raw
         return out_ * ph_ + w_psi_raw(Wd2['H%d' % k], x, y)
     return out_ * ph_

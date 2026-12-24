@@ -23,9 +23,9 @@ if sys.argv[1]=='a':
         y=solve((X.Pinv(q),0.));c=co(y);nn=nrm(y);print('%s k=%d blob at x=%g: gain %.1f ; parts on U,V %.2f %.2f, off %.2f'%(n,k,x0,nn,c[0]/nn,c[1]/nn,nrm(off(y,c))/nn),flush=True)
         yc=S.coef(y[0])/nn;om=y[1]/nn;cc=padK(z['c'],K)+EPS*yc;np.savez('/tmp/dir_%s_orb.npz'%n,x=gc.pack_x(cc,float(z['Om'])+EPS*om,SPEC%K));np.savez('/tmp/dir_%s.npz'%n,c=yc,om=om)
 else:
-    b=np.load('/tmp/cplD_base/g.npz')
-    for n in D:
-        f='/tmp/cplD_%s/g.npz'%n
+    PR=sys.argv[2] if len(sys.argv)>2 else '/tmp/cplD_';NM=sys.argv[3].split(',') if len(sys.argv)>3 else list(D);b=np.load(PR+'base/g.npz')
+    for n in NM:
+        f=PR+'%s/g.npz'%n
         if not os.path.exists(f): continue
         a=np.load(f);gA,gB=[(a[t]-b[t])/EPS for t in ('gA','gB')];r=np.zeros(S.N,complex)
         for k in range(K+1):
@@ -33,4 +33,4 @@ else:
                 s=cl(k);e=g[10+k].copy()
                 if t==ti[0]: e[M]=0
                 o=S.o[s];r[S.off[k]+o[t]:S.off[k]+o[t+1]]=S.V[s][t].conj().T@e
-        r[S.sl(0)]=r[S.sl(0)].real;y=solve((X.Pinv(r),0.));c=co(y);print('A E Gamma on %s: size %.3f ; on U %.3f on V %.3f off %.3f'%(n,nrm(y),c[0],c[1],nrm(off(y,c))),flush=True);np.savez('/tmp/dir_%s_T.npz'%n,z=y[0],om=y[1])
+        r[S.sl(0)]=r[S.sl(0)].real;y=solve((X.Pinv(r),0.));c=co(y);print('A E Gamma on %s: size %.3f ; on U %.3f on V %.3f off %.3f'%(n,nrm(y),c[0],c[1],nrm(off(y,c))),flush=True);np.savez('/tmp/dir_%s_T.npz'%n,z=y[0],om=y[1],gA=gA,gB=gB,c=c)

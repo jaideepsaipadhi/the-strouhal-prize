@@ -44,6 +44,7 @@ class PC:
                     B=(T[i].conj().T*np.asarray(Dm[:,i,j]))@V[j];p,q=np.nonzero(abs(B)>0);r_.append(o[i]+p);c_.append(o[j]+q);v_.append(B[p,q])
             self.D[s]=sp.csr_matrix((np.concatenate(v_),(np.concatenate(r_),np.concatenate(c_))),shape=(N,N))
             log('class %d: N %d nnz A0 %.1fM D %.1fM'%(s,N,A.nnz/1e6,self.D[s].nnz/1e6))
+            del r_,c_,v_,B,p,q,A;import gc,ctypes;gc.collect();ctypes.CDLL('libc.so.6').malloc_trim(0)          # 903: the assembly lists (~1 GB) stayed alive during factor()
         self.Q=None;self.cl={};
         self.PD=np.nonzero(np.any(C.pa!=0,0)|np.any(C.pb!=0,0))[0];self.F={}
         for k in (ks if ks is not None else range(self.K+1)):
@@ -56,6 +57,7 @@ class PC:
                     continue
             self.factor(k);dumpmm(f,dict(Om=Om,d=self.F[k],cl=self.cl[k]));z=loadmm(f);self.F[k]=z['d'];self.cl[k]=z['cl']
             if not keep: del self.F[k]
+        if os.environ.get('PCLEAN'): self.A0,self.D={},{};import gc,ctypes;gc.collect();ctypes.CDLL('libc.so.6').malloc_trim(0)      # 903: factors only, no refinement (still a fixed invertible left preconditioner)
     def _grp(self,V):
         g={}
         for j,v in enumerate(V): g.setdefault(id(v),[]).append(j)
@@ -170,7 +172,7 @@ class PC:
         x=np.empty(len(b),complex);x[d['ga']]=ya-d['Z']@xp;x[d['ip']]=xp;return d['cs']*x
     def solve(self,k,b,nit=None):
         d=self.F[k];x=self._s0(d,b)
-        for _ in range((self.nit+(1<k<6)) if nit is None else nit): x=x+self._s0(d,b-self.Av(k,x))
+        for _ in range(0 if not self.A0 else (self.nit+(1<k<6)) if nit is None else nit): x=x+self._s0(d,b-self.Av(k,x))
         return x
     def _s0H(self,d,g):
         g=(d['cs']*g).astype(d['Z'].dtype);G=d['G'];of=np.concatenate([[0],np.cumsum([len(q) for q in G])]);ya=g[d['ga']]
@@ -183,5 +185,5 @@ class PC:
         x=np.empty(len(g),complex);x[d['ga']]=np.concatenate(y);x[d['ip']]=w;return d['rs']*x
     def solveH(self,k,b,nit=None):
         d=self.F[k];x=self._s0H(d,b)
-        for _ in range((self.nit+(1<k<6)) if nit is None else nit): x=x+self._s0H(d,b-self.AHv(k,x))
+        for _ in range(0 if not self.A0 else (self.nit+(1<k<6)) if nit is None else nit): x=x+self._s0H(d,b-self.AHv(k,x))
         return x

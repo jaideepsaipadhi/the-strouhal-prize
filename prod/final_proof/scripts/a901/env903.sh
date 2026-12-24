@@ -1,0 +1,1 @@
+export SPEC='12,11,272,%d,G8:2:44:1,Z8.0:96' B894=/tmp/b903 GAL_BC_G=/tmp/jump4_gin.npz OPENBLAS_NUM_THREADS=1 RED_WOUT='18,104,1.2' RED_WIN='18,80,1.2'
