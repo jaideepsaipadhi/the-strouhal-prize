@@ -284,6 +284,7 @@ def _interp_from(R, key):
         do = (len(XEo) - 1) if not np.isfinite(hi_) else max(i for i in range(len(XEo) - 1) if XEo[i] <= lo_ + 1e-9)
         fo, lo = int(R['first'][do]), int(R['last'][do])
         sn = s1[first[d_]:last[d_] + 1] + np.log(XE[0] / XEo[0]); so = R['s1'][fo:lo + 1]
+        if not np.isfinite(hi_): sn, so = [-np.cos(np.pi * np.arange(len(v)) / (len(v) - 1)) for v in (sn, so)]   # 901: last domain has a node at x = inf; interpolate in the Chebyshev variable (same map LL)
         Ms_ = np.eye(len(sn)) if (len(sn) == len(so) and np.allclose(sn, so, equal_nan=True)) else _bary(so, sn)
         out_[first[d_]:last[d_] + 1] = (Ms_ @ A_[fo:lo + 1] @ Me_.T) * _ph(key)
     return out_.ravel()

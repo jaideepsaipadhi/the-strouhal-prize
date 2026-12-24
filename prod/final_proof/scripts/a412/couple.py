@@ -293,7 +293,7 @@ cl = gb.closure_for(M, TRR, 50.0)
 D = float(np.real(gb.drag_functional(core.basis, c, 0.04)[0][K]))
 gA = np.zeros((2 * K + 1, 2 * M + 1), complex); gB = np.zeros_like(gA)
 Tsave = {}
-for k in range(0, K + 1):
+for k in range(0, min(K, int(os.environ.get('KPOST', K))) + 1):   # 901: KPOST limits the output harmonics (resolution tests)
     P = np.zeros((len(rr), NTT), complex); PO = np.zeros((len(rr), NTT), complex)
     for i, r_ in enumerate(rr):
         tx, ty = r_ * np.cos(tht), r_ * np.sin(tht)
