@@ -1,5 +1,7 @@
 # 900 — Γ measured on the two dominant modes: feedback −0.50, so it damps; join closed to ≈ 4e-6; g5 orbit back at 16 harmonics
 
+> **Correction (901).** The boundary data used here had a quadrature error worth 1.6e-3 in the orbit. "Y_join ≈ 4e-6" and "margin 2.8" are withdrawn.
+
 Floating point. X-norm and ℓ¹ norm of 897.
 
 ## 1. Method

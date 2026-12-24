@@ -73,3 +73,38 @@ The budget of 897/900 has not been recomputed in the new norm.
 
 None of these looks like a missing idea. Item 2 is where a surprise is most likely.
 
+## 7. The outer solver's own error: a real defect, found and fixed
+Changing the number of wave harmonics in W from 6 to 4 moved the orbit by 1.1e-3. The vorticity in W had barely changed (4e-7). The cause was in `couple.py`, in the integral that turns W's vorticity into boundary data:
+1. **Midpoint rule with a cell size that jumps between W's domains.** The cell count was tied to the number of harmonics, so changing harmonics changed the quadrature error.
+2. **A sharp cut** at x = 36 between inner and outer vorticity.
+3. **The ψ blend started at η = 4.5**, where the logarithmic kernel is evaluated on top of vorticity that is still about 1e-2.
+
+Fix: Gauss panels, a smooth partition of unity on 36 < x < 45, a closed-form phase, and the ψ blend moved to η = 7–7.95.
+
+| 6 → 8 harmonics | g_A change (weighted by 1/|m|) | g_B |
+|---|---|---|
+| old quadrature | 4.1e-5 | 2.3e-8 |
+| new quadrature | **6.0e-8** | 3.9e-9 |
+
+As a flow change, 6 → 8 harmonics now costs **3.5e-6** (ℓ¹). The harmonic cut in W is no longer an issue.
+
+**Correction to 898–900.** The old orbit was coupled to the wrong boundary data. Applying the fix moves it by **1.6e-3** (ℓ¹; the prediction from the 2-mode model), and Ω from 0.3831587 to 0.3831621 (0.3831607 after the later round). The allowed Y is 2.9e-4. So "Y_join ≈ 4e-6" and "margin 2.8" in 900 described convergence to a wrong target, and are withdrawn.
+
+## 8. Re-coupling with the fixed quadrature
+| round | mismatch g_A (weighted) | as an orbit change (ℓ¹) |
+|---|---|---|
+| old orbit | 9.7e-5 | 1.6e-3 |
+| after the first jump | 3.1e-5 | 5.7e-4, U-part of opposite sign (overshoot 37 %) |
+| after a secant step (scaled by 1/1.37) | 1.9e-5 | **8.0e-5** |
+
+The last mismatch has almost no part along the slow mode U. Ω = 0.383160681. New orbit: data/session_894/orbit_g5_K16.npz (the old one is in git history).
+
+**Budget now** (ℓ¹, L²-based norm of 897, allowed Y = 2.9e-4 conservative): Y_grid ≈ 1.0e-4 (estimate, 899) + Y_join 0.8e-4 ≈ **1.8e-4, margin about 1.6**, before W's own grid error (§9). One more round should cut Y_join further.
+
+## 9. W's grid error: only a rough size
+- 16/32 against 20/40 at 6 harmonics, both with the old quadrature: 1.2e-4 (ℓ¹) with Γ.
+- 16/32 with 6 harmonics against 20/40 with 4, new quadrature: 3.0e-4, mostly in k = 3. This mixes grid and harmonic cut.
+- 22/44 and 24/48 ran out of memory. So the error of the production grid 20/40 is **not measured**. If W converges spectrally it is well below 1.2e-4.
+
+## 10. Status of step 1
+Open: W's grid error at 20/40; Z₀ on g5 with Γ; Γ re-measured with the fixed quadrature; Γ on untested directions; the budget in the new k = 0 norm.
