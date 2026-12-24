@@ -78,23 +78,36 @@ if wprev is not None:
     Xs = np.where(finW, xfW, 1.0).reshape(ns, ne)
     WdA = ((ws[:, None] * Xs) * (we[None, :] * np.sqrt(nu * Xs))).ravel()
     WdA = np.where(finW & (np.where(finW, xfW, np.inf) < 1e6), WdA, 0.0)
+    # 901 (QFIX): spectral source quadrature.  (a) Gauss panels instead of the midpoint rule on the finite domains, k = 0 included;
+    # (b) smooth partition of unity between the gal vorticity and W's on X0P < x < X0P+9 instead of a sharp cut at X0P; (c) phase in closed form.
+    QFIX = os.environ.get('QFIX', '1') == '1'
+    def pou(x):
+        from scipy.special import erf
+        return 0.5 * (1 + erf(np.asarray(x) - (X0P + 4.5)))                    # 1.8e-10 at both ends of the window
+    if QFIX: WdA = np.where(xfW > 2000 * (1 + 1e-12), WdA, 0.0); assert abs(float(XE[-1]) - 2000) < 1e-9 and RP > np.hypot(X0P + 9, EM * np.sqrt(nu * (X0P + 9)))
     WX, WY = np.where(finW, xfW, 0.0), np.where(finW, Wd['ef'] * np.sqrt(nu * np.where(finW, xfW, 1.0)), 0.0)
     Wom = {0: np.where(finW, Wd['Wv'] / np.where(finW, xfW, 1), 0.0)}
     KWp = int(Wd['KW'])
     for k in range(1, KWp + 1): Wom[k] = Wd['a%d' % k] * np.exp(1j * k * Wd['Phi1'])
     # k >= 1: oscillatory (phase e^{ik Phi}); resample the smooth envelope a_k on a fine s-grid per finite domain and integrate the phase exactly
     UC0 = float(os.environ.get('UC0', 0.0245)); OmW = Om
-    etaW = Wd['eta']; FX, FY, FW, FA = [], [], [], {k: [] for k in range(1, KWp + 1)}
+    etaW = Wd['eta']; FX, FY, FW, FA = [], [], [], {k: [] for k in range(0 if QFIX else 1, KWp + 1)}
     for d in range(len(XE) - 1):
         if XE[d] >= 2000 - 1e-9: break
         idx = np.arange(first[d], last[d] + 1); Nn = len(idx) - 1; tn = -np.cos(np.pi * np.arange(Nn + 1) / Nn)
         xa, xb = XE[d], XE[d + 1]; NF = int(max(80, 12 * (xb - xa) / (2 * np.pi / (OmW / 0.95)) * KW))
         xg_ = np.linspace(xa, xb, NF + 1); xm = 0.5 * (xg_[1:] + xg_[:-1]); dxm = np.diff(xg_)
+        if QFIX:
+            xq_, wq_ = np.polynomial.legendre.leggauss(8); xg_ = np.linspace(xa, xb, int(np.ceil(NF / 8 * float(os.environ.get('QREF', 1)))) + 1); hx_ = np.diff(xg_)
+            xm = ((xg_[1:] + xg_[:-1]) / 2)[:, None] + hx_[:, None] / 2 * xq_; dxm = (hx_[:, None] / 2 * wq_).ravel(); xm = xm.ravel(); dxm = dxm * pou(xm)
         tt = 2 * (np.log(xm / X0P) - s1[idx[0]]) / (s1[idx[-1]] - s1[idx[0]]) - 1
         wb = np.r_[0.5, np.ones(Nn - 1), 0.5] * (-1) ** np.arange(Nn + 1); dd = tt[:, None] - tn[None, :]; dd[abs(dd) < 1e-14] = 1e-14
         Bm = (wb / dd) / np.sum(wb / dd, axis=1, keepdims=True)          # (NF, Nn+1) barycentric
         zz = np.linspace(X0P, xb, 20001); f_ = -OmW / (1 - UC0 * np.sqrt(130.0 / zz))
         Phz = np.concatenate([[0], np.cumsum(0.5 * (f_[1:] + f_[:-1]) * np.diff(zz))]); Ph = np.interp(xm, zz, Phz)
+        if QFIX:
+            b_ = UC0 * np.sqrt(130.0); P_ = lambda z: z + 2 * b_ * np.sqrt(z) + 2 * b_ ** 2 * np.log(np.sqrt(z) - b_); Ph = -OmW * (P_(xm) - P_(X0P))   # integral of 1/(1 - b/sqrt z)
+            FA[0].append((Bm @ np.asarray(Wd['Wv']).reshape(ns, ne)[idx] / xm[:, None]).ravel())
         for k in range(1, KWp + 1):
             Ak = Wd['a%d' % k].reshape(ns, ne)[idx]                         # (Nn+1, ne)
             FA[k].append(((Bm @ Ak) * np.exp(1j * k * Ph)[:, None]).ravel())
@@ -102,7 +115,9 @@ if wprev is not None:
         FW.append((dxm[:, None] * (we[None, :] * np.sqrt(nu * xm)[:, None])).ravel())
     FX, FY, FW = map(np.concatenate, (FX, FY, FW)); FA = {k: np.concatenate(FA[k]) for k in FA}
     print('fine street sources:', len(FX))
-    keepP = ~(inW & (PX >= X0P))   # gal sources kept where WPREV has no coverage (x < its origin)
+    keepP = ~(inW & (PX >= X0P)) if not QFIX else np.ones_like(inW)
+    if QFIX: PdA = PdA * np.where(inW, 1 - pou(PX), 1.0)
+    # gal sources kept where WPREV has no coverage (x < its origin)
 else:
     keepP = np.ones_like(inW)
 def BS_srcs(k):
@@ -297,12 +312,12 @@ for k in range(0, min(K, int(os.environ.get('KPOST', K))) + 1):   # 901: KPOST l
     P = np.zeros((len(rr), NTT), complex); PO = np.zeros((len(rr), NTT), complex)
     for i, r_ in enumerate(rr):
         tx, ty = r_ * np.cos(tht), r_ * np.sin(tht)
-        etaT = np.abs(ty) / np.sqrt(nu * tx.clip(1)); strip = (tx >= X0W) & (etaT <= 7.5)
+        etaT = np.abs(ty) / np.sqrt(nu * tx.clip(1)); _p0, _p1 = [float(v) for v in os.environ.get('PSICHI', '7,7.95').split(',')]; strip = (tx >= X0W) & (etaT <= _p1)   # 901: psi blend moved out (was 4.5-7.5: near-singular log quadrature there)
         v = psi_ext(k, tx, ty)
         if k <= KW and strip.any():
             wv = w_psi(k, tx[strip], ty[strip])
             if wv is not None:
-                z_ = np.clip((etaT[strip] - 4.5) / 3.0, 0, 1); chi = 1 - z_ ** 3 * (10 - 15 * z_ + 6 * z_ ** 2)   # C2 step 1 -> 0 on eta 4.5..7.5
+                z_ = np.clip((etaT[strip] - _p0) / (_p1 - _p0), 0, 1); chi = 1 - z_ ** 3 * (10 - 15 * z_ + 6 * z_ ** 2)   # C2 step 1 -> 0 on eta 4.5..7.5
                 v[strip] = chi * wv + (1 - chi) * v[strip]
         P[i] = v
         wo = np.zeros(NTT, complex)
