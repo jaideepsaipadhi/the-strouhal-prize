@@ -1,5 +1,7 @@
 # 902 — Matching closed to 2.2e-5; outer grid error measured; budget redone in the new norm; gluing turned into one operator bound
 
+> **Corrections (903).** (1) The feedback on U is −0.53, not −0.8 to −1.1; use the 0.73 line of the budget table, not 0.55. (2) The slow outer grid convergence came mainly from linear interpolation of the phase, not from the side-data kink.
+
 All numbers are floating point. Norms are those of 897 and 901. Orbit: g5, K = 16, Ω = 0.383160311.
 
 ## 1. Matching (inner flow ↔ outer solver)
