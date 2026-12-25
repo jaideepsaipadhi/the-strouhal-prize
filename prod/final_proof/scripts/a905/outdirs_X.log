@@ -1,0 +1,8 @@
+class 0: N 18933 nnz A0 19.5M D 22.0M
+class 1: N 19086 nnz A0 19.7M D 22.2M
+[gal_bc] row-B DtN = symbol (auto; M=272, threshold 350)
+A E Gamma on mU: size 0.541 ; on U -0.532 on V 0.027 off 0.095
+A E Gamma on d1: size 1.299 ; on U -1.282 on V 0.060 off 0.201
+A E Gamma on e1: size 0.869 ; on U -0.858 on V 0.040 off 0.133
+A E Gamma on d0: size 0.203 ; on U 0.191 on V -0.003 off 0.068
+A E Gamma on mV: size 0.093 ; on U -0.084 on V 0.013 off 0.038

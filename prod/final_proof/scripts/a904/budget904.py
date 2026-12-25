@@ -21,3 +21,5 @@ for s in (1.,.73):
     for g2 in (978.,1100.,1500.): print('s=%.2f g2=%4.0f: no dt %.2e | with dt %.2e | with dt, fa=1 %.2e'%(s,g2,ymax(s=s,g2=g2,fa=.70,dt=False),ymax(s=s,g2=g2,fa=.70),ymax(s=s,g2=g2,fa=1.)))
 print('with feedback leaks: off-span->U 0.12, off-span->off-span 0.15, U->off-span 0.5 (0.15*0.65*5168/g2)')
 for g2 in (978.,1100.,1500.): print('s=0.73 g2=%4.0f fa=.70: %.2e'%(g2,ymax(s=.73,g2=g2,fa=.70,lk=(.12,.15,.5))))
+print('905: measured leaks (0.03,0.33,0.3)')
+for g2 in (978.,1100.,1500.): print('s=0.73 g2=%4.0f fa=.70: %.2e'%(g2,ymax(s=.73,g2=g2,fa=.70,lk=(.03,.33,.3))))

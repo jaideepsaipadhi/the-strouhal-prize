@@ -1,5 +1,7 @@
 # 903 — Overlap lemma proved for shared velocity data; two defects in the outer coupling fixed; both grid errors measured
 
+> **Superseded (905).** §§1–2 (overlap lemma, ring problem) are correct as far as they go but no longer needed; see the transmission lemma of 905.
+
 > **Update (904).** The allowed Y is 1.9e-4 once δΩ·∂_t and the feedback leaks are counted, so the margin of 2.8 / 2.2 below is too high; the same orbit gives 2.0. The inner grid error with all 16 harmonics is 5.7e-5, not 8.0e-5. The orbit has moved to the finer grid g6.
 
 Numbers are floating point unless a proof is given. Sections 1–5 use the g5 orbit of 902; §6 gives the new one. Norms: 897, 901.
