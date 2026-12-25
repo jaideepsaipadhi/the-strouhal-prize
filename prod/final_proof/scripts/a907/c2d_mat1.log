@@ -1,0 +1,20 @@
+grid: 286 radial nodes, NT 14 NH 256 -> 1.0M points
+unknowns 63700
+matvec 0.36s
+symmetry 2.8e-15
+V-norm check: nu|vort|^2/|y|^2 = 1.00000000  transpose check 0.0e+00
+step 100 (34s): Ritz < eta=0.30: 3 ; converged (res<.02): 0 ; next above: 1.13(2e+00) 2.38(4e+00) 4.54(5e+00) 7.23(6e+00)
+step 200 (72s): Ritz < eta=0.30: 7 ; converged (res<.02): 3 ; next above: 0.33(3e+00) 1.04(1e+00) 1.51(2e+00) 2.25(2e+00)
+step 300 (107s): Ritz < eta=0.30: 11 ; converged (res<.02): 7 ; next above: 0.64(1e+00) 0.97(7e-01) 1.18(9e-01) 1.53(1e+00)
+step 400 (143s): Ritz < eta=0.30: 14 ; converged (res<.02): 9 ; next above: 0.51(5e-01) 0.75(7e-01) 0.94(7e-01) 1.08(7e-01)
+step 500 (179s): Ritz < eta=0.30: 16 ; converged (res<.02): 11 ; next above: 0.35(5e-01) 0.48(3e-01) 0.62(4e-01) 0.78(5e-01)
+step 600 (216s): Ritz < eta=0.30: 19 ; converged (res<.02): 14 ; next above: 0.39(3e-01) 0.47(2e-01) 0.57(3e-01) 0.67(4e-01)
+step 700 (253s): Ritz < eta=0.30: 21 ; converged (res<.02): 17 ; next above: 0.33(3e-01) 0.41(3e-01) 0.47(1e-01) 0.55(4e-01)
+step 800 (295s): Ritz < eta=0.30: 23 ; converged (res<.02): 20 ; next above: 0.33(1e-01) 0.39(2e-01) 0.44(3e-01) 0.48(1e-01)
+step 900 (344s): Ritz < eta=0.30: 24 ; converged (res<.02): 24 ; next above: 0.34(3e-02) 0.37(2e-01) 0.40(7e-02) 0.44(9e-02)
+step 1000 (394s): Ritz < eta=0.30: 24 ; converged (res<.02): 24 ; next above: 0.31(4e-03) 0.34(1e-03) 0.39(2e-02) 0.40(2e-02)
+step 1100 (448s): Ritz < eta=0.30: 24 ; converged (res<.02): 24 ; next above: 0.31(9e-06) 0.34(6e-06) 0.39(9e-04) 0.40(4e-03)
+E0 1.00 sg -1 eta 0.30
+-5.32 -5.08 -4.18 -2.09 -2.05 -1.18 -0.94 -0.58 -0.38 -0.23 -0.18 -0.14 -0.13 -0.03 0.02 0.04 0.04 0.08 0.13 0.14 0.19 0.26 0.28 0.30 0.31 0.34 0.39
+centre x: 11 8 18 21 13 17 21 19 19 16 14 5 5 19 7 5 5 20 14 14 20 16 18 18 10 18 15
+main harmonic: 1 1 1 1 1 1 1 1 1 1 0 2 2 1 0 3 3 1 2 2 2 1 1 2 0 2 3

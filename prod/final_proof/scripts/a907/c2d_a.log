@@ -1,0 +1,40 @@
+grid: 286 radial nodes, NT 14 NH 256 -> 1.0M points
+unknowns 63700
+matvec 0.37s
+symmetry 4.2e-16
+V-norm check: nu|vort|^2/|y|^2 = 1.00000000  transpose check 0.0e+00
+Traceback (most recent call last):
+  File "/home/claude/the-strouhal-prize/prod/final_proof/scripts/a907/count2d.py", line 95, in <module>
+    t0=time.time();lam,Y=eigsh(LinearOperator((N,N),matvec=mv_,dtype=float),k=NEV,which='SA',tol=3e-3,ncv=2*NEV+20,maxiter=4);print('E0 %.2f sg %d: %d eigenvalues < eta=%.2f (of %d found, largest %.3f)  %.0fs'%(E0,sg,(lam<eta).sum(),eta,NEV,lam.max(),time.time()-t0));print(' '.join('%.2f'%v for v in np.sort(lam)),flush=True)
+                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 1787, in eigsh
+    params.iterate()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 644, in iterate
+    self._raise_no_convergence()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 441, in _raise_no_convergence
+    raise ArpackNoConvergence(f"No convergence ({num_iter} iterations, "
+                              f"{k_ok}/{self.k} eigenvectors converged)",
+                              ev, vec)
+scipy.sparse.linalg._eigen.arpack.arpack.ArpackNoConvergence: ARPACK error -1: No convergence (5 iterations, 8/90 eigenvectors converged)
+grid: 286 radial nodes, NT 14 NH 256 -> 1.0M points
+unknowns 63700
+matvec 0.37s
+symmetry 1.5e-15
+V-norm check: nu|vort|^2/|y|^2 = 1.00000000  transpose check 0.0e+00
+Traceback (most recent call last):
+  File "/home/claude/the-strouhal-prize/prod/final_proof/scripts/a907/count2d.py", line 95, in <module>
+    t0=time.time();lam,Y=eigsh(LinearOperator((N,N),matvec=mv_,dtype=float),k=NEV,which='SA',tol=3e-3,ncv=2*NEV+20,maxiter=4);print('E0 %.2f sg %d: %d eigenvalues < eta=%.2f (of %d found, largest %.3f)  %.0fs'%(E0,sg,(lam<eta).sum(),eta,NEV,lam.max(),time.time()-t0));print(' '.join('%.2f'%v for v in np.sort(lam)),flush=True)
+                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 1787, in eigsh
+    params.iterate()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 644, in iterate
+    self._raise_no_convergence()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 441, in _raise_no_convergence
+    raise ArpackNoConvergence(f"No convergence ({num_iter} iterations, "
+                              f"{k_ok}/{self.k} eigenvectors converged)",
+                              ev, vec)
+scipy.sparse.linalg._eigen.arpack.arpack.ArpackNoConvergence: ARPACK error -1: No convergence (5 iterations, 7/90 eigenvectors converged)

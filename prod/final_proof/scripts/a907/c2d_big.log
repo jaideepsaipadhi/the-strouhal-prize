@@ -1,0 +1,20 @@
+grid: 286 radial nodes, NT 18 NH 300 -> 1.5M points
+unknowns 128450
+matvec 0.82s
+symmetry 2.2e-15
+V-norm check: nu|vort|^2/|y|^2 = 1.00000000  transpose check 1.1e-15
+step 100 (69s): Ritz < eta=0.30: 3 ; converged (res<.02): 0 ; next above: 1.02(2e+00) 1.81(4e+00) 3.46(5e+00) 5.62(5e+00)
+step 200 (141s): Ritz < eta=0.30: 9 ; converged (res<.02): 3 ; next above: 1.01(9e-01) 1.40(2e+00) 2.08(2e+00) 2.88(2e+00)
+step 300 (215s): Ritz < eta=0.30: 13 ; converged (res<.02): 7 ; next above: 0.53(1e+00) 0.97(1e+00) 1.14(1e+00) 1.48(1e+00)
+step 400 (308s): Ritz < eta=0.30: 17 ; converged (res<.02): 11 ; next above: 0.44(7e-01) 0.67(7e-01) 0.95(8e-01) 1.06(7e-01)
+step 500 (378s): Ritz < eta=0.30: 21 ; converged (res<.02): 14 ; next above: 0.33(4e-01) 0.49(5e-01) 0.65(5e-01) 0.81(6e-01)
+step 600 (447s): Ritz < eta=0.30: 25 ; converged (res<.02): 18 ; next above: 0.34(4e-01) 0.44(4e-01) 0.56(4e-01) 0.67(5e-01)
+step 700 (523s): Ritz < eta=0.30: 29 ; converged (res<.02): 20 ; next above: 0.34(3e-01) 0.42(3e-01) 0.51(3e-01) 0.59(4e-01)
+step 800 (601s): Ritz < eta=0.30: 32 ; converged (res<.02): 24 ; next above: 0.33(1e-01) 0.39(2e-01) 0.44(3e-01) 0.51(3e-01)
+step 900 (673s): Ritz < eta=0.30: 35 ; converged (res<.02): 27 ; next above: 0.33(1e-01) 0.36(3e-01) 0.41(2e-01) 0.45(3e-01)
+step 1000 (746s): Ritz < eta=0.30: 38 ; converged (res<.02): 32 ; next above: 0.32(2e-01) 0.34(2e-01) 0.38(2e-01) 0.41(2e-01)
+step 1100 (832s): Ritz < eta=0.30: 41 ; converged (res<.02): 39 ; next above: 0.33(4e-02) 0.35(8e-02) 0.39(1e-01) 0.42(2e-01)
+E0 0.50 sg -1 eta 0.30
+-6.40 -6.30 -5.00 -2.96 -2.83 -1.96 -1.74 -1.29 -1.08 -0.99 -0.99 -0.81 -0.64 -0.56 -0.55 -0.50 -0.38 -0.31 -0.31 -0.23 -0.18 -0.17 -0.12 -0.10 -0.10 -0.04 -0.02 -0.01 0.01 0.01 0.04 0.07 0.09 0.12 0.16 0.17 0.19 0.22 0.25 0.27 0.30 0.33 0.35 0.39
+centre x: 9 9 18 17 15 17 16 17 20 4 4 16 9 9 6 20 14 7 8 12 11 11 17 1 1 5 15 14 2 3 1 18 12 15 8 9 1 8 -1 -2 -1 8 16 9
+main harmonic: 1 1 1 1 1 1 1 1 1 3 3 1 0 2 2 1 1 3 3 0 3 2 1 5 5 2 2 1 4 4 0 2 2 3 1 2 6 1 1 1 1 4 5 5

@@ -1,0 +1,12 @@
+eta 0.30 gm 0.50 c0 0.0000 KH=8,N=26 x=  28: per unit x: plain 2.04, street-following 0.185 ; |a0|<0.20 ; n=4 4 4 4 4 3 3 2 2 1 0 0 0 0 0 0 0 0 0 0 0
+eta 0.30 gm 0.50 c0 0.0000 KH=8,N=26 x=  83: per unit x: plain 1.17, street-following 0.048 ; |a0|<0.08 ; n=2 2 2 2 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+eta 0.30 gm 0.50 c0 0.0000 N=36 x=  28: per unit x: plain 2.04, street-following 0.185 ; |a0|<0.20 ; n=4 4 4 4 4 3 3 2 2 1 0 0 0 0 0 0 0 0 0 0 0
+eta 0.30 gm 0.50 c0 0.0000 N=36 x=  83: per unit x: plain 1.17, street-following 0.048 ; |a0|<0.08 ; n=2 2 2 2 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+eta 0.30 gm 0.50 c0 0.0000 Ymax=90.,N=32 x=  28: per unit x: plain 2.09, street-following 0.185 ; |a0|<0.20 ; n=4 4 4 4 4 3 3 2 2 1 0 0 0 0 0 0 0 0 0 0 0
+eta 0.30 gm 0.50 c0 0.0000 Ymax=90.,N=32 x=  83: per unit x: plain 1.17, street-following 0.048 ; |a0|<0.08 ; n=2 2 2 2 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+eta 0.30 gm 0.15 c0 0.0000  x=  10: per unit x: plain 2.82, street-following 0.888 ; |a0|<0.75 ; n=4 4 4 4 4 4 4 5 5 6 5 4 4 3 3 2 2 0 0 0 0
+eta 0.30 gm 0.15 c0 0.0000  x=  28: per unit x: plain 2.04, street-following 0.185 ; |a0|<0.20 ; n=4 4 4 4 4 3 3 2 2 1 0 0 0 0 0 0 0 0 0 0 0
+eta 0.30 gm 0.15 c0 0.0000  x=  83: per unit x: plain 1.17, street-following 0.048 ; |a0|<0.08 ; n=2 2 2 2 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+eta 0.30 gm 1.50 c0 0.0000  x=  10: per unit x: plain 2.82, street-following 0.888 ; |a0|<0.75 ; n=4 4 4 4 4 4 4 5 5 6 5 4 4 3 3 2 2 0 0 0 0
+eta 0.30 gm 1.50 c0 0.0000  x=  28: per unit x: plain 2.04, street-following 0.174 ; |a0|<0.20 ; n=4 4 4 4 4 3 3 2 1 1 0 0 0 0 0 0 0 0 0 0 0
+eta 0.30 gm 1.50 c0 0.0000  x=  83: per unit x: plain 1.17, street-following 0.048 ; |a0|<0.08 ; n=2 2 2 2 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

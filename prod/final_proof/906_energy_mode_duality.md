@@ -1,5 +1,8 @@
 # 906 — Certifying the inverse without a large factorisation: energy modes plus adjoint certificates
 
+> **Superseded in part by 907.** (1) §4's estimate of 1,000–2,000 solves becomes about 20–25 with a better multiplier. (2) §6 mixed both symmetry classes: in the orbit's class the far-wake ratio is 1.0, not 4.5, and the same multiplier removes it, so **Lemma J is not needed**.
+> (3) §3 used sup|ū| ≤ 1.05 for the whole flow; the true value is 1.19, so κ_k was 22 % too large and the counts somewhat too low. (4) The certificates should be forward solves (Theorem D′), which also settles surjectivity and the phase condition. Theorem D itself stands.
+
 **Status.** Theorem D is proved below. It has been checked on a model problem, not yet run on the flow. All counts and times are floating point.
 It is meant to replace the certified factorisation (about 400,000 unknowns) in item 1 of 905's list.
 Lemma J (§6) handles the steady far wake, with constants still to be evaluated. Certificates defined on the whole exterior are open (§5).

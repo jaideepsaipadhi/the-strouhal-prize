@@ -1,0 +1,25 @@
+grid: 286 radial nodes, NT 14 NH 256 -> 1.0M points
+angular/time dimension 364, radial functions 175 (removed [np.int64(64), np.int64(65)]), elements 22, front size <= 4004
+element  0 r in [1.00,1.45]: negative pivots 0 (total 0), smallest scaled pivot 1.1e-01  assembly 4s total 7s
+element  1 r in [1.45,2.07]: negative pivots 0 (total 0), smallest scaled pivot 5.3e-02  assembly 16s total 20s
+element  2 r in [2.07,2.92]: negative pivots 0 (total 0), smallest scaled pivot 5.6e-02  assembly 30s total 35s
+element  3 r in [2.92,4.10]: negative pivots 0 (total 0), smallest scaled pivot 6.1e-02  assembly 45s total 49s
+element  4 r in [4.10,5.74]: negative pivots 5 (total 5), smallest scaled pivot 6.5e-02  assembly 60s total 64s
+element  5 r in [5.74,8.00]: negative pivots 2 (total 7), smallest scaled pivot 6.6e-02  assembly 73s total 77s
+element  6 r in [8.00,10.00]: negative pivots 0 (total 7), smallest scaled pivot 1.2e-01  assembly 86s total 90s
+element  7 r in [10.00,12.00]: negative pivots 3 (total 10), smallest scaled pivot 1.4e-01  assembly 99s total 103s
+element  8 r in [12.00,14.00]: negative pivots 2 (total 12), smallest scaled pivot 1.3e-01  assembly 112s total 116s
+element  9 r in [14.00,16.00]: negative pivots 0 (total 12), smallest scaled pivot 1.9e-01  assembly 124s total 129s
+element 10 r in [16.00,18.00]: negative pivots 0 (total 12), smallest scaled pivot 2.1e-01  assembly 138s total 142s
+element 11 r in [18.00,20.00]: negative pivots 0 (total 12), smallest scaled pivot 1.9e-01  assembly 151s total 156s
+element 12 r in [20.00,22.00]: negative pivots 2 (total 14), smallest scaled pivot 1.7e-01  assembly 166s total 171s
+element 13 r in [22.00,24.00]: negative pivots 0 (total 14), smallest scaled pivot 1.8e-01  assembly 183s total 188s
+element 14 r in [24.00,27.00]: negative pivots 0 (total 14), smallest scaled pivot 1.5e-01  assembly 198s total 202s
+element 15 r in [27.00,30.00]: negative pivots 0 (total 14), smallest scaled pivot 1.7e-01  assembly 211s total 216s
+element 16 r in [30.00,33.00]: negative pivots 1 (total 15), smallest scaled pivot 1.3e-01  assembly 226s total 230s
+element 17 r in [33.00,36.00]: negative pivots 0 (total 15), smallest scaled pivot 1.7e-01  assembly 240s total 245s
+element 18 r in [36.00,39.00]: negative pivots 0 (total 15), smallest scaled pivot 1.6e-01  assembly 254s total 258s
+element 19 r in [39.00,42.00]: negative pivots 1 (total 16), smallest scaled pivot 1.5e-01  assembly 267s total 271s
+element 20 r in [42.00,45.00]: negative pivots 0 (total 16), smallest scaled pivot 1.6e-01  assembly 281s total 286s
+element 21 r in [45.00,48.00]: negative pivots 0 (total 16), smallest scaled pivot 9.6e-02  assembly 294s total 295s
+INERTIA: 16 negative directions of Q - 0.30 V  (KH 4 MX 40, sg -1, MAT 1)
