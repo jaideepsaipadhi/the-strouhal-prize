@@ -1,7 +1,7 @@
 # 907 — A multiplier that follows the flow: about twenty dangerous directions instead of thousands
 
-**Status.** Theorem D′, Lemma M and Lemma F are proved below (Lemma F for a model wake). Counts, certificates and constants are floating point.
-This replaces 906 §§3–6. 906's estimate of 1,000–2,000 solves becomes about 20, and its Lemma J is no longer needed.
+**Status.** Theorem D′ and Lemma M are proved below. Everything else is floating point or a sketch, and is marked as such.
+This replaces 906 §§3–6. 906's estimate of 1,000–2,000 solves becomes about 20–25, and its Lemma J should no longer be needed.
 
 ## 1. The idea
 906 tested the linearised equation with u itself. That treats every disturbance the strain could feed as dangerous.
@@ -51,7 +51,8 @@ Hence for every f ∈ Z′ there is u ∈ 𝒴′ with Lu = f (tested against �
 The map L*z ↦ f(z) is then well defined and bounded by C‖f‖_Z′ on the range of L*. Hahn–Banach (or orthogonal projection) extends it to a functional u. ∎
 
 **What this removes.**
-- *Fredholm index.* 906 needed L onto as a separate fact. Here it is the conclusion. A right inverse 𝒜, L𝒜 = I with L = DF(ū), is enough for existence: a fixed point of u ↦ u − 𝒜F(u) has 𝒜F(u) = 0, so F(u) = L𝒜F(u) = 0.
+- *Fredholm index.* 906 needed L onto as a separate fact. Here it is the conclusion. A right inverse 𝒜, L𝒜 = I with L = DF(ū), is enough for existence. Iterate u ↦ u − 𝒜F(u) on the affine space ū + range 𝒜. It maps this space into itself, and there 𝒜L = I, so the usual contraction estimate applies.
+  A fixed point has 𝒜F(u) = 0, so F(u) = L𝒜F(u) = 0.
 - *Phase condition.* The unknown frequency enters as (u,δ) ↦ Lu + δ∂_tū. Its adjoint is z ↦ (L*z, ⟨∂_tū,z⟩), and certificates are pairs (x_i,δ_i). No phase condition is used.
 
 ## 4. How many dangerous directions are there?
@@ -69,7 +70,7 @@ The map L*z ↦ f(z) is then well defined and bounded by C‖f‖_Z′ on the ra
 
 - **Two independent methods agree.** Lanczos (`count2d.py`) and direct elimination of the whole form (`inertia2d.py`, no iteration) both give 24 in the same case.
 - **The elimination is cheap and well conditioned.** 5 min at 4 harmonics (one core) and 18 min at 6 (two cores). The smallest scaled pivot is 0.04–0.06. This is the calculation a proof would repeat in interval arithmetic, and it fits this machine.
-- **Beyond r = 48** I used cells frozen in x (`cell_mat.py`): 0.05–0.06 directions per unit length at x = 56, 0.01–0.04 at x = 114, none at x = 215. That adds about 3–4.
+- **Beyond r = 48** I used cells frozen in x (`cell_mat.py`, ε = 0.04x, L² reserve included). Directions per unit length: 0.064, 0.048, 0.031, 0.020 and 0 at x = 56, 83, 114, 156 and 215. That adds about 5.
 
 So the whole exterior flow has **about 20–25**.
 
@@ -83,13 +84,16 @@ So the whole exterior flow has **about 20–25**.
 | 1,000 | 1.02 | 0.07 | 0.03 | 0.01 |
 | 10⁵ | 1.04 | 0.00 | 0.00 | 0.00 |
 
+(Frozen x; the small viscous term of Lemma M, at most 4, 13 and 26 % of ν‖∇u‖² for the three strengths, is left out.)
 With e₀ = 0.03 the form is at least ½ν‖∇u‖² + (0.0027/x)|u|² at every x tested. That norm has the same scaling as the L^{6/5} norm used for steady forces, so nothing is lost at infinity.
-The cut at R₁ = 10⁴, the 0.71 contraction and Lemma J's constants g_j are therefore not needed.
+The cut at R₁ = 10⁴, the 0.71 contraction and Lemma J's constants g_j should therefore not be needed.
 
-**A second route with a bounded multiplier (Lemma F).** Test the steady equation with ∇^⊥(φψ/Ū₁). For any smooth m, with P = mŪ,
+**A second route, with a bounded multiplier (leading-order calculation).** Test the steady equation with ∇^⊥(φψ/Ū₁). For any smooth m, with P = mŪ,
 
 ⟨Ū·∇v + v·∇Ū, ∇^⊥(mψ)⟩ = −∫∂_iP_jψ_iψ_j − ½∫(Ū·∇m)|∇ψ|² + ½∫ψ²[Δ(Ū·∇m) + m_xW_y − m_yW_x],
 ⟨−Δv, ∇^⊥(mψ)⟩ = ∫m|Δψ|² − 2∫m_ijψ_iψ_j + ½∫ψ²Δ²m.
+
+Both are exact. They follow from curl(Ū·∇v + v·∇Ū) = Ū·∇ω + v·∇W and ∫Δψ X·∇ψ = −∫∂_iX_jψ_iψ_j + ½∫(div X)|∇ψ|².
 
 With m = 1/Ū₁ the wake shear ∂_yP₁ vanishes identically. To leading order in the deficit d what remains is ν∫ψ_yy(ψ_yy + 3d_yψ_y + 2d_yyψ).
 For ψ odd and d = A x^{-1/2}e^{−y²/4νx}, the last two terms are at most 1.55·ν(A/√(4ν)x)‖ψ_yy‖‖ψ_y‖ on the negative side (sharp constant computed, `lemmaF.py`).
@@ -97,7 +101,31 @@ A weight φ(x) that falls by only 4.1/X beyond X (2 % at X = 200) absorbs them.
 This version is for x beyond about 300–500, where the street has died out, because m ≠ 1 breaks the cancellation between the mean flow and the street.
 
 ## 6. Certificates on the real flow
-CERT_SECTION
+**First, sample modes** (single harmonics, from the plain form of 906). One pass of the coarse solver g1 (three for the first). The residual is measured independently, against the finest orbit (g6, 16 harmonics) and all no-slip test fields with |m| ≤ 272, in the dual energy norm (`cert.py`, `certres.py`):
+
+| mode | worst wake mode, k = 1 | k = 2 | k = 3 | k = 0, x = 19 | k = 0, x = 6 | front boundary layer, k = 1 | k = 1, x = 10 |
+|---|---|---|---|---|---|---|---|
+| relative residual | 0.15 % | 0.08 % | 0.01 % | 0.12 % | 0.59 % | 0.53 % | 0.96 % |
+
+**Then the complete set.** All 21 directions of the last line of §4's table, one forward solve each, about 2¼ min per solve (`cert_all.py`, `certres_all.py`).
+The norm is ‖z‖_*² = 0.3ν‖∇z‖² + 0.002Σ_{k≠0}‖z_k‖².
+
+| quantity | value |
+|---|---|
+| β_i | 5.5 down to 0.01 |
+| ‖ρ_i‖_* (the functionals e_i have norm up to 1.83) | 0.019 to 0.168 |
+| **R² (must be below 1)** | **0.034** |
+| ζ, with ‖L*z‖ in L² | 663 |
+| resulting bound: ‖z‖_* ≤ C‖L*z‖_{L²} | **C = 826** (674 if the certificates were exact) |
+| size of the computed solutions per unit forcing, for comparison | 323 |
+
+So **condition (C) holds with a factor of 30 to spare**, and the bound is within 2.6 of the size of the solutions themselves. The complete run took under an hour and a half.
+
+*What this does and does not show.* It is the whole argument carried out at full scale on the disc, in floating point. The limits are:
+- The test fields vanish at r = 48 and the x_i use frozen outer data. So this is solvability inside the disc, not yet for the exterior flow.
+- (A) was checked on the space with 4 harmonics and angular orders up to 40.
+- The constant j covers k ≠ 0 only. The steady part needs the weighted norm of §5.
+- The bound is the crude one. For the final budget the slowest directions should be treated explicitly, as in 906's sharp form.
 
 ## 7. How much loss the proof can afford
 From 904's budget, with Y = 4.1e-5 as in 904:
@@ -147,7 +175,7 @@ In the coupled block the multiplier is ε𝓛P with P the projection onto the co
 5. Interval arithmetic for the eliminations, the certificates' residuals and the error Y. Certified bounds for the strain, sup|ū| and Ω.
 
 **Correction to 906.** It used sup|ū| ≤ 1.05 for the whole flow. The true value is **1.189**, at r = 1.94, 86° from downstream (`supu.py`). So 906's gain κ_k was 22 % too large and its counts were somewhat too low.
-Beyond r = 48 the maximum is 1.049 (`supu.py` and the outer solution), so 901 and 905, which use 1.05 only there, are not affected. Lemma M does not use this bound.
+Beyond r = 48 the maximum is 1.049 to 1.050 (`supu.py` and the outer solution). So 901 and 905, which use 1.05 only there, are not affected, but 1.05 is only just enough and will need care when it is certified. Lemma M does not use this bound.
 
 **Solver warning.** With `OPENBLAS_NUM_THREADS=2` the solver's own two-thread pool corrupts its triangular solves and returns garbage or NaN. It must be 1. That is this machine's default, so earlier runs are not affected. `cert.py` and `cert_all.py` now force it and check the residual.
 

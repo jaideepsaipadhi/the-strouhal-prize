@@ -1,4 +1,4 @@
-"""907 Lemma F: leading-order steady far-wake form with multiplier phi/U1.  d = A x^-1/2 e^{-s^2}, s=y/w, w^2=4 nu x.
+"""907: leading-order steady far-wake form with multiplier phi/U1.  d = A x^-1/2 e^{-s^2}, s=y/w, w^2=4 nu x.
  (i) algebra: int[-3.5 d'' p'^2 + d'''' p^2] = int p''(3 d' p' + 2 d'' p)  for odd p (checked by quadrature on random p)
  (ii) sharp constant: b* = sup |int p''(3 g' p' + 2 g'' p)| / (|p''| |p'|),  g=e^{-s^2}  -> loss  nu|psi_yy||psi_y| (A x^-1/2/w) b*  -> phi' needed: 1/2|phi'| >= nu (A/(w sqrt x))^2 b*^2/(4 eta)"""
 import numpy as np,scipy.linalg as sl

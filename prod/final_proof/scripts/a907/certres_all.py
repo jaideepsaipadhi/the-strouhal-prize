@@ -38,5 +38,6 @@ else:
     for i in I: c=np.load(OD+'/x_%02d.npz'%i)['c'];vv.append(np.concatenate([(mv*np.einsum('kmj,jq->kmq',c,B[0],optimize=True)/rq*Wq).ravel(),(np.einsum('kmj,jq->kmq',c,B[1],optimize=True)*Wq).ravel()]).astype(np.complex64))
     vv=np.array(vv);Gx=(vv@vv.conj().T).real;Z2=np.linalg.eigvalsh(Gx*be[:,None]*be)[-1]
     print('directions %d ; beta_i '%len(I)+' '.join('%.2f'%b for b in be**2));print('|rho_i|_* '+' '.join('%.4f'%v for v in np.sqrt(np.diag((w@w.conj().T).real))));print('|x_i|_L2 '+' '.join('%.0f'%v for v in np.sqrt(np.diag(Gx))))
+    lo=np.sqrt(np.linalg.eigvalsh(Gx)[-1])*eta**.5;print('true C is at least %.0f  (forcing the worst combination of the e_i: |sum c_i x_i|_L2 / |sum c_i e_i|_*, and |e_i|_* <= eta^-1/2)'%lo)
     R=R2**.5;ze=Z2**.5;print('R^2 = %.5f (needs < 1) ; zeta (L2) = %.1f'%(R2,ze))
     f=lambda j:((j+2*ze*R)+np.sqrt((j+2*ze*R)**2+4*(1-R2)*ze**2))/(2*(1-R2));print('bound |z|_* <= C|L* z| : C = %.1f with j=1/sqrt(C0)=%.1f ; without the residuals %.1f'%(f(C0**-.5),C0**-.5,(C0**-.5+np.sqrt(1/C0+4*Z2))/2))
