@@ -1,0 +1,4 @@
+theta 0.3 s max by r [(1.2, 1.195), (2, 0.594), (5, 0.352), (10, 0.249), (20, 0.126), (30, 0.076), (39, 0.055)]
+k=0 kappa 0.0000: mu max 634.4; count mu>(1-th): 260, >(1-th)*0.8: 260 ; smallest 0.818 (114s)
+k=1 kappa 0.0016: mu max 566.8; count mu>(1-th): 260, >(1-th)*0.8: 260 ; smallest 0.743 (152s)
+k=2 kappa 0.0064: mu max 377.4; count mu>(1-th): 216, >(1-th)*0.8: 260 ; smallest 0.572 (236s)
