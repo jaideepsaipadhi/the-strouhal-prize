@@ -10,7 +10,7 @@ from scipy.interpolate import PchipInterpolator as PI
 nu=.04;log=lambda *a:print(*a,flush=True)
 KH,nxi,hs,eta=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]);STORE=len(sys.argv)>5;KB=int(os.environ.get('KB','5'));RM=float(os.environ.get('RM','600'));DEL=float(os.environ.get('DEL','.2'));C0=float(os.environ.get('C0','.002'));NT=int(os.environ.get('NT','30'))
 def knots():
-    X=[1,1.5,2.5,4,10,20,48,100,200,400,600];Hh=[.09,.1,.18,.3,.5,.7,.9,1.1,1.6,2.8,4.];r=[1.]
+    X=[1,1.5,2.5,4,10,20,48,100,200,400,600];Hh=[.09,.1,.18,.3,.5,.7,.9,1.1,1.6,2.8,4.];r=[float(os.environ.get('R0','1'))]
     while r[-1]<RM: r.append(r[-1]+hs*np.interp(r[-1],X,Hh))
     r=np.array(r);r[-1]=RM;return r
 rk=knots();ne=len(rk)-1;G=Outer(rk,[ne]*(KH+1),nxi=nxi,c0=2.8,Om=1.,log=log);nx=G.nx;H=2*KH+1;nb=nx*H
@@ -95,22 +95,48 @@ def cellidx(n):
         for j in range(PD+1): v=jm[a][n+j];o[:,j,a]=np.where(v>=0,np.arange(PD+1)*nb+v*H+a,-1)
     return o.ravel()
 CI=[cellidx(n) for n in range(nxi)]
-if __name__=='__main__':
-    W=(PD+1)*nb;S=np.zeros((W,W));neg=[];mn=[];pos=[];t0=time.time();NLINE=G.NR;CHK=4;fac=[]
-    skip0,skip1=2,2                                                 # no-slip at r=1 (first two lines) and zero data at RM (last two)
-    line=0;cnt=0
+def eliminate(store=False,report=True):
+    """block elimination line by line; returns per-line negative counts, smallest scaled pivots, line numbers, factors"""
+    W=(PD+1)*nb;S=np.zeros((W,W));neg,mn,pos,fac=[],[],[],[];t0=time.time();CHK=4;NL=G.NR
     for e0 in range(0,ne,CHK):
         e1=min(ne,e0+CHK);E=element(e0,e1)
         for e in range(e0,e1):
             I=np.concatenate([(ix[:,None]*W+ix[None]).ravel()[np.outer(ix>=0,ix>=0).ravel()] for ix in CI]);Vv=np.concatenate([E[e-e0,n].ravel()[np.outer(ix>=0,ix>=0).ravel()] for n,ix in enumerate(CI)]);S+=np.bincount(I,Vv,W*W).reshape(W,W)
-            # line e is now complete: eliminate it
-            nl=1 if e<ne-1 else PD+1
-            for q in range(nl):
-                l=e+q;P=.5*(S[:nb,:nb]+S[:nb,:nb].T)
-                if skip0<=l<NLINE-skip1:
-                    d=1/np.sqrt(abs(np.diag(P)));lam,V=np.linalg.eigh(P*d[:,None]*d);k=(lam<0).sum();cnt+=k;neg.append(k);mn.append(abs(lam).min());pos.append(l);Z=S[:nb,nb:]*d[:,None];Z=V.T@Z;S[nb:,nb:]-=Z.T@(Z/lam[:,None])
-                    if STORE: fac.append((l,(d[:,None]*V/lam).astype(np.float32),(V*d[:,None]).astype(np.float32),S[:nb,nb:].astype(np.float32).copy()))
+            for q in range(1 if e<ne-1 else PD+1):
+                l=e+q
+                if 2<=l<NL-2:                                       # zero data at both ends
+                    P=.5*(S[:nb,:nb]+S[:nb,:nb].T);d=1/np.sqrt(abs(np.diag(P)));lam,V=np.linalg.eigh(P*d[:,None]*d);neg.append(int((lam<0).sum()));mn.append(abs(lam).min());pos.append(l);Z=V.T@(S[:nb,nb:]*d[:,None]);S[nb:,nb:]-=Z.T@(Z/lam[:,None])
+                    if store: fac.append((l,(d[:,None]*V).astype(np.float32),lam.astype(np.float32),S[:nb,nb:].astype(np.float32)))
                 S[:-nb,:-nb]=S[nb:,nb:].copy();S[-nb:]=0;S[:,-nb:]=0
-        if e0%40==0: log('  r=%.1f  negative so far %d  (%.0fs)'%(rk[e1],cnt,time.time()-t0))
-    gr=np.array([G.t[i+1:i+PD+1].mean() for i in range(G.NR)]);rr=np.exp(gr[pos]);neg=np.array(neg)
-    log('KH %d nxi %d hs %g eta %g C0 %g DEL %g RM %g : NEGATIVE DIRECTIONS %d ; smallest scaled pivot %.3f ; by radius '%(KH,nxi,hs,eta,C0,DEL,RM,cnt,min(mn))+' '.join('%g-%g:%d'%(a,b,neg[(rr>=a)&(rr<b)].sum()) for a,b in ((1,3),(3,10),(10,20),(20,48),(48,80),(80,150),(150,300),(300,600)))+'  (%.0fs)'%(time.time()-t0))
+        if report and e0%60==0: log('  r=%.1f  negative so far %d  (%.0fs)'%(rk[e1],sum(neg),time.time()-t0))
+    return np.array(neg),np.array(mn),np.array(pos),fac,time.time()-t0
+def solve(fac,b):
+    b=b.reshape(G.NR,nb).astype(np.float32).copy();x=np.zeros((G.NR+PD,nb),np.float32);b=np.concatenate([b,np.zeros((PD,nb),np.float32)]);y=[]
+    for l,V,lam,O in fac: t=V@((V.T@b[l])/lam);y.append(t);b[l+1:l+PD+1]-=(O.T@t).reshape(PD,nb)
+    for (l,V,lam,O),t in zip(fac[::-1],y[::-1]): x[l]=t-V@((V.T@(O@x[l+1:l+PD+1].ravel()))/lam)
+    return x[:G.NR].astype(float)
+def vmats():
+    from outres2 import lowmats
+    return [lowmats(G,pr,[pr]) for pr in ((0,1) if KH else (0,))]
+def vapply(VM,x):
+    """V = nu int om om (both half planes; time functions orthonormal)"""
+    from scipy.linalg.blas import dsbmv
+    x=x.reshape(G.NR,nx,H);o=np.zeros_like(x)
+    for a in range(H): kl,K_,M_=VM[hk[a]%2];o[:,:,a]=dsbmv(kl,2.,np.asfortranarray(K_),x[:,:,a].ravel(),lower=1).reshape(G.NR,nx)
+    o[:2]=0;o[-2:]=0;return o
+if __name__=='__main__':
+    neg,mn,pos,fac,tt=eliminate(STORE);gr=np.array([G.t[i+1:i+PD+1].mean() for i in range(G.NR)]);rr=np.exp(gr[pos])
+    log('KH %d nxi %d hs %g eta %g C0 %g DEL %g RM %g : NEGATIVE DIRECTIONS %d ; smallest scaled pivot %.3f ; by radius '%(KH,nxi,hs,eta,C0,DEL,RM,neg.sum(),mn.min())+' '.join('%g-%g:%d'%(a,b,neg[(rr>=a)&(rr<b)].sum()) for a,b in ((1,3),(3,10),(10,20),(20,48),(48,80),(80,150),(150,300),(300,600)))+'  (%.0fs)'%tt)
+    if STORE:                                                       # eta = shift below the spectrum: Lanczos for the lowest eigenvalues lam of Q z = lam V z
+        assert neg.sum()==0,'shift not below the spectrum';TAG,LMAX,NS=sys.argv[5],float(sys.argv[6]),int(sys.argv[7]);VM=vmats();rng=np.random.default_rng(1);q=rng.normal(size=(G.NR,nx,H));q[:2]=0;q[-2:]=0;q=solve(fac,vapply(VM,q)).reshape(q.shape);Vq=vapply(VM,q);n_=np.sqrt((q*Vq).sum());Qs=[(q/n_).astype(np.float32)];Vs=[(Vq/n_).astype(np.float32)];al,be=[],[];t0=time.time()
+        for j in range(NS):
+            w=solve(fac,Vs[-1].astype(float)).reshape(q.shape);al.append(float((w*Vs[-1]).sum()))
+            for _ in range(2):
+                c=np.array([float((v*w).sum()) for v in Vs]);w=w-np.tensordot(c,np.array(Qs) if len(Qs)<0 else 0,0) if False else w-sum(ci*qi for ci,qi in zip(c,Qs))
+            Vw=vapply(VM,w);n_=np.sqrt((w*Vw).sum());be.append(n_);Qs.append((w/n_).astype(np.float32));Vs.append((Vw/n_).astype(np.float32))
+            if j%20==19 or j==NS-1:
+                th,Z=sl.eigh_tridiagonal(al,be[:-1]);lam=eta+1/th;res=abs(be[-1]*Z[-1])/th;I=[i for i in np.argsort(lam) if 0<th[i] and lam[i]<LMAX+.15];log('step %d: '%(j+1)+' '.join('%.2f(%.0e)'%(lam[i],res[i]) for i in I[:40])+' (%.0fs)'%(time.time()-t0))
+        I=[i for i in I if lam[i]<LMAX];F=np.array([sum(Z[j,i]*Qs[j] for j in range(NS)) for i in I]);np.savez('/tmp/w908/gmodes_%s.npz'%TAG,lam=lam[I],res=res[I],c=F,rk=rk,nxi=nxi,PD=PD,KH=KH,c0=2.8,Om=Om,C0=C0,DEL=DEL)
+        cen=[];sh=[]
+        for f in F: e=(f*vapply(VM,f.astype(float)));cen.append(float((e.sum((1,2))*np.exp(gr)).sum()/e.sum()));h=e.sum((0,1));sh.append(int(np.argmax([h[hk==k].sum() for k in range(KH+1)])))
+        log('modes below %.2f: %d'%(LMAX,len(I)));log('lam    '+' '.join('%.2f'%v for v in lam[I]));log('radius '+' '.join('%.0f'%v for v in cen));log('main k '+' '.join(map(str,sh)))

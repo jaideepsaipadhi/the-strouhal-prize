@@ -4,7 +4,7 @@ import sys;sys.path.insert(0,'../a894')
 from common import *
 import scipy.linalg as sl
 from scipy.interpolate import BSpline
-K2,M2,SP=map(int,sys.argv[1:4]);nu=.04;K=16;zz=np.load(OUT+'/orbit_K16.npz');cb=padK(zz['c'],K);Om=float(zz['Om']);C=gc._core_for(SPEC%K);M=C.M;nd=np.asarray(C.basis.nodes,float);log=lambda *a:print(*a,flush=True);P=7;ETA,C0=.3,float(__import__('os').environ.get('C0','.002'))
+K2,M2,SP=map(int,sys.argv[1:4]);nu=.04;K=16;zz=np.load(__import__('os').environ.get('ORB',OUT+'/orbit_K16.npz'));cb=padK(zz['c'],K);Om=float(zz['Om']);C=gc._core_for(SPEC%K);M=C.M;nd=np.asarray(C.basis.nodes,float);log=lambda *a:print(*a,flush=True);P=7;ETA,C0=.3,float(__import__('os').environ.get('C0','.002'))
 br=np.concatenate([a+(b-a)*np.arange(SP)/SP for a,b in zip(nd[:-1],nd[1:])]+[[nd[-1]]]);t=np.r_[[br[0]]*(P+1),br[1:-1],[br[-1]]*(P+1)];n=len(t)-P-1;gx,gw=np.polynomial.legendre.leggauss(10);rq=(br[:-1,None]+np.diff(br)[:,None]*(gx+1)/2).ravel();wq=(np.diff(br)[:,None]*gw/2).ravel()
 from scipy.interpolate import make_interp_spline
 _b=BSpline(t,np.eye(n),P);Bs=[(_b.derivative(d) if d else _b)(rq).T for d in range(3)]
