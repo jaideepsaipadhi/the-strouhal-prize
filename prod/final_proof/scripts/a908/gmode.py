@@ -1,6 +1,7 @@
 """908: Fourier-in-theta vorticity of the global modes (gform.py) at arbitrary radii, and at angular nodes xi of the common map."""
 import numpy as np
 from scipy.interpolate import BSpline,make_interp_spline
+NG=30                                                                             # angular Gauss nodes per cell: 7 aliased the Fourier coefficients with |m|>64
 def geo(rho,xi,c0=2.8):
     r=np.exp(rho)[:,None];c=c0/np.sqrt(r);tg=np.pi/c;b=np.log(2*tg*np.log(2*tg*np.maximum(np.log(2*tg),1)))
     for _ in range(80): b=b-(np.sinh(b)/b-tg)/((b*np.cosh(b)-np.sinh(b))/b**2)
@@ -18,7 +19,7 @@ class Union:
 class Modes1:
     def __init__(s,tag='glob'):
         z=np.load('/tmp/w908/gmodes_%s.npz'%tag);s.c=z['c'];s.lam=z['lam'];s.rk=z['rk'];s.nxi=int(z['nxi']);s.p=p=int(z['PD']);s.KH=int(z['KH']);s.n=len(s.lam);kn=np.log(s.rk);s.t=np.r_[[kn[0]]*p,kn,[kn[-1]]*p];s.tx=np.r_[[0.]*p,np.linspace(0,1,s.nxi+1),[1.]*p];s.nx=len(s.tx)-p-3
-        g,w=np.polynomial.legendre.leggauss(7);e=np.linspace(0,1,s.nxi+1);s.xi=(e[:-1,None]+np.diff(e)[:,None]*(g+1)/2).ravel();s.wx=(np.diff(e)[:,None]*w/2).ravel()
+        g,w=np.polynomial.legendre.leggauss(NG);e=np.linspace(0,1,s.nxi+1);s.xi=(e[:-1,None]+np.diff(e)[:,None]*(g+1)/2).ravel();s.wx=(np.diff(e)[:,None]*w/2).ravel()
     def om(s,i,k,r,xi=None,G=None):
         """complex one-sided amplitude of the vorticity of mode i, harmonic k, at radii r and angular nodes xi (default: own Gauss nodes)"""
         xi=s.xi if xi is None else xi;G=geo(np.log(r),xi) if G is None else G;_,th,tx,txx,tr,trx,trr=G;o=np.zeros((len(r),len(xi)),complex)

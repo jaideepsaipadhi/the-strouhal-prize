@@ -5,7 +5,7 @@ import numpy as np,os
 CL=np.load('/tmp/w908/cert_list.npz',allow_pickle=True);files=[str(f) for f in CL['files']];n=len(files);eta,C0,nu=.3,.002,.04;OD='/tmp/w908/gc'
 if not FINAL:
     from common import *
-    from gmode import Modes
+    import gmode;gmode.NG=40;from gmode import Modes
     import scipy.linalg as sl
     Md=Modes(os.environ.get('MODES','glob35'));K=16;zz=np.load(os.environ['ORB']);cb=padK(zz['c'],K);Om=float(zz['Om']);C=gc._core_for(SPEC%K);C1=gc._core_for(SPEC0%1);M=C.M;rq,wq=np.asarray(C.rq),np.asarray(C.wq);mv=np.arange(-M,M+1)[:,None]
     bc_=np.array([np.asarray(C.basis.eval(np.array([r0]),d))[0] for r0 in (1.,float(C.basis.nodes[-1])) for d in (0,1)]);N0=sl.null_space(bc_,rcond=1e-12);B=[np.asarray(C.basis.eval(rq,d)).T for d in range(3)];ir=1/rq;W=2*np.pi*rq*wq;V=[N0.T@B[0],N0.T@B[1]];n0=N0.shape[1];HI=[]

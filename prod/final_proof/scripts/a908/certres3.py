@@ -83,3 +83,8 @@ for i in range(i0,i1):
     so=[cho_solve_banded((fac[k],True),q,check_finite=False) for k,q in enumerate(rows)];e=[(q.conj()*s).real*(1 if k==0 else 2) for k,(q,s) in enumerate(zip(rows,so))];pr=sum(a.reshape(-1,G.nx).sum(1) for a in e);RR.append(rows);SS.append(so);SW.append(sw)
     log('x_%02d: relative velocity jump at 48 %.1e ; |rho|_* = %.4f ; by harmonic '%(i,ju/ref,sum(a.sum() for a in e)**.5)+' '.join('%.3f'%max(a.sum(),0)**.5 for a in e)+' ; by r '+' '.join('%g:%.3f'%(p,max(pr[(rl>=p)&(rl<q)].sum(),0)**.5) for p,q in zip(ED,ED[1:]))+' ; swirl %.4f (%.0fs)'%(np.linalg.norm(sw)*2**.5,time.time()-t0))
 Gm=np.array([[sum((1 if k==0 else 2)*np.vdot(a[k],s[k]).real for k in range(KT+1)) for s in SS] for a in RR]);SW=np.array(SW);Gm=Gm+2*(SW.conj()@SW.T).real;b_=be[i0:i1];print('R^2 on the whole exterior: %.4f'%np.linalg.eigvalsh(Gm*b_[:,None]*b_)[-1])
+# size of the functionals themselves:  E^2 = max |sum c_i beta_i^(1/2) e_i|^2_{Z'},  |c|=1
+if i1-i0==n:
+    Q=[];Z_=[]
+    for i in range(n): q=[G.adj(k,0*G.dA,0*G.dA,nu*Md.om(i,k,R,xi=G.xi)*G.dA*2).ravel()[2*G.nx:(G.NRk[k]-2)*G.nx] for k in range(min(KT,Md.KH)+1)];Q.append(q);Z_.append([cho_solve_banded((fac[k],True),v,check_finite=False) for k,v in enumerate(q)])
+    Ge=np.array([[sum((1 if k==0 else 2)*np.vdot(a[k],s[k]).real for k in range(len(a))) for s in Z_] for a in Q]);print('E = %.2f ; |e_i|_* '%np.linalg.eigvalsh(Ge*be[:,None]*be)[-1]**.5+' '.join('%.2f'%v for v in np.sqrt(np.diag(Ge))))

@@ -146,3 +146,45 @@ The repair is to subtract the angular mean ⟨·⟩ in the term with ∇ε:
 With this J the swirl fields are harmless: the four extra directions become positive (0.21, 0.37, 0.99, 2.44 in the elimination), and the old count does not change.
 The residual checks have the same gap. For the orbit the missing equation is the angular mean of the azimuthal momentum equation. It holds to 10⁻⁹ at every radius (`swirl.py`), so nothing changes there.
 
+## 8. Condition (A) on the whole exterior
+Everything here is floating point on spline spaces. All harmonics up to K are coupled through the computed flow, nothing is frozen, and net swirl is included. The form is eliminated line by line from the cylinder outwards, with the functionals e_i carried along as a border (`gcount.py`, 4 to 7 minutes). η is the part of ν‖∇z‖² that is kept in reserve.
+
+| region | harmonics | functionals | η | negative directions left |
+|---|---|---|---|---|
+| r < 400 | K = 4 | none | 0.3 | 28 |
+| r < 10⁶ | K = 4 | none | 0.3 | 28 |
+| **r < 8·10⁶** | K = 4 | **35** | 0.25 | **0** |
+| **r < 10⁶** | K = 6 | **the same 35** | 0.22 | **0** |
+| 400 < r < 3,500 | K = 1 | none | 0.3 | 0 |
+| 600 < r < 10⁶ | steady | none | 0.9 | 0 |
+
+So the number of dangerous directions is **28**, and it does not depend on where the domain is cut or on the number of harmonics. (907 guessed 21 inside r < 48 plus about 5 outside.) The street itself has decayed to 3·10⁻⁴ at r = 600 and to 10⁻⁷ at r = 1,500, so beyond that the harmonics decouple.
+
+**Why 35 functionals for 28 directions.** I computed 28 modes on r < 400 and used e_i = V(z_i,·), V(z,z) = ν‖∇z‖². One of the deepest modes has a steady tail along the wake that decays only like r^{-0.3}. Cutting it at 400 leaves a negative direction, and it gets deeper as the domain grows: −0.9 (r < 600), −3.1 (3,000), −4.8 (10⁵). Seven more functionals repair this and the swirl fields. There is a better choice, which needs no tail at all:
+
+**Lemma T.** Let Q be a quadratic form with exactly n negative directions, and z₁,…,z_n fields with Q(z_i,z_j) = 0 for i ≠ j and Q(z_i,z_i) = −q_i < 0. Put e_i = Q(z_i,·)/q_i. Then Q + Σβ_ie_i² ≥ 0 whenever β_i ≥ q_i.
+
+*Proof.* Write z = Σa_iz_i + z^⊥ with e_i(z^⊥) = 0. Then e_i(z) = −a_i and Q(z) = −Σq_ia_i² + Q(z^⊥). By Sylvester's law Q ≥ 0 on the common kernel of the e_i. ∎
+
+The z_i can be cut off wherever one likes, as long as Q stays negative on their span. For a mode cut at radius R₁ this functional is V(z_i,·) plus a thin layer at R₁. The last two rows with 35 functionals use it for one mode, cut at r = 10⁵. Without the layer one direction survives.
+
+## 9. From splines to all fields: the local lemma
+The eliminations of §8 test spline fields only. A proof needs a lower bound for every field. This is the step I would do next. The tool is elementary and has explicit constants.
+
+**Lemma H.** Let T be a rectangle with sides h₁, h₂ and Π_q the L²(T) projection onto polynomials of degree ≤ q in each variable, γ_q = 1/(2√((q+1)(q+2))).
+
+1. ‖f − Π_qf‖² ≤ γ_q²(h₁²‖(1 − Π¹_{q−1})∂₁f‖² + h₂²‖(1 − Π²_{q−1})∂₂f‖²), where Π^i acts in the i-th variable.
+2. For ψ ∈ H²(T) the projections Π_q of ψ, ∇ψ and ∇²ψ are linear functions of the moments of ψ on T, the moments of ψ and ∂_nψ on the four sides, and the corner values.
+3. Let u be the vector of these fields, u′ = u − Π_qu, and C(x) a symmetric coefficient matrix. For every matrix W(x) > 0,
+   ∫_T u·Cu ≥ ∫_T Π_qu·CΠ_qu − ∫_T |W^{-1/2}(1 − Π_q)(CΠ_qu)|² + ∫_T u′·(C − W)u′.
+
+*Proof.*
+1. In one variable, on an interval of length 2, put g = f − Π_qf and φ = ∫_{-1}^x g. Then φ vanishes at both ends and is orthogonal to polynomials of degree < q, so ‖g‖² = −∫φg′ = −∫φ(1 − Π_{q−1})f′. Expand g = Σ_{n>q}a_nP_n. Since ((1−x²)P_n′)′ = −n(n+1)P_n, φ = −Σa_n(1−x²)P_n′/(n(n+1)), and ‖φ‖² ≤ ∫φ²/(1−x²) = Σa_n²‖P_n‖²/(n(n+1)) ≤ ‖g‖²/((q+1)(q+2)).
+   In two variables 1 − Π¹Π² = (1 − Π¹) + Π¹(1 − Π²) is an orthogonal sum.
+2. Integrate by parts against polynomials.
+3. u′ is orthogonal to polynomials, so ∫Π_qu·Cu′ = ∫(1 − Π_q)(CΠ_qu)·u′. Use 2|a·b| ≤ |W^{-1/2}a|² + |W^{1/2}b|². ∎
+
+How it is used. The unknowns are the moments, which neighbouring cells share on their sides, so the first two terms in 3 form a finite matrix with the same block structure as in §8. The last term must be nonnegative. There the sub-cell part of ν‖∇²ψ‖² pays for the strain, by 1, with a factor of about (h/2√((q+1)(q+2)))²|S|/ν.
+One term has a large coefficient, ε|D_tz − Sz|² with ε up to 18. For it keep only a lower-degree projection Π_p, p < q. If the coefficients are polynomials of degree q − p up to an error δ, then Π_p does not see u′ up to δ.
+I estimate 10 to 30 minutes per elimination at degree 5 or 6. High harmonics and the region beyond the table are then done by hand: for k ≥ 1 one has ν|∇z|² + ε|D_tz|² ≥ k²Ω²|z|²/(|ū|²/ν + 1/ε) at every point (time average), which beats the strain where |S| is small.
+
