@@ -65,7 +65,7 @@ for k in range(KT+1):
     fac.append(cholesky_banded(ab,lower=True,overwrite_ab=True,check_finite=False))
     if k%2: e=np.zeros(K_.shape[1]);e[:a]=1.;h=dsbmv(kl,2.,np.asfortranarray(ETA*K_+C0*M_),e,lower=1);hi=h[a:N_];q=cho_solve_banded((fac[k],True),hi,check_finite=False);BO[k]=(q,h[:a].sum()-hi@q)
 CO=[np.load(f) for f in os.environ['CORR'].split(',')] if os.environ.get('CORR') else None                 # spline corrections of gsolve.py (several files, possibly on different grids)
-COw=sum(q['w'] for q in CO) if CO is not None else 0
+COw=sum(q['w'][:n] for q in CO) if CO is not None else 0
 def corr_nodes(i):
     global n4
     sv=n4;n4=0;o=0

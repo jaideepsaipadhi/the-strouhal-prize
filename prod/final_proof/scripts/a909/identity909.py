@@ -31,8 +31,8 @@ Ls=np.array([-Dt(z[i])+(dx(U)*z[0]+dx(V)*z[1] if i==0 else dy(U)*z[0]+dy(V)*z[1]
 chi=e*Dt(Tz(psi));J=np.array([z[0]+GAM*tmul(z[0],m.H)-Tz(dy(chi)),z[1]+GAM*tmul(z[1],m.H)+Tz(dx(chi))]);P0=np.diag((m.k==0)*1.);e2=eps2(np.broadcast_to(r[:,None],(Nr+1,Nt)).ravel(),np.broadcast_to(th[None],(Nr+1,Nt)).ravel())[0].reshape(Nr+1,Nt,1);chi=e2*Dt(tmul(psi,P0));J+=np.array([-tmul(dy(chi),P0),tmul(dx(chi),P0)]);print('J z on the wall: %.1e (size of J z %.1e)'%(abs(J[:,-1]).max(),abs(J).max()))
 mean=lambda a:(a*w[:,None,None]*R).sum()*2*np.pi/Nt/Nq
 zT=np.array([Tz(z[0]),Tz(z[1])]);Sxx,Sxy=dx(U),.5*(dy(U)+dx(V));g=[Dt(zT[0])-(Sxx*zT[0]+Sxy*zT[1]),Dt(zT[1])-(Sxy*zT[0]-Sxx*zT[1])];osc=[a-a.mean(2,keepdims=True) for a in z]
-lhs=mean(Ls[0]*J[0]+Ls[1]*J[1]);res=ETA*nu*mean(sum(d(a)**2 for d in (dx,dy) for a in z))+C0*mean(osc[0]**2+osc[1]**2)+DEL*mean(e*(g[0]**2+g[1]**2))
-zT=np.array([tmul(z[0],P0),tmul(z[1],P0)]);g=[Dt(zT[0])-(Sxx*zT[0]+Sxy*zT[1]),Dt(zT[1])-(Sxy*zT[0]-Sxx*zT[1])];res+=DEL*mean(e2*(g[0]**2+g[1]**2))
+lhs=mean(Ls[0]*J[0]+Ls[1]*J[1]);R1=(lambda ps,e,g:DEL*mean(e*(dx(Dt(ps))**2+dy(Dt(ps))**2)) if form.RESL else DEL*mean(e*(g[0]**2+g[1]**2)));res=ETA*nu*mean(sum(d(a)**2 for d in (dx,dy) for a in z))+C0*mean(osc[0]**2+osc[1]**2)+R1(Tz(psi),e,g)
+zT=np.array([tmul(z[0],P0),tmul(z[1],P0)]);g=[Dt(zT[0])-(Sxx*zT[0]+Sxy*zT[1]),Dt(zT[1])-(Sxy*zT[0]-Sxx*zT[1])];res+=R1(tmul(psi,P0),e2,g)
 # right side
 F=[Psi_ for Psi_ in ()];Pr=dr(Psi);Pt=dth(Psi)/R;W=-(dr(Pr)+dth(Pt)/R+Pr/R);flds=[Pr,Pt,dr(Pr),dr(Pt),dth(Pt)/R+Pr/R,dr(W),dth(W)/R];B=np.array([np.fft.fft(f,axis=2)[:,:,:KB+1]/Nq for f in flds]).transpose(0,3,1,2)
 B0=np.ones((m.N,Nq))
@@ -41,3 +41,10 @@ rho=lambda a:R*dr(a);u=np.array([rho(rho(psi)),rho(dth(psi)),dth(dth(psi)),rho(p
 tot=0
 for i in range(Nr+1): C=cform(m,np.full(Nt,r[i]),th,B[:,:,i]);q=np.einsum('fna,nfagb,gnb->n',u[:,i],C,u[:,i],optimize=True);tot+=w[i]/r[i]*q.sum()*2*np.pi/Nt
 print('<L*z,Jz> = %.10g , reserves %.6g , difference %.10g ; integral of the pointwise form %.10g ; relative error %.1e'%(lhs,res,lhs-res,tot,abs(lhs-res-tot)/abs(lhs)))
+
+# J z as a pointwise linear map
+e_=0;s_=0
+for i in range(0,Nr+1,5):
+    _,CH=cform(m,np.full(Nt,r[i]),th,B[:,:,i],maps='J');q=np.einsum('fnb,nafb->na',u[:,i],CH[0],optimize=True),np.einsum('fnb,nafb->na',u[:,i],CH[1],optimize=True)          # chi_rho, chi_theta
+    Jr=(co*J[0]+si*J[1])[i]*r[i];Jt=(-si*J[0]+co*J[1])[i]*r[i];e_=max(e_,abs(Jr@B0.T/Nq-q[1]).max(),abs(Jt@B0.T/Nq+q[0]).max());s_=max(s_,abs(Jr).max())
+print('J z from the pointwise maps: largest error %.1e (size %.1e)'%(e_,s_))

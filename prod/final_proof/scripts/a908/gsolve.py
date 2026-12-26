@@ -57,7 +57,10 @@ def coeff(e0,e1):                                                      # bilinea
     return o
 def solve_all(rhs):
     """rhs: (NR,nx,H,nr).  Returns coefficients (NR,nx,H,nr) and w (nr)"""
-    nr=rhs.shape[3];dc=real([G.adj(k,1j*k*U[0,k]*G.dA*2,1j*k*U[1,k]*G.dA*2,0*G.dA) for k in KS]).reshape(G.NR,nb);nbd=ns_+1;W=(PD+1)*nb;S=np.zeros((W,W));pad=lambda a:np.concatenate([a,np.zeros((PD+1,)+a.shape[1:])]);Rh=pad(rhs.reshape(G.NR,nb,nr).copy());D_=pad(dc)*(1 in KS and not LOCAL)                                      # the frequency is an unknown only together with the first harmonic
+    nr=rhs.shape[3];act=np.ones((G.NR+PD+2,nb),bool);act[G.NR:]=False                       # KEND1: radius where the harmonics k >= 1 of the correction end (value and derivatives 0); the steady part goes on to RM
+    if os.environ.get('KEND1'):
+        e1_=int(np.argmin(abs(rk-float(os.environ['KEND1']))));act[e1_:,np.tile(hk>0,nx)]=False;rhs=rhs*act[:G.NR].reshape(G.NR,nx,H)[...,None]
+    dc=real([G.adj(k,1j*k*U[0,k]*G.dA*2,1j*k*U[1,k]*G.dA*2,0*G.dA) for k in KS]).reshape(G.NR,nb);nbd=ns_+1;W=(PD+1)*nb;S=np.zeros((W,W));pad=lambda a:np.concatenate([a,np.zeros((PD+1,)+a.shape[1:])]);Rh=pad(rhs.reshape(G.NR,nb,nr).copy());D_=pad(dc)*(1 in KS and not LOCAL)                                      # the frequency is an unknown only together with the first harmonic
     cb_=np.zeros((nbd,nbd));rb=np.zeros((nbd,nr));cb_[ns_,ns_]=0. if 1 in KS and not LOCAL else 1.;cb_[:ns_,ns_]=E.T@(D_[0]+D_[1]);cb_[ns_,:ns_]=cb_[:ns_,ns_];rb[:ns_]=E.T@(Rh[0]+Rh[1]);D_[:2]=0;D_[G.NR-2:]=0;Rh[:2]=0;Rh[G.NR-2:]=0
     Bc=np.zeros((W,nbd));Br=np.zeros((nbd,W));Rl=np.zeros((W,nr))
     for q in range(PD+1): Bc[q*nb:(q+1)*nb,ns_]=D_[q];Br[ns_,q*nb:(q+1)*nb]=D_[q];Rl[q*nb:(q+1)*nb]=Rh[q]
@@ -65,7 +68,7 @@ def solve_all(rhs):
     for e0 in range(0,ne,CHK):
         e1=min(ne,e0+CHK);Ee=element(e0,e1)
         for e in range(e0,e1):
-            I=np.concatenate([(ix[:,None]*W+ix[None]).ravel()[np.outer(ix>=0,ix>=0).ravel()] for ix in CI]);Vv=np.concatenate([Ee[e-e0,m].ravel()[np.outer(ix>=0,ix>=0).ravel()] for m,ix in enumerate(CI)]);S+=np.bincount(I,Vv,W*W).reshape(W,W)
+            al_=act[e:e+PD+1].ravel();CJ=CI if al_.all() else [np.where((ix>=0)&al_[ix],ix,-1) for ix in CI];I=np.concatenate([(ix[:,None]*W+ix[None]).ravel()[np.outer(ix>=0,ix>=0).ravel()] for ix in CJ]);Vv=np.concatenate([Ee[e-e0,m].ravel()[np.outer(ix>=0,ix>=0).ravel()] for m,ix in enumerate(CJ)]);S+=np.bincount(I,Vv,W*W).reshape(W,W)
             for q in range(1 if e<ne-1 else PD+1):
                 l=e+q
                 if l<2:
@@ -74,11 +77,17 @@ def solve_all(rhs):
                         if l+p<2: cb_[:ns_,:ns_]+=E.T@r_@E+(E.T@c_@E if p else 0)
                         else: Br[:ns_,p*nb:(p+1)*nb]+=E.T@r_;Bc[p*nb:(p+1)*nb,:ns_]+=c_@E
                 elif l<NL-2:
-                    lu,pv=sl.lu_factor(S[:nb,:nb],check_finite=False);Z=sl.lu_solve((lu,pv),np.c_[S[:nb,nb:],Bc[:nb],Rl[:nb]],check_finite=False);n1=W-nb;C_=S[nb:,:nb];S[nb:,nb:]-=C_@Z[:,:n1];Bc[nb:]-=C_@Z[:,n1:n1+nbd];Rl[nb:]-=C_@Z[:,n1+nbd:];br=Br[:,:nb].copy();Br[:,nb:]-=br@Z[:,:n1];cb_-=br@Z[:,n1:n1+nbd];rb-=br@Z[:,n1+nbd:];st.append((l,Z[:,:n1].astype(np.float32),Z[:,n1:n1+nbd].copy(),Z[:,n1+nbd:].copy()));cmax=max(cmax,abs(Z[:,:n1]).max())
+                    ia=np.where(act[l])[0];ib=np.where(act[l+1:l+PD+1].ravel())[0]+nb;full=len(ia)==nb and len(ib)==PD*nb
+                    if full: ia,ib=slice(0,nb),slice(nb,W)
+                    X_=lambda a,b:S[a,b] if full else S[np.ix_(a,b)]
+                    lu,pv=sl.lu_factor(X_(ia,ia),check_finite=False);Z=sl.lu_solve((lu,pv),np.c_[X_(ia,ib),Bc[ia],Rl[ia]],check_finite=False);n1=Z.shape[1]-nbd-nr;C_=X_(ib,ia)
+                    if full: S[nb:,nb:]-=C_@Z[:,:n1]
+                    else: S[np.ix_(ib,ib)]-=C_@Z[:,:n1]
+                    Bc[ib]-=C_@Z[:,n1:n1+nbd];Rl[ib]-=C_@Z[:,n1+nbd:];br=Br[:,ia].copy();Br[:,ib]-=br@Z[:,:n1];cb_-=br@Z[:,n1:n1+nbd];rb-=br@Z[:,n1+nbd:];st.append((l,ia,ib,Z[:,:n1].astype(np.float32),Z[:,n1:n1+nbd].copy(),Z[:,n1+nbd:].copy()));cmax=max(cmax,abs(Z[:,:n1]).max(initial=0))
                 S[:-nb,:-nb]=S[nb:,nb:].copy();S[-nb:]=0;S[:,-nb:]=0;Bc[:-nb]=Bc[nb:].copy();Bc[-nb:]=0;Rl[:-nb]=Rl[nb:].copy();Rl[-nb:]=0;Br[:,:-nb]=Br[:,nb:].copy();Br[:,-nb:]=0
                 if l+PD+1<len(D_): Bc[-nb:,ns_]=D_[l+PD+1];Br[ns_,-nb:]=D_[l+PD+1];Rl[-nb:]=Rh[l+PD+1]
     y=np.linalg.solve(cb_,rb);x=np.zeros((NL+PD,nb,nr))
-    for l,Zu,Zb,Zr in st[::-1]: x[l]=Zr-Zb@y-Zu@x[l+1:l+PD+1].reshape(PD*nb,nr)
+    for l,ia,ib,Zu,Zb,Zr in st[::-1]: xn=x[l+1:l+PD+1].reshape(PD*nb,nr);x[l][ia]=Zr-Zb@y-Zu@(xn if isinstance(ib,slice) else xn[ib-nb])
     x=x[:NL];x[:2]=(E@y[:ns_])[None];log('elimination %.0fs, largest entry of U-factor %.1e, |swirl| %.1e, |w| %.1e'%(time.time()-t0,cmax,abs(y[:ns_]).max(initial=0),abs(y[ns_:]).max()));return x.reshape(NL,nx,H,nr),y[ns_]
 if __name__=='__main__':
     log('unknowns %d, lines %d, block %d'%(G.NR*nb,G.NR,nb));st_=os.environ.get('START');d=np.zeros((n,G.NR,nx,2*KC+1));w=np.zeros(n)

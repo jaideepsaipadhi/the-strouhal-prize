@@ -17,6 +17,7 @@ def _eps0(r,th):
     x,y=r*np.cos(th),r*np.sin(th);K2=EK**2;q=np.sqrt(x*x+EB**2+K2*y*y);c=(1-EM)/2;X=c*(x+q)+EM*r;Xx=c*(1+x/q)+EM*x/r;Xy=c*K2*y/q+EM*y/r;Xl=c*((1+K2)/q-(x*x+K2*K2*y*y)/q**3)+EM/r;s=np.clip(1-X/XS,0,None);f=E1+DE*(1-s**PP);f1=DE*PP/XS*s**(PP-1);f2=-DE*PP*(PP-1)/XS**2*np.where(s>0,np.maximum(s,1e-300)**(PP-2),0);ex,ey=f1*Xx,f1*Xy;lap=f1*Xl+f2*(Xx**2+Xy**2)
     g=np.exp(-((r-1)/ZL)**2);gr=-2*(r-1)/ZL**2*g;grr=(4*(r-1)**2/ZL**4-2/ZL**2)*g;d=Z0-f
     return f+g*d,r*gr*d+(1-g)*(ex*x+ey*y),(1-g)*(-ex*y+ey*x),r*r*((1-g)*lap-2*gr*(ex*x+ey*y)/r+d*(grr+gr/r))
+RESL=int(E_('RESL',0))                                                                   # reserve measured with D_t z - z.grad U = curl phi (1) or with D_t z - S z (0)
 _epsn=_eps0
 AL,RAL,PAL=[float(v) for v in os.environ.get('EPS0','0,300,.8').split(',')]           # second multiplier, steady harmonic only:  eps0 = AL (q^p - 1 - p ln q),  q = r/RAL > 1,  p = PAL
 KA,KZ_,KE=[float(v) for v in os.environ.get('EPSK','0,0,0').split(',')]        # single harmonic k>0 of the steady outer region:  eps -> KE between r = KA and KZ_ (smooth step in ln r)
@@ -68,13 +69,21 @@ def cform(m,r,th,B,maps=False):
         T=lambda q:[None if a is None else a*tau for a in q];TL=lambda q:[None if a is None else tau[:,None]*a for a in q]          # q(T u) ; T q(u)
         Gr=plus(mul(m.D,p2),UHr,sc(-1.,mul(MSr,p2)),mul(MSt,p1));Gt=plus(sc(-1.,mul(m.D,p1)),UHt,sc(-1.,mul(MSt,p2)),sc(-1.,mul(MSr,p1)));ph=plus(mul(m.D,ps),mul(MUr,p1),mul(MUt,p2));pht=plus(Gr,sc(-.5,mul(MW,p1)));phr=plus(sc(-1.,Gt),sc(.5,mul(MW,p2)))
         Gr,Gt,ph,pht,phr=[T(q) for q in (Gr,Gt,ph,pht,phr)];q1,q2=T(p1),T(p2);Lam=T([J,o,J,o,o,o]);dH=T(plus(H1,sc(-1.,H3)));h2=T(H2)
-        add(Gr,Gr,e*(1-DEL));add(Gt,Gt,e*(1-DEL));Wq1,Wq2=mul(MW,q1),mul(MW,q2);add(Wq1,Wq1,-.25*e);add(Wq2,Wq2,-.25*e);add(ph,ph,-.5*el);add(ph,Wq1,et);add(ph,Wq2,-er)
+        d_=DEL if RESL else 0;add(Gr,Gr,e*(1-DEL+d_));add(Gt,Gt,e*(1-DEL+d_));Wq1,Wq2=mul(MW,q1),mul(MW,q2);add(Wq1,Wq1,-.25*e);add(Wq2,Wq2,-.25*e);add(ph,ph,-.5*el);add(ph,Wq1,et);add(ph,Wq2,-er)
         add(Lam,plus(sc(2*e,mul(MSr,dH)),sc(4*e,mul(MSt,h2)),sc(-e,mul(m.M(R*Wt),q1)),sc(e,mul(m.M(R*Wr),q2)),sc(2*er,phr),sc(2*et,pht),sc(el,ph)),-w);add(Lam,mul(er*MUr+et*MUt,Lam),.5*w)
         Yr,Yt=plus(sc(e,pht),sc(et,ph)),sc(-1.,plus(sc(e,phr),sc(er,ph)))
         for X,Y in ((Xr,Yr),(Xt,Yt)): Rz=plus(TL(X),sc(-1.,T(X)));add(Rz,Y,-1.)
+        if RESL: add(phr,phr,-DEL*e);add(pht,pht,-DEL*e)                                  # reserve DEL eps |D_t z_T - z_T.grad U|^2 = DEL eps |grad phi|^2
         return ph,phr,pht
-    PH=pair(m.tau,e,er,et,el)
-    if AL and r.max()>RAL: PH=pair((m.k==0)*1.,*[v[:,None,None] for v in eps2(r,th)])
+    PH=pair(m.tau,e,er,et,el);PA=[(m.tau,PH,(e,er,et))]
+    if AL and r.max()>RAL: e2_=[v[:,None,None] for v in eps2(r,th)];PH=pair((m.k==0)*1.,*e2_);PA.append(((m.k==0)*1.,PH,e2_[:3]))
+    if maps=='J':                                                                     # the field J z = curl chi as linear maps: chi_rho, chi_theta  (n, N, 6, N)
+        ch=[]
+        for d,p_ in ((0,p1),(1,p2)):
+            q=plus(p_,mul(Hm,p_) if GAM else [None]*6)
+            for ta,(P0_,P1_,P2_),ev in PA: q=plus(q,[None if a is None else -ta[:,None]*a for a in plus(sc(ev[1+d],P0_),sc(ev[0],P1_ if d==0 else P2_))])
+            ch.append(q)
+        return C,[np.stack([np.zeros((n,N,N)) if a is None else np.broadcast_to(a,(n,N,N)) for a in q],2) for q in ch]
     if maps: return C,[np.stack([np.zeros((n,N,N)) if a is None else np.broadcast_to(a,(n,N,N)) for a in q],2) for q in PH]          # phi, its rho- and theta-derivative as linear maps (n, N, 6, N)
     return C
 if __name__=='__main__':
