@@ -1,0 +1,82 @@
+"""909: the quadratic form of condition (A) at a point, all time harmonics |k| <= KM coupled.
+   J z = z + gam Hz - T curl( eps D_t curl^{-1} T z ),   T = diag(tau_k),  (Hz)_k = -i sgn(k) g_k z_k   (T, g act on time harmonics only).
+   Q = <L* z, J z> - eta nu|grad z|^2 - C0 sum_{k!=0}|z_k|^2 - DEL eps|D_t z_T - S z_T|^2
+     = [ (1-eta) nu|grad z|^2 + z.Sz - C0|z|^2 ] + gam <-D_t z + (grad U)^T z, Hz> + E(z_T) - < [T, -U.grad + (grad U)^T] z , curl(eps phi_T) >,     phi_T = D_t psi_T
+   E(z) = eps(1-DEL)|D_t z - S z|^2 - eps W^2|z|^2/4 - (Lap eps) phi^2/2 + W phi curl eps . grad psi
+          - nu Lap psi { 2 eps S:grad^2 psi - eps curl W . grad psi + 2 grad eps . grad phi + phi Lap eps } + nu/2 (U.grad eps)(Lap psi)^2 .
+   Density per d rho d theta; unknowns u = (psi_rr, psi_rt, psi_tt, psi_r, psi_t, psi) x time functions (1, sqrt2 cos k tau, sqrt2 sin k tau)."""
+import os,sys;HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
+import numpy as np
+from flow import base,Om,KB
+nu=.04;E_=lambda k,d:float(os.environ.get(k,d));ETA,DEL,C0,GAM=E_('ETA',.3),E_('DEL',.2),E_('C0',.002),E_('GAM',1);GS,GX,GL,GW=[float(v) for v in os.environ.get('GPAR','.022,.7,2,4').split(',')]   # gam_k = min(GS k, GX) * ramp
+E0,E1,EX,EB,EK,Z0,ZL=[float(v) for v in os.environ.get('EPS','.08,.25,60,4,.5,.06,1.2').split(',')]
+def eps(r,th):
+    """eps = g(r) Z0 + (1-g(r)) f(X):  X = (x+q)/2, q = sqrt(x^2 + EB^2 + EK^2 y^2), f = E1 + E0 EX ln(1+X/EX), g = exp(-((r-1)/ZL)^2)   [constant and flat on the wall, so that J z = 0 there also for fields with net swirl]  ->  eps, eps_rho, eps_theta, r^2 Laplace eps"""
+    x,y=r*np.cos(th),r*np.sin(th);K2=EK**2;q=np.sqrt(x*x+EB**2+K2*y*y);X=(x+q)/2;Xx=(1+x/q)/2;Xy=K2*y/q/2;Xl=((1+K2)/q-(x*x+K2*K2*y*y)/q**3)/2;f=E1+E0*EX*np.log1p(X/EX);f1=E0/(1+X/EX);f2=-f1/EX/(1+X/EX);ex,ey=f1*Xx,f1*Xy;lap=f1*Xl+f2*(Xx**2+Xy**2)
+    g=np.exp(-((r-1)/ZL)**2);gr=-2*(r-1)/ZL**2*g;grr=(4*(r-1)**2/ZL**4-2/ZL**2)*g;d=Z0-f
+    return f+g*d,r*gr*d+(1-g)*(ex*x+ey*y),(1-g)*(-ex*y+ey*x),r*r*((1-g)*lap-2*gr*(ex*x+ey*y)/r+d*(grr+gr/r))
+_epsn=eps
+AL,RAL=[float(v) for v in os.environ.get('EPS0','0,300').split(',')]           # steady harmonic only, r > RAL:  eps + AL (r-RAL)^2/r
+KA,KZ_,KE=[float(v) for v in os.environ.get('EPSK','0,0,0').split(',')]        # single harmonic k>0 of the steady outer region:  eps -> KE between r = KA and KZ_ (smooth step in ln r)
+def eps(r,th):
+    e=list(_epsn(r,th))
+    if KA: L=np.log(KZ_/KA);x=np.clip(np.log(r/KA)/L,0,1);c=x**3*(10-15*x+6*x*x);c1=30*x*x*(1-x)**2/L;c2=60*x*(1-x)*(1-2*x)/L**2;d=KE-e[0];e=[e[0]+c*d,e[1]*(1-c)+c1*d,e[2]*(1-c),e[3]*(1-c)+c2*d-2*c1*e[1]]
+    if AL: w=np.where(r>RAL,r-RAL,0.);e[0]=e[0]+AL*w*w/r;e[1]=e[1]+AL*w*(r+RAL)/r;e[3]=e[3]+np.where(r>RAL,AL*(r+RAL**2/r),0)
+    return tuple(e)
+TAU0='1,1,1,1,.66,.33,0'
+def table(name,d,n):
+    v=[float(a) for a in os.environ.get(name,d).split(',')];return np.array([v[min(k,len(v)-1)] for k in range(n+1)])
+class Modes:
+    """time functions |k|<=KM; tau (TAU) and g (GK) given for k = 0,1,2,... (last value repeated)"""
+    def __init__(s,KM):
+        s.KM=KM;s.N=N=2*KM+1;NT=2*KM+2*KB+8;s.NT=NT;t=2*np.pi*np.arange(NT)/NT;s.ph=np.exp(1j*np.outer(np.arange(KB+1),t))*np.r_[1.,2*np.ones(KB)][:,None];T0=np.ones((N,NT));s.k=np.zeros(N,int);D=np.zeros((N,N))
+        for k in range(1,KM+1): T0[2*k-1],T0[2*k]=2**.5*np.cos(k*t),2**.5*np.sin(k*t);s.k[2*k-1]=s.k[2*k]=k;D[2*k,2*k-1]=-k*Om;D[2*k-1,2*k]=k*Om
+        s.D=D;s.TT=np.einsum('at,bt->tab',T0,T0).reshape(NT,N*N)/NT;s.tau=table('TAU',TAU0,KM)[s.k];s.g=(np.minimum(GS*np.arange(KM+1),GX)*np.clip((np.arange(KM+1)-GL)/GW,0,1))[s.k];s.H=-D*(s.g/np.maximum(s.k*Om,1e-9))[None]
+    def M(s,c): return (c@s.TT).reshape(len(c),s.N,s.N)
+def cform(m,r,th,B,maps=False):
+    n=len(r);N=m.N;I=np.eye(N);f=np.einsum('ikn,kt->int',B,m.ph,optimize=True).real;pr,pt,hrr,hrt,htt,Wr,Wt=f;R=r[:,None];Ur,Ut=pt/R,-pr/R;Srr,Srt=hrt,.5*(htt-hrr);W=-hrr-htt;e,er,et,el=[v[:,None,None] for v in eps(r,th)];w=(nu/r**2)[:,None,None]
+    MUr,MUt,MSr,MSt,MW,Mhr,Mht=[m.M(a) for a in (Ur,Ut,Srr,Srt,W,hrr,htt)]
+    F=lambda *q:[None if a is None else (np.broadcast_to(a,(n,N,N)) if np.ndim(a) else a) for a in q]           # linear map: six N x N blocks (None = 0)
+    def mul(A,q): return [None if a is None else A@a for a in q]
+    def plus(*Q):
+        o=[]
+        for i in range(6):
+            t=[q[i] for q in Q if q[i] is not None];o.append(sum(t[1:],t[0]) if t else None)
+        return o
+    sc=lambda c,q:[None if a is None else c*a for a in q]
+    C=np.zeros((n,6,N,6,N))
+    def add(P,q,c=1.):
+        """ + c * int P(u) q(u) dt , symmetrised """
+        for i in range(6):
+            if P[i] is None: continue
+            Pt=np.swapaxes(P[i],-1,-2)
+            for j in range(6):
+                if q[j] is None: continue
+                v=.5*c*(Pt@q[j]);C[:,i,:,j]+=v;C[:,j,:,i]+=np.swapaxes(v,-1,-2)
+    J=np.broadcast_to(I,(n,N,N));o=None;H1,H2,H3=[J,o,o,-J,o,o],[o,J,o,o,-J,o],[o,o,J,J,o,o];p1,p2,ps=[o,o,o,J,o,o],[o,o,o,o,J,o],[o,o,o,o,o,J]
+    add(H1,H1,(1-ETA)*w);add(H2,H2,2*(1-ETA)*w);add(H3,H3,(1-ETA)*w);add(p2,mul(MSr,p2));add(p1,mul(MSr,p1),-1.);add(p1,mul(MSt,p2),-2.);c0=np.diag(C0*(m.k>0));add(p1,mul(c0,p1),-1.);add(p2,mul(c0,p2),-1.)
+    UHr=plus(mul(MUr,H2),mul(MUt,H3));UHt=sc(-1.,plus(mul(MUr,H1),mul(MUt,H2)));gUr=plus(mul(MSr,p2),mul(Mhr,p1));gUt=plus(mul(Mht,p2),mul(MSr,p1))           # r (U.grad z), r (grad U)^T z
+    Xr,Xt=plus(sc(-1.,UHr),gUr),plus(sc(-1.,UHt),gUt)
+    if GAM: Hm=m.H;add(p2,mul(Hm.T@(-m.D),p2),GAM);add(p1,mul(Hm.T@(-m.D),p1),GAM);add(mul(Hm,p2),Xr,GAM);add(mul(Hm,p1),Xt,-GAM)
+    tau=m.tau;T=lambda q:[None if a is None else a*tau for a in q];TL=lambda q:[None if a is None else tau[:,None]*a for a in q]          # q(T u) ; T q(u)
+    Gr=plus(mul(m.D,p2),UHr,sc(-1.,mul(MSr,p2)),mul(MSt,p1));Gt=plus(sc(-1.,mul(m.D,p1)),UHt,sc(-1.,mul(MSt,p2)),sc(-1.,mul(MSr,p1)));ph=plus(mul(m.D,ps),mul(MUr,p1),mul(MUt,p2));pht=plus(Gr,sc(-.5,mul(MW,p1)));phr=plus(sc(-1.,Gt),sc(.5,mul(MW,p2)))
+    Gr,Gt,ph,pht,phr=[T(q) for q in (Gr,Gt,ph,pht,phr)];q1,q2=T(p1),T(p2);Lam=T([J,o,J,o,o,o]);dH=T(plus(H1,sc(-1.,H3)));h2=T(H2)
+    add(Gr,Gr,e*(1-DEL));add(Gt,Gt,e*(1-DEL));Wq1,Wq2=mul(MW,q1),mul(MW,q2);add(Wq1,Wq1,-.25*e);add(Wq2,Wq2,-.25*e);add(ph,ph,-.5*el);add(ph,Wq1,et);add(ph,Wq2,-er)
+    add(Lam,plus(sc(2*e,mul(MSr,dH)),sc(4*e,mul(MSt,h2)),sc(-e,mul(m.M(R*Wt),q1)),sc(e,mul(m.M(R*Wr),q2)),sc(2*er,phr),sc(2*et,pht),sc(el,ph)),-w);add(Lam,mul(er*MUr+et*MUt,Lam),.5*w)
+    Yr,Yt=plus(sc(e,pht),sc(et,ph)),sc(-1.,plus(sc(e,phr),sc(er,ph)))
+    for X,Y in ((Xr,Yr),(Xt,Yt)): Rz=plus(TL(X),sc(-1.,T(X)));add(Rz,Y,-1.)
+    if maps: return C,[np.stack([np.zeros((n,N,N)) if a is None else np.broadcast_to(a,(n,N,N)) for a in q],2) for q in (ph,phr,pht)]          # phi_T, its rho- and theta-derivative as linear maps (n, N, 6, N)
+    return C
+if __name__=='__main__':
+    # where is the form pointwise positive on the high harmonics  K1 < |k| <= KM ?  (then these harmonics can be eliminated at every point, without any mesh)
+    KM=int(sys.argv[1]) if len(sys.argv)>1 else 20;m=Modes(KM);print('GAM %g  EPS %s  tau %s  g %s'%(GAM,os.environ.get('EPS','default'),m.tau[::2][:8],m.g[::2][:10]))
+    for R in (1.001,1.05,1.1,1.25,1.5,2,2.5,3,4,5,6,8,10,13,17,22,30,48,70,100,150,200,300,400,600,800,1000):
+        th=np.r_[np.linspace(.001,min(1.2,14/R),14),np.linspace(min(1.2,14/R),3.14,8)[1:]];B=base([R],th)[:,:,0];C=cform(m,np.full(len(th),R),th,B);need=[]
+        for i in range(len(th)):
+            c=C[i];ok=KM+1
+            for K1 in range(KM-1,-1,-1):
+                h=np.where(m.k>K1)[0];A=c[np.ix_(range(5),h,range(5),h)].reshape(5*len(h),-1);d=1/np.sqrt(abs(np.diag(A)));l=np.linalg.eigvalsh(A*d[:,None]*d)[0]
+                if l<=1e-3: break
+                ok=K1
+            need.append(ok)
+        ee=eps(np.full(3,R),np.array([0,1.57,3.14]));print('r=%7.2f eps(0,90,180 deg) %.2f %.2f %.2f  r^2 Lap eps %.2g %.2g %.2g ; smallest K1 by angle: '%(R,*ee[0],*ee[3])+' '.join(map(str,need)))
