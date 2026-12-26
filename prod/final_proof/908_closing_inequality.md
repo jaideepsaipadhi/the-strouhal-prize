@@ -18,7 +18,7 @@ Forces are measured in the dual of
 
 ‖z‖_Z² = ην‖∇z‖² + C₀Σ_{k≠0}‖z_k‖²  (η = 0.3, C₀ = 0.002),
 
-with an extra term at k = 0 discussed in §7. This dual norm forgives fine-scale error: a force of wavenumber κ counts with weight about 1/(√(ην)κ).
+with an extra term at k = 0 introduced in §6. This dual norm forgives fine-scale error: a force of wavenumber κ counts with weight about 1/(√(ην)κ).
 
 ## 3. Theorem D″ (constructive right inverse)
 Let 𝒰 be a Hilbert space, L*: 𝒟 → 𝒰′ and J: 𝒟 → 𝒰 linear, and ‖·‖_Z ≤ ‖·‖_+ Hilbert norms on 𝒟, whose completion under ‖·‖_+ is Z₊. Assume
@@ -88,3 +88,44 @@ So if ‖v‖₄ ≤ g_v y and ζ₄ = max_{|c|=1}‖Σc_iβ_i^{1/2}x_i‖₄, t
   ‖w‖₄ ≤ max_{0≤y≤F}[g_vy + 2ζ₄√(y(F−y))] = ½(g_v + √(g_v² + 4ζ₄²))·F =: g₄⁰F,  and g₄ = g₄⁰/(1−R).
 
 **The abstract part hardly matters.** With ζ₄ = 177, g_v = 0, 50, 100, 150 give g₄⁰ = 177, 204, 234, 267. A crude estimate of g_v is enough.
+
+## 6. The steady part
+At k = 0 nothing controls ‖z₀‖₂ at infinity, so the steady component needs its own norms. 907 left this open. Here is how it closes, with no smallness at infinity and no contraction in the far wake.
+
+**Norms.** Far out the multiplier is ε = e₀r, so the reserve in (A) controls ‖r^{1/2}∂₁z₀‖₂. By Hölder, ‖∂₁z₀₁‖_{L^{3/2}(r>ρ)} ≤ (2π/ρ)^{1/6}‖r^{1/2}∂₁z₀₁‖₂. So the test norm gets the extra term κ‖∂₁z₀₁‖²_{L^{3/2}(r>ρ)}.
+Steady forces are written f₀ = div T + ∂₁(He₁) with T ∈ L², H ∈ L³, ∇H ∈ L², H = 0 near the cylinder, and measured by the smallest value of ‖T‖₂²/(ην) + (‖H‖₃² + ‖∇H‖₂²)/κ. This is at least the dual norm, so Theorem D″ applies.
+Steady solutions are measured by ‖w₀₁‖₆, ‖w₀₂‖₃ and ‖∇w₀‖₂.
+
+**Lemma P (the quadratic term fits).** Let a ∈ L⁶, ∇a ∈ L² and let 𝒮 be the average over discs of radius 1. Then
+
+‖𝒮(a²)‖₃ ≤ ‖a‖₆², ‖∇𝒮(a²)‖₂ ≤ 1.66‖a‖₆‖∇a‖₂, ‖a² − 𝒮(a²)‖₂ ≤ 1.30‖a‖₆‖∇a‖₂.
+
+*Proof.* a² − 𝒮(a²) = 𝐤 ∗ ∇(a²) with 𝐤(x) = (x/2π|x|²)(1 − |x|²) for |x| < 1 and 0 outside, by Newton's shell theorem. ‖∇(a²)‖_{3/2} ≤ 2‖a‖₆‖∇a‖₂. Young's inequality L^{6/5}∗L^{3/2} ⊂ L² gives both constants, from ‖𝐤‖_{6/5} = 0.646 and ‖𝟙/π‖_{6/5} = π^{-1/6} = 0.826. ∎
+
+So for w₀ = (a,b), in div(w₀⊗w₀): the smoothed far part of a² goes into H, and everything else into T. The product ab is in L² by ‖ab‖₂ ≤ ‖a‖₆‖b‖₃, and b² by ‖b‖₄². Products w₀⊗w̃ are in L² by ‖w₀‖₆‖w̃‖_{L²_tL³_x}.
+
+**Lemma O (Oseen: L² in, L⁶ and L³ out).** Let −νΔv + ∂₁v + ∇p = div T in the whole plane, T ∈ L². Then
+
+‖∇v‖₂ ≤ ν^{-1}‖T‖₂, ‖v₂‖₂ ≤ ‖T‖₂, ‖v₁‖₆ ≤ π^{-1/3}ν^{-2/3}‖T‖₂ = 5.84‖T‖₂, ‖v₂‖₃ ≤ 0.745ν^{-1/3}‖T‖₂ = 2.18‖T‖₂.
+
+*Proof.*
+1. In Fourier space |v̂₁| ≤ |ξ₂||T̂|/|ν|ξ|² + iξ₁| and |v̂₂| ≤ |ξ₁||T̂|/|ν|ξ|² + iξ₁|, because the vectors δ_{ij} − ξ_iξ_j/|ξ|² (j = 1,2) have length |ξ₂|/|ξ| and |ξ₁|/|ξ|. This gives the two L² bounds, and ‖∂₂v₁‖₂ ≤ ‖T‖₂/ν, ‖∇v₂‖₂ ≤ ‖T‖₂/ν.
+2. For each x, by Cauchy–Schwarz in ξ₁ and ∫ξ₂²dξ₁/(ν²|ξ|⁴ + ξ₁²) ≤ π/ν: ∫|v₁(x,y)|²dy ≤ ‖T‖₂²/2ν.
+3. On a line ‖f‖₆⁶ ≤ (4/π²)‖f‖₂⁴‖f′‖₂² (Sz.-Nagy, sharp). Apply it in y and integrate in x: ‖v₁‖₆⁶ ≤ (4/π²)(‖T‖₂²/2ν)²‖T‖₂²/ν².
+4. ‖v₂‖₃³ ≤ ‖v₂‖₂‖v₂‖₄² ≤ 0.171^{1/2}‖v₂‖₂²‖∇v₂‖₂. ∎
+
+(`oseen_const.py` tries random T: the largest ratios found are 2.65 and 0.37, inside the bounds.)
+
+**Proposition S.** For the abstract part v = Jz₀ of §3, the steady component satisfies ‖v₀₁‖₆ + ‖v₀₂‖₃ + ‖∇v₀‖₂ ≤ C‖f‖ with a constant built from Lemma O and quadratic-form constants of the type in (A).
+
+*Proof.*
+1. *Remove H.* Let v¹ be the Leray projection of He₁ in the whole plane. Then ∂₁v¹ + ∇p = ∂₁(He₁), so v¹ carries this force up to div(ν∇v¹), and ∇v¹ ∈ L² because ∇H is. Also ‖v¹₂‖₃ ≤ ‖R₁R₂H‖₃ ≤ ‖H‖₃, since 2R₁R₂ has norm 2 on L³ (Bañuelos–Méndez-Hernández). H vanishes near the cylinder, so v¹ is smooth and small there and a compactly supported stream-function cut-off makes it vanish on the wall.
+2. *Everything else is an L² tensor.* v′ = v₀ − v¹ solves the Oseen system outside the cylinder with force div T′. T′ collects T, the terms from step 1, −(ū₀ − e₁)⊗v₀ − v₀⊗(ū₀ − e₁), and the mean of −(ũ⊗ṽ + ṽ⊗ũ).
+   The last one is in L² because ṽ is. For the wake terms recall v₀ = z₀ − (ε𝓛z)₀. The second part has ‖r^{-1/2}(ε𝓛z)₀‖₂ ≤ C‖z₀‖_+, and |ū₀ − e₁| ≤ Cr^{-1/2}. For the first part use |ū₀ − e₁| ≤ C/r outside the wake with ‖z₀/r‖₂ ≤ C(‖∇z₀‖₂ + ‖r^{1/2}∂₁z₀‖₂), and in the wake the Hardy inequality along the parabolas y = c√x,
+   ∫∫g|z|²/x ≤ 16∫∫g x|∂₁z + (y/2x)∂₂z|², g = g(y/√x),
+   which holds because the area element grows like √x along them. So ‖T′‖₂ ≤ m‖z₀‖_+ + C‖f‖.
+3. *Extend by zero.* Extended by 0 into the disc, v′ solves the Oseen system in the whole plane with one more force, the traction σ on the wall. Split σ = P·(uniform force on the circle) + σ′ with σ′ = 0 on constants. Testing with fields supported near the cylinder bounds |P|, and |σ′(φ)| ≤ C‖∇φ‖₂, so σ′ = div T_σ with T_σ ∈ L².
+4. *Apply Lemma O* to T′ + T_σ, and add the uniform force. A unit uniform force produces ‖v₁‖₆ = 0.57 and ‖v₂‖₃ = 0.21 outside the cylinder (computed). The difference of the two solutions is a tempered solution of the homogeneous Oseen system, hence a polynomial, and the growth bounds of step 2 exclude all but 0. ∎
+
+**Why this works.** The wake deficit is borderline for every scale-invariant perturbation argument, which is why 901–905 needed a cut at R = 10⁴. Here nothing is perturbed. The multiplier already controls the full operator, and Oseen theory is used once, on a right side that is known to be in L².
+

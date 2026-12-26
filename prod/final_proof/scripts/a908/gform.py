@@ -11,7 +11,7 @@ nu=.04;log=lambda *a:print(*a,flush=True)
 KH,nxi,hs,eta=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]);STORE=len(sys.argv)>5;KB=int(os.environ.get('KB','5'));RM=float(os.environ.get('RM','600'));DEL=float(os.environ.get('DEL','.2'));C0=float(os.environ.get('C0','.002'));NT=int(os.environ.get('NT','30'))
 def knots():
     X=[1,1.5,2.5,4,10,20,48,100,200,400,600];Hh=[.09,.1,.18,.3,.5,.7,.9,1.1,1.6,2.8,4.];r=[float(os.environ.get('R0','1'))]
-    while r[-1]<RM: r.append(r[-1]+hs*np.interp(r[-1],X,Hh))
+    while r[-1]<RM: r.append(r[-1]+hs*(np.interp(r[-1],X,Hh) if r[-1]<600 else r[-1]*float(os.environ.get('GEO','.12'))))
     r=np.array(r);r[-1]=RM;return r
 rk=knots();ne=len(rk)-1;G=Outer(rk,[ne]*(KH+1),nxi=nxi,c0=2.8,Om=1.,log=log);nx=G.nx;H=2*KH+1;nb=nx*H
 # ---- polar derivatives of the total stream function at the quadrature nodes, harmonics 0..KB: [psi_r, psi_t/r, psi_rr, (psi_t/r)_r, psi_tt/r^2+psi_r/r, W_r, W_t/r]
@@ -74,7 +74,7 @@ def coeff(e0,e1):
     Q=np.einsum('ain,abnt->ibnt',Tm,Q,optimize=True);Q=np.einsum('ibnt,bjn->ijnt',Q,Tm,optimize=True);o=np.zeros((n,8,8,H*H))
     for i in range(8):
         for j in range(8): o[:,i,j]=Q[i,j]@TT[ty[i]][ty[j]]
-    dg=np.array([a*H+a for a in range(1,H)]);o[:,0,0][:,dg]-=C0;o[:,1,1][:,dg]-=C0;return o
+    dg=np.array([a*H+a for a in range(1,H)],int);o[:,0,0][:,dg]-=C0;o[:,1,1][:,dg]-=C0;return o
 def shapes(e0,e1):
     """polar fields of the local functions at the nodes: (cells-in-interval order) B[e][n] (q s, 8, 36)"""
     s=slice(e0*NQ,e1*NQ);m=e1-e0;t=1/G.tx_[s];tr,txx,trx,trr=[a[s] for a in (G.tr_,G.txx_,G.trx_,G.trr_)];ir=1/G.r[s];z=0*t;one=z+1
@@ -95,6 +95,36 @@ def cellidx(n):
         for j in range(PD+1): v=jm[a][n+j];o[:,j,a]=np.where(v>=0,np.arange(PD+1)*nb+v*H+a,-1)
     return o.ravel()
 CI=[cellidx(n) for n in range(nxi)]
+MEAN=int(os.environ.get('MEAN','0'))
+def meanblock(e):
+    """MEAN=1: the multiplier  J z = curl( psi - eps D_t psi + int eps'(s) <D_t psi>_theta ds ),  <> = angular mean.  Then J depends on z only (not on the gauge of psi) and J z = 0 on the wall also for fields with net swirl.
+    Returns the added block of the form for radial interval e (local ordering i*nb+v*H+a), not symmetrised"""
+    W=(PD+1)*nb;out=np.zeros((W,W));Bs=shapes(e,e+1)[0];jx=np.arange(PD+1);A_,B_=[],[]
+    for q in range(NQ):
+        l=e*NQ+q;r=G.r[l,0];th=G.th[l];lr=np.log(r);er=float(fe.derivative()(lr))/r;err=(float(fe.derivative(2)(lr))-float(fe.derivative()(lr)))/r**2;w=G.wx*G.tx_[l]
+        F=np.zeros((2,8,len(th),(PD+1)*nx))                 # fields of (radial index i, angular dof v) on this line, for even / odd k
+        for par,j in enumerate((G.je,G.jo)):
+            for n in range(nxi):
+                b=Bs[n].reshape(NQ,NQ,8,PD+1,PD+1)[q]                 # (s,8,i,j)
+                for jj in jx:
+                    v=j[n+jj]
+                    if v>=0: F[par,:,n*NQ:(n+1)*NQ,v::nx]+=b[:,:,:,jj].transpose(1,0,2)
+        b=np.einsum('iks,kt->ist',BF[:,:,l],ph).real;pr,pt,hrr,hrt,htt,_,_=b;c,s_=np.cos(th)[:,None],np.sin(th)[:,None]
+        ur,ut=pt,-pr;urr,utr=hrt,-hrr                                     # u_r = psi_t/r, u_t = -psi_r and their r-derivatives
+        # N.(sin,-cos) as a combination of the polar fields:  N = -D_t z + (grad U)^T z in Cartesian components, then rotated
+        px,py=pr*c-pt*s_,pr*s_+pt*c;U,V=py,-px;hxx=c*c*hrr-2*c*s_*hrt+s_*s_*htt;hyy=s_*s_*hrr+2*c*s_*hrt+c*c*htt;hxy=c*s_*(hrr-htt)+(c*c-s_*s_)*hrt;Ux,Uy,Vx,Vy=hxy,hyy,-hxx,-hxy;N=np.zeros((8,len(th),NT));hx,hy=c+0*U,s_+0*U
+        N[7]+=-hy;N[3]+=-U*hy;N[4]+=-V*hy;N[1]+=Ux*hy;N[0]+=-Vx*hy;N[6]+=-hx;N[2]+=-U*hx;N[3]+=-V*hx;N[1]+=-Uy*hx;N[0]+=Vy*hx
+        c,s_=c[:,0],s_[:,0];Tm=np.zeros((8,8,len(th)));Tm[0,0],Tm[0,1],Tm[1,0],Tm[1,1]=c,-s_,s_,c;Tm[6,6],Tm[6,7],Tm[7,6],Tm[7,7]=c,-s_,s_,c;Tm[5,5]=1;Tm[2,2],Tm[2,3],Tm[2,4]=c*c,-2*c*s_,s_*s_;Tm[4,2],Tm[4,3],Tm[4,4]=s_*s_,2*c*s_,c*c;Tm[3,2],Tm[3,3],Tm[3,4]=c*s_,c*c-s_*s_,-c*s_;N=np.einsum('ais,ast->ist',Tm,N)
+        al=np.zeros((NT,(PD+1)*nx,H));ar=al.copy();bt=al.copy();om=al.copy()
+        for par in (0,1):
+            f=F[par];wt=w[:,None];a0=(f[5]*wt).sum(0);a1=((ur*wt).T@f[0]+(ut*wt).T@f[1])/np.pi;a0/=np.pi;r0=(f[6]*wt).sum(0)/np.pi;r1=((ur*wt).T@f[2]+(urr*wt).T@f[0]+(ut*wt).T@f[3]+(utr*wt).T@f[1])/np.pi
+            n0=2*sum((N[i]*wt).T@f[i] for i in range(5));n1=2*sum((N[i]*wt).T@f[i] for i in (5,6,7));o0=-2*((f[2]+f[4])*wt).sum(0)
+            for a in range(H):
+                if hk[a]%2!=par: continue
+                al[:,:,a]=T1[a][:,None]*a0+T0[a][:,None]*a1;ar[:,:,a]=T1[a][:,None]*r0+T0[a][:,None]*r1;bt[:,:,a]=T0[a][:,None]*n0+T1[a][:,None]*n1;om[:,:,a]=T0[a][:,None]*o0
+        al=.5*(al-np.roll(al,NT//2,0));ar=.5*(ar-np.roll(ar,NT//2,0));ww=G.wr[l]*r*r/NT;R=lambda x:x.reshape(NT,-1);A_+=[ww*R(er*bt-nu*(err+er/r)*om),-ww*nu*er*R(om)];B_+=[R(al),R(ar)]
+    return np.concatenate(A_).T@np.concatenate(B_)
+FIRST=[]
 def eliminate(store=False,report=True):
     """block elimination line by line; returns per-line negative counts, smallest scaled pivots, line numbers, factors"""
     W=(PD+1)*nb;S=np.zeros((W,W));neg,mn,pos,fac=[],[],[],[];t0=time.time();CHK=4;NL=G.NR
@@ -102,8 +132,10 @@ def eliminate(store=False,report=True):
         e1=min(ne,e0+CHK);E=element(e0,e1)
         for e in range(e0,e1):
             I=np.concatenate([(ix[:,None]*W+ix[None]).ravel()[np.outer(ix>=0,ix>=0).ravel()] for ix in CI]);Vv=np.concatenate([E[e-e0,n].ravel()[np.outer(ix>=0,ix>=0).ravel()] for n,ix in enumerate(CI)]);S+=np.bincount(I,Vv,W*W).reshape(W,W)
+            if MEAN: Mb=meanblock(e);S+=.5*(Mb+Mb.T)
             for q in range(1 if e<ne-1 else PD+1):
                 l=e+q
+                if l<2: FIRST.append((l,S[:nb].copy()))
                 if 2<=l<NL-2:                                       # zero data at both ends
                     P=.5*(S[:nb,:nb]+S[:nb,:nb].T);d=1/np.sqrt(abs(np.diag(P)));lam,V=np.linalg.eigh(P*d[:,None]*d);neg.append(int((lam<0).sum()));mn.append(abs(lam).min());pos.append(l);Z=V.T@(S[:nb,nb:]*d[:,None]);S[nb:,nb:]-=Z.T@(Z/lam[:,None])
                     if store: fac.append((l,(d[:,None]*V).astype(np.float32),lam.astype(np.float32),S[:nb,nb:].astype(np.float32)))
