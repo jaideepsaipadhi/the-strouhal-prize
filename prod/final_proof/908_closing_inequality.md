@@ -188,3 +188,22 @@ How it is used. The unknowns are the moments, which neighbouring cells share on 
 One term has a large coefficient, ε|D_tz − Sz|² with ε up to 18. For it keep only a lower-degree projection Π_p, p < q. If the coefficients are polynomials of degree q − p up to an error δ, then Π_p does not see u′ up to δ.
 I estimate 10 to 30 minutes per elimination at degree 5 or 6. High harmonics and the region beyond the table are then done by hand: for k ≥ 1 one has ν|∇z|² + ε|D_tz|² ≥ k²Ω²|z|²/(|ū|²/ν + 1/ε) at every point (time average), which beats the strain where |S| is small.
 
+## 10. The computations behind the numbers
+**A new exterior solver.** The flow beyond r = 48 used to come from one old finite-difference code. `osg2.py` solves the same nonlinear problem with splines in (ln r, a wake-adapted angle), out to r = 10⁷, starting from an empty guess: 7 Newton steps, residual 3·10⁻¹⁴. Each oscillating harmonic is matched to its exact potential-flow tail. It confirms the old orbit: the velocity mismatch at r = 48 was 2.5·10⁻⁶ in the mean and 4·10⁻⁷ in the first harmonic.
+
+**A better orbit.** The two solutions now overlap on 44 < r < 48 and are blended there. In the dual norm that counts in §4:
+
+| part of ‖F(ū)‖_{Z′} | before | now |
+|---|---|---|
+| r < 48 | 4.5·10⁻⁷ | 1.9·10⁻⁷ |
+| gluing | about 3·10⁻⁶ (interface, old measure) | 4.4·10⁻⁷ |
+
+The outer flow itself adds about 1·10⁻⁷ for k ≥ 1. For the steady part its residual is known only up to r ≈ 1,000 (6·10⁻⁸ there). Beyond that the wake needs explicit asymptotics; this is not done.
+So ‖F(ū)‖_{Z′} is about **5·10⁻⁷**. Two or three more overlap cycles would lower it further.
+
+**A direct solver for the linearised equation.** The 35 certificates were first computed as before (interior solver, exterior solver, exchange at the interface). Two checks on the whole exterior then showed errors that the old check inside r < 48 could not see:
+- The angular Fourier coefficients of the functionals were computed with too few nodes and were wrong for |m| > 64. Fixed; this also makes the interior residuals several times smaller than in 907.
+- With the interface solved to 0.7 %, the glued fields still have residuals of order 1 at r ≈ 48, because the x_i are large. **So the earlier statement that a 1 % interface defect is harmless was wrong.**
+
+`gsolve.py` removes this. It is the elimination of §8 applied to the equation itself: whole exterior, harmonics 0 to 5 coupled (6 to 8 in a second pass), net swirl and frequency included, all 35 right-hand sides at once, 4 to 5 minutes. One pass reduces the residual by a factor 10⁵ in its own space. From now on complete certificate sets cost minutes, not hours.
+

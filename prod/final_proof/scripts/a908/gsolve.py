@@ -1,6 +1,6 @@
 """908: direct solution of the linearised equation on the whole exterior,  L d + w d_tau ubar = -rho_i  (all certificates at once), in the wake-adapted spline space of gform.py, harmonics |k|<=KT fully coupled, net swirl
  and frequency included as border unknowns.  One block elimination from the cylinder outwards.  Used to correct the glued certificates (certres4.py): x_i <- x_i + d_i, dOm_i <- dOm_i + w_i.
- usage: gsolve.py KSET nxi hs NIT      (KSET = highest harmonic, or a list such as 6,7,8: only these harmonics are coupled and corrected)      env g6 (PCLEAN unset), ORB BASE KB=8 NT=24 R0=1 RM ; writes /tmp/w908/corr.npz (spline coefficients, dOm) ; START=file continues from there"""
+ usage: gsolve.py KSET nxi hs NIT      (KSET = highest harmonic, or a list such as 6,7,8: only these harmonics are coupled and corrected)      env g6 (PCLEAN unset), ORB BASE KB=8 NT=24 R0=1 RM ; writes /tmp/w908/corr.npz (spline coefficients, dOm) ; START=file (same grid) continues from there ; CORR=files: other corrections already part of x_i ; output file OUTC"""
 import sys,os;KS=list(range(int(sys.argv[1])+1)) if ',' not in sys.argv[1] else [int(v) for v in sys.argv[1].split(',')];KT=max(KS);KC=8;NIT=int(sys.argv[4]);sys.argv=['gform.py',str(KT),sys.argv[2],sys.argv[3],'0']
 exec(open('gform.py').read().split("if __name__=='__main__':")[0])
 if KS!=list(range(KT+1)):                                                              # keep only the time functions of the chosen harmonics
@@ -8,8 +8,13 @@ if KS!=list(range(KT+1)):                                                       
 ci={k:[a for a in range(H) if hk[a]==k] for k in KS}
 from common import *
 from gmode import Modes
-KX=8;ETA,C0_=.3,.002;CL=np.load(os.environ.get('CERT','/tmp/w908/cert_list.npz'),allow_pickle=True);files=[str(f) for f in CL['files']];n=len(files);be_=np.sqrt(CL['beta']);dO=np.array(CL['dOm']);XO=CL['X'];nq,ns=G.th.shape;R=G.r[:,0];ni=int((R<48).sum());n4=int((R<44).sum())
-src=open('certres4.py').read();KBF=KB;KB=8;exec(src[src.index("zz=np.load(os.environ['ORB'])"):src.index("from scipy.linalg.blas import dsbmv")]);gg=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]))
+ORBIT=int(os.environ.get('ORBIT','0'));KX=11 if ORBIT else 8;KC=KX;ETA,C0_=.3,.002;                    # ORBIT=1: Newton correction of the glued orbit itself, right-hand side -F(ubar)
+CL=np.load(os.environ.get('CERT','/tmp/w908/cert_list.npz'),allow_pickle=True);files=[str(f) for f in CL['files']];n=len(files);be_=np.sqrt(CL['beta']);dO=np.array(CL['dOm']);XO=CL['X'];nq,ns=G.th.shape;R=G.r[:,0];ni=int((R<48).sum());n4=int((R<44).sum())
+src=open("certres4.py").read();CT=np.complex64;KBF=KB;KB=11 if ORBIT else 8;CT=np.complex128 if ORBIT else np.complex64;exec(src[src.index("zz=np.load(os.environ['ORB'])"):src.index("from scipy.linalg.blas import dsbmv")]);exec(src[src.index("CO=[np.load"):src.index("g=lambda f,k:(f[k]")]);dO=dO+(0 if ORBIT else COw)
+if ORBIT:
+    n=1;dO=np.zeros(1)
+    if CO is not None: U=U+corr_nodes(0);Om=Om+float(COw[0])
+gg=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]))
 def real(rows):
     """complex one-sided harmonic rows (list k -> (NR,nx)) to the real time functions"""
     o=np.zeros((G.NR,nx,H))
@@ -28,9 +33,22 @@ def weak(x,d,i):
             fr-=gg(U[2],l)*gg(x[1],h)+gg(x[2],h)*gg(U[1],l);ft+=gg(U[2],l)*gg(x[0],h)+gg(x[2],h)*gg(U[0],l)
         fr+=1j*k*(Om*x[0,k]+d*U[0,k]);ft+=1j*k*(Om*x[1,k]+d*U[1,k]);w=nu*(x[2,k]-(Md.om(i,k,R,xi=G.xi) if i is not None and k<=Md.KH else 0));rows.append(G.adj(k,fr*G.dA*2,ft*G.dA*2,w*G.dA*2))
     return real(rows)
+if ORBIT:
+    def weak(x,d,i):
+        V=U+x;rows=[]
+        for k in KS:
+            fr=np.zeros((nq,ns),complex);ft=fr.copy()
+            for l in range(-KB,KB+1):
+                h=k-l
+                if abs(h)<=KB: fr-=gg(V[2],l)*gg(V[1],h);ft+=gg(V[2],l)*gg(V[0],h)
+            if k: fr+=1j*k*(Om+d)*V[0,k];ft+=1j*k*(Om+d)*V[1,k]
+            rows.append(G.adj(k,fr*G.dA*2,ft*G.dA*2,nu*V[2,k]*G.dA*2))
+        return real(rows)
 def cert(i):
-    z=np.load(files[i]);c=z['c'];Kc=(c.shape[0]-1)//2;kx=min(KX,Kc);f=spec(C1.basis,c[Kc:Kc+kx+1].astype(complex),m1,R[:ni]);return glue(tonodes(f,m1,abs(m1)<=140,KX),outer_nodes(CL['rk'],int(CL['nxi']),PC,nc,getc(i),KX,False))[0]
-nc_=nc;od=[a for a in range(H) if hk[a]%2==1];ns_=len(od);E=np.zeros((nb,ns_))
+    if ORBIT: return np.zeros((3,KX+1,nq,ns),complex)
+    z=np.load(files[i]);c=z['c'];Kc=(c.shape[0]-1)//2;kx=min(KX,Kc);f=spec(C1.basis,c[Kc:Kc+kx+1].astype(complex),m1,R[:ni]);return glue(tonodes(f,m1,abs(m1)<=140,KX),outer_nodes(CL['rk'],int(CL['nxi']),PC,nc,getc(i),KX,False))[0]+(corr_nodes(i) if CO is not None else 0)
+LOCAL=int(os.environ.get('LOCAL','0'))                                           # LOCAL=1: correction supported in the annulus R0<r<RM (no swirl, no change of frequency)
+nc_=nc;od=[a for a in range(H) if hk[a]%2==1 and not LOCAL];ns_=len(od);E=np.zeros((nb,ns_))
 for q,a in enumerate(od): E[a::H,q]=1.
 def coeff(e0,e1):                                                      # bilinear form of L (test field i, trial field j), polar fields as in gform.shapes
     s=slice(e0*NQ,e1*NQ);b=np.einsum('ikqs,kt->iqst',BF[:,:,s],ph,optimize=True).real;m=b.shape[1]*b.shape[2];b=b.reshape(7,m,NT);Ur,Ut=b[1],-b[0];ze=-(b[2]+b[4]);o=np.zeros((m,8,8,H*H));one=np.ones((m,NT))
@@ -38,8 +56,8 @@ def coeff(e0,e1):                                                      # bilinea
     return o
 def solve_all(rhs):
     """rhs: (NR,nx,H,nr).  Returns coefficients (NR,nx,H,nr) and w (nr)"""
-    nr=rhs.shape[3];dc=real([G.adj(k,1j*k*U[0,k]*G.dA*2,1j*k*U[1,k]*G.dA*2,0*G.dA) for k in KS]).reshape(G.NR,nb);nbd=ns_+1;W=(PD+1)*nb;S=np.zeros((W,W));pad=lambda a:np.concatenate([a,np.zeros((PD+1,)+a.shape[1:])]);Rh=pad(rhs.reshape(G.NR,nb,nr).copy());D_=pad(dc)*(1 in KS)                                      # the frequency is an unknown only together with the first harmonic
-    cb_=np.zeros((nbd,nbd));rb=np.zeros((nbd,nr));cb_[ns_,ns_]=0. if 1 in KS else 1.;cb_[:ns_,ns_]=E.T@(D_[0]+D_[1]);cb_[ns_,:ns_]=cb_[:ns_,ns_];rb[:ns_]=E.T@(Rh[0]+Rh[1]);D_[:2]=0;D_[G.NR-2:]=0;Rh[:2]=0;Rh[G.NR-2:]=0
+    nr=rhs.shape[3];dc=real([G.adj(k,1j*k*U[0,k]*G.dA*2,1j*k*U[1,k]*G.dA*2,0*G.dA) for k in KS]).reshape(G.NR,nb);nbd=ns_+1;W=(PD+1)*nb;S=np.zeros((W,W));pad=lambda a:np.concatenate([a,np.zeros((PD+1,)+a.shape[1:])]);Rh=pad(rhs.reshape(G.NR,nb,nr).copy());D_=pad(dc)*(1 in KS and not LOCAL)                                      # the frequency is an unknown only together with the first harmonic
+    cb_=np.zeros((nbd,nbd));rb=np.zeros((nbd,nr));cb_[ns_,ns_]=0. if 1 in KS and not LOCAL else 1.;cb_[:ns_,ns_]=E.T@(D_[0]+D_[1]);cb_[ns_,:ns_]=cb_[:ns_,ns_];rb[:ns_]=E.T@(Rh[0]+Rh[1]);D_[:2]=0;D_[G.NR-2:]=0;Rh[:2]=0;Rh[G.NR-2:]=0
     Bc=np.zeros((W,nbd));Br=np.zeros((nbd,W));Rl=np.zeros((W,nr))
     for q in range(PD+1): Bc[q*nb:(q+1)*nb,ns_]=D_[q];Br[ns_,q*nb:(q+1)*nb]=D_[q];Rl[q*nb:(q+1)*nb]=Rh[q]
     st=[];t0=time.time();NL=G.NR;CHK=int(os.environ.get('CHK','3'));cmax=0
@@ -60,7 +78,7 @@ def solve_all(rhs):
                 if l+PD+1<len(D_): Bc[-nb:,ns_]=D_[l+PD+1];Br[ns_,-nb:]=D_[l+PD+1];Rl[-nb:]=Rh[l+PD+1]
     y=np.linalg.solve(cb_,rb);x=np.zeros((NL+PD,nb,nr))
     for l,Zu,Zb,Zr in st[::-1]: x[l]=Zr-Zb@y-Zu@x[l+1:l+PD+1].reshape(PD*nb,nr)
-    x=x[:NL];x[:2]=(E@y[:ns_])[None];log('elimination %.0fs, largest entry of U-factor %.1e, |swirl| %.1e, |w| %.1e'%(time.time()-t0,cmax,abs(y[:ns_]).max(),abs(y[ns_:]).max()));return x.reshape(NL,nx,H,nr),y[ns_]
+    x=x[:NL];x[:2]=(E@y[:ns_])[None];log('elimination %.0fs, largest entry of U-factor %.1e, |swirl| %.1e, |w| %.1e'%(time.time()-t0,cmax,abs(y[:ns_]).max(initial=0),abs(y[ns_:]).max()));return x.reshape(NL,nx,H,nr),y[ns_]
 if __name__=='__main__':
     log('unknowns %d, lines %d, block %d'%(G.NR*nb,G.NR,nb));st_=os.environ.get('START');d=np.zeros((n,G.NR,nx,2*KC+1));w=np.zeros(n)
     if st_: q=np.load(st_);assert np.allclose(q['rk'],rk) and int(q['nxi'])==nxi;d[...,:q['c'].shape[3]]=q['c'];w=q['w'].copy();del q
@@ -73,11 +91,11 @@ if __name__=='__main__':
             for k in range(KC+1): a=EV(k,cplx(d[i],k));[x[q,k].__iadd__(a[q]) for q in range(3)]
             o[...,i]=weak(x,dO[i]+w[i],i)
         return o
-    for it in range(NIT+1):
+    for it in range(NIT+(0 if os.environ.get('NOCHECK') else 1)):
         t1=time.time();r=allres();q=r.copy();q[:2]=0;q[-2:]=0;log('iteration %d: |rows| of the certificates (max, median) %.2e %.2e (%.0fs)'%(it,np.linalg.norm(q.reshape(-1,n),axis=0).max(),np.median(np.linalg.norm(q.reshape(-1,n),axis=0)),time.time()-t1))
         if it==NIT: break
         x,y=solve_all(-r);
         for k in KS:
             for a,b_ in zip(ci[k],([0] if k==0 else [2*k-1,2*k])): d[...,b_]+=np.moveaxis(x[:,:,a],2,0)
-        w+=y;np.savez('/tmp/w908/corr.npz',c=d.astype(np.float32),w=w,rk=rk,nxi=nxi,PD=PD,KH=KC,lam=Md.lam,c0=2.8);log('   correction: |w| '+' '.join('%.1e'%v for v in y))
+        w+=y;np.savez(os.environ.get('OUTC','/tmp/w908/corr.npz'),c=d.astype(np.float64 if ORBIT else np.float32),w=w,rk=rk,nxi=nxi,PD=PD,KH=KC,lam=Md.lam,c0=2.8);log('   correction: |w| '+' '.join('%.1e'%v for v in y))
     log('ALLDONE')
