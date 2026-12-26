@@ -4,7 +4,7 @@ from common import *
 from gamlin import *
 from gmode import Modes
 from svdg import pack
-log=lambda *a:print(*a,flush=True);Md=Modes('glob');n=Md.n;C=gc._core_for(SPEC0%1);OD='/tmp/w908/gc';z=np.load(OD+'/y0_00.npz');Kin=(z['c'].shape[0]-1)//2;Ga=Gam('a',C.M,C.basis,Kin,log=log);G=Ga.G;KO=G.K;r=G.r[:,0];nu_=.04
+log=lambda *a:print(*a,flush=True);Md=Modes(os.environ.get('MODES','glob35'));n=Md.n;C=gc._core_for(SPEC0%1);OD='/tmp/w908/gc';z=np.load(OD+'/y0_00.npz');Kin=(z['c'].shape[0]-1)//2;Ga=Gam('a',C.M,C.basis,Kin,log=log);G=Ga.G;KO=G.K;r=G.r[:,0];nu_=.04
 def forcing(i):
     o=np.zeros(G.N,complex)
     for k in range(KO+1):

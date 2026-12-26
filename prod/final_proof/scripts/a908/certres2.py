@@ -7,7 +7,7 @@ if not FINAL:
     from common import *
     from gmode import Modes
     import scipy.linalg as sl
-    Md=Modes('glob');K=16;zz=np.load(os.environ['ORB']);cb=padK(zz['c'],K);Om=float(zz['Om']);C=gc._core_for(SPEC%K);C1=gc._core_for(SPEC0%1);M=C.M;rq,wq=np.asarray(C.rq),np.asarray(C.wq);mv=np.arange(-M,M+1)[:,None]
+    Md=Modes(os.environ.get('MODES','glob35'));K=16;zz=np.load(os.environ['ORB']);cb=padK(zz['c'],K);Om=float(zz['Om']);C=gc._core_for(SPEC%K);C1=gc._core_for(SPEC0%1);M=C.M;rq,wq=np.asarray(C.rq),np.asarray(C.wq);mv=np.arange(-M,M+1)[:,None]
     bc_=np.array([np.asarray(C.basis.eval(np.array([r0]),d))[0] for r0 in (1.,float(C.basis.nodes[-1])) for d in (0,1)]);N0=sl.null_space(bc_,rcond=1e-12);B=[np.asarray(C.basis.eval(rq,d)).T for d in range(3)];ir=1/rq;W=2*np.pi*rq*wq;V=[N0.T@B[0],N0.T@B[1]];n0=N0.shape[1];HI=[]
     for m in range(M+1):
         X=[N0.T@v for v in (m*(B[1]*ir-B[0]*ir**2),B[2],(m*m*B[0]*ir-B[1])*ir,m*(B[1]-B[0]*ir)*ir)];GH=sum((v*W)@v.T for v in X);GL=sum((v*W)@v.T for v in (N0.T@(m*B[0]*ir),N0.T@B[1]));h=[]

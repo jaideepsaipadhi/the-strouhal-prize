@@ -59,24 +59,27 @@ f=spec(Cg.basis,cb,mg,R[:ni],True);BFi=tonodes(f,mg,abs(mg)<=200,KB);b=np.load('
 def getb(k,NRk,nx): q=b['c'][off[0]:off[0]+NRk*nx].reshape(NRk,nx);off[0]+=NRk*nx;return q
 BFo,trb,th0,Tx0=outer_nodes(b['rk'],int(b['nxi']),int(b['tpd']),b['nend'],getb,KB,True);U=BFi+BFo;del BFi,BFo
 def own(x): return x
-ba=np.load('/tmp/w908/base_a.npz');Ga=osg1.Outer(ba['rk'],[int(x) for x in ba['nend']],nxi=int(ba['nxi']),c0=float(ba['c0']),Om=float(ba['Om']),log=lambda *a:0);Md=Modes('glob')
-fac=[]
+ba=np.load('/tmp/w908/base_a.npz');Ga=osg1.Outer(ba['rk'],[int(x) for x in ba['nend']],nxi=int(ba['nxi']),c0=float(ba['c0']),Om=float(ba['Om']),log=lambda *a:0);Md=Modes(os.environ.get('MODES','glob35'))
+from scipy.linalg.blas import dsbmv
+fac=[];BO={}                                                                       # BO[k] (odd k): the extra test field with net swirl, psi = 1 on the cylinder and 0 at infinity: (H e, H_ee - e'H H^-1 H e, H^-1 H e)
 for k in range(KT+1):
     kl,K_,M_=lowmats(G,k,[k]);a=2*G.nx;N_=(G.NRk[k]-2)*G.nx;ab=(2*(ETA*K_+(C0 if k else 0)*M_))[:,a:N_].copy()
     for q in range(1,kl+1): ab[q,N_-a-q:]=0
     fac.append(cholesky_banded(ab,lower=True,overwrite_ab=True,check_finite=False))
-g=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]));rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));ED=[1,3,10,30,44,52,60,100,200,400,RM];RR=[];SS=[]
+    if k%2: e=np.zeros(K_.shape[1]);e[:a]=1.;h=dsbmv(kl,2.,np.asfortranarray(ETA*K_+C0*M_),e,lower=1);hi=h[a:N_];q=cho_solve_banded((fac[k],True),hi,check_finite=False);BO[k]=(q,h[:a].sum()-hi@q)
+g=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]));rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));ED=[1,3,10,30,44,52,60,100,200,400,RM];RR=[];SS=[];SW=[]
 i0,i1=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,n)
 for i in range(i0,i1):
     t0=time.time();z=np.load(files[i]);c=z['c'];Kc=(c.shape[0]-1)//2;kx=min(KX,Kc);c=c[Kc:Kc+kx+1].astype(complex);f=spec(C1.basis,c,m1,np.r_[R[:ni],48.]);x=tonodes([a[:,:,:ni] for a in f[:3]],m1,abs(m1)<=140,KX)
-    xo,tr,_,_=outer_nodes(ba['rk'],int(ba['nxi']),5,ba['nend'],lambda k,NRk,nx:Ga.get(XO[i],k),KX,False);lf,J=lift(f[3][:,:,-1],f[4][:,:,-1],m1,tr,th0,Tx0,KX);x+=xo+lf;ju=np.sqrt(sum((abs(ml*q)**2).sum() for q in J[:1])/48**2+(abs(J[1])**2).sum());ref=np.sqrt((abs(f[0][:,:,-1])**2).sum()+(abs(f[1][:,:,-1])**2).sum());d=float(dO[i]);rows=[]
+    xo,tr,_,_=outer_nodes(ba['rk'],int(ba['nxi']),5,ba['nend'],lambda k,NRk,nx:Ga.get(XO[i],k),KX,False);lf,J=lift(f[3][:,:,-1],f[4][:,:,-1],m1,tr,th0,Tx0,KX);x+=xo+lf;ju=np.sqrt(sum((abs(ml*q)**2).sum() for q in J[:1])/48**2+(abs(J[1])**2).sum());ref=np.sqrt((abs(f[0][:,:,-1])**2).sum()+(abs(f[1][:,:,-1])**2).sum());d=float(dO[i]);rows=[];sw=np.zeros(KT+1,complex)
     for k in range(KT+1):
         fr=np.zeros((nq,ns),complex);ft=fr.copy()
         for l in range(-KB,KB+1):
             h=k-l
             if abs(h)>KX: continue
             fr-=g(U[2],l)*g(x[1],h)+g(x[2],h)*g(U[1],l);ft+=g(U[2],l)*g(x[0],h)+g(x[2],h)*g(U[0],l)
-        fr+=1j*k*(Om*x[0,k]+d*U[0,k]);ft+=1j*k*(Om*x[1,k]+d*U[1,k]);w=nu*(x[2,k]-(Md.om(i,k,R,xi=G.xi) if k<=Md.KH else 0));rows.append(G.adj(k,fr*G.dA*2,ft*G.dA*2,w*G.dA*2).ravel()[2*G.nx:(G.NRk[k]-2)*G.nx])
-    so=[cho_solve_banded((fac[k],True),q,check_finite=False) for k,q in enumerate(rows)];e=[(q.conj()*s).real*(1 if k==0 else 2) for k,(q,s) in enumerate(zip(rows,so))];pr=sum(a.reshape(-1,G.nx).sum(1) for a in e);RR.append(rows);SS.append(so)
-    log('x_%02d: relative velocity jump at 48 %.1e ; |rho|_* = %.4f ; by harmonic '%(i,ju/ref,sum(a.sum() for a in e)**.5)+' '.join('%.3f'%max(a.sum(),0)**.5 for a in e)+' ; by r '+' '.join('%g:%.3f'%(p,max(pr[(rl>=p)&(rl<q)].sum(),0)**.5) for p,q in zip(ED,ED[1:]))+' (%.0fs)'%(time.time()-t0))
-Gm=np.array([[sum((1 if k==0 else 2)*np.vdot(a[k],s[k]).real for k in range(KT+1)) for s in SS] for a in RR]);b_=be[i0:i1];print('R^2 on the whole exterior: %.4f'%np.linalg.eigvalsh(Gm*b_[:,None]*b_)[-1])
+        fr+=1j*k*(Om*x[0,k]+d*U[0,k]);ft+=1j*k*(Om*x[1,k]+d*U[1,k]);w=nu*(x[2,k]-(Md.om(i,k,R,xi=G.xi) if k<=Md.KH else 0));q=G.adj(k,fr*G.dA*2,ft*G.dA*2,w*G.dA*2).ravel();rows.append(q[2*G.nx:(G.NRk[k]-2)*G.nx])
+        if k%2: sw[k]=(q[:2*G.nx].sum()-BO[k][0]@rows[k])/BO[k][1]**.5
+    so=[cho_solve_banded((fac[k],True),q,check_finite=False) for k,q in enumerate(rows)];e=[(q.conj()*s).real*(1 if k==0 else 2) for k,(q,s) in enumerate(zip(rows,so))];pr=sum(a.reshape(-1,G.nx).sum(1) for a in e);RR.append(rows);SS.append(so);SW.append(sw)
+    log('x_%02d: relative velocity jump at 48 %.1e ; |rho|_* = %.4f ; by harmonic '%(i,ju/ref,sum(a.sum() for a in e)**.5)+' '.join('%.3f'%max(a.sum(),0)**.5 for a in e)+' ; by r '+' '.join('%g:%.3f'%(p,max(pr[(rl>=p)&(rl<q)].sum(),0)**.5) for p,q in zip(ED,ED[1:]))+' ; swirl %.4f (%.0fs)'%(np.linalg.norm(sw)*2**.5,time.time()-t0))
+Gm=np.array([[sum((1 if k==0 else 2)*np.vdot(a[k],s[k]).real for k in range(KT+1)) for s in SS] for a in RR]);SW=np.array(SW);Gm=Gm+2*(SW.conj()@SW.T).real;b_=be[i0:i1];print('R^2 on the whole exterior: %.4f'%np.linalg.eigvalsh(Gm*b_[:,None]*b_)[-1])

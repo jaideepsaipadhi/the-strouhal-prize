@@ -21,7 +21,18 @@ def solve0(b):
     return x
 dot=lambda f,x:float((f[2:-2]*x[2:-2]).sum()+sum(f[0,0,a]*x[0,0,a] for a in od))
 if TAGO!='none':
-    zo=np.load('/tmp/w908/gmodes_%s.npz'%TAGO);be=np.maximum(.3-zo['lam'],0);assert np.allclose(zo['rk'],rk) and int(zo['nxi'])==nxi;U=[Vx(c.astype(float)) for c in zo['c']];WU=[solve0(u) for u in U];Mi=np.linalg.inv(np.diag(1/be)+np.array([[dot(u,w) for w in WU] for u in U]));log('update rank %d'%len(U))
+    from gmode import Modes
+    Md=Modes(TAGO);be=np.maximum(.3-Md.lam,0);U=[]
+    for i in range(Md.n):                                                     # functionals by quadrature (works on any grid)
+        u=np.zeros(shp)
+        for k in range(min(KH,Md.KH)+1):
+            w=G.adj(k,0*G.dA,0*G.dA,nu*Md.om(i,k,G.r[:,0],xi=G.xi)*G.dA*2)
+            if k==0: u[:,:,0]=w.real
+            else: u[:,:,2*k-1]=2**.5*w.real;u[:,:,2*k]=-2**.5*w.imag
+        t=u[:2].sum((0,1));u[:2]=0;u[-2:]=0
+        for a in od: u[0,0,a]=t[a]
+        U.append(u)
+    WU=[solve0(u) for u in U];Mi=np.linalg.inv(np.diag(1/be)+np.array([[dot(u,w) for w in WU] for u in U]));log('update rank %d'%len(U))
 def slv(b):
     x=solve0(b)
     if TAGO!='none': x=x-np.tensordot(Mi@np.array([dot(b,w) for w in WU]),np.array(WU),1)
@@ -36,8 +47,8 @@ for j in range(NS):
         for ci,qi in zip(c,Qs): w-=ci*qi
     Vw=Vx(w);n_=dot(Vw,w)**.5;bt.append(n_);Qs.append(w/n_);Vs.append(Vw/n_)
     if j%20==19 or j==NS-1:
-        th,Z=sl.eigh_tridiagonal(al,bt[:-1]);lam=eta+1/th;res=abs(bt[-1]*Z[-1])/th;I=[i for i in np.argsort(lam) if 0<th[i] and lam[i]<LMAX+.15];log('step %d: '%(j+1)+' '.join('%.2f(%.0e)'%(lam[i],res[i]) for i in I[:44])+' (%.0fs)'%(time.time()-t0))
-I=[i for i in I if lam[i]<LMAX];F=np.array([sum(Z[j,i]*Qs[j] for j in range(NS)) for i in I]);np.savez('/tmp/w908/gmodes_%s.npz'%TAGN,lam=lam[I],res=res[I],c=F.astype(np.float32),rk=rk,nxi=nxi,PD=PD,KH=KH,c0=2.8,Om=Om,C0=C0,DEL=DEL)
+        th,Z=sl.eigh_tridiagonal(al,bt[:-1]);lam=eta+1/th;res=abs(bt[-1]*Z[-1])/th;I=[i for i in np.argsort(lam) if 0<th[i] and lam[i]<LMAX+.15];NB=[i for i in range(len(th)) if th[i]<0 and res[i]>-1e-1*abs(1) and abs(bt[-1]*Z[-1][i])<.05*abs(th[i])];log('   below the shift: '+' '.join('%.2f'%lam[i] for i in NB)) if NB else 0;log('step %d: '%(j+1)+' '.join('%.2f(%.0e)'%(lam[i],res[i]) for i in I[:44])+' (%.0fs)'%(time.time()-t0))
+I=NB+[i for i in I if lam[i]<LMAX];F=np.array([sum(Z[j,i]*Qs[j] for j in range(NS)) for i in I]);np.savez('/tmp/w908/gmodes_%s.npz'%TAGN,lam=lam[I],res=res[I],c=F,rk=rk,nxi=nxi,PD=PD,KH=KH,c0=2.8,Om=Om,C0=C0,DEL=DEL)
 gr=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(G.NR)]))
 for i,f in zip(I,F):
     d=np.maximum(f*Vx(f),0).sum(1);p=d.sum(1);print('lam %.2f : centre r=%.1f ; harmonics '%(lam[i],np.exp((p*np.log(gr)).sum()/p.sum()))+' '.join('%.2f'%d[:,hk==k].sum() for k in range(KH+1))+' ; swirl '+' '.join('%.2f'%f[0,0,a] for a in od))

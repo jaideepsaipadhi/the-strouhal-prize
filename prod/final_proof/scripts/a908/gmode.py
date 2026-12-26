@@ -6,7 +6,16 @@ def geo(rho,xi,c0=2.8):
     for _ in range(80): b=b-(np.sinh(b)/b-tg)/((b*np.cosh(b)-np.sinh(b))/b**2)
     sh,ch=np.sinh(b),np.cosh(b);g=sh/b;g1=(b*ch-sh)/b**2;g2=sh/b-2*ch/b**2+2*sh/b**3;b1=g/(2*g1);b2=b1*(g1**2-g*g2)/(2*g1**2);c1,c2=-c/2,c/4;z=xi[None];S,H=np.sinh(b*z),np.cosh(b*z);A=c/b;A1=c1/b-c*b1/b**2;A2=c2/b-2*c1*b1/b**2-c*b2/b**2+2*c*b1**2/b**3
     return r,A*S,c*H,c*b*S,A1*S+A*b1*z*H,c1*H+c*b1*z*S,A2*S+2*A1*b1*z*H+A*(b2*z*H+b1**2*z*z*S)
-class Modes:
+def Modes(tag='glob'):
+    z=np.load('/tmp/w908/gmodes_%s.npz'%tag,allow_pickle=True)
+    return Union([(str(t),int(i)) for t,i in z['parts']]) if 'parts' in z.files else Modes1(tag)
+class Union:
+    """functionals taken from several mode files (possibly on different grids); beta_i = .3 - lam_i"""
+    def __init__(s,parts):
+        s.M={t:Modes1(t) for t,_ in parts};s.p=parts;s.n=len(parts);s.lam=np.array([s.M[t].lam[i] for t,i in parts]);s.KH=max(m.KH for m in s.M.values());s.rmax=max(m.rk[-1] for m in s.M.values())
+    def om(s,i,k,r,xi=None,G=None): t,j=s.p[i];return s.M[t].om(j,k,r,xi=xi,G=G)
+    def fourier(s,i,k,r,M): t,j=s.p[i];return s.M[t].fourier(j,k,r,M)
+class Modes1:
     def __init__(s,tag='glob'):
         z=np.load('/tmp/w908/gmodes_%s.npz'%tag);s.c=z['c'];s.lam=z['lam'];s.rk=z['rk'];s.nxi=int(z['nxi']);s.p=p=int(z['PD']);s.KH=int(z['KH']);s.n=len(s.lam);kn=np.log(s.rk);s.t=np.r_[[kn[0]]*p,kn,[kn[-1]]*p];s.tx=np.r_[[0.]*p,np.linspace(0,1,s.nxi+1),[1.]*p];s.nx=len(s.tx)-p-3
         g,w=np.polynomial.legendre.leggauss(7);e=np.linspace(0,1,s.nxi+1);s.xi=(e[:-1,None]+np.diff(e)[:,None]*(g+1)/2).ravel();s.wx=(np.diff(e)[:,None]*w/2).ravel()

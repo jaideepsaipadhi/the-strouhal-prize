@@ -69,21 +69,23 @@ The fixed point is taken in the space of *forces*. That is why no regularity is 
 
 ## 5. The abstract part v = Jz₀ is small
 Write g = f − 2Σβ_i^{1/2}c_ie_i. Subtracting the certificates gives Lv = g, and ‖g‖_{Z′} ≤ F + 2E|c| ≤ (1+E)F, where E² is the largest eigenvalue of the matrix of the β_i^{1/2}e_i in Z′.
-Three quadratic-form constants enter, all of the same type as (A) and checked by the same computation:
-‖(Jz)~‖₂ ≤ j₂‖z‖_+ for the harmonics k ≠ 0, ∫|S||Jz|² ≤ μ²‖z‖_+², and E.
+Three constants enter. Each is the largest ratio of two quadratic forms in z₀, so each is checked by the same elimination as (A):
+‖(Jz)~‖₂ ≤ j₂‖z‖_+ for the harmonics k ≠ 0; ∫|S||Jz|² ≤ μ²‖z‖_+²; and ‖A(z)‖₂ ≤ m‖z‖_+ for A(z) = (ū − e₁)⊗Jz + Jz⊗(ū − e₁).
 
-**Lemma V.** For the oscillating part of v, with T the period and y = ‖z₀‖_+:
+**Lemma V.** Let T be the period, y = ‖z₀‖_+, and let ṽ be the oscillating part of v.
 
 1. ‖ṽ‖₂ ≤ j₂y.
 2. ν‖∇v‖₂² ≤ μ²y² + ‖g‖_{Z′}‖v‖_Z.
-3. sup_t‖v(t)‖₂² ≤ ‖v‖₂² + 2T(μ²y² + ‖g‖_{Z′}‖v‖_Z).
-4. ‖v‖₄⁴ ≤ 0.171·sup_t‖v(t)‖₂²·‖∇v‖₂².
+3. sup_t‖ṽ(t)‖₂² ≤ ‖ṽ‖₂² + 2T(my‖∇ṽ‖₂ + ‖g‖_{Z′}‖ṽ‖_Z).
+4. ‖ṽ‖₄⁴ ≤ 0.171·sup_t‖ṽ(t)‖₂²·‖∇ṽ‖₂².
 
-*Proof.* 1 is the definition of j₂. 2 is the energy identity ν‖∇v‖² = g(v) − ∫v·Sv. 3 is the same identity on [s,t], averaged over s. 4 is the Gagliardo–Nirenberg inequality with its sharp constant 2/‖Q‖₂² = 0.1709 (Weinstein), applied to |v| at each time. ∎
+*Proof.* 1 is the definition of j₂. 2 is the energy identity ν‖∇v‖² = g(v) − ∫v·Sv.
+For 3 write the equation of ṽ as ∂_tṽ + ∂₁ṽ − νΔṽ + ∇p = g̃ − div Ã, with Ã the oscillating part of A(z₀). Pairing with ṽ removes ∂₁ṽ, so d/dt ½‖ṽ‖² ≤ ∫Ã:∇ṽ + g̃(ṽ). Integrate over [s,t] and average over s.
+4 is the Gagliardo–Nirenberg inequality with its sharp constant 2/‖Q‖₂² = 0.1709 (Weinstein), applied to |ṽ| at each time. ∎
 
-(v is first obtained only in L². It solves a linear parabolic problem with smooth bounded coefficients and right side in L²H⁻¹, so it has the regularity used in 2 and 3.)
+(v is first obtained only in L². It solves a linear parabolic problem with smooth bounded coefficients and right side in L²H⁻¹, so it has the regularity used in 2 and 3. A force ∂₁(He₁) of §6 is split off first, as in the proof of Proposition S.)
 
-So if ‖v‖₄ ≤ g_v y and ζ₄ = max_{|c|=1}‖Σc_iβ_i^{1/2}x_i‖₄, then
+So if ‖ṽ‖₄ ≤ g_v y and ζ₄ = max_{|c|=1}‖Σc_iβ_i^{1/2}x_i‖₄, then
 
   ‖w‖₄ ≤ max_{0≤y≤F}[g_vy + 2ζ₄√(y(F−y))] = ½(g_v + √(g_v² + 4ζ₄²))·F =: g₄⁰F,  and g₄ = g₄⁰/(1−R).
 
@@ -128,4 +130,19 @@ So for w₀ = (a,b), in div(w₀⊗w₀): the smoothed far part of a² goes into
 4. *Apply Lemma O* to T′ + T_σ, and add the uniform force. A unit uniform force produces ‖v₁‖₆ = 0.57 and ‖v₂‖₃ = 0.21 outside the cylinder (computed). The difference of the two solutions is a tempered solution of the homogeneous Oseen system, hence a polynomial, and the growth bounds of step 2 exclude all but 0. ∎
 
 **Why this works.** The wake deficit is borderline for every scale-invariant perturbation argument, which is why 901–905 needed a cut at R = 10⁴. Here nothing is perturbed. The multiplier already controls the full operator, and Oseen theory is used once, on a right side that is known to be in L².
+
+## 7. The multiplier, repaired
+A no-slip field z = ∇^⊥ψ can have net swirl: ψ = c(t) on the cylinder and ψ → 0 at infinity. In the orbit's symmetry class this happens at odd harmonics. All my counts so far, in 907 and in the first runs for this document, set ψ = 0 at both ends, so they left these fields out.
+They matter. With 907's multiplier they add **4 more negative directions** (harmonics 1 and 3). The reason is that 907's Jz = ∇^⊥(ψ − εD_tψ) depends on the additive constant of ψ and slips at the wall when c ≠ 0.
+
+The repair is to subtract the angular mean ⟨·⟩ in the term with ∇ε:
+
+  Jz = ∇^⊥(ψ − εD_tψ + ∫_1^r ε′(s)⟨D_tψ⟩(s,t)ds).
+
+**Lemma M′.** This J depends on z only, Jz is divergence-free and vanishes on the wall, and ‖Jz − z‖₂ ≤ ‖(ε + rε′)𝓛z‖₂.
+
+*Proof.* Jz − z = −ε𝓛z − (D_tψ − ⟨D_tψ⟩)∇^⊥ε. Adding c(t) to ψ adds c′(t) to D_tψ and to its mean. On the wall D_tψ = c′(t), because the fluid there is at rest, so the bracket is zero, and 𝓛z = 0. On each circle ∫|D_tψ − ⟨D_tψ⟩|²dθ ≤ ∫|∂_θD_tψ|²dθ ≤ r²∫|𝓛z|²dθ. ∎
+
+With this J the swirl fields are harmless: the four extra directions become positive (0.21, 0.37, 0.99, 2.44 in the elimination), and the old count does not change.
+The residual checks have the same gap. For the orbit the missing equation is the angular mean of the azimuthal momentum equation. It holds to 10⁻⁹ at every radius (`swirl.py`), so nothing changes there.
 

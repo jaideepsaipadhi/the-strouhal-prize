@@ -12,7 +12,9 @@ KH,nxi,hs,eta=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.arg
 def knots():
     X=[1,1.5,2.5,4,10,20,48,100,200,400,600];Hh=[.09,.1,.18,.3,.5,.7,.9,1.1,1.6,2.8,4.];r=[float(os.environ.get('R0','1'))]
     while r[-1]<RM: r.append(r[-1]+hs*(np.interp(r[-1],X,Hh) if r[-1]<600 else r[-1]*float(os.environ.get('GEO','.12'))))
-    r=np.array(r);r[-1]=RM;return r
+    r=np.array(r);r[-1]=RM;f=float(os.environ.get('FIXK','0'))
+    if f: r=np.r_[r[r<f],f,r[r>f]]                                       # an extra knot at the end of the domain on which the stored modes were computed
+    return r
 rk=knots();ne=len(rk)-1;G=Outer(rk,[ne]*(KH+1),nxi=nxi,c0=2.8,Om=1.,log=log);nx=G.nx;H=2*KH+1;nb=nx*H
 # ---- polar derivatives of the total stream function at the quadrature nodes, harmonics 0..KB: [psi_r, psi_t/r, psi_rr, (psi_t/r)_r, psi_tt/r^2+psi_r/r, W_r, W_t/r]
 def base():
@@ -70,10 +72,22 @@ def coeff(e0,e1):
     add(N1,J1);add(N2,J2);add(w0,w0,nu*(1-.5*sg*divb));add(w0,wc,nu)
     if DEL: s12=.5*(Uy+Vx);q=np.sqrt(DEL*p);D1=L(ty=q,xy=q*U,yy=q*V,y=-q*Ux,x=q*s12);D2=L(tx=-q,xx=-q*U,xy=-q*V,y=-q*s12,x=q*Vy);add(D1,D1,-1.);add(D2,D2,-1.)
     add(w0,w0,-eta*nu)
+    # extra terms - (1/t) A(z) for the constants of 908 section 5-6 ("XT=type:t;..."): j2: |Jz|^2 over k!=0 ; mu: int |S||Jz|^2 ; m: |mean of A|^2, mf: |A|^2, A = (ubar-e1) x Jz + Jz x (ubar-e1) ; g: nu|grad z|^2 ; l2: |z|^2 over k!=0
+    MF=[];mul=lambda v,l_:[0. if isinstance(x,float) and x==0 else v*x for x in l_];pls=lambda a_,b_:[x+y for x,y in zip(a_,b_)]
+    for q_ in filter(None,os.environ.get('XT','').split(';')):
+        ty_,tt_=q_.split(':');f_=1/float(tt_)
+        if ty_=='j2': add(J1,J1,-f_);add(J2,J2,-f_);MF+=[(J1,f_),(J2,f_)]
+        if ty_=='mu': q2=np.sqrt(np.sqrt(Ux**2+(.5*(Uy+Vx))**2));A1,A2=mul(q2,J1),mul(q2,J2);add(A1,A1,-f_);add(A2,A2,-f_)
+        if ty_=='m': MF+=[(mul(2*(U-1),J1),-f_),(pls(mul(U-1,J2),mul(V,J1)),-2*f_),(mul(2*V,J2),-f_)]
+        if ty_=='g': add(w0,w0,-f_*nu)
+        if ty_=='mf': q2=np.sqrt(2*((U-1)**2+V**2));A1,A2=mul(q2,J1),mul(q2,J2);add(A1,A1,-f_);add(A2,A2,-f_);A1=mul(2**.5,pls(mul(U-1,J1),mul(V,J2)));add(A1,A1,-f_)
+        if ty_=='l2': Z1,Z2=L(y=1.),L(x=-1.);add(Z1,Z1,-f_);add(Z2,Z2,-f_);MF+=[(Z1,f_),(Z2,f_)]
     c,s_=c[:,0],s_[:,0];Tm=np.zeros((8,8,n));Tm[0,0],Tm[0,1],Tm[1,0],Tm[1,1]=c,-s_,s_,c;Tm[6,6],Tm[6,7],Tm[7,6],Tm[7,7]=c,-s_,s_,c;Tm[5,5]=1;Tm[2,2],Tm[2,3],Tm[2,4]=c*c,-2*c*s_,s_*s_;Tm[4,2],Tm[4,3],Tm[4,4]=s_*s_,2*c*s_,c*c;Tm[3,2],Tm[3,3],Tm[3,4]=c*s_,c*c-s_*s_,-c*s_
     Q=np.einsum('ain,abnt->ibnt',Tm,Q,optimize=True);Q=np.einsum('ibnt,bjn->ijnt',Q,Tm,optimize=True);o=np.zeros((n,8,8,H*H))
     for i in range(8):
         for j in range(8): o[:,i,j]=Q[i,j]@TT[ty[i]][ty[j]]
+    for l_,f_ in MF:
+        la=np.einsum('ain,ant->int',Tm,np.array([np.broadcast_to(x,(n,NT)) for x in l_]),optimize=True);la=np.array([la[i]@((T0,T1)[ty[i]].T)/NT for i in range(8)]);o+=f_*np.einsum('ina,jnb->nijab',la,la,optimize=True).reshape(n,8,8,H*H)
     dg=np.array([a*H+a for a in range(1,H)],int);o[:,0,0][:,dg]-=C0;o[:,1,1][:,dg]-=C0;return o
 def shapes(e0,e1):
     """polar fields of the local functions at the nodes: (cells-in-interval order) B[e][n] (q s, 8, 36)"""

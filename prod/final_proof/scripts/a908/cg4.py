@@ -3,7 +3,7 @@ import sys,os
 os.environ['OPENBLAS_NUM_THREADS']='1';AR=[int(v) for v in sys.argv[1:3]];sys.argv=['zd.py','13','26','0'];sys.path.insert(0,'../a894')
 src=open('../a894/zd.py').read();src=src[:src.index("P2=np.repeat")];exec(compile(src,'zd','exec'))
 sys.path.insert(0,'.');from gmode import Modes
-Md=Modes('glob');C1=S.C;M1=S.M;ti=C1.basis.trace_idx;rq,wq=np.asarray(C1.rq),np.asarray(C1.wq);nu_=.04;mm=np.arange(-M1,M1+1)[:,None];OD='/tmp/w908/gc';os.makedirs(OD,exist_ok=True);log('global modes %d'%Md.n)
+Md=Modes(os.environ.get('MODES','glob35'));C1=S.C;M1=S.M;ti=C1.basis.trace_idx;rq,wq=np.asarray(C1.rq),np.asarray(C1.wq);nu_=.04;mm=np.arange(-M1,M1+1)[:,None];OD='/tmp/w908/gc';os.makedirs(OD,exist_ok=True);log('global modes %d'%Md.n)
 for i in range(*(AR if AR else (0,Md.n))):
     f=OD+'/y0_%02d.npz'%i
     if os.path.exists(f): continue
