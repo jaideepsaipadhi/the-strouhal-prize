@@ -28,10 +28,11 @@ def tmul(a,f):                                   # apply the real matrix f (N x 
 Tm=np.diag(m.tau);Tz=lambda a:tmul(a,Tm);ev=eps(np.broadcast_to(r[:,None],(Nr+1,Nt)).ravel(),np.broadcast_to(th[None],(Nr+1,Nt)).ravel());e=ev[0].reshape(Nr+1,Nt,1)
 Dt=lambda a:dt(a)+U*dx(a)+V*dy(a);lap=lambda a:dx(dx(a))+dy(dy(a))
 Ls=np.array([-Dt(z[i])+(dx(U)*z[0]+dx(V)*z[1] if i==0 else dy(U)*z[0]+dy(V)*z[1])-nu*lap(z[i]) for i in (0,1)])
-chi=e*Dt(Tz(psi));J=np.array([z[0]+GAM*tmul(z[0],m.H)-Tz(dy(chi)),z[1]+GAM*tmul(z[1],m.H)+Tz(dx(chi))]);print('J z on the wall: %.1e (size of J z %.1e)'%(abs(J[:,-1]).max(),abs(J).max()))
+chi=e*Dt(Tz(psi));J=np.array([z[0]+GAM*tmul(z[0],m.H)-Tz(dy(chi)),z[1]+GAM*tmul(z[1],m.H)+Tz(dx(chi))]);P0=np.diag((m.k==0)*1.);e2=eps2(np.broadcast_to(r[:,None],(Nr+1,Nt)).ravel(),np.broadcast_to(th[None],(Nr+1,Nt)).ravel())[0].reshape(Nr+1,Nt,1);chi=e2*Dt(tmul(psi,P0));J+=np.array([-tmul(dy(chi),P0),tmul(dx(chi),P0)]);print('J z on the wall: %.1e (size of J z %.1e)'%(abs(J[:,-1]).max(),abs(J).max()))
 mean=lambda a:(a*w[:,None,None]*R).sum()*2*np.pi/Nt/Nq
 zT=np.array([Tz(z[0]),Tz(z[1])]);Sxx,Sxy=dx(U),.5*(dy(U)+dx(V));g=[Dt(zT[0])-(Sxx*zT[0]+Sxy*zT[1]),Dt(zT[1])-(Sxy*zT[0]-Sxx*zT[1])];osc=[a-a.mean(2,keepdims=True) for a in z]
 lhs=mean(Ls[0]*J[0]+Ls[1]*J[1]);res=ETA*nu*mean(sum(d(a)**2 for d in (dx,dy) for a in z))+C0*mean(osc[0]**2+osc[1]**2)+DEL*mean(e*(g[0]**2+g[1]**2))
+zT=np.array([tmul(z[0],P0),tmul(z[1],P0)]);g=[Dt(zT[0])-(Sxx*zT[0]+Sxy*zT[1]),Dt(zT[1])-(Sxy*zT[0]-Sxx*zT[1])];res+=DEL*mean(e2*(g[0]**2+g[1]**2))
 # right side
 F=[Psi_ for Psi_ in ()];Pr=dr(Psi);Pt=dth(Psi)/R;W=-(dr(Pr)+dth(Pt)/R+Pr/R);flds=[Pr,Pt,dr(Pr),dr(Pt),dth(Pt)/R+Pr/R,dr(W),dth(W)/R];B=np.array([np.fft.fft(f,axis=2)[:,:,:KB+1]/Nq for f in flds]).transpose(0,3,1,2)
 B0=np.ones((m.N,Nq))

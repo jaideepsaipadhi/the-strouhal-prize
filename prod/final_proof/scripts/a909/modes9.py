@@ -12,7 +12,7 @@ from scipy.linalg.blas import dsbmv
 LM=float(os.environ.get('LMAX','1e-9'));log=lambda *a:print(*a,flush=True);K,nxi,hs,RM,TAG,NST=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]),sys.argv[5],int(sys.argv[6])
 def knots():
     X=[1,1.5,2.5,4,10,20,48,100,200,400,600];Hh=[.09,.1,.18,.3,.5,.7,.9,1.1,1.6,2.8,4.];r=[1.]
-    while r[-1]<RM: r.append(r[-1]+hs*(np.interp(r[-1],X,Hh) if r[-1]<600 else .06*r[-1]))
+    while r[-1]<RM: r.append(r[-1]+hs*(np.interp(r[-1],X,Hh) if r[-1]<420 else .12*r[-1]))
     r=np.array(r);r[-1]=RM;return r
 rk=knots();ne=len(rk)-1;G=Outer(rk,[ne]*(K+1),nxi=nxi,c0=2.8,Om=1.,log=log);nx=G.nx;H=2*K+1;nb=nx*H;m=Modes(K+int(os.environ.get("KEX","4")));hk=m.k[:H];_,_,tx_,txx_,tr_,trx_,trr_=G.geo(G.rho,G.xi);NL=G.NR
 assert m.N>=H

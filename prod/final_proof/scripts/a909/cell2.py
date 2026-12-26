@@ -9,9 +9,11 @@ import os,sys,time;HERE=os.path.dirname(os.path.abspath(__file__));sys.path.inse
 import numpy as np,scipy.linalg as sl
 from numpy.polynomial.legendre import leggauss,legvander
 import form
-from form import base,Om,KB,eps,cform,Modes,ETA,DEL,C0,GAM
+import tailk
+from form import base,Om,KB,eps,eps2,cform,Modes,ETA,DEL,C0,GAM,AL,RAL
 nu=.04;log=lambda *a:print(*a,flush=True);E_=lambda k,d:float(os.environ.get(k,d))
-KPSI=E_('KPSI',1);ONLY=int(os.environ['ONLY']) if os.environ.get('ONLY') else None;QF=int(E_('QF',2))
+KPSI=E_('KPSI',1);TAILK=int(E_('TAILK',1));ONLY=int(os.environ['ONLY']) if os.environ.get('ONLY') else None;QF=int(E_('QF',2))
+def epst(r,th): a=eps(r,th);return tuple(u+v for u,v in zip(a,eps2(r,th))) if AL else a                       # total weight seen by the steady harmonic
 def prof(name,d):
     v=[p.split(':') for p in os.environ.get(name,d).split(',')];x=[(float(a),int(c)) for a,c in v]
     return lambda r: next((c for a,c in x if r<a),x[-1][1])
@@ -62,7 +64,7 @@ def tmap(s,h1,h2):
     rows.append(T.reshape(-1,nd));return np.concatenate(rows)
 gq=lambda q:1/(2*np.sqrt((q+1.)*(q+2.)))
 class Cells:
-    def __init__(s,sd,ng=None): s.md={};s.s=sd;s.hmin=1e9;s.hw=None;s.ng=ng or sd+4;s.gx,s.gw=leggauss(s.ng);s.sets=sets(sd);s.nv=[a*b for a,b in s.sets];s.off=np.r_[0,np.cumsum(s.nv)];s.nd=(sd+1)**2+8*(sd+1)+4;s.fun=None;s.nf=0;s.mineig=1e9;s.where=None;s.interior_neg=0;s.caps=[]
+    def __init__(s,sd,ng=None): s.md={};s.s=sd;s.hmin=1e9;s.hw=None;s.ng=ng or sd+4;s.gx,s.gw=leggauss(s.ng);s.sets=sets(sd);s.nv=[a*b for a,b in s.sets];s.off=np.r_[0,np.cumsum(s.nv)];s.nd=(sd+1)**2+8*(sd+1)+4;s.fun=None;s.nf=0;s.mineig=1e9;s.where=None;s.interior_neg=0;s.caps=[];s.fix=None;s.pen={};s.tmin=1e9;s.tw=(0,0)
     def strip(s,ra,rb,th,K1n=99):
         """all cells of the strip ra<r<rb with angular knots th: list of condensed matrices (data without the interior moments; ordering data*H+time)"""
         sd=s.s;ng=s.ng;K1=K1F(ra);KM=KMF(ra)
@@ -72,19 +74,23 @@ class Cells:
             h2=th[n+1]-th[n];Y=Leg(sd+2,h2);Vy=Y.at(s.gx)*np.sqrt(s.gw*h2/2);b=B[:,:,:,n*ng:(n+1)*ng].reshape(7,KB+1,-1);rr=np.repeat(r,ng);tt=np.tile(tq[n*ng:(n+1)*ng],ng);C,PM=s.low(m_,H if ONLY is None else m_.N,rr,tt,b,(ra,th[n]))
             if ONLY is not None: ik=np.where(m_.k==ONLY)[0];C=C[:,:,ik][:,:,:,:,ik];PM=[q[:,ik][:,:,:,ik] for q in PM];hk=m_.k[ik];H=s.H=len(ik)
             # penalties Theta (one number per field and time function): p1' and p2' (lower-order fields) are paid by the second derivatives, psi' by p
-            dg=np.arange(H);g1,g0=gq(sd+1)**2,gq(sd)**2;cap=nu*(1-ETA)/rb**2/max(g1*h1*h1,g1*h2*h2,g0*(h1*h1+h2*h2)/2);pmin=lambda C:max(-np.linalg.eigvalsh(C[:,3:5,:,3:5].reshape(-1,2*H,2*H))[:,0].min(),1e-3*cap);thf=lambda sm:min(max(np.sqrt(sm*cap),1.3*sm,.25*cap),.75*cap);th_=thf(pmin(C));ev_=eps(rr,tt);Wm=np.abs(np.einsum('kn,kt->nt',b[2]+b[4],m_.ph).real).max(1);gf=gq(QF)**2;xf=.5*max(ev_[3].max(),0)+KPSI*(Wm**2*(ev_[1]**2+ev_[2]**2)).max()/max(th_,1e-30);hm=max(h1*h1,h2*h2);Tp=np.full(H,1e-3*cap/(g0*hm));cf=ev_[0].min()*(1-DEL)/(gf*hm);Tf=min(3*xf+.02*cf,.25*cf) if abs(np.array(ev_[1:])).max()>0 else 0.;PM=[q.reshape(len(rr),H,6*H) for q in PM];Pf=np.matmul(PM[0].transpose(0,2,1),PM[0]);Pg=h1*h1*np.matmul(PM[1].transpose(0,2,1),PM[1])+h2*h2*np.matmul(PM[2].transpose(0,2,1),PM[2]);C=(C.reshape(-1,6*H,6*H)+Tf*(Pf-gf*Pg)).reshape(-1,6,H,6,H);sm=pmin(C);th_=thf(sm);Th=np.full(H,th_)*(hk<=K1n);s.fcap=max(getattr(s,'fcap',(0,)),(xf/cf,ra,th[n]));s.caps.append((sm/cap,ra,th[n]))
+            dg=np.arange(H);g1,g0=gq(sd+1)**2,gq(sd)**2;cap=nu*(1-ETA)/rb**2/max(g1*h1*h1,g1*h2*h2,g0*(h1*h1+h2*h2)/2);pmin=lambda C:max(-np.linalg.eigvalsh(C[:,3:5,:,3:5].reshape(-1,2*H,2*H))[:,0].min(),1e-3*cap);thf=lambda sm:min(max(np.sqrt(sm*cap),1.3*sm,.25*cap),.75*cap);th_=thf(pmin(C));ev_=epst(rr,tt);Wm=np.abs(np.einsum('kn,kt->nt',b[2]+b[4],m_.ph).real).max(1);gf=gq(QF)**2;xf=.5*max(ev_[3].max(),0)+KPSI*(Wm**2*(ev_[1]**2+ev_[2]**2)).max()/max(th_,1e-30);hm=max(h1*h1,h2*h2);Tp=np.full(H,1e-3*cap/(g0*hm));cf=ev_[0].min()*(1-DEL)/(gf*hm);Tf=min(3*xf+.02*cf,.25*cf) if abs(np.array(ev_[1:])).max()>0 else 0.;kx=(round(ra,9),round(th[n],9));Tf=s.fix[kx][0] if s.fix else Tf;PM=[q.reshape(len(rr),H,6*H) for q in PM];Pf=np.matmul(PM[0].transpose(0,2,1),PM[0]);Pg=h1*h1*np.matmul(PM[1].transpose(0,2,1),PM[1])+h2*h2*np.matmul(PM[2].transpose(0,2,1),PM[2]);C=(C.reshape(-1,6*H,6*H)+Tf*(Pf-gf*Pg)).reshape(-1,6,H,6,H);sm=pmin(C);th_=thf(sm);Th=np.full(H,th_)*(hk<=K1n);s.fcap=max(getattr(s,'fcap',(0,)),(xf/cf,ra,th[n]));s.caps.append((sm/cap,ra,th[n]))
             ii=lambda f:(slice(None),f,dg,f,dg)
             def penal(C,T1,T2,Tp):
                 """C~ : penalties T1 (psi_r), T2 (psi_t), Tp (psi) added, their price taken from the higher derivatives"""
                 Ct=C.copy();Ct[ii(3)]+=T1-Tp*g0*h1*h1;Ct[ii(4)]+=T2-Tp*g0*h2*h2;Ct[ii(0)]-=T1*g1*h1*h1;Ct[ii(1)]-=T1*g0*h2*h2+T2*g0*h1*h1;Ct[ii(2)]-=T2*g1*h2*h2;Ct[ii(5)]+=Tp;return Ct
             T1,T2=Th,Th
-            if ONLY is not None:                                                                                          # one harmonic: search the two penalties (cells may be strongly anisotropic)
+            if ONLY is not None or (AL and rb>RAL*1.0001):                                                              # far out: search the two penalties (cells may be strongly anisotropic), on a part of the points
+                Ca=C;C=C[::1 if H==1 else 5]
                 cd=np.einsum('nfafa->nfa',C)[:,:3].min((0,2));sp=np.full(6,sm);sp[:3]=cd;sp[5]=np.einsum('nfafa->nfa',C)[:,5].max()+Tp[0];sq=np.repeat(1/np.sqrt(sp),H);best=-9
                 m1,m2=min(cd[0]/(g1*h1*h1),cd[1]/(g0*h2*h2)),min(cd[2]/(g1*h2*h2),cd[1]/(g0*h1*h1))
                 un=nu*(1-ETA)/rb**2;L1=[0]+[c*un/(g1*h1*h1+g0*h2*h2) for c in (.1,.2,.35,.5,.7,.9)]+[c*m1 for c in (.02,.05,.1,.2,.35,.5,.7)];L2=[0]+[c*un/(g1*h2*h2+g0*h1*h1) for c in (.1,.2,.35,.5,.7,.9)]+[c*m2 for c in (.02,.05,.1,.2,.35,.5,.7)];prs=[(u,v) for u in L1 for v in L2 if u*g0*h2*h2+v*g0*h1*h1<.9*cd[1]]
                 for u,v in prs:
                     q=np.linalg.eigvalsh(penal(C,np.full(H,u),np.full(H,v),Tp).reshape(-1,6*H,6*H)*sq[:,None]*sq)[:,0].min()
                     if q>best: best=q;T1,T2=np.full(H,u),np.full(H,v)
+                C=Ca
+            if s.fix: _,T1,T2,Tp=s.fix[kx]
+            s.pen[kx]=(Tf,T1,T2,Tp)                                                               # penalties used (fix: penalties prescribed from outside)
             Ct=penal(C,T1,T2,Tp)
             Ct=Ct.reshape(-1,6*H,6*H);sc=1/np.sqrt(abs(np.einsum('nii->ni',Ct)));ev,Q=np.linalg.eigh(Ct*sc[:,:,None]*sc[:,None]);me=ev[:,0].min()
             if me<s.mineig: s.mineig=me;s.where=(ra,th[n],sm,cap,Th[0])
@@ -120,6 +126,13 @@ class Cells:
     def low(s,m_,H,rr,tt,b,wh):
         """form at the points, harmonics above K1 eliminated"""
         C,PM=cform(m_,rr,tt,b,maps=True);PM=[q[:,:H][:,:,:,:H] for q in PM];N=m_.N;n=len(rr);lo,hi=np.arange(H),np.arange(H,N)
+        if TAILK and ONLY is None:                                                        # Lemma K: harmonics beyond KM, all at once
+            p1,p2,dk=tailk.tail(tailk.maxima(b,m_.ph),m_.KM,rr);q=dk.min();top=np.where(m_.k>m_.KM-KB)[0]
+            if q<s.tmin: s.tmin=q;s.tw=wh
+            assert top.min()>=H,'KM must be at least K1+KB'
+            for l in range(1,KB+1):
+                top=np.where(m_.k>m_.KM-l)[0];a_=(p1[l-1]/rr**2)[:,None];b_=p2[l-1][:,None];ix=lambda f,g:(slice(None),f,top,g,top);C[ix(0,0)]-=a_;C[ix(2,2)]-=a_;C[ix(1,1)]-=2*a_;C[ix(3,3)]-=2*a_+b_;C[ix(4,4)]-=2*a_+b_
+                for f,g,c in ((0,3,-1.),(2,3,1.),(1,4,-2.)): C[ix(f,g)]-=c*a_;C[ix(g,f)]-=c*a_
         if len(hi)==0: return C,PM
         A=C[:,:5][:,:,hi][:,:,:,:5][:,:,:,:,hi].reshape(n,5*len(hi),-1);Bh=C[:,:5][:,:,hi][:,:,:,:,lo].reshape(n,5*len(hi),-1);d=1/np.sqrt(abs(np.einsum('nii->ni',A)));A=A*d[:,:,None]*d[:,None]
         assert m_.tau[hi].max()==0 or abs(np.array(eps(rr,tt)[1:])).max()==0,'where eps is not constant, T must vanish on the harmonics that are eliminated (their psi enters)'
@@ -210,8 +223,8 @@ def angular(rk,hf,g0=None):
     for j in range(len(rk)-1):
         r=.5*(rk[j]+rk[j+1]);ht=hf*(np.interp(r,TX,TT_) if r<600 else 4.5*np.sqrt(r/600));YW=E_('YW',4.)*max(1,np.sqrt(r/400))
         while True:
-            y=r*np.sin(np.minimum(g[:-1],np.pi/2));h=r*np.diff(g);lim=ht*np.maximum(1,(y/YW)**1.0) if r>4 else np.full(len(h),ht*1.0);e2=np.maximum(eps(np.full(len(h),r),g[:-1])[3],eps(np.full(len(h),r),g[1:])[3]);b=h>1.35*lim
-            ee=np.min([eps(np.full(len(h),r),g[:-1]+c*np.diff(g))[0] for c in (0,.5,1)],0);b|=np.diff(g)>np.sqrt(E_('PSIH',.35)*48*2*ee/np.maximum(1.5*e2,1e-6))
+            y=r*np.sin(np.minimum(g[:-1],np.pi/2));h=r*np.diff(g);lim=ht*np.maximum(1,(y/YW)**1.0) if r>4 else np.full(len(h),ht*1.0);e2=np.maximum(epst(np.full(len(h),r),g[:-1])[3],epst(np.full(len(h),r),g[1:])[3]);b=h>1.35*lim
+            ee=np.min([epst(np.full(len(h),r),g[:-1]+c*np.diff(g))[0] for c in (0,.5,1)],0);b|=np.diff(g)>np.sqrt(E_('PSIH',.35)*48*2*ee/np.maximum(1.5*e2,1e-6))
             if not b.any(): break
             g=np.sort(np.r_[g,.5*(g[1:]+g[:-1])[b]])
         out.append(g.copy())
@@ -231,5 +244,6 @@ if __name__=='__main__':
     neg,S=run(CE,rk,thg,swirl=sw,outer='K' if SV else OUT,left='S' if LD else 'W' if RA<1.0001 else 'N',S0=S0)
     if SV: (S,g,Hn)=S;np.savez(SV,S=S,th=g,H=Hn,neg=n0+sum(neg)+CE.interior_neg,r=RB,nB=CE.nf,beta=MF.beta if FN else np.zeros(0))
     log('eta %g DEL %g C0 %g GAM %g swirl %d on %g<r<%g (%s): AT MOST %d negative directions ; by strip %s ; bad cells %d ; bad elimination %d ; negative interior %d  (%.0fs)'%(ETA,DEL,C0,GAM,sw,RA,RB,'open: Schur complement stored' if SV else 'outer '+OUT,n0+sum(neg)+CE.interior_neg,' '.join(map(str,neg)),getattr(CE,'bad',0),getattr(CE,'badh',0),CE.interior_neg,time.time()-t))
-    if FN and not SV: w=np.linalg.eigvalsh(.5*(S+S.T)*4+bd*4);log('WITH THE %d FUNCTIONALS: %d negative directions left (pivots %d + border %d - %d) ; border eigenvalues next to 0: %s'%(CE.nf,n0+sum(neg)+CE.interior_neg+(w<0).sum()-CE.nf,n0+sum(neg)+CE.interior_neg,(w<0).sum(),CE.nf,' '.join('%.2g'%v for v in w[np.argsort(abs(w))[:5]])))
+    if FN and not SV: np.savez(os.environ.get('FIN','/tmp/w909/final_border.npz'),S=S,beta=MF.beta,lam=MF.lam,neg=n0+sum(neg)+CE.interior_neg);w=np.linalg.eigvalsh(.5*(S+S.T)*4+bd*4);log('WITH THE %d FUNCTIONALS: %d negative directions left (pivots %d + border %d - %d) ; border eigenvalues next to 0: %s'%(CE.nf,n0+sum(neg)+CE.interior_neg+(w<0).sum()-CE.nf,n0+sum(neg)+CE.interior_neg,(w<0).sum(),CE.nf,' '.join('%.2g'%v for v in w[np.argsort(abs(w))[:5]])))
+    if TAILK: log('harmonics beyond KM (Lemma K): smallest d_k / (gamma_k k Om) = %.3f at r=%.2f th=%.2f  (must be positive)'%(CE.tmin,*CE.tw))
     c=sorted(CE.caps)[::-1];log('phi-penalty: needed/cap at most %.2f (r=%.1f th=%.2f) ; smallest Woodbury eigenvalue %.2g'%(*CE.fcap,CE.wood));log('largest lower-order coefficient / cap (must stay below 1): '+' '.join('%.2f(r=%.1f,th=%.2f)'%v for v in c[:6]))

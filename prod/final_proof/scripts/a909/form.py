@@ -1,5 +1,6 @@
 """909: the quadratic form of condition (A) at a point, all time harmonics |k| <= KM coupled.
    J z = z + gam Hz - T curl( eps D_t curl^{-1} T z ),   T = diag(tau_k),  (Hz)_k = -i sgn(k) g_k z_k   (T, g act on time harmonics only).
+   With EPS0 a second term  - P0 curl( eps0 D_t P0 psi )  is added (P0: steady harmonic); the cells of cell2.py then use the phi of this term for r > RAL.
    Q = <L* z, J z> - eta nu|grad z|^2 - C0 sum_{k!=0}|z_k|^2 - DEL eps|D_t z_T - S z_T|^2
      = [ (1-eta) nu|grad z|^2 + z.Sz - C0|z|^2 ] + gam <-D_t z + (grad U)^T z, Hz> + E(z_T) - < [T, -U.grad + (grad U)^T] z , curl(eps phi_T) >,     phi_T = D_t psi_T
    E(z) = eps(1-DEL)|D_t z - S z|^2 - eps W^2|z|^2/4 - (Lap eps) phi^2/2 + W phi curl eps . grad psi
@@ -17,13 +18,15 @@ def _eps0(r,th):
     g=np.exp(-((r-1)/ZL)**2);gr=-2*(r-1)/ZL**2*g;grr=(4*(r-1)**2/ZL**4-2/ZL**2)*g;d=Z0-f
     return f+g*d,r*gr*d+(1-g)*(ex*x+ey*y),(1-g)*(-ex*y+ey*x),r*r*((1-g)*lap-2*gr*(ex*x+ey*y)/r+d*(grr+gr/r))
 _epsn=_eps0
-AL,RAL=[float(v) for v in os.environ.get('EPS0','0,300').split(',')]           # steady harmonic only, r > RAL:  eps + AL (r-RAL)^2/r
+AL,RAL,PAL=[float(v) for v in os.environ.get('EPS0','0,300,.8').split(',')]           # second multiplier, steady harmonic only:  eps0 = AL (q^p - 1 - p ln q),  q = r/RAL > 1,  p = PAL
 KA,KZ_,KE=[float(v) for v in os.environ.get('EPSK','0,0,0').split(',')]        # single harmonic k>0 of the steady outer region:  eps -> KE between r = KA and KZ_ (smooth step in ln r)
 def eps(r,th):
     e=list(_epsn(r,th))
     if KA: L=np.log(KZ_/KA);x=np.clip(np.log(r/KA)/L,0,1);c=x**3*(10-15*x+6*x*x);c1=30*x*x*(1-x)**2/L;c2=60*x*(1-x)*(1-2*x)/L**2;d=KE-e[0];e=[e[0]+c*d,e[1]*(1-c)+c1*d,e[2]*(1-c),e[3]*(1-c)+c2*d-2*c1*e[1]]
-    if AL: w=np.where(r>RAL,r-RAL,0.);e[0]=e[0]+AL*w*w/r;e[1]=e[1]+AL*w*(r+RAL)/r;e[3]=e[3]+np.where(r>RAL,AL*(r+RAL**2/r),0)
     return tuple(e)
+def eps2(r,th):
+    """eps0 of the second multiplier  - P0 curl( eps0 D_t P0 psi ),  P0 = projection on the steady harmonic"""
+    s=np.log(np.maximum(r/RAL,1.))*np.ones_like(th);q=np.exp(PAL*s);return AL*(q-1-PAL*s),AL*PAL*(q-1),0*s,np.where(s>0,AL*PAL**2*q,0.)
 TAU0='1,1,1,1,.66,.33,0'
 def table(name,d,n):
     v=[float(a) for a in os.environ.get(name,d).split(',')];return np.array([v[min(k,len(v)-1)] for k in range(n+1)])
@@ -59,14 +62,20 @@ def cform(m,r,th,B,maps=False):
     UHr=plus(mul(MUr,H2),mul(MUt,H3));UHt=sc(-1.,plus(mul(MUr,H1),mul(MUt,H2)));gUr=plus(mul(MSr,p2),mul(Mhr,p1));gUt=plus(mul(Mht,p2),mul(MSr,p1))           # r (U.grad z), r (grad U)^T z
     Xr,Xt=plus(sc(-1.,UHr),gUr),plus(sc(-1.,UHt),gUt)
     if GAM: Hm=m.H;add(p2,mul(Hm.T@(-m.D),p2),GAM);add(p1,mul(Hm.T@(-m.D),p1),GAM);add(mul(Hm,p2),Xr,GAM);add(mul(Hm,p1),Xt,-GAM)
-    tau=m.tau;T=lambda q:[None if a is None else a*tau for a in q];TL=lambda q:[None if a is None else tau[:,None]*a for a in q]          # q(T u) ; T q(u)
-    Gr=plus(mul(m.D,p2),UHr,sc(-1.,mul(MSr,p2)),mul(MSt,p1));Gt=plus(sc(-1.,mul(m.D,p1)),UHt,sc(-1.,mul(MSt,p2)),sc(-1.,mul(MSr,p1)));ph=plus(mul(m.D,ps),mul(MUr,p1),mul(MUt,p2));pht=plus(Gr,sc(-.5,mul(MW,p1)));phr=plus(sc(-1.,Gt),sc(.5,mul(MW,p2)))
-    Gr,Gt,ph,pht,phr=[T(q) for q in (Gr,Gt,ph,pht,phr)];q1,q2=T(p1),T(p2);Lam=T([J,o,J,o,o,o]);dH=T(plus(H1,sc(-1.,H3)));h2=T(H2)
-    add(Gr,Gr,e*(1-DEL));add(Gt,Gt,e*(1-DEL));Wq1,Wq2=mul(MW,q1),mul(MW,q2);add(Wq1,Wq1,-.25*e);add(Wq2,Wq2,-.25*e);add(ph,ph,-.5*el);add(ph,Wq1,et);add(ph,Wq2,-er)
-    add(Lam,plus(sc(2*e,mul(MSr,dH)),sc(4*e,mul(MSt,h2)),sc(-e,mul(m.M(R*Wt),q1)),sc(e,mul(m.M(R*Wr),q2)),sc(2*er,phr),sc(2*et,pht),sc(el,ph)),-w);add(Lam,mul(er*MUr+et*MUt,Lam),.5*w)
-    Yr,Yt=plus(sc(e,pht),sc(et,ph)),sc(-1.,plus(sc(e,phr),sc(er,ph)))
-    for X,Y in ((Xr,Yr),(Xt,Yt)): Rz=plus(TL(X),sc(-1.,T(X)));add(Rz,Y,-1.)
-    if maps: return C,[np.stack([np.zeros((n,N,N)) if a is None else np.broadcast_to(a,(n,N,N)) for a in q],2) for q in (ph,phr,pht)]          # phi_T, its rho- and theta-derivative as linear maps (n, N, 6, N)
+    out=[]
+    def pair(tau,e,er,et,el):
+        """contribution of  - T curl( eps D_t T psi ),  T = diag(tau)"""
+        T=lambda q:[None if a is None else a*tau for a in q];TL=lambda q:[None if a is None else tau[:,None]*a for a in q]          # q(T u) ; T q(u)
+        Gr=plus(mul(m.D,p2),UHr,sc(-1.,mul(MSr,p2)),mul(MSt,p1));Gt=plus(sc(-1.,mul(m.D,p1)),UHt,sc(-1.,mul(MSt,p2)),sc(-1.,mul(MSr,p1)));ph=plus(mul(m.D,ps),mul(MUr,p1),mul(MUt,p2));pht=plus(Gr,sc(-.5,mul(MW,p1)));phr=plus(sc(-1.,Gt),sc(.5,mul(MW,p2)))
+        Gr,Gt,ph,pht,phr=[T(q) for q in (Gr,Gt,ph,pht,phr)];q1,q2=T(p1),T(p2);Lam=T([J,o,J,o,o,o]);dH=T(plus(H1,sc(-1.,H3)));h2=T(H2)
+        add(Gr,Gr,e*(1-DEL));add(Gt,Gt,e*(1-DEL));Wq1,Wq2=mul(MW,q1),mul(MW,q2);add(Wq1,Wq1,-.25*e);add(Wq2,Wq2,-.25*e);add(ph,ph,-.5*el);add(ph,Wq1,et);add(ph,Wq2,-er)
+        add(Lam,plus(sc(2*e,mul(MSr,dH)),sc(4*e,mul(MSt,h2)),sc(-e,mul(m.M(R*Wt),q1)),sc(e,mul(m.M(R*Wr),q2)),sc(2*er,phr),sc(2*et,pht),sc(el,ph)),-w);add(Lam,mul(er*MUr+et*MUt,Lam),.5*w)
+        Yr,Yt=plus(sc(e,pht),sc(et,ph)),sc(-1.,plus(sc(e,phr),sc(er,ph)))
+        for X,Y in ((Xr,Yr),(Xt,Yt)): Rz=plus(TL(X),sc(-1.,T(X)));add(Rz,Y,-1.)
+        return ph,phr,pht
+    PH=pair(m.tau,e,er,et,el)
+    if AL and r.max()>RAL: PH=pair((m.k==0)*1.,*[v[:,None,None] for v in eps2(r,th)])
+    if maps: return C,[np.stack([np.zeros((n,N,N)) if a is None else np.broadcast_to(a,(n,N,N)) for a in q],2) for q in PH]          # phi, its rho- and theta-derivative as linear maps (n, N, 6, N)
     return C
 if __name__=='__main__':
     # where is the form pointwise positive on the high harmonics  K1 < |k| <= KM ?  (then these harmonics can be eliminated at every point, without any mesh)
