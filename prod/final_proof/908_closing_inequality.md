@@ -1,11 +1,12 @@
 # 908 — A constructive right inverse, and one inequality that closes the proof
 
-DRAFT (numbers being filled in)
+**Status.** Proved below: Theorem D″, Lemma N, Theorem C, Lemma V, Lemmas P and O, Proposition S, Lemmas M′, T and H. Every number is floating point.
+**With the present numbers the closing inequality holds**: the allowed error is about 6.7·10⁻⁷ and the computed orbit has 3.0·10⁻⁷ (§11). This is not yet a proof. §13 lists what is missing.
 
 ## 1. What changed
 907 bounded the linearised operator from below with about 20 forward solves. This document turns that into a constructive right inverse and draws the consequence for the nonlinear problem.
 
-The old scheme (901–905) needed an approximate inverse of a huge discrete system, an outer feedback operator, and several L^p lemmas. None of that is needed for the oscillating harmonics now. What is left is one number for the error of the computed orbit, one number for the amplification, and one inequality between them.
+The old scheme (901–905) needed an approximate inverse of a huge discrete system, an outer feedback operator, a cut at R = 10⁴ and several L^p lemmas. None of that is needed now. What is left is one number for the error of the computed orbit, one number for the amplification, and one inequality between them. The steady far wake, open in 907, is included.
 
 ## 2. Setting
 ū is the computed flow, frequency Ω̄, L its linearisation, L* the adjoint, 𝒟 the smooth divergence-free no-slip test fields of the orbit's symmetry class with compact support. ⟨·,·⟩ is the L² pairing averaged over one period.
@@ -89,7 +90,7 @@ So if ‖ṽ‖₄ ≤ g_v y and ζ₄ = max_{|c|=1}‖Σc_iβ_i^{1/2}x_i‖₄,
 
   ‖w‖₄ ≤ max_{0≤y≤F}[g_vy + 2ζ₄√(y(F−y))] = ½(g_v + √(g_v² + 4ζ₄²))·F =: g₄⁰F,  and g₄ = g₄⁰/(1−R).
 
-**The abstract part hardly matters.** With ζ₄ = 177, g_v = 0, 50, 100, 150 give g₄⁰ = 177, 204, 234, 267. A crude estimate of g_v is enough.
+**The abstract part hardly matters.** The elimination of §8 gives j₂² ≤ 380, μ² ≤ 18 and m² ≤ 120 (harmonics up to 4, r < 600), hence, for F = 1 and c = 0, ‖ṽ‖₂ ≤ 19.5, ‖∇v‖₂ ≤ 22.7, sup_t‖ṽ‖₂ ≤ 93 and **‖ṽ‖₄ ≤ 29.5**. For c ≠ 0 the right side g also contains the functionals (E = 6.2); `budget.py` takes this into account. The certificates give ζ₄ = 181, so the abstract part adds only about a tenth.
 
 ## 6. The steady part
 At k = 0 nothing controls ‖z₀‖₂ at infinity, so the steady component needs its own norms. 907 left this open. Here is how it closes, with no smallness at infinity and no contraction in the far wake.
@@ -144,7 +145,7 @@ The repair is to subtract the angular mean ⟨·⟩ in the term with ∇ε:
 *Proof.* Jz − z = −ε𝓛z − (D_tψ − ⟨D_tψ⟩)∇^⊥ε. Adding c(t) to ψ adds c′(t) to D_tψ and to its mean. On the wall D_tψ = c′(t), because the fluid there is at rest, so the bracket is zero, and 𝓛z = 0. On each circle ∫|D_tψ − ⟨D_tψ⟩|²dθ ≤ ∫|∂_θD_tψ|²dθ ≤ r²∫|𝓛z|²dθ. ∎
 
 With this J the swirl fields are harmless: the four extra directions become positive (0.21, 0.37, 0.99, 2.44 in the elimination), and the old count does not change.
-The residual checks have the same gap. For the orbit the missing equation is the angular mean of the azimuthal momentum equation. It holds to 10⁻⁹ at every radius (`swirl.py`), so nothing changes there.
+The residual checks had the same gap. For the orbit the missing equation is the angular mean of the azimuthal momentum equation. It holds to 10⁻⁹ at every radius (`swirl.py`), so nothing changes there. All checks quoted below include net swirl.
 
 ## 8. Condition (A) on the whole exterior
 Everything here is floating point on spline spaces. All harmonics up to K are coupled through the computed flow, nothing is frozen, and net swirl is included. The form is eliminated line by line from the cylinder outwards, with the functionals e_i carried along as a border (`gcount.py`, 4 to 7 minutes). η is the part of ν‖∇z‖² that is kept in reserve.
@@ -158,7 +159,7 @@ Everything here is floating point on spline spaces. All harmonics up to K are co
 | 400 < r < 3,500 | K = 1 | none | 0.3 | 0 |
 | 600 < r < 10⁶ | steady | none | 0.9 | 0 |
 
-So the number of dangerous directions is **28**, and it does not depend on where the domain is cut or on the number of harmonics. (907 guessed 21 inside r < 48 plus about 5 outside.) The street itself has decayed to 3·10⁻⁴ at r = 600 and to 10⁻⁷ at r = 1,500, so beyond that the harmonics decouple.
+So there are **28** dangerous directions, wherever the domain is cut, and going from 4 to 6 harmonics needs no new functional. (907 guessed 21 inside r < 48 plus about 5 outside.) The street itself has decayed to 3·10⁻⁴ at r = 600 and to 10⁻⁷ at r = 1,500, so beyond that the harmonics decouple.
 
 **Why 35 functionals for 28 directions.** I computed 28 modes on r < 400 and used e_i = V(z_i,·), V(z,z) = ν‖∇z‖². One of the deepest modes has a steady tail along the wake that decays only like r^{-0.3}. Cutting it at 400 leaves a negative direction, and it gets deeper as the domain grows: −0.9 (r < 600), −3.1 (3,000), −4.8 (10⁵). Seven more functionals repair this and the swirl fields. There is a better choice, which needs no tail at all:
 
@@ -189,21 +190,60 @@ One term has a large coefficient, ε|D_tz − Sz|² with ε up to 18. For it kee
 I estimate 10 to 30 minutes per elimination at degree 5 or 6. High harmonics and the region beyond the table are then done by hand: for k ≥ 1 one has ν|∇z|² + ε|D_tz|² ≥ k²Ω²|z|²/(|ū|²/ν + 1/ε) at every point (time average), which beats the strain where |S| is small.
 
 ## 10. The computations behind the numbers
-**A new exterior solver.** The flow beyond r = 48 used to come from one old finite-difference code. `osg2.py` solves the same nonlinear problem with splines in (ln r, a wake-adapted angle), out to r = 10⁷, starting from an empty guess: 7 Newton steps, residual 3·10⁻¹⁴. Each oscillating harmonic is matched to its exact potential-flow tail. It confirms the old orbit: the velocity mismatch at r = 48 was 2.5·10⁻⁶ in the mean and 4·10⁻⁷ in the first harmonic.
+**A direct solver on the whole exterior** (`gsolve.py`). It is the elimination of §8 applied to the linearised equation itself: from the cylinder to r = 700, harmonics 0–5 fully coupled (6–8 and 9–11 in further passes), net swirl and frequency included, any number of right-hand sides at once. One pass takes 2 to 5 minutes and reduces the residual by a factor of 10⁵ in its own space. Finer passes on annuli remove what is left. It corrects both the certificates and the orbit. A complete set of certificates now costs minutes instead of hours.
 
-**A better orbit.** The two solutions now overlap on 44 < r < 48 and are blended there. In the dual norm that counts in §4:
+**The residuals are now measured on the whole exterior.** Test fields run over 1 < r < 300 and beyond, pass freely through the interface, and include net swirl (`certres4.py`, `baseres.py`). The angular resolution was refined until the numbers stopped changing. This showed several errors that the old checks could not see:
+- *Interface.* With the exchange at r = 48 solved to 0.7 %, the glued certificates had residuals of order 1, because the x_i themselves are large. **My earlier view that a 1 % interface defect is harmless was wrong.**
+- *Outer flow.* The new exterior solution (`osg2.py`: splines of degree 7 out to r = 10⁷, from an empty guess, exact potential tails) has a residual of 4·10⁻⁶, not 10⁻⁷ as I had believed. It is an angular discretisation error between r = 44 and 200.
+- *Harmonics 9–11* were not exchanged between the two solutions. They added 1.8·10⁻⁵.
+- *Functionals.* Their angular Fourier coefficients were computed with too few nodes and were wrong for |m| > 64.
 
-| part of ‖F(ū)‖_{Z′} | before | now |
+All four are repaired.
+
+| | before | now |
 |---|---|---|
-| r < 48 | 4.5·10⁻⁷ | 1.9·10⁻⁷ |
-| gluing | about 3·10⁻⁶ (interface, old measure) | 4.4·10⁻⁷ |
+| ‖F(ū)‖_{Z′}, whole exterior | 2·10⁻⁵ | **3.0·10⁻⁷** |
+| certificates: R², whole exterior, 35 functionals | above 1 | **0.043** |
+| certificates: R², test fields in r < 48 only | 0.034 (907, 21 functionals) | 0.011 |
 
-The outer flow itself adds about 1·10⁻⁷ for k ≥ 1. For the steady part its residual is known only up to r ≈ 1,000 (6·10⁻⁸ there). Beyond that the wake needs explicit asymptotics; this is not done.
-So ‖F(ū)‖_{Z′} is about **5·10⁻⁷**. Two or three more overlap cycles would lower it further.
+The orbit is now the interior solution, the exterior solution, their blend on 44 < r < 48, and seven small spline corrections. For the steady part beyond r ≈ 600 the residual is not covered by this check. It needs explicit asymptotics of the wake.
 
-**A direct solver for the linearised equation.** The 35 certificates were first computed as before (interior solver, exterior solver, exchange at the interface). Two checks on the whole exterior then showed errors that the old check inside r < 48 could not see:
-- The angular Fourier coefficients of the functionals were computed with too few nodes and were wrong for |m| > 64. Fixed; this also makes the interior residuals several times smaller than in 907.
-- With the interface solved to 0.7 %, the glued fields still have residuals of order 1 at r ≈ 48, because the x_i are large. **So the earlier statement that a 1 % interface defect is harmless was wrong.**
+**Size of the explicit part.** ζ₄ = 181 in space-time L⁴; 85 % of it sits at r = 80–400. In the steady part ‖v₁‖₆ ≤ 62 and ‖v₂‖₃ ≤ 18 per unit |c|. Two directions dominate: the L² singular values are 1218, 244, 9, 7, …
+The quadratic term was evaluated exactly on the 14 leading directions (`nl35.py`): b_XX = max_{|c|=1}‖N(Xc,Xc)‖_{Z′} = **1.13·10⁵**.
 
-`gsolve.py` removes this. It is the elimination of §8 applied to the equation itself: whole exterior, harmonics 0 to 5 coupled (6 to 8 in a second pass), net swirl and frequency included, all 35 right-hand sides at once, 4 to 5 minutes. One pass reduces the residual by a factor 10⁵ in its own space. From now on complete certificate sets cost minutes, not hours.
+## 11. Does the inequality close?
+Write the solution as v + 2Σβ_i^{1/2}c_ix_i with |c|² ≤ y(1−y) and ‖f‖ = 1 (`budget.py`). The quadratic term is at most
 
+  b(1−R)² = max_y [4b_XX·y(1−y) + 9.13·‖v‖₄·2ζ₄√(y(1−y)) + 4.56‖v‖₄²],  R = 0.21.
+
+The one constant I have not computed is the steady abstract part of Proposition S. Call it g₆ per unit of y and see how much is allowed.
+
+| g₆ | b | allowed ‖F(ū)‖_{Z′} = 1/4b | margin over 3.0·10⁻⁷ |
+|---|---|---|---|
+| 0 | 2.6·10⁵ | 9.7·10⁻⁷ | 3.2 |
+| 60 | 3.7·10⁵ | 6.7·10⁻⁷ | 2.2 |
+| 120 | 5.3·10⁵ | 4.8·10⁻⁷ | 1.6 |
+| 200 | 7.9·10⁵ | 3.2·10⁻⁷ | 1.05 |
+
+I expect g₆ to be below 60, by comparison with the certificates (62 for the explicit part) and with g_v = 29.5. If only η = 0.22 is available in (A), as in the run with 6 harmonics, the allowed errors fall by about a quarter and the residual grows by at most 17 %. The margin is then 1.5 at g₆ = 60.
+(The mixed frequency term δ∂_τṽ is left out. It is about 2 % of b, by the equation of ṽ.)
+
+**The margin can be bought.** More correction passes lower ‖F(ū)‖_{Z′}, at about ten minutes each. Nothing else in the table has to improve.
+
+## 12. Corrections to 907
+- Its disc count of 21 leaves out fields with net swirl. The right count for the whole exterior is 28, with the multiplier of §7.
+- Its estimate of about 5 further directions downstream should be 7.
+- Its R² = 0.034 is right for test fields that vanish at r = 48, but says nothing about the interface or the outer flow.
+
+## 13. What is still missing for a proof
+1. **(A) for all fields**, not only splines: Lemma H, then the hand estimate for high harmonics and large r. The multiplier for k ≠ 0 should stop growing at r ≈ 600; the runs here let it grow. This is the largest piece.
+2. **The far steady wake**: explicit asymptotics of ū beyond r ≈ 600, to third order, and the residual there.
+3. **The constant g₆** and the traction constants in Proposition S.
+4. **Interval arithmetic** for everything: the orbit, the certificates, their residuals, the eliminations, b_XX.
+5. An independent check of the lemmas.
+
+## 14. Next
+Implement Lemma H for the form of §8. It decides whether (A) can be made rigorous at the present cost.
+
+## Files
+In `scripts/a908/`: `gsolve.py` (direct solver; `ORBIT=1` corrects the orbit), `gcount.py` (condition (A)), `gmodes2.py` (modes), `certres4.py` and `baseres.py` (residuals on the whole exterior), `certres2.py` (all |m| ≤ 272 inside r < 48), `gains35.py`, `nl35.py`, `budget.py`, `osg2.py` and `base2.py` (exterior flow), `oseen_const.py`, `swirl.py`. The orbit, its corrections, the modes and the certificates are too large for the repository and are kept with the session's output files.

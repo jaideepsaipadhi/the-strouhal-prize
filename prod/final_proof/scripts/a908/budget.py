@@ -2,7 +2,7 @@
  usage: budget.py bXX zeta4 R E [g6 g3 zeta4_0]    (g6, g3: bounds |v01|_6, |v02|_3 of the abstract steady part per unit y; parameters)"""
 import sys,numpy as np
 bXX,z4,R,E=map(float,sys.argv[1:5]);g6=float(sys.argv[5]) if len(sys.argv)>5 else 0.
-eta,nu,C0,Om=.3,.04,.002,.38316;T=2*np.pi/Om;j2,m,mu2=380**.5,120**.5,18.;cN=(4*eta*nu)**-.5
+import os;eta,nu,C0,Om=float(os.environ.get('ETA','.3')),.04,.002,.38316;T=2*np.pi/Om;j2,m,mu2=380**.5,120**.5,18.;cN=(4*eta*nu)**-.5
 def osc(y):
     s=np.sqrt(y*(1-y));g=1+2*E*s;X=mu2*y*y
     for _ in range(200): X=mu2*y*y+g*np.sqrt(eta*X+C0*(j2*y)**2)
