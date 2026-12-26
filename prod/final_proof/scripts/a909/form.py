@@ -9,13 +9,14 @@ import os,sys;HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,
 import numpy as np
 from flow import base,Om,KB
 nu=.04;E_=lambda k,d:float(os.environ.get(k,d));ETA,DEL,C0,GAM=E_('ETA',.3),E_('DEL',.2),E_('C0',.002),E_('GAM',1);GS,GX,GL,GW=[float(v) for v in os.environ.get('GPAR','.022,.7,2,4').split(',')]   # gam_k = min(GS k, GX) * ramp
-E0,E1,EX,EB,EK,Z0,ZL=[float(v) for v in os.environ.get('EPS','.08,.25,60,4,.5,.06,1.2').split(',')]
-def eps(r,th):
-    """eps = g(r) Z0 + (1-g(r)) f(X):  X = (x+q)/2, q = sqrt(x^2 + EB^2 + EK^2 y^2), f = E1 + E0 EX ln(1+X/EX), g = exp(-((r-1)/ZL)^2)   [constant and flat on the wall, so that J z = 0 there also for fields with net swirl]  ->  eps, eps_rho, eps_theta, r^2 Laplace eps"""
-    x,y=r*np.cos(th),r*np.sin(th);K2=EK**2;q=np.sqrt(x*x+EB**2+K2*y*y);X=(x+q)/2;Xx=(1+x/q)/2;Xy=K2*y/q/2;Xl=((1+K2)/q-(x*x+K2*K2*y*y)/q**3)/2;f=E1+E0*EX*np.log1p(X/EX);f1=E0/(1+X/EX);f2=-f1/EX/(1+X/EX);ex,ey=f1*Xx,f1*Xy;lap=f1*Xl+f2*(Xx**2+Xy**2)
+E1,DE,XS,PP,EB,EK,EM,Z0,ZL=[float(v) for v in os.environ.get('EPS','.25,5,150,2.4,4,.5,0,.06,1.2').split(',')]
+def _eps0(r,th):
+    """eps = g(r) Z0 + (1-g(r)) f(X):  X = (1-EM)(x+q)/2 + EM r, q = sqrt(x^2 + EB^2 + EK^2 y^2), f = E1 + DE (1-(1-X/XS)_+^PP), g = exp(-((r-1)/ZL)^2)  ->  eps, eps_rho, eps_theta, r^2 Laplace eps.
+    psi is normalised to vanish on the wall; eps is constant for large r (all harmonics k > 0), so that the form does not see the value of psi at infinity (net swirl)"""
+    x,y=r*np.cos(th),r*np.sin(th);K2=EK**2;q=np.sqrt(x*x+EB**2+K2*y*y);c=(1-EM)/2;X=c*(x+q)+EM*r;Xx=c*(1+x/q)+EM*x/r;Xy=c*K2*y/q+EM*y/r;Xl=c*((1+K2)/q-(x*x+K2*K2*y*y)/q**3)+EM/r;s=np.clip(1-X/XS,0,None);f=E1+DE*(1-s**PP);f1=DE*PP/XS*s**(PP-1);f2=-DE*PP*(PP-1)/XS**2*np.where(s>0,np.maximum(s,1e-300)**(PP-2),0);ex,ey=f1*Xx,f1*Xy;lap=f1*Xl+f2*(Xx**2+Xy**2)
     g=np.exp(-((r-1)/ZL)**2);gr=-2*(r-1)/ZL**2*g;grr=(4*(r-1)**2/ZL**4-2/ZL**2)*g;d=Z0-f
     return f+g*d,r*gr*d+(1-g)*(ex*x+ey*y),(1-g)*(-ex*y+ey*x),r*r*((1-g)*lap-2*gr*(ex*x+ey*y)/r+d*(grr+gr/r))
-_epsn=eps
+_epsn=_eps0
 AL,RAL=[float(v) for v in os.environ.get('EPS0','0,300').split(',')]           # steady harmonic only, r > RAL:  eps + AL (r-RAL)^2/r
 KA,KZ_,KE=[float(v) for v in os.environ.get('EPSK','0,0,0').split(',')]        # single harmonic k>0 of the steady outer region:  eps -> KE between r = KA and KZ_ (smooth step in ln r)
 def eps(r,th):

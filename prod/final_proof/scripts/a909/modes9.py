@@ -14,7 +14,7 @@ def knots():
     X=[1,1.5,2.5,4,10,20,48,100,200,400,600];Hh=[.09,.1,.18,.3,.5,.7,.9,1.1,1.6,2.8,4.];r=[1.]
     while r[-1]<RM: r.append(r[-1]+hs*(np.interp(r[-1],X,Hh) if r[-1]<600 else .06*r[-1]))
     r=np.array(r);r[-1]=RM;return r
-rk=knots();ne=len(rk)-1;G=Outer(rk,[ne]*(K+1),nxi=nxi,c0=2.8,Om=1.,log=log);nx=G.nx;H=2*K+1;nb=nx*H;m=Modes(max(K,4)+0);hk=m.k[:H];_,_,tx_,txx_,tr_,trx_,trr_=G.geo(G.rho,G.xi);NL=G.NR
+rk=knots();ne=len(rk)-1;G=Outer(rk,[ne]*(K+1),nxi=nxi,c0=2.8,Om=1.,log=log);nx=G.nx;H=2*K+1;nb=nx*H;m=Modes(K+int(os.environ.get("KEX","4")));hk=m.k[:H];_,_,tx_,txx_,tr_,trx_,trr_=G.geo(G.rho,G.xi);NL=G.NR
 assert m.N>=H
 def element(e):
     """element matrices of one radial interval: (nxi, 36 H, 36 H), ordering (i radial, j angular, time)"""
@@ -79,6 +79,7 @@ def vapply(X):
     return o.reshape(NL,nb)
 if __name__=='__main__':
     t0=time.time();log('K %d nxi %d lines %d block %d unknowns %d'%(K,nxi,NL,nb,NL*nb));fac,cf,neg,nr=factor();log('spline space on r<%g, K=%d: %d NEGATIVE DIRECTIONS (at least so many exist)  (%.0fs)'%(RM,K,neg,time.time()-t0))
+    if os.environ.get('COUNT'): log('RESULT EPS=%s EPSK=%s TAU=%s ETA=%g: %d  by radius %s'%(os.environ.get('EPS'),os.environ.get('EPSK'),os.environ.get('TAU'),ETA,neg,' '.join('%.0f:%d'%(np.exp(G.t[l+3]),c) for l,c in nr if c)));sys.exit()
     rng=np.random.default_rng(1);Xq=[];Vq=[];al,be=[],[];X=solve(fac,cf,vapply(rng.normal(size=(NL,nb))));VX=vapply(X);n_=np.sqrt((X*VX).sum());Xq.append((X/n_).astype(np.float32));Vq.append((VX/n_).astype(np.float32))
     for j in range(NST):
         X=solve(fac,cf,Vq[-1].astype(float));al.append(float((X*Vq[-1]).sum()))

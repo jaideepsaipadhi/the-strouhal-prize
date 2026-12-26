@@ -75,7 +75,10 @@ def corr_nodes(i):
 g=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]));rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));ED=[1,3,10,30,44,52,60,100,200,400,RM];RR=[];SS=[];SW=[]
 i0,i1=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,n)
 for i in range(i0,i1):
-    t0=time.time();z=np.load(files[i]);c=z['c'];Kc=(c.shape[0]-1)//2;kx=min(KX,Kc);c=c[Kc:Kc+kx+1].astype(complex);f=spec(C1.basis,c,m1,R[:ni]);x,mm=glue(tonodes(f,m1,abs(m1)<=140,KX),outer_nodes(CL['rk'],int(CL['nxi']),PC,nc,getc(i),KX,False));d=float(dO[i]);
+    t0=time.time()
+    if os.environ.get('NOBASE'): x=np.zeros((3,KX+1,nq,ns),CT);mm=np.zeros(6)
+    else: z=np.load(files[i]);c=z['c'];Kc=(c.shape[0]-1)//2;kx=min(KX,Kc);c=c[Kc:Kc+kx+1].astype(complex);f=spec(C1.basis,c,m1,R[:ni]);x,mm=glue(tonodes(f,m1,abs(m1)<=140,KX),outer_nodes(CL['rk'],int(CL['nxi']),PC,nc,getc(i),KX,False));
+    d=float(dO[i]);
     if CO is not None: x+=corr_nodes(i);d+=float(COw[i])
     rows=[];sw=np.zeros(KT+1,complex)
     for k in range(KT+1):
@@ -88,7 +91,7 @@ for i in range(i0,i1):
         if k%2: sw[k]=(q[:2*G.nx].sum()-BO[k][0]@rows[k])/BO[k][1]**.5
     so=[cho_solve_banded((fac[k],True),q,check_finite=False) for k,q in enumerate(rows)];e=[(q.conj()*s).real*(1 if k==0 else 2) for k,(q,s) in enumerate(zip(rows,so))];pr=sum(a.reshape(-1,G.nx).sum(1) for a in e);RR.append(rows);SS.append(so);SW.append(sw)
     log('x_%02d: mismatch by harmonic %s ; |rho|_* = %.4f ; by harmonic '%(i,' '.join('%.0e'%v for v in mm[:6]),sum(a.sum() for a in e)**.5)+' '.join('%.3f'%max(a.sum(),0)**.5 for a in e)+' ; by r '+' '.join('%g:%.3f'%(p,max(pr[(rl>=p)&(rl<q)].sum(),0)**.5) for p,q in zip(ED,ED[1:]))+' ; swirl %.4f (%.0fs)'%(np.linalg.norm(sw)*2**.5,time.time()-t0))
-Gm=np.array([[sum((1 if k==0 else 2)*np.vdot(a[k],s[k]).real for k in range(KT+1)) for s in SS] for a in RR]);SW=np.array(SW);Gm=Gm+2*(SW.conj()@SW.T).real;b_=be[i0:i1];print('R^2 on the whole exterior: %.4f'%np.linalg.eigvalsh(Gm*b_[:,None]*b_)[-1])
+Gm=np.array([[sum((1 if k==0 else 2)*np.vdot(a[k],s[k]).real for k in range(KT+1)) for s in SS] for a in RR]);SW=np.array(SW);Gm=Gm+2*(SW.conj()@SW.T).real;b_=be[i0:i1];print('R^2 on the whole exterior: %.4f'%np.linalg.eigvalsh(Gm*b_[:,None]*b_)[-1]);np.savez(os.environ.get('GRAM','/tmp/w908/gram_rho.npz'),G=Gm,beta=be**2)
 # size of the functionals themselves:  E^2 = max |sum c_i beta_i^(1/2) e_i|^2_{Z'},  |c|=1
 if i1-i0==n:
     Q=[];Z_=[]

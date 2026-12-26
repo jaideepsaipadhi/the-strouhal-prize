@@ -46,6 +46,7 @@ if ORBIT:
         return real(rows)
 def cert(i):
     if ORBIT: return np.zeros((3,KX+1,nq,ns),complex)
+    if os.environ.get('NOBASE'): return (corr_nodes(i) if CO is not None else 0)+np.zeros((3,KX+1,nq,ns),CT)          # certificates that consist of spline fields only
     z=np.load(files[i]);c=z['c'];Kc=(c.shape[0]-1)//2;kx=min(KX,Kc);f=spec(C1.basis,c[Kc:Kc+kx+1].astype(complex),m1,R[:ni]);return glue(tonodes(f,m1,abs(m1)<=140,KX),outer_nodes(CL['rk'],int(CL['nxi']),PC,nc,getc(i),KX,False))[0]+(corr_nodes(i) if CO is not None else 0)
 LOCAL=int(os.environ.get('LOCAL','0'))                                           # LOCAL=1: correction supported in the annulus R0<r<RM (no swirl, no change of frequency)
 nc_=nc;od=[a for a in range(H) if hk[a]%2==1 and not LOCAL];ns_=len(od);E=np.zeros((nb,ns_))

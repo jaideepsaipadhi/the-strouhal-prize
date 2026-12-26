@@ -1,5 +1,5 @@
-"""908: Fourier-in-theta vorticity of the global modes (gform.py) at arbitrary radii, and at angular nodes xi of the common map."""
-import numpy as np
+"""908: (909: smooth cut-off of the functionals, env FCUT=r0,r1) Fourier-in-theta vorticity of the global modes (gform.py) at arbitrary radii, and at angular nodes xi of the common map."""
+import numpy as np,os
 from scipy.interpolate import BSpline,make_interp_spline
 NG=30                                                                             # angular Gauss nodes per cell: 7 aliased the Fourier coefficients with |m|>64
 def geo(rho,xi,c0=2.8):
@@ -28,7 +28,9 @@ class Modes1:
         for d1 in range(3):
             Sx=BSpline(s.tx,(S.derivative(d1) if d1 else S)(rho).T,s.p)
             for d2 in range(3-d1): D[d1,d2]=(Sx.derivative(d2) if d2 else Sx)(xi).T
-        t=1/tx[ins];tr,txx,trx,trr=tr[ins],txx[ins],trx[ins],trr[ins];o[ins]=-(D[2,0]-2*tr*t*D[1,1]+(1+tr**2)*t**2*D[0,2]+(-(1+tr**2)*t**3*txx+(2*tr*t*trx-trr)*t)*D[0,1])/r[ins][:,None]**2;return o
+        t=1/tx[ins];tr,txx,trx,trr=tr[ins],txx[ins],trx[ins],trr[ins];o[ins]=-(D[2,0]-2*tr*t*D[1,1]+(1+tr**2)*t**2*D[0,2]+(-(1+tr**2)*t**3*txx+(2*tr*t*trx-trr)*t)*D[0,1])/r[ins][:,None]**2
+        if os.environ.get('FCUT'): a,b=[float(v) for v in os.environ['FCUT'].split(',')];x=np.clip((r-a)/(b-a),0,1);o*=(1-x**3*(10-15*x+6*x*x))[:,None]
+        return o
     def fourier(s,i,k,r,M):
         """om_m(r), d om_m/dr, m=-M..M (r increasing)"""
         G=geo(np.log(r),s.xi);w=s.om(i,k,r,G=G)*s.wx*G[2];m=np.arange(1,M+1);o=np.zeros((2*M+1,len(r)),complex);th=G[1]
