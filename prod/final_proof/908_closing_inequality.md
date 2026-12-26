@@ -22,7 +22,7 @@ Forces are measured in the dual of
 with an extra term at k = 0 introduced in §6. This dual norm forgives fine-scale error: a force of wavenumber κ counts with weight about 1/(√(ην)κ).
 
 ## 3. Theorem D″ (constructive right inverse)
-Let 𝒰 be a Hilbert space, L*: 𝒟 → 𝒰′ and J: 𝒟 → 𝒰 linear, and ‖·‖_Z ≤ ‖·‖_+ Hilbert norms on 𝒟, whose completion under ‖·‖_+ is Z₊. Assume
+Let 𝒰 be a Hilbert space, L*: 𝒟 → 𝒰′ and J: 𝒟 → 𝒰 linear, ‖·‖_+ a Hilbert norm on 𝒟 with completion Z₊, and ‖·‖_Z ≤ ‖·‖_+ another norm with separable dual Z′. Assume
 
 - **(A)** ⟨L*z, Jz⟩ ≥ ‖z‖_+² − Σ_{i≤n}β_ie_i(z)²,
 - **(J)** ‖Jz‖_𝒰 ≤ j‖z‖_+,
@@ -96,7 +96,7 @@ So if ‖ṽ‖₄ ≤ g_v y and ζ₄ = max_{|c|=1}‖Σc_iβ_i^{1/2}x_i‖₄,
 At k = 0 nothing controls ‖z₀‖₂ at infinity, so the steady component needs its own norms. 907 left this open. Here is how it closes, with no smallness at infinity and no contraction in the far wake.
 
 **Norms.** Far out the multiplier is ε = e₀r, so the reserve in (A) controls ‖r^{1/2}∂₁z₀‖₂. By Hölder, ‖∂₁z₀₁‖_{L^{3/2}(r>ρ)} ≤ (2π/ρ)^{1/6}‖r^{1/2}∂₁z₀₁‖₂. So the test norm gets the extra term κ‖∂₁z₀₁‖²_{L^{3/2}(r>ρ)}.
-Steady forces are written f₀ = div T + ∂₁(He₁) with T ∈ L², H ∈ L³, ∇H ∈ L², H = 0 near the cylinder, and measured by the smallest value of ‖T‖₂²/(ην) + (‖H‖₃² + ‖∇H‖₂²)/κ. This is at least the dual norm, so Theorem D″ applies.
+Steady forces are written f₀ = div T + ∂₁(He₁) with T ∈ L², H ∈ L³, ∇H ∈ L², H = 0 near the cylinder, and measured by the smallest value of ‖T‖₂²/(ην) + (‖H‖₃² + ‖∇H‖₂²)/κ. This is at least the dual norm, so Theorem D″ applies, provided (C) is checked in the same measure. It is: all residuals in this document are measured with H = 0.
 Steady solutions are measured by ‖w₀₁‖₆, ‖w₀₂‖₃ and ‖∇w₀‖₂.
 
 **Lemma P (the quadratic term fits).** Let a ∈ L⁶, ∇a ∈ L² and let 𝒮 be the average over discs of radius 1. Then
@@ -228,7 +228,7 @@ The one constant I have not computed is the steady abstract part of Proposition 
 I expect g₆ to be below 60, by comparison with the certificates (62 for the explicit part) and with g_v = 29.5. If only η = 0.22 is available in (A), as in the run with 6 harmonics, the allowed errors fall by about a quarter and the residual grows by at most 17 %. The margin is then 1.5 at g₆ = 60.
 (The mixed frequency term δ∂_τṽ is left out. It is about 2 % of b, by the equation of ṽ.)
 
-**The margin can be bought.** More correction passes lower ‖F(ū)‖_{Z′}, at about ten minutes each. Nothing else in the table has to improve.
+**Can the margin be improved?** The last two correction passes only brought 3.3·10⁻⁷ down to 3.0·10⁻⁷. What is left is spread out: 1.5·10⁻⁷ for test fields in r < 44, 2.3·10⁻⁷ for r > 48, about equally in harmonics 0, 1 and 2. A clear gain needs a finer spline space everywhere at once, not another local pass. (These residuals must be computed in double precision. In single precision the rounding of ψ in the overlap alone gives 4·10⁻⁶.)
 
 ## 12. Corrections to 907
 - Its disc count of 21 leaves out fields with net swirl. The right count for the whole exterior is 28, with the multiplier of §7.
