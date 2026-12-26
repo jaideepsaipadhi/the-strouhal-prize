@@ -3,8 +3,8 @@ import sys;sys.path.insert(0,'.')
 from osg2 import *
 from scipy.linalg import solve_banded
 ENDS=[2800,700,450,330,260,200,170,140,125,115,108]
-def grid(hs,rmax=float(os.environ.get('RMAX','1e14')),R0=48.):
-    X=[48,80,150,400,1500,3200];Hh=[.42,.42,.6,1.1,2.6,4.];r=[R0];h=4*hs
+def grid(hs,rmax=float(os.environ.get('RMAX','1e7')),R0=float(os.environ.get('RST','48'))):
+    X=[R0,R0+.6,R0+2,R0+6,80,150,400,1500,3200];Hh=[.08,.12,.25,.4,.42,.6,1.1,2.6,4.];r=[R0];h=4*hs
     while r[-1]<3200: r.append(r[-1]+hs*np.interp(r[-1],X,Hh))
     while r[-1]<rmax: h=min(float(os.environ.get('GROW','1.07'))*h,.12*r[-1]);r.append(r[-1]+h)
     return np.array(r)

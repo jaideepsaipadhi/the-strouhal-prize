@@ -13,5 +13,7 @@ for i in range(n):
         if k==0: E[i,:,:,0]=g.real
         else: E[i,:,:,2*k-1]=2**.5*g.real;E[i,:,:,2*k]=-2**.5*g.imag
 E[:,:2]=0;E[:,-2:]=0;log('functionals: %d disc, %d outer'%(Ds.n,Ou.n))
-neg,mn,pos,fac,tt=eliminate(True);AE=np.array([solve(fac,e) for e in E]);Cm=np.einsum('iab,jab->ij',E.reshape(n,G.NR,nb),AE.reshape(n,G.NR,nb),optimize=True);Cm=.5*(Cm+Cm.T);S_=-np.diag(1/be)-Cm;ev=np.linalg.eigvalsh(S_/np.sqrt(np.outer(1/be,1/be)));log('n_-(form) = %d ; n_-(form + functionals) = %d  (scaled capacitance eigenvalues nearest zero: %s)'%(neg.sum(),neg.sum()+(ev<0).sum()-n,np.sort(abs(ev))[:4].round(3)))
+neg,mn,pos,fac,tt=eliminate(True);AE=np.array([solve(fac,e) for e in E]);Cm=np.einsum('iab,jab->ij',E.reshape(n,G.NR,nb),AE.reshape(n,G.NR,nb),optimize=True);Cm=.5*(Cm+Cm.T);
+for fa,ad in ((1.,0.02),(1.2,.1),(1.5,.2),(2.,.5),(4.,2.)):
+    b_=np.maximum(np.r_[eta-Ds.lam,eta-Ou.lam],0)*fa+ad;S_=-np.diag(1/b_)-Cm;ev=np.linalg.eigvalsh(S_*np.sqrt(np.outer(b_,b_)));log('beta = %.1f (eta-lam) + %.2f : n_-(form) = %d ; n_-(form + %d functionals) = %d   (scaled capacitance eigenvalues nearest zero: %s)'%(fa,ad,neg.sum(),n,neg.sum()+(ev<0).sum()-n,np.sort(abs(ev))[:3].round(3)))
 np.savez('/tmp/w908/gcheck.npz',Cm=Cm,be=be,neg=neg)
