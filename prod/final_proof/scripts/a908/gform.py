@@ -11,7 +11,7 @@ nu=.04;log=lambda *a:print(*a,flush=True)
 KH,nxi,hs,eta=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]);STORE=len(sys.argv)>5;KB=int(os.environ.get('KB','5'));RM=float(os.environ.get('RM','600'));DEL=float(os.environ.get('DEL','.2'));C0=float(os.environ.get('C0','.002'));NT=int(os.environ.get('NT','30'))
 def knots():
     X=[1,1.5,2.5,4,10,20,48,100,200,400,600];Hh=[.09,.1,.18,.3,.5,.7,.9,1.1,1.6,2.8,4.];r=[float(os.environ.get('R0','1'))]
-    while r[-1]<RM: r.append(r[-1]+hs*(np.interp(r[-1],X,Hh) if r[-1]<600 else r[-1]*float(os.environ.get('GEO','.12'))))
+    while r[-1]<RM: r.append(r[-1]+min(float(os.environ.get('HMAX','1e9')),hs*(np.interp(r[-1],X,Hh) if r[-1]<600 else r[-1]*float(os.environ.get('GEO','.12')))))
     r=np.array(r);r[-1]=RM;f=float(os.environ.get('FIXK','0'))
     if f: r=np.r_[r[r<f],f,r[r>f]]                                       # an extra knot at the end of the domain on which the stored modes were computed
     return r

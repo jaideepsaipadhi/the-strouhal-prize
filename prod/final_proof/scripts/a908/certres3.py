@@ -50,6 +50,7 @@ def lift(P,Pr,mm,tr,th0,Tx0,Kn):
         for k in range(Kn+1):
             sg=-1 if k%2==0 else 1;E=np.exp(-1j*np.outer(ml,th0));q[k]-=((E*w)@t[k]+sg*(np.conj(E)*w)@t[k])/(2*np.pi)
         J.append(q)
+    J[0][:,ML]=0                                                                  # a constant is only a gauge
     wd=np.minimum(4.,60./np.maximum(abs(ml),1));rs=R[ni:];I=np.where(rs<52)[0];x=(rs[I][:,None]-48)/wd;on=(x<1);L0=on*(1-10*x**3+15*x**4-6*x**5);L0p=on*(-30*x**2+60*x**3-30*x**4)/wd;L0q=on*(-60*x+180*x**2-120*x**3)/wd**2;L1=on*wd*(x-6*x**3+8*x**4-3*x**5);L1p=on*(1-18*x**2+32*x**3-15*x**4);L1q=on*(-36*x+96*x**2-60*x**3)/wd
     for a,i in enumerate(I):
         e=np.exp(1j*np.outer(ml,G.th[ni+i]));rr=rs[i];p=J[0]*L0[a]+J[1]*L1[a];pr=J[0]*L0p[a]+J[1]*L1p[a];pq=J[0]*L0q[a]+J[1]*L1q[a];o[0,:,ni+i]=(1j*ml*p/rr)@e;o[1,:,ni+i]=-pr@e;o[2,:,ni+i]=-(pq+pr/rr-ml**2*p/rr**2)@e
@@ -81,7 +82,7 @@ for i in range(i0,i1):
         fr+=1j*k*(Om*x[0,k]+d*U[0,k]);ft+=1j*k*(Om*x[1,k]+d*U[1,k]);w=nu*(x[2,k]-(Md.om(i,k,R,xi=G.xi) if k<=Md.KH else 0));q=G.adj(k,fr*G.dA*2,ft*G.dA*2,w*G.dA*2).ravel();rows.append(q[2*G.nx:(G.NRk[k]-2)*G.nx])
         if k%2: sw[k]=(q[:2*G.nx].sum()-BO[k][0]@rows[k])/BO[k][1]**.5
     so=[cho_solve_banded((fac[k],True),q,check_finite=False) for k,q in enumerate(rows)];e=[(q.conj()*s).real*(1 if k==0 else 2) for k,(q,s) in enumerate(zip(rows,so))];pr=sum(a.reshape(-1,G.nx).sum(1) for a in e);RR.append(rows);SS.append(so);SW.append(sw)
-    log('x_%02d: relative velocity jump at 48 %.1e ; |rho|_* = %.4f ; by harmonic '%(i,ju/ref,sum(a.sum() for a in e)**.5)+' '.join('%.3f'%max(a.sum(),0)**.5 for a in e)+' ; by r '+' '.join('%g:%.3f'%(p,max(pr[(rl>=p)&(rl<q)].sum(),0)**.5) for p,q in zip(ED,ED[1:]))+' ; swirl %.4f (%.0fs)'%(np.linalg.norm(sw)*2**.5,time.time()-t0))
+    jk=np.sqrt(((abs(ml*J[0])/48)**2+abs(J[1])**2).sum(1))/ref;log('   jump by harmonic '+' '.join('%.1e'%v for v in jk)+' ; velocity at 48 by harmonic '+' '.join('%.1e'%v for v in np.sqrt((abs(f[0][:,:,-1])**2+abs(f[1][:,:,-1])**2).sum(1))/ref));log('x_%02d: relative velocity jump at 48 %.1e ; |rho|_* = %.4f ; by harmonic '%(i,ju/ref,sum(a.sum() for a in e)**.5)+' '.join('%.3f'%max(a.sum(),0)**.5 for a in e)+' ; by r '+' '.join('%g:%.3f'%(p,max(pr[(rl>=p)&(rl<q)].sum(),0)**.5) for p,q in zip(ED,ED[1:]))+' ; swirl %.4f (%.0fs)'%(np.linalg.norm(sw)*2**.5,time.time()-t0))
 Gm=np.array([[sum((1 if k==0 else 2)*np.vdot(a[k],s[k]).real for k in range(KT+1)) for s in SS] for a in RR]);SW=np.array(SW);Gm=Gm+2*(SW.conj()@SW.T).real;b_=be[i0:i1];print('R^2 on the whole exterior: %.4f'%np.linalg.eigvalsh(Gm*b_[:,None]*b_)[-1])
 # size of the functionals themselves:  E^2 = max |sum c_i beta_i^(1/2) e_i|^2_{Z'},  |c|=1
 if i1-i0==n:
