@@ -20,6 +20,35 @@ def blend(U,psi,G,z):
     U=U.copy();r,th=np.broadcast_to(G.r,G.th.shape)[i],G.th[i];pw,ur,ut,om=fields(wake(z),r,th);pw=pw+r*np.sin(th);ur=ur+np.cos(th);ut=ut-np.sin(th);c,c1,c2=step_erf(r,float(z['rm']),float(z['be'])) if 'rm' in z else step(r,Ra,Rb);d=np.where(c>0,psi[i]-pw,0.)
     a,b,w=U[0,0][i].real,U[1,0][i].real,U[2,0][i].real;U[0,0][i]=c*a+(1-c)*ur;U[1,0][i]=c*b+(1-c)*ut-c1*d;U[2,0][i]=c*w+(1-c)*om+2*c1*np.where(c>0,b-ut,0.)-(c2+c1/r)*d;return U          # u_t = -psi_r ;  om = -Laplace psi
 
+# ---- 914: explicit steady part of a second kind (wake files with the key rm1):
+#      psi = (r - 3 r^-3 + 2 r^-5) sin(theta) + ka1 Psi_low + ka2 Psi_high ,  ka_i = erfc(-be_i ln(r/rm_i))/2 ,  Psi_low, Psi_high = terms s^-n of the wake with n <= nlow, n > nlow
+class _Part:
+    """the terms of a wake (or of a difference quotient) with n in a range"""
+    def __init__(s,W,lo,hi): s.l={k:v for k,v in W.l.items() if lo<=k[0]<=hi and np.abs(v).max()>1e-300};s.H=[h for h in W.H if lo<=h[1]<=hi]
+    def P(s,S,T,ds,dt): return Wake.P(s,S,T,ds,dt)+0*S
+    def Lall(s,S,T,d): return Wake.Lall(s,S,T,d) if s.l else [0*S for _ in d]
+def switch(r,rm,be):
+    """ka and its first two derivatives with respect to r"""
+    c,c1,c2=step_erf(r,rm,be);return 1-c,-c1,-c2
+def kappaterm(part,r,th,rm,be):
+    """u_r, u_theta, omega of ka * Psi"""
+    k,k1,k2=switch(r,rm,be);p,ur,ut,om=fields(part,r,th);return k*ur,k*ut-k1*p,k*om+2*k1*ut-(k2+k1/r)*p                  # u_theta = -psi_r ; Delta(ka Psi) = ka Delta Psi + 2 ka' Psi_r + (ka'' + ka'/r) Psi
+def explicit2(G,z,RMIN=4.):
+    """fields u_r, u_theta, omega of the explicit steady part of the second kind"""
+    r,th=np.broadcast_to(G.r,G.th.shape),G.th;U=np.stack([(1-3/r**4+2/r**6)*np.cos(th),-(1+9/r**4-10/r**6)*np.sin(th),(24/r**5-48/r**7)*np.sin(th)]);W=wake(z);n=int(z['nlow'])
+    for lo,hi,rm,be in ((0,n,float(z['rm1']),float(z['be1'])),(n+1,99,float(z['rm']),float(z['be']))):
+        i=G.r[:,0]>rm*np.exp(-6.2/be)
+        if i.any(): U[:,i]+=np.stack(kappaterm(_Part(W,lo,hi),r[i],th[i],rm,be))
+    return U
+def tangents2(G,z):
+    """derivatives of explicit2 with respect to the wake constants: array (constants, 3, lines, nodes)"""
+    O=_tangent_objects(z);n=int(z['nlow']);out=np.zeros((len(O),3)+G.th.shape);r,th=np.broadcast_to(G.r,G.th.shape),G.th
+    for a,o in enumerate(O):
+        for lo,hi,rm,be in ((0,n,float(z['rm1']),float(z['be1'])),(n+1,99,float(z['rm']),float(z['be']))):
+            p=_Part(o,lo,hi);i=G.r[:,0]>rm*np.exp(-6.2/be);big=max([np.abs(v).max() for v in p.l.values()]+[abs(h[3]) for h in p.H]+[0.])
+            if i.any() and big>1e-14: out[a][:,i]+=np.stack(kappaterm(p,r[i],th[i],rm,be))
+    return out
+
 class _Lin:
     """difference quotient of two expansions (same orders): localised part l, harmonic part H"""
     def __init__(s,A,B,h):

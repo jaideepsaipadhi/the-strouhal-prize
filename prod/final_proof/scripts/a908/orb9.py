@@ -71,7 +71,9 @@ ABS=bool(os.environ.get('ABS'))                                                 
 def basefields(S,qs,f=None):
     """explicit steady base for each wake vector q in qs"""
     if ABS: r,th=S.r,S.th;U=np.stack([(1-3/r**4+2/r**6)*np.cos(th),-(1+9/r**4-10/r**6)*np.sin(th),(24/r**5-48/r**7)*np.sin(th)]);return [U.astype(complex) for q in qs]
-    from wakeorb import blend;r,th=S.r,S.th;U=np.zeros((3,1)+th.shape,complex);U[0,0]=(1-1/r)**2*np.cos(th);U[1,0]=-(1-1/r**2)*np.sin(th);U[2,0]=-2/r**2*np.sin(th);return [blend(U,(r-2+1/r)*np.sin(th),S,wz(q,f))[:,0] for q in qs]
+    from wakeorb import blend,explicit2;r,th=S.r,S.th
+    if 'rm1' in np.load(f or os.environ['WAKE']).files: return [explicit2(S,wz(q,f)).astype(complex) for q in qs]
+    U=np.zeros((3,1)+th.shape,complex);U[0,0]=(1-1/r)**2*np.cos(th);U[1,0]=-(1-1/r**2)*np.sin(th);U[2,0]=-2/r**2*np.sin(th);return [blend(U,(r-2+1/r)*np.sin(th),S,wz(q,f))[:,0] for q in qs]
 def tails(f):
     """explicit potential tails in a wake file: list of [k, n, coefficient, rm, be]:  psi_k = sum c B(r) (rm/r)^n cos(n th) (k odd) or sin(n th) (k even), B = (1 + erf(be ln(r/rm)))/2"""
     z=np.load(f);return [[int(a),int(b),complex(c),float(d),float(e)] for a,b,c,d,e in zip(z['tk'],z['tn'],z['tc'],z['trm'],z['tbe'])] if 'tk' in z.files else []
@@ -135,8 +137,8 @@ def allrows(d,w,q,NP=0,tp=()):
         for k in KS:
             if 0<k<=KX: adjb(k,1j*k*V[0,k]*dA,1j*k*V[1,k]*dA,0*dA,e0,e1,Dc[k])
         if NP:
-            from wakeorb import tangents
-            TW=tangents(S,wz(q))
+            from wakeorb import tangents,tangents2
+            z_=wz(q);TW=(tangents2 if 'rm1' in z_ else tangents)(S,z_)
             for j in range(NP):
                 if abs(TW[j]).max()>0: weaklin(V,TW[j].astype(complex),0,O,e0,e1,RQ[j],dA)
         for j,t in enumerate(tp):

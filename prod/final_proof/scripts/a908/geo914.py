@@ -32,15 +32,15 @@ def _series(e,real):
     for n in range(1,5): q=Se(v+[A(0)]*(5-len(v)));s=q.sinh_()/q if hasattr(q,'sinh_') else ((q.exp()-(-q).exp())/2)/q;v.append((k[n]-s[n])/dS)
     g=Se(v);a=C*(1-A(MCD));b=C*A(MCD)/g;return r[0],[a[i] for i in range(5)],[b[i] for i in range(5)],v
 def tables(kn,s,nxi,log=None):
-    ctx.prec=100;ctx.cap=5;m=len(s);NE=len(kn)-1;RT,EA,EL,SA,CA=[np.zeros((NE,m,q),np.longdouble) for q in (17,nxi,m,nxi,nxi)];xs=[(1+arb(float(v)))/(2*nxi) for v in s];f=lambda z:(lambda h:np.longdouble(h)+np.longdouble(float((z-arb(h)).mid())))(float(z.mid()));t0=time.time()
+    ctx.prec=100;ctx.cap=5;m=len(s);NE=len(kn)-1;RT,EA,EL,SA,CA,S2,C2=[np.zeros((NE,m,q),np.longdouble) for q in (17,nxi,m,nxi,nxi,nxi,nxi)];xs=[(1+arb(float(v)))/(2*nxi) for v in s];f=lambda z:(lambda h:np.longdouble(h)+np.longdouble(float((z-arb(h)).mid())))(float(z.mid()));t0=time.time()
     for e in range(NE):
         u0,u1=arb(float(kn[e])),arb(float(kn[e+1]))
         for q in range(m):
             rho=u0+(u1-u0)*(1+arb(float(s[q])))/2;r,a,b,g=_series(arb_series([rho,1]),True);RT[e,q]=[f(1/(r*r)),f(r)]+[f(v) for v in a]+[f(v) for v in b]+[f(v) for v in g];st=(g[0]/nxi).exp();E=arb(1);xa=arb(0)
-            for n in range(nxi): EA[e,q,n]=f(E);xa=arb(n)/nxi;th=a[0]*xa+b[0]*(E-1/E)/2;sn,cs=th.sin_cos();SA[e,q,n]=f(sn);CA[e,q,n]=f(cs);E=E*st
+            for n in range(nxi): EA[e,q,n]=f(E);xa=arb(n)/nxi;th=a[0]*xa+b[0]*(E-1/E)/2;sn,cs=th.sin_cos();SA[e,q,n]=f(sn);CA[e,q,n]=f(cs);sn,cs=(th/2).sin_cos();S2[e,q,n]=f(sn);C2[e,q,n]=f(cs);E=E*st
             for j in range(m): EL[e,q,j]=f((g[0]*xs[j]).exp())
         if log and e%200==0: log('  geometry %d/%d (%.0fs)'%(e,NE,time.time()-t0))
-    return RT,EA,EL,SA,CA
+    return RT,EA,EL,SA,CA,S2,C2
 def edge(rho):
     """Taylor coefficients of a, b, g at rho (doubles)"""
     ctx.prec=100;ctx.cap=5;_,a,b,g=_series(arb_series([arb(float(rho)),1]),True);return [np.array([float(v.mid()) for v in w]) for w in (a,b,g)]
@@ -62,6 +62,56 @@ def majorants(kn,nxi,rhos):
                 txr=a_1+(b_1*g_0+b_0*g_1+b_0*g_0*g_1*x)*CH;txx=b_0*g_0**2*CH;lo=txc*(1-1e-10)-txr*Rr-txx*Rx;thr=a_1*x+(b_1+b_0*g_1*x)*CH;tx=a_0+b_0*g_0*CH;im=thr*Rr if md==0 else tx*Rx
                 MA[e,:,md,i,0]=CH;MA[e,:,md,i,1]=np.where(lo>0,1/np.where(lo>0,lo,1),1e30);MA[e,:,md,i,2]=np.cosh(im);MA[e,:,md,i,4]=x
     MA*=1+1e-9;return MR,MA
+# ---- explicit terms of harmonic 0:  f(rho) sin(theta) + ka1 P1 + ka2 P2 - H(rho) E(x)   (see rg.c)
+FL=lambda z:(lambda h:np.longdouble(h)+np.longdouble(float((z-arb(h)).mid())))(float(z.mid()));KMIN=1e-30;NXT=21
+class Wk:
+    """potential part of the explicit wake: P = Re sum_n exp(-nZ) q_n(Z - i pi/2) , Z = (rho+i theta)/2 ; terms (kind, n, j, coefficient) as in wake9 ; the coefficient of (im,0,1) is exactly -2 p0/pi.  z: wake file of the second kind (rm1, be1, nlow)"""
+    def __init__(s,z):
+        import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../a909')
+        from wakeorb import wake
+        ctx.prec=100;s.W=wake(z);p0=arb(float(z['q'][0]));s.nlow=int(z['nlow']);s.sw=[(float(z['rm1']),float(z['be1'])),(float(z['rm']),float(z['be']))];s.H=[(k,n,j,(-2*p0/arb.pi() if (n,j)==(0,1) else arb(float(c)))) for k,n,j,c in s.W.H];q=[[acb(0)]*7 for _ in range(9)]
+        for k,n,j,c in s.H: q[n][j]=q[n][j]+(acb(c) if k=='re' else acb(0,-c))
+        s.q=[q]
+        for _ in range(3): q=[[(i+1)*a[i+1]-n*a[i] for i in range(6)]+[acb(0)] for n,a in enumerate(q)];s.q.append(q)
+        s.PQ=np.array([[[[FL(a[i].real),FL(a[i].imag)] for i in range(6)] for a in q] for q in s.q],np.longdouble)
+    def kappas(s,e,real): A=arb if real else acb;return [((e-A(arb(rm).log()))*(-A(be))).erfc()/2 for rm,be in s.sw]
+    def H0(s,e,real):
+        """P1(rho,0), P2(rho,0)"""
+        A=arb if real else acb;x=e/2;h=[0*e,0*e]
+        for k,n,j,c in s.H:                                                    # Re or Im of exp(-n rho/2) (rho/2 - i pi/2)^j
+            re,im=x*0+1,x*0
+            for _ in range(j): re,im=re*x+im*A(arb.pi()/2),im*x-re*A(arb.pi()/2)
+            i=int(n>s.nlow);h[i]=h[i]+(re if k=='re' else im)*A(c)*((-x*n).exp() if n else 1)
+        return h
+    def tab(s,e,real):
+        F=[1,1,2,6,24];ka=s.kappas(e,real);h=s.H0(e,real);H=h[0]*ka[0]+h[1]*ka[1];r=e[0].exp();i3=1/(r*r*r);i5=i3/(r*r);return [r-3*i3+2*i5,r+9*i3-10*i5,24*i3-48*i5,-72*i3+240*i5,576*i3-2304*i5]+[k[i]*F[i] for k in ka for i in range(5)]+[H[i] for i in range(5)]+[(-e[0]/2).exp()]
+def _cut(v):
+    """a switch below KMIN is replaced by zero (a jump of this size is removed in the definition of the flow)"""
+    for a in (5,10):
+        if v[a]<KMIN: v[a:a+5]=0
+    if v[5]==0 and v[10]==0: v[15:20]=0
+    return v
+def xtables(kn,s,wk):
+    ctx.prec=100;ctx.cap=5;m=len(s);NE=len(kn)-1;XT=np.zeros((NE,m,NXT),np.longdouble);RH=np.zeros((NE,m),np.longdouble)
+    for e in range(NE):
+        u0,u1=arb(float(kn[e])),arb(float(kn[e+1]))
+        for q in range(m): rho=u0+(u1-u0)*(1+arb(float(s[q])))/2;XT[e,q]=_cut(np.array([FL(a) for a in wk.tab(arb_series([rho,1]),True)],np.longdouble));RH[e,q]=FL(rho/2)
+    return XT,RH
+def xmajorants(kn,nxi,rhos,wk,MR,MA):
+    """MX, MP of rg.c"""
+    ctx.prec=60;ctx.cap=5;NE=len(kn)-1;nr=len(rhos);MX=np.zeros((NE,2,nr,NXT));MP=np.zeros((NE,nxi,2,nr,2,3));up=lambda z:float(abs(z).upper())*(1+1e-12);aq=np.array([[[float(abs(a[i]).upper()) for i in range(6)] for a in q] for q in wk.q])
+    for e in range(NE):
+        h=float(kn[e+1]-kn[e]);c=.5*(float(kn[e])+float(kn[e+1]))
+        for md in range(2):
+            for i,R in enumerate(rhos):
+                rr=(h/2*(R+1/R)/2 if md==0 else h/2)*(1+1e-12)
+                if md==1 and i: MX[e,md,i]=MX[e,md,0]
+                else: MX[e,md,i]=_cut(np.array([up(v) for v in wk.tab(acb_series([acb(arb(c,rr),arb(0,rr) if md==0 else arb(0)),1]),False)]))
+                if MX[e,md,i,5]==0 and MX[e,md,i,10]==0: continue
+                im=np.arccosh(np.minimum(np.maximum(MA[e,:,md,i,2],1),1e12))*(1+1e-6)+1e-7;E=np.exp(-(c-rr)/2+im/2);La=(abs(c)+rr+im)/2+1.5708
+                for d in range(3):
+                    for pt,ns in enumerate((range(0,wk.nlow+1),range(wk.nlow+1,9))): MP[e,:,md,i,pt,d]=sum(E**n*sum(aq[d,n,j]*La**j for j in range(6)) for n in ns)*(1+1e-9)
+    return MX,MP
 if __name__=='__main__':
     import os;os.environ['RCMAP']='-1';from osg2 import map_fwd
     s,_=np.polynomial.legendre.leggauss(16);kn=np.log(np.array([1.,1.0526,30.,30.4,300.,300.8,5000,5150]));t=time.time();RT,EA,EL,SA,CA=tables(kn,s,52);print('tables %.2fs per cell'%((time.time()-t)/7))
