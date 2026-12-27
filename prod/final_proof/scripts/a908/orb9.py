@@ -18,7 +18,7 @@ g_=open('gsolve.py').read();i_=lambda t:g_.index(t)
 exec(g_[i_("def real(rows):"):i_("def weak(x,d,i):")]);sv_=g_[i_("SPG=[float(v)"):g_.rindex("if __name__=='__main__':")].replace("nc_=nc;","")
 sv_=sv_.replace("dc=real([G.adj(k,1j*k*U[0,k]*G.dA*2,1j*k*U[1,k]*G.dA*2,0*G.dA) for k in KS]).reshape(G.NR,nb)","dc=DCF.reshape(G.NR,nb)")
 a1=sv_.index("    if os.environ.get('KEND1'):\n        e1_=");a2=sv_.index("    dc=DCF");sv_=sv_[:a1]+"    for k_,r_ in KEN.items():\n        if k_ in ci: e1_=int(np.argmin(abs(rk-r_)));act[e1_:,np.tile(hk==k_,nx)]=False\n    rhs=rhs*act[:G.NR].reshape(G.NR,nx,H)[...,None]\n"+sv_[a2:]
-a1=sv_.index("al_=act[e:e+PD+1].ravel();");a2=sv_.index("            for q in range(1 if e<ne-1 else PD+1):");sv_=sv_[:a1]+"al_=act[e:e+PD+1].ravel();ELEM(S,W,e,CI if al_.all() else [np.where((ix>=0)&al_[ix],ix,-1) for ix in CI])\n"+sv_[a2:];sv_=sv_.replace("Ee=element(e0,e1)","pass");exec(sv_)
+a1=sv_.index("al_=act[e:e+PD+1].ravel();");a2=sv_.index("            for q in range(1 if e<ne-1 else PD+1):");sv_=sv_[:a1]+"al_=act[e:e+PD+1].ravel();ELEM(S,W,e,CI if al_.all() else [np.where((ix>=0)&al_[ix],ix,-1) for ix in CI])\n"+sv_[a2:];sv_=sv_.replace("Ee=element(e0,e1)","pass");assert sv_.count('elif l<NL-2:')==1;sv_=sv_.replace('elif l<NL-2:','elif l<NL-2 and act[l].any():');exec(sv_)
 import ctypes;_so=ctypes.CDLL(os.environ.get('SCATSO','/tmp/w912/c/scat2.so'));P_=ctypes.c_void_p;L_=ctypes.c_long;ptr=lambda a:a.ctypes.data_as(P_)
 assert not SPG and not FIL
 def ELEM(S,W,e,CJ):
@@ -48,9 +48,8 @@ def genfields(S,q):
     """fields of a spline file on another angular map (key rc of the file) at the nodes of S"""
     rc=float(q['rc']) if 'rc' in q else 0.;p=int(q['PD']);n0=int(q['nxi']);kn=np.log(q['rk']);tt=np.r_[[kn[0]]*p,kn,[kn[-1]]*p];tx=np.r_[[0.]*p,np.linspace(0,1,n0+1),[1.]*p];NX=len(tx)-p-1;nx_=NX-2;je=np.r_[-1,np.arange(nx_),-1];jo=np.r_[0,np.arange(nx_),nx_-1];rho=S.rho;o=np.zeros((3,KX+1)+S.th.shape,complex);ins=np.where((rho<=tt[-1])&(rho>=tt[0]-1e-12))[0]
     if len(ins)==0: return o
-    rho=rho[ins];th=S.th[ins];rr=np.exp(rho)[:,None];c,c1,c2=[v[:,None] for v in cmap(rho,2.8,rc)];tg=np.pi/c;b=np.log(2*tg*np.log(2*tg*np.maximum(np.log(2*tg),1)))
-    for _ in range(80): b=b-(np.sinh(b)/b-tg)/((b*np.cosh(b)-np.sinh(b))/b**2)
-    sh,ch=np.sinh(b),np.cosh(b);g=sh/b;g1=(b*ch-sh)/b**2;g2=sh/b-2*ch/b**2+2*sh/b**3;tg1=-c1/c*tg;tg2=(2*(c1/c)**2-c2/c)*tg;b1=tg1/g1;b2=(tg2-g2*b1**2)/g1;z=np.arcsinh(th*b/c)/b;S_,H_=np.sinh(b*z),np.cosh(b*z);A=c/b;A1=c1/b-c*b1/b**2;A2=c2/b-2*c1*b1/b**2-c*b2/b**2+2*c*b1**2/b**3;Tx,txx,t_r,trx,trr=c*H_,c*b*S_,A1*S_+A*b1*z*H_,c1*H_+c*b1*z*S_,A2*S_+2*A1*b1*z*H_+A*(b2*z*H_+b1**2*z*z*S_);t=1/Tx;C0_=q['c'][0]
+    from osg2 import map_fwd,map_inv
+    rho=rho[ins];th=S.th[ins];z=map_inv(rho,th,rc);rr,_,Tx,txx,t_r,trx,trr=map_fwd(rho,z,rc);t=1/Tx;C0_=q['c'][0]
     for k in range(min(KX,int(q['KH']))+1):
         v=C0_[:,:,0].astype(complex) if k==0 else (C0_[:,:,2*k-1]-1j*C0_[:,:,2*k])/2**.5
         if abs(v).max()==0: continue
@@ -119,18 +118,25 @@ def weaklin(V,T,k0,Om_,e0,e1,out,dA):
             if abs(h)<=KX: fr-=t[2]*gg(V[1],h)+gg(V[2],h)*t[1];ft+=t[2]*gg(V[0],h)+gg(V[2],h)*t[0]
         if k==k0 and k: fr+=1j*k*Om_*T[0];ft+=1j*k*Om_*T[1]
         adjb(k,fr*dA,ft*dA,(nu*T[2] if k==k0 else 0*V[2,0])*dA,e0,e1,out[k])
+class FlyJB:
+    """fields of the matrix (velocities and vorticity, harmonics 0..KBM), computed block by block when the elimination needs them"""
+    def __init__(s,Fd,q): s.Fd,s.q,s.b=Fd,q,-1
+    def __getitem__(s,i):
+        m=i[2].start//NQ//CHK_
+        if m!=s.b: s.b=m;s.V=total(m*CHK_,min(ne,(m+1)*CHK_),s.Fd,s.q)[0][:,:KBM+1]
+        a=m*CHK_*NQ;return s.V[:,:,i[2].start-a:i[2].stop-a]
 def allrows(d,w,q,NP=0,tp=()):
     """residual rows, frequency column, derivatives with respect to the first NP wake constants and to the tail terms tp (real and imaginary part);  stores the fields of the matrix"""
-    global JB;R_,Dc,RQ=zer(),zer(),[zer() for _ in range(NP+2*len(tp))];Fd={k:G.full(0 if k%2==0 else 1,cplx(d,k)) for k in KS if k<=KC and abs(d[:,:,max(0,2*k-1):2*k+1]).max()>0};JB=np.zeros((3,KBM+1)+G.th.shape,np.complex64)
+    global JB;R_,Dc,RQ=zer(),zer(),[zer() for _ in range(NP+2*len(tp))];Fd={k:G.full(0 if k%2==0 else 1,cplx(d,k)) for k in KS if k<=KC and abs(d[:,:,max(0,2*k-1):2*k+1]).max()>0};JB=FlyJB(Fd,q)
     for e0 in range(0,ne,CHK_):
-        e1=min(ne,e0+CHK_);V,w_,S=total(e0,e1,Fd,q);dA=G.dA[e0*NQ:e1*NQ]*2;O=Om+w_+w;weakb(V,O,e0,e1,R_,dA);JB[:,:,e0*NQ:e1*NQ]=V[:,:KBM+1]
+        e1=min(ne,e0+CHK_);V,w_,S=total(e0,e1,Fd,q);dA=G.dA[e0*NQ:e1*NQ]*2;O=Om+w_+w;weakb(V,O,e0,e1,R_,dA)
         for k in KS:
             if 0<k<=KX: adjb(k,1j*k*V[0,k]*dA,1j*k*V[1,k]*dA,0*dA,e0,e1,Dc[k])
         if NP:
-            h_=[1e-5]+[1e-4*max(1.,abs(v)) for v in q[1:5]];EV=np.eye(5);qb=basefields(S,[q+s_*h_[j]*EV[j] for j in range(NP) for s_ in (1,-1)])
+            from wakeorb import tangents
+            TW=tangents(S,wz(q))
             for j in range(NP):
-                T=(qb[2*j]-qb[2*j+1])/(2*h_[j])
-                if abs(T).max()>0: weaklin(V,T,0,O,e0,e1,RQ[j],dA)
+                if abs(TW[j]).max()>0: weaklin(V,TW[j].astype(complex),0,O,e0,e1,RQ[j],dA)
         for j,t in enumerate(tp):
             if S.r.max()>t[3]*np.exp(-6.2/t[4]): T=tailY(S,*t).astype(complex);weaklin(V,T,t[0],O,e0,e1,RQ[NP+2*j],dA);weaklin(V,1j*T,t[0],O,e0,e1,RQ[NP+2*j+1],dA)
     return red(R_),red(Dc),[red(o) for o in RQ],Om+w_+w
@@ -163,11 +169,18 @@ def project(fields):
         else: d[:,:,2*k-1]=2**.5*x.real;d[:,:,2*k]=-2**.5*x.imag
         del A,ab,L
     return d
+def startfile(d):
+    """coefficients of the file START ; its knots may be a shorter or longer part of the knots of this run if all its harmonics end before"""
+    s_=np.load(os.environ['START']);r_=s_['rk'];c=s_['c'][0];m_=min(d.shape[2],c.shape[2]);assert int(s_['nxi'])==nxi and int(s_['PD'])==PD
+    if len(r_)==len(rk) and np.allclose(r_,rk): d[:,:,:m_]=c[:,:,:m_]
+    else:
+        n_=min(len(r_),len(rk));assert np.allclose(r_[:n_],rk[:n_]);l=int(np.where(abs(c).max((1,2))>0)[0].max())+1;assert l<=n_-1;d[:l,:,:m_]=c[:l,:,:m_]          # splines 0..l-1 live on the common knots
+    return float(s_['w'][0])
 def size(F): f=F.copy();f[:2]=0;f[-2:]=0;return np.linalg.norm(f)
 def save(d,w): np.savez(DO,c=d[None],w=np.array([w]),rk=rk,nxi=nxi,PD=PD,KH=KC,lam=np.zeros(1),c0=2.8,rc=RCM)
 if __name__=='__main__':
-    Q0=np.load(os.environ['WAKE'])['q'].astype(float);P0=bool(WO) and 0 in KS;NPAR=int(os.environ.get('NPAR','1')) if P0 else 0;log('degree %d, lines %d, block %d, unknowns %d, nodes %d x %d'%(PD,G.NR,nb,G.NR*nb,*G.th.shape));d=np.zeros((G.NR,nx,2*KC+1));w=0.;t1=time.time();pass
-    if os.environ.get('START'): s_=np.load(os.environ['START']);assert np.allclose(s_['rk'],rk) and int(s_['nxi'])==nxi and int(s_['PD'])==PD;m_=min(d.shape[2],s_['c'].shape[3]);d[:,:,:m_]=s_['c'][0][:,:,:m_];w=float(s_['w'][0])
+    Q0=np.load(os.environ['WAKE'])['q'].astype(float);Q0=np.r_[Q0,np.zeros(max(int(os.environ.get('NPAR','1'))-len(Q0),0))];P0=bool(WO) and 0 in KS;NPAR=int(os.environ.get('NPAR','1')) if P0 else 0;log('degree %d, lines %d, block %d, unknowns %d, nodes %d x %d'%(PD,G.NR,nb,G.NR*nb,*G.th.shape));d=np.zeros((G.NR,nx,2*KC+1));w=0.;t1=time.time();pass
+    if os.environ.get('START'): w=startfile(d)
     elif os.environ.get('PROJ') or os.environ.get('FROM'):
         if os.environ.get('FROM'):
             FR=os.environ['FROM'].split(',');w=sum(float(np.load(f)['w'][0]) for f in FR);WB=os.environ.get('WAKE0');QB=np.load(WB)['q'] if WB else None
@@ -191,7 +204,10 @@ if __name__=='__main__':
     Rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(G.NR)]));far=(Rl>RC)&(Rl<1e5)&(np.arange(G.NR)<G.NR-2);wt=np.sqrt(np.gradient(np.log(Rl)))
     tp=[t for t in TL if t[0] in KS] if WO else [];NP=NPAR if P0 else 0;REN={k:KEN.get(k,rk[-1]) for k in KS}
     for it in range(NIT+1):
-        t1=time.time();F,DCF,rq,O=allrows(d,w,Q0,*((NP,tp) if it<NIT else (0,())));F=hmask(F,2);log('it %d: |rows| %.3e by harmonic %s ; Om %.13g%s (%.0fs)'%(it,size(F),' '.join('%.1e'%size(F[:,:,ci[k]]) for k in KS),O,' ; wake constants '+' '.join('%.10g'%v for v in Q0) if P0 else '',time.time()-t1))
+        t1=time.time();F,DCF,rq,O=allrows(d,w,Q0,*((NP,tp) if it<NIT else (0,())));F=hmask(F,2)
+        if os.environ.get('ROWOUT'): np.savez(os.environ['ROWOUT'],F=F,O=O);log('rows stored')
+        if os.environ.get('ROWIN') and it==0: q_=np.load(os.environ['ROWIN']);log('rows with the finer quadrature: difference %.2e'%size(F-q_['F']));F=q_['F'];del q_
+        log('it %d: |rows| %.3e by harmonic %s ; Om %.13g%s (%.0fs)'%(it,size(F),' '.join('%.1e'%size(F[:,:,ci[k]]) for k in KS),O,' ; wake constants '+' '.join('%.10g'%v for v in Q0) if P0 else '',time.time()-t1))
         if it==NIT: break
         X,y=solve_all(np.stack([-F]+[-hmask(q_,2) for q_ in rq],3));del rq;n_=NP+2*len(tp);dq=np.zeros(n_);j_=np.arange(n_)
         if n_:                                                                        # the constants are chosen such that the spline part dies out far from the cylinder (steady part) and near the ends of the harmonics

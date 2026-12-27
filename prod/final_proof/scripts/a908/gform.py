@@ -21,6 +21,7 @@ def knots():
     X=[1,1.5,2.5,4,10,20,48,100,200,400,600];Hh=[.09,.1,.18,.3,.5,.7,.9,1.1,1.6,2.8,4.];r=[float(os.environ.get('R0','1'))]
     gw=float(os.environ.get('GROW','1e9'))                                      # steps never grow by more than this factor (abrupt changes of the step excite node-to-node oscillations)
     while r[-1]<RM: h=min(hmax(r[-1]),hs*(np.interp(r[-1],X,Hh) if r[-1]<600 else r[-1]*float(os.environ.get('GEO','.12'))));r.append(r[-1]+(min(h,gw*(r[-1]-r[-2])) if len(r)>1 else h))
+    if os.environ.get('RKFILE'): r=np.load(os.environ['RKFILE']);return r[:int(np.argmin(abs(r-RM)))+1]                 # knots of a common mesh, up to the knot nearest to RM
     r=np.array(r);r[-1]=RM;f=float(os.environ.get('FIXK','0'))
     if f: r=np.r_[r[r<f],f,r[r>f]]                                       # an extra knot at the end of the domain on which the stored modes were computed
     return r

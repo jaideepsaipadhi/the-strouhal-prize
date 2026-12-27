@@ -13,6 +13,35 @@ def cmap(rho,c0,rc=None):
     rc=RCM if rc is None else rc;r=np.exp(rho);c=c0/np.sqrt(r)
     if not rc: return c,-c/2,c/4
     x=r/rc;c=c/np.sqrt(1+x);l1=-.5-.5*x/(1+x);l2=-.5*x/(1+x)**2;return c,c*l1,c*(l1*l1+l2)
+MC1,MCA,MCD=2.2,100.,.02                                                          # 913, RCMAP < 0: angular map  Theta = C(rho) [ (1-d) x + d sinh(g x)/g ] ,  C^-2 = 1/MC1^2 + r^2/(4(r+MCA)) , d = MCD , g(rho) from Theta(rho,1) = pi :  nearly uniform for |y| < sqrt(r+MCA), geometric outside
+def cmap2(rho):
+    r=np.exp(rho);a=MCA;w=1/MC1**2+r*r/(4*(r+a));w1=r*r*(r+2*a)/(4*(r+a)**2);w2=r*r*(r*r+3*a*r+4*a*a)/(4*(r+a)**3);c=w**-.5;return c,-.5*w**-1.5*w1,.75*w**-2.5*w1**2-.5*w**-1.5*w2
+def gsol(K):
+    """g > 0 with sinh(g)/g = K"""
+    b=np.log(2*K*np.log(2*K*np.maximum(np.log(2*K),1)))
+    for _ in range(80):
+        db=(np.sinh(b)/b-K)/((b*np.cosh(b)-np.sinh(b))/b**2);b=b-db
+        if abs(db).max()<1e-14: break
+    return b
+def map_fwd(rho,xi,rc=None,c0=2.8):
+    """r, Theta, Theta_x, Theta_xx, Theta_rho, Theta_rho x, Theta_rho rho  at (rho_l, xi) ;  xi: (ns,) or (lines, ns)"""
+    rc=RCM if rc is None else rc;rho=np.asarray(rho,float);z=xi if np.ndim(xi)==2 else np.asarray(xi)[None];r=np.exp(rho)[:,None]
+    if rc<0:
+        c,c1,c2=[v[:,None] for v in cmap2(rho)];d=MCD;K=(np.pi/c-(1-d))/d;g=gsol(K);G1=-np.pi*c1/c**2;G2=np.pi*(2*c1**2/c**3-c2/c**2);sh,ch=np.sinh(g),np.cosh(g);p1=(g*ch-sh)/g**2;p2=sh/g-2*(g*ch-sh)/g**3;g1=G1/(d*p1);g2=(G2/d-p2*g1**2)/p1
+        S,H=np.sinh(g*z),np.cosh(g*z);q=S/g;N=g*z*H-S;qg=N/g**2;qgg=z*z*S/g-2*N/g**3;L=(1-d)*z+d*q;Lx=(1-d)+d*H
+        return r,c*L,c*Lx,c*d*g*S,c1*L+c*d*qg*g1,c1*Lx+c*d*z*S*g1,c2*L+2*c1*d*qg*g1+c*d*(qgg*g1**2+qg*g2)
+    c,c1,c2=[v[:,None] for v in cmap(rho,c0,rc)];tg=np.pi/c;b=gsol(tg);sh,ch=np.sinh(b),np.cosh(b);g=sh/b;g1=(b*ch-sh)/b**2;g2=sh/b-2*ch/b**2+2*sh/b**3;tg1=-c1/c*tg;tg2=(2*(c1/c)**2-c2/c)*tg;b1=tg1/g1;b2=(tg2-g2*b1**2)/g1
+    S,H=np.sinh(b*z),np.cosh(b*z);A=c/b;A1=c1/b-c*b1/b**2;A2=c2/b-2*c1*b1/b**2-c*b2/b**2+2*c*b1**2/b**3;return r,A*S,c*H,c*b*S,A1*S+A*b1*z*H,c1*H+c*b1*z*S,A2*S+2*A1*b1*z*H+A*(b2*z*H+b1**2*z*z*S)
+def map_inv(rho,th,rc=None,c0=2.8):
+    """x with Theta(rho_l, x) = th[l,:]"""
+    rc=RCM if rc is None else rc;rho=np.asarray(rho,float)
+    if rc<0:
+        c=cmap2(rho)[0][:,None];d=MCD;g=gsol((np.pi/c-(1-d))/d);y=th/c;x=np.minimum(np.minimum(y/(1-d),np.arcsinh(g*y/d)/g),1.)
+        for _ in range(60):
+            dx=((1-d)*x+d*np.sinh(g*x)/g-y)/((1-d)+d*np.cosh(g*x));x=x-dx
+            if abs(dx).max()<1e-15: break
+        return np.clip(x,0,1)
+    c=cmap(rho,c0,rc)[0][:,None];b=gsol(np.pi/c);return np.clip(np.arcsinh(th*b/c)/b,0,1)
 _lib=ctypes.CDLL('/tmp/w908/conv2.so')
 gx,gw=np.polynomial.legendre.leggauss(NQ)
 def spl_fast(kn):
@@ -43,6 +72,7 @@ class Outer:
         s.Bfar=[np.array([(BSpline(s.t,np.eye(s.NR)[s.NR-PD-1+i],PD).derivative(d) if d else BSpline(s.t,np.eye(s.NR)[s.NR-PD-1+i],PD))(kn[-1]) for i in range(PD+1)]) for d in range(2)]
     # ---- mapping
     def geo(s,rho,xi):
+        if RCM<0: return map_fwd(rho,xi)
         r=np.exp(rho)[:,None];c,c1,c2=[v[:,None] for v in cmap(np.asarray(rho,float),s.c0)];tg=np.pi/c;b=np.log(2*tg*np.log(2*tg*np.maximum(np.log(2*tg),1)))
         for _ in range(60):
             f=np.sinh(b)/b-tg;g1=(b*np.cosh(b)-np.sinh(b))/b**2;db=f/g1;b=b-db

@@ -4,7 +4,7 @@
  usage: est9.py KSET nxi hs       env as for orb9.py: START (the file of these harmonics on this mesh), OTH, WAKE, KENDS, mesh ; KS beyond the file: harmonics that are not in the orbit (h = mesh of this run) are bounded by |rho|/sqrt(C0) instead"""
 import sys,os;_a=sys.argv[1:];sys.argv=['orb9.py',_a[0],_a[1],_a[2],'0','/dev/null'];os.environ.setdefault('KB','1');os.environ.pop('EPS',None);exec(open('orb9.py').read().split("if __name__=='__main__':\n    Q0=")[0])
 Q0=np.load(os.environ['WAKE'])['q'].astype(float);d=np.zeros((G.NR,nx,2*KC+1));w=0.
-if os.environ.get('START'): s_=np.load(os.environ['START']);assert np.allclose(s_['rk'],rk) and int(s_['nxi'])==nxi;m_=min(d.shape[2],s_['c'].shape[3]);d[:,:,:m_]=s_['c'][0][:,:,:m_];w=float(s_['w'][0])
+if os.environ.get('START'): w=startfile(d)
 Fd={k:G.full(0 if k%2==0 else 1,cplx(d,k)) for k in KS if k<=KC and abs(d[:,:,max(0,2*k-1):2*k+1]).max()>0}
 g_x=np.polynomial.legendre.leggauss(NQ)[0]                                             # differentiation matrix on the Gauss nodes of [-1,1]
 W_=np.array([1/np.prod(g_x[i]-np.delete(g_x,i)) for i in range(NQ)]);DM=np.array([[W_[j]/W_[i]/(g_x[i]-g_x[j]) if i!=j else 0. for j in range(NQ)] for i in range(NQ)]);DM-=np.diag(DM.sum(1))

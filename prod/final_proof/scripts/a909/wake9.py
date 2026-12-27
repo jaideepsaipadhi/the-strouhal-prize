@@ -72,9 +72,7 @@ class Wake:
         """derivatives (ds,dt) in the list ders of the localised part at points (S,T): list of arrays"""
         S,T=np.broadcast_arrays(np.asarray(S,float),np.asarray(T,float));sh=S.shape;S,T=S.ravel(),T.ravel();out=np.zeros((len(ders),len(S)));ii=np.where(T/sq<Z)[0];keys=[k for k,l in s.l.items() if abs(l).max()>1e-300];dts=sorted({d[1] for d in ders});Co={}
         for dt in dts:
-            M=np.array([s.l[k] for k in keys]).T
-            for _ in range(dt): M=D@M/sq
-            Co[dt]=_V@M
+            Co[dt]=chder(np.array([s.l[k] for k in keys]).T,dt)/sq**dt
         def sdep(n,j,ds):
             P={j:1.};e=n
             for _ in range(ds):
@@ -107,6 +105,12 @@ class Wake:
         """(Psi_t W_s - Psi_s W_t) - nu (W_ss + W_tt)  and its largest single term"""
         r2=S*S+T*T;h=.25/r2;hs,ht=-.5*S/r2**2,-.5*T/r2**2;hss=-.5/r2**2+2*S*S/r2**3;htt=-.5/r2**2+2*T*T/r2**3;dl=[(a+c,b+e) for a,b in ((0,0),(1,0),(0,1),(2,0),(0,2)) for c,e in ((2,0),(0,2))];dv=dict(zip(dl,s.Lall(S,T,dl)));La=lambda a,b:dv[a+2,b]+dv[a,b+2];L0,Ls,Lt,Lss,Ltt=La(0,0),La(1,0),La(0,1),La(2,0),La(0,2)
         Ws,Wt=-(h*Ls+hs*L0),-(h*Lt+ht*L0);Wq=-(h*(Lss+Ltt)+2*(hs*Ls+ht*Lt)+(hss+htt)*L0);A=2*S+s.f(S,T,0,1);B=2*T+s.f(S,T,1,0);return A*Ws-B*Wt-nu*Wq,abs(A*Ws)
+CUT=float(__import__('os').environ.get('WCUT','3e-16'))
+def chder(M,dt):
+    """Chebyshev coefficients of the dt-th derivative (with respect to z) of the functions with nodal values M[:,c].  Coefficients at the level of rounding are dropped first: differentiating them would dominate the fourth derivatives near z = Z"""
+    a=_V@M;big=np.abs(a).max(0);tail=np.maximum.accumulate(np.abs(a)[::-1],0)[::-1];a=np.where(tail>CUT*30*big,a,0.)
+    for _ in range(dt): a=np.concatenate([np.polynomial.chebyshev.chebder(a,axis=0)*(2/Z),np.zeros((1,a.shape[1]))])
+    return a
 def _erf(x):
     from scipy.special import erf
     return erf(x)
