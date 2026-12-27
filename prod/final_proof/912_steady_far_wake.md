@@ -205,7 +205,7 @@ then ‖F‖_{Z′}² ≤ C²(ην)^{-1}Σ_kΣ_T(h₁⁴ + h₂⁴)‖ρ_k‖²_
 
 *Proof.* F(∇^⊥ψ) = ∫ρψ = ∫ρ(ψ − Πψ). Use Cauchy–Schwarz twice and ‖∂₁²ψ‖² + ‖∂₂²ψ‖² ≤ ‖∇z‖² for z = ∇^⊥ψ. ∎
 
-For splines of maximal smoothness on a uniform mesh C = π⁻² (Sande, Manni and Speleers 2019). With this value (`est9.py`; in long cells and for k ≥ 1 the bound ‖ψ − Πψ‖ ≤ (h/π)‖∇ψ‖ is used if it is better; ρ is computed at 10 × 10 points per cell from the equation itself, so this is also an independent check of the solver):
+For splines of maximal smoothness C = π⁻² if h₁, h₂ are the *largest* steps of the mesh (Sande, Manni and Speleers, arXiv:1810.13418, Theorem 1 and Corollary 1). Here the steps grow slowly with r, and the lemma needs the local step. The constant is then a little larger; it is the norm of an explicit operator on a line and has yet to be computed. With C = π⁻² and local steps (`est9.py`; in long cells and for k ≥ 1 the bound ‖ψ − Πψ‖ ≤ (h/π)‖∇ψ‖ is used if it is better; ρ is computed at 10 × 10 points per cell from the equation itself, so this is also an independent check of the solver):
 
 | harmonics | 0 | 1 | 2 | 3–5 | 6–8 | 9–11 | 12–14 | all |
 |---|---|---|---|---|---|---|---|---|
