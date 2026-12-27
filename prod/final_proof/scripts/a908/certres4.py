@@ -60,11 +60,20 @@ nc=CL['nend'];offc=np.r_[0,np.cumsum([])].astype(int);PC=int(CL['PD']);NXc=int(C
 Md=Modes(os.environ.get('MODES','glob35'))
 from scipy.linalg.blas import dsbmv
 fac=[];BO={}                                                                       # BO[k] (odd k): the extra test field with net swirl, psi = 1 on the cylinder and 0 at infinity: (H e, H_ee - e'H H^-1 H e, H^-1 H e)
+STRONG=int(os.environ.get('STRONG','0'))                                           # STRONG=1: test norm with the transport term of the reserve in (A)  (strongnorm.py)
+if STRONG: from strongnorm import Strong,bandmul;SN=Strong(G,PD,NQ)
 for k in range(KT+1):
-    kl,K_,M_=lowmats(G,k,[k]);a=2*G.nx;N_=(G.NRk[k]-2)*G.nx;ab=(2*(ETA*K_+(C0 if k else 0)*M_))[:,a:N_].copy()
+    if STRONG: kl,A_=SN.mat(k)
+    else: kl,K_,M_=lowmats(G,k,[k]);A_=2*(ETA*K_+(C0 if k else 0)*M_);del K_,M_
+    a=2*G.nx;N_=(G.NRk[k]-2)*G.nx;ab=A_[:,a:N_].copy()
     for q in range(1,kl+1): ab[q,N_-a-q:]=0
     fac.append(cholesky_banded(ab,lower=True,overwrite_ab=True,check_finite=False))
-    if k%2: e=np.zeros(K_.shape[1]);e[:a]=1.;h=dsbmv(kl,2.,np.asfortranarray(ETA*K_+C0*M_),e,lower=1);hi=h[a:N_];q=cho_solve_banded((fac[k],True),hi,check_finite=False);BO[k]=(q,h[:a].sum()-hi@q)
+    if k%2:
+        e=np.zeros(A_.shape[1]);e[:a]=1.
+        if STRONG: h=bandmul(kl,A_,e)
+        else: h=dsbmv(kl,1.,np.asfortranarray(A_),e,lower=1)
+        hi=h[a:N_];q=cho_solve_banded((fac[k],True),hi,check_finite=False);BO[k]=(q.conj(),(h[:a].sum()-hi.conj()@q).real)
+    del A_
 CO=[np.load(f) for f in os.environ['CORR'].split(',')] if os.environ.get('CORR') else None                 # spline corrections of gsolve.py (several files, possibly on different grids)
 COw=sum(q['w'][:n] for q in CO) if CO is not None else 0
 def corr_nodes(i):

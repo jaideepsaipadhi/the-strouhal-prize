@@ -12,9 +12,12 @@ w_,V=np.linalg.eigh(Gm);w_,V=w_[::-1],V[:,::-1];log('singular values of X (L2, k
 Y=[sum(Vn[i,j]*A[i] for i in range(n)) for j in range(ND)];del A
 # time-domain products
 NT=16;tau=2*np.pi*np.arange(NT)/NT
-fac=[]
+fac=[];STRONG=int(os.environ.get('STRONG','0'))                                # STRONG=1: test norm of strongnorm.py
+if STRONG: from strongnorm import Strong;SN=Strong(G,PD,NQ)
 for k in range(KZ+1):
-    kl,K_,M_=lowmats(G,k,[k]);a=2*G.nx;N_=(G.NRk[k]-2)*G.nx;ab=(2*(ETA*K_+(C0 if k else 0)*M_))[:,a:N_].copy()
+    if STRONG: kl,A_=SN.mat(k)
+    else: kl,K_,M_=lowmats(G,k,[k]);A_=2*(ETA*K_+(C0 if k else 0)*M_)
+    a=2*G.nx;N_=(G.NRk[k]-2)*G.nx;ab=A_[:,a:N_].copy()
     for q in range(1,kl+1): ab[q,N_-a-q:]=0
     fac.append(cholesky_banded(ab,lower=True,overwrite_ab=True,check_finite=False))
 log('metric factors %.0fs'%(time.time()-t0))
