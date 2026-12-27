@@ -71,6 +71,20 @@ def wz(q,f=None): z=dict(np.load(f or os.environ['WAKE']));z['q']=q;return z
 def basefields(S,qs,f=None):
     """explicit steady base for each wake vector q in qs"""
     from wakeorb import blend;r,th=S.r,S.th;U=np.zeros((3,1)+th.shape,complex);U[0,0]=(1-1/r)**2*np.cos(th);U[1,0]=-(1-1/r**2)*np.sin(th);U[2,0]=-2/r**2*np.sin(th);return [blend(U,(r-2+1/r)*np.sin(th),S,wz(q,f))[:,0] for q in qs]
+def tails(f):
+    """explicit potential tails in a wake file: list of [k, n, coefficient, rm, be]:  psi_k = sum c B(r) (rm/r)^n cos(n th) (k odd) or sin(n th) (k even), B = (1 + erf(be ln(r/rm)))/2"""
+    z=np.load(f);return [[int(a),int(b),complex(c),float(d),float(e)] for a,b,c,d,e in zip(z['tk'],z['tn'],z['tc'],z['trm'],z['tbe'])] if 'tk' in z.files else []
+def tailY(S,k,n,c,rm,be):
+    """u_r, u_theta, vorticity of the tail term with coefficient 1"""
+    from scipy.special import erf
+    s_=np.log(S.r/rm);B=.5*(1+erf(be*s_));B1=be/np.pi**.5*np.exp(-(be*s_)**2);B2=-2*be**2*s_*B1;e=np.exp(-n*s_);C,S_=np.cos(n*S.th),np.sin(n*S.th);Y,Yt=(C,-n*S_) if k%2 else (S_,n*C);return np.stack([B*e*Yt/S.r,-(B1-n*B)*e*Y/S.r,-(B2-2*n*B1)*e*Y/S.r**2])
+if os.environ.get('WAKE'):
+    TL=tails(os.environ['WAKE'])
+    for p in [v for v in os.environ.get('TAILS','').split(',') if v]:                              # new terms  k:N:rm:be  (n = 1..N, coefficient 0)
+        a,b,c,e=p.split(':')
+        for m in range(1,int(b)+1):
+            if not any(t[0]==int(a) and t[1]==m for t in TL): TL.append([int(a),m,0j,float(c),float(e)])
+else: TL=[]
 OTH=[f for f in os.environ.get('OTH','').split(',') if f];_ix=np.arange(ne)[:,None]+np.arange(PD+1)
 def evb(k,F,e0,e1):
     s_=slice(e0*NQ,e1*NQ);L=F[_ix[e0:e1]];D=[np.einsum('eqa,eaj->eqj',G.B[d][e0:e1],L,optimize=True).reshape((e1-e0)*NQ,G.NX) for d in range(3)];P=lambda a,b:D[a]@G.Cx[b];Px=P(0,1)
@@ -88,22 +102,37 @@ def weakb(V,Om_,e0,e1,out,dA):
         if 0<k<=KX: fr+=1j*k*Om_*V[0,k];ft+=1j*k*Om_*V[1,k]
         adjb(k,fr*dA,ft*dA,(nu*V[2,k] if k<=KX else 0*V[2,0])*dA,e0,e1,out[k])                      # harmonics above KX: only the products of the others
 CHK_=int(os.environ.get('BLK','40'));zer=lambda:{k:np.zeros((G.NR,G.NX),complex) for k in KS};red=lambda A:real([G.fullT(0 if k%2==0 else 1,A[k]) for k in KS])
-def total(e0,e1,Fd,qs):
-    S=sub(e0*NQ,e1*NQ);b=basefields(S,qs);V=np.zeros((3,KX+1)+S.th.shape,complex);o,w_=filefields(S,OTH);V+=o;V[:,0]+=b[0]
+def total(e0,e1,Fd,q):
+    S=sub(e0*NQ,e1*NQ);V=np.zeros((3,KX+1)+S.th.shape,complex);o,w_=filefields(S,OTH);V+=o;V[:,0]+=basefields(S,[q])[0]
+    for t in TL:
+        if t[2]!=0 and t[0]<=KX and S.r.max()>t[3]*np.exp(-6.2/t[4]): V[:,t[0]]+=t[2]*tailY(S,*t)
     for k,F in Fd.items():
         a=evb(k,F,e0,e1)
         for i in range(3): V[i,k]+=a[i]
-    return V,w_,[x-b[0] for x in b[1:]]
-def allrows(d,w,qs):
-    """residual rows, frequency column, rows for the change of p0;  stores the fields of the matrix"""
-    global JB;R_,Dc,RQ=zer(),zer(),[zer() for _ in qs[1:]];Fd={k:G.full(0 if k%2==0 else 1,cplx(d,k)) for k in KS if k<=KC and abs(d[:,:,max(0,2*k-1):2*k+1]).max()>0};JB=np.zeros((3,KBM+1)+G.th.shape,np.complex64)
+    return V,w_,S
+def weaklin(V,T,k0,Om_,e0,e1,out,dA):
+    """derivative of weakb in the direction of the field T of harmonic k0"""
+    for k in KS:
+        fr=np.zeros(V.shape[2:],complex);ft=fr.copy()
+        for l in ((0,) if k0==0 else (k0,-k0)):
+            t=T if l>=0 else T.conj();h=k-l
+            if abs(h)<=KX: fr-=t[2]*gg(V[1],h)+gg(V[2],h)*t[1];ft+=t[2]*gg(V[0],h)+gg(V[2],h)*t[0]
+        if k==k0 and k: fr+=1j*k*Om_*T[0];ft+=1j*k*Om_*T[1]
+        adjb(k,fr*dA,ft*dA,(nu*T[2] if k==k0 else 0*V[2,0])*dA,e0,e1,out[k])
+def allrows(d,w,q,NP=0,tp=()):
+    """residual rows, frequency column, derivatives with respect to the first NP wake constants and to the tail terms tp (real and imaginary part);  stores the fields of the matrix"""
+    global JB;R_,Dc,RQ=zer(),zer(),[zer() for _ in range(NP+2*len(tp))];Fd={k:G.full(0 if k%2==0 else 1,cplx(d,k)) for k in KS if k<=KC and abs(d[:,:,max(0,2*k-1):2*k+1]).max()>0};JB=np.zeros((3,KBM+1)+G.th.shape,np.complex64)
     for e0 in range(0,ne,CHK_):
-        e1=min(ne,e0+CHK_);V,w_,dq=total(e0,e1,Fd,qs);dA=G.dA[e0*NQ:e1*NQ]*2;O=Om+w_+w;weakb(V,O,e0,e1,R_,dA);JB[:,:,e0*NQ:e1*NQ]=V[:,:KBM+1]
+        e1=min(ne,e0+CHK_);V,w_,S=total(e0,e1,Fd,q);dA=G.dA[e0*NQ:e1*NQ]*2;O=Om+w_+w;weakb(V,O,e0,e1,R_,dA);JB[:,:,e0*NQ:e1*NQ]=V[:,:KBM+1]
         for k in KS:
             if 0<k<=KX: adjb(k,1j*k*V[0,k]*dA,1j*k*V[1,k]*dA,0*dA,e0,e1,Dc[k])
-        for q_,o in zip(dq,RQ):
-            if abs(q_).max()>0: V_=V.copy();V_[:,0]+=q_;weakb(V_,O,e0,e1,o,dA)
-            else: weakb(V,O,e0,e1,o,dA)
+        if NP:
+            h_=[1e-5]+[1e-4*max(1.,abs(v)) for v in q[1:5]];EV=np.eye(5);qb=basefields(S,[q+s_*h_[j]*EV[j] for j in range(NP) for s_ in (1,-1)])
+            for j in range(NP):
+                T=(qb[2*j]-qb[2*j+1])/(2*h_[j])
+                if abs(T).max()>0: weaklin(V,T,0,O,e0,e1,RQ[j],dA)
+        for j,t in enumerate(tp):
+            if S.r.max()>t[3]*np.exp(-6.2/t[4]): T=tailY(S,*t).astype(complex);weaklin(V,T,t[0],O,e0,e1,RQ[NP+2*j],dA);weaklin(V,1j*T,t[0],O,e0,e1,RQ[NP+2*j+1],dA)
     return red(R_),red(Dc),[red(o) for o in RQ],Om+w_+w
 def bandnorm(k,cm,cv):
     """lower band of  cm int u.v + cv int om om_v  (half plane) for harmonic k ; same ordering as outres2.lowmats"""
@@ -137,7 +166,7 @@ def project(fields):
 def size(F): f=F.copy();f[:2]=0;f[-2:]=0;return np.linalg.norm(f)
 def save(d,w): np.savez(DO,c=d[None],w=np.array([w]),rk=rk,nxi=nxi,PD=PD,KH=KC,lam=np.zeros(1),c0=2.8,rc=RCM)
 if __name__=='__main__':
-    Q0=np.load(os.environ['WAKE'])['q'].astype(float);P0=bool(WO) and 0 in KS;log('degree %d, lines %d, block %d, unknowns %d, nodes %d x %d'%(PD,G.NR,nb,G.NR*nb,*G.th.shape));d=np.zeros((G.NR,nx,2*KC+1));w=0.;t1=time.time();e1_v=np.eye(5)[0];h_=1e-5
+    Q0=np.load(os.environ['WAKE'])['q'].astype(float);P0=bool(WO) and 0 in KS;NPAR=int(os.environ.get('NPAR','1')) if P0 else 0;log('degree %d, lines %d, block %d, unknowns %d, nodes %d x %d'%(PD,G.NR,nb,G.NR*nb,*G.th.shape));d=np.zeros((G.NR,nx,2*KC+1));w=0.;t1=time.time();pass
     if os.environ.get('START'): s_=np.load(os.environ['START']);assert np.allclose(s_['rk'],rk) and int(s_['nxi'])==nxi and int(s_['PD'])==PD;m_=min(d.shape[2],s_['c'].shape[3]);d[:,:,:m_]=s_['c'][0][:,:,:m_];w=float(s_['w'][0])
     elif os.environ.get('PROJ') or os.environ.get('FROM'):
         if os.environ.get('FROM'):
@@ -145,6 +174,9 @@ if __name__=='__main__':
             def fl(e0,e1):
                 S=sub(e0*NQ,e1*NQ);o=filefields(S,FR)[0]
                 if WB: o[:,0]+=basefields(S,[QB],WB)[0]-basefields(S,[Q0])[0]                 # the base of the old files (WAKE0) replaced by the new one
+                for sg,l_ in ((1,tails(WB) if WB else []),(-1,TL)):
+                    for t in l_:
+                        if t[2]!=0 and t[0]<=KX: o[:,t[0]]+=sg*t[2]*tailY(S,*t)
                 return o
         else:
             o_=open('orbpass.py').read();exec(o_[o_.index("from common import gc"):o_.index("g_=open('gsolve.py')")]);exec(o_[o_.index("CB=compile("):o_.index("_ix=np.arange(ne)")]);W1=os.environ['WAKE'];edg=[0]
@@ -156,18 +188,23 @@ if __name__=='__main__':
                 l2=int(np.searchsorted(G.r[:,0],48.5));U,w_,o=block(l0,l2);return U[:,:,:l1-l0],w_,o
         if os.environ.get('PROJ'): CHK_=int(os.environ.get('BLKP','40'))
         d=project(fl);w=(w if os.environ.get('FROM') else DWO) if 1 in KS else 0.;save(d,w);log('projected (%.0fs), dOm %.3e'%(time.time()-t1,w));CHK_=int(os.environ.get('BLK','40'))
-    Rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(G.NR)]));far=(Rl>RC)&(np.arange(G.NR)<G.NR-2);wt=np.sqrt(np.gradient(np.log(Rl)))
+    Rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(G.NR)]));far=(Rl>RC)&(Rl<1e5)&(np.arange(G.NR)<G.NR-2);wt=np.sqrt(np.gradient(np.log(Rl)))
+    tp=[t for t in TL if t[0] in KS] if WO else [];NP=NPAR if P0 else 0;REN={k:KEN.get(k,rk[-1]) for k in KS}
     for it in range(NIT+1):
-        t1=time.time();F,DCF,rq,O=allrows(d,w,[Q0]+([Q0+h_*e1_v,Q0-h_*e1_v] if P0 and it<NIT else []));F=hmask(F,2);log('it %d: |rows| %.3e by harmonic %s ; Om %.13g%s (%.0fs)'%(it,size(F),' '.join('%.1e'%size(F[:,:,ci[k]]) for k in KS),O,' ; p0 %.10g'%Q0[0] if P0 else '',time.time()-t1))
+        t1=time.time();F,DCF,rq,O=allrows(d,w,Q0,*((NP,tp) if it<NIT else (0,())));F=hmask(F,2);log('it %d: |rows| %.3e by harmonic %s ; Om %.13g%s (%.0fs)'%(it,size(F),' '.join('%.1e'%size(F[:,:,ci[k]]) for k in KS),O,' ; wake constants '+' '.join('%.10g'%v for v in Q0) if P0 else '',time.time()-t1))
         if it==NIT: break
-        rhs=[-F]
-        if P0: rhs.append(-hmask((rq[0]-rq[1])/(2*h_),2))
-        X,y=solve_all(np.stack(rhs,3))
-        if P0:
-            A=(X[far][:,:,ci[0][0],1]*wt[far][:,None]).ravel();b=-((d[far,:,0]+X[far][:,:,ci[0][0],0])*wt[far][:,None]).ravel();dq=(A@b)/(A@A);Q0=Q0+dq*e1_v;w+=float(y[0]+dq*y[1]);D_=X[...,0]+dq*X[...,1]
-        else: D_=X[...,0];w+=float(y[0])
+        X,y=solve_all(np.stack([-F]+[-hmask(q_,2) for q_ in rq],3));del rq;n_=NP+2*len(tp);dq=np.zeros(n_);j_=np.arange(n_)
+        if n_:                                                                        # the constants are chosen such that the spline part dies out far from the cylinder (steady part) and near the ends of the harmonics
+            sel=[(far if k==0 else (Rl>.7*REN[k])&(Rl<REN[k])&(np.arange(G.NR)<G.NR-2),k) for k in KS if (k==0 and NP) or any(t[0]==k for t in tp)];cl=lambda k:[0] if k==0 else [2*k-1,2*k]
+            xj=(np.arange(nx)+.5)/nx;tj=np.array([np.interp(xj,G.xi,G.th[int(np.argmin(abs(G.r[:,0]-v)))]) for v in Rl]);WG=lambda m,k:(wt[m][:,None]*((tj[m]>.3) if k else Rl[m][:,None]/RC)*np.ones((1,nx)))[:,:,None]              # oscillating harmonics: only the potential part, outside the wake
+            A=np.concatenate([(X[m][:,:,ci[k],1:]*WG(m,k)[...,None]).reshape(-1,n_) for m,k in sel]);b=-np.concatenate([((d[m][:,:,cl(k)]+X[m][:,:,ci[k],0])*WG(m,k)).ravel() for m,k in sel]);sA=np.linalg.norm(A,axis=0);dq=np.linalg.lstsq(A/sA,b,rcond=1e-11)[0]/sA;rs=A@dq-b;i0=0
+            for m,k in sel: n1=m.sum()*nx*len(ci[k]);log('   k=%d, size of the spline part at the far end: %.2e, after the fit of the constants %.2e'%(k,np.linalg.norm(b[i0:i0+n1]),np.linalg.norm(rs[i0:i0+n1])));i0+=n1
+            Q0=Q0.copy();Q0[:NP]+=dq[:NP]
+            for a,t in enumerate(tp): t[2]+=complex(dq[NP+2*a],dq[NP+2*a+1])
+            log('   tails: '+' '.join('%d,%d:%.6e%+.6ei'%(t[0],t[1],t[2].real,t[2].imag) for t in tp))
+        w+=float(y[0]+dq@y[1:]);D_=X[...,0]+X[...,1:]@dq
         for k in KS:
             for a,b_ in zip(ci[k],([0] if k==0 else [2*k-1,2*k])): d[...,b_]+=D_[:,:,a]
         save(d,w);log('   size of the correction by harmonic '+' '.join('%.1e'%abs(D_[:,:,ci[k]]).max() for k in KS))
-        if WO: z=dict(np.load(os.environ['WAKE']));np.savez(WO,**dict(z,q=Q0))
+        if WO: z=dict(np.load(os.environ['WAKE']));np.savez(WO,**dict(z,q=Q0,tk=[t[0] for t in TL],tn=[t[1] for t in TL],tc=np.array([t[2] for t in TL],complex),trm=[t[3] for t in TL],tbe=[t[4] for t in TL]))
     log('ALLDONE')

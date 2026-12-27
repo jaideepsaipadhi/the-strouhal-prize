@@ -1,0 +1,4 @@
+k=12: estimate 1.03e-08 (radial 1.01e-08, angular 2.04e-09) ; |rho|_2 6.9e-08, max 1.2e-08 ; radial and angular part by r 1:7e-15|2e-15 2:3e-13|4e-14 4:8e-11|8e-12 10:5e-09|8e-10 20:8e-09|2e-09 30:4e-09|9e-10 44:5e-10|2e-10 60:2e-10|5e-11 80:9e-12|4e-12
+k=13: estimate 5.52e-09 (radial 5.41e-09, angular 1.08e-09) ; |rho|_2 3.7e-08, max 7.5e-09 ; radial and angular part by r 1:6e-15|2e-15 2:2e-13|3e-14 4:5e-11|5e-12 10:3e-09|4e-10 20:4e-09|9e-10 30:2e-09|5e-10 44:2e-10|7e-11 60:5e-11|2e-11 80:2e-12|7e-13
+k=14: estimate 2.91e-09 (radial 2.86e-09, angular 5.62e-10) ; |rho|_2 2.0e-08, max 3.9e-09 ; radial and angular part by r 1:5e-15|1e-15 2:2e-13|3e-14 4:4e-11|4e-12 10:1e-09|2e-10 20:2e-09|5e-10 30:9e-10|2e-10 44:8e-11|3e-11 60:2e-11|5e-12 80:4e-13|2e-13
+estimate for these harmonics: 1.204e-08

@@ -5,7 +5,7 @@ from scipy.linalg import cholesky_banded,cho_solve_banded
 from scipy.linalg.blas import dsbmv
 from outres2 import lowmats
 ETA_,C0_=.3,.002;STRONG=int(os.environ.get('STRONG','1'));Q0=np.load(os.environ['WAKE'])['q'].astype(float);t1=time.time();d=np.zeros((G.NR,nx,2*KC+1));JB=None
-F,_,_,O=allrows(d,0.,[Q0]);JB=None;ED=[float(v) for v in os.environ.get('ED','1,3,10,20,30,44,60,80,100,150,200,300,450,700,1000,2200,10000').split(',')];ED=[v for v in ED if v<rk[-1]]+[rk[-1]*1.01];rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));log('degree %d, %d lines x %d, nodes %d x %d ; Om %.13g ; rows (%.0fs)'%(PD,G.NR,nx,*G.th.shape,O,time.time()-t1))
+F,_,_,O=allrows(d,0.,Q0);JB=None;ED=[float(v) for v in os.environ.get('ED','1,3,10,20,30,44,60,80,100,150,200,300,450,700,1000,2200,10000').split(',')];ED=[v for v in ED if v<rk[-1]]+[rk[-1]*1.01];rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));log('degree %d, %d lines x %d, nodes %d x %d ; Om %.13g ; rows (%.0fs)'%(PD,G.NR,nx,*G.th.shape,O,time.time()-t1))
 if _ev: os.environ['EPS']=_ev                                                      # EPS means the multiplier of 909 for the test norm, not the table of gform.py
 if STRONG: from strongnorm import Strong,bandmul;SN=Strong(G,PD,NQ)
 tot=0.
