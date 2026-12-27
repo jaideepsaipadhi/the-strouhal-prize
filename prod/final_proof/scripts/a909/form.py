@@ -28,6 +28,7 @@ def eps(r,th):
 def eps2(r,th):
     """eps0 of the second multiplier  - P0 curl( eps0 D_t P0 psi ),  P0 = projection on the steady harmonic"""
     s=np.log(np.maximum(r/RAL,1.))*np.ones_like(th);q=np.exp(PAL*s);return AL*(q-1-PAL*s),AL*PAL*(q-1),0*s,np.where(s>0,AL*PAL**2*q,0.)
+CHI=[float(v) for v in os.environ.get('CHI','0,0').split(',')]                              # switch for the exact divergence used in the tail lemma
 TAU0='1,1,1,1,.66,.33,0'
 def table(name,d,n):
     v=[float(a) for a in os.environ.get(name,d).split(',')];return np.array([v[min(k,len(v)-1)] for k in range(n+1)])
@@ -77,6 +78,14 @@ def cform(m,r,th,B,maps=False):
         return ph,phr,pht
     PH=pair(m.tau,e,er,et,el);PA=[(m.tau,PH,(e,er,et))]
     if AL and r.max()>RAL: e2_=[v[:,None,None] for v in eps2(r,th)];PH=pair((m.k==0)*1.,*e2_);PA.append(((m.k==0)*1.,PH,e2_[:3]))
+    if CHI[1] and r.max()>CHI[0]:                                                     # an exact divergence, switched on between CHI[0] and CHI[1] (steady harmonic, steady flow):  subtracted:  d_x( chi (u1 psi_y^2 - eh W phi psi_y) ),  eh = eps + eps0
+        L_=np.log(CHI[1]/CHI[0]);x=np.clip(np.log(r/CHI[0])/L_,0,1);ch=(x**3*(10-15*x+6*x*x))[:,None,None];cr=(30*x*x*(1-x)**2/L_)[:,None,None];fs=B[:,0].real[...,None,None];P0=(m.k==0)*1.;R_=r[:,None,None];c_,s_=np.cos(th)[:,None,None],np.sin(th)[:,None,None]
+        T=lambda q:[None if a is None else a*P0 for a in q];eh,ehr,eht=[a+b for a,b in zip((e,er,et),e2_[:3])];Ws=-fs[2]-fs[4];f0,fr_,ft_=PH                                     # phi and its derivatives for the steady harmonic
+        F_r=plus(sc((cr*Ws+ch*R_*fs[5])*eh+ch*Ws*ehr,f0),sc(ch*Ws*eh,fr_));F_t=plus(sc(ch*R_*fs[6]*eh+ch*Ws*eht,f0),sc(ch*Ws*eh,ft_));q1,q2=T(p1),T(p2)
+        u1=c_*fs[1]+s_*fs[0]-1;S11=(c_*c_-s_*s_)*fs[3]-2*c_*s_*.5*(fs[4]-fs[2]);g_=plus(sc(s_,q1),sc(c_,q2))                                                                # g = r psi_y ;  U_r = Psi_t/r, U_t = -Psi_r
+        h1_,h2_,h3_=T([J,o,o,o,o,o]),T([o,J,o,o,o,o]),T([o,o,J,o,o,o]);gr_=plus(sc(s_,h1_),sc(c_,h2_),sc(-1.,g_));gt_=plus(sc(c_,q1),sc(s_,h2_),sc(-s_,q2),sc(c_,h3_));gx=plus(sc(c_,gr_),sc(-s_,gt_))        # r^2 d_x psi_y
+        add(g_,g_,-(ch*S11+cr*c_*u1/R_));add(g_,gx,-2*ch*u1/R_)
+        add(plus(sc(c_,F_r),sc(-s_,F_t)),g_);add(sc(ch*Ws*eh,f0),gx)
     if maps=='J':                                                                     # the field J z = curl chi as linear maps: chi_rho, chi_theta  (n, N, 6, N)
         ch=[]
         for d,p_ in ((0,p1),(1,p2)):

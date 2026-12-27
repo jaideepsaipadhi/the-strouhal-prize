@@ -50,10 +50,20 @@ def _outer(r,th):
     for k,(pr,pt,prr,prt,ptt) in enumerate(P):
         sg=(k==0);B[0,k]=pr/rn+sg*np.sin(th);B[1,k]=pt/rn+sg*np.cos(th);B[2,k]=(prr-pr)/rn**2;B[3,k]=(prt-pt)/rn**2;B[4,k]=(ptt+pr)/rn**2;B[5,k]=(wp[k]-wm[k])/(2*dl)/rn;B[6,k]=(wa[k]-wb[k])/(tp-tm)/rn
     return B
+_wk=None;RWK=float(os.environ.get('RWK','1e99'))                                  # RWK: from this radius on the steady part is the explicit wake (wake9.py, constants in wake_constants.npz)
+def _wake(r,th):
+    """steady part of the seven fields from the explicit expansion"""
+    global _wk
+    if _wk is None: import wake9;z=np.load(HERE+'/wake_constants.npz');q=z['q'];_wk=wake9.Wake(int(z['N']),q[0],{2:q[1],4:q[3]},{2:q[2],4:q[4]})
+    R=np.broadcast_to(np.asarray(r,float)[:,None],th.shape);S,T=np.sqrt(R)*np.cos(th/2),np.sqrt(R)*np.sin(th/2);d1=[(1,0),(0,1),(2,0),(1,1),(0,2)];d3=[(3,0),(1,2),(2,1),(0,3)];L=dict(zip(d1+d3,_wk.Lall(S,T,d1+d3)));f={d:_wk.P(S,T,*d)+L[d] for d in d1}
+    fr=(S*f[1,0]+T*f[0,1])/2;ft=(-T*f[1,0]+S*f[0,1])/2;frr=(S*S*f[2,0]+2*S*T*f[1,1]+T*T*f[0,2])/4+fr/2;ftt=(T*T*f[2,0]-2*S*T*f[1,1]+S*S*f[0,2])/4-fr/2;frt=(-S*T*f[2,0]+(S*S-T*T)*f[1,1]+S*T*f[0,2])/4+ft/2
+    La=L[2,0]+L[0,2];Ls=L[3,0]+L[1,2];Lt=L[2,1]+L[0,3];return np.array([fr/R+np.sin(th),ft/R+np.cos(th),(frr-fr)/R**2,(frt-ft)/R**2,(ftt+fr)/R**2,-((S*Ls+T*Lt)/2-La)/(4*R*R),-(-T*Ls+S*Lt)/2/(4*R*R)])
 def base(r,th):
     r=np.asarray(r,float);th=np.asarray(th,float);th=np.broadcast_to(th,(len(r),th.shape[-1]));i=r<48;B=np.zeros((7,KB+1)+th.shape,complex)
     if i.any(): B[:,:,i]=_inner(r[i],th[i])
     if (~i).any(): B[:,:,~i]=_outer(r[~i],th[~i])
+    j=r>=RWK
+    if j.any(): B[:,0,j]=_wake(r[j],th[j])
     return B
 if __name__=='__main__':
     # check: the two representations against each other at r=46 (overlap 44..48), and strain / vorticity / speed maxima by radius

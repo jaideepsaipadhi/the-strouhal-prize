@@ -83,7 +83,7 @@ def orbit_total(U):
         from wakeorb import blend;U=blend(U,PSIb+PSIc,G,np.load(os.environ['WAKE']))
         if os.environ.get('CORR2'): sv=CO;CO=[np.load(f) for f in os.environ['CORR2'].split(',')];U=U+corr_nodes(0);w+=sum(float(q['w'][0]) for q in CO);CO=sv
     return U,w
-g=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]));rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));ED=[1,3,10,30,44,52,60,100,200,400,RM];RR=[];SS=[];SW=[]
+g=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]));rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));ED=[float(v) for v in os.environ.get('EDG','1,3,10,30,44,52,60,100,200,400').split(',')]+[RM];RR=[];SS=[];SW=[]
 i0,i1=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,n)
 for i in range(i0,i1):
     t0=time.time()

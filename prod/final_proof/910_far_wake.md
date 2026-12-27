@@ -1,6 +1,6 @@
 # 910 — The far steady wake as an explicit expansion
 
-DRAFT
+**Status.** The expansion in §2 is proved (formal orders and exact residual). Its use is in floating point. **The far wake is now an explicit formula, and the error of the computed orbit is about 3–5·10⁻⁷ on the whole exterior.** The figure in 908 was right only for r < 800.
 
 ## 1. Why this was needed
 908 listed "explicit asymptotics of the steady wake beyond r ≈ 600" as missing. It is worse than that. The residual of the computed orbit had only been measured for r < 800. Measured further out it is
@@ -76,3 +76,35 @@ The first-order wake alone (N = 0), which is what one usually finds in the liter
 
 ## 4. The constants
 p₀, c₂, d₂, c₄, d₄ are fitted to the computed mean flow on 900 < r < 2,500 (velocities, least squares, `wakefit.py`): p₀ = −0.70258, c₂ = −34.0, d₂ = −3.09, c₄ = −384, d₄ = −211. The largest velocity difference is 1.2·10⁻⁶ at r = 900 and 1.4·10⁻⁷ at r = 2,500, where the wake deficit is 0.04. −2p₀ = 1.4052 is the drag coefficient.
+
+## 5. The corrected orbit
+The new flow is: the old one for r < 450, the explicit wake (N = 8) for r > 800, a smooth blend between, and a small spline correction d everywhere.
+
+d comes from Newton's method on the whole exterior at once: harmonics 0–5 coupled for r < 700, the steady part out to r = 3·10⁶, net swirl and frequency included (`wakeglob.py`). The drag constant p₀ is one of the unknowns. It is fixed by the requirement that d dies out far downstream. Two things turned out to matter:
+
+- *No local corrections.* A correction on an annulus that vanishes at its inner edge acts like a wall there and leaves a force of 6·10⁻⁵ in the dual norm. The correction must start at the cylinder.
+- *No finite end of the wake.* With the explicit wake in place d decays like 1/r (it is below 10⁻⁶ for r > 2·10⁵), so its end does no harm.
+
+After one such step and one more for the steady part alone, p₀ = −0.7025745 (drag coefficient 1.405149), and the frequency has changed by 2·10⁻⁸.
+
+| test fields | old orbit | new orbit |
+|---|---|---|
+| r < 700, harmonics 0–5 | 3.7·10⁻⁷ | |
+| r < 1,200, harmonics 0–5 | | **2.7·10⁻⁷** |
+| r < 3,000, steady | 2.8·10⁻⁴ | 3.7–4.9·10⁻⁷ |
+| r < 10⁶, steady | larger | **2.9·10⁻⁷** |
+
+(Where two numbers are given they belong to two test grids.) The largest contribution now sits at 600 < r < 850, where the flows are blended.
+
+## 6. What this changes
+- 908 §13, item 2 (far steady wake) is done, up to rounding.
+- The residual of 908 is repaired. It is a little larger than the old figure, 3–5·10⁻⁷ instead of 3.0·10⁻⁷, but it now holds everywhere.
+- For r > 1,000 the runs of 909 use the formula, and so does the hand estimate for r > 10¹² (909, §7).
+
+## 7. What is missing
+1. Rounding: enclosures for the functions ℓ_{nj} (finitely many linear ODEs on 0 < τ < 8√ν) and for the spline part.
+2. A bound for the tail of the residual sum beyond r = 10⁶. It decreases geometrically, see §3.
+3. A smaller residual at 600 < r < 850 would give more room in the closing inequality.
+
+## Files
+`scripts/a909/wake9.py` (expansion), `wake_constants.npz` (constants); `scripts/a908/wakefit.py`, `wakeorb.py`, `wakeglob.py` (fit, blending, Newton step), `baseres.py` (residual).

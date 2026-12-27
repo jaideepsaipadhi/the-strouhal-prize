@@ -64,7 +64,7 @@ def tmap(s,h1,h2):
     rows.append(T.reshape(-1,nd));return np.concatenate(rows)
 gq=lambda q:1/(2*np.sqrt((q+1.)*(q+2.)))
 class Cells:
-    def __init__(s,sd,ng=None): s.md={};s.s=sd;s.hmin=1e9;s.hw=None;s.ng=ng or sd+4;s.gx,s.gw=leggauss(s.ng);s.sets=sets(sd);s.nv=[a*b for a,b in s.sets];s.off=np.r_[0,np.cumsum(s.nv)];s.nd=(sd+1)**2+8*(sd+1)+4;s.fun=None;s.nf=0;s.mineig=1e9;s.where=None;s.interior_neg=0;s.caps=[];s.fix=None;s.pen={};s.tmin=1e9;s.tw=(0,0)
+    def __init__(s,sd,ng=None): s.md={};s.s=sd;s.hmin=1e9;s.hw=None;s.ng=ng or sd+4;s.gx,s.gw=leggauss(s.ng);s.sets=sets(sd);s.nv=[a*b for a,b in s.sets];s.off=np.r_[0,np.cumsum(s.nv)];s.nd=(sd+1)**2+8*(sd+1)+4;s.fun=None;s.nf=0;s.mineig=1e9;s.where=None;s.interior_neg=0;s.caps=[];s.fix=None;s.pen={};s.tmin=1e9;s.tw=(0,0);s.n0=0
     def strip(s,ra,rb,th,K1n=99):
         """all cells of the strip ra<r<rb with angular knots th: list of condensed matrices (data without the interior moments; ordering data*H+time)"""
         sd=s.s;ng=s.ng;K1=K1F(ra);KM=KMF(ra)
@@ -82,11 +82,13 @@ class Cells:
             T1,T2=Th,Th
             if ONLY is not None or (AL and rb>RAL*1.0001):                                                              # far out: search the two penalties (cells may be strongly anisotropic), on a part of the points
                 Ca=C;C=C[::1 if H==1 else 5]
-                cd=np.einsum('nfafa->nfa',C)[:,:3].min((0,2));sp=np.full(6,sm);sp[:3]=cd;sp[5]=np.einsum('nfafa->nfa',C)[:,5].max()+Tp[0];sq=np.repeat(1/np.sqrt(sp),H);best=-9
+                cd=np.einsum('nfafa->nfa',C)[:,:3].min((0,2));sp=np.full(6,sm);sp[:3]=cd;sp[5]=np.einsum('nfafa->nfa',C)[:,5].max()+Tp[0];best=-9e9
                 m1,m2=min(cd[0]/(g1*h1*h1),cd[1]/(g0*h2*h2)),min(cd[2]/(g1*h2*h2),cd[1]/(g0*h1*h1))
                 un=nu*(1-ETA)/rb**2;L1=[0]+[c*un/(g1*h1*h1+g0*h2*h2) for c in (.1,.2,.35,.5,.7,.9)]+[c*m1 for c in (.02,.05,.1,.2,.35,.5,.7)];L2=[0]+[c*un/(g1*h2*h2+g0*h1*h1) for c in (.1,.2,.35,.5,.7,.9)]+[c*m2 for c in (.02,.05,.1,.2,.35,.5,.7)];prs=[(u,v) for u in L1 for v in L2 if u*g0*h2*h2+v*g0*h1*h1<.9*cd[1]]
+                dq=np.repeat([un]*3+[max(sm,.05*cap)]*2+[Tp[0]],H)                                            # objective: largest t with C~ >= t diag(dq)  (computed from the inverse, so that the large size of eps does no harm)
                 for u,v in prs:
-                    q=np.linalg.eigvalsh(penal(C,np.full(H,u),np.full(H,v),Tp).reshape(-1,6*H,6*H)*sq[:,None]*sq)[:,0].min()
+                    Pn=penal(C,np.full(H,u),np.full(H,v),Tp).reshape(-1,6*H,6*H);sp_=1/np.sqrt(abs(np.einsum('nii->ni',Pn)));ev,Q=np.linalg.eigh(Pn*sp_[:,:,None]*sp_[:,None]);q=ev[:,0].min()
+                    if q>0: Q=Q*(sp_*np.sqrt(dq))[:,:,None]/np.sqrt(ev)[:,None];q=1/np.linalg.norm(Q,2,(1,2)).max()**2
                     if q>best: best=q;T1,T2=np.full(H,u),np.full(H,v)
                 C=Ca
             if s.fix: _,T1,T2,Tp=s.fix[kx]
@@ -169,6 +171,9 @@ def run(CE,rk,thg,swirl=False,outer='D',report=True,left='W',S0=None):
     for j in range(ns):
         th=thg[j];nc=len(th)-1;last=j==ns-1;LI,LO=lines[j],th;K,fl,(nY,nL,nR,H)=assemble(CE,rk[j],rk[j+1],th,LI,LO,K1F(rk[j+1]) if j<ns-1 and ONLY is None else 99);N=nY+nL+nR;hk=np.array([0]+[k for k in range(1,K1F(rk[j])+1) for _ in (0,1)]) if ONLY is None else np.full(H,ONLY);od=hk%2==1;iB=np.arange(N*H,N*H+nB)
         if S is not None: iq=np.r_[np.arange(nY*H,(nY+nL)*H),iB];K[np.ix_(iq,iq)]+=S
+        if last and outer=='N' and os.environ.get('CORNER'):                                       # Lemma 5: the region r > R contributes at least c psi(R,t1)^2
+            from tail9 import corner
+            ic=int(abs(LO*np.sqrt(rk[-1])-E_('CORNER',10)).argmin());cc=corner(rk[-1],LO[ic]);q=((nY+nL)+2*m*nc+ic)*H;K[q,q]+=cc;log('tail term %.3g psi^2 at the corner theta = %.4g (theta sqrt(R) = %.3g)'%(cc,LO[ic],LO[ic]*np.sqrt(rk[-1])))
         iY=np.where(fl[:nY*H])[0];iL=nY*H+np.where(fl[nY*H:(nY+nL)*H])[0];iR=(nY+nL)*H+np.where(fl[(nY+nL)*H:])[0]
         if j==0 and left=='W':
             ho=np.where(od&(form.table('TAU',form.TAU0,64)[hk]>0))[0] if swirl else []           # psi = c(t) on the wall for odd harmonics.  Gauge: psi -> 0 at infinity where tau_k > 0 ;  where tau_k = 0 the form does not see constants and psi = 0 on the wall
@@ -186,6 +191,7 @@ def run(CE,rk,thg,swirl=False,outer='D',report=True,left='W',S0=None):
         if not last or outer=='K': iq=ir[~fr];d_,a_=iq//H,iq%H;S=np.zeros((nR*Hn+nB,)*2);u=np.r_[d_*Hn+a_,nR*Hn+np.arange(nB)];S[np.ix_(u,u)]=F
         else: S=F
         if not last: S=refine(S,Hn,th,lines[j+1],m,nB)                                        # pass to the finer grid of the next strip
+        if report and nB and not last and j%8==7: bb=S[-nB:,-nB:];wb=np.linalg.eigvalsh(2*(bb+bb.T)-np.diag(2/CE.fun.beta));log('    zero data on r=%.4g: %d negative directions left with the functionals ; border eigenvalues next to 0: %s'%(rk[j+1],sum(neg)+CE.interior_neg+CE.n0+(wb<0).sum()-nB,' '.join('%.3g'%v for v in wb[np.argsort(abs(wb))[:3]])))
         if report and (j%8==7 or last): log('  r=%.2f  negative so far %d  (C~: smallest scaled eigenvalue %.3g at r=%.2f th=%.2f ; eliminated harmonics: smallest pivot %.3g at r=%.2f th=%.2f ; bad cells %d, bad elimination %d, negative interior %d)  %.0fs'%(rk[j+1],sum(neg),CE.mineig,*CE.where[:2],CE.hmin,*(CE.hw or (0,0)),getattr(CE,'bad',0),getattr(CE,'badh',0),CE.interior_neg,time.time()-t0))
     return (neg,(S,thg[-1],Hn)) if outer=='K' else (neg,S)
 def assemble(CE,ra,rb,th,LI,LO,K1n=99):
@@ -212,7 +218,7 @@ def run_in(CE,rk,thg,outer='N',report=True):
         ix=np.r_[iY,iR,iL];F,q=condense(K[np.ix_(ix,ix)],len(iY)+len(iR));neg[j]=q;S=np.zeros((nL*H,nL*H));il=iL-nY*H;S[np.ix_(il,il)]=F
         if report and (j%12==0): log('  inwards to r=%.4g  negative so far %d  (C~: smallest scaled eigenvalue %.3g at r=%.2f th=%.2f ; bad cells %d, negative interior %d)  %.0fs'%(rk[j],sum(neg),CE.mineig,*CE.where[:2],getattr(CE,'bad',0),CE.interior_neg,time.time()-t0))
     return neg,(S,lines[0],H)
-TX=[1,1.25,1.6,2,3,5,10,20,48,100,200,400,600,1500,3000,1e9];TY=[float(v) for v in os.environ.get('HR','.2,.25,.35,.45,.7,1.1,1.6,2.2,2.8,3.5,4,5,6,8,600,2e8').split(',')];TT_=[float(v) for v in os.environ.get('HT','.45,.5,.6,.75,1.,1.3,1.6,2.0,2.4,3,3.5,4.5,5,7,10,6000').split(',')]
+TX=[1,1.25,1.6,2,3,5,10,20,48,100,200,400,600,1500,3000,E_('TXL',1e9)];TY=[float(v) for v in os.environ.get('HR','.2,.25,.35,.45,.7,1.1,1.6,2.2,2.8,3.5,4,5,6,8,600,2e8').split(',')];TT_=[float(v) for v in os.environ.get('HT','.45,.5,.6,.75,1.,1.3,1.6,2.0,2.4,3,3.5,4.5,5,7,10,6000').split(',')]
 def radial(ra,rb,hf):
     r=[ra]
     while r[-1]<rb: r.append(r[-1]+hf*np.interp(r[-1],TX,TY))
@@ -241,6 +247,7 @@ if __name__=='__main__':
     if FN:
         from modefun import ModeFun
         c0,c1=[float(v) for v in os.environ.get('FCUT','200,290').split(',')];MF=ModeFun(FN,E_('LMAX',.05),E_('BMARG',.05),(c0,c1),E_('BREL',.1));CE.fun=MF;CE.nf=MF.n;bd=-np.diag(1/(2*MF.beta))*1.;log('functionals: %d (cut-off %g-%g)'%(MF.n,c0,c1))
+    CE.n0=n0
     neg,S=run(CE,rk,thg,swirl=sw,outer='K' if SV else OUT,left='S' if LD else 'W' if RA<1.0001 else 'N',S0=S0)
     if SV: (S,g,Hn)=S;np.savez(SV,S=S,th=g,H=Hn,neg=n0+sum(neg)+CE.interior_neg,r=RB,nB=CE.nf,beta=MF.beta if FN else np.zeros(0))
     log('eta %g DEL %g C0 %g GAM %g swirl %d on %g<r<%g (%s): AT MOST %d negative directions ; by strip %s ; bad cells %d ; bad elimination %d ; negative interior %d  (%.0fs)'%(ETA,DEL,C0,GAM,sw,RA,RB,'open: Schur complement stored' if SV else 'outer '+OUT,n0+sum(neg)+CE.interior_neg,' '.join(map(str,neg)),getattr(CE,'bad',0),getattr(CE,'badh',0),CE.interior_neg,time.time()-t))

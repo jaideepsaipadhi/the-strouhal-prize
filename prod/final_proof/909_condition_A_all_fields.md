@@ -1,6 +1,6 @@
 # 909 — Condition (A) for all fields, not only splines
 
-**Status.** Lemmas 1–3 and K are proved below. The computation is in floating point. In it, **condition (A) holds for every field supported in r < 10⁶, with all time harmonics, using 35 functionals** (η = 0.3). The complete run takes 27 minutes on one processor core. §8 lists what is missing for a proof.
+**Status.** Lemmas 1–6 and K are proved below. The computation is in floating point. In it, **condition (A) holds for all fields on the whole exterior, with all time harmonics, using 35 functionals** (η = 0.3): by a finite computation for r < 10⁹ and by hand beyond. The complete run takes about 35 minutes on one processor core. §8 lists what is missing for a proof.
 
 ## 1. What this does
 908 reduced the problem to one inequality. Its largest gap was condition (A): the lower bound
@@ -110,17 +110,19 @@ The matrix F is eliminated strip by strip from the cylinder outwards. Its negati
 
 | region | harmonics coupled | cells | negative directions so far, at most |
 |---|---|---|---|
-| 1 < r < 48 | 21 at the wall, 5 at r = 14 | 387 | 22 |
+| 1 < r < 48 | 21 at the wall, 5 from r = 14 on | 387 | 22 |
 | 48 – 120 | 5 | 340 | 27 |
 | 120 – 400 | 5, then 2, then 1 | 692 | 34 |
 | 400 – 1,050 | 1 | 1,257 | 34 |
-| 1,050 – 10⁶ | steady only | 3,432 | 34 |
-| **whole region, with 35 functionals** | | 6,108 | **0** |
+| 1,050 – 10⁹ | steady only | 6,571 | 34 |
+| **whole region, with 35 functionals** | | 9,247 | **0** |
 
-- **At most 34 dangerous directions exist among all fields.** The same count in a spline space (harmonics up to 5, r < 10⁶) gives SPLINECOUNT, so the cell bound loses nothing in the count.
+- **At most 34 dangerous directions exist among all fields.** A count in a spline space (harmonics up to 5, r < 10⁶, reserve measured as in 908) gives 34. So the cell bound loses nothing.
 - The functionals are e_i(z) = ν∫χω_iω, where ω_i is the vorticity of the i-th mode of the spline space and χ a cut-off that ends at r = 10⁴. Weights β_i = 1.45(|λ_i| + 0.02) are enough. Leaving out any one of the 35 leaves a negative direction.
-- The count is stable. On r < 48, 120, 400, 1,050, 2,000, 5,000, 20,000 with zero data at the end, no direction is left either.
-- One functional needs extra weight: the deepest mode (λ = −15.8) has a steady tail along the wake that gets deeper as the domain grows. Its weight must be at least 1.3|λ|.
+- The count is stable. With zero data at any of some 40 radii between 48 and 10⁹ no direction is left either.
+- One functional needs extra weight: the deepest mode (λ = −15.8) has a steady tail along the wake that gets deeper as the domain grows. The value converges: the smallest eigenvalue that matters, for the domain r < R, is 0.024, 0.021, 0.011, 0.009, 0.007 for R = 2·10³, 10⁴, 10⁶, 5·10⁶, 10⁹. Its weight must be at least 1.3|λ|.
+- For r > 1,000 the flow is the explicit wake of document 910, so the last row does not depend on any far computation.
+- The table is for fields that vanish at r = 10⁹. §7 removes this restriction.
 - Beyond r = 1,050 every oscillating harmonic is positive at each point: there ν|∇z|² + ε|𝓛z|² controls k²Ω²|z|²/(|U|²/ν + 1/ε), and the strain is smaller than that.
 
 ## 6. Checks
@@ -130,3 +132,66 @@ The matrix F is eliminated strip by strip from the cylinder outwards. Its negati
 4. *Two counts from two sides.* The spline count is a lower bound for the number of negative directions, the cell count an upper bound. They agree.
 
 One earlier version of the run had two cells near the wall where C̃ was not positive. The cause was ε = 0.1 at the wall: 2ε|S| must stay below 1 − η = 0.7, and |S| = 3.3 there. With ε = 0.06 all cells are good.
+
+## 7. The far region r > R, by hand
+Beyond R = 10⁹ no mesh is needed. The computation above is taken up to R with *free* data at r = R, and the region outside is estimated with free data as well.
+
+**Setting.** For r > R the flow is steady, U = e₁ + u with u the explicit wake of document 910. At every point the oscillating harmonics form a positive block: it is that of the uniform stream up to relative errors of 10⁻⁵. So let ψ be steady. In the symmetry class ψ is odd in y. Write ε̂ = ε + ε₀ and φ = U·∇ψ, and
+
+ a² = ν∫_{r>R}|∇²ψ|², b² = ∫_{r>R}ε̂|∇φ|².
+
+**An exact divergence.** In the form of Lemma 1 the terms W∇^⊥(ε̂φ)·∇ψ and S₁₁ψ_y² are scale-invariant: they do not get smaller as r grows. But up to a divergence they are small. With F = ε̂φ and ∇^⊥F·∇ψ = F_yψ_x − F_xψ_y,
+
+ W∇^⊥F·∇ψ + S₁₁ψ_y² = ∂_x(u₁ψ_y² − WFψ_y) + W F_yψ_x + W_xFψ_y + W Fψ_xy − 2u₁ψ_yψ_xy.
+
+The gain is that ψ_y, which is only weakly controlled, no longer stands next to ∂_xφ. For any smooth χ(r) that vanishes near the wall, ∂_x(χ(u₁ψ_y² − WFψ_y)) integrates to zero over the whole exterior. I subtract it with χ = 0 for r < 10⁷ and χ = 1 for r > R. The transition region belongs to the cell computation.
+
+**Lemma 4 (anisotropic Hardy inequality).** Let ρ² = x² + |y|^{10/3}. For every g ∈ H¹_loc(r ≥ R) with bounded support, with no condition at r = R,
+
+ (∫_{r>R}ρ^{−1.2}g²)^{1/2} ≤ 5(∫_{r>R}r^{0.8}(∂_xg)²)^{1/2} + 3(∫_{r>R}(∂_yg)²)^{1/2}.
+
+*Proof.* Take the vector field X = ρ^{−1.2}(x, 0.6y). With m = x²/ρ² one finds div X = ρ^{−1.2}[1 − 1.2m + 0.6(1 − 2(1−m))] = 0.4ρ^{−1.2}. X points out of the disc r < R, so ∫_{r>R}div(Xg²) ≤ 0, that is 0.4∫ρ^{−1.2}g² ≤ 2∫|g||X·∇g|. Since |x| ≤ r and |x| ≤ ρ, |X₁| ≤ r^{0.4}ρ^{−0.6}; since |y| ≤ ρ^{0.6}, |X₂| ≤ 0.6ρ^{−0.6}. Use Cauchy–Schwarz. ∎
+
+This is the inequality that decides. The weight r^{0.8} is the growth of ε̂, and the wake |y| ≲ √x lies inside the region where ρ ≈ x.
+
+**Lemma 5.** For every such ψ the part of the form on r > R, after subtracting the divergence and the reserve, is at least
+
+ (0.48b² + 0.70a²) − (0.324b² + 0.395ab + 0.025a²) ≥ 0.089(a² + b²)  (R = 10⁹).
+
+(For R = 10¹⁰ the constant is 0.29, for 10¹² it is 0.43.)
+
+*Proof.*
+1. φ is odd in y, so φ(θ)² ≤ min(θ,π−θ)∫φ_θ² and ∫φ² ≤ ∫φ_θ² on every half circle. The second bound and r²Δε̂ ≤ 0.6401ε̂ give ½∫Δε̂φ² ≤ 0.3201b². So the main part is (1 − δ − 0.3201)b² + (1 − η)a² = 0.48b² + 0.70a².
+2. Let g = ψ_y. From φ_y = (1+u₁)ψ_xy + ∂_yu₁ψ_x + ∂_yu₂g + u₂ψ_yy and ε̂ ≥ 0.1657r^{0.8}: D := (∫r^{0.8}ψ_xy²)^{1/2} ≤ 2.457b plus terms with factors below 2·10⁻⁴. By Lemma 4, G := (∫ρ^{−1.2}g²)^{1/2} ≤ 5(D + 3a).
+3. The perturbation consists of
+   2∫|u₁||g||ψ_xy| ≤ 2 sup(|u₁|ρ^{0.6}r^{−0.4})·GD,
+   ∫|∂_yu₁ + ∂_xu₂||ψ_x||g| ≤ K₂bG, K₂² = sup_r (r²/ε̂)∫_0^π(∂_yu₁ + ∂_xu₂)²ρ^{1.2}min(θ,π−θ)dθ,
+   and of the terms with W, S₁₁ψ_x² and the viscous products, which are treated in the same way.
+   In the wake |u₁| ≤ 2r^{−1/2}, so the first factor is 2r^{−0.3}. All others decay at least as fast as r^{−0.2} and are smaller.
+4. `tail9.py` evaluates all constants from the explicit wake at r = R, 10R, …, 10⁶R. Each decreases along the sequence. The largest at R are 4.0·10⁻³ (u₁), 6.9·10⁻³ (K₂), 2.2·10⁻² (4ε̂|S|) and 2.1·10⁻³ (ε̂′). Inserting them gives the numbers in the lemma. ∎
+
+**Translations.** Two fields are hardly seen by a and b: ψ = y in the wake, and ψ = y outside it. They are uniform translations of the fluid far away. With free data at R they are weakly negative directions. The outer region forbids them, because the field must return to zero there. The next lemma puts a number on that.
+
+**Lemma 6.** For 0 < θ₁ < π/2 the part of the form on r > R is at least c(θ₁)ψ(R,θ₁)². For R = 10⁹: c·y₁² = 69 at θ₁ = 173/√R and 1,421 at θ₁ = 1.05, with y₁ = R sin θ₁. (For ψ = y this is the size of the term.)
+
+*Proof.* Let X₀ ≥ R. Put S = min(y, y₁) for x < X₀ and S = y₁min(1, y/Y(x)), Y = y₁(x/X₀)^{0.6}, for x > X₀. The field σ = (S_y, −S_x) is divergence-free and has no flux through the axis. On the circle its flux density is ∂_θS = R cos θ for θ < θ₁ and 0 beyond. So
+
+ |∫_0^{θ₁}ψ_y R cos θ dθ| = |∫_{r>R}σ·∇ψ_y| ≤ K₁^{1/2}D + K₂^{1/2}‖ψ_yy‖₂,
+
+ K₁ = ∫S_y²r^{−0.8} ≤ y₁[5(X₀^{0.2} − (R cos θ₁)^{0.2}) + 2.5X₀^{0.2}], K₂ = ∫S_x² = 0.3y₁³/X₀.
+
+The left side is ψ(R,θ₁) up to ∫_0^{θ₁}R sin θ ψ_x dθ, and that is small by the trace bound ∫_{r=R}φ² ≤ 2(R/ε̂(R))b². Insert this in Lemma 5 and optimise X₀. ∎
+
+**The computation with free data at R** (`cell2.py`, then `final9.py`). The elimination up to R = 10⁹ again has 34 negative pivots. With the 35 functionals and free data two negative directions remain, the two translations. Adding 0.7 and 0.3 times the two terms of Lemma 6 removes both, and **no negative direction is left**. 40 % of these terms would be enough.
+
+So (A) holds for *all* fields in 𝒟, up to rounding and quadrature.
+
+(R should not be taken much larger. The ratio of ε̂ to ν is 10⁸ at R = 10¹⁰, and beyond that double precision no longer resolves the viscous part in the elimination.)
+
+## 8. What is missing for a proof of (A)
+1. *Rounding and quadrature.* Everything enters through finitely many cell matrices ∫p C̃^{-1}p^T. An upper bound for them is enough: for any symmetric polynomial matrix Y one has C̃^{-1} = 2Y − YC̃Y + (C̃^{-1}−Y)C̃(C̃^{-1}−Y), the first two terms integrate exactly, and the last is quadratically small if Y ≈ C̃^{-1}.
+2. *Small parts of the flow.* The runs use the harmonics |l| ≤ 8 for r < 400, 3 for r < 1,050 and 1 beyond, and the flow before its last corrections (size 10⁻⁶). The neglected harmonics are below 5·10⁻⁶ in the speed for r < 48 and below 10⁻⁸ beyond r = 100. All this can be absorbed by the reserve.
+3. *Independent check* of the lemmas and of the code.
+
+## Files
+`scripts/a909/`: `form.py` (pointwise form), `identity909.py`, `tailk.py` (Lemma K), `cell2.py` (cell bounds and elimination), `modefun.py` (functionals), `modes9.py` (modes and spline count), `celltest.py`, `flow.py` (flow at arbitrary points), `tail9.py` (Lemmas 5 and 6), `final9.py` (last step).

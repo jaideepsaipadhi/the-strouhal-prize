@@ -46,11 +46,11 @@ if __name__=='__main__':
     if WX is not None: assert np.allclose(WX['rk'],rk) and int(WX['nxi'])==nxi
     def Bpt(kind):
         def f(e):
-            s=slice(e*NQ,(e+1)*NQ);r=G.r[s,0];th=G.th[s];rr=np.repeat(r,th.shape[1]);tt=th.ravel();Bf=base(r,th).reshape(7,KB+1,-1);_,(cr,ct)=cform(m,rr,tt,Bf,maps='J');cr,ct=cr[:,:,:,:H],ct[:,:,:,:H];P=(m.k>0)*1. if kind[0]=='o' else (m.k==0)*1.;e0=form.eps2(rr,tt)[0];mm=np.minimum(cN2,1/np.maximum(DEL*e0,1e-9))/cN2                    # weight of steady forces T_11 relative to 1/(eta nu)
+            s=slice(e*NQ,(e+1)*NQ);r=G.r[s,0];th=G.th[s];rr=np.repeat(r,th.shape[1]);tt=th.ravel();Bf=base(r,th).reshape(7,KB+1,-1);_,(cr,ct)=cform(m,rr,tt,Bf,maps='J');cr,ct=cr[:,:,:,:H],ct[:,:,:,:H];P=(m.k>0)*1. if kind[0]=='o' else (m.k==0)*1. if kind[0]=='s' else 1.+0*m.k;e0=form.eps2(rr,tt)[0];mm=np.minimum(cN2,1/np.maximum(DEL*e0,1e-9))/cN2                    # weight of steady forces T_11 relative to 1/(eta nu)
             w={'1':1+0*rr,'x':WX['M'][s].ravel() if WX is not None else None,'y':(WX['M'][s].ravel()*mm) if WX is not None else None,'r':(rr<RHO0)*1.,'s':None}[kind[1]]
             if kind[1]=='s': q=np.einsum('ikn,kt->int',Bf,m.ph,optimize=True).real;w=np.sqrt(q[3]**2+.25*(q[4]-q[2])**2).max(1)
             return np.einsum('n,k,nkfa,nkgb->nfagb',w,P,cr,cr,optimize=True)+np.einsum('n,k,nkfa,nkgb->nfagb',w,P,ct,ct,optimize=True)
         return f
-    NM={'o1':'|J z|^2, oscillating part','or':'|J z|^2 on r<%g, oscillating'%RHO0,'ox':'|X|^2 |J z|^2, oscillating part','sy':'|X|^2 m^2 |J z|^2, steady part','sx':'|X|^2|J z|^2, steady part','sr':'|J z|^2 on r<%g, steady part'%RHO0,'os':'|S| |J z|^2, oscillating part','ss':'|S||J z|^2, steady part'}
+    NM={'ax':'|X|^2 |J z|^2, all harmonics','ar':'|J z|^2 on r<%g, all harmonics'%RHO0,'as':'|S| |J z|^2, all harmonics','o1':'|J z|^2, oscillating part','or':'|J z|^2 on r<%g, oscillating'%RHO0,'ox':'|X|^2 |J z|^2, oscillating part','sy':'|X|^2 m^2 |J z|^2, steady part','sx':'|X|^2|J z|^2, steady part','sr':'|J z|^2 on r<%g, steady part'%RHO0,'os':'|S| |J z|^2, oscillating part','ss':'|S||J z|^2, steady part'}
     for kd in os.environ.get('KINDS','o1,sr,ss,os').split(','): o=assemble_(band(Bpt(kd)));top(o,NM[kd],fac,cf);del o
     log('done %.0fs'%(time.time()-t0))

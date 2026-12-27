@@ -48,13 +48,27 @@ def cert(i):
     if ORBIT: return np.zeros((3,KX+1,nq,ns),complex)
     if os.environ.get('NOBASE'): return (corr_nodes(i) if CO is not None else 0)+np.zeros((3,KX+1,nq,ns),CT)          # certificates that consist of spline fields only
     z=np.load(files[i]);c=z['c'];Kc=(c.shape[0]-1)//2;kx=min(KX,Kc);f=spec(C1.basis,c[Kc:Kc+kx+1].astype(complex),m1,R[:ni]);return glue(tonodes(f,m1,abs(m1)<=140,KX),outer_nodes(CL['rk'],int(CL['nxi']),PC,nc,getc(i),KX,False))[0]+(corr_nodes(i) if CO is not None else 0)
+SPG=[float(v) for v in os.environ['SPG'].split(',')] if os.environ.get('SPG') else None
 LOCAL=int(os.environ.get('LOCAL','0'))                                           # LOCAL=1: correction supported in the annulus R0<r<RM (no swirl, no change of frequency)
 nc_=nc;od=[a for a in range(H) if hk[a]%2==1 and not LOCAL];ns_=len(od);E=np.zeros((nb,ns_))
 for q,a in enumerate(od): E[a::H,q]=1.
 def coeff(e0,e1):                                                      # bilinear form of L (test field i, trial field j), polar fields as in gform.shapes
     s=slice(e0*NQ,e1*NQ);b=np.einsum('ikqs,kt->iqst',BF[:,:,s],ph,optimize=True).real;m=b.shape[1]*b.shape[2];b=b.reshape(7,m,NT);Ur,Ut=b[1],-b[0];ze=-(b[2]+b[4]);o=np.zeros((m,8,8,H*H));one=np.ones((m,NT))
     for i,j,v in ((1,0,ze),(1,2,Ut),(1,4,Ut),(0,1,-ze),(0,2,Ur),(0,4,Ur),(1,7,one),(0,6,one),(2,2,nu*one),(2,4,nu*one),(4,2,nu*one),(4,4,nu*one)): o[:,i,j]=v@TT[ty[i]][ty[j]]
+    if SPG:                                                                 # SPG = r0,r1,s : damping s(r) z.u of the harmonics k >= 1, switched on between r0 and r1: a smooth end of the oscillating part (a hard end excites node-to-node oscillations that travel upstream)
+        x_=np.clip((G.r[s,0]-SPG[0])/(SPG[1]-SPG[0]),0,1);sg=np.repeat(SPG[2]*x_**3*(10-15*x_+6*x_*x_),b_ns:=m//(s.stop-s.start));dg=np.diag((hk>0)*1.).ravel()
+        for i in (0,1): o[:,i,i]+=sg[:,None]*dg
     return o
+FIL=float(os.environ.get('FIL','0'))                                             # FIL = g : damping of node-to-node oscillations in the matrix only (not in the residual):  g h^7 |d_r^5 psi . d_r^5 v|  (h = radial step; a wave of wavenumber q is damped at the relative rate g (q h)^7)
+if FIL:
+    from scipy.interpolate import BSpline as _BS
+    _kn=np.log(rk);_md=.5*(_kn[1:]+_kn[:-1]);_E=_BS(G.t,np.eye(G.NR),PD).derivative(PD)(_md);_B5=np.array([_E[e,e:e+PD+1] for e in range(ne)]);del _E;_el0=element
+    def element(e0,e1):
+        o=_el0(e0,e1)
+        for e in range(e0,e1):
+            w_=(G.tx_[e*NQ:(e+1)*NQ].mean(0)*G.wx).reshape(nxi,NQ);a_=2*FIL*(_kn[e+1]-_kn[e])**8/np.exp(_md[e])*np.outer(_B5[e],_B5[e])
+            for m_ in range(nxi): c_=G.C[0,m_];o[e-e0,m_]+=np.kron(np.kron(a_,(c_*w_[m_][:,None]).T@c_),np.eye(H))
+        return o
 def solve_all(rhs):
     """rhs: (NR,nx,H,nr).  Returns coefficients (NR,nx,H,nr) and w (nr)"""
     nr=rhs.shape[3];act=np.ones((G.NR+PD+2,nb),bool);act[G.NR:]=False                       # KEND1: radius where the harmonics k >= 1 of the correction end (value and derivatives 0); the steady part goes on to RM
