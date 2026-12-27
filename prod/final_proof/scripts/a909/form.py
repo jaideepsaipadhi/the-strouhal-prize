@@ -86,11 +86,15 @@ def cform(m,r,th,B,maps=False):
         h1_,h2_,h3_=T([J,o,o,o,o,o]),T([o,J,o,o,o,o]),T([o,o,J,o,o,o]);gr_=plus(sc(s_,h1_),sc(c_,h2_),sc(-1.,g_));gt_=plus(sc(c_,q1),sc(s_,h2_),sc(-s_,q2),sc(c_,h3_));gx=plus(sc(c_,gr_),sc(-s_,gt_))        # r^2 d_x psi_y
         add(g_,g_,-(ch*S11+cr*c_*u1/R_));add(g_,gx,-2*ch*u1/R_)
         add(plus(sc(c_,F_r),sc(-s_,F_t)),g_);add(sc(ch*Ws*eh,f0),gx)
-    if maps=='J':                                                                     # the field J z = curl chi as linear maps: chi_rho, chi_theta  (n, N, 6, N)
+    if maps in ('J','JC'):                                                            # the field J z = curl chi as linear maps: chi_rho, chi_theta  (n, N, 6, N) ; 'JC': and chi itself (right for the steady harmonic; for odd k the angular mean of 908, Lemma M', is left out)
         ch=[]
         for d,p_ in ((0,p1),(1,p2)):
             q=plus(p_,mul(Hm,p_) if GAM else [None]*6)
             for ta,(P0_,P1_,P2_),ev in PA: q=plus(q,[None if a is None else -ta[:,None]*a for a in plus(sc(ev[1+d],P0_),sc(ev[0],P1_ if d==0 else P2_))])
+            ch.append(q)
+        if maps=='JC':
+            q=plus(ps,mul(Hm,ps) if GAM else [None]*6)
+            for ta,(P0_,P1_,P2_),ev in PA: q=plus(q,[None if a is None else -ta[:,None]*a for a in sc(ev[0],P0_)])
             ch.append(q)
         return C,[np.stack([np.zeros((n,N,N)) if a is None else np.broadcast_to(a,(n,N,N)) for a in q],2) for q in ch]
     if maps: return C,[np.stack([np.zeros((n,N,N)) if a is None else np.broadcast_to(a,(n,N,N)) for a in q],2) for q in PH]          # phi, its rho- and theta-derivative as linear maps (n, N, 6, N)

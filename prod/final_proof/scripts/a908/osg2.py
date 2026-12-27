@@ -7,6 +7,12 @@ import scipy.linalg as sl
 from scipy.linalg.lapack import cgbtrf,cgbtrs,zgbtrf,zgbtrs,sgbtrf,sgbtrs,dgbtrf,dgbtrs
 from scipy.interpolate import BSpline
 nu=.04;PD=int(os.environ.get('PD','7'));NQ=int(os.environ.get('NQ','6'))
+RCM=float(os.environ.get('RCMAP','0'))                                            # 912: angular map  c = c0/sqrt(r) (1 + r/RCM)^(-1/2) : beyond r = RCM the spacing at the axis of the wake stays constant (0 = old map, spacing ~ sqrt(r))
+def cmap(rho,c0,rc=None):
+    """c(rho) and its first two derivatives"""
+    rc=RCM if rc is None else rc;r=np.exp(rho);c=c0/np.sqrt(r)
+    if not rc: return c,-c/2,c/4
+    x=r/rc;c=c/np.sqrt(1+x);l1=-.5-.5*x/(1+x);l2=-.5*x/(1+x)**2;return c,c*l1,c*(l1*l1+l2)
 _lib=ctypes.CDLL('/tmp/w908/conv2.so')
 gx,gw=np.polynomial.legendre.leggauss(NQ)
 def spl_fast(kn):
@@ -37,12 +43,12 @@ class Outer:
         s.Bfar=[np.array([(BSpline(s.t,np.eye(s.NR)[s.NR-PD-1+i],PD).derivative(d) if d else BSpline(s.t,np.eye(s.NR)[s.NR-PD-1+i],PD))(kn[-1]) for i in range(PD+1)]) for d in range(2)]
     # ---- mapping
     def geo(s,rho,xi):
-        r=np.exp(rho)[:,None];c=s.c0/np.sqrt(r);tg=np.pi/c;b=np.log(2*tg*np.log(2*tg*np.maximum(np.log(2*tg),1)))
+        r=np.exp(rho)[:,None];c,c1,c2=[v[:,None] for v in cmap(np.asarray(rho,float),s.c0)];tg=np.pi/c;b=np.log(2*tg*np.log(2*tg*np.maximum(np.log(2*tg),1)))
         for _ in range(60):
             f=np.sinh(b)/b-tg;g1=(b*np.cosh(b)-np.sinh(b))/b**2;db=f/g1;b=b-db
             if abs(db).max()<1e-14: break
-        sh,ch=np.sinh(b),np.cosh(b);g=sh/b;g1=(b*ch-sh)/b**2;g2=sh/b-2*ch/b**2+2*sh/b**3;b1=g/(2*g1);b2=b1*(g1**2-g*g2)/(2*g1**2)
-        c1,c2=-c/2,c/4;z=xi[None];S,H=np.sinh(b*z),np.cosh(b*z);A=c/b;A1=c1/b-c*b1/b**2;A2=c2/b-2*c1*b1/b**2-c*b2/b**2+2*c*b1**2/b**3
+        sh,ch=np.sinh(b),np.cosh(b);g=sh/b;g1=(b*ch-sh)/b**2;g2=sh/b-2*ch/b**2+2*sh/b**3;tg1=-c1/c*tg;tg2=(2*(c1/c)**2-c2/c)*tg;b1=tg1/g1;b2=(tg2-g2*b1**2)/g1
+        z=xi[None];S,H=np.sinh(b*z),np.cosh(b*z);A=c/b;A1=c1/b-c*b1/b**2;A2=c2/b-2*c1*b1/b**2-c*b2/b**2+2*c*b1**2/b**3
         th=A*S;tx=c*H;txx=c*b*S;tr=A1*S+A*b1*z*H;trx=c1*H+c*b1*z*S;trr=A2*S+2*A1*b1*z*H+A*(b2*z*H+b1**2*z*z*S);return r,th,tx,txx,tr,trx,trr
     def map(s,rho,xi):
         r,th,tx,txx,tr,trx,trr=s.geo(rho,xi);t=1/tx;s.r,s.th=r,th;s.a1=t/r;s.a2=tr*t/r;s.a0=-1/r*np.ones_like(th)                 # u_r = a1 P_xi ; u_t = a0 P_rho + a2 P_xi

@@ -1,6 +1,6 @@
 """908: the residual F(ubar) of the glued orbit itself (interior g6 orbit, outer solution, blended on [44.2,47.8]) in the dual norm, on one spline test space over 1<r<RM that passes freely through the interface, net swirl included.
  Complements orbres_loc.py (all |m|<=272 for r<48) and blend.py.    env g6 + ORB BASE RMAX ; KT NXI HS HMAX HR RM"""
-import os,sys;_src=open('certres4.py').read();sys.path.insert(0,'../a894');sys.path.insert(0,'.');os.environ['PD']='5';os.environ['NQ']='6'
+import os,sys;_src=open('certres4.py').read();sys.path.insert(0,'../a894');sys.path.insert(0,'.');os.environ['PD']='5';os.environ['NQ']=os.environ.get('NQQ','6')
 from common import *
 import osg2
 from osg2 import *

@@ -16,7 +16,7 @@ def weights(r):
     os.chdir(cw);x=np.log(r);e=eps(r,0*r)[0];e0=eps2(r,0*r)[0];sl=lambda T:np.exp(np.where(x<R_[-1],np.interp(x,R_,T),T[-1]+(T[-1]-T[-2])/(R_[-1]-R_[-2])*(x-R_[-1])));A,B=sl(A_),sl(B_)
     y=np.clip((r-130)/40,0,1);s=.15*y*y*(3-2*y);q0=np.minimum(100,s/2*np.minimum(ETA*nu/(2*DEL*e*A*A),C0/(2*DEL*e*B*B)));y=np.clip((r-400)/20,0,1);q1=np.minimum(q0,1e-7/(2*DEL*e*B*B))*y
     return s,DEL*(q0/(1+q0)*e+e0),DEL*q1/(1+q1)*e
-TAU=[1,1,1,1,.7,.35,0,0,0,0,0,0]
+TAU=[1,1,1,1,.7,.35]+[0]*40
 class Strong:
     def __init__(s,G,PD,NQ):
         s.G,s.PD,s.NQ=G,PD,NQ;os.environ.setdefault('RWK','1000');kb_=os.environ.get('KB');os.environ['KB']='1';s.s,s.w0,s.w1=weights(G.r[:,0]);cw=os.getcwd();import flow;os.chdir(cw);os.environ['KB']=kb_ or '8';r=G.r[:,0];n=len(r);s.B=np.zeros((5,)+G.th.shape,np.float32)
