@@ -29,12 +29,14 @@ def geo(rho,xi,c0=2.8):
     sh,ch=np.sinh(b),np.cosh(b);g=sh/b;g1=(b*ch-sh)/b**2;g2=sh/b-2*ch/b**2+2*sh/b**3;b1=g/(2*g1);b2=b1*(g1**2-g*g2)/(2*g1**2)
     c1,c2=-c/2,c/4;z=xi;S,H=np.sinh(b*z),np.cosh(b*z);A=c/b;A1=c1/b-c*b1/b**2;A2=c2/b-2*c1*b1/b**2-c*b2/b**2+2*c*b1**2/b**3
     th=A*S;tx=c*H;txx=c*b*S;txxx=c*b*b*H;tr=A1*S+A*b1*z*H;trx=c1*H+c*b1*z*S;trr=A2*S+2*A1*b1*z*H+A*(b2*z*H+b1**2*z*z*S);return th,tx,txx,tr,trx,trr,A,b
+_DS={}                                                                           # radial derivatives of the splines (cache)
 def _outer(r,th):
     n,m=th.shape;rho=np.log(r);_,_,_,_,_,_,A,b=geo(rho,0*th);X=np.clip(np.arcsinh(th/A)/b,0,1);B=np.zeros((7,KB+1,n,m),complex);rn=r[:,None]
     def psi(k,rho,X,d1,d2):
         tt,F=_S[k]
         if rho>tt[-1]: return np.zeros(len(X),complex)
-        v=(BSpline(tt,F,_p).derivative(d1) if d1 else BSpline(tt,F,_p))(rho);S=BSpline(_tx,v,_p);return (S.derivative(d2) if d2 else S)(X)
+        if (k,d1) not in _DS: _DS[k,d1]=BSpline(tt,F,_p).derivative(d1) if d1 else BSpline(tt,F,_p)
+        S=BSpline(_tx,_DS[k,d1](rho),_p);return (S.derivative(d2) if d2 else S)(X)
     # polar derivatives by the chain rule through theta = theta(rho, xi):  use second-order formulas for psi and a small centred difference for the vorticity gradient
     def polar(rho,X):
         th_,tx,txx,tr,trx,trr,_,_=geo(rho,X);t=1/tx;out=[]

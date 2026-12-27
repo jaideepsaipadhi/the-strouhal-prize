@@ -1,7 +1,7 @@
 """908: direct solution of the linearised equation on the whole exterior,  L d + w d_tau ubar = -rho_i  (all certificates at once), in the wake-adapted spline space of gform.py, harmonics |k|<=KT fully coupled, net swirl
  and frequency included as border unknowns.  One block elimination from the cylinder outwards.  Used to correct the glued certificates (certres4.py): x_i <- x_i + d_i, dOm_i <- dOm_i + w_i.
  usage: gsolve.py KSET nxi hs NIT      (KSET = highest harmonic, or a list such as 6,7,8: only these harmonics are coupled and corrected)      env g6 (PCLEAN unset), ORB BASE KB=8 NT=24 R0=1 RM ; writes /tmp/w908/corr.npz (spline coefficients, dOm) ; START=file (same grid) continues from there ; CORR=files: other corrections already part of x_i ; output file OUTC"""
-import sys,os;KS=list(range(int(sys.argv[1])+1)) if ',' not in sys.argv[1] else [int(v) for v in sys.argv[1].split(',')];KT=max(KS);KC=8;NIT=int(sys.argv[4]);sys.argv=['gform.py',str(KT),sys.argv[2],sys.argv[3],'0']
+import sys,os;KS=list(range(int(sys.argv[1])+1)) if ',' not in sys.argv[1] else sorted({int(v) for v in sys.argv[1].split(',')});KT=max(KS);KC=8;NIT=int(sys.argv[4]);sys.argv=['gform.py',str(KT),sys.argv[2],sys.argv[3],'0']
 exec(open('gform.py').read().split("if __name__=='__main__':")[0])
 if KS!=list(range(KT+1)):                                                              # keep only the time functions of the chosen harmonics
     sel=[a for a in range(H) if hk[a] in KS];T0,T1,hk=T0[sel],T1[sel],hk[sel];H=len(sel);nb=nx*H;TT=[[np.einsum('at,bt->abt',a,b).reshape(H*H,NT).T/NT for b in (T0,T1)] for a in (T0,T1)];jm=[G.je if k%2==0 else G.jo for k in hk];CI=[cellidx(n) for n in range(nxi)]

@@ -13,7 +13,9 @@ CT=np.complex128 if os.environ.get('DBL') else np.complex64;log=lambda *a:print(
 X=[1,1.5,2.5,4,10,20,48,100,200,400,900];Hh=[.12,.14,.25,.4,.6,.8,.9,1.1,1.5,2.4,4.5];r=[1.]
 GEOR=float(os.environ.get('GEOR','0'))                                      # steps grow in proportion to r beyond r=900
 while r[-1]<RM: r.append(r[-1]+min(float(os.environ.get('HMAX','1e9')) if r[-1]<float(os.environ.get('HR','1e9')) else 1e9,max(HS*np.interp(r[-1],X,Hh),GEOR*r[-1]*min(1,(r[-1]-900)/900) if r[-1]>900 else 0)))
-rk=np.array(r);j=abs(rk-48).argmin();rk[j]=48.;G=Outer(rk,[len(rk)-1]*(KT+1),nxi=int(os.environ.get('NXI','36')),c0=2.8,Om=.38316,log=log);nq,ns=G.th.shape;G.tx_=G.geo(G.rho,G.xi)[2];R=G.r[:,0];ni=int((R<48).sum());n4=int((R<44).sum());log('grid %d lines x %d, nodes %d x %d'%(G.NR,G.nx,nq,ns))
+rk=np.array(r);j=abs(rk-48).argmin();rk[j]=48.
+if os.environ.get('RKF'): rk=np.load(os.environ['RKF'])['rk'];rk=rk[rk<=RM*1.001]                       # test space on the radial grid of a given file
+G=Outer(rk,[len(rk)-1]*(KT+1),nxi=int(os.environ.get('NXI','36')),c0=2.8,Om=.38316,log=log);nq,ns=G.th.shape;G.tx_=G.geo(G.rho,G.xi)[2];R=G.r[:,0];ni=int((R<48).sum());n4=int((R<44).sum());log('grid %d lines x %d, nodes %d x %d'%(G.NR,G.nx,nq,ns))
 zz=np.load(os.environ['ORB']);Om=float(zz['Om']);K=16;cb=padK(zz['c'],K)[K:K+KB+1];Cg=gc._core_for(SPEC%K);Mg=Cg.M;mg=np.arange(-Mg,Mg+1);C1=gc._core_for(SPEC0%1);M1=C1.M;m1=np.arange(-M1,M1+1)
 def spec(basis,c,mm,rr,base=False):
     """u_r,u_t,om,psi,psi_r Fourier (k,m,q) at radii rr"""

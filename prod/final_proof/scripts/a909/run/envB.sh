@@ -1,0 +1,3 @@
+. /tmp/w909/env.sh; export ETA=.3 RESL=1 KB=1 RWK=1000 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TXL=1e12 CHI=1e10,1e12
+export HR='.2,.25,.35,.45,.7,1.1,1.6,2.2,2.8,3.5,5,6,7,60,150,4e10'
+export FUN=/tmp/w909/modes_f5.npz FCUT=3000,10000
