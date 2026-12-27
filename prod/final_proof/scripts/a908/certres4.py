@@ -11,7 +11,8 @@ from scipy.linalg import cholesky_banded,cho_solve_banded
 from gmode import Modes
 CT=np.complex128 if os.environ.get('DBL') else np.complex64;log=lambda *a:print(*a,flush=True);nu=.04;ETA,C0=.3,.002;RM=float(os.environ.get('RM','800'));KT=int(os.environ.get('KT','5'));KX=8;KB=8;CL=np.load(os.environ.get('CERT','/tmp/w908/cert_list.npz'),allow_pickle=True);files=[str(f) for f in CL['files']];n=len(files);be=np.sqrt(CL['beta']);dO=CL['dOm'];XO=CL['X'];HS=float(os.environ.get('HS','1'))
 X=[1,1.5,2.5,4,10,20,48,100,200,400,900];Hh=[.12,.14,.25,.4,.6,.8,.9,1.1,1.5,2.4,4.5];r=[1.]
-while r[-1]<RM: r.append(r[-1]+min(float(os.environ.get('HMAX','1e9')) if r[-1]<float(os.environ.get('HR','1e9')) else 1e9,HS*np.interp(r[-1],X,Hh)))
+GEOR=float(os.environ.get('GEOR','0'))                                      # steps grow in proportion to r beyond r=900
+while r[-1]<RM: r.append(r[-1]+min(float(os.environ.get('HMAX','1e9')) if r[-1]<float(os.environ.get('HR','1e9')) else 1e9,max(HS*np.interp(r[-1],X,Hh),GEOR*r[-1]*min(1,(r[-1]-900)/900) if r[-1]>900 else 0)))
 rk=np.array(r);j=abs(rk-48).argmin();rk[j]=48.;G=Outer(rk,[len(rk)-1]*(KT+1),nxi=int(os.environ.get('NXI','36')),c0=2.8,Om=.38316,log=log);nq,ns=G.th.shape;G.tx_=G.geo(G.rho,G.xi)[2];R=G.r[:,0];ni=int((R<48).sum());n4=int((R<44).sum());log('grid %d lines x %d, nodes %d x %d'%(G.NR,G.nx,nq,ns))
 zz=np.load(os.environ['ORB']);Om=float(zz['Om']);K=16;cb=padK(zz['c'],K)[K:K+KB+1];Cg=gc._core_for(SPEC%K);Mg=Cg.M;mg=np.arange(-Mg,Mg+1);C1=gc._core_for(SPEC0%1);M1=C1.M;m1=np.arange(-M1,M1+1)
 def spec(basis,c,mm,rr,base=False):
@@ -54,7 +55,7 @@ def glue(a,b):
 # base flow at the nodes
 f=spec(Cg.basis,cb,mg,R[:ni],True);BFi=tonodes(f,mg,abs(mg)<=300,KB);b=np.load('/tmp/w908/base_%s.npz'%os.environ['BASE']);off=[0]
 def getb(k,NRk,nx): q=b['c'][off[0]:off[0]+NRk*nx].reshape(NRk,nx);off[0]+=NRk*nx;return q
-BFo=outer_nodes(b['rk'],int(b['nxi']),int(b['tpd']),b['nend'],getb,KB,True);U,mb=glue(BFi,BFo);log('base flow: relative mismatch of the velocities in the overlap by harmonic '+' '.join('%.0e'%v for v in mb));del BFi,BFo
+BFo=outer_nodes(b['rk'],int(b['nxi']),int(b['tpd']),b['nend'],getb,KB,True);U,mb=glue(BFi,BFo);log('base flow: relative mismatch of the velocities in the overlap by harmonic '+' '.join('%.0e'%v for v in mb));PSIb=BFo[3,0].real.copy();del BFi,BFo
 nc=CL['nend'];offc=np.r_[0,np.cumsum([])].astype(int);PC=int(CL['PD']);NXc=int(CL['nxi'])+PC;nxc=NXc-2;dims=[(int(e)+PC)*nxc for e in nc];offc=np.r_[0,np.cumsum(dims)];getc=lambda i:(lambda k,NRk,nx:XO[i][offc[k]:offc[k+1]].reshape(NRk,nx))
 Md=Modes(os.environ.get('MODES','glob35'))
 from scipy.linalg.blas import dsbmv
@@ -70,8 +71,18 @@ def corr_nodes(i):
     global n4
     sv=n4;n4=0;o=0
     for q in CO:
-        c=q['c'][i] if q is not None else 0;KH=int(q['KH']);p=int(q['PD']);nn=len(q['rk'])-1;ks=[k for k in range(KH+1) if abs(c[:,:,max(0,2*k-1):2*k+1]).max()>0];o=o+outer_nodes(q['rk'],int(q['nxi']),p,[nn]*(KH+1),lambda k,NRk,nx:c[:,:,0].astype(complex) if k==0 else (c[:,:,2*k-1]-1j*c[:,:,2*k])/2**.5,KX,False)[:3]
-    n4=sv;return o
+        c=q['c'][i] if q is not None else 0;KH=int(q['KH']);p=int(q['PD']);nn=len(q['rk'])-1;ks=[k for k in range(KH+1) if abs(c[:,:,max(0,2*k-1):2*k+1]).max()>0];o=o+outer_nodes(q['rk'],int(q['nxi']),p,[nn]*(KH+1),lambda k,NRk,nx:c[:,:,0].astype(complex) if k==0 else (c[:,:,2*k-1]-1j*c[:,:,2*k])/2**.5,KX,False)
+    n4=sv
+    if np.ndim(o): global PSIc;PSIc=o[3,0].real;o=o[:3]
+    return o
+def orbit_total(U):
+    """909: orbit = glued flow + corrections (CORR), from there the explicit steady wake (WAKE = npz: constants q, order N, blended in on Ra < r < Rb), + corrections made afterwards (CORR2).  Returns fields and change of frequency"""
+    global CO,PSIc;PSIc=0.;w=0.
+    if CO is not None: U=U+corr_nodes(0);w=float(COw[0])
+    if os.environ.get('WAKE'):
+        from wakeorb import blend;U=blend(U,PSIb+PSIc,G,np.load(os.environ['WAKE']))
+        if os.environ.get('CORR2'): sv=CO;CO=[np.load(f) for f in os.environ['CORR2'].split(',')];U=U+corr_nodes(0);w+=sum(float(q['w'][0]) for q in CO);CO=sv
+    return U,w
 g=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]));rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));ED=[1,3,10,30,44,52,60,100,200,400,RM];RR=[];SS=[];SW=[]
 i0,i1=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,n)
 for i in range(i0,i1):

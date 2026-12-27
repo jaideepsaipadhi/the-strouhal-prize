@@ -57,7 +57,9 @@ def L(**kw):
     return o
 t0=time.time()
 r_,th_,tx_,txx_,tr_,trx_,trr_=G.geo(G.rho,G.xi);G.tx_,G.txx_,G.tr_,G.trx_,G.trr_=tx_,txx_,tr_,trx_,trr_
-BF,Om=base();log('base flow on %d x %d nodes, %d lines, block %d, unknowns %d (%.0fs)'%(BF.shape[2],BF.shape[3],G.NR,nb,G.NR*nb,time.time()-t0))
+BF,Om=base()
+if os.environ.get("BF32"): BF=BF.astype(np.complex64)                              # only used in the matrix, not in residuals
+log('base flow on %d x %d nodes, %d lines, block %d, unknowns %d (%.0fs)'%(BF.shape[2],BF.shape[3],G.NR,nb,G.NR*nb,time.time()-t0))
 tau=2*np.pi*np.arange(NT)/NT;ph=np.exp(1j*np.outer(np.arange(KB+1),tau))*np.r_[1.,2*np.ones(KB)][:,None]
 rt=[float(v) for v in os.environ.get('EPSR','1,1.5,2,3,5,10,17,28,48,100,200,400,600').split(',')];et=[float(v) for v in os.environ.get('EPS','.07,.2,.33,.45,.6,.8,1.3,2.4,4,6,9,14,18').split(',')];fe=PI(np.log(rt),et)
 # time functions: 1, sqrt2 cos k tau, sqrt2 sin k tau (k=1..KH); derivative Om d/dtau

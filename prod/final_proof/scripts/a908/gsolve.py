@@ -13,7 +13,7 @@ CL=np.load(os.environ.get('CERT','/tmp/w908/cert_list.npz'),allow_pickle=True);f
 src=open("certres4.py").read();CT=np.complex64;KBF=KB;KB=11 if ORBIT else 8;CT=np.complex128 if ORBIT else np.complex64;exec(src[src.index("zz=np.load(os.environ['ORB'])"):src.index("from scipy.linalg.blas import dsbmv")]);exec(src[src.index("CO=[np.load"):src.index("g=lambda f,k:(f[k]")]);dO=dO+(0 if ORBIT else COw)
 if ORBIT:
     n=1;dO=np.zeros(1)
-    if CO is not None: U=U+corr_nodes(0);Om=Om+float(COw[0])
+    U,dw_=orbit_total(U);Om=Om+dw_
 gg=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]))
 def real(rows):
     """complex one-sided harmonic rows (list k -> (NR,nx)) to the real time functions"""

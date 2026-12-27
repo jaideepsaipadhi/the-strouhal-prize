@@ -8,8 +8,8 @@ from outres2 import lowmats
 from gmode import Modes
 from scipy.linalg import cholesky_banded,cho_solve_banded
 exec(_src[_src.index("CT=np.complex128"):_src.index("nc=CL['nend'];")].replace("KX=8;KB=8;","KX=8;KB=int(os.environ.get('KBR','11'));"));exec(_src[_src.index("from scipy.linalg.blas import dsbmv"):_src.index("CO=[np.load")]);exec(_src[_src.index("CO=[np.load"):_src.index("g=lambda f,k:(f[k]")])
-if CO is not None: KX=KB;U=U+corr_nodes(0);Om=Om+float(COw[0])                  # corrections of the orbit (gsolve.py with ORBIT=1)
-g=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]));rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));ED=[1,3,10,30,44,52,60,100,200,400,RM];tot=[];pr=0;sw=0
+KX=KB;U,dw_=orbit_total(U);Om=Om+dw_                                            # corrections of the orbit (gsolve.py with ORBIT=1), explicit steady wake
+g=lambda f,k:(f[k] if k>=0 else np.conj(f[-k]));rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(2,G.NR-2)]));ED=[1,3,10,30,44,52,60,100,200,400]+[v for v in (600,850,950,1300,1900,3000,1e4,3e4,1e5,3e5,1e6,3e6) if v<RM]+[RM];tot=[];pr=0;sw=0
 for k in range(KT+1):
     fr=np.zeros((nq,ns),complex);ft=fr.copy()
     for l in range(-KB,KB+1):
