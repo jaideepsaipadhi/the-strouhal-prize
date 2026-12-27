@@ -1,0 +1,97 @@
+"""914: residual of the explicit steady wake in the whole region r > R (harmonic 0).
+   Parabolic coordinates x+iy = (s+it)^2 , Psi = 2st + P + L ,  L = sum s^-n ln^j(s) l_nj(t).  With W = omega = -(L_ss + L_tt)/(4(s^2+t^2)):
+      E = (2s + Psi'_t) W_s - (2t + Psi'_s) W_t - nu (W_ss + W_tt) ,   F_ext(zeta) = 2 int int_{t>0} E zeta ds dt.
+   l_00 = -p0 erfc(t/sqrt nu) exactly ; the other l_nj are polynomials on [0,Z sqrt nu], zero beyond, with four vanishing derivatives at the end.   E is a finite sum of s^-a ln^j(s) e_aj(t): the order a = 2 vanishes identically.
+   int E zeta dt = m(s) zeta_t(s,0) + int Rh zeta_tt dt ,  m = int t E dt , Rh = int_t^inf (t'-t) E dt'.     usage: far9.py WAKE R"""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../a909')
+import numpy as np;from numpy import longdouble as LD
+from math import comb
+from wakeorb import wake
+import wake9
+from wake9 import Z,NC
+from flint import arb,ctx
+ctx.prec=100;nu=LD(4)/100;sq=np.sqrt(nu);NG=300;TM=10                                          # grid of NG+1 points, terms (t/s)^m up to TM
+pi=LD(3.14159265358979323846)+LD(float((arb.pi()-arb(3.14159265358979323846)).mid()))
+xg=np.cos(pi*np.arange(NG+1)/NG)[::-1].astype(LD);zg=Z*(xg+1)/2;tg=sq*zg
+def cder(a):
+    """derivative of a Chebyshev series on [-1,1]"""
+    n=len(a);b=np.zeros(n+1,LD)
+    for k in range(n-1,0,-1): b[k-1]=(b[k+1] if k+1<n+1 else 0)+2*k*a[k]
+    b[0]/=2;return b[:n]
+def cval(a,x):
+    b1=b2=0*x
+    for q in range(len(a)-1,0,-1): b1,b2=2*x*b1-b2+a[q],b1
+    return x*b1-b2+a[0]
+FT=np.cos(pi*np.outer(np.arange(NG+1),np.arange(NG+1)[::-1])/NG).astype(LD);wt=np.ones(NG+1,LD);wt[0]=wt[-1]=LD(1)/2
+def coef(v): c=2/LD(NG)*(FT*wt)@(v*wt) if False else 2/LD(NG)*(FT@(v*wt));c[0]/=2;c[-1]/=2;return c
+class Ser:
+    """sum over (a,j) of s^-a ln^j(s) times functions of t (values on the grid)"""
+    def __init__(s,d=None): s.d=d or {}
+    def __add__(s,o): d=dict(s.d);[d.__setitem__(k,d[k]+v if k in d else v) for k,v in o.d.items()];return Ser(d)
+    def __mul__(s,o):
+        if not isinstance(o,Ser): return Ser({k:v*o for k,v in s.d.items()})
+        d={}
+        for (a,i),v in s.d.items():
+            for (b,j),w in o.d.items(): k=(a+b,i+j);d[k]=d.get(k,0)+v*w
+        return Ser(d)
+    def __neg__(s): return s*LD(-1)
+    def __sub__(s,o): return s+(-o)
+    def ds(s):
+        d={}
+        for (a,j),v in s.d.items():
+            d[a+1,j]=d.get((a+1,j),0)-a*v
+            if j: d[a+1,j-1]=d.get((a+1,j-1),0)+j*v
+        return Ser(d)
+def build(z,verbose=True):
+    W=wake(z);p0=LD(float(z['q'][0]));L=[{} for _ in range(5)];big={}
+    for k,l in W.l.items():
+        if k==(0,0) or abs(l).max()<1e-300: continue
+        a=np.r_[wake9.chder(l[:,None],0)[:,0].astype(LD),np.zeros(NG-NC,LD)];y=LD(1)
+        # make the value and three derivatives vanish at t = Z sqrt nu: subtract  sum v_q (x-1)^q/q! * ((1+x)/2)^24 * (Taylor polynomial of ((1+x)/2)^-24)
+        d=[a]
+        for _ in range(3): d.append(cder(d[-1]))
+        v=[c.sum() for c in d];u=xg-1;tay=[LD(1),LD(-12),LD(78),LD(-364)]                                       # ((1+x)/2)^-24 = (1+u/2)^-24
+        cor=0*xg
+        for q in range(4): cor=cor+v[q]*u**q/[1,1,2,6][q]
+        # product of cor with the truncated inverse, up to order 3 in u
+        cc=[v[0],v[1],v[2]/2,v[3]/6];pr=[sum(cc[i]*tay[q-i] for i in range(q+1)) for q in range(4)];cor=sum(pr[q]*u**q for q in range(4))*((1+xg)/2)**24;a=a-coef(cor);big[k]=(float(abs(l).max()),float(max(abs(x) for x in v[:2])))
+        c=a
+        for q in range(5): L[q][k]=cval(c,xg)*(2/LD(Z)/sq)**q;c=cder(c)
+    g=np.exp(-zg*zg);sp=np.sqrt(pi);erfc=np.array([LD(float(arb(float(q)).erfc().mid())) for q in zg]);l0=[-p0*erfc,p0*2/sp*g/sq,-p0*4/sp*zg*g/nu,p0/sp*(8*zg**2-4)*g/sq**3,-p0/sp*(16*zg**3-24*zg)*g/nu**2]
+    Lf=[Ser({**{k:v for k,v in L[q].items()},(0,0):l0[q]}) for q in range(5)]
+    # harmonic part: derivatives with respect to s and t
+    Ps,Pt=Ser(),Ser()
+    for kind,n,j,co in W.H:
+        co=-2*p0/pi if (n,j)==(0,1) else LD(float(co))
+        for c1,m,jj in ((-n,n+1,j),(j,n+1,j-1)):
+            if c1==0 or jj<0: continue
+            for k in range(jj+1):                                            # C(jj,k) ln^k s * (1+i tau)^-m (ln(1+i tau) - i pi/2)^(jj-k)
+                for q in range(TM+1):
+                    f=wake9._ser(m,jj-k,q)*(1j)**q;f=LD(comb(jj,k))*c1*co*np.clongdouble(f);re=f if True else 0;tq=tg**q
+                    vs,vt=(f.real,(1j*f).real) if kind=='re' else (f.imag,(1j*f).imag);key=(m+q,k);Ps.d[key]=Ps.d.get(key,0)+vs*tq;Pt.d[key]=Pt.d.get(key,0)+vt*tq
+    return W,p0,Lf,Ps,Pt,big
+def residual(z,verbose=True):
+    W,p0,Lf,Ps,Pt,big=build(z);D=lambda f,n:f if n==0 else D(f.ds(),n-1)
+    # h = 1/(4(s^2+t^2)) and its t derivatives as series in t^2/s^2
+    H0=Ser({(2+2*i,0):LD((-1)**i)/4*tg**(2*i) for i in range(TM//2+1)});H1=Ser({(2+2*i,0):LD((-1)**i)/4*(2*i)*tg**(2*i-1) for i in range(1,TM//2+1)});H2=Ser({(2+2*i,0):LD((-1)**i)/4*(2*i)*(2*i-1)*tg**(2*i-2) for i in range(1,TM//2+1)})
+    Q=[D(Lf[q],2)+Lf[q+2] for q in range(3)];om=-(H0*Q[0]);omt=-(H0*Q[1]+H1*Q[0]);omtt=-(H0*Q[2]+H1*Q[1]*LD(2)+H2*Q[0]);oms=om.ds();omss=oms.ds();one=np.ones(NG+1,LD);A=Ser({(-1,0):2*one})+Pt+Lf[1];B=Ser({(0,0):2*tg})+Ps+Lf[0].ds();E=A*oms-B*omt-(omss+omtt)*nu;return W,E,om,A,B,big
+if __name__=='__main__':
+    z=dict(np.load(sys.argv[1]));R=float(sys.argv[2]);N=int(z['N']);W,E,om,A,B,big=residual(z);sR=np.sqrt(R);lnR=np.log(sR)
+    print('p0 %.10g, N=%d ; largest order-2 coefficient (exactly zero in theory): %.1e ; sizes of l_nj and of their values at the end: '%(float(z['q'][0]),N,max([float(abs(v).max()) for (a,j),v in E.d.items() if a==2]+[0]))+' '.join('%d,%d:%.1e/%.0e'%(*k,*v) for k,v in sorted(big.items())))
+    # integrals over t: Clenshaw-Curtis weights, running integrals by coefficients
+    def anti(v):
+        """int_t^end v dt on the grid"""
+        c=coef(v);b=np.zeros(NG+2,LD);cc=np.r_[c,0,0];b[1]=cc[0]-cc[2]/2
+        for k in range(2,NG+1): b[k]=(cc[k-1]-cc[k+1])/(2*k)
+        w=cval(b[:NG+1],xg);return (w[-1]-w)*Z*sq/2
+    T={}
+    for (a,j),v in sorted(E.d.items()):
+        if a==2: continue
+        Q_=anti(v);Rh=anti(Q_);T[a,j]=(float(Rh[0]),float(anti(Rh**2)[0])**.5,float(anti((Rh*tg)**2)[0])**.5,float(abs(v).max()))
+    from scipy.integrate import quad
+    I=lambda p,q:quad(lambda y:np.exp(-p*y)*(y+lnR)**q,0,np.inf)[0]*sR**(-p)                              # int_{sR}^inf s^(-p-1) ln^q s ds
+    # axis term: 2 int m(s) 2 s z_x ds = 2 int m z_x dx <= 2 (int m^2 x (1+ln x)^2 dx)^(1/2) 1.52 |grad z| ,  x = s^2 ;  triangle inequality over the terms
+    ax=sum(2*1.523*abs(m)*(2*I(2*a-4,2*j+2)*4.)**.5 for (a,j),(m,_,_,_) in T.items())                                      # (1+ln x) <= 2 ln x (x > e^2...) ;  dx = 2 s ds , x = s^2
+    tr=sum(2*2**-.5*(4*(1+1e-3)*I(2*a-3,2*j)*q**2)**.5 for (a,j),(_,q,_,_) in T.items());ho=sum(2*2**-.5*2*2*((1+1e-3)*I(2*a-3,2*j+2)*4*q**2/4)**.5 for (a,j),(_,q,_,_) in T.items())
+    c=1/(.3*.04)**.5;print('r > %g: bound of |F_ext| : axis force %.2e , transverse part %.2e , lower order %.2e'%(R,ax*c,tr*c,ho*c))
+    print('largest terms (a,j: axis moment, norm of Rh, max of e at s_R): '+' ; '.join('%d,%d: %.1e %.1e %.1e'%(a,j,T[a,j][0]*sR**-a*lnR**j,T[a,j][1]*sR**-a*lnR**j,T[a,j][3]*sR**-a*lnR**j) for a,j in sorted(T,key=lambda k:-T[k][1]*sR**-k[0]*lnR**k[1])[:12]))

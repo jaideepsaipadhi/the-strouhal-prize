@@ -67,8 +67,10 @@ def filefields(S,files):
         if f not in same: o=o+genfields(S,q)
     return o,w
 def wz(q,f=None): z=dict(np.load(f or os.environ['WAKE']));z['q']=q;return z
+ABS=bool(os.environ.get('ABS'))                                                     # 914: base (r - 3 r^-3 + 2 r^-5) sin(theta), wake and tails are contained in the splines
 def basefields(S,qs,f=None):
     """explicit steady base for each wake vector q in qs"""
+    if ABS: r,th=S.r,S.th;U=np.stack([(1-3/r**4+2/r**6)*np.cos(th),-(1+9/r**4-10/r**6)*np.sin(th),(24/r**5-48/r**7)*np.sin(th)]);return [U.astype(complex) for q in qs]
     from wakeorb import blend;r,th=S.r,S.th;U=np.zeros((3,1)+th.shape,complex);U[0,0]=(1-1/r)**2*np.cos(th);U[1,0]=-(1-1/r**2)*np.sin(th);U[2,0]=-2/r**2*np.sin(th);return [blend(U,(r-2+1/r)*np.sin(th),S,wz(q,f))[:,0] for q in qs]
 def tails(f):
     """explicit potential tails in a wake file: list of [k, n, coefficient, rm, be]:  psi_k = sum c B(r) (rm/r)^n cos(n th) (k odd) or sin(n th) (k even), B = (1 + erf(be ln(r/rm)))/2"""
@@ -77,7 +79,7 @@ def tailY(S,k,n,c,rm,be):
     """u_r, u_theta, vorticity of the tail term with coefficient 1"""
     from scipy.special import erf
     s_=np.log(S.r/rm);B=.5*(1+erf(be*s_));B1=be/np.pi**.5*np.exp(-(be*s_)**2);B2=-2*be**2*s_*B1;e=np.exp(-n*s_);C,S_=np.cos(n*S.th),np.sin(n*S.th);Y,Yt=(C,-n*S_) if k%2 else (S_,n*C);return np.stack([B*e*Yt/S.r,-(B1-n*B)*e*Y/S.r,-(B2-2*n*B1)*e*Y/S.r**2])
-if os.environ.get('WAKE'):
+if os.environ.get('WAKE') and not ABS:
     TL=tails(os.environ['WAKE'])
     for p in [v for v in os.environ.get('TAILS','').split(',') if v]:                              # new terms  k:N:rm:be  (n = 1..N, coefficient 0)
         a,b,c,e=p.split(':')
