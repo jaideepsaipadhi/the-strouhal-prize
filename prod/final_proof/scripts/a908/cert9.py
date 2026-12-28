@@ -78,10 +78,10 @@ class ChiF:
     def __call__(s,rho): x=np.clip((rho-s.a)/(s.b-s.a),0,1);return 1-x**3*(10-15*x+6*x*x)
 def wake_tangents(S):
     """derivatives of the steady base with respect to the five wake constants at the lines of S: list of (3, lines, nodes)"""
-    from wakeorb import tangents
-    return tangents(S,wz(Q0))
+    from wakeorb import tangents,tangents2
+    z_=wz(Q0);return (tangents2 if 'rm1' in z_ else tangents)(S,z_)
 def parfields(S,tl):
-    """fields of the explicit parts: 5 tangent vectors of the wake (harmonic 0) and the tails tl (harmonic k)"""
+    """fields of the explicit parts: the tangent vectors of the wake (harmonic 0) and the tails tl (harmonic k)"""
     return wake_tangents(S),[tailY(S,*t) if S.r.max()>t[3]*np.exp(-6.2/t[4]) else None for t in tl]
 EB=int(os.environ.get('EB','2'))
 def fields(files,S,TW,TT_,l0,l1,off,KC_,extra=0,unit=()):

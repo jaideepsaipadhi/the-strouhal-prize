@@ -30,45 +30,52 @@ class Orbit:
         """kn: edges (ln r) of the radial cells used here"""
         s.kn=kn;s.NE=len(kn)-1;s.nxi=nxm;s.G=[];s.w=0.;s.R=np.full(KM+1,1.)
         for k,r in ends.items(): s.R[k]=r
-        for f in files:
-            z=np.load(f);assert int(z['PD'])==PD and float(z['rc'])==-1.;nx=int(z['nxi']);assert nxm%nx==0;t=np.r_[[np.log(z['rk'][0])]*PD,np.log(z['rk']),[np.log(z['rk'][-1])]*PD];c=z['c'][0];s.w+=float(z['w'][0]);NR=c.shape[0];ks=np.log(z['rk'])
-            j=np.searchsorted(ks,kn[:-1],side='right')-1;ok=(j<len(ks)-1);ok[ok]&=(kn[1:][ok]<=ks[j[ok]+1]);assert np.all(kn[:-1][ok]>=ks[j[ok]]);cp=[a for a in range(c.shape[2]) if abs(c[:,:,a]).max()>0]
-            last=int(np.where(abs(c).max((1,2))>0)[0].max());i0=np.where(ok&(j<=last),j,-1).astype(np.int32)                              # cell j carries the splines j..j+PD
-            tx=np.r_[[0]*PD,np.arange(nx+1),[nx]*PD].astype(LD);NX=nx+PD;n=nx+PD-2;je=np.r_[-1,np.arange(n),-1];jo=np.r_[0,np.arange(n),n-1];D={(a,b):[] for a in range(5) for b in range(5-a)};DE={q:[] for q in D}
-            for a in cp:
-                jj=je if ((a+1)//2)%2==0 else jo;F=np.zeros((NR,NX),LD);F[:,jj>=0]=c[:,jj[jj>=0],a];F=(F,0*F,0*F)
-                for d1 in range(5):
-                    if d1: F=diffc(F,t[d1-1:len(t)-d1+1],PD-d1+1)
-                    H=F
-                    for d2 in range(5-d1):
-                        if d2: H=tuple(v.T for v in diffc(tuple(v.T for v in H),tx[d2-1:len(tx)-d2+1],PD-d2+1))
-                        D[d1,d2].append((H[0]*LD(nx)**d2).astype(REAL));DE[d1,d2].append((H[2].max(1)*LD(nx)**d2/UR_).astype(float))
-            D={q:np.ascontiguousarray(np.stack(v)) for q,v in D.items()};DE={q:np.ascontiguousarray(np.stack(v)) for q,v in DE.items()};e_=np.where(i0>=0)[0];BR,XR=[],[]
-            for d1 in range(5):
-                td=t[d1:len(t)-d1] if d1 else t;pp=PD-d1;b=np.zeros((s.NE,m,pp+1),REAL);x=np.zeros((s.NE,12,pp+1))
-                if len(e_): jt=j[e_]+pp;b[e_]=basis(td,pp,jt,kn[e_],kn[e_+1],s_);x[e_]=np.einsum('pq,eqi->epi',TC,basis(td,pp,jt,kn[e_],kn[e_+1],ch).astype(float))
-                BR.append(b);XR.append(x)
-            e=np.arange(nxm);jx=(e//(nxm//nx)).astype(np.int32);x0=e.astype(LD)*nx/nxm;x1=(e+1).astype(LD)*nx/nxm;BX=[np.ascontiguousarray(basis(tx[b:len(tx)-b] if b else tx,PD-b,jx+PD-b,x0,x1,s_).astype(REAL)) for b in range(5)];XX=[np.ascontiguousarray(np.einsum('pq,eqi->epi',TC,basis(tx[b:len(tx)-b] if b else tx,PD-b,jx+PD-b,x0,x1,ch).astype(float))) for b in range(5)]
-            s.G.append(dict(BX=BX,XX=XX,jx=jx,comp=np.array(cp,np.int32),i0=i0,NR=NR,NX=NX,D=D,DE=DE,BR=BR,XR=XR,t=t,ks=ks))
+        for f in files: g=s.group(f);s.G.append(g);s.w+=g['w']
         nx=nxm;tx=np.r_[[0]*PD,np.arange(nx+1),[nx]*PD].astype(LD)/nx;e=np.arange(nx);x0=e.astype(LD)/nx;x1=(e+1).astype(LD)/nx
         s.xg=((e[:,None]+(1+s_.astype(LD))/2)/nx).ravel().astype(REAL);s.Om=None;wz_=dict(np.load(os.environ['WAKE']));s.q=wz_['q'];s.wk=geo914.Wk(wz_)
         # E = 1 - x: Taylor coefficients at the nodes, majorants
         s.ET=np.zeros((nx*m,5),REAL);s.ET[:,0]=1-s.xg;s.ET[:,1]=-1;s.ME=np.zeros((nx,2,len(RH),5));xm=(np.arange(nx)+.5)/nx
         for i,R in enumerate(RH): s.ME[:,0,i,0]=1-xm+.5001/nx;s.ME[:,1,i,0]=1-xm+.5001/nx*(R+1/R)/2;s.ME[:,:,i,1]=1
+    def group(s,f):
+        """tables of one file (or of a dictionary with the same entries)"""
+        kn,nxm=s.kn,s.nxi;z=np.load(f) if isinstance(f,str) else f;assert int(z['PD'])==PD and float(z['rc'])==-1.;nx=int(z['nxi']);assert nxm%nx==0;t=np.r_[[np.log(z['rk'][0])]*PD,np.log(z['rk']),[np.log(z['rk'][-1])]*PD];c=z['c'][0];NR=c.shape[0];ks=np.log(z['rk'])
+        j=np.searchsorted(ks,kn[:-1],side='right')-1;ok=(j<len(ks)-1);ok[ok]&=(kn[1:][ok]<=ks[j[ok]+1]);assert np.all(kn[:-1][ok]>=ks[j[ok]]);cp=[a for a in range(c.shape[2]) if abs(c[:,:,a]).max()>0]
+        last=int(np.where(abs(c).max((1,2))>0)[0].max());i0=np.where(ok&(j<=last),j,-1).astype(np.int32)                              # cell j carries the splines j..j+PD
+        tx=np.r_[[0]*PD,np.arange(nx+1),[nx]*PD].astype(LD);NX=nx+PD;D,DE=s.derivs(c,cp,t,nx);e_=np.where(i0>=0)[0];BR,XR=[],[]
+        for d1 in range(5):
+            td=t[d1:len(t)-d1] if d1 else t;pp=PD-d1;b=np.zeros((s.NE,m,pp+1),REAL);x=np.zeros((s.NE,12,pp+1))
+            if len(e_): jt=j[e_]+pp;b[e_]=basis(td,pp,jt,kn[e_],kn[e_+1],s_);x[e_]=np.einsum('pq,eqi->epi',TC,basis(td,pp,jt,kn[e_],kn[e_+1],ch).astype(float))
+            BR.append(b);XR.append(x)
+        e=np.arange(nxm);jx=(e//(nxm//nx)).astype(np.int32);x0=e.astype(LD)*nx/nxm;x1=(e+1).astype(LD)*nx/nxm;BX=[np.ascontiguousarray(basis(tx[b:len(tx)-b] if b else tx,PD-b,jx+PD-b,x0,x1,s_).astype(REAL)) for b in range(5)];XX=[np.ascontiguousarray(np.einsum('pq,eqi->epi',TC,basis(tx[b:len(tx)-b] if b else tx,PD-b,jx+PD-b,x0,x1,ch).astype(float))) for b in range(5)]
+        return dict(BX=BX,XX=XX,jx=jx,comp=np.array(cp,np.int32),i0=i0,NR=NR,NX=NX,D=D,DE=DE,BR=BR,XR=XR,t=t,ks=ks,w=float(z['w'][0]))
+    def derivs(s,c,cp,t,nx):
+        """Taylor-free derivative coefficients of all orders <= 4 (pairs of extended numbers) and the bounds of their errors"""
+        NR=c.shape[0]
+        tx=np.r_[[0]*PD,np.arange(nx+1),[nx]*PD].astype(LD);NX=nx+PD;n=nx+PD-2;je=np.r_[-1,np.arange(n),-1];jo=np.r_[0,np.arange(n),n-1];D={(a,b):[] for a in range(5) for b in range(5-a)};DE={q:[] for q in D}
+        for a in cp:
+            jj=je if ((a+1)//2)%2==0 else jo;F=np.zeros((NR,NX),LD);F[:,jj>=0]=c[:,jj[jj>=0],a];F=(F,0*F,0*F)
+            for d1 in range(5):
+                if d1: F=diffc(F,t[d1-1:len(t)-d1+1],PD-d1+1)
+                H=F
+                for d2 in range(5-d1):
+                    if d2: H=tuple(v.T for v in diffc(tuple(v.T for v in H),tx[d2-1:len(tx)-d2+1],PD-d2+1))
+                    D[d1,d2].append((H[0]*LD(nx)**d2).astype(REAL));DE[d1,d2].append((H[2].max(1)*LD(nx)**d2/UR_).astype(float))
+        D={q:np.ascontiguousarray(np.stack(v)) for q,v in D.items()};DE={q:np.ascontiguousarray(np.stack(v)) for q,v in DE.items()};
+        return D,DE
     def geometry(s,cache=None):
         if cache and os.path.exists(cache):
             z=np.load(cache)
-            if 'q' in z.files and np.array_equal(z['q'],s.q) and len(z['kn'])==len(s.kn) and np.all(z['kn']==s.kn) and int(z['m'])==m: s.T=[z[a].astype(REAL) if a[0]!='M' else z[a] for a in ('RT','EA','EL','SA','CA','MR','MA','S2','C2','XT','RHO','MX','MP')];return
+            if 'q' in z.files and np.array_equal(z['q'],s.q) and len(z['kn'])>=len(s.kn) and np.all(z['kn'][:len(s.kn)]==s.kn) and int(z['m'])==m: s.T=[z[a][:s.NE].astype(REAL) if a[0]!='M' else z[a][:s.NE] for a in ('RT','EA','EL','SA','CA','MR','MA','S2','C2','XT','RHO','MX','MP')];return
         t0=time.time();RT,EA,EL,SA,CA,S2,C2=geo914.tables(s.kn,s_,s.nxi);MR,MA=geo914.majorants(s.kn,s.nxi,RH);XT,RHO=geo914.xtables(s.kn,s_,s.wk);MX,MP=geo914.xmajorants(s.kn,s.nxi,RH,s.wk,MR,MA);s.T=[a.astype(REAL) for a in (RT,EA,EL,SA,CA)]+[MR,MA]+[a.astype(REAL) for a in (S2,C2,XT,RHO)]+[MX,MP];log('geometry of %d radial cells (%.0fs)'%(s.NE,time.time()-t0))
         if cache: np.savez(cache,kn=s.kn,m=m,q=s.q,RT=RT,EA=EA,EL=EL,SA=SA,CA=CA,MR=MR,MA=MA,S2=S2,C2=C2,XT=XT,RHO=RHO,MX=MX,MP=MP)
-    def stage1(s,ks,e0,e1,Om,NU=600.,KO=2*KM):
+    def stage1(s,ks,e0,e1,Om,NU=600.,KO=2*KM,FLAGS=0):
         """residual of the harmonics ks on the radial cells e0..e1"""
         n=e1-e0;c=slice(e0,e1);RT,EA,EL,SA,CA,MR,MA,S2,C2,XT,RHO,MX,MP=[np.ascontiguousarray(a[c]) for a in s.T];PQ=s.wk.PQ.astype(REAL);PQ=np.ascontiguousarray(PQ);gi,gd,keep=[],[],[]
         for g in s.G:
             q=[g['comp'],np.ascontiguousarray(g['i0'][c])]+[g['D'][a-b,b] for a in range(5) for b in range(a+1)]+[np.ascontiguousarray(v[c]) for v in g['BR']+g['XR']]+g['BX']+g['XX']+[g['jx']]+[g['DE'][a-b,b] for a in range(5) for b in range(a+1)];keep.append(q);gi+=[len(g['comp']),g['NR'],g['NX'],0];gd+=[v.ctypes.data for v in q]
-        gi=np.array(gi,np.int64);gd=(P_*len(gd))(*gd);nk=len(ks);ko=np.array(ks,np.int32);M2=s.nxi*m;gr=np.zeros((nk,n*m,M2));gm=np.zeros_like(gr) if any(ks) else None;er=np.zeros((nk,n,s.nxi));out=np.zeros((KO+1,n,s.nxi));rl=np.exp(s.kn[e0:e1])
+        gi=np.array(gi,np.int64);gd=(P_*len(gd))(*gd);nk=len(ks);ko=np.array(ks,np.int32);M2=s.nxi*m;rl=np.exp(s.kn[e0:e1]);NG=n if 0 in ks else max(1,int((rl<max(s.R[k] for k in ks)*(1-1e-12)).sum()));gr=np.zeros((nk,NG*m,M2));gm=np.zeros_like(gr) if any(ks) else None;er=np.zeros((nk,n,s.nxi));out=np.zeros((KO+1,n,s.nxi))
         lw=np.ascontiguousarray(np.concatenate([lag(s_,-np.ones(1)),lag(s_,np.ones(1))])).astype(REAL);ax=np.zeros((nk,n*m,4));axe=np.zeros((nk,n,2));fc=np.array([next((e for e in range(n) if rl[e]>=s.R[k]*(1-1e-12)),-1) if k else -1 for k in ks],np.int32);fr=np.zeros((nk,m,M2));fi=np.zeros_like(fr);rh=np.array(RH);d=ctypes.c_double;i=ctypes.c_int
-        so.rgblock(i(m),i(s.nxi),i(n),i(len(s.G)),ptr(gi),gd,ptr(s.xg),ptr(RT),ptr(XT),ptr(RHO),ptr(S2),ptr(C2),ptr(s.ET),ptr(PQ),ptr(MX),ptr(MP),ptr(s.ME),ptr(EA),ptr(EL),ptr(SA),ptr(CA),d(nu),d(Om),i(nk),ptr(ko),ptr(gr),ptr(gm) if gm is not None else P_(0),ptr(er),i(len(rh)),ptr(rh),ptr(MR),ptr(MA),d(NU),ptr(s.R),ptr(rl),ptr(out),ptr(fr),ptr(fi),ptr(fc),ptr(w_),i(KO),ptr(lw),ptr(ax),i(s.wk.nlow),ptr(axe),d(float(max(abs(lw[0]).sum(),abs(lw[1]).sum()))*(1+1e-9)));s.axe=axe
+        so.rgblock(i(m),i(s.nxi),i(n),i(len(s.G)),ptr(gi),gd,ptr(s.xg),ptr(RT),ptr(XT),ptr(RHO),ptr(S2),ptr(C2),ptr(s.ET),ptr(PQ),ptr(MX),ptr(MP),ptr(s.ME),ptr(EA),ptr(EL),ptr(SA),ptr(CA),d(nu),d(Om),i(nk),ptr(ko),ptr(gr),ptr(gm) if gm is not None else P_(0),ptr(er),i(len(rh)),ptr(rh),ptr(MR),ptr(MA),d(NU),ptr(s.R),ptr(rl),ptr(out),ptr(fr),ptr(fi),ptr(fc),ptr(w_),i(KO),ptr(lw),ptr(ax),i(s.wk.nlow),ptr(axe),d(float(max(abs(lw[0]).sum(),abs(lw[1]).sum()))*(1+1e-9)),i(NG),i(FLAGS));s.axe=axe
         s.ax=ax[:,:,0::2]+1j*ax[:,:,1::2];return gr,gm,er,out,fr+1j*fi,fc
 # ---- stage 2: Lemma 1 of 913 for one harmonic k >= 1
 _LG=np.polynomial.legendre;IV=np.linalg.inv(_LG.legvander(s_,m-1))                                                     # nodal values -> Legendre coefficients
@@ -79,6 +86,14 @@ def antider(x,n):
     return _LG.legvander(x,m-1+n)@c@IV
 MF=m+4;sf,wf=_LG.leggauss(MF);J2,J3=antider(sf,2),antider(sf,3);T1,T2,T3=[antider(np.ones(1),n)[0] for n in (1,2,3)];J2m=antider(s_,2);XF=lag(s_,sf);JX=antider(sf,1);J1F=(lambda A:A)(None)
 IVf=np.linalg.inv(_LG.legvander(sf,MF-1));J1F=_LG.legvander(sf,MF)@_LG.legint(np.eye(MF),lbnd=-1)@IVf;LE=lag(s_,-np.ones(1))[0];TC_=(C0*ETA*nu)**-.25
+def walld(O,k,a,b_):
+    """psi_k differentiated a times in rho and b_ times in x, on the wall, at the angular nodes (all files that contain harmonic k)"""
+    o=0.
+    for G,sg in getattr(O,'GW',[(G,1.) for G in O.G]):
+        if G['i0'][0]!=0: continue
+        for ic,c in enumerate(G['comp']):
+            if (c+1)//2==k: f=1. if k==0 else (2**-.5 if c%2 else -1j*2**-.5);o=o+sg*f*np.einsum('nsj,nj->ns',G['BX'][b_].astype(float),np.array([G['D'][a,b_][ic][0][G['jx'][n]:G['jx'][n]+PD+1-b_] for n in range(O.nxi)]).astype(float)).ravel()
+    return o
 def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
     XG_=O.xg.astype(float)
     """gk: nodal values on the cells inside R_k ; er: rms bounds of the defect per cell ; ff: r f_{k,r} Theta_x at the nodes of the first cell outside ; Outer2: int_{r>R_k} |f_k|^2 dA ; TF: geometry tables at the nodes sf"""
@@ -130,7 +145,7 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
     eR=4e-13*(I1.max()*rR+rR*abs(al).max()+rR*rR*abs(be).max()*0+0);eS=rR*eR;pc=np.array([abs(B0[e]@p[i0[e]:i0[e]+PD+1]).max() for e in range(E_)]);pc=np.maximum(pc,1e-9*pmax);rnd=((3*(eR+eS)*it_.max(1)+4e-13*np.pi**2*3*(1+np.pi)*pc)**2*np.exp(2*kn[1:E_+1])*np.pi*h).sum()**.5;N_+=2*KN/(ETA*nu)**.5*3*rnd
     sw=0.
     if odd:
-        c_=[ic for ic,c in enumerate(g_['comp']) if (c+1)//2==k];z=lambda a,b_:sum(f*np.einsum('nsj,nj->ns',BXF[b_],np.array([g_['D'][a,b_][ic][0][jx[n]:jx[n]+PD+1-b_] for n in range(nx)]).astype(float)).ravel() for ic,f in zip(c_,(2**-.5,-1j*2**-.5)));r_,a_,b_,gg=[np.array(v,float) for v in geo914.wall()];x=XG_;S_,C_=np.sinh(gg[0]*x),np.cosh(gg[0]*x);tx=a_[0]+b_[0]*gg[0]*C_;tr=a_[1]*x+b_[1]*S_+b_[0]*gg[1]*x*C_
+        z=lambda a,b_:walld(O,k,a,b_);r_,a_,b_,gg=[np.array(v,float) for v in geo914.wall()];x=XG_;S_,C_=np.sinh(gg[0]*x),np.cosh(gg[0]*x);tx=a_[0]+b_[0]*gg[0]*C_;tr=a_[1]*x+b_[1]*S_+b_[0]*gg[1]*x*C_
         wk=-nu*((tx*(2*z(2,0)-z(3,0))+3*tr*z(2,1))@wx);ts=abs((be@wx)+wk)+1e-13*(abs(be)@wx+abs(wk));sw=ts*2/C0**.5*(rR/np.pi)**.5                                      # normalisation of zeta: angular mean zero on the circle r = R
         log('     swirl: %.2e %+.2ei (wall) , sum %.1e'%(wk.real,wk.imag,ts))
     ge=geo914.edge(kn[E_]);S_,C_=np.sinh(ge[2][0]*XG_),np.cosh(ge[2][0]*XG_);tx=ge[0][0]+ge[1][0]*ge[2][0]*C_;th=ge[0][0]*XG_+ge[1][0]*S_;tr=ge[0][1]*XG_+ge[1][1]*S_+ge[1][0]*ge[2][1]*XG_*C_;end=Tr((2/3*(np.pi*R)**.5*(abs(e1@wx)+1e-13*(abs(e1)@wx)) if odd else 0.)+(abs(e1)*np.sqrt(R*th))@wx+(((abs(e0)**2)*(1+tr**2)*R/tx)@wx)**.5)*1.0001

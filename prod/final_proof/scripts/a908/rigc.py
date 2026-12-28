@@ -1,0 +1,109 @@
+"""915: guaranteed bound of the residuals of the approximate solutions x_i (cert9.py), one by one (rgc.c, then the two integrations of rig9.stage2).
+   usage: rigc.py KLIST ILIST OUT     env as for rig9.py ; CERT = files (harmonics 0-2, 3-5, 6-8, 9-11) ; MODES = files of the modes ; TCACHE = tables of the tangent vectors ; NB = certificates at a time
+   KLIST: harmonics (0 alone, with RMAX far out ; k >= 1 with RMAX = 2600)"""
+import sys,os;KS=[int(v) for v in sys.argv[1].split(',')];IL=[int(v) for v in sys.argv[2].split(',')] if ',' in sys.argv[2] or '-' not in sys.argv[2] else list(range(int(sys.argv[2].split('-')[0]),int(sys.argv[2].split('-')[1])+1));OUT=sys.argv[3];sys.argv=['x'];from rig9 import *
+import absorb,far9,wakeorb,geo914
+from geo914 import arb,acb,arb_series,FL
+KO=28;cso=ctypes.CDLL(os.environ.get('CSO','/tmp/w915/rgc.so'));t0=time.time();z=dict(np.load(os.environ['WAKE']));CF=os.environ['CERT'].split(',');MD=os.environ['MODES'].split(',');BET=np.load('/tmp/w909/cl_h.npz')['beta'][:35]
+rk=np.load(os.environ['MESH']);RM=float(os.environ['RMAX']);kn=np.log(rk);kn=kn[int(np.argmin(abs(rk-float(os.environ.get("RMIN","1"))))):int(np.argmin(abs(rk-RM)))+1];ends={int(p.split(':')[0]):float(p.split(':')[1]) for p in os.environ['ENDS'].split(',')};ends[0]=float(os.environ.get('R0C','2.95e6'))
+for k in ends: ends[k]=float(rk[int(np.argmin(abs(rk-ends[k])))])
+O=Orbit(os.environ['FILES'].split(','),kn,ends);O.geometry(os.environ.get('GEOC'));Om=0.38316070181439055+O.w;NE=O.NE;nx=O.nxi;M2=nx*m;log('orbit and geometry (%.0fs)'%(time.time()-t0))
+# ---- tangent vectors of the explicit wake: tables of H_j and coefficients of P_j ; absorbed localised parts
+TO=wakeorb._tangent_objects(z);NW=len(TO);p0=[1.]+[0.]*(NW-1)
+class WkT(geo914.Wk):
+    def __init__(s,o,p):
+        b=O.wk;s.nlow=b.nlow;s.sw=b.sw;p=arb(p);s.H=[(k,n,j,(-2*p/arb.pi() if (n,j)==(0,1) else arb(float(c)))) for k,n,j,c in o.H];q=[[acb(0)]*7 for _ in range(9)]
+        for k,n,j,c in s.H: q[n][j]=q[n][j]+(acb(c) if k=='re' else acb(0,-c))
+        s.q=[q]
+        for _ in range(3): q=[[(i+1)*a[i+1]-n*a[i] for i in range(6)]+[acb(0)] for n,a in enumerate(q)];s.q.append(q)
+        s.PQ=np.array([[[[FL(a[i].real),FL(a[i].imag)] for i in range(6)] for a in q] for q in s.q],np.longdouble)
+WT=[WkT(o,p) for o,p in zip(TO,p0)]
+def tables_t():
+    """Taylor coefficients of H_j at the nodes (NW,NE,m,5) and their majorants (NW,NE,2,nrho,5)"""
+    geo914.ctx.prec=100;geo914.ctx.cap=5;X=np.zeros((NW,NE,m,5));Mx=np.zeros((NW,NE,2,len(RH),5));up=lambda v:float(abs(v).upper())*(1+1e-12);KA=O.T[9][:,:,5:15];KM_=O.T[11][...,5:15]
+    for e in range(NE):
+        u0,u1=arb(float(kn[e])),arb(float(kn[e+1]));h=float(kn[e+1]-kn[e]);c=.5*(float(kn[e])+float(kn[e+1]))
+        for q in range(m):
+            if KA[e,q,0]==0 and KA[e,q,5]==0: continue
+            x=arb_series([u0+(u1-u0)*(1+arb(float(s_[q])))/2,1]);ka=WT[0].kappas(x,True)
+            for j,w in enumerate(WT): h0=w.H0(x,True);H=(h0[0]*ka[0] if KA[e,q,0]>0 else 0*x)+(h0[1]*ka[1] if KA[e,q,5]>0 else 0*x);X[j,e,q]=[float(H[i].mid()) for i in range(5)]
+        for md in range(2):
+            for i,R in enumerate(RH):
+                if KM_[e,md,i,0]==0 and KM_[e,md,i,5]==0: continue
+                if md and i: Mx[:,e,md,i]=Mx[:,e,md,0];continue
+                rr=(h/2*(R+1/R)/2 if md==0 else h/2)*(1+1e-12);x=geo914.acb_series([acb(arb(c,rr),arb(0,rr) if md==0 else arb(0)),1]);ka=WT[0].kappas(x,False)
+                for j,w in enumerate(WT): h0=w.H0(x,False);H=h0[0]*ka[0]+h0[1]*ka[1];Mx[j,e,md,i]=[up(H[a]) for a in range(5)]
+    return X,Mx
+tc_=os.environ['TCACHE']+'_%d_%d.npz'%(NE,m)
+if os.path.exists(tc_): q_=np.load(tc_);XTT,MXT=q_['X'],q_['M']
+else: XTT,MXT=tables_t();np.savez(tc_,X=XTT,M=MXT);log('tables of the tangent vectors (%.0fs)'%(time.time()-t0))
+def WLT(o,p,lo,hi):
+    w=object.__new__(absorb.WLD);w.pot=False;w.lo=lo;w.W=o;w.p0=LD(p);C=far9.lcoefs(o,w.p0);w.key=[k for k in C if lo<=k[0]<=hi];w.C=np.array([C[k][0] for k in w.key]).T if w.key else np.zeros((3,0),LD);w.sq=np.sqrt(LD(4)/100);return w
+def absorbed(rkA,nxA):
+    o=[]
+    for j in range(NW):
+        W=[WLT(TO[j],p0[j],0,O.wk.nlow),WLT(TO[j],p0[j],O.wk.nlow+1,99)]
+        def ex(g_,th_,x_):
+            geo914.ctx.prec=100;geo914.ctx.cap=5;r_=np.exp(g_)[:,None]*np.ones(len(x_),LD);v=np.zeros((len(g_),len(x_)),LD)
+            for a,u in enumerate(g_):
+                x=arb_series([arb(float(u)),1]);ka=WT[j].kappas(x,True);h0=WT[j].H0(x,True)
+                for p in range(2):
+                    k_=float(ka[p][0].mid())
+                    if k_>=geo914.KMIN: v[a]+=LD(k_)*(W[p](r_[a:a+1],th_[a:a+1])[0] if W[p].key or W[p].lo==0 else 0)+FL(h0[p][0]*ka[p][0])*(1-np.asarray(x_,LD))
+            return v
+        o.append(absorb.absorb(z,0,rkA,nxA,ex)[0].astype(float))
+    return np.array(o)
+ZC=[np.load(f) for f in CF];ta=os.environ['TCACHE']+'_absorbed.npz'
+if os.path.exists(ta): q_=np.load(ta,allow_pickle=True);AT_,TT_={0:q_['A']},q_['T']
+else:
+    AT_={0:absorbed(ZC[0]['rk'],int(ZC[0]['nxi']))};TT_=np.empty(len(z['tk']),object)
+    for t,(k,n,rm,be) in enumerate(zip(z['tk'],z['tn'],z['trm'],z['tbe'])): f=next(q for q in ZC if int(k) in q['ks']);TT_[t]=absorb.absorb(dict(tk=[k],tn=[n],tc=[1.],trm=[rm],tbe=[be]),int(k),f['rk'],int(f['nxi']))[0].astype(float)
+    np.savez(ta,A=AT_[0],T=TT_)
+    log('explicit parts of the approximate solutions in splines (%.0fs)'%(time.time()-t0))
+cols=lambda ks:[(k,c) for k in ks for c in ((0,) if k==0 else (0,1))]
+PAR,TCF,WF=None,np.zeros((35,len(z['tk'])),complex),sum(q['w'][:35] for q in ZC)
+for q in ZC:
+    if 'par' in q.files and abs(q['par']).max()>0: PAR=q['par'][:35].copy()
+    if 'tc' in q.files: TCF[:len(q['tc'])]+=q['tc'][:35]
+if PAR is None: PAR=np.zeros((35,NW))
+ZA=[(q['c'],[int(v) for v in q['ks']],q['rk'],int(q['nxi'])) for q in ZC];ZM=[(q['c'],[int(v) for v in q['ks']],q['rk'],int(q['nxi'])) for q in [np.load(f) for f in MD]]
+def coefs(Z,i,cert):
+    c,ks,r,n=Z;C=np.zeros((c.shape[1],c.shape[2],2*max(ks)+1))
+    for t,(k,a) in enumerate(cols(ks)): C[:,:,0 if k==0 else 2*k-1+a]=c[i,:,:,t]
+    if cert:
+        if 0 in ks and abs(PAR[i]).max()>0: C[:,:,0]+=np.tensordot(PAR[i],AT_[0],1)
+        for t,k in enumerate(z['tk']):
+            if int(k) in ks and TCF[i,t]!=0: C[:,:,2*k-1]+=TCF[i,t].real*TT_[t];C[:,:,2*k]-=TCF[i,t].imag*TT_[t]
+    return C
+TAB={}
+def grp(key,Z,i,cert):
+    C=coefs(Z,i,cert);cp=[a for a in range(C.shape[2]) if abs(C[:,:,a]).max()>0]
+    if key not in TAB: g=O.group(dict(PD=PD,rc=-1.,nxi=Z[3],rk=Z[2],c=C[None],w=np.zeros(1)));TAB[key]=g;return g
+    g=dict(TAB[key]);g['comp']=np.array(cp,np.int32);g['D'],g['DE']=O.derivs(C,cp,g['t'],Z[3]);return g
+def pack(Gs):
+    gi,gd,keep=[],[],[]
+    for g in Gs: q=[g['comp'],g['i0']]+[g['D'][a-b,b] for a in range(5) for b in range(a+1)]+g['BR']+g['XR']+g['BX']+g['XX']+[g['jx']]+[g['DE'][a-b,b] for a in range(5) for b in range(a+1)];keep.append(q);gi+=[len(g['comp']),g['NR'],g['NX'],0];gd+=[v.ctypes.data for v in q]
+    return np.array(gi,np.int64),(P_*len(gd))(*gd),keep
+RT,EA,EL,SA,CA,MR,MA,S2,C2,XT,RHO,MX,_=O.T;PQ=np.ascontiguousarray(O.wk.PQ.astype(float));ab=lambda Q:np.ascontiguousarray(np.hypot(Q[:3,...,0],Q[:3,...,1])*(1+1e-12));rl=np.exp(kn[:-1]);cr=np.stack([.5*(kn[1:]+kn[:-1]),.5*np.diff(kn)],1);lw=np.ascontiguousarray(np.concatenate([lag(s_,-np.ones(1)),lag(s_,np.ones(1))]));Lam=float(max(abs(lw[0]).sum(),abs(lw[1]).sum()))*(1+1e-9)
+NG=np.array([NE if k==0 else int((rl<O.R[k]*(1-1e-12)).sum()) for k in KS],np.int32);fc=np.array([next((e for e in range(NE) if rl[e]>=O.R[k]*(1-1e-12)),-1) if k else -1 for k in KS],np.int32);NB=int(os.environ.get('NB','2'));TF=[a.astype(float) for a in geo914.tables(O.kn,sf,O.nxi)[:3]];log('ready (%.0fs)'%(time.time()-t0));hb=np.diff(kn);gA=pack(O.G);RES={}
+if os.path.exists(OUT): q_=np.load(OUT);RES={int(k):v for k,v in zip(q_['i'],q_['b'])}
+class View: pass
+def pad(e,g):
+    """adds the rounding error of the single precision storage of g"""
+    e=e.copy();n=g.shape[1]//m;e[:n]+=6e-8*np.abs(g).reshape(2,n,m,nx,m).max((0,2,4));return e
+if os.environ.get('CHECKONLY'): exec(open(os.environ['CHECKONLY']).read());sys.exit()
+for b0 in range(0,len(IL),NB):
+    I=[i for i in IL[b0:b0+NB]];nb=len(I);t1=time.time();GC=[[grp(('c',a),Z,i,True) for a,Z in enumerate(ZA)] for i in I];GM=[[grp(('m',a),Z,i,False) for a,Z in enumerate(ZM)] for i in I];pc,pm=pack(sum(GC,[])),pack(sum(GM,[]));nk=len(KS)
+    XTc=np.zeros((nb,)+XT.shape);MXc=np.zeros((nb,)+MX.shape);XTc[:,:,:,5:15]=XT[None,:,:,5:15];XTc[...,20]=XT[None,...,20];MXc[...,5:15]=MX[None,...,5:15];MXc[...,20]=MX[None,...,20];XTc[...,15:20]=np.tensordot(PAR[I],XTT,1);MXc[...,15:20]=np.tensordot(abs(PAR[I]),MXT,1)*(1+1e-9);PQc=np.ascontiguousarray(np.stack([sum(PAR[i,j]*WT[j].PQ.astype(float) for j in range(NW)) for i in I]));PAc=np.ascontiguousarray(np.stack([ab(q) for q in PQc]))
+    Gr=[np.zeros((2,int(NG[a])*m,M2),np.float32) for _ in range(nb) for a in range(nk)];Gp=(P_*len(Gr))(*[g.ctypes.data for g in Gr]);er=np.zeros((nb,nk,NE,nx));ax=np.zeros((nb,nk,NE*m,4));axe=np.zeros((nb,nk,NE,2));out=np.zeros((nb,KO+1,NE,nx));fe=np.zeros((nb,nk,2,m,M2));d=ctypes.c_double;I_=ctypes.c_int;rh=np.array(RH);ko=np.array(KS,np.int32);dOm=np.ascontiguousarray(WF[I]);cc=np.ascontiguousarray
+    cso.rgcert(I_(m),I_(nx),I_(NE),ptr(O.xg),ptr(cc(RT)),ptr(cc(RHO)),ptr(cc(S2)),ptr(cc(C2)),ptr(O.ET),ptr(cc(EA)),ptr(cc(EL)),ptr(cc(SA)),ptr(cc(CA)),ptr(cc(MR)),ptr(cc(MA)),ptr(O.ME),ptr(cr),I_(len(rh)),ptr(rh),I_(O.wk.nlow),I_(len(O.G)),ptr(gA[0]),gA[1],ptr(cc(XT)),ptr(PQ),ptr(cc(MX)),ptr(ab(PQ)),I_(nb),I_(len(ZA)),ptr(pc[0]),pc[1],ptr(XTc),ptr(PQc),ptr(MXc),ptr(PAc),I_(len(ZM)),ptr(pm[0]),pm[1],d(Om),ptr(dOm),I_(nk),ptr(ko),ptr(NG),Gp,ptr(er),ptr(ax),ptr(axe),ptr(out),ptr(fe),ptr(fc),ptr(O.R),ptr(rl),ptr(w_),I_(KO),ptr(lw),d(Lam),d(600.))
+    log('stage 1 for the solutions %s (%.0fs) ; largest interpolation error %.1e of max|g| %.1e'%(I,time.time()-t1,er.max(),max(abs(g).max() for g in Gr)));del XTc,MXc
+    for b,i in enumerate(I):
+        v=View();v.kn,v.nxi,v.xg,v.R,v.T,v.G=O.kn,O.nxi,O.xg,O.R,O.T,GC[b];v.GW=[(g,1.) for g in GC[b]]+[(g,-1.) for g in GM[b]];res=np.zeros(KO+1);so_=sys.stdout
+        for a,k in enumerate(KS):
+            g=Gr[b*nk+a];E_=int(NG[a]) if k else int(np.argmin(abs(np.exp(kn)-O.R[0])));sys.stdout=open(OUT+'.log','a');res[k]=stage2(v,k,(g[0,:E_*m]+1j*g[1,:E_*m]) if k else g[0,:E_*m].astype(float),pad(er[b,a],g),fe[b,a,0]+1j*fe[b,a,1],fc[a],outer_int(O,out[b],k,hb),TF,ax[b,a,:,0::2]+1j*ax[b,a,:,1::2],axe[b,a]);sys.stdout.close();sys.stdout=so_;Gr[b*nk+a]=None
+        if min(KS)>0:
+            for k in range(12,KO+1): res[k]=2/C0**.5*outer_int(O,out[b],k,hb)**.5
+        old=RES.get(i,np.zeros(KO+1));RES[i]=np.maximum(old,0)*(res==0)+res;s=BET[i]**.5;log('x_%d: weight %.3g ; bounds times the weight: %s ; products k>11: %.1e ; total %.3e  (%.0fs)'%(i,s,' '.join('%d:%.1e'%(k,s*res[k]) for k in KS),s*(res[12:]**2).sum()**.5,s*(res**2).sum()**.5,time.time()-t1))
+        np.savez(OUT,i=np.array(sorted(RES)),b=np.array([RES[k] for k in sorted(RES)]))
+A=np.array([RES[i] for i in sorted(RES)])*np.sqrt(BET[sorted(RES)])[:,None];log('all solutions so far (%d): R <= %.3e ; by harmonic '%(len(RES),(A**2).sum()**.5)+' '.join('%d:%.1e'%(k,(A[:,k]**2).sum()**.5) for k in range(KO+1) if A[:,k].max()>0))

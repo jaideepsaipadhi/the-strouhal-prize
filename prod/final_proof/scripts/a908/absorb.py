@@ -52,8 +52,8 @@ class WLD:
         L=y*b1-b2+s.C[0][:,None];o[i]+=sum(L[c]*S[i]**(-n)*ln**j for c,(n,j) in enumerate(s.key));i=(z<11)&(s.lo==0);o[i]-=s.p0*np.array([fl(arb(float(v)).erfc()+(arb(float(v))-(arb(float(v))+arb(float(v-LD(float(v)))))).__mul__(2/arb.pi().sqrt()*(-arb(float(v))**2).exp())) for v in z[i]],LD);return o          # l_00 = -p0 erfc(z)
 def erfh(x): return np.array([fl((1+arb(float(v)).erf())/2) for v in x],LD)          # (1+erf)/2
 def erfm(x): return np.array([fl(arb(float(v)).erfc()/2) for v in x],LD)             # erfc/2
-def absorb(z,k,rk,nx):
-    """spline coefficients (NR, nx+PD-2 reduced unknowns; k>0: complex pair) of the explicit part of harmonic k on the mesh rk"""
+def absorb(z,k,rk,nx,ex=None):
+    """spline coefficients (NR, nx+PD-2 reduced unknowns; k>0: complex pair) of the explicit part of harmonic k on the mesh rk ; ex: another function instead of the explicit part of harmonic 0"""
     kn=np.log(rk);t=np.r_[[kn[0]]*PD,kn,[kn[-1]]*PD].astype(LD);tx=np.r_[[0]*PD,np.arange(nx+1),[nx]*PD].astype(LD)/nx;NR=len(t)-PD-1;NX=nx+PD;gr=np.array([t[i+1:i+PD+1].sum()/PD for i in range(NR)]);gr=gr.astype(float);gr[0]=kn[0];gr[-1]=kn[-1];gx=np.array([tx[i+1:i+PD+1].sum()/PD for i in range(NX)])
     if k%2==0: px=gx[1:-1];X=full(tx,PD,px)[:,1:-1]
     else: px=np.r_[LD(0),gx[2:-2],LD(1)];X=full(tx,PD,px);X=np.concatenate([X[:,:1]+X[:,1:2],X[:,2:-2],X[:,-2:-1]+X[:,-1:]],1)
@@ -65,7 +65,7 @@ def absorb(z,k,rk,nx):
             v=np.array([geo914._cut(np.array([geo914.FL(q) for q in wk.tab(geo914.arb_series([arb(float(u)),1]),True)],LD)) for u in g_]);o=v[:,15:16]*EX(x_);r_=np.exp(g_)[:,None]*np.ones(len(x_),LD)
             for p in range(2): i=v[:,5+5*p]>0;o[i]+=v[i,5+5*p][:,None]*W[p](r_[i],th_[i])
             return o
-        F[0]=expl(gr,th,px)
+        expl=ex or expl;F[0]=expl(gr,th,px)
     else:
         F=[np.zeros(r.shape,LD),np.zeros(r.shape,LD)]
         for a_,n,c,rm,be in zip(z['tk'],z['tn'],z['tc'],z['trm'],z['tbe']):
