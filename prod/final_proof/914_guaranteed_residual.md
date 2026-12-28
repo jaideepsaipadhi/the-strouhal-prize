@@ -1,6 +1,7 @@
 # 914 — Guaranteed bounds for the residual of the orbit
 
-**Status.** @@STATUS@@
+**Status.** Lemmas 1–4 are proved by hand. The evaluation is a computer calculation with proved error bounds for the interpolation and the rounding.
+**Result: ‖F(ū)‖_{Z′} ≤ 2.04·10⁻⁷ for the orbit of 913 §6, on the whole exterior and for all harmonics.** The closing inequality allows 1.1·10⁻⁶ (912 §7).
 
 ## 1. What is guaranteed here, and what is not
 Until now every number in the proof was a floating-point number. This document replaces the first of them: the error ‖F(ū)‖ of the computed orbit. The estimate is that of 913. What is new is that every step from the coefficients of the orbit to the final number comes with a proved error bound.
@@ -30,13 +31,15 @@ For r > R₀ the steady flow is the explicit wake itself.
 
  ψ_k := formula − J₀(θ)(1+2s)(1−s)² − J₁(θ)s(1−s)²  for 0 < s < 1.
 
+This keeps ψ_k and its first derivative continuous, so the velocity is in H¹.
+
 **Lemma 1 (the price of a jump).** Let w be the velocity of this correction, A₀ ≥ ‖w‖₂ and A₁ ≥ ‖rω_w‖₂ on the half plane. Then it changes the residual by at most
 
  (4/ην)^{1/2}(2.02A₀ + νA₁/R_k) + 2C₀^{−1/2}kΩA₀.
 
 *Proof.* The nonlinear terms are div(U⊗w + w⊗U), and |U| ≤ 1.01 for r > R_k. So they pair with ∇z. The term with w⊗w is smaller than the slack in 1.01. The viscous term is ν∫ω_wω_z, the time derivative kΩ∫w·z. ∎
 
-`ends914.py` computes the jumps on the last cells: @@JUMPS@@ The same lemma covers the places where a switch is cut off.
+`ends914.py` computes the jumps on the last cells: the correction adds at most 9.7·10⁻¹⁰ at r = R₀ and 1.5·10⁻¹² for the harmonics 1 to 3. The same lemma covers the places where a switch is cut off.
 
 ## 3. The residual at the nodes
 **Coordinates.** Put W_k = r²ω_k and t = 1/Θ_x. All derivatives are taken in (ρ,x). Then
@@ -72,7 +75,7 @@ What enters as data:
 - *The angular map.* C, γ and their first four derivatives are computed at each radial node in ball arithmetic with 100 bits (library Arb). sinh(γx) comes from a table of exponentials with the same guarantee and one multiplication. The same holds for sin Θ, cos Θ, κ_i, H and P_i.
 - *The map on the ellipses.* The enclosure of γ needs an existence argument: g ↦ g − (S(g) − K)/S′(c), S(g) = sinh g/g, maps the disc |g − c| ≤ q into itself if |S(c) − K|/S′(c) + S″(c+q)q²/S′(c) ≤ q. This holds because S(g) = ∫₀¹cosh(gt)dt gives |S″(g)| ≤ S″(Re g).
 
-**Size of the errors.** @@ERRS@@
+**Size of the errors.** The largest difference between g_k and g̃_k (root mean square over a cell) is 2·10⁻¹¹. It comes from the rounding, for k = 1 near r = 20, where g₁ itself reaches 1.2·10⁻³. For harmonic 0 the weight of an error grows like r ln r. So this harmonic is computed with 64-bit mantissa, and the difference stays below 7·10⁻¹⁴.
 
 ## 4. The two integrations
 From here on g̃_k is an explicit piecewise polynomial. The functions R₁, S₁, R₂, S₂ of 913 are *defined* by g̃_k and by arbitrary spline coefficients p_i. Nothing has to be solved exactly: the coefficients p_i come from a floating-point solver, and any choice gives a valid bound (913, Remark 3).
@@ -107,7 +110,37 @@ In parabolic coordinates x + iy = (s + it)² the explicit wake is 2st + P + L wi
 
 *Proof.* Two integrations by parts in t. The term with ω is the one on the axis (913 §2). For the last inequality split z on the circle into its mean and the rest. The mean satisfies Hardy's inequality in ρ, ∫|z̄|²(1+ρ)^{−2}dρ ≤ 4∫|z̄_ρ|²dρ ≤ (2/π)‖∇z‖². The rest satisfies |z − z̄|² ≤ (π/6)∫|z_θ|²dθ at every point of the circle. ∎
 
-`far9.py` adds up all terms with the triangle inequality: @@FAR@@
+`far9.py` adds up all terms with the triangle inequality: for r > R₀ the far wake contributes less than 4·10⁻¹³ to harmonic 0 and less than 10⁻¹² to the harmonics 1 to 3.
 
 ## 6. Result
-@@RESULT@@
+`sum914.py` adds the parts of 913 §3 (all numbers are upper bounds for the dual norm):
+
+| harmonic | main part | remainder E | defect g − g̃ | outside R_k | circle r = R_k | **bound** |
+|---|---|---|---|---|---|---|
+| 0 | 2.5·10⁻⁸ | 4.4·10⁻⁹ | 3.6·10⁻⁹ | | | **3.4·10⁻⁸** |
+| 1 | 7.3·10⁻⁸ | 3.2·10⁻⁹ | 2.5·10⁻⁸ | 1.1·10⁻⁸ | 3.4·10⁻⁸ | **1.20·10⁻⁷** |
+| 2 | 7.2·10⁻⁸ | 3·10⁻¹⁰ | 3.9·10⁻⁹ | 5·10⁻¹⁰ | 1.5·10⁻⁹ | **7.4·10⁻⁸** |
+| 3 | 7.3·10⁻⁸ | 7·10⁻¹¹ | 1.7·10⁻⁹ | 1·10⁻¹⁰ | 4·10⁻¹⁰ | **7.5·10⁻⁸** |
+| 4 | 7.1·10⁻⁸ | 7·10⁻¹¹ | 7·10⁻¹⁰ | 5·10⁻¹⁰ | 5.6·10⁻⁹ | **7.7·10⁻⁸** |
+| 5 | 6.3·10⁻⁸ | 7·10⁻¹¹ | 3·10⁻¹⁰ | 6·10⁻¹⁰ | 9·10⁻¹⁰ | **6.4·10⁻⁸** |
+| 6–8 | | | | | | **6.4·10⁻⁸** |
+| 9–11 | | | | | | **1.3·10⁻⁸** |
+| 12–14 | | | | | | **4·10⁻⁹** |
+| 15–17 | | | | | | **1.8·10⁻⁸** |
+| 18–34 (products only) | | | | | | **1.1·10⁻⁸** |
+| **all** | | | | | | **2.04·10⁻⁷** |
+
+- The complete output is in `scripts/a908/run914/bounds914.txt`. The run takes 25 minutes on two processor cores.
+- Harmonics above 34 do not occur, because the flow has 17.
+- What is left comes from the angular mesh at r = 10 to 30, for the harmonics 1 to 6. With 64 instead of 52 intervals it would fall by a factor of about 8. This is not needed.
+- By the table in 912 §10, all other constants of the closing inequality may be wrong by a factor of 2.9 at the same time.
+
+**Consistency checks.**
+- The rows of the discrete equations, computed once from the strong form (this kernel) and once from the weak form (the solver), agree to 3·10⁻⁶ of their size (`check914.py`).
+- The linearised kernel of 915 applied to ∂_τū gives k times the bounds above, as it must.
+- The bound is 14 to 29 per cent above the lower bound from test fields (913 §4).
+
+**What is not covered.** The proof that the programs do what this document says. The error bounds of §3 and §4 assume that the arithmetic of the processor follows the IEEE standard and that the compiler does not reorder operations inside a product. An independent implementation would settle both.
+
+## Files
+`scripts/a908/`: `rg.c` (kernel, both modes), `geo914.py` (ball arithmetic), `rig9.py` (driver and the two integrations), `far9.py` (§5), `ends914.py` (Lemma 1), `sum914.py`, `check914.py`, `run914/` (meshes, run scripts, output). The orbit (`orbit914b/`, 95 MB) is kept with the session's output files.

@@ -3,6 +3,7 @@
  usage: cert9.py MODE KSET nxi hs OUT        env as for orb9.py (mesh, KENDS, WAKE, OTH = files of the orbit)
   mode : om_i = vorticity of the splines that interpolate the modes SRC (new functionals)          init : interpolate old approximate solutions SRC (list of files)
   pass : one step for the harmonics KSET ; CF = files of the approximate solutions (one per group; the file whose harmonics are KSET is replaced), MF = files of the modes
+  nl   : quadratic term on the leading directions (env ND, RL2)
   est  : pointwise estimate of the residual (912, Lemma 5)      res : residual on a test space (this mesh), STRONG=1: norm of 911"""
 import sys,os;_a=sys.argv[1:];MODE=_a[0];_ev=os.environ.get('EPS') if MODE=='res' else None;sys.argv=['orb9.py',_a[1],_a[2],_a[3],'0','/dev/null'];os.environ.setdefault('KB','3');os.environ.pop('EPS',None);exec(open('orb9.py').read().split("if __name__=='__main__':\n    Q0=")[0])
 OUT=_a[4] if len(_a)>4 else None;Q0=np.load(os.environ['WAKE'])['q'].astype(float);NW_=len(Q0);n=int(os.environ.get('NC','35'));t1=time.time()
@@ -137,6 +138,7 @@ def lean(sv):
     def rep(s,a,b): assert s.count(a)==1,(s.count(a),a);return s.replace(a,b)
     i=sv.index("def solve_all(rhs):");s_=sv[i:];s_=rep(s_,"def solve_all(rhs):","def solve_low(rhs):");s_=rep(s_,"rhs=rhs*act[:G.NR].reshape(G.NR,nx,H)[...,None]","rhs*=act[:G.NR].reshape(G.NR,nx,H)[...,None]");s_=rep(s_,"Rh=pad(rhs.reshape(G.NR,nb,nr).copy())","Rh=pad(rhs.reshape(G.NR,nb,nr));del rhs");s_=rep(s_,"    y=np.linalg.solve(cb_,rb);","    del Rh;y=np.linalg.solve(cb_,rb);");a="    for l,ia,ib,Zu,Zb,Zr in st[::-1]: xn=";s_=rep(s_,a,"    while st:\n        l,ia,ib,Zu,Zb,Zr=st.pop();xn=");return s_
 exec(lean(sv_))
+ETA_,C0_=.3,.002
 rsize=lambda F:np.sqrt((F[2:-2]**2).sum((0,1)))                                                       # [H, fields]
 if __name__=='__main__':
     log('%s: degree %d, lines %d, block %d, nodes %d x %d, harmonics %s'%(MODE,PD,G.NR,nb,*G.th.shape,KS))
@@ -195,4 +197,49 @@ if __name__=='__main__':
             M_=SB[:,None]*GM[k].sum(0)*SB;T_=T_+M_;e_=[np.linalg.eigvalsh(SB[:,None]*g*SB)[-1]**.5 for g in GM[k]];log('k=%2d: R <= %.2e ; by r '%(k,np.linalg.eigvalsh(M_)[-1]**.5)+' '.join('%g:%.1e'%(p,v) for p,v in zip(ED,e_) if v>0))
         log('all harmonics %s: R = %.3e (largest), %.3e (trace)  (%.0fs)'%(KS,np.linalg.eigvalsh(T_)[-1]**.5,np.trace(T_)**.5,time.time()-t1))
         if OUT: np.savez(OUT,G=T_)
+    if MODE=='nl':
+        # quadratic term on the leading directions: N(Xc,Xc) = w.grad w + delta d_tau w , w = sum c_a y_a , y_a = leading L2 directions of the beta_i^(1/2) x_i ; dual norm on this test space of  eta nu |grad z|^2 + C0 |z~|^2
+        from scipy.linalg import cholesky_banded,cho_solve_banded
+        CFL=[f for f in os.environ['CF'].split(',') if f];files=[SplF(f) for f in CFL];KC_=max(max(f.ks) for f in files);dl=sum(f.w[:n] for f in files);RL2=float(os.environ.get('RL2','900'));G2=np.zeros((n,n));Mx=np.zeros((n,n))
+        def loop():
+            for e0 in range(0,ne,CHK_):
+                e1=min(ne,e0+CHK_);S=sub(e0*NQ,e1*NQ);off=e0*NQ;TW,TT_=parfields(S,TL)
+                for b0 in range(e0,e1,EB): b1=min(e1,b0+EB);yield (b0*NQ,b1*NQ)+fields(files,S,TW,TT_,b0*NQ,b1*NQ,off,KC_)
+        for l0,l1,Xr,Xi in loop():
+            if G.r[l0,0]>RL2: break
+            dA=np.sqrt(G.dA[l0:l1]*2)
+            for k in range(KC_+1):
+                f=1. if k==0 else 2.;Y=np.concatenate([(Xr[:,:2,k]*dA).reshape(n,-1),(Xi[:,:2,k]*dA).reshape(n,-1)],1);G2+=f*(Y@Y.T)
+        G2=SB[:,None]*G2*SB;ev,Q=np.linalg.eigh(G2);ev,Q=ev[::-1],Q[:,::-1];ND=int(os.environ.get('ND','6'));log('L2 norms of the leading directions (r < %g): '%RL2+' '.join('%.4g'%v for v in np.sqrt(np.maximum(ev,0))[:12])+' ; frequency parts %s ; |sum| of the frequency parts D = %.4g  (%.0fs)'%(' '.join('%.3g'%v for v in (dl*SB)@Q[:,:ND]),np.linalg.norm(dl*SB),time.time()-t1))
+        T=(Q[:,:ND]*SB[:,None]).T;da=T@dl;pr=[(a,b) for a in range(ND) for b in range(a,ND)];KS_=KS;out={k:np.zeros((G.NR,len(pr)*(1 if k==0 else 2),G.NX)) for k in KS_};n_=n
+        for l0,l1,Xr,Xi in loop():
+            nl=l1-l0;Yr=np.tensordot(T,Xr,1);Yi=np.tensordot(T,Xi,1);dA=G.dA[l0:l1]*2;j0=0
+            for a in range(ND):
+                m_=ND-a;o=products(np.ascontiguousarray(Yr[a]),np.ascontiguousarray(Yi[a]),np.ascontiguousarray(Yr[a:]),np.ascontiguousarray(Yi[a:]),KS_,float(da[a]),da[a:].copy());h=np.ones(m_);h[0]=.5;Fr,Fi,Tr,Ti=[v*h[:,None,None,None] for v in o];z0=np.zeros((m_ if True else 0,nl,G.ns))
+                for q,k in enumerate(KS_):
+                    R_=np.zeros((G.NR,m_*(1 if k==0 else 2),G.NX))
+                    if k==0: adjB(l0,l1,Fr[:,q]*dA,Tr[:,q]*dA,z0,R_);out[k][:,j0:j0+m_]+=R_
+                    else: zz=np.concatenate([z0,z0]);adjB(l0,l1,S2*np.concatenate([Fr[:,q],-Fi[:,q]])*dA,S2*np.concatenate([Tr[:,q],-Ti[:,q]])*dA,zz,R_);out[k][:,j0:j0+m_]+=R_[:,:m_];out[k][:,len(pr)+j0:len(pr)+j0+m_]+=R_[:,m_:]
+                j0+=m_
+        log('rows of %d products (%.0fs)'%(len(pr),time.time()-t1));GG={}
+        for k in KS_:
+            j=parity(k,G.NX);R=np.zeros((G.NR,G.nx,out[k].shape[1]))
+            for a in range(G.NX):
+                if j[a]>=0: R[:,j[a]]+=out[k][:,:,a]
+            kl,A=bandnorm(k,2*C0_ if k else 0.,2*ETA_*nu);a=2*nx;N_=(G.NR-2)*nx;ab=A[:,a:N_].copy()
+            for i in range(1,kl+1): ab[i,N_-a-i:]=0
+            L=cholesky_banded(ab,lower=True,overwrite_ab=True,check_finite=False);f=R.reshape(-1,R.shape[2])[a:N_];x=cho_solve_banded((L,True),f,check_finite=False);g=f.T@x;GG[k]=g if k==0 else g[:len(pr),:len(pr)]+g[len(pr):,len(pr):]
+        V=sum(GG.values());iu={p:q for q,p in enumerate(pr)}
+        def val(c): v=np.array([c[a]*c[b] for a,b in pr]);return v@V@v,v
+        best=0;rng=np.random.default_rng(0)
+        for _ in range(60):
+            c=rng.normal(size=ND);c/=np.linalg.norm(c)
+            for _ in range(400):
+                f0,v=val(c);w=V@v;g=np.zeros(ND)
+                for q,(a,b) in enumerate(pr): g[a]+=w[q]*c[b];g[b]+=w[q]*c[a]
+                c=c+g/np.linalg.norm(g);c/=np.linalg.norm(c)
+            f0,v=val(c)
+            if f0>best: best,cb=f0,c
+        log('b_XX (this test space, %d directions, weak norm) = %.4g ; direction %s ; by harmonic %s'%(ND,best**.5,' '.join('%.3f'%v for v in cb),' '.join('%d:%.3g'%(k,(val(cb)[1]@GG[k]@val(cb)[1])**.5) for k in KS_)));log('single directions: '+' '.join('%.3g'%V[iu[a,a],iu[a,a]]**.5 for a in range(ND)))
+        if OUT: np.savez(OUT,V=V,Q=Q,ev=ev,da=da,dl=dl,SB=SB,c=cb,b=best**.5)
     log('ALLDONE')

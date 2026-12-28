@@ -1,0 +1,2 @@
+W=/tmp/w913;Y=/tmp/w914; export MESH=${MS:-$Y/rkM3.npy} WAKE=${WS:-$Y/ws23.npz} FILES=$Y/i_wake0.npz,${ZF:-$Y/y4f.npz},${BF:-$Y/i_b4.npz},${FF:-$Y/i_f4.npz},${DF:-$Y/d4.npz},${EF:-$Y/e4.npz},${TF:-$Y/t4.npz},${UF:-$Y/u4.npz}${CF:-,$Y/c1.npz} ENDS=0:${RE0:-199000},1:2600,2:1100,3:700,4:470,5:355,6:275,7:235,8:200,9:160,10:140,11:125,12:115,13:105,14:95,15:92,16:85,17:78 OPENBLAS_NUM_THREADS=1 PYTHONWARNINGS=ignore
+export OMP_NUM_THREADS=${T:-1};cd /home/claude/the-strouhal-prize/prod/final_proof/scripts/a908

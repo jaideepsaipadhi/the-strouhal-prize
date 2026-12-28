@@ -85,11 +85,20 @@ static void majo(const Env*E,int e,int n,int md,int ir,const Flow*f,int ex,const
   for(int pt=0;pt<2;pt++){const double*k_=Mx+5+5*pt;if(k_[0]==0)continue;double p0=Mp[pt][0],p1=Mp[pt][1]/2,p2=Mp[pt][2]/4,w=k_[2]*p0+2*k_[1]*p1,wr=k_[3]*p0+3*k_[2]*p1+2*k_[1]*p2,wt=k_[2]*p1+2*k_[1]*p2,br=k_[4]*p0+4*k_[3]*p1+4*k_[2]*p2+4*wr+4*w,yt=k_[0]*p1,yr=k_[1]*p0+k_[0]*p1;f0[0][0]+=yt*tx;f0[1][0]+=yr+yt*tr;w0[0]+=w;f0[2][0]+=wr+wt*tr+2*w;f0[3][0]+=wt*tx;v0[0]+=nu*r2*tx*br;}
   const double*Me=E->ME+(((size_t)n*2+md)*nrho+ir)*5;V P[15];for(int i=0;i<15;i++)P[i]=set1(Mx[15+I4[i]]*Me[J4[i]]);V w_,wr_,wx_,vs_;vort(1,P,gg,set1(nu*r2),&w_,&wr_,&wx_,&vs_);f0[0][0]+=AT(P[id(0,1)],0);f0[1][0]+=AT(P[id(1,0)],0);f0[2][0]+=AT(wr_,0);f0[3][0]+=AT(wx_,0);w0[0]+=AT(w_,0);v0[0]+=AT(vs_,0);
 }
+/* flow 3: vorticity times a cut-off chi(rho) (values and two derivatives c0, c1, c2 at the nodes of the cell) */
+static void cutoff(const Env*E,int e,const real*ch,const Geo*GG,Flow*f)
+{
+  const real nu=(real)4/100;int m=E->m,M2=E->nxi*m;const real*rt=E->RT+(size_t)e*m*17;
+  for(int q=0;q<m;q++){real c0=ch[3*q],c1=ch[3*q+1],c2=ch[3*q+2];if(c0==1&&c1==0&&c2==0)continue;V x0=set1(c0),x1=set1(c1),x2=set1(c2),nr=set1(nu*rt[17*q]),two=set1(2.);
+    for(int cc=0;cc<NCM;cc++){if(!f->act[cc])continue;for(int z=0;z<M2/NV;z++){size_t k=(size_t)q*(M2/NV)+z;V*o=f->F+((size_t)cc*4*m*M2)/NV+4*k,*w=f->W+(size_t)cc*m*M2/NV+k,*v=f->VS+(size_t)cc*m*M2/NV+k;
+      *v=x0**v+nr*GG[k].tx*(two*x1*o[2]+x2**w+GG[k].A[0]*x1*o[3]);*w*=x0;o[3]*=x0;}}}
+}
 static int last(const char*act){int L=0;for(int k=0;k<=KM;k++)if(act[k?2*k-1:0]||act[2*k])L=k;return L;}
 void rgcert(int m,int nxi,int NE,const real*xg,const real*RT,const real*RH,const real*S2,const real*C2,const real*ET,const real*EA,const real*EL,const real*SA,const real*CA,const double*MR,const double*MA,const double*ME,const double*cr,int nrho,const double*rhoV,int nlow,
   int ng,const long*gi,const void**gd,const real*XT,const real*PQ,const double*MX,const double*PA,
-  int nb,int ngc,const long*ci,const void**cd,const real*XTc,const real*PQc,const double*MXc,const double*PAc,int ngm,const long*mi,const void**md_,
+  int nb,int ngc,const long*ci,const void**cd,const real*XTc,const real*PQc,const double*MXc,const double*PAc,int ngm,const long*mi,const void**md_,const real*chi,const double*chm,
   double Om,const double*dOm,int nk,const int*ko,const int*NG,float**Gr,double*er,double*ax,double*axe,double*out,double*fe,const int*fcell,const double*Rend,const double*rl,const double*gw,int KO,const real*LW,double Lam,double Nu)
+/* chi: (NE,m,3) cut-off of the vorticity of flow 3 and its two derivatives in rho ; chm: (NE,2,nrho,3) majorants */
 /* Gr[b*nk+i]: (2, NG[i]*m, nxi*m) ; er: (nb,nk,NE,nxi) ; ax: (nb,nk,NE*m,4) ; axe: (nb,nk,NE,2) ; out: (nb,KO+1,NE,nxi) ; fe: (nb,nk,2,m,nxi*m) */
 {
   const Env EE={m,nxi,nrho,nlow,xg,RT,RH,S2,C2,ET,EA,EL,SA,CA,MR,MA,ME,rhoV,cr},*E=&EE;const int M2=nxi*m;const size_t ST=(size_t)4*m*M2/NV,SW=(size_t)m*M2/NV;const double nu=.04;GT*TA=tables_(m,nxi,ng,gd),*TX=tables_(m,nxi,nb*ngc,cd),*TY=tables_(m,nxi,nb*ngm,md_);
@@ -103,7 +112,7 @@ void rgcert(int m,int nxi,int NE,const real*xg,const real*RT,const real*RH,const
     const real*rt=RT+(size_t)e*m*17;double r_=rl[e];geocell(E,e,GG);memset(A.act,0,64);splines(E,e,ng,gi,gd,TA,GG,&A,tmp,rv);int exA=explicit0(E,e,XT+(size_t)e*m*NXT,PQ,GG,&A);int L1=last(A.act);
     for(int b=0;b<nb;b++)
     {
-      memset(X.act,0,64);memset(Y.act,0,64);splines(E,e,ngc,ci+(size_t)b*ngc*4,cd+(size_t)b*ngc*53,TX+(size_t)b*ngc,GG,&X,tmp,rv);int exX=explicit0(E,e,XTc+((size_t)b*NE+e)*m*NXT,PQc+(size_t)b*4*9*12,GG,&X);splines(E,e,ngm,mi+(size_t)b*ngm*4,md_+(size_t)b*ngm*53,TY+(size_t)b*ngm,GG,&Y,tmp,rv);
+      memset(X.act,0,64);memset(Y.act,0,64);splines(E,e,ngc,ci+(size_t)b*ngc*4,cd+(size_t)b*ngc*53,TX+(size_t)b*ngc,GG,&X,tmp,rv);int exX=explicit0(E,e,XTc+((size_t)b*NE+e)*m*NXT,PQc+(size_t)b*4*9*12,GG,&X);splines(E,e,ngm,mi+(size_t)b*ngm*4,md_+(size_t)b*ngm*53,TY+(size_t)b*ngm,GG,&Y,tmp,rv);cutoff(E,e,chi+(size_t)e*m*3,GG,&Y);
       int L2=last(X.act),L3=last(Y.act);V rh=set1(sqrtl(.5L));
       #define CX(fl,A_,St,l,ix,re,im) {int L_=l>=0?l:-l;if(L_==0){re=(fl).act[0]?(A_)[ix]:set1(0.);im=set1(0.);}else{re=(fl).act[2*L_-1]?(A_)[(size_t)(2*L_-1)*(St)+ix]*rh:set1(0.);im=(fl).act[2*L_]?(A_)[(size_t)(2*L_)*(St)+ix]*rh:set1(0.);if(l>0)im=-im;}}
       for(int i=0;i<nk;i++)
@@ -142,7 +151,7 @@ void rgcert(int m,int nxi,int NE,const real*xg,const real*RT,const real*RH,const
         {
           Geo gg;double f1[4][KM+1],w1[KM+1],f2[4][KM+1],w2[KM+1],v2[KM+1],f3[4][KM+1],w3[KM+1],v3[KM+1];double*sv=mA+(((size_t)n*2+md)*nrho+ir)*5*(KM+1);const double*R=MR+(((size_t)e*2+md)*nrho+ir)*17,*Ar=MA+((((size_t)e*nxi+n)*2+md)*nrho+ir)*5;size_t im=((size_t)e*2+md)*nrho+ir;
           if(b==0){double v1[KM+1];majo(E,e,n,md,ir,&A,exA,MX+im*NXT,PA,&gg,f1,w1,v1);memcpy(sv,f1,sizeof f1);memcpy(sv+4*(KM+1),w1,sizeof w1);}else{memcpy(f1,sv,sizeof f1);memcpy(w1,sv+4*(KM+1),sizeof w1);}
-          majo(E,e,n,md,ir,&X,exX,MXc+((size_t)b*NE*2*nrho+im)*NXT,PAc+(size_t)b*4*9*6,&gg,f2,w2,v2);majo(E,e,n,md,ir,&Y,0,MX,PA,&gg,f3,w3,v3);
+          majo(E,e,n,md,ir,&X,exX,MXc+((size_t)b*NE*2*nrho+im)*NXT,PAc+(size_t)b*4*9*6,&gg,f2,w2,v2);majo(E,e,n,md,ir,&Y,0,MX,PA,&gg,f3,w3,v3);const double*cm=chm+(((size_t)e*2+md)*nrho+ir)*3;for(int k=0;k<=KM;k++){v3[k]=cm[0]*v3[k]+nu*R[0]*AT(gg.tx,0)*(2*cm[1]*f3[2][k]+cm[2]*w3[k]+AT(gg.A[0],0)*cm[1]*f3[3][k]);w3[k]*=cm[0];f3[3][k]*=cm[0];}
           double rr=rhoV[ir],tm=2*pow(rr,-(m-1))/(rr-1),tx=AT(gg.tx,0),T0=Ar[1],ht=AT(gg.ht,0);
           for(int i=0;i<nk;i++){int k=ko[i];double s=0;for(int l=-L1;l<=L1;l++){int h=abs(k-l),L=abs(l);if(h>L2)continue;s+=f1[0][L]*f2[2][h]+f1[1][L]*f2[3][h]+f2[0][h]*f1[2][L]+f2[1][h]*f1[3][L];}s*=R[0];if(k<=L2)s+=k*Om*tx*w2[k]+v2[k];if(k<=L3)s+=v3[k];if(k<=L1)s+=k*fabs(dOm[b])*tx*w1[k];if(s*tm<best[md][i])best[md][i]=s*tm;if(ir==0&&s<G1[i])G1[i]=s;
             if(n==0||n==nxi-1){double t=0;if(k%2==0)t=nu*((k<=L2?w2[k]:0)+(k<=L3?w3[k]:0));else{t=nu*T0*((k<=L2?f2[3][k]:0)+(k<=L3?f3[3][k]:0));for(int l=-L1;l<=L1;l++){int h=abs(k-l),L=abs(l);if(h>L2)continue;t+=l%2==0?w1[L]*f2[1][h]:w2[h]*f1[1][L];}}t*=R[0];if(t*tm<bx[md][i])bx[md][i]=t*tm;if(ir==0&&t<gx[i])gx[i]=t;}}

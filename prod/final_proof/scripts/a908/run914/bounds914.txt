@@ -1,0 +1,209 @@
+| k | main part | remainder E | defect | outside | end | axis data | jumps, far wake | bound |
+| 0 | 2.5e-08 | 4.4e-09 | 3.6e-09 | 0.0e+00 | 8.0e-15 | 1.7e-13 | 9.7e-10 | **3.42e-08** |
+| 1 | 7.3e-08 | 3.2e-09 | 2.5e-08 | 1.1e-08 | 3.4e-08 | 3.7e-09 | 2.1e-12 | **1.20e-07** |
+| 2 | 7.2e-08 | 3.3e-10 | 3.9e-09 | 4.8e-10 | 1.5e-09 | 6.6e-12 | 2.5e-15 | **7.40e-08** |
+| 3 | 7.3e-08 | 6.8e-11 | 1.7e-09 | 1.1e-10 | 3.7e-10 | 1.5e-09 | 4.2e-17 | **7.49e-08** |
+| 4 | 7.1e-08 | 7.1e-11 | 6.7e-10 | 5.2e-10 | 5.6e-09 | 6.2e-13 | 0.0e+00 | **7.69e-08** |
+| 5 | 6.3e-08 | 6.6e-11 | 3.2e-10 | 6.2e-10 | 9.4e-10 | 2.2e-10 | 0.0e+00 | **6.42e-08** |
+| 6 | 4.9e-08 | 1.2e-10 | 1.4e-10 | 1.4e-09 | 1.3e-09 | 1.0e-13 | 0.0e+00 | **5.06e-08** |
+| 7 | 3.3e-08 | 2.1e-10 | 4.2e-09 | 5.8e-10 | 3.9e-10 | 3.6e-11 | 0.0e+00 | **3.40e-08** |
+| 8 | 1.9e-08 | 2.2e-11 | 2.5e-11 | 4.1e-10 | 2.7e-10 | 1.4e-14 | 0.0e+00 | **1.91e-08** |
+| 9 | 9.4e-09 | 2.0e-11 | 2.8e-10 | 7.8e-10 | 8.4e-10 | 5.3e-12 | 0.0e+00 | **1.03e-08** |
+| 10 | 4.5e-09 | 7.2e-12 | 3.8e-12 | 4.4e-10 | 3.3e-10 | 1.7e-15 | 0.0e+00 | **4.89e-09** |
+| 11 | 4.0e-09 | 2.2e-10 | 4.1e-09 | 2.6e-10 | 1.3e-10 | 7.3e-13 | 0.0e+00 | **6.20e-09** |
+| 12 | 2.0e-09 | 1.4e-12 | 5.8e-13 | 1.2e-10 | 6.2e-11 | 2.3e-16 | 0.0e+00 | **2.08e-09** |
+| 13 | 2.0e-09 | 1.2e-10 | 1.7e-09 | 6.3e-11 | 3.2e-11 | 1.0e-13 | 0.0e+00 | **2.80e-09** |
+| 14 | 1.2e-09 | 7.2e-13 | 8.8e-14 | 3.6e-11 | 1.3e-11 | 3.1e-17 | 0.0e+00 | **1.17e-09** |
+| 15 | 1.1e-08 | 7.4e-10 | 1.4e-08 | 6.5e-12 | 1.9e-12 | 1.4e-14 | 0.0e+00 | **1.82e-08** |
+| 16 | 6.0e-10 | 2.9e-11 | 1.0e-14 | 2.5e-12 | 7.5e-13 | 2.5e-18 | 0.0e+00 | **5.98e-10** |
+| 17 | 8.8e-10 | 6.3e-11 | 1.3e-09 | 1.2e-12 | 3.7e-13 | 1.4e-15 | 0.0e+00 | **1.65e-09** |
+harmonics 18..34 : 1.13e-08
+missing harmonics: []
+groups: 0-0: 3.33e-08 ; 1-1: 1.20e-07 ; 2-2: 7.40e-08 ; 3-5: 1.25e-07 ; 6-8: 6.39e-08 ; 9-11: 1.30e-08 ; 12-14: 3.68e-09 ; 15-17: 1.83e-08
+TOTAL: |F| <= 2.035e-07
+==== harmonics 0 ...
+fields and geometry of 2569 radial cells (8s)
+stage 1 (334s) , Om 0.3831607264698
+k=0 max|g| 1.43e-05 ; bound of the interpolation and rounding error (rms per cell): largest 7.3e-14 at r=21.3, median 7.0e-16
+geometry at the fine nodes (44s)
+     circle r = 199297: largest |e1| 1.3e-20 , |e0| 6.5e-21
+k= 0: guaranteed bound 3.327e-08 = main part 2.525e-08 (radial 7.33e-10, angular 6.72e-10) , E 4.4e-09 , defect 3.6e-09 , outside 0.0e+00 , end 8.0e-15 , swirl 0.0e+00
+      error of the data on the axis: 1.7e-13
+      main part by radius: 1:1.5e-11(1e-11|5e-13) 2:8.3e-13(3e-13|8e-13) 5:2.6e-12(2e-12|2e-12) 10:1.8e-11(9e-12|2e-11) 20:1.5e-11(6e-12|1e-11) 30:7.7e-12(4e-12|6e-12) 44:6.1e-12(6e-12|2e-12) 60:5.9e-12(6e-12|7e-13) 80:8.8e-12(9e-12|4e-13) 100:3.4e-11(3e-11|8e-13) 150:7.1e-11(7e-11|3e-13) 200:1.7e-10(2e-10|3e-13) 300:3.4e-10(3e-10|4e-13) 450:5.9e-10(6e-10|6e-12) 700:5.7e-10(2e-10|5e-10) 1000:3.8e-10(6e-12|4e-10) 2000:2.1e-11(2e-13|2e-11) 4000:1.1e-12(5e-13|1e-12) 8000:1.0e-10(9e-12|1e-10)
+      remainder E by radius (radial|angular): 1:3e-13|1e-12 2:1e-14|3e-12 5:1e-13|6e-12 10:5e-13|9e-12 20:3e-13|5e-12 30:2e-13|8e-12 44:3e-13|8e-12 60:3e-13|4e-12 80:3e-13|3e-12 100:1e-12|8e-12 150:2e-12|2e-12 200:7e-12|2e-12 300:2e-11|2e-12 450:3e-11|2e-11 700:1e-11|3e-09 1000:2e-13|2e-09 2000:5e-14|1e-10 4000:2e-13|1e-11 8000:4e-12|2e-09
+     (19s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [0]: 3.3273e-08
+==== harmonics 1 ...
+fields and geometry of 2569 radial cells (7s)
+stage 1 (55s) , Om 0.3831607264698
+k=1 max|g| 1.21e-03 ; bound of the interpolation and rounding error (rms per cell): largest 2.1e-11 at r=18.3, median 4.7e-15
+geometry at the fine nodes (44s)
+     circle r = 2600: largest |e1| 7.5e-10 , |e0| 3.0e-12
+     swirl: 2.47e-08 -5.16e-08i (wall) , sum 3.8e-12
+k= 1: guaranteed bound 1.163e-07 = main part 7.255e-08 (radial 2.23e-08, angular 6.86e-08) , E 3.2e-09 , defect 2.5e-08 , outside 1.1e-08 , end 3.4e-08 , swirl 2.7e-10
+      error of the data on the axis: 3.7e-09
+      main part by radius: 1:2.1e-09(7e-10|2e-09) 2:1.6e-09(2e-10|2e-09) 5:4.1e-09(1e-10|4e-09) 10:4.7e-08(1e-10|5e-08) 20:4.0e-08(9e-11|4e-08) 30:1.3e-08(8e-11|1e-08) 44:2.6e-09(1e-10|3e-09) 60:1.6e-09(1e-10|2e-09) 80:2.1e-09(1e-10|2e-09) 100:4.8e-09(3e-10|5e-09) 150:3.3e-09(3e-10|3e-09) 200:5.3e-09(6e-10|5e-09) 300:8.1e-09(9e-10|8e-09) 450:8.4e-09(8e-10|8e-09) 700:1.5e-08(3e-09|2e-08) 1000:2.5e-08(2e-08|2e-08) 2000:1.2e-08(1e-08|2e-09)
+      remainder E by radius (radial|angular): 1:3e-11|3e-09 2:9e-12|9e-10 5:5e-12|4e-10 10:4e-12|2e-10 20:3e-12|7e-11 30:2e-12|6e-11 44:2e-12|5e-11 60:2e-12|4e-11 80:1e-12|5e-11 100:1e-12|8e-11 150:9e-13|4e-11 200:7e-13|4e-11 300:3e-13|4e-11 450:2e-13|3e-11 700:3e-13|3e-11 1000:3e-13|3e-11 2000:2e-13|2e-13
+     (15s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [1]: 1.1998e-07
+==== harmonics 2 ...
+fields and geometry of 2569 radial cells (7s)
+stage 1 (53s) , Om 0.3831607264698
+k=2 max|g| 1.43e-03 ; bound of the interpolation and rounding error (rms per cell): largest 1.7e-11 at r=21.5, median 2.0e-18
+geometry at the fine nodes (44s)
+     circle r = 1100: largest |e1| 8.3e-11 , |e0| 6.3e-13
+k= 2: guaranteed bound 7.399e-08 = main part 7.238e-08 (radial 2.24e-08, angular 6.85e-08) , E 3.3e-10 , defect 3.9e-09 , outside 4.8e-10 , end 1.5e-09 , swirl 0.0e+00
+      error of the data on the axis: 6.6e-12
+      main part by radius: 1:1.8e-11(2e-11|6e-12) 2:1.7e-10(2e-10|4e-11) 5:5.6e-09(5e-10|6e-09) 10:5.3e-08(2e-09|5e-08) 20:4.0e-08(2e-09|4e-08) 30:1.3e-08(2e-09|1e-08) 44:6.5e-09(3e-09|6e-09) 60:4.7e-09(2e-09|4e-09) 80:3.4e-09(2e-09|2e-09) 100:1.0e-08(1e-08|1e-09) 150:1.4e-08(1e-08|7e-10) 200:9.9e-09(1e-08|7e-10) 300:6.1e-09(6e-09|5e-10) 450:5.1e-09(5e-09|3e-11) 700:1.7e-10(2e-10|2e-12) 1000:8.1e-10(8e-10|9e-12)
+      remainder E by radius (radial|angular): 1:1e-12|1e-11 2:3e-12|3e-12 5:4e-12|1e-11 10:4e-12|6e-11 20:1e-12|1e-10 30:9e-13|2e-10 44:8e-13|2e-10 60:4e-13|1e-10 80:2e-13|5e-11 100:4e-13|2e-11 150:4e-13|7e-12 200:2e-13|5e-12 300:8e-14|3e-12 450:6e-14|1e-13 700:2e-14|4e-16 1000:3e-14|2e-15
+     (13s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [2]: 7.3992e-08
+==== harmonics 3 ...
+fields and geometry of 2569 radial cells (7s)
+stage 1 (55s) , Om 0.3831607264698
+k=3 max|g| 1.45e-03 ; bound of the interpolation and rounding error (rms per cell): largest 9.0e-12 at r=23.9, median 4.9e-21
+geometry at the fine nodes (44s)
+     swirl: 8.75e-16 +8.23e-15i (wall) , sum 1.5e-16
+k= 3: guaranteed bound 7.336e-08 = main part 7.296e-08 (radial 1.78e-10, angular 7.28e-08) , E 6.8e-11 , defect 1.7e-09 , outside 1.1e-10 , end 3.7e-10 , swirl 9.6e-15
+      error of the data on the axis: 1.5e-09
+      main part by radius: 1:2.9e-13(3e-13|6e-16) 2:2.8e-11(6e-13|3e-11) 5:7.1e-09(1e-12|7e-09) 10:5.9e-08(6e-12|6e-08) 20:4.0e-08(5e-12|4e-08) 30:1.2e-08(3e-12|1e-08) 44:1.8e-09(1e-11|2e-09) 60:3.3e-10(9e-12|3e-10) 80:7.2e-11(3e-12|7e-11) 100:5.4e-11(9e-12|5e-11) 150:6.1e-11(2e-11|6e-11) 200:3.0e-11(6e-12|3e-11) 300:7.6e-12(8e-12|1e-12) 450:1.8e-10(2e-10|3e-12)
+
+     (11s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [3]: 7.4885e-08
+==== harmonics 4 ...
+fields and geometry of 2083 radial cells (7s)
+stage 1 (53s) , Om 0.3831607264698
+k=4 max|g| 1.35e-03 ; bound of the interpolation and rounding error (rms per cell): largest 4.4e-12 at r=21.5, median 2.5e-21
+k=5 max|g| 1.19e-03 ; bound of the interpolation and rounding error (rms per cell): largest 2.3e-12 at r=24.3, median 3.7e-22
+geometry at the fine nodes (35s)
+k= 4: guaranteed bound 7.687e-08 = main part 7.129e-08 (radial 2.82e-10, angular 7.11e-08) , E 7.1e-11 , defect 6.7e-10 , outside 5.2e-10 , end 5.6e-09 , swirl 0.0e+00
+      error of the data on the axis: 6.2e-13
+      main part by radius: 1:8.2e-13(8e-13|4e-17) 2:1.5e-11(2e-12|1e-11) 5:8.5e-09(2e-12|9e-09) 10:6.0e-08(3e-11|6e-08) 20:3.6e-08(3e-11|4e-08) 30:9.9e-09(2e-11|1e-08) 44:1.4e-09(4e-11|1e-09) 60:2.4e-10(3e-11|2e-10) 80:5.5e-11(1e-11|5e-11) 100:5.5e-11(3e-11|5e-11) 150:9.0e-11(8e-11|3e-11) 200:1.9e-11(2e-11|8e-12) 300:5.6e-11(4e-11|3e-11) 450:3.2e-10(3e-10|2e-10)
+
+     (9s)
+     swirl: 2.76e-16 +6.29e-16i (wall) , sum 3.7e-16
+k= 5: guaranteed bound 6.393e-08 = main part 6.298e-08 (radial 4.20e-10, angular 6.28e-08) , E 6.6e-11 , defect 3.2e-10 , outside 6.2e-10 , end 9.4e-10 , swirl 2.2e-14
+      error of the data on the axis: 2.2e-10
+      main part by radius: 1:1.1e-12(1e-12|4e-17) 2:5.8e-12(2e-12|5e-12) 5:8.1e-09(3e-12|8e-09) 10:5.4e-08(1e-10|5e-08) 20:3.0e-08(1e-10|3e-08) 30:7.6e-09(8e-11|8e-09) 44:9.8e-10(1e-10|1e-09) 60:2.0e-10(1e-10|1e-10) 80:4.9e-11(3e-11|3e-11) 100:5.4e-11(5e-11|3e-11) 150:1.4e-10(1e-10|1e-11) 200:2.8e-11(3e-11|2e-12) 300:2.8e-10(3e-10|1e-12)
+
+     (8s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [4, 5]: 1.0012e-07
+==== harmonics 6 ...
+fields and geometry of 2083 radial cells (7s)
+stage 1 (53s) , Om 0.3831607264698
+k=6 max|g| 1.01e-03 ; bound of the interpolation and rounding error (rms per cell): largest 1.1e-12 at r=23.1, median 0.0e+00
+k=7 max|g| 7.97e-04 ; bound of the interpolation and rounding error (rms per cell): largest 5.2e-13 at r=24.3, median 0.0e+00
+k=8 max|g| 4.95e-04 ; bound of the interpolation and rounding error (rms per cell): largest 2.2e-13 at r=24.3, median 0.0e+00
+geometry at the fine nodes (35s)
+k= 6: guaranteed bound 5.063e-08 = main part 4.928e-08 (radial 7.66e-10, angular 4.92e-08) , E 1.2e-10 , defect 1.4e-10 , outside 1.4e-09 , end 1.3e-09 , swirl 0.0e+00
+      error of the data on the axis: 1.0e-13
+      main part by radius: 1:1.6e-12(2e-12|3e-17) 2:3.3e-12(3e-12|2e-12) 5:5.4e-09(5e-12|5e-09) 10:4.3e-08(3e-10|4e-08) 20:2.2e-08(4e-10|2e-08) 30:5.2e-09(2e-10|5e-09) 44:1.1e-09(3e-10|1e-09) 60:6.5e-10(3e-10|6e-10) 80:1.6e-10(6e-11|2e-10) 100:7.0e-11(4e-11|6e-11) 150:1.3e-10(1e-10|3e-12) 200:3.0e-10(3e-10|2e-13)
+
+     (7s)
+     swirl: 2.29e-16 -6.75e-16i (wall) , sum 2.5e-16
+k= 7: guaranteed bound 3.395e-08 = main part 3.318e-08 (radial 1.29e-09, angular 3.31e-08) , E 2.1e-10 , defect 4.2e-09 , outside 5.8e-10 , end 3.9e-10 , swirl 1.4e-14
+      error of the data on the axis: 3.6e-11
+      main part by radius: 1:7.3e-13(7e-13|7e-16) 2:1.4e-12(1e-12|4e-13) 5:2.7e-09(5e-12|3e-09) 10:2.9e-08(6e-10|3e-08) 20:1.5e-08(9e-10|2e-08) 30:3.6e-09(5e-10|4e-09) 44:9.1e-10(3e-10|8e-10) 60:5.9e-10(4e-10|4e-10) 80:9.6e-11(7e-11|7e-11) 100:3.2e-11(3e-11|1e-11) 150:8.7e-11(9e-11|7e-13) 200:1.1e-10(1e-10|1e-12)
+
+     (6s)
+k= 8: guaranteed bound 1.912e-08 = main part 1.885e-08 (radial 1.89e-09, angular 1.87e-08) , E 2.2e-11 , defect 2.5e-11 , outside 4.1e-10 , end 2.7e-10 , swirl 0.0e+00
+      error of the data on the axis: 1.4e-14
+      main part by radius: 1:6.3e-13(6e-13|1e-16) 2:1.1e-12(1e-12|7e-14) 5:1.0e-09(5e-12|1e-09) 10:1.6e-08(9e-10|2e-08) 20:9.1e-09(1e-09|9e-09) 30:1.9e-09(7e-10|2e-09) 44:3.7e-10(3e-10|2e-10) 60:4.6e-10(5e-10|2e-11) 80:5.8e-11(6e-11|4e-12) 100:1.8e-11(2e-11|7e-12) 150:8.6e-11(9e-11|1e-12)
+
+     (6s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [6, 7, 8]: 6.3909e-08
+==== harmonics 9 ...
+fields and geometry of 2083 radial cells (7s)
+stage 1 (56s) , Om 0.3831607264698
+k=9 max|g| 2.56e-04 ; bound of the interpolation and rounding error (rms per cell): largest 9.4e-14 at r=21.1, median 0.0e+00
+k=10 max|g| 1.16e-04 ; bound of the interpolation and rounding error (rms per cell): largest 4.0e-14 at r=21.1, median 0.0e+00
+k=11 max|g| 4.59e-05 ; bound of the interpolation and rounding error (rms per cell): largest 1.6e-14 at r=21.1, median 0.0e+00
+geometry at the fine nodes (36s)
+     swirl: 2.12e-16 -3.49e-16i (wall) , sum 2.4e-16
+k= 9: guaranteed bound 1.028e-08 = main part 9.383e-09 (radial 2.33e-09, angular 9.06e-09) , E 2.0e-11 , defect 2.8e-10 , outside 7.8e-10 , end 8.4e-10 , swirl 1.4e-14
+      error of the data on the axis: 5.3e-12
+      main part by radius: 1:2.1e-12(2e-12|2e-15) 2:3.6e-12(4e-12|9e-14) 5:3.2e-10(6e-12|3e-10) 10:7.8e-09(1e-09|8e-09) 20:5.1e-09(2e-09|5e-09) 30:1.2e-09(8e-10|9e-10) 44:2.8e-10(3e-10|7e-11) 60:4.1e-10(4e-10|7e-12) 80:4.0e-11(4e-11|1e-12) 100:3.4e-11(3e-11|6e-13) 150:1.8e-10(2e-10|6e-12)
+
+     (5s)
+k=10: guaranteed bound 4.890e-09 = main part 4.540e-09 (radial 2.45e-09, angular 3.81e-09) , E 7.2e-12 , defect 3.8e-12 , outside 4.4e-10 , end 3.3e-10 , swirl 0.0e+00
+      error of the data on the axis: 1.7e-15
+      main part by radius: 1:5.9e-13(6e-13|4e-18) 2:1.0e-12(1e-12|2e-15) 5:8.5e-11(4e-12|8e-11) 10:3.3e-09(1e-09|3e-09) 20:2.9e-09(2e-09|2e-09) 30:9.2e-10(8e-10|4e-10) 44:2.0e-10(2e-10|3e-11) 60:2.9e-10(3e-10|2e-12) 80:2.1e-11(2e-11|3e-13) 100:5.3e-11(5e-11|1e-13)
+
+     (5s)
+     swirl: 7.06e-17 -7.17e-17i (wall) , sum 3.9e-17
+k=11: guaranteed bound 6.204e-09 = main part 3.998e-09 (radial 2.29e-09, angular 3.27e-09) , E 2.2e-10 , defect 4.1e-09 , outside 2.6e-10 , end 1.3e-10 , swirl 2.2e-15
+      error of the data on the axis: 7.3e-13
+      main part by radius: 1:2.5e-13(3e-13|3e-15) 2:4.7e-13(4e-13|2e-13) 5:2.0e-11(3e-12|2e-11) 10:1.7e-09(1e-09|1e-09) 20:3.3e-09(2e-09|3e-09) 30:1.4e-09(7e-10|1e-09) 44:1.3e-10(1e-10|3e-11) 60:1.9e-10(2e-10|4e-12) 80:1.0e-11(1e-11|1e-12) 100:1.9e-11(2e-11|2e-12)
+
+     (5s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [9, 10, 11]: 1.2970e-08
+==== harmonics 12 ...
+fields and geometry of 2083 radial cells (7s)
+stage 1 (55s) , Om 0.3831607264698
+k=12 max|g| 1.61e-05 ; bound of the interpolation and rounding error (rms per cell): largest 6.8e-15 at r=21.1, median 0.0e+00
+k=13 max|g| 6.54e-06 ; bound of the interpolation and rounding error (rms per cell): largest 2.8e-15 at r=21.1, median 0.0e+00
+k=14 max|g| 1.69e-06 ; bound of the interpolation and rounding error (rms per cell): largest 1.1e-15 at r=21.5, median 0.0e+00
+geometry at the fine nodes (36s)
+k=12: guaranteed bound 2.081e-09 = main part 2.015e-09 (radial 1.95e-09, angular 4.77e-10) , E 1.4e-12 , defect 5.8e-13 , outside 1.2e-10 , end 6.2e-11 , swirl 0.0e+00
+      error of the data on the axis: 2.3e-16
+      main part by radius: 1:7.4e-14(7e-14|7e-18) 2:1.3e-13(1e-13|5e-16) 5:4.8e-12(3e-12|4e-12) 10:1.0e-09(1e-09|3e-10) 20:1.6e-09(2e-09|3e-10) 30:5.8e-10(6e-10|6e-11) 44:7.8e-11(8e-11|3e-12) 60:1.1e-10(1e-10|2e-13) 80:4.4e-12(4e-12|3e-14) 100:5.0e-12(5e-12|5e-15)
+
+     (5s)
+     swirl: 1.55e-17 -1.27e-17i (wall) , sum 2.4e-18
+k=13: guaranteed bound 2.795e-09 = main part 1.990e-09 (radial 1.55e-09, angular 1.25e-09) , E 1.2e-10 , defect 1.7e-09 , outside 6.3e-11 , end 3.2e-11 , swirl 1.3e-16
+      error of the data on the axis: 1.0e-13
+      main part by radius: 1:3.1e-14(3e-14|5e-15) 2:2.2e-13(6e-14|2e-13) 5:3.5e-12(3e-12|2e-12) 10:1.2e-09(8e-10|9e-10) 20:1.5e-09(1e-09|8e-10) 30:4.2e-10(4e-10|6e-11) 44:4.4e-11(4e-11|1e-12) 60:5.3e-11(5e-11|5e-13) 80:1.8e-12(2e-12|1e-13) 100:1.9e-12(2e-12|4e-13)
+
+     (4s)
+k=14: guaranteed bound 1.170e-09 = main part 1.156e-09 (radial 1.15e-09, angular 4.35e-11) , E 7.2e-13 , defect 8.8e-14 , outside 3.6e-11 , end 1.3e-11 , swirl 0.0e+00
+      error of the data on the axis: 3.1e-17
+      main part by radius: 1:1.4e-14(1e-14|1e-17) 2:4.1e-14(4e-14|1e-15) 5:2.8e-12(3e-12|1e-13) 10:5.8e-10(6e-10|3e-11) 20:9.6e-10(1e-09|3e-11) 30:2.9e-10(3e-10|7e-12) 44:2.3e-11(2e-11|3e-13) 60:1.9e-11(2e-11|1e-14) 80:1.0e-12(1e-12|1e-15)
+
+     (4s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [12, 13, 14]: 3.6761e-09
+==== harmonics 15 ...
+fields and geometry of 2083 radial cells (7s)
+stage 1 (54s) , Om 0.3831607264698
+k=15 max|g| 1.12e-06 ; bound of the interpolation and rounding error (rms per cell): largest 4.4e-16 at r=21.9, median 0.0e+00
+k=16 max|g| 3.67e-07 ; bound of the interpolation and rounding error (rms per cell): largest 1.3e-16 at r=21.5, median 0.0e+00
+k=17 max|g| 9.12e-08 ; bound of the interpolation and rounding error (rms per cell): largest 3.4e-17 at r=22.3, median 0.0e+00
+geometry at the fine nodes (36s)
+     swirl: 1.21e-17 -6.04e-18i (wall) , sum 3.7e-18
+k=15: guaranteed bound 1.821e-08 = main part 1.061e-08 (radial 8.18e-10, angular 1.06e-08) , E 7.4e-10 , defect 1.4e-08 , outside 6.5e-12 , end 1.9e-12 , swirl 2.0e-16
+      error of the data on the axis: 1.4e-14
+      main part by radius: 1:1.0e-14(1e-15|1e-14) 2:5.2e-13(4e-14|5e-13) 5:7.6e-12(3e-12|7e-12) 10:2.3e-09(4e-10|2e-09) 20:8.5e-09(7e-10|8e-09) 30:5.9e-09(2e-10|6e-09) 44:4.7e-10(1e-11|5e-10) 60:1.4e-11(3e-12|1e-11) 80:1.6e-13(1e-13|1e-13)
+
+     (4s)
+k=16: guaranteed bound 5.977e-10 = main part 5.961e-10 (radial 4.04e-10, angular 4.38e-10) , E 2.9e-11 , defect 1.0e-14 , outside 2.5e-12 , end 7.5e-13 , swirl 0.0e+00
+      error of the data on the axis: 2.5e-18
+      main part by radius: 1:2.1e-16(2e-16|2e-17) 2:2.5e-14(2e-14|3e-15) 5:2.4e-12(2e-12|3e-13) 10:2.2e-10(2e-10|9e-11) 20:5.0e-10(3e-10|4e-10) 30:2.4e-10(1e-10|2e-10) 44:1.7e-11(5e-12|2e-11) 60:6.0e-13(3e-13|5e-13) 80:7.5e-15(7e-15|6e-16)
+
+     (4s)
+     swirl: 2.17e-19 +1.87e-18i (wall) , sum 3.3e-19
+k=17: guaranteed bound 1.649e-09 = main part 8.819e-10 (radial 9.34e-11, angular 8.76e-10) , E 6.3e-11 , defect 1.3e-09 , outside 1.2e-12 , end 3.7e-13 , swirl 1.7e-17
+      error of the data on the axis: 1.4e-15
+      main part by radius: 1:1.5e-15(1e-16|2e-15) 2:5.6e-14(5e-15|6e-14) 5:6.8e-13(5e-13|4e-13) 10:2.3e-10(4e-11|2e-10) 20:6.8e-10(8e-11|7e-10) 30:5.1e-10(3e-11|5e-10) 44:3.5e-11(1e-12|3e-11) 60:7.2e-13(2e-14|7e-13)
+
+     (4s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [15, 16, 17]: 1.8290e-08
+==== ends
+harmonic 0, r = 199297: |J0|, |J0_t|, |J0_tt| = 5.3e-16 3.1e-12 5.6e-08 ; |J1|, |J1_t|, |J1_tt| = 1.1e-13 2.4e-10 1.4e-04 (L2 on the half circle) ; change of the residual at most 9.7e-10
+harmonic 1, r = 2600.31: |J0|, |J0_t|, |J0_tt| = 2.4e-15 3.3e-14 6.2e-13 ; |J1|, |J1_t|, |J1_tt| = 2.5e-15 4.1e-14 2.8e-10 (L2 on the half circle) ; change of the residual at most 1.5e-12
+harmonic 2, r = 1100.47: |J0|, |J0_t|, |J0_tt| = 1.9e-18 3.0e-17 9.8e-16 ; |J1|, |J1_t|, |J1_tt| = 1.8e-18 3.0e-17 6.9e-15 (L2 on the half circle) ; change of the residual at most 1.7e-15
+harmonic 3, r = 700.072: |J0|, |J0_t|, |J0_tt| = 3.4e-20 4.8e-19 8.1e-18 ; |J1|, |J1_t|, |J1_tt| = 4.3e-20 7.1e-19 4.1e-15 (L2 on the half circle) ; change of the residual at most 3.7e-17
+sum 9.7e-10
+p0 -0.7025745446, N=8 ; largest order-2 coefficient (exactly zero in theory): 2.6e-18 ; sizes of l_nj and of their values at the end: 1,0:9.8e-01/3e-15 2,0:5.4e+00/3e-13 2,1:1.2e-01/6e-16 3,0:6.5e+00/8e-13 3,1:3.4e-01/7e-16 4,0:2.3e+02/1e-11 4,1:5.2e+00/3e-12 4,2:4.6e-02/4e-16 5,0:4.6e+02/6e-11 5,1:1.1e+01/3e-12 5,2:1.7e-01/5e-16 6,0:9.5e+03/7e-11 6,1:2.5e+02/3e-10 6,2:4.9e+00/9e-12 6,3:2.2e-02/3e-16 7,0:2.7e+04/7e-09 7,1:6.5e+02/4e-10 7,2:1.3e+01/7e-12 7,3:1.0e-01/1e-15 8,0:1.5e+06/5e-07 8,1:9.0e+03/4e-08 8,2:2.4e+02/1e-09 8,3:4.6e+00/2e-11 8,4:1.2e-02/5e-16
+r > 199297: bound of |F_ext| : axis force 3.19e-13 , transverse part 1.90e-15 , lower order 2.74e-14
+largest terms (a,j: axis moment, norm of Rh, max of e at s_R): 3,0: -3.9e-21 1.3e-20 1.5e-13 ; 4,0: -1.9e-23 1.4e-22 1.2e-16 ; 4,1: -3.1e-29 3.6e-23 3.9e-16 ; 11,0: -2.6e-23 2.3e-23 3.3e-20 ; 6,1: 4.3e-26 2.3e-24 1.0e-19 ; 6,0: -3.3e-26 1.9e-24 9.7e-19 ; 11,1: -8.0e-24 1.6e-24 5.2e-22 ; 5,0: 1.0e-24 7.0e-25 1.1e-18 ; 12,0: 1.2e-24 4.5e-25 6.9e-23 ; 11,2: 3.6e-25 2.2e-25 1.6e-22 ; 5,1: -1.6e-26 9.2e-26 2.1e-18 ; 11,3: -1.0e-25 3.7e-26 8.7e-24
+harmonic 1 beyond r = 199297: |u| <= 5.08e-08/r , |om_0| <= 4.26/r , contribution to the dual norm <= 6.32e-13
+harmonic 2 beyond r = 199297: |u| <= 6.49e-11/r , |om_0| <= 4.26/r , contribution to the dual norm <= 8.08e-16
+harmonic 3 beyond r = 199297: |u| <= 3.91e-13/r , |om_0| <= 4.26/r , contribution to the dual norm <= 4.86e-18

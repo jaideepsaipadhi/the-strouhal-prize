@@ -84,6 +84,17 @@ def pack(Gs):
     gi,gd,keep=[],[],[]
     for g in Gs: q=[g['comp'],g['i0']]+[g['D'][a-b,b] for a in range(5) for b in range(a+1)]+g['BR']+g['XR']+g['BX']+g['XX']+[g['jx']]+[g['DE'][a-b,b] for a in range(5) for b in range(a+1)];keep.append(q);gi+=[len(g['comp']),g['NR'],g['NX'],0];gd+=[v.ctypes.data for v in q]
     return np.array(gi,np.int64),(P_*len(gd))(*gd),keep
+# cut-off of the functionals (cert9.py: ChiF): 1 - x^3 (10 - 15 x + 6 x^2) between two knots
+_c=[np.load(f)['chi'] for f in MD if 'chi' in np.load(f).files];CHI=np.zeros((NE,m,3));CHI[:,:,0]=1;CHM=np.zeros((NE,2,len(RH),3));CHM[...,0]=1
+if _c:
+    ra,rb=[float(rk[np.argmin(abs(rk-v))]) for v in _c[0]];assert abs(ra/_c[0][0]-1)<1e-9 and abs(rb/_c[0][1]-1)<1e-9;xa,L_c=np.log(ra),np.log(rb/ra);poly=lambda x,s=1:(1+s*x**3*(10+s*15*x+6*x*x),s*(30*x**2+s*60*x**3+30*x**4)/L_c,s*(60*x+s*180*x**2+120*x**3)/L_c**2)
+    for e in range(NE):
+        lo,hi=kn[e],kn[e+1]
+        if hi<=xa+1e-12: continue
+        if lo>=xa+L_c-1e-12: CHI[e]=0;CHM[e]=0;continue
+        CHI[e]=np.stack(poly((lo+(hi-lo)*(1+s_)/2-xa)/L_c,-1),1)
+        for md in range(2):
+            for i,R in enumerate(RH): x=(.5*(lo+hi)-xa+(hi-lo)/2*((R+1/R)/2 if md==0 else 1))/L_c;CHM[e,md,i]=poly(x,1)
 RT,EA,EL,SA,CA,MR,MA,S2,C2,XT,RHO,MX,_=O.T;PQ=np.ascontiguousarray(O.wk.PQ.astype(float));ab=lambda Q:np.ascontiguousarray(np.hypot(Q[:3,...,0],Q[:3,...,1])*(1+1e-12));rl=np.exp(kn[:-1]);cr=np.stack([.5*(kn[1:]+kn[:-1]),.5*np.diff(kn)],1);lw=np.ascontiguousarray(np.concatenate([lag(s_,-np.ones(1)),lag(s_,np.ones(1))]));Lam=float(max(abs(lw[0]).sum(),abs(lw[1]).sum()))*(1+1e-9)
 NG=np.array([NE if k==0 else int((rl<O.R[k]*(1-1e-12)).sum()) for k in KS],np.int32);fc=np.array([next((e for e in range(NE) if rl[e]>=O.R[k]*(1-1e-12)),-1) if k else -1 for k in KS],np.int32);NB=int(os.environ.get('NB','2'));TF=[a.astype(float) for a in geo914.tables(O.kn,sf,O.nxi)[:3]];log('ready (%.0fs)'%(time.time()-t0));hb=np.diff(kn);gA=pack(O.G);RES={}
 if os.path.exists(OUT): q_=np.load(OUT);RES={int(k):v for k,v in zip(q_['i'],q_['b'])}
@@ -96,7 +107,7 @@ for b0 in range(0,len(IL),NB):
     I=[i for i in IL[b0:b0+NB]];nb=len(I);t1=time.time();GC=[[grp(('c',a),Z,i,True) for a,Z in enumerate(ZA)] for i in I];GM=[[grp(('m',a),Z,i,False) for a,Z in enumerate(ZM)] for i in I];pc,pm=pack(sum(GC,[])),pack(sum(GM,[]));nk=len(KS)
     XTc=np.zeros((nb,)+XT.shape);MXc=np.zeros((nb,)+MX.shape);XTc[:,:,:,5:15]=XT[None,:,:,5:15];XTc[...,20]=XT[None,...,20];MXc[...,5:15]=MX[None,...,5:15];MXc[...,20]=MX[None,...,20];XTc[...,15:20]=np.tensordot(PAR[I],XTT,1);MXc[...,15:20]=np.tensordot(abs(PAR[I]),MXT,1)*(1+1e-9);PQc=np.ascontiguousarray(np.stack([sum(PAR[i,j]*WT[j].PQ.astype(float) for j in range(NW)) for i in I]));PAc=np.ascontiguousarray(np.stack([ab(q) for q in PQc]))
     Gr=[np.zeros((2,int(NG[a])*m,M2),np.float32) for _ in range(nb) for a in range(nk)];Gp=(P_*len(Gr))(*[g.ctypes.data for g in Gr]);er=np.zeros((nb,nk,NE,nx));ax=np.zeros((nb,nk,NE*m,4));axe=np.zeros((nb,nk,NE,2));out=np.zeros((nb,KO+1,NE,nx));fe=np.zeros((nb,nk,2,m,M2));d=ctypes.c_double;I_=ctypes.c_int;rh=np.array(RH);ko=np.array(KS,np.int32);dOm=np.ascontiguousarray(WF[I]);cc=np.ascontiguousarray
-    cso.rgcert(I_(m),I_(nx),I_(NE),ptr(O.xg),ptr(cc(RT)),ptr(cc(RHO)),ptr(cc(S2)),ptr(cc(C2)),ptr(O.ET),ptr(cc(EA)),ptr(cc(EL)),ptr(cc(SA)),ptr(cc(CA)),ptr(cc(MR)),ptr(cc(MA)),ptr(O.ME),ptr(cr),I_(len(rh)),ptr(rh),I_(O.wk.nlow),I_(len(O.G)),ptr(gA[0]),gA[1],ptr(cc(XT)),ptr(PQ),ptr(cc(MX)),ptr(ab(PQ)),I_(nb),I_(len(ZA)),ptr(pc[0]),pc[1],ptr(XTc),ptr(PQc),ptr(MXc),ptr(PAc),I_(len(ZM)),ptr(pm[0]),pm[1],d(Om),ptr(dOm),I_(nk),ptr(ko),ptr(NG),Gp,ptr(er),ptr(ax),ptr(axe),ptr(out),ptr(fe),ptr(fc),ptr(O.R),ptr(rl),ptr(w_),I_(KO),ptr(lw),d(Lam),d(600.))
+    cso.rgcert(I_(m),I_(nx),I_(NE),ptr(O.xg),ptr(cc(RT)),ptr(cc(RHO)),ptr(cc(S2)),ptr(cc(C2)),ptr(O.ET),ptr(cc(EA)),ptr(cc(EL)),ptr(cc(SA)),ptr(cc(CA)),ptr(cc(MR)),ptr(cc(MA)),ptr(O.ME),ptr(cr),I_(len(rh)),ptr(rh),I_(O.wk.nlow),I_(len(O.G)),ptr(gA[0]),gA[1],ptr(cc(XT)),ptr(PQ),ptr(cc(MX)),ptr(ab(PQ)),I_(nb),I_(len(ZA)),ptr(pc[0]),pc[1],ptr(XTc),ptr(PQc),ptr(MXc),ptr(PAc),I_(len(ZM)),ptr(pm[0]),pm[1],ptr(CHI),ptr(CHM),d(Om),ptr(dOm),I_(nk),ptr(ko),ptr(NG),Gp,ptr(er),ptr(ax),ptr(axe),ptr(out),ptr(fe),ptr(fc),ptr(O.R),ptr(rl),ptr(w_),I_(KO),ptr(lw),d(Lam),d(600.))
     log('stage 1 for the solutions %s (%.0fs) ; largest interpolation error %.1e of max|g| %.1e'%(I,time.time()-t1,er.max(),max(abs(g).max() for g in Gr)));del XTc,MXc
     for b,i in enumerate(I):
         v=View();v.kn,v.nxi,v.xg,v.R,v.T,v.G=O.kn,O.nxi,O.xg,O.R,O.T,GC[b];v.GW=[(g,1.) for g in GC[b]]+[(g,-1.) for g in GM[b]];res=np.zeros(KO+1);so_=sys.stdout

@@ -92,14 +92,14 @@ The test spaces of 912 gave ‖F‖ ≈ 5·10⁻⁸. The estimate from above was
 
 1. *Harmonic 0 far from the cylinder.* For r > 1,000 the splines also had to represent parts of size 1: the correction −2 sin θ + r^{−1} sin θ of the uniform stream and the explicit wake with its switch. The angular cells outside the wake are long there. This alone gave 5.7·10⁻⁶. The new explicit part contains these terms exactly (914 §2), and harmonic 0 has its own mesh with 104 angular intervals.
 2. *Harmonics above the last one.* The orbit of 912 had 14 oscillating harmonics. The products in the equation also force harmonic 15, 16, … . For these harmonics nothing can be integrated twice, and only the crude bound 2C₀^{−1/2}‖f_k‖ is left. It gave 8.0·10⁻⁷ for k = 15 and 2.0·10⁻⁷ for k = 16. The true dual norm is much smaller, because a field with such short waves is also controlled by ∇z. Instead of a better bound the orbit now has 17 harmonics.
-3. *The outflow end.* At the end of the mesh the splines are forced to zero, but the true correction of the explicit wake is not zero there, only small (10⁻¹⁰). Galerkin's method answers with oscillations from node to node that travel far upstream. In the stream function they are invisible. In the norm they cost 5·10⁻⁷, because the weight of harmonic 0 grows like r^{1/4} ln r. The mesh of harmonic 0 now ends at r = 2·10⁵ instead of 2·10⁴. Then the forced zero is harmless.
+3. *The outflow end.* At the end of the mesh the splines are forced to zero, but the true correction of the explicit wake is not zero there, only small (10⁻¹⁰). Galerkin's method answers with oscillations from node to node that travel far upstream. In the stream function they are invisible. In the norm they cost 5·10⁻⁷, because the weight of harmonic 0 grows like r^{1/4} ln r. The mesh of harmonic 0 now ends at r = 2·10⁵ instead of 2·10⁴, and what is left of the oscillation (2·10⁻¹¹) is removed by a filter in the radial index. This is legitimate, because no property of the coefficients is needed (Remark 3).
 
 ## 6. The orbit once more
 Splines of degree 11 on the following meshes (`orb9.py`; the map is that of 914 §2).
 
 | harmonics | radial steps at r = 1, 10, 40, 100, 300 | angular intervals | end r = |
 |---|---|---|---|
-| 0 | 0.054, 0.30, 0.80, 0.96, 2.9 | 104 | 201,300 |
+| 0 | 0.054, 0.30, 0.80, 0.96, 2.9 | 104 | 199,300 |
 | 1, 2 | 0.109, 0.60, 0.80, 0.96, 1.6 | 52 | 2,600 and 1,100 |
 | 3, 4, 5 | 0.054, 0.30, 0.40, 0.48, 0.80 | 52 | 700, 470, 355 |
 | 6, 7, 8 | the same | 52 | 275, 235, 200 |
@@ -107,9 +107,11 @@ Splines of degree 11 on the following meshes (`orb9.py`; the map is that of 914 
 | 12, 13, 14 | the same | 52 | 115, 105, 95 |
 | 15, 16, 17 | the same | 52 | 92, 85, 78 |
 
-Newton's method runs over the groups one after another, as in 912. The last steps for harmonic 0 use rows that are computed in extended precision from the strong form (`rows914.py`). This is iterative refinement: the matrix is only accurate to 10⁻⁶, but the equations hold to 10⁻¹⁵ afterwards. It was necessary, because the weight of harmonic 0 far out turns an error of 10⁻¹³ in an equation into 10⁻⁷ in the norm.
+Newton's method runs over the groups one after another, as in 912. Two things had to be added at this level of accuracy.
+- *The mean flow and harmonics 1, 2 must be corrected together.* The orbit is almost neutral to changes of its amplitude. A change of 10⁻⁸ in the mean flow alone therefore gives a much larger residual in harmonic 1. A joint correction on a coarse mesh (every second knot, 26 angular intervals, `gC` in `run914/mesh9.sh`) takes three minutes instead of thirty. It is kept as a small extra file, because the knots are nested.
+- *Rows in extended precision.* The last steps for harmonic 0 use rows that are computed from the strong form with 64-bit mantissa (`rows914.py`). This is iterative refinement. It was necessary, because the weight of harmonic 0 far out turns an error of 10⁻¹³ in an equation into 10⁻⁷ in the norm.
 
-The period is unchanged: Ω = 0.38316072645.
+The period is unchanged: Ω = 0.38316072647.
 
 ## Files
-`scripts/a908/`: `rig9.py`, `rg.c`, `geo914.py` (evaluation of the estimate, see 914), `orb9.py` (the orbit), `wakeorb.py` (explicit part of the second kind), `rows914.py` (rows in extended precision), `absorb.py`, `remesh.py`, `refine.py`, `smooth.py` (changes of the mesh or of the form), `check914.py` (strong form against weak form), `run914/` (meshes and run scripts).
+`scripts/a908/`: `rig9.py`, `rg.c`, `geo914.py` (evaluation of the estimate, see 914), `orb9.py` (the orbit), `wakeorb.py` (explicit part of the second kind), `rows914.py` (rows in extended precision), `absorb.py`, `remesh.py`, `refine.py`, `move0.py`, `filter914.py` (changes of the mesh or of the form), `check914.py` (strong form against weak form), `run914/` (meshes and run scripts).
