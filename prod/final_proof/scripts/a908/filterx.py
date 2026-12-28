@@ -1,0 +1,5 @@
+"""915: filter914.py for the approximate solutions: removes the node-to-node oscillation of harmonic 0 (all fields of the file) far out.    filterx.py FILE OUT ra rb p"""
+import sys,numpy as np;f,o,ra,rb,p=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5]);q=dict(np.load(f));c=q['c'][:,:,:,0].copy();P=int(q['PD']);kn=np.log(q['rk']);t=np.r_[[kn[0]]*P,kn,[kn[-1]]*P];g=np.array([t[i+1:i+P+1].mean() for i in range(c.shape[1])]);h=c.copy();assert int(q['ks'][0])==0
+for _ in range(p): v=h.copy();v[:,1:-1]=(2*h[:,1:-1]-h[:,2:]-h[:,:-2])/4;v[:,0]=v[:,-1]=0;h=v
+u=np.clip((g-np.log(ra))/np.log(rb/ra),0,1);b=u**4*(35-84*u+70*u**2-20*u**3);last=int(np.where(abs(c).max((0,2))>0)[0].max());d=b[None,:,None]*h;d[:,last+1:]=0;q['c'][:,:,:,0]=c-d;np.savez(o,**q);r=np.exp(g);s=np.sqrt(np.load('/tmp/w909/cl_h.npz')['beta'][:c.shape[0]])[:,None,None]
+print('removed (times beta^1/2): '+' '.join('%g:%.0e'%(lo,abs(s*d)[:,(r>=lo)&(r<hi)].max()) for lo,hi in zip([800,1500,3000,6000,1e4,3e4,1e5,3e5,1e6],[1500,3000,6000,1e4,3e4,1e5,3e5,1e6,1e9]) if ((r>=lo)&(r<hi)).any()))

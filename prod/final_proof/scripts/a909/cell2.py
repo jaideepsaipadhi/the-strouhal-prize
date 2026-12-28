@@ -128,7 +128,7 @@ class Cells:
     def low(s,m_,H,rr,tt,b,wh):
         """form at the points, harmonics above K1 eliminated"""
         C,PM=cform(m_,rr,tt,b,maps=True);PM=[q[:,:H][:,:,:,:H] for q in PM];N=m_.N;n=len(rr);lo,hi=np.arange(H),np.arange(H,N)
-        if TAILK and ONLY is None:                                                        # Lemma K: harmonics beyond KM, all at once
+        if TAILK and ONLY is None and m_.KM>0:                                            # (KM = 0: steady flow, steady harmonic only)   Lemma K: harmonics beyond KM, all at once
             p1,p2,dk=tailk.tail(tailk.maxima(b,m_.ph),m_.KM,rr);q=dk.min();top=np.where(m_.k>m_.KM-KB)[0]
             if q<s.tmin: s.tmin=q;s.tw=wh
             assert top.min()>=H,'KM must be at least K1+KB'
@@ -223,6 +223,12 @@ def radial(ra,rb,hf):
     r=[ra]
     while r[-1]<rb: r.append(r[-1]+hf*np.interp(r[-1],TX,TY))
     r=np.array(r);n=len(r)-1;t=np.log(r/ra)*np.log(rb/ra)/np.log(r[-1]/ra);return ra*np.exp(t)
+def PSIH(r):
+    """env PSIH: a number, or a profile 'r1:v1,r2:v2' (v1 up to r1, ...)"""
+    for a in os.environ.get('PSIH','.35').split(','):
+        a=a.split(':')
+        if len(a)==1 or r<=float(a[0]): return float(a[-1])
+    return float(a[-1])
 def angular(rk,hf,g0=None):
     """nested angular grids: bisected in the wake (|y| < YW) where r dtheta exceeds the table, elsewhere allowed to be larger ; far out all lengths grow like sqrt(r)"""
     out=[];g=np.array([float(v) for v in os.environ.get('TH0','0,.35,.7,1.05,1.4,1.8,2.2,2.65,3.14159265358979').split(',')]) if g0 is None else np.array(g0);g[-1]=np.pi
@@ -230,7 +236,7 @@ def angular(rk,hf,g0=None):
         r=.5*(rk[j]+rk[j+1]);ht=hf*(np.interp(r,TX,TT_) if r<600 else 4.5*np.sqrt(r/600));YW=E_('YW',4.)*max(1,np.sqrt(r/400))
         while True:
             y=r*np.sin(np.minimum(g[:-1],np.pi/2));h=r*np.diff(g);lim=ht*np.maximum(1,(y/YW)**1.0) if r>4 else np.full(len(h),ht*1.0);e2=np.maximum(epst(np.full(len(h),r),g[:-1])[3],epst(np.full(len(h),r),g[1:])[3]);b=h>1.35*lim
-            ee=np.min([epst(np.full(len(h),r),g[:-1]+c*np.diff(g))[0] for c in (0,.5,1)],0);b|=np.diff(g)>np.sqrt(E_('PSIH',.35)*48*2*ee/np.maximum(1.5*e2,1e-6))
+            ee=np.min([epst(np.full(len(h),r),g[:-1]+c*np.diff(g))[0] for c in (0,.5,1)],0);b|=np.diff(g)>np.sqrt(PSIH(r)*48*2*ee/np.maximum(1.5*e2,1e-6))
             if not b.any(): break
             g=np.sort(np.r_[g,.5*(g[1:]+g[:-1])[b]])
         out.append(g.copy())
@@ -246,7 +252,10 @@ if __name__=='__main__':
     FN=os.environ.get('FUN');bd=None
     if FN:
         from modefun import ModeFun
-        c0,c1=[float(v) for v in os.environ.get('FCUT','200,290').split(',')];MF=ModeFun(FN,E_('LMAX',.05),E_('BMARG',.05),(c0,c1),E_('BREL',.1));CE.fun=MF;CE.nf=MF.n;bd=-np.diag(1/(2*MF.beta))*1.;log('functionals: %d (cut-off %g-%g)'%(MF.n,c0,c1))
+        c0,c1=[float(v) for v in os.environ.get('FCUT','200,290').split(',')]
+        if os.environ.get('MODES9'): from flow9 import ModeFun9;MF=ModeFun9(os.environ['MODES9'].split(','),FN,E_('BREL',.45),E_('BMARG',.029));c0,c1=np.exp(MF.a),np.exp(MF.b)
+        else: MF=ModeFun(FN,E_('LMAX',.05),E_('BMARG',.05),(c0,c1),E_('BREL',.1))
+        CE.fun=MF;CE.nf=MF.n;bd=-np.diag(1/(2*MF.beta))*1.;log('functionals: %d (cut-off %g-%g)'%(MF.n,c0,c1))
     CE.n0=n0
     neg,S=run(CE,rk,thg,swirl=sw,outer='K' if SV else OUT,left='S' if LD else 'W' if RA<1.0001 else 'N',S0=S0)
     if SV: (S,g,Hn)=S;np.savez(SV,S=S,th=g,H=Hn,neg=n0+sum(neg)+CE.interior_neg,r=RB,nB=CE.nf,beta=MF.beta if FN else np.zeros(0))

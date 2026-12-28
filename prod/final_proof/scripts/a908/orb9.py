@@ -18,7 +18,28 @@ g_=open('gsolve.py').read();i_=lambda t:g_.index(t)
 exec(g_[i_("def real(rows):"):i_("def weak(x,d,i):")]);sv_=g_[i_("SPG=[float(v)"):g_.rindex("if __name__=='__main__':")].replace("nc_=nc;","")
 sv_=sv_.replace("dc=real([G.adj(k,1j*k*U[0,k]*G.dA*2,1j*k*U[1,k]*G.dA*2,0*G.dA) for k in KS]).reshape(G.NR,nb)","dc=DCF.reshape(G.NR,nb)")
 a1=sv_.index("    if os.environ.get('KEND1'):\n        e1_=");a2=sv_.index("    dc=DCF");sv_=sv_[:a1]+"    for k_,r_ in KEN.items():\n        if k_ in ci: e1_=int(np.argmin(abs(rk-r_)));act[e1_:,np.tile(hk==k_,nx)]=False\n    rhs=rhs*act[:G.NR].reshape(G.NR,nx,H)[...,None]\n"+sv_[a2:]
-a1=sv_.index("al_=act[e:e+PD+1].ravel();");a2=sv_.index("            for q in range(1 if e<ne-1 else PD+1):");sv_=sv_[:a1]+"al_=act[e:e+PD+1].ravel();ELEM(S,W,e,CI if al_.all() else [np.where((ix>=0)&al_[ix],ix,-1) for ix in CI])\n"+sv_[a2:];sv_=sv_.replace("Ee=element(e0,e1)","pass");assert sv_.count('elif l<NL-2:')==1;sv_=sv_.replace('elif l<NL-2:','elif l<NL-2 and act[l].any():');exec(sv_)
+a1=sv_.index("al_=act[e:e+PD+1].ravel();");a2=sv_.index("            for q in range(1 if e<ne-1 else PD+1):");sv_=sv_[:a1]+"al_=act[e:e+PD+1].ravel();ELEM(S,W,e,CI if al_.all() else [np.where((ix>=0)&al_[ix],ix,-1) for ix in CI])\n"+sv_[a2:];sv_=sv_.replace("Ee=element(e0,e1)","pass");assert sv_.count('elif l<NL-2:')==1;sv_=sv_.replace('elif l<NL-2:','elif l<NL-2 and act[l].any():')
+class Zstore:
+    """915: the factors of the elimination in double precision in a file (env ZDISK = directory); in memory only single precision is possible, and with factors of size 4e3 this limits the solution to about 3e-4"""
+    def __init__(s,d,t=np.float64,name=None):
+        """name: a file that is kept (opened again if it exists)"""
+        import tempfile;s.f=open(name,'r+b' if os.path.exists(name) else 'w+b',buffering=0) if name else tempfile.TemporaryFile(dir=d,buffering=0);s.o=0;s.t=t
+    def put(s,Z):
+        a=np.ascontiguousarray(Z,dtype=s.t);k=(s.o,a.shape)
+        if a.size==0: return k
+        m=memoryview(a).cast('B');p=0;s.f.seek(s.o)
+        while p<len(m): p+=s.f.write(m[p:p+2**28])
+        s.o+=len(m);return k
+    def get(s,k):
+        a=np.empty(k[1],s.t)
+        if a.size==0: return a
+        m=memoryview(a).cast('B');p=0;s.f.seek(k[0])
+        while p<len(m): p+=s.f.readinto(m[p:])
+        return a
+ZDISK=os.environ.get('ZDISK')
+if ZDISK:
+    assert sv_.count("Z[:,:n1].astype(np.float32)")==1 and sv_.count("-Zu@(")==1;sv_=sv_.replace("Z[:,:n1].astype(np.float32)","ZS.put(Z[:,:n1])").replace("-Zu@(","-ZS.get(Zu)@(").replace("st=[];t0=time.time()","st=[];ZS=Zstore(ZDISK);t0=time.time()");assert sv_.count("ZS=Zstore")==1
+exec(sv_)
 import ctypes;_so=ctypes.CDLL(os.environ.get('SCATSO','/tmp/w912/c/scat2.so'));P_=ctypes.c_void_p;L_=ctypes.c_long;ptr=lambda a:a.ctypes.data_as(P_)
 assert not SPG and not FIL
 def ELEM(S,W,e,CJ):
@@ -28,6 +49,66 @@ def ELEM(S,W,e,CJ):
     Ur,Ut,Wm=TM(f[0]),TM(f[1]),TM(f[2]);bt=G.B[:,e];T=lambda a,b:np.einsum('qi,nsj->nqsij',bt[a],G.C[b],optimize=True).reshape(nxi,NQ*NQ,q);g=lambda a:sh(np.broadcast_to(a,G.th.shape)[s][...,None])
     Tx=T(0,1);ur=g(G.a1)*Tx;ut=g(G.a0)*T(1,0)+g(G.a2)*Tx;om=g(G.w1)*T(2,0)+g(G.w2)*T(1,1)+g(G.w3)*T(0,2)+g(G.w4)*Tx;w=g(G.dA)*2;wr,wt,wo=w*ur,w*ut,w*om;ix=np.ascontiguousarray(np.array(CJ),dtype=np.int64);D_=np.ascontiguousarray(DT)
     _so.elem(ptr(S),L_(W),L_(nxi),L_(NQ*NQ),L_(q),L_(H),ptr(ix),ptr(wr),ptr(wt),ptr(wo),ptr(ur),ptr(ut),ptr(om),ptr(Wm),ptr(Ur),ptr(Ut),ptr(D_),ctypes.c_double(nu))
+    if DMP: damp(S,e)
+DMP=float(os.environ.get('DMP','0'));DMR=[float(v) for v in os.environ.get('DMPR','60,200').split(',')]          # 915: damping of the shortest waves along the lines, in the matrix only (not in the residual) ; DMPR: radii between which it is switched on
+if DMP:
+    from scipy.interpolate import BSpline as _BS
+    from numpy.polynomial.legendre import leggauss as _lg
+    DMO=int(os.environ.get('DMO','4'));_kn=np.log(rk);_md=.5*(_kn[1:]+_kn[:-1]);_gq,_gg=_lg(PD+1-DMO)
+    def _dr(e,p):
+        """integral over the interval e of the products of the p-th derivatives of the splines that are not zero there (times h^(2p-1))"""
+        lo=G.t[e:e+2*PD+2];h=_kn[e+1]-_kn[e];x=_md[e]+h/2*_gq;v=_BS(lo,np.eye(PD+1),PD).derivative(p)(x).T;return h**(2*p-1)*(v*(_gg*h/2))@v.T
+    from osg2 import gw as NQW
+    def damp(S,e):
+        """adds  DMP r h^(2p-1) int |d_rho^p u|^2 d rho d theta ,  u = velocity of the unknown , p = DMO : a dissipation of the shortest waves ; compared with the transport  r u.d_rho u  its size for the wavenumber q is  DMP (q h)^(2p-1) ; beyond r = DMPF it is reduced by DMPF/r, because the potential part of the flow is controlled by the viscous terms only (1/r)"""
+        u=np.clip((_md[e]-np.log(DMR[0]))/np.log(DMR[1]/DMR[0]),0,1)
+        if u==0: return
+        g=2*DMP*u*u*(3-2*u)/np.exp(_md[e])*min(1.,float(os.environ.get('DMPF','1e99'))/np.exp(_md[e]));s=slice(e*NQ,(e+1)*NQ);tx=G.tx_[s].mean(0);NXa=nxi+PD;Mx=np.zeros((NXa,NXa));Kx=np.zeros((NXa,NXa));tc=tx.reshape(nxi,-1);wq=NQW/nxi/2;A1,A2=_dr(e,DMO),_dr(e,DMO+1)
+        for n in range(nxi): c,c1=G.C[0,n],G.C[1,n];Mx[n:n+PD+1,n:n+PD+1]+=(c*(tc[n]*wq)[:,None]).T@c;Kx[n:n+PD+1,n:n+PD+1]+=(c1*(wq/tc[n])[:,None]).T@c1
+        for a,k in enumerate(hk):
+            j=np.asarray(G.je if k%2==0 else G.jo);P=np.zeros((nx,NXa));ok=j>=0;P[j[ok],np.where(ok)[0]]=1;M_,K_=P@Mx@P.T,P@Kx@P.T
+            for q1 in range(PD+1):
+                for q2 in range(PD+1): S[q1*nb+a:(q1+1)*nb:H,q2*nb+a:(q2+1)*nb:H]+=g*(A1[q1,q2]*K_+A2[q1,q2]*M_)
+class Factor:
+    """915: the elimination of gsolve.solve_all with all factors kept in files (env ZDISK), so that the equations can be solved again and again:  A_ii^-1 A_ib in double, A_bi in single precision"""
+    def __init__(s,DCF,act,keep=None,key=''):
+        """keep: prefix of files in which the factors are stored for later runs"""
+        import scipy.linalg as sl,pickle
+        if keep and os.path.exists(keep+'_st.pkl') and os.path.exists(keep+'_key.txt') and open(keep+'_key.txt').read()==key:
+            s.st,s.cb,s.nbd,s.act=pickle.load(open(keep+'_st.pkl','rb'));assert np.array_equal(s.act,act);s.ZU,s.ZL=Zstore(None,name=keep+'_U.bin'),Zstore(None,np.float32,name=keep+'_L.bin');log('factors read from '+keep);return
+        s.nbd=nbd=ns_+1;W=(PD+1)*nb;S=np.zeros((W,W));NL=G.NR;s.act=act;s.ZU,s.ZL=(Zstore(None,name=keep+'_U.bin'),Zstore(None,np.float32,name=keep+'_L.bin')) if keep else (Zstore(os.environ['ZDISK']),Zstore(os.environ['ZDISK'],np.float32));D_=np.concatenate([DCF.reshape(G.NR,nb),np.zeros((PD+1,nb))])*(1 in KS)
+        cb=np.zeros((nbd,nbd));cb[ns_,ns_]=0. if 1 in KS else 1.;cb[:ns_,ns_]=E.T@(D_[0]+D_[1]);cb[ns_,:ns_]=cb[:ns_,ns_];D_[:2]=0;D_[NL-2:]=0;Bc=np.zeros((W,nbd));Br=np.zeros((nbd,W));s.st=[];t0=time.time();cmax=0
+        for q in range(PD+1): Bc[q*nb:(q+1)*nb,ns_]=D_[q];Br[ns_,q*nb:(q+1)*nb]=D_[q]
+        for e in range(ne):
+            al_=act[e:e+PD+1].ravel();ELEM(S,W,e,CI if al_.all() else [np.where((ix>=0)&al_[ix],ix,-1) for ix in CI])
+            for q in range(1 if e<ne-1 else PD+1):
+                l=e+q
+                if l<2:
+                    for p in range(PD+1):
+                        r_=S[:nb,p*nb:(p+1)*nb];c_=S[p*nb:(p+1)*nb,:nb]
+                        if l+p<2: cb[:ns_,:ns_]+=E.T@r_@E+(E.T@c_@E if p else 0)
+                        else: Br[:ns_,p*nb:(p+1)*nb]+=E.T@r_;Bc[p*nb:(p+1)*nb,:ns_]+=c_@E
+                elif l<NL-2 and act[l].any():
+                    ia=np.where(act[l])[0];ib=np.where(act[l+1:l+PD+1].ravel())[0]+nb;full=len(ia)==nb and len(ib)==PD*nb
+                    if full: ia,ib=slice(0,nb),slice(nb,W)
+                    X_=lambda a,b:S[a,b] if full else S[np.ix_(a,b)]
+                    lu,pv=sl.lu_factor(X_(ia,ia),check_finite=False);Z=sl.lu_solve((lu,pv),np.c_[X_(ia,ib),Bc[ia]],check_finite=False);n1=Z.shape[1]-nbd;C_=X_(ib,ia).copy()
+                    if full: S[nb:,nb:]-=C_@Z[:,:n1]
+                    else: S[np.ix_(ib,ib)]-=C_@Z[:,:n1]
+                    Bc[ib]-=C_@Z[:,n1:];br=Br[:,ia].copy();Br[:,ib]-=br@Z[:,:n1];cb-=br@Z[:,n1:];s.st.append((l,ia,ib,lu,pv,s.ZU.put(Z[:,:n1]),s.ZL.put(C_),Z[:,n1:].copy(),br));cmax=max(cmax,abs(Z[:,:n1]).max(initial=0))
+                S[:-nb,:-nb]=S[nb:,nb:].copy();S[-nb:]=0;S[:,-nb:]=0;Bc[:-nb]=Bc[nb:].copy();Bc[-nb:]=0;Br[:,:-nb]=Br[:,nb:].copy();Br[:,-nb:]=0
+                if l+PD+1<len(D_): Bc[-nb:,ns_]=D_[l+PD+1];Br[ns_,-nb:]=D_[l+PD+1]
+        s.cb=cb;log('factors %.0fs, largest entry of U-factor %.1e, %.1f GB'%(time.time()-t0,cmax,(s.ZU.o+s.ZL.o)/1e9))
+        if keep: pickle.dump((s.st,s.cb,s.nbd,s.act),open(keep+'_st.tmp','wb'),protocol=4);os.replace(keep+'_st.tmp',keep+'_st.pkl');open(keep+'_key.txt','w').write(key)
+    def solve(s,rhs):
+        """rhs (NR,nx,H,nr) -> coefficients, frequency parts"""
+        t0=time.time();nr=rhs.shape[3];NL=G.NR;R=np.concatenate([(rhs.reshape(NL,nb,nr)*s.act[:NL,:,None]),np.zeros((PD+1,nb,nr))]);rb=np.zeros((s.nbd,nr));rb[:ns_]=E.T@(R[0]+R[1]);R[:2]=0;R[NL-2:]=0;import scipy.linalg as sl
+        idx=lambda ib:slice(None) if isinstance(ib,slice) else ib-nb;zr=[]
+        for l,ia,ib,lu,pv,kU,kL,Zb,br in s.st:
+            z=sl.lu_solve((lu,pv),R[l][ia],check_finite=False);zr.append(z);v=s.ZL.get(kL).astype(float)@z;w=R[l+1:l+PD+1].reshape(PD*nb,nr);w[idx(ib)]-=v;rb-=br@z
+        y=np.linalg.solve(s.cb,rb);x=np.zeros((NL+PD,nb,nr))
+        for (l,ia,ib,lu,pv,kU,kL,Zb,br),z in zip(s.st[::-1],zr[::-1]): xn=x[l+1:l+PD+1].reshape(PD*nb,nr);x[l][ia]=z-Zb@y-s.ZU.get(kU)@xn[idx(ib)]
+        x=x[:NL];x[:2]=(E@y[:ns_])[None];log('   solve %.0fs, |swirl| %.1e, |w| %.1e'%(time.time()-t0,abs(y[:ns_]).max(initial=0),abs(y[ns_:]).max()));return x.reshape(NL,nx,H,nr),y[ns_]
 class LBF:
     """the fields of the matrix from the stored velocities and vorticity (JB)"""
     def __getitem__(s,q): v=JB[:,:,q[2]];z_=np.zeros_like(v[0]);return np.stack([-v[1],v[0],-v[2],z_,z_,z_,z_])

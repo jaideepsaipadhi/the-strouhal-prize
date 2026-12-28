@@ -1,0 +1,9 @@
+init: degree 11, lines 580, block 366, nodes 5690 x 520, harmonics [6, 7, 8]
+interpolated harmonics [6, 7, 8]: angular misfit 0.0e+00  (1s)
+interpolated harmonics [6, 7, 8]: angular misfit 0.0e+00  (2s)
+interpolated harmonics [6, 7, 8]: angular misfit 0.0e+00  (4s)
+interpolated harmonics [6, 7, 8]: angular misfit 0.0e+00  (5s)
+interpolated harmonics [6, 7, 8]: angular misfit 1.5e-04  (6s)
+interpolated harmonics [6, 7, 8]: angular misfit 0.0e+00  (7s)
+interpolated harmonics [6, 7, 8]: angular misfit 0.0e+00  (8s)
+ALLDONE

@@ -1,0 +1,1 @@
+(bash /tmp/w915/ct.sh $1 $2 /tmp/w915/ttail3.py $3) 2>&1 | grep -E "KM|min d" | awk '/KM/{r=$0;next}{split($0,a,"min d ");split(a[2],b," ");if(!(r in m)||b[1]<m[r])m[r]=b[1]}END{for(k in m)print k,"smallest margin",m[k]}' | sort -t= -k2 -g

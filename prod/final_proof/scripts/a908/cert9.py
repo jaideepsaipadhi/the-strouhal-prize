@@ -2,6 +2,7 @@
  explicit potential tails for the harmonics 1-3, tangent vectors of the explicit wake for the steady part.
  usage: cert9.py MODE KSET nxi hs OUT        env as for orb9.py (mesh, KENDS, WAKE, OTH = files of the orbit)
   mode : om_i = vorticity of the splines that interpolate the modes SRC (new functionals)          init : interpolate old approximate solutions SRC (list of files)
+  iter : factor once, NREF steps of refinement for the harmonics KSET (CF, MF as for pass)
   pass : one step for the harmonics KSET ; CF = files of the approximate solutions (one per group; the file whose harmonics are KSET is replaced), MF = files of the modes
   nl   : quadratic term on the leading directions (env ND, RL2)
   est  : pointwise estimate of the residual (912, Lemma 5)      res : residual on a test space (this mesh), STRONG=1: norm of 911"""
@@ -13,7 +14,7 @@ def parity(k,NX): nx_=NX-2;return np.r_[-1,np.arange(nx_),-1] if k%2==0 else np.
 class SplF:
     """a file with n fields, harmonics ks, on the angular map of this run, evaluated at the lines and angular nodes of G"""
     def __init__(s,f):
-        z=np.load(f);s.f=f;s.ks=[int(v) for v in z['ks']];s.p=int(z['PD']);s.nxi=int(z['nxi']);c=z['c'];s.n=c.shape[0];s.rk=z['rk'];assert abs(float(z['rc'])-RCM)<1e-9;s.cl=cols(s.ks);NX=s.nxi+s.p;s.NX=NX;s.F=np.zeros((c.shape[1],s.n,len(s.cl),NX))
+        z=np.load(f);s.f=f;s.ks=[int(v) for v in z['ks']];s.p=int(z['PD']);s.nxi=int(z['nxi']);c=z['c'][:n];s.n=c.shape[0];s.rk=z['rk'];assert abs(float(z['rc'])-RCM)<1e-9;s.cl=cols(s.ks);NX=s.nxi+s.p;s.NX=NX;s.F=np.zeros((c.shape[1],s.n,len(s.cl),NX))
         for t,(k,_) in enumerate(s.cl): j=parity(k,NX);ok=j>=0;s.F[:,:,t,ok]=c[:,:,j[ok],t].transpose(1,0,2)
         kn=np.log(s.rk);p=s.p;tt=np.r_[[kn[0]]*p,kn,[kn[-1]]*p];s.top=s.rk[-1];ins=G.rho<=kn[-1]+1e-12;s.nin=int(ins.sum());ro=np.clip(G.rho[:s.nin],kn[0],kn[-1]);s.iv=np.clip(np.searchsorted(kn,ro,side='right')-1,0,len(kn)-2);s.Bd=np.zeros((3,s.nin,p+1));tx=np.r_[[0.]*p,np.linspace(0,1,s.nxi+1),[1.]*p]
         for a in range(p+1):                                                              # local basis functions and derivatives
@@ -55,9 +56,12 @@ def psi_eval(C,rkn,nxo,p,rc,cl,rho,th):
         V=np.einsum('a,iajt->itj',da[l],C[:,ix[l]],optimize=True);x=XI[l];Bx=BSpline.design_matrix(x,tx,p).toarray().T
         for t,(k,_) in enumerate(cl): j=parity(k,NX);ok=j>=0;o[:,t,l]=V[:,t][:,j[ok]]@Bx[ok]
     return o
-def interpolate(src,ks,free_end=False):
-    """spline coefficients (n, NR, nx, m) on this mesh; src: list of (C, rk, nxi, PD, rc)"""
-    cl=cols(ks);kn=np.log(rk);t=G.t;gr=np.array([t[i+1:i+PD+1].mean() for i in range(G.NR)]);gr[0],gr[-1]=kn[0],kn[-1];xs=(np.arange(2*G.nx)+.5)/(2*G.nx);th=G.geo(gr,xs)[1];Y=sum(psi_eval(C[:,:,:,[0 if k==0 else 2*k-1+c for k,c in cl]],r_,nx_,p_,rc_,cl,gr,th) for C,r_,nx_,p_,rc_ in src);o=np.zeros((Y.shape[0],G.NR,G.nx,len(cl)))
+def smoothed(pe,cl,gr,th,N0):
+    import smode
+    ze,q=smode.grid(gr,256);V=pe(q);return np.stack([(lambda M_,p:smode.evaluate(smode.series(V[:,t],ze,k%2==1,int((1.6 if p==8 else 2.4)*M_)),gr,th,k%2==1,M_,p))(*((N0,8.) if k else (float(os.environ.get('SMO0','16')),4.))) for t,(k,_) in enumerate(cl)],1)
+def interpolate(src,ks,free_end=False,smo=0.):
+    """spline coefficients (n, NR, nx, m) on this mesh; src: list of (C, rk, nxi, PD, rc) ; smo: smooth symmetric version of the fields (smode.py)"""
+    cl=cols(ks);kn=np.log(rk);t=G.t;gr=np.array([t[i+1:i+PD+1].mean() for i in range(G.NR)]);gr[0],gr[-1]=kn[0],kn[-1];xs=(np.arange(2*G.nx)+.5)/(2*G.nx);th=G.geo(gr,xs)[1];pe=lambda q_:sum(psi_eval(C[:,:,:,[0 if k==0 else 2*k-1+c for k,c in cl]],r_,nx_,p_,rc_,cl,gr,q_) for C,r_,nx_,p_,rc_ in src);Y=smoothed(pe,cl,gr,th,smo) if smo else pe(th);o=np.zeros((Y.shape[0],G.NR,G.nx,len(cl)))
     Bx=BSpline.design_matrix(xs,G.tx,PD).toarray();mis=0.
     from scipy.interpolate import make_interp_spline
     for tq,(k,_) in enumerate(cl):
@@ -80,7 +84,9 @@ class ChiF:
 def wake_tangents(S):
     """derivatives of the steady base with respect to the five wake constants at the lines of S: list of (3, lines, nodes)"""
     from wakeorb import tangents,tangents2
-    z_=wz(Q0);return (tangents2 if 'rm1' in z_ else tangents)(S,z_)
+    z_=wz(Q0)
+    if os.environ.get('CRM'): z_.update(rm1=np.array(float(os.environ['CRM'])),rm=np.array(float(os.environ['CRM'])),be1=np.array(float(os.environ.get('CBE','3'))),be=np.array(float(os.environ.get('CBE','3'))))           # switched on farther out than in the orbit (the expansion is valid for r >> 1e4 only)
+    return (tangents2 if 'rm1' in z_ else tangents)(S,z_)
 def parfields(S,tl):
     """fields of the explicit parts: the tangent vectors of the wake (harmonic 0) and the tails tl (harmonic k)"""
     return wake_tangents(S),[tailY(S,*t) if S.r.max()>t[3]*np.exp(-6.2/t[4]) else None for t in tl]
@@ -143,7 +149,7 @@ rsize=lambda F:np.sqrt((F[2:-2]**2).sum((0,1)))                                 
 if __name__=='__main__':
     log('%s: degree %d, lines %d, block %d, nodes %d x %d, harmonics %s'%(MODE,PD,G.NR,nb,*G.th.shape,KS))
     if MODE=='mode':
-        z=np.load(os.environ['SRC']);ra,rb=[rk[np.argmin(abs(rk-v))] for v in (3e3,1e4)] if rk[-1]>1e4 else (0.,0.);save9(interpolate([(z['c'][:n],z['rk'],int(z['nxi']),int(z['PD']),0.)],KS,True),KS,**(dict(chi=np.array([ra,rb])) if ra else {}));log('cut-off of the functionals between r = %.6g and %.6g'%(ra,rb))
+        z=np.load(os.environ['SRC']);ra,rb=[rk[np.argmin(abs(rk-v))] for v in (3e3,1e4)] if rk[-1]>1e4 else (0.,0.);save9(interpolate([(z['c'][:n].astype(float),z['rk'],int(z['nxi']),int(z['PD']),0.)],KS,True,float(os.environ.get('SMO','0'))),KS,**(dict(chi=np.array([ra,rb])) if ra else {}));log('cut-off of the functionals between r = %.6g and %.6g'%(ra,rb))
     if MODE=='init':
         c=0.
         for f in os.environ['SRC'].split(','): z=np.load(f);c=c+interpolate([(z['c'][:n].astype(float),z['rk'],int(z['nxi']),int(z['PD']),0.)],KS);del z
@@ -171,6 +177,68 @@ if __name__=='__main__':
             if ty=='w': par[:,j]+=p_[:,q]
             else: tc[:,j]+=p_[:,q]*(1j if im else 1.)
         save9(d,KS,par,tc,w);v=SB[:,None]*d.reshape(n,-1);log('   size of the change by harmonic (max, weighted) %s ; frequency parts %.2e, change %.2e ; |par| %s ; tails %s  (%.0fs)'%(' '.join('%.1e'%(abs(D_[:,:,ci[k]]).max((0,1,2))*SB).max() for k in KS),abs(w*SB).max(),abs((w-wold)*SB).max(),' '.join('%.2e'%x for x in abs(par*SB[:,None]).max(0)),' '.join('%.1e'%x for x in abs(tc*SB[:,None]).max(0)),time.time()-t1))
+    if MODE=='iter':
+        # as pass, but the matrix is factored once (class Factor) and the residual is computed and solved for again NREF times: the errors of the elimination, of the damping (DMP) and of the fit of the explicit parts go down each time
+        CFL=[f for f in os.environ.get('CF','').split(',') if f];files=[SplF(f) for f in CFL];mf=[SplF(f) for f in MFL];own=[f for f in files if f.ks==KS];oth=[f for f in files if f.ks!=KS];del files;unit=([('w',j,0) for j in range(NW_)] if 0 in KS else [])+[('t',j,im) for j,t in enumerate(TL) if t[0] in KS for im in (0,1)];nu_=len(unit)
+        par,tc,w,d=np.zeros((n,NW_)),np.zeros((n,len(TL)),complex),np.zeros(n),np.zeros((n,G.NR,nx,H))
+        if own: z=np.load(own[0].f);assert np.allclose(z['rk'],rk) and int(z['nxi'])==nxi;d=z['c'][:n].astype(float);par,tc,w=z['par'][:n].copy(),z['tc'][:n].copy(),z['w'][:n].copy()
+        KP_=os.environ.get('FSAVE');key=repr([(f,os.path.getmtime(f)) for f in CFL+MFL if f!=(own[0].f if own else None)]+[os.environ.get(q) for q in ('CRM','CBE','KENDS','WAKE','OTH')]+[KS,len(rk),float(rk.sum()),nxi]);RS_=os.environ.get('RSAVE',KP_);KEYF=repr([os.environ.get(q) for q in ('DMP','DMPR','DMPF','KENDS','WAKE','OTH')]+[KS,len(rk),float(rk.sum()),nxi])      # FSAVE, RSAVE: prefixes of files that keep the factors and these rows for later runs
+        if os.environ.get('KEYFIX') and os.path.exists(RS_+'_R0.npz'): q_=dict(np.load(RS_+'_R0.npz'));q_['key']=key;np.savez(RS_+'_R0.npz',**q_);del q_                   # (rows that are known to belong to these settings)
+        if RS_ and os.path.exists(RS_+'_R0.npz') and str(np.load(RS_+'_R0.npz')['key'])==key: q_=np.load(RS_+'_R0.npz');R0,DCF,O=q_['R0'],q_['DCF'],float(q_['O']);log('rows read from '+RS_)
+        else:
+            R0,DCF,O,_=certrows(oth,mf,unit,True)
+            if RS_: np.savez(RS_+'_R0.npz',R0=R0,DCF=DCF,O=O,key=key)
+        del oth,mf;log('rows of the other harmonics, the functionals and the explicit parts (%.0fs)'%(time.time()-t1));act=np.ones((G.NR+PD+2,nb),bool);act[G.NR:]=False
+        for k_,r_ in KEN.items():
+            if k_ in ci: act[int(np.argmin(abs(rk-r_))):,np.tile(hk==k_,nx)]=False
+        class Fly:
+            b=-1
+            def __getitem__(s,q):
+                e=q[2].start//NQ;m=e//40
+                if m!=s.b: s.b=m;s.V=total(m*40,min(ne,(m+1)*40),{},Q0)[0][:,:KBM+1]
+                return s.V[:,:,q[2].start-m*40*NQ:q[2].stop-m*40*NQ]
+        JB=Fly();LUF=Factor(DCF,act,KP_,KEYF);JB=None;NREF=int(os.environ.get('NREF','3'));TMP=OUT+'.tmp.npz';OUT_=OUT;Rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(G.NR)]));wt=np.sqrt(np.gradient(np.log(Rl)));RCF,RCE=[float(v) for v in os.environ.get('RCF2','6e4,8e5').split(',')];XU=None
+        for it in range(NREF+1):
+            R=R0[...,:n].copy()
+            if it or own: OUT=TMP;save9(d,KS,par,tc,w);OUT=OUT_;R+=certrows([SplF(TMP)],[])[0]
+            q=rsize(hmask(R,2))[:,:n]*SB;log('step %d: rows by harmonic %s (%.0fs)'%(it,' '.join('%.2e'%np.linalg.norm(q[ci[k]],axis=0).max() for k in KS),time.time()-t1))
+            if it==NREF: break
+            np.negative(R,out=R)
+            if it==0 and nu_: X,y=LUF.solve(np.concatenate([R,-hmask(R0[...,n:],2)],3));XU,yU=X[...,n:].copy(),y[n:]
+            else: X,y=LUF.solve(R)
+            del R;p_=np.zeros((n,nu_));TMPu=TMP
+            for m_ in range(int(os.environ.get('NPRE','0')) if it==0 else 0):
+                # first the solutions without explicit parts and the responses to these parts are refined ; only then the constants are fitted
+                if m_==0 and XU is not None: yU=yU.copy()
+                OUT=TMP;save9(d+X[...,:n].transpose(3,0,1,2),KS,par,tc,w+y[:n]);OUT=OUT_;R=R0[...,:n]+certrows([SplF(TMP)],[])[0];ch=[rsize(hmask(R,2))[:,:n].max()]
+                if nu_:
+                    dU=np.zeros((n,G.NR,nx,H));dU[:nu_]=XU.transpose(3,0,1,2);wU=np.zeros(n);wU[:nu_]=yU;OUT=TMP;save9(dU,KS,0*par,0*tc,wU);OUT=OUT_;RU=R0[...,n:]+certrows([SplF(TMP)],[])[0][...,:nu_];RU=hmask(RU,2);R=np.concatenate([R,RU],3);del dU,RU
+                DX,dy=LUF.solve(-R);X=X[...,:n]+DX[...,:n];y=y[:n]+dy[:n]
+                if nu_: sU=abs(XU).max((0,1,2));cU=abs(DX[...,n:]).max((0,1,2))/sU;XU=XU+DX[...,n:];yU=yU+dy[n:]
+                z_=ci[KS[0]];rb_=[r_ for r_ in 10.**np.arange(1,12) if r_<rk[-1]];log('   refinement %d (%.0fs): rows %.1e ; largest change of a solution (weighted, harmonic %d) in each decade from r=10 on: %s ; relative change of the responses %s'%(m_,time.time()-t1,ch[0],KS[0],' '.join('%.1e'%(abs(DX[(Rl>=r_)&(Rl<10*r_)][:,:,z_][...,:n])*SB).max() for r_ in rb_ if ((Rl>=r_)&(Rl<10*r_)).any()),' '.join('%.1e'%v for v in (cU if nu_ else []))));del DX,R
+            if os.environ.get('DUMPX'): np.savez(os.environ['DUMPX'],T0=(X[...,:n]+d.transpose(1,2,3,0))[:,:,ci[0]] if 0 in KS else X[...,:n],U0=XU[:,:,ci[0]] if 0 in KS else XU,Rl=Rl,wt=wt,par=par,SB=SB,yU=yU if nu_ else 0,y=y,xi=G.xi,unit=np.array([str(u) for u in unit]));log('dumped');sys.exit()
+            if nu_:
+                # the coefficients of the explicit parts: the spline part shall vanish far out.  Harmonics k > 0: least squares.  Harmonic 0: least squares with prior sizes: beyond the source a term of order n is at most A PR^n where the explicit parts are switched on (radius CRM) , A = size of the solution
+                xj=(np.arange(nx)+.5)/nx;tj=np.array([np.interp(xj,G.xi,G.th[int(np.argmin(abs(G.r[:,0]-v)))]) for v in Rl]);ii=np.arange(G.NR)<G.NR-2;A,b=[],[];tot=X[...,:n]+d.transpose(1,2,3,0);iw=[q for q,u in enumerate(unit) if u[0]=='w'];it_=[q for q,u in enumerate(unit) if u[0]=='t']
+                for k in KS:
+                    if k==0 or not any(t[0]==k for t in TL): continue
+                    RE=KEN.get(k,rk[-1]);m=(Rl>.7*RE)&(Rl<RE)&ii;W_=(wt[m][:,None]*(tj[m]>.3)*np.ones((1,nx)))[:,:,None,None];sc=1/max(np.linalg.norm(tot[m][:,:,ci[k]]*W_),1e-300);A.append((XU[m][:,:,ci[k]][...,it_]*W_*sc).reshape(-1,len(it_)));b.append(-(tot[m][:,:,ci[k]]*W_*sc).reshape(-1,n))
+                if A: A=np.concatenate(A);b=np.concatenate(b);sA=np.linalg.norm(A,axis=0);sA[sA==0]=1;p_[:,it_]=(np.linalg.lstsq(A/sA,b,rcond=1e-11)[0]/sA[:,None]).T
+                if iw:
+                    # vorticity and values of the spline part on circles in the range RCF2, with the relative accuracies SW, SP (they become smaller from step to step)
+                    PR,SW,SP=[float(v) for v in os.environ.get('PRIOR','.1,1e-3,1e-2').split(',')];SW,SP=[max(v*10.**(-.5*it),1e-6) for v in (SW,SP)];z0=ci[0][0];Rf=np.exp(np.linspace(np.log(RCF),np.log(RCE),24));xf=(np.arange(4*nxi)+.5)/(4*nxi)
+                    sys.path.insert(0,'../a909');from flow9 import Spl as Spl9,fwd as fwd9
+                    tf,tx=fwd9(np.log(Rf),np.tile(xf,(24,1)))[:2];ev=lambda A:(lambda o:(o[5][:,0],o[2][:,0]+o[4][:,0]))(Spl9(A[:,:,z0:z0+1].transpose(3,0,1,2).astype(float),rk,nxi,PD,[0]).polar(np.log(Rf),tf,val=True));W_=np.sqrt(tx/(4*nxi))*Rf[:,None]**-.25*(Rf[:,None]/RCF)**.5;V_=1/np.sqrt(24*4*nxi)
+                    pU,wU=ev(XU[...,iw]);pT,wT=ev(tot);Aw,Ap=(wU*W_).reshape(len(iw),-1).T,(pU*V_).reshape(len(iw),-1).T;bw,bp=-(wT*W_).reshape(n,-1).T,-(pT*V_).reshape(n,-1).T;us=abs(pU[:,0]).max(1);od=np.array([(unit[q][1]+1)//2 for q in iw]);mf_=[]
+                    for i in range(n): Mw,Mp=[max(np.linalg.norm(b_[:,i]),np.linalg.norm(A_@par[i])) for A_,b_ in ((Aw,bw),(Ap,bp))];a_=Mp*PR**od;cs=a_/us;p_[i,iw]=np.linalg.lstsq(np.r_[Aw/(SW*Mw),Ap/(SP*Mp),np.diag(us/a_)]*cs,np.r_[bw[:,i]/(SW*Mw),bp[:,i]/(SP*Mp),-us/a_*par[i]],rcond=1e-15)[0]*cs;mf_.append((np.linalg.norm(Aw@p_[i,iw]-bw[:,i])/Mw,np.linalg.norm(Ap@p_[i,iw]-bp[:,i])/Mp,abs((par[i]+p_[i,iw])*us/a_)))
+                    log('   constants of the wake: what is left of the spline part between r = %.1e and %.1e, relative: vorticity %.1e, values %.1e ; sizes relative to the prior sizes (max) %s'%(RCF,RCE,max(v[0] for v in mf_),max(v[1] for v in mf_),' '.join('%.1e'%v for v in np.max([v[2] for v in mf_],0))))
+            D_=X[...,:n]+(XU@p_.T if nu_ else 0.);wold=w.copy();w+=y[:n]+(p_@yU if nu_ else 0.);d=d+D_.transpose(3,0,1,2);del X
+            for q,(ty,j,im) in enumerate(unit):
+                if ty=='w': par[:,j]+=p_[:,q]
+                else: tc[:,j]+=p_[:,q]*(1j if im else 1.)
+            fe=lambda lo,hi:' '.join('%.1e'%(abs(d[:,(Rl>lo)&(Rl<hi)][:,:,:,ci[k]]*SB[:,None,None,None]).max()) for k in KS)
+            log('   change by harmonic (max, weighted) %s ; frequency %.2e ; |par| %s ; spline part for r > 1e5: %s , r > 1e6: %s (%.0fs)'%(' '.join('%.1e'%(abs(D_[:,:,ci[k]]).max((0,1,2))*SB).max() for k in KS),abs((w-wold)*SB).max(),' '.join('%.2e'%x for x in abs(par*SB[:,None]).max(0)),fe(1e5,1e9) if rk[-1]>2e5 else '-',fe(1e6,1e9) if rk[-1]>2e6 else '-',time.time()-t1)+(' ; harmonic 0 (max, weighted) between the radii  '+' '.join('%.0e:%.1e'%(lo,(abs(d[:,(Rl>=lo)&(Rl<lo*10**.5)][:,:,:,ci[0]])*SB[:,None,None,None]).max()) for lo in 10**np.arange(5,np.log10(rk[-1]),.5)) if 0 in KS and rk[-1]>2e5 else ''));OUT=OUT_;save9(d,KS,par,tc,w)
+        if os.path.exists(TMP): os.remove(TMP)
     if MODE=='est':
         # pointwise estimate (912, Lemma 5) with the Gram matrix of all fields:  R^2 = largest eigenvalue of  sum_k int C^2 (h1^4+h2^4) rho_i rho_j^* / (eta nu)
         CFL=[f for f in os.environ['CF'].split(',') if f];files=[SplF(f) for f in CFL];mf=[SplF(f) for f in MFL];g_x=np.polynomial.legendre.leggauss(NQ)[0];W_=np.array([1/np.prod(g_x[i]-np.delete(g_x,i)) for i in range(NQ)]);DM=np.array([[W_[j]/W_[i]/(g_x[i]-g_x[j]) if i!=j else 0. for j in range(NQ)] for i in range(NQ)]);DM-=np.diag(DM.sum(1));hr=np.diff(np.log(rk));hx=1/nxi;ETA_,C0_=.3,.002;KC_=max(max(f.ks) for f in files);dl=sum(f.w[:n] for f in files);ED=[1,4,10,20,30,44,60,80,100,150,200,300,450,700,1000,1300,2000,2600,4000,1e4,1e5,1e6,1e7];GM={k:np.zeros((len(ED)-1,n,n)) for k in KS}

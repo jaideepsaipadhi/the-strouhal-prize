@@ -1,0 +1,4 @@
+mode: degree 11, lines 1037, block 366, nodes 10260 x 520, harmonics [3, 4, 5]
+interpolated harmonics [3, 4, 5]: angular misfit 1.3e-04  (2s)
+cut-off of the functionals between r = 0 and 0
+ALLDONE

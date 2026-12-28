@@ -1,0 +1,1 @@
+KB_=${KBT:-8}; export KB_; T=1 . /tmp/w915/envr.sh; T=1 . /tmp/w915/envA.sh; export RESL=1 ETA=.3 RIG=${RIG:-1} KGP=${KGP:-2e-3,2e-3} RB=${RB:-1050}; [ -n "$KMX" ] && export KM=$KMX; [ -n "$HRX" ] && export HR=$HRX; python3 "$@" 2>&1

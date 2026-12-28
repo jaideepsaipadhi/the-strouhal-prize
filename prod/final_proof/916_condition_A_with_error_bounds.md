@@ -1,0 +1,132 @@
+# 916 — Condition (A) with every error bounded
+
+**Status.** Lemmas 1–8 are proved by hand. @@STATUS@@
+
+## 1. The task
+Condition (A) says: for all test fields z
+
+ ⟨L*z, Jz⟩ + Σβ_ie_i(z)² ≥ ‖z‖_+².
+
+Document 909 proved it up to rounding and quadrature. The proof cuts the exterior into cells. On each cell the form is u^TC̃(x)u with u = (ψ_ρρ, ψ_ρθ, ψ_θθ, ψ_ρ, ψ_θ, ψ) ⊗ (time functions), and the best lower bound for given data of the cell comes from the matrix
+
+ 𝒢 = ∫p C̃^{−1}p^T  (p: the polynomials that enter the moments of u).
+
+An upper bound for 𝒢 gives a lower bound for the form. In 909 the integral was a Gauss sum. Three things were missing: the error of this sum, the error of the flow, and rounding. This document supplies them. The code is `cell3.py`.
+
+## 2. The flow on a cell
+On each cell the seven quantities
+
+ u_r/r, u_θ/r, Ψ_rr, (Ψ_θ/r)_r, Ψ_θθ/r² + Ψ_r/r, rW_r, rW_θ
+
+of the orbit are replaced by polynomials in (ρ,θ) of degree 9, 13 or 17 in each variable, for each time harmonic. The coefficients are those of the interpolation at Gauss points, but this does not matter: any polynomials are allowed.
+
+**Lemma 1 (distance).** `flowerr.py` returns numbers e₁,…,e₇ for each cell such that, at every point of the cell, the sum over all time harmonics of the amplitudes of the difference is at most e_j.
+
+*Proof.* The radial edges of the cells are knots of the common mesh of 914. So a cell is covered by pieces on which every spline is one polynomial and all other functions are analytic. On a piece the difference D is computed at m × m Gauss nodes (m = 10, far out 14) with the formulas of 914. Let K(d,m) be the largest value on [−1,1] of a polynomial of degree d that is at most 1 at the m Gauss nodes. If a polynomial of degree d has distance δ_d from D, then
+
+ sup|D| ≤ K(d,m)² max_nodes|D| + (1 + K(d,m)²)δ_d.
+
+δ_d is bounded by the majorants of 914 on Bernstein ellipses. The best d is used. K(d,m) is the value of a linear programme; for example K(9,14) < 2. ∎
+
+The multiplication by a function of time with amplitudes a_k is an operator in L²(time) with norm at most Σ|a_k|. So e_j bounds the norm of the j-th difference as an operator.
+
+**Lemma 2 (price).** For suitable numbers E_ij ≥ 0 that are computed from the e_j (`formerr.py`),
+
+ form(orbit) ≥ form(polynomials) − K_Gε(|G_r|² + |G_θ|²) − K_Pε|∇φ|² − K_F|φ|² − Σ_ijE_ij|u_i||u_j|.
+
+*Proof.* Every term of the form is a product of two linear maps of u, and each map is a sum of blocks with a norm and an error. A product changes by |P||δQ| + |δP||Q| + |δP||δQ|. The squares ε|G|², ε|∇φ|² and |φ|² have large coefficients. There 2|a||δa| ≤ κ|a|² + |δa|²/κ is used, so that their price is quadratic in the error. The parts κ are K_G = K_P = 2·10⁻⁴; the reserve of 909 pays for them. ∎
+
+The last sum is estimated by Σ_iD_i|u_i|² with weights s_i: E_ij|u_i||u_j| ≤ ½E_ij(s_j|u_i|²/s_i + s_i|u_j|²/s_j). The D_i are subtracted from the diagonal of C̃. They are at most a few per cent of the reserve, mostly much less.
+
+## 3. The integral of the inverse
+**Lemma 3.** Let C̃ > 0 on a box, Y(x) any symmetric matrix function and S = 1 − C̃Y. If |S| ≤ σ < 1 on the box, then
+
+ ∫pC̃^{−1}p^T ≤ ∫p{Y + ½(YS + S^TY)}p^T + κ∫pp^T,  κ = σ² sup|Y|/(1 − σ).
+
+If |S| < 1 on the box and Y > 0 at one point, then C̃ > 0 on the whole box.
+
+*Proof.* C̃^{−1} = Y + YS + S^TC̃^{−1}S, since S^TC̃^{−1}S = (1 − YC̃)C̃^{−1}(1 − C̃Y) = C̃^{−1} − 2Y + YC̃Y. And |C̃^{−1}| = |Y(1−S)^{−1}| ≤ |Y|/(1−σ). If |S| < 1 then C̃Y is invertible, so C̃ and Y are invertible on the box and keep the number of their negative eigenvalues. At the one point C̃Y = 1 − S with |S| < 1 and Y > 0 gives C̃ > 0: Y^{1/2}C̃Y^{1/2} is similar to C̃Y, whose spectrum lies in |λ − 1| < 1. ∎
+
+The cell is cut into boxes. On a box:
+- C̃ (scaled to unit diagonal) is replaced by the polynomial that interpolates it at n × n Gauss points (n = 14, 18 or 22), minus a number e_C times the unit matrix.
+- Y is the polynomial that interpolates C̃^{−1} at 7 × 7, 9 × 9 or 11 × 11 points.
+- The integral is a Gauss sum with 24 × 24 nodes.
+
+**Lemma 4 (interpolation).** Let V_i(R) bound |C̃| if the i-th variable runs through the Bernstein ellipse E_R and the other is real. Let Λ be the Lebesgue constant of the n Gauss points. Then the interpolation error is at most
+
+ e_C = (1+Λ)·2V₁R^{−(n−1)}/(R−1) + Λ(1+Λ)·2V₂R^{−(n−1)}/(R−1).
+
+*Proof.* As Lemma 2 of 914, with the maximum norm. ∎
+
+V_i comes from the coefficients of the polynomials (|P_k| ≤ R^k on E_R) and from ball arithmetic for ε and ν/r². The parts of C̃ that do not depend on x do not matter. The bound is computed for the steady and the oscillating time functions separately, since their diagonals differ by many orders far out.
+
+*Cartesian components.* For r > 5·10⁶ the form is extremely anisotropic. In polar variables the scaled C̃^{−1} is of size 10⁷ at some angles, because the direction of the stream is not one of the axes. So there the bounds are made for M^TC̃M, where u = Mw and w = (r²ψ_xx, r²ψ_xy, r²ψ_yy, rψ_x, rψ_y, ψ). M depends on θ only and is a trigonometric polynomial. Then the scaled inverse is at most 4 in almost all cells, and one box per cell is enough. The integrals are transformed back at the nodes of the Gauss rule.
+
+**Lemma 5 (from the nodes to the box).** Let S have distance δ_d from matrix polynomials of degree d in each variable. Then sup|S| ≤ K(d,24)² max_nodes|S| + (1 + K(d,24)²)δ_d. Here δ_d follows from the Legendre coefficients of C̃ and Y in the same way as in Lemma 4.
+
+**The Gauss sums.** Let f be analytic in E_R and |f| ≤ M there. Then the error of the Gauss rule with N ≥ 2 nodes on [−1,1] is at most (64/15)MR^{−2N}/(1−R^{−2}): the Chebyshev coefficients of f are at most 2MR^{−k}, odd ones do not contribute, for even k ≥ 2N the integral of T_k is at most 2/(k²−1) and the sum at most 2, and polynomials of degree 2N − 1 are integrated exactly. This is used entry by entry. An entry of the integrand is bounded by (a_ia_j)^{1/2} with a_i from the majorants, so the error matrix is at most (Σ_ia_i)-times its diagonal, and that is added to the diagonal. With N = 24 it never matters.
+
+**Lemma 6 (the harmonics beyond K_M).** Lemma K of 909 needs, at each point, the maxima over the time of |U|, |S|, |∇U| and of their oscillating parts. A box is divided into 12 × 16 patches. On each patch these maxima are bounded by their values on a grid plus ((πn₁/N₁)² + (πn₂/N₂)²)F/8, F the maximum over the box.
+
+*Proof.* Each quantity is a supremum of linear functionals of polynomials f of degree n. In x = cos φ, f is a trigonometric polynomial, and |f″| ≤ n²F by Bernstein's inequality. So linear interpolation between grid points π/N apart in φ has an error of at most (πn/N)²F/8. F itself is at most the grid maximum divided by cosines (Ehlich and Zeller). The velocity is r times a polynomial; r is a polynomial of degree 6 in ρ up to 10⁻⁷. ∎
+
+## 4. Rounding
+**Lemma 7.** Let F be a symmetric matrix with N rows and D_i ≥ |F_ii|. Every elimination step (matrix product, Cholesky factorisation, triangular solution) with double precision gives the exact result for a matrix F + ΔF with |ΔF_ij| ≤ γ(D_iD_j)^{1/2}, γ = 2(N+2)u. So it is enough to subtract NγD_i from the diagonal before and after the step.
+
+*Proof.* These are the standard backward error bounds. The rows of the Cholesky factor have the norm F_ii^{1/2}, so |L||L^T|_ij ≤ (F_iiF_jj)^{1/2} by Cauchy–Schwarz; the same holds for the triangular solution and the product Y^TY. And Σ_ijγ(D_iD_j)^{1/2}|x_i||x_j| ≤ Nγ ΣD_ix_i². ∎
+
+I subtract twice as much. For the largest cells this is 6·10⁻⁸ of the diagonal.
+
+**Negative directions.** The form of the first strips has negative directions; only the functionals remove them, and these are known at the very end. Lemma 7 needs positive pivots. So a negative direction v of a pivot block, with value −t, is written as
+
+ −t(v·x)² = min_s[s² − 2t^{1/2}s(v·x)],
+
+and the number s is carried along to the end as a new unknown, like the multipliers of the functionals. Then all pivots are positive. What is left is one matrix with 35 multipliers and 48 places for the numbers s. (A) holds if it has at most 35 negative eigenvalues.
+
+## 5. The functionals
+e_i(z) = ν∫χω_iω(z). The densities νχω_i are splines on another mesh, so on a cell they are not analytic. They are replaced by polynomials of degree 17, the interpolation at 18 × 18 Gauss points. (The modes are those of 909, made smooth and written as splines of degree 11 on meshes whose knots belong to the common mesh.)
+
+**Harmonics that are eliminated at each point.** For r > 123 the cells carry fewer harmonics than the functionals have. The others may not simply be dropped: for harmonic 3 between r = 123 and 250 this would cost a thousand times more than what is allowed below. But they can be eliminated at each point together with the fields. Lemma 2 of 909 needs the Gram matrix of all linear functions of u that are prescribed or that enter linearly. The densities of the functionals are such linear functions, with components in all harmonics up to 5. So 𝒢 is computed with these components included.
+
+**The error.** Let q_i be the largest value of |νχω_i − polynomial| on a cell, amplitudes summed over the harmonics, with the harmonics that are left out. By Cauchy–Schwarz the change of Σβ_ie_i² is paid by a part κ of the weights β_i and a part κ′ of ην∫|ω|², if
+
+ S := 2Σ_iβ_iΣ_cellsq_i²r²|cell| ≤ κκ′ην.
+
+I use κ = κ′ = 10⁻³, so S ≤ 1.2·10⁻⁸ is needed. q_i is bounded like the distance in Lemma 1, by the same program without the explicit parts (`mode8.py`). @@MODES@@
+
+## 6. Far out
+For r > 2,600 only the steady harmonic is kept in the cells, and the flow is replaced by its steady part.
+
+**Lemma 8.** (i) *The oscillating part of the flow.* For r > 2,600 it consists of the potential tails of the harmonics 1 to 3, which end at r ≈ 7,000. Replacing the orbit by its steady part costs at most @@TAILS@@ of the viscous reserve ην|∇z|² and of C₀|z̃|².
+(ii) *The steady flow.* Then the harmonics of z decouple. For each k ≥ 1 the form at a point is at least L_k|z_k|², with
+
+ L_k = A′B(kΩ)²/(A′+B|U|²) + γ_k(kΩ − |∇U|) − γ_k²|U|²/(cA) − C₀ − |S| − c₁ − c₂,
+ A = ν(1 − η − ετ_k²(4|S| + 0.71|∇W|)), B = (1 − δ − κ)ετ_k², κ = 0.05,
+ c₁ = 0.71νετ_k²|∇W|, c₂ = ετ_k²((|S| + δ|∇U|)²/κ + (1+δ)|∇U|²).
+
+Here A′ = A if γ_k = 0 (k ≤ 2). For k = 3, 4, 5 A′ = A/2 and c = 2. For k ≥ 6 the first term is absent, and c = 4.
+
+*Proof.* (i) is Lemma 2 with e_j = the amplitudes of the tails.
+(ii) Write z = z_k, D = D_tz = ikΩz + U·∇z. The terms of Lemma 1 of 909 are, at a point:
+1. ν(1−η)|∇z|² − (C₀ + |S|)|z|² at least.
+2. With 𝓗: γ_kkΩ|z|² − γ_k(|U||∇z||z| + |∇U||z|²) at least.
+3. With ε: G = D − Sz and 𝓛z = D − z·∇U give ε(|G|² − ¼W²|z|² − δ|𝓛z|²) ≥ ε{(1−δ)|D|² − 2(|S|+δ|∇U|)|D||z| − (δ+1)|∇U|²|z|²}. Young's inequality with κ gives B|D|² − c₂|z|² after multiplication with τ_k².
+4. The viscous part with ε is at most ντ_k²ε(4|S||∇z|² + √2|∇W||z||∇z|), since |S:∇²ψ| ≤ √2|S||∇z| and |Δψ| ≤ √2|∇z|.
+Now ikΩz = D − U·∇z, so kΩ|z| ≤ |D| + |U||∇z| ≤ (1/B + |U|²/A′)^{1/2}(B|D|² + A′|∇z|²)^{1/2}. The rest of A|∇z|² pays for γ_k|U||∇z||z|. ∎
+
+`osc8.py` evaluates L_k with bounds of |U|, |S|, |∇U| on 192 patches of each cell (Lemma 6) and of |∇W|. @@OSC@@
+
+So only the steady harmonic is left, and its cells are cheap. They go up to R = 9.57·10⁸. Beyond, the lemmas of 909 §7 apply.
+
+The matrix C̃ is extreme there: ε̂ ≈ 2·10⁶ stands next to ν/r² ≈ 4·10⁻²⁰, and the cells are 10³ times longer than high. What makes the bounds work are three observations. The commutator of 907 vanishes for a steady flow and the steady harmonic, so its price does not have to be paid. In the exact divergence of 909 §7 the terms with sin θ are small, because the wake is thin. And the two penalties of a cell are chosen after the price of the flow has been subtracted, not before.
+
+## 7. Result
+@@RESULT@@
+
+## 8. What is still missing
+1. The constants of Lemmas 5 and 6 of 909 (`tail9.py`) are floating-point numbers.
+2. An independent check of the programs.
+3. The other constants of the closing inequality (911 §5, 912 §6). Each is the largest ratio of a quadratic form to ‖z‖_+². So each can be bounded with the same cells: C̃ is then t times the reserve minus that form.
+
+## Files
+`scripts/a909/`: `cell3.py` (cells, elimination, last step), `formerr.py` (Lemma 2), `flowerr.py` and `fa.c` (Lemma 1), `flow9.py` (orbit of 914 at arbitrary points), `tailk.py` (Lemma K). `run916/`: run scripts and output.

@@ -1,0 +1,7 @@
+import time as _t
+GC=[[grp(('c',a),Z,0,True) for a,Z in enumerate(ZA)]];GM=[[grp(('m',a),Z,0,False) for a,Z in enumerate(ZM)]];pc,pm=pack(GC[0]),pack(GM[0]);cc=np.ascontiguousarray;d=ctypes.c_double;I_=ctypes.c_int
+XTc=np.zeros((1,)+XT.shape);MXc=np.zeros((1,)+MX.shape);PQc=np.zeros((1,)+PQ.shape);PAc=np.zeros((1,3,9,6));dOm=np.zeros(1)
+def run(nk_,KO_,nr,A=True):
+    nk=nk_;Gr=[np.zeros((2,NE*m,M2),np.float32) for a in range(nk)];Gp=(P_*nk)(*[g.ctypes.data for g in Gr]);er=np.zeros((1,nk,NE,nx));ax=np.zeros((1,nk,NE*m,4));axe=np.zeros((1,nk,NE,2));out=np.zeros((1,KO_+1,NE,nx));fe=np.zeros((1,nk,2,m,M2));rh=np.array(RH);ko=np.arange(9,9+nk).astype(np.int32);NG=np.full(nk,NE,np.int32);fc=np.full(nk,-1,np.int32)
+    t=_t.time();cso.rgcert(I_(m),I_(nx),I_(NE),ptr(O.xg),ptr(cc(RT)),ptr(cc(RHO)),ptr(cc(S2)),ptr(cc(C2)),ptr(O.ET),ptr(cc(EA)),ptr(cc(EL)),ptr(cc(SA)),ptr(cc(CA)),ptr(cc(MR)),ptr(cc(MA)),ptr(O.ME),ptr(cr),I_(nr),ptr(rh),I_(O.wk.nlow),I_(len(O.G)),ptr(gA[0]),gA[1],ptr(cc(XT)),ptr(PQ),ptr(cc(MX)),ptr(ab(PQ)),I_(1),I_(len(ZA)),ptr(pc[0]),pc[1],ptr(XTc),ptr(PQc),ptr(MXc),ptr(PAc),I_(len(ZM)),ptr(pm[0]),pm[1],ptr(CHI),ptr(CHM),d(Om),ptr(dOm),I_(nk),ptr(ko),ptr(NG),Gp,ptr(er),ptr(ax),ptr(axe),ptr(out),ptr(fe),ptr(fc),ptr(O.R),ptr(rl),ptr(w_),I_(KO_),ptr(lw),d(Lam),d(600.),d(1.),d(0.));return (_t.time()-t)/NE
+print('cells',NE,'per cell: nk=1,KO=0,nrho=1: %.3f'%run(1,0,1),' nk=3: %.3f'%run(3,0,1),' KO=28: %.3f'%run(1,28,1),' nrho=5: %.3f'%run(1,0,5),' all %.3f'%run(3,28,5))

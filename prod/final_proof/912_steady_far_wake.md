@@ -3,6 +3,8 @@
 **Status.** Lemmas 1–6 and the energy identity are proved by hand. All numbers are floating point.
 **The last open constant of the closing inequality is settled: it allows ‖F(ū)‖ ≤ 1.1·10⁻⁶. The recomputed orbit has about 5·10⁻⁸ on test spaces, and at most 2.2·10⁻⁷ by an estimate from above (r < 2,200).** This is not yet a proof. §11 lists what is missing.
 
+> **Later (28 Dec, see 913 and 914).** The residual now has a guaranteed bound: ‖F(ū)‖ ≤ 2.04·10⁻⁷ on the whole exterior, for an orbit that was improved once more (17 harmonics, a better explicit part). Lemma 5 below, whose constant is not known on a graded mesh, is no longer needed. In the table of §9 the entry for the harmonics 15–20 is only a lower bound from a coarse test space; by my estimate the true value was nearer 10⁻⁸. The certificates are computed again in 915, and the two small terms of §11 are bounded there.
+
 ## 1. What is needed
 The approximate inverse of the linearised equation has an abstract part v = Jz₀ with ‖z₀‖_+ ≤ y (908 §3). Its square div(v⊗v) must be small in the dual of the test norm. For the oscillating part of v this is Lemma V of 908. For the steady part
 

@@ -1,0 +1,7 @@
+iter: degree 11, lines 1293, block 61, nodes 12820 x 520, harmonics [0]
+rows of the other harmonics, the functionals and the explicit parts (221s)
+factors 408s, largest entry of U-factor 3.5e+02, 0.6 GB
+step 0: rows by harmonic 4.27e-02 (629s)
+   solve 3s, |swirl| 0.0e+00, |w| 0.0e+00
+   constants of the wake: misfit of the vorticity between r = 6.0e+09 and 6.0e+10 at most 8.8e-04 ; sizes relative to the prior sizes (max) 1.0e+00 8.4e-03 2.2e-04 1.7e-03 4.7e-03 2.4e-03 2.2e-02 5.2e-04 2.8e-03
+   change by harmonic (max, weighted) 6.4e+04 ; frequency 0.00e+00 ; |par| 4.95e-01 2.15e+07 2.64e+14 7.04e+14 2.57e+22 6.69e+22 3.39e+31 6.23e+29 3.95e+37 ; spline part for r > 1e5: 3.1e+02 , r > 1e6: 3.1e+02 (632s) ; harmonic 0 (max, weighted) between the radii  1e+05:8.9e-01 3e+05:1.3e+00 1e+06:3.3e+00 3e+06:9.1e+00 1e+07:2.3e+01 3e+07:4.3e+01 1e+08:6.0e+01 3e+08:3.1e+02 1e+09:5.2e+04 3e+09:6.4e+04 1e+10:2.7e+04 3e+10:7.7e+03 1e+11:1.8e+03

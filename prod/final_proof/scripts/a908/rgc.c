@@ -97,7 +97,8 @@ static int last(const char*act){int L=0;for(int k=0;k<=KM;k++)if(act[k?2*k-1:0]|
 void rgcert(int m,int nxi,int NE,const real*xg,const real*RT,const real*RH,const real*S2,const real*C2,const real*ET,const real*EA,const real*EL,const real*SA,const real*CA,const double*MR,const double*MA,const double*ME,const double*cr,int nrho,const double*rhoV,int nlow,
   int ng,const long*gi,const void**gd,const real*XT,const real*PQ,const double*MX,const double*PA,
   int nb,int ngc,const long*ci,const void**cd,const real*XTc,const real*PQc,const double*MXc,const double*PAc,int ngm,const long*mi,const void**md_,const real*chi,const double*chm,
-  double Om,const double*dOm,int nk,const int*ko,const int*NG,float**Gr,double*er,double*ax,double*axe,double*out,double*fe,const int*fcell,const double*Rend,const double*rl,const double*gw,int KO,const real*LW,double Lam,double Nu)
+  double Om,const double*dOm,int nk,const int*ko,const int*NG,float**Gr,double*er,double*ax,double*axe,double*out,double*fe,const int*fcell,const double*Rend,const double*rl,const double*gw,int KO,const real*LW,double Lam,double Nu,double cv3,double cw3)
+/* flow 3 enters as  cv3 (viscous term) + cw3 Theta_x W ; residuals of approximate solutions: 1, 0 ; Riesz representatives in the test norm: eta, -C0 (k > 0) */
 /* chi: (NE,m,3) cut-off of the vorticity of flow 3 and its two derivatives in rho ; chm: (NE,2,nrho,3) majorants */
 /* Gr[b*nk+i]: (2, NG[i]*m, nxi*m) ; er: (nb,nk,NE,nxi) ; ax: (nb,nk,NE*m,4) ; axe: (nb,nk,NE,2) ; out: (nb,KO+1,NE,nxi) ; fe: (nb,nk,2,m,nxi*m) */
 {
@@ -127,7 +128,7 @@ void rgcert(int m,int nxi,int NE,const real*xg,const real*RT,const real*RH,const
             CX(X,X.F,ST,h,4*z,ar,ai);CX(A,A.F,ST,l,4*z+2,br,bi);CX(X,X.F,ST,h,4*z+1,cr_,ci_);CX(A,A.F,ST,l,4*z+3,dr,di);sr+=ar*br-ai*bi-cr_*dr+ci_*di;si+=ar*bi+ai*br-cr_*di-ci_*dr;}
           int q=z/(M2/NV);real r2=rt[17*q];sr*=set1(r2);si*=set1(r2);V vr,vi,wr,wi;
           if(k<=L2){CX(X,X.VS,SW,k,z,vr,vi);sr-=vr;si-=vi;CX(X,X.W,SW,k,z,wr,wi);V o=GG[z].tx*set1(k*Om);sr-=o*wi;si+=o*wr;}
-          if(k<=L3){CX(Y,Y.VS,SW,k,z,vr,vi);sr+=vr;si+=vi;}
+          if(k<=L3){CX(Y,Y.VS,SW,k,z,vr,vi);sr+=set1(cv3)*vr;si+=set1(cv3)*vi;if(cw3!=0&&k){CX(Y,Y.W,SW,k,z,wr,wi);V o=GG[z].tx*set1(cw3);sr+=o*wr;si+=o*wi;}}
           if(k&&k<=L1){CX(A,A.W,SW,k,z,wr,wi);V o=GG[z].tx*set1(k*dOm[b]);sr-=o*wi;si+=o*wr;}
           for(int s=0;s<NV;s++){size_t j=((size_t)e*m)*M2+z*NV+s;G[j]=AT(sr,s);G[(size_t)NG[i]*m*M2+j]=AT(si,s);}
         }
@@ -136,9 +137,9 @@ void rgcert(int m,int nxi,int NE,const real*xg,const real*RT,const real*RH,const
           double a_=0,b_=0,r2=rt[17*q];
           #define EDGE(fl,A_,St,l,of,re,im) {double r1_=0,r2_=0;for(int s_=0;s_<m;s_++){size_t j_=(sd?(size_t)(nxi-1)*m:0)+s_,z_=(size_t)q*(M2/NV)+j_/NV;int p_=j_%NV;(void)p_;V u_,v_;if(of<0){CX(fl,A_,St,l,z_,u_,v_);}else{CX(fl,A_,St,l,4*z_+of,u_,v_);}double w_=LW[sd*m+s_];r1_+=w_*AT(u_,p_);r2_+=w_*AT(v_,p_);}re=r1_;im=r2_;}
           double p,t,u,v,w,y;
-          if(k%2==0){if(k<=L2){EDGE(X,X.W,SW,k,-1,p,t);a_-=nu*r2*p;b_-=nu*r2*t;}if(k<=L3){EDGE(Y,Y.W,SW,k,-1,p,t);a_+=nu*r2*p;b_+=nu*r2*t;}}
+          if(k%2==0){if(k<=L2){EDGE(X,X.W,SW,k,-1,p,t);a_-=nu*r2*p;b_-=nu*r2*t;}if(k<=L3){EDGE(Y,Y.W,SW,k,-1,p,t);a_+=cv3*nu*r2*p;b_+=cv3*nu*r2*t;}}
           else{double tx=0;for(int s=0;s<m;s++){size_t j=(sd?(size_t)(nxi-1)*m:0)+s,z=(size_t)q*(M2/NV)+j/NV;tx+=LW[sd*m+s]*AT(GG[z].tx,j%NV);}
-            if(k<=L2){EDGE(X,X.F,ST,k,3,p,t);a_-=r2*nu*p/tx;b_-=r2*nu*t/tx;}if(k<=L3){EDGE(Y,Y.F,ST,k,3,p,t);a_+=r2*nu*p/tx;b_+=r2*nu*t/tx;}
+            if(k<=L2){EDGE(X,X.F,ST,k,3,p,t);a_-=r2*nu*p/tx;b_-=r2*nu*t/tx;}if(k<=L3){EDGE(Y,Y.F,ST,k,3,p,t);a_+=cv3*r2*nu*p/tx;b_+=cv3*r2*nu*t/tx;}
             for(int l=-L1;l<=L1;l++){int h=k-l;if(h>L2||h<-L2)continue;if(l%2==0){EDGE(A,A.W,SW,l,-1,p,t);EDGE(X,X.F,ST,h,1,u,v);a_-=r2*(p*u-t*v);b_-=r2*(p*v+t*u);}else{EDGE(X,X.W,SW,h,-1,w,y);EDGE(A,A.F,ST,l,1,u,v);a_-=r2*(w*u-y*v);b_-=r2*(w*v+y*u);}}}
           ax_[4*q+2*sd]=a_;ax_[4*q+2*sd+1]=b_;
         }
@@ -153,7 +154,7 @@ void rgcert(int m,int nxi,int NE,const real*xg,const real*RT,const real*RH,const
           if(b==0){double v1[KM+1];majo(E,e,n,md,ir,&A,exA,MX+im*NXT,PA,&gg,f1,w1,v1);memcpy(sv,f1,sizeof f1);memcpy(sv+4*(KM+1),w1,sizeof w1);}else{memcpy(f1,sv,sizeof f1);memcpy(w1,sv+4*(KM+1),sizeof w1);}
           majo(E,e,n,md,ir,&X,exX,MXc+((size_t)b*NE*2*nrho+im)*NXT,PAc+(size_t)b*4*9*6,&gg,f2,w2,v2);majo(E,e,n,md,ir,&Y,0,MX,PA,&gg,f3,w3,v3);const double*cm=chm+(((size_t)e*2+md)*nrho+ir)*3;for(int k=0;k<=KM;k++){v3[k]=cm[0]*v3[k]+nu*R[0]*AT(gg.tx,0)*(2*cm[1]*f3[2][k]+cm[2]*w3[k]+AT(gg.A[0],0)*cm[1]*f3[3][k]);w3[k]*=cm[0];f3[3][k]*=cm[0];}
           double rr=rhoV[ir],tm=2*pow(rr,-(m-1))/(rr-1),tx=AT(gg.tx,0),T0=Ar[1],ht=AT(gg.ht,0);
-          for(int i=0;i<nk;i++){int k=ko[i];double s=0;for(int l=-L1;l<=L1;l++){int h=abs(k-l),L=abs(l);if(h>L2)continue;s+=f1[0][L]*f2[2][h]+f1[1][L]*f2[3][h]+f2[0][h]*f1[2][L]+f2[1][h]*f1[3][L];}s*=R[0];if(k<=L2)s+=k*Om*tx*w2[k]+v2[k];if(k<=L3)s+=v3[k];if(k<=L1)s+=k*fabs(dOm[b])*tx*w1[k];if(s*tm<best[md][i])best[md][i]=s*tm;if(ir==0&&s<G1[i])G1[i]=s;
+          for(int i=0;i<nk;i++){int k=ko[i];double s=0;for(int l=-L1;l<=L1;l++){int h=abs(k-l),L=abs(l);if(h>L2)continue;s+=f1[0][L]*f2[2][h]+f1[1][L]*f2[3][h]+f2[0][h]*f1[2][L]+f2[1][h]*f1[3][L];}s*=R[0];if(k<=L2)s+=k*Om*tx*w2[k]+v2[k];if(k<=L3)s+=fabs(cv3)*v3[k]+(k?fabs(cw3)*tx*w3[k]:0);if(k<=L1)s+=k*fabs(dOm[b])*tx*w1[k];if(s*tm<best[md][i])best[md][i]=s*tm;if(ir==0&&s<G1[i])G1[i]=s;
             if(n==0||n==nxi-1){double t=0;if(k%2==0)t=nu*((k<=L2?w2[k]:0)+(k<=L3?w3[k]:0));else{t=nu*T0*((k<=L2?f2[3][k]:0)+(k<=L3?f3[3][k]:0));for(int l=-L1;l<=L1;l++){int h=abs(k-l),L=abs(l);if(h>L2)continue;t+=l%2==0?w1[L]*f2[1][h]:w2[h]*f1[1][L];}}t*=R[0];if(t*tm<bx[md][i])bx[md][i]=t*tm;if(ir==0&&t<gx[i])gx[i]=t;}}
           for(int k=1;k<=L1+L2&&k<=KO;k++){double s=0;for(int l=-L1;l<=L1;l++){int h=abs(k-l),L=abs(l);if(h>L2)continue;s+=(T0*f1[0][L]+f1[1][L]+ht*f1[0][L])*w2[h]+(T0*f2[0][h]+f2[1][h]+ht*f2[0][h])*w1[L];}s*=R[0];if(s*tm<bf[md][k])bf[md][k]=s*tm;if(s<F1[k])F1[k]=s;}
         }

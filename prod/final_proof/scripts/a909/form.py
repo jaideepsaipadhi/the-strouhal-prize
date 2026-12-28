@@ -8,8 +8,10 @@
    Density per d rho d theta; unknowns u = (psi_rr, psi_rt, psi_tt, psi_r, psi_t, psi) x time functions (1, sqrt2 cos k tau, sqrt2 sin k tau)."""
 import os,sys;HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import numpy as np
-from flow import base,Om,KB
-nu=.04;E_=lambda k,d:float(os.environ.get(k,d));ETA,DEL,C0,GAM=E_('ETA',.3),E_('DEL',.2),E_('C0',.002),E_('GAM',1);GS,GX,GL,GW=[float(v) for v in os.environ.get('GPAR','.022,.7,2,4').split(',')]   # gam_k = min(GS k, GX) * ramp
+if os.environ.get('FLOW9'): from flow9 import base9 as base,KB;Om=float(os.environ.get('OM9','0.3831607264698'))        # 915: the orbit of 914
+else: from flow import base,Om,KB
+nu=.04;E_=lambda k,d:float(os.environ.get(k,d));ETA,DEL,C0,GAM=E_('ETA',.3),E_('DEL',.2),E_('C0',.002),E_('GAM',1);CH=E_('CH',0);                    # CH: the reserve for the harmonic k is  C0 + CH gam_k k Om
+GS,GX,GL,GW=[float(v) for v in os.environ.get('GPAR','.022,.7,2,4').split(',')]   # gam_k = min(GS k, GX) * ramp
 E1,DE,XS,PP,EB,EK,EM,Z0,ZL=[float(v) for v in os.environ.get('EPS','.25,5,150,2.4,4,.5,0,.06,1.2').split(',')]
 def _eps0(r,th):
     """eps = g(r) Z0 + (1-g(r)) f(X):  X = (1-EM)(x+q)/2 + EM r, q = sqrt(x^2 + EB^2 + EK^2 y^2), f = E1 + DE (1-(1-X/XS)_+^PP), g = exp(-((r-1)/ZL)^2)  ->  eps, eps_rho, eps_theta, r^2 Laplace eps.
@@ -17,6 +19,7 @@ def _eps0(r,th):
     x,y=r*np.cos(th),r*np.sin(th);K2=EK**2;q=np.sqrt(x*x+EB**2+K2*y*y);c=(1-EM)/2;X=c*(x+q)+EM*r;Xx=c*(1+x/q)+EM*x/r;Xy=c*K2*y/q+EM*y/r;Xl=c*((1+K2)/q-(x*x+K2*K2*y*y)/q**3)+EM/r;s=np.clip(1-X/XS,0,None);f=E1+DE*(1-s**PP);f1=DE*PP/XS*s**(PP-1);f2=-DE*PP*(PP-1)/XS**2*np.where(s>0,np.maximum(s,1e-300)**(PP-2),0);ex,ey=f1*Xx,f1*Xy;lap=f1*Xl+f2*(Xx**2+Xy**2)
     g=np.exp(-((r-1)/ZL)**2);gr=-2*(r-1)/ZL**2*g;grr=(4*(r-1)**2/ZL**4-2/ZL**2)*g;d=Z0-f
     return f+g*d,r*gr*d+(1-g)*(ex*x+ey*y),(1-g)*(-ex*y+ey*x),r*r*((1-g)*lap-2*gr*(ex*x+ey*y)/r+d*(grr+gr/r))
+KG,KP=[float(v) for v in os.environ.get('KGP','0,0').split(',')]                                  # 916: small parts of eps|G|^2 and eps|grad phi|^2 kept for the errors of the flow (formerr.py)
 RESL=int(E_('RESL',0))                                                                   # reserve measured with D_t z - z.grad U = curl phi (1) or with D_t z - S z (0)
 _epsn=_eps0
 AL,RAL,PAL=[float(v) for v in os.environ.get('EPS0','0,300,.8').split(',')]           # second multiplier, steady harmonic only:  eps0 = AL (q^p - 1 - p ln q),  q = r/RAL > 1,  p = PAL
@@ -60,7 +63,7 @@ def cform(m,r,th,B,maps=False):
                 if q[j] is None: continue
                 v=.5*c*(Pt@q[j]);C[:,i,:,j]+=v;C[:,j,:,i]+=np.swapaxes(v,-1,-2)
     J=np.broadcast_to(I,(n,N,N));o=None;H1,H2,H3=[J,o,o,-J,o,o],[o,J,o,o,-J,o],[o,o,J,J,o,o];p1,p2,ps=[o,o,o,J,o,o],[o,o,o,o,J,o],[o,o,o,o,o,J]
-    add(H1,H1,(1-ETA)*w);add(H2,H2,2*(1-ETA)*w);add(H3,H3,(1-ETA)*w);add(p2,mul(MSr,p2));add(p1,mul(MSr,p1),-1.);add(p1,mul(MSt,p2),-2.);c0=np.diag(C0*(m.k>0));add(p1,mul(c0,p1),-1.);add(p2,mul(c0,p2),-1.)
+    add(H1,H1,(1-ETA)*w);add(H2,H2,2*(1-ETA)*w);add(H3,H3,(1-ETA)*w);add(p2,mul(MSr,p2));add(p1,mul(MSr,p1),-1.);add(p1,mul(MSt,p2),-2.);c0=np.diag(C0*(m.k>0)+CH*m.g*m.k*Om);add(p1,mul(c0,p1),-1.);add(p2,mul(c0,p2),-1.)
     UHr=plus(mul(MUr,H2),mul(MUt,H3));UHt=sc(-1.,plus(mul(MUr,H1),mul(MUt,H2)));gUr=plus(mul(MSr,p2),mul(Mhr,p1));gUt=plus(mul(Mht,p2),mul(MSr,p1))           # r (U.grad z), r (grad U)^T z
     Xr,Xt=plus(sc(-1.,UHr),gUr),plus(sc(-1.,UHt),gUt)
     if GAM: Hm=m.H;add(p2,mul(Hm.T@(-m.D),p2),GAM);add(p1,mul(Hm.T@(-m.D),p1),GAM);add(mul(Hm,p2),Xr,GAM);add(mul(Hm,p1),Xt,-GAM)
@@ -70,11 +73,11 @@ def cform(m,r,th,B,maps=False):
         T=lambda q:[None if a is None else a*tau for a in q];TL=lambda q:[None if a is None else tau[:,None]*a for a in q]          # q(T u) ; T q(u)
         Gr=plus(mul(m.D,p2),UHr,sc(-1.,mul(MSr,p2)),mul(MSt,p1));Gt=plus(sc(-1.,mul(m.D,p1)),UHt,sc(-1.,mul(MSt,p2)),sc(-1.,mul(MSr,p1)));ph=plus(mul(m.D,ps),mul(MUr,p1),mul(MUt,p2));pht=plus(Gr,sc(-.5,mul(MW,p1)));phr=plus(sc(-1.,Gt),sc(.5,mul(MW,p2)))
         Gr,Gt,ph,pht,phr=[T(q) for q in (Gr,Gt,ph,pht,phr)];q1,q2=T(p1),T(p2);Lam=T([J,o,J,o,o,o]);dH=T(plus(H1,sc(-1.,H3)));h2=T(H2)
-        d_=DEL if RESL else 0;add(Gr,Gr,e*(1-DEL+d_));add(Gt,Gt,e*(1-DEL+d_));Wq1,Wq2=mul(MW,q1),mul(MW,q2);add(Wq1,Wq1,-.25*e);add(Wq2,Wq2,-.25*e);add(ph,ph,-.5*el);add(ph,Wq1,et);add(ph,Wq2,-er)
+        d_=(DEL if RESL else 0)-KG;add(Gr,Gr,e*(1-DEL+d_));add(Gt,Gt,e*(1-DEL+d_));Wq1,Wq2=mul(MW,q1),mul(MW,q2);add(Wq1,Wq1,-.25*e);add(Wq2,Wq2,-.25*e);add(ph,ph,-.5*el);add(ph,Wq1,et);add(ph,Wq2,-er)
         add(Lam,plus(sc(2*e,mul(MSr,dH)),sc(4*e,mul(MSt,h2)),sc(-e,mul(m.M(R*Wt),q1)),sc(e,mul(m.M(R*Wr),q2)),sc(2*er,phr),sc(2*et,pht),sc(el,ph)),-w);add(Lam,mul(er*MUr+et*MUt,Lam),.5*w)
         Yr,Yt=plus(sc(e,pht),sc(et,ph)),sc(-1.,plus(sc(e,phr),sc(er,ph)))
         for X,Y in ((Xr,Yr),(Xt,Yt)): Rz=plus(TL(X),sc(-1.,T(X)));add(Rz,Y,-1.)
-        if RESL: add(phr,phr,-DEL*e);add(pht,pht,-DEL*e)                                  # reserve DEL eps |D_t z_T - z_T.grad U|^2 = DEL eps |grad phi|^2
+        if RESL or KP: d_=(DEL if RESL else 0)+KP;add(phr,phr,-d_*e);add(pht,pht,-d_*e)                                  # reserve DEL eps |D_t z_T - z_T.grad U|^2 = DEL eps |grad phi|^2
         return ph,phr,pht
     PH=pair(m.tau,e,er,et,el);PA=[(m.tau,PH,(e,er,et))]
     if AL and r.max()>RAL: e2_=[v[:,None,None] for v in eps2(r,th)];PH=pair((m.k==0)*1.,*e2_);PA.append(((m.k==0)*1.,PH,e2_[:3]))

@@ -1,0 +1,1 @@
+export GEOC=/tmp/w915/geoF${MM:-14}.npz MESH_=/tmp/w915/rkF.npy; KB_=1; export KB_; T=1 . /tmp/w915/envr.sh; T=1 . /tmp/w915/envA.sh; export RESL=1 ETA=.3 KB=1 KGP=${KGP:-2e-4,2e-4} RIG=1 TXL=1e9 CHI=1e7,1e9 RA=1050 RB=9.5e8 HR='.2,.25,.35,.45,.7,1.1,1.6,2.2,2.8,3.5,5,6,7,60,150,4e7' KM='2600:6,1e12:0' K1='1e12:0' FUN=$MODEG; export M=${MM:-14}; python3 "$@"

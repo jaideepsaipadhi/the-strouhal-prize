@@ -1,0 +1,6 @@
+pass: degree 11, lines 1172, block 305, nodes 11610 x 520, harmonics [0, 1, 2]
+rows before: max over the fields by harmonic 1.80e-01 3.08e-01 2.73e+00 ; Om 0.3831607264698 (390s)
+elimination 707s, largest entry of U-factor 9.9e+03, |swirl| 1.1e+00, |w| 1.8e+00
+   far ends: relative size of the spline part after the fit of the explicit parts 9.98e-04
+   size of the change by harmonic (max, weighted) 1.0e+02 4.8e+01 1.2e+01 ; frequency parts 3.60e+00, change 3.60e+00 ; |par| 3.50e+00 2.74e+06 9.57e+03 1.73e+11 1.11e+09 2.09e+15 9.71e+13 5.86e+18 3.33e+18 ; tails 2.5e-03 4.5e-06 1.9e-07 2.6e-07 2.4e-07 1.3e-04 2.6e-07 6.7e-09 0.0e+00 0.0e+00  (1099s)
+ALLDONE

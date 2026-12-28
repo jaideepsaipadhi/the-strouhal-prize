@@ -1,0 +1,7 @@
+iter: degree 11, lines 1293, block 305, nodes 12820 x 520, harmonics [0, 1, 2]
+rows read from /tmp/w915/keep/A
+rows of the other harmonics, the functionals and the explicit parts (2s)
+factors read from /tmp/w915/keep/A
+step 0: rows by harmonic 1.80e-01 3.08e-01 2.73e+00 (2s)
+   solve 42s, |swirl| 1.1e+00, |w| 1.8e+00
+dumped

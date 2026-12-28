@@ -1,0 +1,5 @@
+pass: degree 11, lines 580, block 366, nodes 5690 x 520, harmonics [6, 7, 8]
+rows before: max over the fields by harmonic 8.91e-02 8.39e-03 2.32e-02 ; Om 0.3831607264698 (324s)
+elimination 522s, largest entry of U-factor 3.4e+00, |swirl| 9.8e-10, |w| 0.0e+00
+   size of the change by harmonic (max, weighted) 7.3e-04 3.7e-04 3.6e-04 ; frequency parts 0.00e+00, change 0.00e+00 ; |par| 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; tails 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00  (846s)
+ALLDONE
