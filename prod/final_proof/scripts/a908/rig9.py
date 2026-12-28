@@ -15,10 +15,12 @@ def basis(t,p,j,u0,u1,s):
         for r in range(d): x=N[r]/(rt[r+1]+lf[d-r]);N[r]=sv+rt[r+1]*x;sv=lf[d-r]*x
         N.append(sv)
     return np.stack(N,2)
-def diffc(c,t,p,e=None):
-    """coefficients of the derivative (axis 0) ; with e: also the bound of the accumulated rounding errors (extended precision, unit roundoff 2^-64)"""
-    w=(t[p+1:-1]-t[1:-p-1]).astype(LD).reshape((-1,)+(1,)*(c.ndim-1));d=p*(c[1:]-c[:-1])/w
-    return d if e is None else (d,(p*(e[1:]+e[:-1])/w+abs(d)*LD(2.)**-62)*(1+1e-12))
+def two_sum(a,b): s=a+b;v=s-a;return s,(a-(s-v))+(b-v)
+def two_prod(a,b):
+    f=LD(2.)**32+1;p=a*b;x=f*a;ah=x-(x-a);al=a-ah;x=f*b;bh=x-(x-b);bl=b-bh;return p,((ah*bh-p)+ah*bl+al*bh)+al*bl
+def diffc(c,t,p):
+    """coefficients of the derivative (axis 0) ; c = (sum of two extended numbers hi, lo ; bound e of the accumulated error): the relative error of one step is below 2^-118"""
+    hi,lo,e=c;w=(t[p+1:-1]-t[1:-p-1]).astype(LD).reshape((-1,)+(1,)*(hi.ndim-1));a,b=two_sum(hi[1:],-hi[:-1]);b=b+(lo[1:]-lo[:-1]);a,q=two_prod(a,LD(p));b=q+b*p;q1=a/w;x,y=two_prod(q1,w);q2=(((a-x)-y)+b)/w;h,l=two_sum(q1,q2);return h,l,(p*(e[1:]+e[:-1])/w+(p*(abs(hi[1:])+abs(hi[:-1]))/w)*LD(2.)**-118)*(1+1e-12)
 ch=np.cos(np.pi*(np.arange(12)+.5)/12);TC=np.array([(2-(p==0))/12*np.cos(p*np.pi*(np.arange(12)+.5)/12) for p in range(12)])           # Chebyshev coefficients from the values at the points ch
 def lag(xn,x):
     """matrix of the Lagrange polynomials of the nodes xn at the points x"""
@@ -32,33 +34,33 @@ class Orbit:
             z=np.load(f);assert int(z['PD'])==PD and float(z['rc'])==-1.;nx=int(z['nxi']);assert nxm%nx==0;t=np.r_[[np.log(z['rk'][0])]*PD,np.log(z['rk']),[np.log(z['rk'][-1])]*PD];c=z['c'][0];s.w+=float(z['w'][0]);NR=c.shape[0];ks=np.log(z['rk'])
             j=np.searchsorted(ks,kn[:-1],side='right')-1;ok=(j<len(ks)-1);ok[ok]&=(kn[1:][ok]<=ks[j[ok]+1]);assert np.all(kn[:-1][ok]>=ks[j[ok]]);cp=[a for a in range(c.shape[2]) if abs(c[:,:,a]).max()>0]
             last=int(np.where(abs(c).max((1,2))>0)[0].max());i0=np.where(ok&(j<=last),j,-1).astype(np.int32)                              # cell j carries the splines j..j+PD
-            tx=np.r_[[0]*PD,np.arange(nx+1),[nx]*PD].astype(LD)/nx;NX=nx+PD;n=nx+PD-2;je=np.r_[-1,np.arange(n),-1];jo=np.r_[0,np.arange(n),n-1];D={(a,b):[] for a in range(5) for b in range(5-a)};DE={q:[] for q in D}
+            tx=np.r_[[0]*PD,np.arange(nx+1),[nx]*PD].astype(LD);NX=nx+PD;n=nx+PD-2;je=np.r_[-1,np.arange(n),-1];jo=np.r_[0,np.arange(n),n-1];D={(a,b):[] for a in range(5) for b in range(5-a)};DE={q:[] for q in D}
             for a in cp:
-                jj=je if ((a+1)//2)%2==0 else jo;F=np.zeros((NR,NX),LD);F[:,jj>=0]=c[:,jj[jj>=0],a];FE=0*F
+                jj=je if ((a+1)//2)%2==0 else jo;F=np.zeros((NR,NX),LD);F[:,jj>=0]=c[:,jj[jj>=0],a];F=(F,0*F,0*F)
                 for d1 in range(5):
-                    if d1: F,FE=diffc(F,t[d1-1:len(t)-d1+1],PD-d1+1,FE)
-                    H,HE=F,FE
+                    if d1: F=diffc(F,t[d1-1:len(t)-d1+1],PD-d1+1)
+                    H=F
                     for d2 in range(5-d1):
-                        if d2: H,HE=[v.T for v in diffc(H.T,tx[d2-1:len(tx)-d2+1],PD-d2+1,HE.T)]
-                        D[d1,d2].append(H.astype(REAL));DE[d1,d2].append((HE.max(1)/UR_).astype(float))
+                        if d2: H=tuple(v.T for v in diffc(tuple(v.T for v in H),tx[d2-1:len(tx)-d2+1],PD-d2+1))
+                        D[d1,d2].append((H[0]*LD(nx)**d2).astype(REAL));DE[d1,d2].append((H[2].max(1)*LD(nx)**d2/UR_).astype(float))
             D={q:np.ascontiguousarray(np.stack(v)) for q,v in D.items()};DE={q:np.ascontiguousarray(np.stack(v)) for q,v in DE.items()};e_=np.where(i0>=0)[0];BR,XR=[],[]
             for d1 in range(5):
                 td=t[d1:len(t)-d1] if d1 else t;pp=PD-d1;b=np.zeros((s.NE,m,pp+1),REAL);x=np.zeros((s.NE,12,pp+1))
                 if len(e_): jt=j[e_]+pp;b[e_]=basis(td,pp,jt,kn[e_],kn[e_+1],s_);x[e_]=np.einsum('pq,eqi->epi',TC,basis(td,pp,jt,kn[e_],kn[e_+1],ch).astype(float))
                 BR.append(b);XR.append(x)
-            e=np.arange(nxm);jx=(e//(nxm//nx)).astype(np.int32);x0=e.astype(LD)/nxm;x1=(e+1).astype(LD)/nxm;BX=[np.ascontiguousarray(basis(tx[b:len(tx)-b] if b else tx,PD-b,jx+PD-b,x0,x1,s_).astype(REAL)) for b in range(5)];XX=[np.ascontiguousarray(np.einsum('pq,eqi->epi',TC,basis(tx[b:len(tx)-b] if b else tx,PD-b,jx+PD-b,x0,x1,ch).astype(float))) for b in range(5)]
+            e=np.arange(nxm);jx=(e//(nxm//nx)).astype(np.int32);x0=e.astype(LD)*nx/nxm;x1=(e+1).astype(LD)*nx/nxm;BX=[np.ascontiguousarray(basis(tx[b:len(tx)-b] if b else tx,PD-b,jx+PD-b,x0,x1,s_).astype(REAL)) for b in range(5)];XX=[np.ascontiguousarray(np.einsum('pq,eqi->epi',TC,basis(tx[b:len(tx)-b] if b else tx,PD-b,jx+PD-b,x0,x1,ch).astype(float))) for b in range(5)]
             s.G.append(dict(BX=BX,XX=XX,jx=jx,comp=np.array(cp,np.int32),i0=i0,NR=NR,NX=NX,D=D,DE=DE,BR=BR,XR=XR,t=t,ks=ks))
         nx=nxm;tx=np.r_[[0]*PD,np.arange(nx+1),[nx]*PD].astype(LD)/nx;e=np.arange(nx);x0=e.astype(LD)/nx;x1=(e+1).astype(LD)/nx
-        s.xg=((e[:,None]+(1+s_.astype(LD))/2)/nx).ravel().astype(REAL);s.Om=None;s.wk=geo914.Wk(dict(np.load(os.environ['WAKE'])))
+        s.xg=((e[:,None]+(1+s_.astype(LD))/2)/nx).ravel().astype(REAL);s.Om=None;wz_=dict(np.load(os.environ['WAKE']));s.q=wz_['q'];s.wk=geo914.Wk(wz_)
         # E = 1 - x: Taylor coefficients at the nodes, majorants
         s.ET=np.zeros((nx*m,5),REAL);s.ET[:,0]=1-s.xg;s.ET[:,1]=-1;s.ME=np.zeros((nx,2,len(RH),5));xm=(np.arange(nx)+.5)/nx
         for i,R in enumerate(RH): s.ME[:,0,i,0]=1-xm+.5001/nx;s.ME[:,1,i,0]=1-xm+.5001/nx*(R+1/R)/2;s.ME[:,:,i,1]=1
     def geometry(s,cache=None):
         if cache and os.path.exists(cache):
             z=np.load(cache)
-            if len(z['kn'])==len(s.kn) and np.all(z['kn']==s.kn) and int(z['m'])==m: s.T=[z[a].astype(REAL) if a[0]!='M' else z[a] for a in ('RT','EA','EL','SA','CA','MR','MA','S2','C2','XT','RHO','MX','MP')];return
+            if 'q' in z.files and np.array_equal(z['q'],s.q) and len(z['kn'])==len(s.kn) and np.all(z['kn']==s.kn) and int(z['m'])==m: s.T=[z[a].astype(REAL) if a[0]!='M' else z[a] for a in ('RT','EA','EL','SA','CA','MR','MA','S2','C2','XT','RHO','MX','MP')];return
         t0=time.time();RT,EA,EL,SA,CA,S2,C2=geo914.tables(s.kn,s_,s.nxi);MR,MA=geo914.majorants(s.kn,s.nxi,RH);XT,RHO=geo914.xtables(s.kn,s_,s.wk);MX,MP=geo914.xmajorants(s.kn,s.nxi,RH,s.wk,MR,MA);s.T=[a.astype(REAL) for a in (RT,EA,EL,SA,CA)]+[MR,MA]+[a.astype(REAL) for a in (S2,C2,XT,RHO)]+[MX,MP];log('geometry of %d radial cells (%.0fs)'%(s.NE,time.time()-t0))
-        if cache: np.savez(cache,kn=s.kn,m=m,RT=RT,EA=EA,EL=EL,SA=SA,CA=CA,MR=MR,MA=MA,S2=S2,C2=C2,XT=XT,RHO=RHO,MX=MX,MP=MP)
+        if cache: np.savez(cache,kn=s.kn,m=m,q=s.q,RT=RT,EA=EA,EL=EL,SA=SA,CA=CA,MR=MR,MA=MA,S2=S2,C2=C2,XT=XT,RHO=RHO,MX=MX,MP=MP)
     def stage1(s,ks,e0,e1,Om,NU=600.,KO=2*KM):
         """residual of the harmonics ks on the radial cells e0..e1"""
         n=e1-e0;c=slice(e0,e1);RT,EA,EL,SA,CA,MR,MA,S2,C2,XT,RHO,MX,MP=[np.ascontiguousarray(a[c]) for a in s.T];PQ=s.wk.PQ.astype(REAL);PQ=np.ascontiguousarray(PQ);gi,gd,keep=[],[],[]
@@ -81,7 +83,9 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,QF=1.001):
     XG_=O.xg.astype(float)
     """gk: nodal values on the cells inside R_k ; er: rms bounds of the defect per cell ; ff: r f_{k,r} Theta_x at the nodes of the first cell outside ; Outer2: int_{r>R_k} |f_k|^2 dA ; TF: geometry tables at the nodes sf"""
     g_=next(g for g in O.G if any((c+1)//2==k for c in g['comp']));BXF=[b.astype(float) for b in g_['BX']];jx=g_['jx'];kn=O.kn;nx=O.nxi;hx=1/nx;E_=gk.shape[0]//m;h=np.diff(kn[:E_+1]);R=float(np.exp(kn[E_]));odd=k%2;M2=nx*m;wx=np.tile(w_,nx)*hx/2;i0=g_['i0'][:E_];assert abs(R-O.R[k])<1e-9*R and i0.min()>=0
-    B0=g_['BR'][0][:E_].astype(float);hi=int(np.argmin(abs(g_['ks']-kn[E_])));lo=2;NR=g_['NR'];ab=np.zeros((PD+1,NR));b=np.zeros((NR,M2),complex)
+    B0=g_['BR'][0][:E_].astype(float);hi=int(np.argmin(abs(g_['ks']-kn[E_])));lo=2;NR=g_['NR']
+    if k==0: assert hi==len(g_['ks'])-1;hi=NR                                   # harmonic 0: all splines up to the end of the mesh (R1 and its derivative are then small there)
+    ab=np.zeros((PD+1,NR));b=np.zeros((NR,M2),complex)
     for e in range(E_):
         Bw=B0[e]*(w_*h[e]/2)[:,None];Q=Bw.T@B0[e];b[i0[e]:i0[e]+PD+1]+=Bw.T@gk[e*m:e*m+m]
         for c in range(PD+1): ab[c,i0[e]:i0[e]+PD+1-c]+=np.diag(Q,-c)
@@ -93,7 +97,7 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,QF=1.001):
     # radial antiderivatives at the edges of the cells
     q1,q0=np.zeros((E_+1,M2),complex),np.zeros((E_+1,M2),complex);I1=np.zeros(M2);s0=np.zeros(M2,complex);s1=s0.copy();m0=m1=m2=0.;g1=lambda e:gk[e*m:e*m+m]-B0[e]@p[i0[e]:i0[e]+PD+1]
     for e in range(E_):
-        G=g1(e);H=h[e]/2;q1[e+1]=q1[e]+H*(T1@G);q0[e+1]=q0[e]+h[e]*q1[e]+H*H*(T2@G);I1+=H*(w_@abs(G));xi=H*(1+s_);rho=kn[e]+xi;v=q0[e]+np.outer(xi,q1[e])+H*H*(J2m@G);w=w_*H;s0+=w@v;s1+=(w*rho)@v;m0+=w.sum();m1+=w@rho;m2+=w@rho**2
+        G=g1(e);H=h[e]/2;q1[e+1]=q1[e]+H*(T1@G);q0[e+1]=q0[e]+h[e]*q1[e]+H*H*(T2@G);I1+=H*(w_@abs(G));xi=H*(1+s_);rho=kn[e]+xi;v=q0[e]+np.outer(xi,q1[e])+H*H*(J2m@G);w=w_*H*np.exp(2*(rho-kn[E_]));s0+=w@v;s1+=(w*rho)@v;m0+=w.sum();m1+=w@rho;m2+=w@rho**2                 # the free linear function in R1: least squares with the weight r^2 of the norm
     be=(m0*s1-m1*s0)/(m0*m2-m1**2);al=(s0-be*m1)/m0
     SL=np.zeros((E_+1,M2),complex)
     for e in range(E_-1,-1,-1): H=h[e]/2;SL[e]=SL[e+1]-(h[e]*(q0[e]-al-be*kn[e])+h[e]**2/2*(q1[e]-be)+H**3*(T3@g1(e)))
@@ -101,6 +105,7 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,QF=1.001):
     # angular antiderivatives of the coefficients of p at the fine nodes
     pc=p.reshape(NR,nx,m);tc=pc@w_*hx/2;D1=(pc@JX.T*hx/2+np.concatenate([np.zeros((NR,1)),np.cumsum(tc,1)[:,:-1]],1)[:,:,None]).reshape(NR,nx*MF)
     RT,EA,EL=TF;Bf=basis(g_['t'],PD,i0+PD,kn[:E_],kn[1:E_+1],sf).astype(float);xf=((np.arange(nx)[:,None]+(1+sf)/2)*hx).ravel();wxf=np.tile(wf,nx)*hx/2;cum=lambda f:(lambda v,t:((v@J1F.T)*hx/2+np.concatenate([np.zeros((MF,1),t.dtype),np.cumsum(t,1)[:,:-1]],1)[:,:,None]).reshape(MF,-1))(f.reshape(MF,nx,MF),f.reshape(MF,nx,MF)@wf*hx/2)
+    if k<3: log('     circle r = %.0f: largest |e1| %.1e , |e0| %.1e'%(R,abs(e1).max(),abs(e0).max()))
     S=np.zeros(6);rr=[];r3=[];KN=1. if k else 2**-.5                             # normalisation: 2|M|/sqrt(eta nu) for k>0 , sqrt2 |M|/sqrt(eta nu) for k=0
     for e in range(E_):
         H=h[e]/2;xi=H*(1+sf);G=g1(e);up=lambda f:(f.reshape(MF,nx,m)@XF.T).reshape(MF,-1);R1=up(q0[e]+np.outer(xi,q1[e])+H*H*(J2@G)-al-np.outer(kn[e]+xi,be));S1=up(SL[e]+np.outer(xi,q0[e]-al-be*kn[e])+np.outer(xi*xi/2,q1[e]-be)+H**3*(J3@G))
@@ -131,7 +136,7 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,QF=1.001):
     ge=geo914.edge(kn[E_]);S_,C_=np.sinh(ge[2][0]*XG_),np.cosh(ge[2][0]*XG_);tx=ge[0][0]+ge[1][0]*ge[2][0]*C_;th=ge[0][0]*XG_+ge[1][0]*S_;tr=ge[0][1]*XG_+ge[1][1]*S_+ge[1][0]*ge[2][1]*XG_*C_;end=Tr((2/3*(np.pi*R)**.5*(abs(e1@wx)+1e-13*(abs(e1)@wx)) if odd else 0.)+(abs(e1)*np.sqrt(R*th))@wx+(((abs(e0)**2)*(1+tr**2)*R/tx)@wx)**.5)*1.0001
     if k==0: end=(2*rR/(ETA*nu))**.5*R*((abs(e1)*np.sqrt(th))@wx+(((abs(e0)**2)*(1+tr**2)/tx)@wx)**.5)*1.0001;cE=2*2**.5/(ETA*nu)**.5;B_=cE*((S[1]**.5+S[2]**.5)*QF+D_);cD=cE*D_;cE=cE*(S[1]**.5+S[2]**.5);tot=N_+B_+end;Outer2=0.
     else: cE=2/C0**.5*(S[1]**.5+S[2]**.5);cD=2/C0**.5*(1+rR)*D_;B_=2/C0**.5*((S[1]**.5+S[2]**.5)*QF+(1+rR)*D_+Outer2**.5);tot=(N_**2+B_**2)**.5+end+sw
-    log('k=%2d: guaranteed bound %.3e = main part %.3e (radial %.2e, angular %.2e) , E %.1e , defect %.1e , outside %.1e , end %.1e , swirl %.1e'%(k,tot,N_,S[3]**.5*2*KN/(ETA*nu)**.5,S[4]**.5*2*KN/(ETA*nu)**.5,cE,cD,2/C0**.5*Outer2**.5,end,sw));rr=np.array(rr)**.5*2*KN/(ETA*nu)**.5;Rg=np.exp(kn[:E_]);ED=[1,2,5,10,20,30,44,60,80,100,150,200,300,450,700,1000,2000,4000,1e9];log('      main part by radius: '+' '.join('%g:%.1e(%.0e|%.0e)'%((lo,)+tuple((rr[(Rg>=lo)&(Rg<hi_)]**2).sum(0)**.5)) for lo,hi_ in zip(ED[:-1],ED[1:]) if ((Rg>=lo)&(Rg<hi_)).any()));r3=np.array(r3)**.5*(2/C0**.5 if k else 2*2**.5/(ETA*nu)**.5);log('      remainder E by radius (radial|angular): '+' '.join('%g:%.0e|%.0e'%((lo,)+tuple((r3[(Rg>=lo)&(Rg<hi_)]**2).sum(0)**.5)) for lo,hi_ in zip(ED[:-1],ED[1:]) if ((Rg>=lo)&(Rg<hi_)).any()) if k<3 else '');return tot
+    log('k=%2d: guaranteed bound %.3e = main part %.3e (radial %.2e, angular %.2e) , E %.1e , defect %.1e , outside %.1e , end %.1e , swirl %.1e'%(k,tot,N_,S[3]**.5*2*KN/(ETA*nu)**.5,S[4]**.5*2*KN/(ETA*nu)**.5,cE,cD,2/C0**.5*Outer2**.5,end,sw));rr=np.array(rr)**.5*2*KN/(ETA*nu)**.5;Rg=np.exp(kn[:E_]);ED=[1,2,5,10,20,30,44,60,80,100,150,200,300,450,700,1000,2000,4000,8000,1e9];log('      main part by radius: '+' '.join('%g:%.1e(%.0e|%.0e)'%((lo,)+tuple((rr[(Rg>=lo)&(Rg<hi_)]**2).sum(0)**.5)) for lo,hi_ in zip(ED[:-1],ED[1:]) if ((Rg>=lo)&(Rg<hi_)).any()));r3=np.array(r3)**.5*(2/C0**.5 if k else 2*2**.5/(ETA*nu)**.5);log('      remainder E by radius (radial|angular): '+' '.join('%g:%.0e|%.0e'%((lo,)+tuple((r3[(Rg>=lo)&(Rg<hi_)]**2).sum(0)**.5)) for lo,hi_ in zip(ED[:-1],ED[1:]) if ((Rg>=lo)&(Rg<hi_)).any()) if k<3 else '');return tot
 def outer_int(O,out,k,hb):
     """sum over the cells of int |f_k|^2 dA from the mean values of |r f_k|^2"""
     RTx=O.T[5][:,1,0];MA=O.T[6];x=MA[:,:,1,0,4];tx=RTx[:,2:3]+RTx[:,7:8]*RTx[:,12:13]*MA[:,:,1,0,0];return float((out[k]*tx*hb[:,None]/O.nxi).sum())

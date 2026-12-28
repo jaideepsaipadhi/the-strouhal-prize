@@ -124,9 +124,10 @@ void rgblock(int m,int nxi,int NE,int ng,const long*gi,const void**gd,
           {
             const double*X=(const double*)D[32+b]+(size_t)n*P1*nbb;const int n_=jx[n];double cp[P1]={0},cq[P1]={0},mx=0,me=0;const double*ce=(const double*)D[38+f]+(size_t)ic*NRa+i00;for(int i=0;i<na;i++)me=fmax(me,ce[i]);
             for(int i=0;i<na;i++)for(int j=0;j<nbb;j++)mx=fmax(mx,fabs((double)c[(size_t)i*NXb+n_+j]));
-            mx+=me;for(int p=0;p<P1-a;p++)for(int q=0;q<nbb;q++){double v=0;for(int j=0;j<nbb;j++)v+=X[q*nbb+j]*t1[p][n_+j];v=fabs(v)+1e-14*mx;cp[p]+=v;cq[q]+=v;}
-            for(int ir=0;ir<nrho;ir++){double R=rhoV[ir],s1=0,s2=0,w=1;for(int p=0;p<P1;p++,w*=R){double w_=.5*(w+1/w);s1+=cp[p]*w_;s2+=cq[p]*w_;}
-              mj[((((size_t)cc*15+f)*nxi+n)*2+0)*nrho+ir]+=fac*fmax(s1,mx);mj[((((size_t)cc*15+f)*nxi+n)*2+1)*nrho+ir]+=fac*fmax(s2,mx);}
+            for(int p=0;p<P1-a;p++)for(int q=0;q<nbb;q++){double v=0;for(int j=0;j<nbb;j++)v+=X[q*nbb+j]*t1[p][n_+j];v=fabs(v)+1e-14*mx+2*me*UR;cp[p]+=v;cq[q]+=v;}
+            for(int ir=0;ir<nrho;ir++){double R=rhoV[ir],s1=0,s2=0,w=1,mr=ir?mx:mx+me;                 /* the bound of the rounding errors uses the first R only */
+             for(int p=0;p<P1;p++,w*=R){double w_=.5*(w+1/w);s1+=cp[p]*w_;s2+=cq[p]*w_;}
+              mj[((((size_t)cc*15+f)*nxi+n)*2+0)*nrho+ir]+=fac*fmax(s1,mr);mj[((((size_t)cc*15+f)*nxi+n)*2+1)*nrho+ir]+=fac*fmax(s2,mr);}
           }}
         }
         for(int q=0;q<m;q++){V nr=set1(nu*rt[17*q]);for(int z=0;z<M2/NV;z++){V P[15];P[0]=set1(0.);for(int f=1;f<15;f++)P[f]=((V*)(tmp+((size_t)f*m+q)*M2))[z];size_t k=(size_t)q*(M2/NV)+z;V*o=F+((size_t)cc*4*m*M2)/NV+4*k;
@@ -196,10 +197,10 @@ void rgblock(int m,int nxi,int NE,int ng,const long*gi,const void**gd,
         if(far){for(int pt=0;pt<2;pt++){const double*k_=Mx+5+5*pt,*Mp=Mq+3*pt;if(k_[0]==0)continue;double p0=Mp[0],p1=Mp[1]/2,p2=Mp[2]/4,w=k_[2]*p0+2*k_[1]*p1,wr=k_[3]*p0+3*k_[2]*p1+2*k_[1]*p2,wt=k_[2]*p1+2*k_[1]*p2,br=k_[4]*p0+4*k_[3]*p1+4*k_[2]*p2+4*wr+4*w,yt=k_[0]*p1,yr=k_[1]*p0+k_[0]*p1;f0[0][0]+=yt*tx;f0[1][0]+=yr+yt*tr;w0[0]+=w;f0[2][0]+=wr+wt*tr+2*w;f0[3][0]+=wt*tx;v0[0]+=nu*r2*tx*br;}
           V P[15];for(int f=0;f<15;f++)P[f]=set1(Mx[15+I4[f]]*Me[J4[f]]);V w_,wr_,wx_,vs_;vort(1,P,&gg,set1(nu*r2),&w_,&wr_,&wx_,&vs_);f0[0][0]+=AT(P[id(0,1)],0);f0[1][0]+=AT(P[id(1,0)],0);f0[2][0]+=AT(wr_,0);f0[3][0]+=AT(wx_,0);w0[0]+=AT(w_,0);v0[0]+=AT(vs_,0);}}
         double rr=rhoV[ir],tm=2*pow(rr,-(m-1))/(rr-1);
-        for(int i=0;i<nk;i++){int k=ko[i];double s=0;for(int l=-La;l<=La;l++){int h=abs(k-l),L=abs(l);if(h>La)continue;s+=f0[0][L]*f0[2][h]+f0[1][L]*f0[3][h];}s*=R[0];if(k<=La)s+=k*Om*AT(gg.tx,0)*w0[k]+v0[k];if(s*tm<best[md][i][0])best[md][i][0]=s*tm;if(s<G1[i])G1[i]=s;}
+        for(int i=0;i<nk;i++){int k=ko[i];double s=0;for(int l=-La;l<=La;l++){int h=abs(k-l),L=abs(l);if(h>La)continue;s+=f0[0][L]*f0[2][h]+f0[1][L]*f0[3][h];}s*=R[0];if(k<=La)s+=k*Om*AT(gg.tx,0)*w0[k]+v0[k];if(s*tm<best[md][i][0])best[md][i][0]=s*tm;if(ir==0&&s<G1[i])G1[i]=s;}
         /* f_k r = sum ( t psi_x , psi_r - Theta_r t psi_x )_l W_h / r^2 */
         double T0=A[1],ht=AT(gg.ht,0);
-        for(int k=1;k<=2*La&&k<=KO;k++){double s=0;for(int l=-La;l<=La;l++){int h=abs(k-l),L=abs(l);if(h>La)continue;s+=(T0*f0[0][L]+f0[1][L]+ht*f0[0][L])*w0[h];}s*=R[0];if(s*tm<best[md][k][1])best[md][k][1]=s*tm;if(s<F1[k])F1[k]=s;}
+        for(int k=1;k<=2*La&&k<=KO;k++){double s=0;for(int l=-La;l<=La;l++){int h=abs(k-l),L=abs(l);if(h>La)continue;s+=(T0*f0[0][L]+f0[1][L]+ht*f0[0][L])*w0[h];}s*=R[0];if(s*tm<best[md][k][1])best[md][k][1]=s*tm;if(ir==0&&s<F1[k])F1[k]=s;}
       }
       for(int i=0;i<nk;i++){int k=ko[i];er[((size_t)i*NE+e)*nxi+n]=(r_>=Rend[k]*(1-1e-12)&&k>0)?0.:2*(best[0][i][0]+best[1][i][0])+Nu_*UR*G1[i];}
       /* outside the splines: int |f_k|^2 dA over the cell */
