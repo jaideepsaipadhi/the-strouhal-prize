@@ -1,11 +1,11 @@
 # 913 — The residual from above: two integrations
 
-**Status.** Lemma 1 and the estimates of §3 are proved by hand. @@STATUS@@
+**Status.** Lemma 1 and the estimates of §3 are proved by hand. Their evaluation with guaranteed error bounds is in 914. The numbers in §4 and §5 are floating-point numbers.
 
 ## 1. Why
 The error of the computed orbit enters the proof as a dual norm, ‖F(ū)‖_{Z′} = sup F(z)/‖z‖_Z. A finite space of test fields gives a *lower* bound for it. A proof needs an *upper* bound. The one in 912 (Lemma 5) contains a constant that is not known for a graded mesh, and it is four times too large.
 
-Here is an upper bound without unknown constants. It is an explicit integral over the computed residual, and it exceeds the lower bound by only 15 to 25 per cent. Document 914 evaluates it with guaranteed error bounds.
+Here is an upper bound without unknown constants. It is an explicit integral over the computed residual, and it exceeds the lower bound by only 14 to 29 per cent. Document 914 evaluates it with guaranteed error bounds.
 
 ## 2. The lemma
 Fix a time harmonic k. The flow is a spline of degree p in ρ = ln r and in an angular variable x, plus explicit parts; θ = Θ(ρ,x) is the angular map. The half plane is 0 < x < 1. In the symmetry class the stream function of an even harmonic is odd in y, that of an odd harmonic is even. For a test field z = ∇^⊥ζ let
@@ -77,4 +77,39 @@ Finally dA = r²Θ_xdρdx = r²dρdθ, and |D²ζ| = |∇z|. ∎
 
 where (…) collects ‖S₁a₃Θ_x^{−1/2}‖, ‖S₂Θ_x^{1/2}‖ and ‖f_k‖. The harmonics are orthogonal in the norm, so ‖F‖² ≤ Σ‖F_k‖².
 
-@@REST@@
+## 4. How good is the estimate?
+For the orbit of 912, in units of 10⁻⁹:
+
+| harmonic | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|
+| test space, from below | 3.84 | 2.96 | 2.04 | 5.55 | 3.20 | 1.81 |
+| Lemma 1, from above | 4.57 | 3.64 | 2.63 | 6.34 | 3.74 | 2.19 |
+
+So the two integrations lose very little. The reason is simple: R₁ and R₂ oscillate, so their product with D²ζ is almost the best possible pairing.
+
+## 5. What the estimate found
+The test spaces of 912 gave ‖F‖ ≈ 5·10⁻⁸. The estimate from above was much larger at first. There were three reasons.
+
+1. *Harmonic 0 far from the cylinder.* For r > 1,000 the splines also had to represent parts of size 1: the correction −2 sin θ + r^{−1} sin θ of the uniform stream and the explicit wake with its switch. The angular cells outside the wake are long there. This alone gave 5.7·10⁻⁶. The new explicit part contains these terms exactly (914 §2), and harmonic 0 has its own mesh with 104 angular intervals.
+2. *Harmonics above the last one.* The orbit of 912 had 14 oscillating harmonics. The products in the equation also force harmonic 15, 16, … . For these harmonics nothing can be integrated twice, and only the crude bound 2C₀^{−1/2}‖f_k‖ is left. It gave 8.0·10⁻⁷ for k = 15 and 2.0·10⁻⁷ for k = 16. The true dual norm is much smaller, because a field with such short waves is also controlled by ∇z. Instead of a better bound the orbit now has 17 harmonics.
+3. *The outflow end.* At the end of the mesh the splines are forced to zero, but the true correction of the explicit wake is not zero there, only small (10⁻¹⁰). Galerkin's method answers with oscillations from node to node that travel far upstream. In the stream function they are invisible. In the norm they cost 5·10⁻⁷, because the weight of harmonic 0 grows like r^{1/4} ln r. The mesh of harmonic 0 now ends at r = 2·10⁵ instead of 2·10⁴. Then the forced zero is harmless.
+
+## 6. The orbit once more
+Splines of degree 11 on the following meshes (`orb9.py`; the map is that of 914 §2).
+
+| harmonics | radial steps at r = 1, 10, 40, 100, 300 | angular intervals | end r = |
+|---|---|---|---|
+| 0 | 0.054, 0.30, 0.80, 0.96, 2.9 | 104 | 201,300 |
+| 1, 2 | 0.109, 0.60, 0.80, 0.96, 1.6 | 52 | 2,600 and 1,100 |
+| 3, 4, 5 | 0.054, 0.30, 0.40, 0.48, 0.80 | 52 | 700, 470, 355 |
+| 6, 7, 8 | the same | 52 | 275, 235, 200 |
+| 9, 10, 11 | the same | 52 | 160, 140, 125 |
+| 12, 13, 14 | the same | 52 | 115, 105, 95 |
+| 15, 16, 17 | the same | 52 | 92, 85, 78 |
+
+Newton's method runs over the groups one after another, as in 912. The last steps for harmonic 0 use rows that are computed in extended precision from the strong form (`rows914.py`). This is iterative refinement: the matrix is only accurate to 10⁻⁶, but the equations hold to 10⁻¹⁵ afterwards. It was necessary, because the weight of harmonic 0 far out turns an error of 10⁻¹³ in an equation into 10⁻⁷ in the norm.
+
+The period is unchanged: Ω = 0.38316072645.
+
+## Files
+`scripts/a908/`: `rig9.py`, `rg.c`, `geo914.py` (evaluation of the estimate, see 914), `orb9.py` (the orbit), `wakeorb.py` (explicit part of the second kind), `rows914.py` (rows in extended precision), `absorb.py`, `remesh.py`, `refine.py`, `smooth.py` (changes of the mesh or of the form), `check914.py` (strong form against weak form), `run914/` (meshes and run scripts).

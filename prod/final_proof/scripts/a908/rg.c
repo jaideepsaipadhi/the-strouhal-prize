@@ -77,7 +77,8 @@ void rgblock(int m,int nxi,int NE,int ng,const long*gi,const void**gd,
   const real*xg,const real*RT,const real*XT,const real*RH,const real*S2,const real*C2,const real*ET,const real*PQ,const double*MX,const double*MP,const double*ME,const real*EA,const real*EL,const real*SA,const real*CA,double nu_,double Om_,
   int nk,const int*ko,double*gre,double*gim,double*er,
   int nrho,const double*rhoV,const double*MR,const double*MA,double Nu_,
-  const double*Rend,const double*rl,double*out,double*fer,double*fei,const int*fcell,const double*gw,int KO,const real*LW,double*ax,int nlow)
+  const double*Rend,const double*rl,double*out,double*fer,double*fei,const int*fcell,const double*gw,int KO,const real*LW,double*ax,int nlow,double*axe,double Lam)
+/* axe: (nk,NE,2) bound of the error of ax, as polynomials in rho ; Lam: Lebesgue constant of the nodes */
 /* LW: (2,m) weights of the values at the left and right end of a cell ; ax: (nk,NE*m,4) data on the axis (theta = 0: re, im ; theta = pi: re, im):  - nu omega_k for even k ,  -(nu d_theta omega + sum_{l even} omega_l d_rho psi_{k-l})_k for odd k */
 /* RH: (NE,m) rho/2 ; XT: (NE,m,NXT): f, f', w, w', v (W = w sin, bracket v sin), ka1..ka1'''' , ka2..ka2'''' , H_0..H_4 (Taylor), exp(-rho/2) ; S2, C2: sin, cos of Theta/2 at the knots x_a ; ET: (nxi*m,5) Taylor coefficients of E ; PQ: (4,9,6,2) coefficients of q_n and of the derivatives d/dZ (degree <= 5)
    MX: (NE,2,nrho,NXT) majorants of XT ; MP: (NE,nxi,2,nrho,2,3) bounds of |P_i|, |F_i'|, |F_i''| ; ME: (nxi,2,nrho,5) of E */
@@ -185,7 +186,7 @@ void rgblock(int m,int nxi,int NE,int ng,const long*gi,const void**gd,
     double wsum=0;(void)wsum;
     for(int n=0;n<nxi;n++)
     {
-      double best[2][NC+KM+1][2];for(int a=0;a<2;a++)for(int b=0;b<NC+KM+1;b++){best[a][b][0]=best[a][b][1]=1e300;}double G1[NC+KM+1],F1[NC+KM+1];for(int b=0;b<NC+KM+1;b++)G1[b]=F1[b]=1e300;
+      double best[2][NC+KM+1][2];for(int a=0;a<2;a++)for(int b=0;b<NC+KM+1;b++){best[a][b][0]=best[a][b][1]=1e300;}double axb[2][KM+1][2],axg[KM+1];const int edge=n==0||n==nxi-1;for(int b=0;b<=KM;b++){axb[0][b][0]=axb[1][b][0]=axg[b]=1e300;}double G1[NC+KM+1],F1[NC+KM+1];for(int b=0;b<NC+KM+1;b++)G1[b]=F1[b]=1e300;
       for(int md=0;md<2;md++)for(int ir=0;ir<nrho;ir++)
       {
         const double*R=MR+(((size_t)e*2+md)*nrho+ir)*17,*A=MA+((((size_t)e*nxi+n)*2+md)*nrho+ir)*5;V a[5],b[5],g[5];for(int i=0;i<5;i++){a[i]=set1(R[2+i]);b[i]=set1(R[7+i]);g[i]=set1(R[12+i]);}
@@ -198,11 +199,13 @@ void rgblock(int m,int nxi,int NE,int ng,const long*gi,const void**gd,
           V P[15];for(int f=0;f<15;f++)P[f]=set1(Mx[15+I4[f]]*Me[J4[f]]);V w_,wr_,wx_,vs_;vort(1,P,&gg,set1(nu*r2),&w_,&wr_,&wx_,&vs_);f0[0][0]+=AT(P[id(0,1)],0);f0[1][0]+=AT(P[id(1,0)],0);f0[2][0]+=AT(wr_,0);f0[3][0]+=AT(wx_,0);w0[0]+=AT(w_,0);v0[0]+=AT(vs_,0);}}
         double rr=rhoV[ir],tm=2*pow(rr,-(m-1))/(rr-1);
         for(int i=0;i<nk;i++){int k=ko[i];double s=0;for(int l=-La;l<=La;l++){int h=abs(k-l),L=abs(l);if(h>La)continue;s+=f0[0][L]*f0[2][h]+f0[1][L]*f0[3][h];}s*=R[0];if(k<=La)s+=k*Om*AT(gg.tx,0)*w0[k]+v0[k];if(s*tm<best[md][i][0])best[md][i][0]=s*tm;if(ir==0&&s<G1[i])G1[i]=s;}
+        if(edge)for(int i=0;i<nk;i++){int k=ko[i];if(k>KM)continue;double s=0;if(k%2==0){if(k<=La)s=nu*w0[k];}else{if(k<=La)s=nu*A[1]*f0[3][k];for(int l=-La;l<=La;l++){int h=abs(k-l),L=abs(l);if(l%2||h>La)continue;s+=w0[L]*f0[1][h];}}s*=R[0];if(s*tm<axb[md][i][0])axb[md][i][0]=s*tm;if(ir==0&&s<axg[i])axg[i]=s;}
         /* f_k r = sum ( t psi_x , psi_r - Theta_r t psi_x )_l W_h / r^2 */
         double T0=A[1],ht=AT(gg.ht,0);
         for(int k=1;k<=2*La&&k<=KO;k++){double s=0;for(int l=-La;l<=La;l++){int h=abs(k-l),L=abs(l);if(h>La)continue;s+=(T0*f0[0][L]+f0[1][L]+ht*f0[0][L])*w0[h];}s*=R[0];if(s*tm<best[md][k][1])best[md][k][1]=s*tm;if(ir==0&&s<F1[k])F1[k]=s;}
       }
       for(int i=0;i<nk;i++){int k=ko[i];er[((size_t)i*NE+e)*nxi+n]=(r_>=Rend[k]*(1-1e-12)&&k>0)?0.:2*(best[0][i][0]+best[1][i][0])+Nu_*UR*G1[i];}
+      if(edge)for(int i=0;i<nk;i++){int k=ko[i];axe[((size_t)i*NE+e)*2+(n>0)]=(k>KM||(r_>=Rend[k]*(1-1e-12)&&k>0))?0.:(1+Lam)*axb[0][i][0]+Lam*(1+Lam)*axb[1][i][0]+Lam*Lam*Nu_*UR*axg[i];}
       /* outside the splines: int |f_k|^2 dA over the cell */
       for(int k=1;k<=KO;k++)
       {

@@ -67,8 +67,8 @@ class Orbit:
         for g in s.G:
             q=[g['comp'],np.ascontiguousarray(g['i0'][c])]+[g['D'][a-b,b] for a in range(5) for b in range(a+1)]+[np.ascontiguousarray(v[c]) for v in g['BR']+g['XR']]+g['BX']+g['XX']+[g['jx']]+[g['DE'][a-b,b] for a in range(5) for b in range(a+1)];keep.append(q);gi+=[len(g['comp']),g['NR'],g['NX'],0];gd+=[v.ctypes.data for v in q]
         gi=np.array(gi,np.int64);gd=(P_*len(gd))(*gd);nk=len(ks);ko=np.array(ks,np.int32);M2=s.nxi*m;gr=np.zeros((nk,n*m,M2));gm=np.zeros_like(gr) if any(ks) else None;er=np.zeros((nk,n,s.nxi));out=np.zeros((KO+1,n,s.nxi));rl=np.exp(s.kn[e0:e1])
-        lw=np.ascontiguousarray(np.concatenate([lag(s_,-np.ones(1)),lag(s_,np.ones(1))])).astype(REAL);ax=np.zeros((nk,n*m,4));fc=np.array([next((e for e in range(n) if rl[e]>=s.R[k]*(1-1e-12)),-1) if k else -1 for k in ks],np.int32);fr=np.zeros((nk,m,M2));fi=np.zeros_like(fr);rh=np.array(RH);d=ctypes.c_double;i=ctypes.c_int
-        so.rgblock(i(m),i(s.nxi),i(n),i(len(s.G)),ptr(gi),gd,ptr(s.xg),ptr(RT),ptr(XT),ptr(RHO),ptr(S2),ptr(C2),ptr(s.ET),ptr(PQ),ptr(MX),ptr(MP),ptr(s.ME),ptr(EA),ptr(EL),ptr(SA),ptr(CA),d(nu),d(Om),i(nk),ptr(ko),ptr(gr),ptr(gm) if gm is not None else P_(0),ptr(er),i(len(rh)),ptr(rh),ptr(MR),ptr(MA),d(NU),ptr(s.R),ptr(rl),ptr(out),ptr(fr),ptr(fi),ptr(fc),ptr(w_),i(KO),ptr(lw),ptr(ax),i(s.wk.nlow))
+        lw=np.ascontiguousarray(np.concatenate([lag(s_,-np.ones(1)),lag(s_,np.ones(1))])).astype(REAL);ax=np.zeros((nk,n*m,4));axe=np.zeros((nk,n,2));fc=np.array([next((e for e in range(n) if rl[e]>=s.R[k]*(1-1e-12)),-1) if k else -1 for k in ks],np.int32);fr=np.zeros((nk,m,M2));fi=np.zeros_like(fr);rh=np.array(RH);d=ctypes.c_double;i=ctypes.c_int
+        so.rgblock(i(m),i(s.nxi),i(n),i(len(s.G)),ptr(gi),gd,ptr(s.xg),ptr(RT),ptr(XT),ptr(RHO),ptr(S2),ptr(C2),ptr(s.ET),ptr(PQ),ptr(MX),ptr(MP),ptr(s.ME),ptr(EA),ptr(EL),ptr(SA),ptr(CA),d(nu),d(Om),i(nk),ptr(ko),ptr(gr),ptr(gm) if gm is not None else P_(0),ptr(er),i(len(rh)),ptr(rh),ptr(MR),ptr(MA),d(NU),ptr(s.R),ptr(rl),ptr(out),ptr(fr),ptr(fi),ptr(fc),ptr(w_),i(KO),ptr(lw),ptr(ax),i(s.wk.nlow),ptr(axe),d(float(max(abs(lw[0]).sum(),abs(lw[1]).sum()))*(1+1e-9)));s.axe=axe
         s.ax=ax[:,:,0::2]+1j*ax[:,:,1::2];return gr,gm,er,out,fr+1j*fi,fc
 # ---- stage 2: Lemma 1 of 913 for one harmonic k >= 1
 _LG=np.polynomial.legendre;IV=np.linalg.inv(_LG.legvander(s_,m-1))                                                     # nodal values -> Legendre coefficients
@@ -79,7 +79,7 @@ def antider(x,n):
     return _LG.legvander(x,m-1+n)@c@IV
 MF=m+4;sf,wf=_LG.leggauss(MF);J2,J3=antider(sf,2),antider(sf,3);T1,T2,T3=[antider(np.ones(1),n)[0] for n in (1,2,3)];J2m=antider(s_,2);XF=lag(s_,sf);JX=antider(sf,1);J1F=(lambda A:A)(None)
 IVf=np.linalg.inv(_LG.legvander(sf,MF-1));J1F=_LG.legvander(sf,MF)@_LG.legint(np.eye(MF),lbnd=-1)@IVf;LE=lag(s_,-np.ones(1))[0];TC_=(C0*ETA*nu)**-.25
-def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,QF=1.001):
+def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
     XG_=O.xg.astype(float)
     """gk: nodal values on the cells inside R_k ; er: rms bounds of the defect per cell ; ff: r f_{k,r} Theta_x at the nodes of the first cell outside ; Outer2: int_{r>R_k} |f_k|^2 dA ; TF: geometry tables at the nodes sf"""
     g_=next(g for g in O.G if any((c+1)//2==k for c in g['comp']));BXF=[b.astype(float) for b in g_['BX']];jx=g_['jx'];kn=O.kn;nx=O.nxi;hx=1/nx;E_=gk.shape[0]//m;h=np.diff(kn[:E_+1]);R=float(np.exp(kn[E_]));odd=k%2;M2=nx*m;wx=np.tile(w_,nx)*hx/2;i0=g_['i0'][:E_];assert abs(R-O.R[k])<1e-9*R and i0.min()>=0
@@ -136,7 +136,14 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,QF=1.001):
     ge=geo914.edge(kn[E_]);S_,C_=np.sinh(ge[2][0]*XG_),np.cosh(ge[2][0]*XG_);tx=ge[0][0]+ge[1][0]*ge[2][0]*C_;th=ge[0][0]*XG_+ge[1][0]*S_;tr=ge[0][1]*XG_+ge[1][1]*S_+ge[1][0]*ge[2][1]*XG_*C_;end=Tr((2/3*(np.pi*R)**.5*(abs(e1@wx)+1e-13*(abs(e1)@wx)) if odd else 0.)+(abs(e1)*np.sqrt(R*th))@wx+(((abs(e0)**2)*(1+tr**2)*R/tx)@wx)**.5)*1.0001
     if k==0: end=(2*rR/(ETA*nu))**.5*R*((abs(e1)*np.sqrt(th))@wx+(((abs(e0)**2)*(1+tr**2)/tx)@wx)**.5)*1.0001;cE=2*2**.5/(ETA*nu)**.5;B_=cE*((S[1]**.5+S[2]**.5)*QF+D_);cD=cE*D_;cE=cE*(S[1]**.5+S[2]**.5);tot=N_+B_+end;Outer2=0.
     else: cE=2/C0**.5*(S[1]**.5+S[2]**.5);cD=2/C0**.5*(1+rR)*D_;B_=2/C0**.5*((S[1]**.5+S[2]**.5)*QF+(1+rR)*D_+Outer2**.5);tot=(N_**2+B_**2)**.5+end+sw
-    log('k=%2d: guaranteed bound %.3e = main part %.3e (radial %.2e, angular %.2e) , E %.1e , defect %.1e , outside %.1e , end %.1e , swirl %.1e'%(k,tot,N_,S[3]**.5*2*KN/(ETA*nu)**.5,S[4]**.5*2*KN/(ETA*nu)**.5,cE,cD,2/C0**.5*Outer2**.5,end,sw));rr=np.array(rr)**.5*2*KN/(ETA*nu)**.5;Rg=np.exp(kn[:E_]);ED=[1,2,5,10,20,30,44,60,80,100,150,200,300,450,700,1000,2000,4000,8000,1e9];log('      main part by radius: '+' '.join('%g:%.1e(%.0e|%.0e)'%((lo,)+tuple((rr[(Rg>=lo)&(Rg<hi_)]**2).sum(0)**.5)) for lo,hi_ in zip(ED[:-1],ED[1:]) if ((Rg>=lo)&(Rg<hi_)).any()));r3=np.array(r3)**.5*(2/C0**.5 if k else 2*2**.5/(ETA*nu)**.5);log('      remainder E by radius (radial|angular): '+' '.join('%g:%.0e|%.0e'%((lo,)+tuple((r3[(Rg>=lo)&(Rg<hi_)]**2).sum(0)**.5)) for lo,hi_ in zip(ED[:-1],ED[1:]) if ((Rg>=lo)&(Rg<hi_)).any()) if k<3 else '');return tot
+    log('k=%2d: guaranteed bound %.3e = main part %.3e (radial %.2e, angular %.2e) , E %.1e , defect %.1e , outside %.1e , end %.1e , swirl %.1e'%(k,tot,N_,S[3]**.5*2*KN/(ETA*nu)**.5,S[4]**.5*2*KN/(ETA*nu)**.5,cE,cD,2/C0**.5*Outer2**.5,end,sw));
+    # error of the data on the axis: delta(rho) , paired with zeta_theta (even k) or zeta (odd k)
+    AE=AE[:E_].max(1)
+    if k==0: aer=2*1.53*(2/(ETA*nu))**.5*float((AE**2*re_[:,0]**2*(1+kn[1:E_+1])**2*h).sum())**.5
+    elif odd: aer=2*2/C0**.5*(np.pi**.5+rR/np.pi**.5)*float((AE**2*h).sum())**.5
+    else: aer=2*2*(1/(np.pi*C0)+TC_**2)**.5*float((AE**2*re_[:,0]*h).sum())**.5
+    tot+=aer;log('      error of the data on the axis: %.1e'%aer)
+    rr=np.array(rr)**.5*2*KN/(ETA*nu)**.5;Rg=np.exp(kn[:E_]);ED=[1,2,5,10,20,30,44,60,80,100,150,200,300,450,700,1000,2000,4000,8000,1e9];log('      main part by radius: '+' '.join('%g:%.1e(%.0e|%.0e)'%((lo,)+tuple((rr[(Rg>=lo)&(Rg<hi_)]**2).sum(0)**.5)) for lo,hi_ in zip(ED[:-1],ED[1:]) if ((Rg>=lo)&(Rg<hi_)).any()));r3=np.array(r3)**.5*(2/C0**.5 if k else 2*2**.5/(ETA*nu)**.5);log('      remainder E by radius (radial|angular): '+' '.join('%g:%.0e|%.0e'%((lo,)+tuple((r3[(Rg>=lo)&(Rg<hi_)]**2).sum(0)**.5)) for lo,hi_ in zip(ED[:-1],ED[1:]) if ((Rg>=lo)&(Rg<hi_)).any()) if k<3 else '');return tot
 def outer_int(O,out,k,hb):
     """sum over the cells of int |f_k|^2 dA from the mean values of |r f_k|^2"""
     RTx=O.T[5][:,1,0];MA=O.T[6];x=MA[:,:,1,0,4];tx=RTx[:,2:3]+RTx[:,7:8]*RTx[:,12:13]*MA[:,:,1,0,0];return float((out[k]*tx*hb[:,None]/O.nxi).sum())
@@ -147,5 +154,5 @@ if __name__=='__main__':
     for i,k in enumerate(KS): log('k=%d max|g| %.2e ; bound of the interpolation and rounding error (rms per cell): largest %.1e at r=%.1f, median %.1e'%(k,max(abs(gr[i]).max(),abs(gm[i]).max() if gm is not None else 0.),er[i].max(),np.exp(kn[np.unravel_index(er[i].argmax(),er[i].shape)[0]]),np.median(er[i])))
     if os.environ.get('SAVES1'): np.savez(os.environ['SAVES1'],gr=gr,gm=gm if gm is not None else 0,er=er,out=out,kn=kn)
     t0=time.time();TF=[a.astype(float) for a in geo914.tables(O.kn,sf,O.nxi)[:3]];log('geometry at the fine nodes (%.0fs)'%(time.time()-t0));tot=0.;hb=np.diff(O.kn)
-    for i,k in enumerate(KS): t0=time.time();E_=int(np.argmin(abs(np.exp(O.kn)-O.R[k])));tot+=stage2(O,k,gr[i,:E_*m]+1j*gm[i,:E_*m] if k else gr[i,:E_*m],er[i],ff[i],fc[i],outer_int(O,out,k,hb),TF,O.ax[i])**2;log('     (%.0fs)'%(time.time()-t0))
+    for i,k in enumerate(KS): t0=time.time();E_=int(np.argmin(abs(np.exp(O.kn)-O.R[k])));tot+=stage2(O,k,gr[i,:E_*m]+1j*gm[i,:E_*m] if k else gr[i,:E_*m],er[i],ff[i],fc[i],outer_int(O,out,k,hb),TF,O.ax[i],O.axe[i])**2;log('     (%.0fs)'%(time.time()-t0))
     hh=[k for k in range(1,2*KM+1) if k>KM];log('harmonics %d..%d (products only): '%(KM+1,2*KM)+' '.join('%d:%.1e'%(k,2/C0**.5*outer_int(O,out,k,hb)**.5) for k in hh));log('GUARANTEED BOUND for the harmonics %s: %.4e'%(KS,tot**.5))
