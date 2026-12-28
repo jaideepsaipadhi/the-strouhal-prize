@@ -103,6 +103,14 @@ if __name__=='__main__':
     I=lambda p,q:quad(lambda y:np.exp(-p*y)*(y+lnR)**q,0,np.inf)[0]*sR**(-p)                              # int_{sR}^inf s^(-p-1) ln^q s ds
     # axis term: 2 int m(s) 2 s z_x ds = 2 int m z_x dx <= 2 (int m^2 x (1+ln x)^2 dx)^(1/2) 1.52 |grad z| ,  x = s^2 ;  triangle inequality over the terms
     ax=sum(2*1.523*abs(m)*(10*I(2*a-4,2*j+2))**.5 for (a,j),(m,_,_,_) in T.items())                                      # x = s^2 , dx = 2 s ds , (1 + 2 ln s)^2 <= 5 ln^2 s for s > 70 ; m contains the jump of the vorticity on the axis
-    tr=sum(2*2**-.5*(4*(1+1e-3)*I(2*a-3,2*j)*q**2)**.5 for (a,j),(_,q,_,_) in T.items());ho=sum(2*2**-.5*2*2*((1+1e-3)*I(2*a-3,2*j+2)*4*q**2/4)**.5 for (a,j),(_,q,_,_) in T.items())
+    tr=sum(2*2**-.5*(4*(1+1e-3)*I(2*a-3,2*j)*q**2)**.5 for (a,j),(_,q,_,_) in T.items());ho=sum(2*2**-.5*2*2*((1+1e-3)*I(2*a-3,2*j+2)*1.25*q**2)**.5 for (a,j),(_,q,_,_) in T.items())
     c=1/(.3*.04)**.5;print('r > %g: bound of |F_ext| : axis force %.2e , transverse part %.2e , lower order %.2e'%(R,ax*c,tr*c,ho*c))
     print('largest terms (a,j: axis moment, norm of Rh, max of e at s_R): '+' ; '.join('%d,%d: %.1e %.1e %.1e'%(a,j,T[a,j][0]*sR**-a*lnR**j,T[a,j][1]*sR**-a*lnR**j,T[a,j][3]*sR**-a*lnR**j) for a,j in sorted(T,key=lambda k:-T[k][1]*sR**-k[0]*lnR**k[1])[:12]))
+    # harmonics 1..3 beyond R: f_k = u_k om_0 with u_k = potential tail, |u_k| <= sum_n n |c_n| (rm/r)^n / r ;  int_{half} |f_k|^2 dA , dA = 4 r ds dt <= 4 s^2 (1+t^2/s^2) ds dt
+    if 'tk' in z:
+        for k in sorted(set(int(a) for a in z['tk'])):
+            tl=[(int(n),abs(complex(c)),float(rm)) for a,n,c,rm in zip(z['tk'],z['tn'],z['tc'],z['trm']) if int(a)==k];u=sum(n*c*(rm/R)**n for n,c,rm in tl)                                       # |u_k| <= u/r for r > R, and u decreases at least like 1/r
+            o2=sum(float(abs(v).max())*sR**(2-a)*lnR**j for (a,j),v in om.d.items());                                                         # |om_0| <= o2/s^2 (all terms decrease faster)
+            q=sum(np.sqrt(float(anti(v*v)[0]))*sR**(2-a)*lnR**j for (a,j),v in om.d.items())                                             # (int om_0^2 dt)^(1/2) <= q/s^2
+            # |u_k| <= u R/r^2 , r >= s^2 , dA = 4 r ds dt :  int |f_k|^2 <= 4 u^2 R^2 q^2 int_{sR} s^-10 ds (1+1e-3) = (4/9)(1+1e-3) u^2 q^2 sR^-5
+            print('harmonic %d beyond r = %g: |u| <= %.2e/r , |om_0| <= %.2f/r , contribution to the dual norm <= %.2e'%(k,R,u,o2,2/.002**.5*np.sqrt(4/9*u*u*q*q*(1+1e-3)*sR**-5)))

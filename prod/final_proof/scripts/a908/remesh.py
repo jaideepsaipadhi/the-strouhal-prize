@@ -1,0 +1,5 @@
+"""914: interpolation of harmonic 0 of a file on another radial mesh (same angular mesh).   remesh.py FILE rkNEW.npy OUT"""
+import sys,numpy as np;_a=sys.argv[1:];sys.argv=['x'];from absorb import *
+q=dict(np.load(_a[0]));r1=np.load(_a[1]);kt=lambda r:np.r_[[np.log(r[0])]*PD,np.log(r),[np.log(r[-1])]*PD].astype(LD);t0,t1=kt(q['rk']),kt(r1);g=np.array([t1[i+1:i+PD+1].sum()/PD for i in range(len(t1)-PD-1)]);g[0]=t1[0];g[-1]=t1[-1];C=q['c'][0][:,:,0].astype(LD);s=g<=t0[-1];V=np.zeros((len(g),C.shape[1]),LD);V[s]=full(t0,PD,g[s])@C;o=solve(full(t1,PD,g),V);o[:2]=0
+m=((np.log(r1[1:])+np.log(r1[:-1]))/2).astype(LD);m=m[m<t0[-1]];d=abs(full(t1,PD,m)@o-full(t0,PD,m)@C).astype(float).max(1);r=np.exp(m.astype(float));print('largest difference at mid points: '+' '.join('%g:%.0e'%(lo,d[(r>=lo)&(r<hi)].max()) for lo,hi in zip((1,10,30,100,300,600,1000,2000),(10,30,100,300,600,1000,2000,6000))))
+c=np.zeros((1,len(g),C.shape[1],q['c'].shape[3]));c[0,:,:,0]=o.astype(float);c[0,-3:]=0;q.update(c=c,rk=r1,w=np.zeros(1));np.savez(_a[2],**q)

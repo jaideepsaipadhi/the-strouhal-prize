@@ -1,5 +1,5 @@
 """914: puts the explicit parts of the orbit (steady wake with its blending, potential tails) into the spline coefficients.  After this the orbit is, inside the end of the mesh of each harmonic,
-     psi = f(rho) sin(theta) + ka(rho) P(rho,theta) - H(rho) E(x) + tensor splines   (see rg.c ; P: potential part of the wake),   the coefficients are computed in extended precision and rounded to doubles.
+     psi = f(rho) sin(theta) + ka(rho) P(rho,theta) - H(rho) E(x) + tensor splines   (see rg.c ; P: potential part of the wake),   the coefficients are computed in extended precision (and rounded to doubles, except those of the wake).
    Tensor interpolation at the Greville points, all in extended precision.   usage: absorb.py WAKEFILE OUT k:FILE [k:FILE ...]   (FILE carries harmonic k ; OUT_<name>.npz)"""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../a909')
 import numpy as np;from numpy import longdouble as LD
@@ -52,7 +52,6 @@ class WLD:
         L=y*b1-b2+s.C[0][:,None];o[i]+=sum(L[c]*S[i]**(-n)*ln**j for c,(n,j) in enumerate(s.key));i=(z<11)&(s.lo==0);o[i]-=s.p0*np.array([fl(arb(float(v)).erfc()+(arb(float(v))-(arb(float(v))+arb(float(v-LD(float(v)))))).__mul__(2/arb.pi().sqrt()*(-arb(float(v))**2).exp())) for v in z[i]],LD);return o          # l_00 = -p0 erfc(z)
 def erfh(x): return np.array([fl((1+arb(float(v)).erf())/2) for v in x],LD)          # (1+erf)/2
 def erfm(x): return np.array([fl(arb(float(v)).erfc()/2) for v in x],LD)             # erfc/2
-JE=45                                                                      # E(x) = sum of the first JE angular splines on the mesh of 104 intervals: 1 for x < (JE-11)/104, 0 for x > JE/104
 def absorb(z,k,rk,nx):
     """spline coefficients (NR, nx+PD-2 reduced unknowns; k>0: complex pair) of the explicit part of harmonic k on the mesh rk"""
     kn=np.log(rk);t=np.r_[[kn[0]]*PD,kn,[kn[-1]]*PD].astype(LD);tx=np.r_[[0]*PD,np.arange(nx+1),[nx]*PD].astype(LD)/nx;NR=len(t)-PD-1;NX=nx+PD;gr=np.array([t[i+1:i+PD+1].sum()/PD for i in range(NR)]);gr=gr.astype(float);gr[0]=kn[0];gr[-1]=kn[-1];gx=np.array([tx[i+1:i+PD+1].sum()/PD for i in range(NX)])
@@ -60,7 +59,7 @@ def absorb(z,k,rk,nx):
     else: px=np.r_[LD(0),gx[2:-2],LD(1)];X=full(tx,PD,px);X=np.concatenate([X[:,:1]+X[:,1:2],X[:,2:-2],X[:,-2:-1]+X[:,-1:]],1)
     gr=gr.astype(LD);a,b,g=abg(gr);th=a[:,None]*px+b[:,None]*np.sinh(g[:,None]*px);r=np.exp(gr)[:,None]*np.ones(len(px),LD);F=[np.zeros(r.shape,LD)]
     if k==0:
-        wk=geo914.Wk(z);W=[WLD(z,False,0,wk.nlow),WLD(z,False,wk.nlow+1,99)];EX=lambda x_:full(tx,PD,np.asarray(x_,LD))[:,:JE].sum(1)
+        wk=geo914.Wk(z);W=[WLD(z,False,0,wk.nlow),WLD(z,False,wk.nlow+1,99)];EX=lambda x_:1-np.asarray(x_,LD)
         def expl(g_,th_,x_):
             """ka1 L1 + ka2 L2 + H E at the points (g_, x_)"""
             v=np.array([geo914._cut(np.array([geo914.FL(q) for q in wk.tab(geo914.arb_series([arb(float(u)),1]),True)],LD)) for u in g_]);o=v[:,15:16]*EX(x_);r_=np.exp(g_)[:,None]*np.ones(len(x_),LD)
@@ -87,7 +86,7 @@ if __name__=='__main__':
         q=dict(np.load(f));c=q['c'][0].astype(LD)
         for k in ks:
             if k==0:                                                                 # harmonic 0: own file with 104 angular intervals
-                o=absorb(z,0,q['rk'],104);np.savez(OUT+'_wake0.npz',c=o[0][None,:,:,None].astype(float),w=np.zeros(1),rk=q['rk'],nxi=104,PD=PD,KH=0,rc=-1.);print('saved',OUT+'_wake0.npz');continue
+                o=absorb(z,0,q['rk'],104);np.savez(OUT+'_wake0.npz',c=o[0][None,:,:,None],w=np.zeros(1),rk=q['rk'],nxi=104,PD=PD,KH=0,rc=-1.);print('saved',OUT+'_wake0.npz');continue
             o=absorb(z,k,q['rk'],int(q['nxi']));kl=[0] if k==0 else [2*k-1,2*k]
             for a,v in zip(kl,o): c[:,:,a]+=v
         q['c']=c[None].astype(float);g=OUT+'_'+os.path.basename(f);np.savez(g,**q);print('saved',g)

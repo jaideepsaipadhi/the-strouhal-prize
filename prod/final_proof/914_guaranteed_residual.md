@@ -1,0 +1,101 @@
+# 914 — Guaranteed bounds for the residual of the orbit
+
+**Status.** @@STATUS@@
+
+## 1. What is guaranteed here, and what is not
+Until now every number in the proof was a floating-point number. This document replaces the first of them: the error ‖F(ū)‖ of the computed orbit. The estimate is that of 913. What is new is that every step from the coefficients of the orbit to the final number comes with a proved error bound.
+
+The other constants of the closing inequality (condition (A), the certificates, b_XX; see 912 §7) are still floating-point numbers.
+
+## 2. The flow, exactly
+The orbit must be a definite function, not "the output of a program". Knots, coefficients and constants are floating-point numbers, taken as exact rational numbers.
+
+**The angular map.** With r = e^ρ,
+
+ Θ(ρ,x) = C(ρ)[(1−d)x + d sinh(γx)/γ],  C^{−2} = 1/m² + r²/(4(r+100)),  d = 0.02, m = 2.2,
+
+and γ(ρ) > 0 is defined by Θ(ρ,1) = π. For |y| < (r+100)^{1/2} the spacing is almost uniform, outside it grows geometrically. The knots in x are n/52, for harmonic 0 n/104.
+
+**The harmonics.** ψ_k for k = 1,…,17 is a tensor spline of degree 11 in (ρ,x) for r < R_k. Beyond R_k it is zero, for k ≤ 3 a sum of explicit potentials c_n r^{−n}cos nθ (or sin nθ). For harmonic 0 and r < 5,600
+
+ ψ₀ = (r − 3r^{−3} + 2r^{−5}) sin θ + κ₁P₁ + κ₂P₂ − H(ρ)E(x) + spline.
+
+- P₁ + P₂ is the potential part of the explicit wake of 910, a sum of terms Re c r^{−n/2}e^{−inθ/2}(½ ln r + iθ/2 − iπ/2)^j. P₁ contains the terms n ≤ 3 and is switched on at r ≈ 45, P₂ the terms 4 ≤ n ≤ 8, switched on at r ≈ 600. The switches are κ_i = ½erfc(−β_i ln(r/r_i)), β = 3 and 8.
+- E(x) is a spline, 1 near x = 0 and 0 for x > 0.44, and H = κ₁P₁ + κ₂P₂ at θ = 0. So the explicit part vanishes on the axis, and so does the spline.
+- The localised part of the wake (the functions ℓ_nj of 910) has been put into the spline by interpolation. This changes the flow by less than 2·10⁻¹⁵.
+
+For r > 5,600 the steady flow is the explicit wake itself.
+
+## 3. The residual at the nodes
+**Coordinates.** Put W_k = r²ω_k and t = 1/Θ_x. All derivatives are taken in (ρ,x). Then
+
+ W = −(ψ_ρρ + Aψ_ρx + Cψ_xx + Bψ_x),
+ A = −2Θ_ρt, C = (1+Θ_ρ²)t², B = −(1+Θ_ρ²)t³Θ_xx + (2Θ_ρtΘ_ρx − Θ_ρρ)t,
+
+and g_k = ρ_k r²Θ_x is
+
+ g_k = ikΩΘ_xW_k + r^{−2}Σ_l[ψ_{l,x}(W_{k−l,ρ} − 2W_{k−l}) − ψ_{l,ρ}W_{k−l,x}] − νr^{−2}Θ_x[W_ρρ + AW_ρx + CW_xx + BW_x − 4(W_ρ − Θ_ρtW_x) + 4W]_k.
+
+The nonlinear term is a determinant, so the angular map drops out of it.
+
+**The cells.** The knots of all harmonics are nested. On each cell of the common mesh every spline is one polynomial. Cells wider than 0.0095 in ρ are divided. This gives @@NCELL@@ cells.
+
+**Two errors.** On each cell g_k is evaluated at m × m Gauss nodes (m = 14 or 16) and replaced by the interpolating polynomial g̃_k. The difference has two sources, the interpolation and the rounding. Both are bounded by one number, a *majorant*: the value of the same formula with every term replaced by an upper bound of its absolute value and every minus by a plus. The same code computes g (mode 0) and its majorant (mode 1).
+
+**Lemma 1 (interpolation).** Let f be continuous on the square [−1,1]². For each real s let f(·,s) and f(s,·) be analytic in the ellipse with foci ±1 and semi-axes (R ± R^{−1})/2, and bounded there by G₁ and G₂. Let I be the interpolation at the m × m Gauss nodes. Then
+
+ ‖f − If‖_{L²} ≤ 4(ε₁ + ε₂),  ε_i = 2G_iR^{−(m−1)}/(R−1).
+
+*Proof.* A function of one variable has a polynomial p of degree m − 1 with |f − p| ≤ ε (truncate the Chebyshev series). The Gauss weights are positive and add up to 2, and the rule is exact for |I(p−f)|². So ‖I(p−f)‖₂ ≤ √2ε and ‖f − If‖₂ ≤ 2√2ε. In two variables write f − I₁I₂f = (f − I₂f) + I₂(f − I₁f). The first term has norm at most √2·2√2ε₂. For the second, ‖I₂h‖² = Σw_s‖h(·,s)‖² ≤ 2(2√2ε₁)². ∎
+
+For the majorant on the ellipse a polynomial Σc_{pq}T_p(ξ)T_q(η) is bounded by Σ|c_{pq}|(R^p + R^{−p})/2. Only one variable is complex at a time; this keeps the bounds of high polynomial coefficients harmless. R is one of 4, 6, 10, 16, 24, whichever is best.
+
+**Lemma 2 (rounding).** Let u be the unit roundoff. Every term of g_k is computed with at most 600 rounded operations on any path from the data. So the computed value differs from the exact one by at most 600u(1+10⁻¹⁰) times the real majorant.
+
+*Proof.* This is the standard forward analysis for expressions of sums and products, applied term by term. It does not depend on the order of the additions. ∎
+
+What enters as data:
+- *B-spline values.* The recursion of de Boor and Cox only adds, multiplies and divides positive numbers if ξ − t_i is computed from differences of knots. So every value has a small relative error.
+- *Derivatives of the splines.* Their coefficients are differences of the given ones. They are formed in extended precision, with a running error bound.
+- *The angular map.* C, γ and their first four derivatives are computed at each radial node in ball arithmetic with 100 bits (library Arb). sinh(γx) comes from a table of exponentials with the same guarantee and one multiplication. The same holds for sin Θ, cos Θ, κ_i, H and P_i.
+- *The map on the ellipses.* The enclosure of γ needs an existence argument: g ↦ g − (S(g) − K)/S′(c), S(g) = sinh g/g, maps the disc |g − c| ≤ q into itself if |S(c) − K|/S′(c) + S″(c+q)q²/S′(c) ≤ q. This holds because S(g) = ∫₀¹cosh(gt)dt gives |S″(g)| ≤ S″(Re g).
+
+**Size of the errors.** @@ERRS@@
+
+## 4. The two integrations
+From here on g̃_k is an explicit piecewise polynomial. The functions R₁, S₁, R₂, S₂ of 913 are *defined* by g̃_k and by arbitrary spline coefficients p_i. Nothing has to be solved exactly: the coefficients p_i come from a floating-point solver, and any choice gives a valid bound (913, Remark 3).
+
+- R₁ and S₁ are piecewise polynomials of degree m + 1 and m + 2 in ρ. Their values are computed with integration matrices that are exact for polynomials.
+- The integrals of |M|² are computed with m + 4 Gauss nodes in each direction. The integrand is a product of two such polynomials with a function of the map. The rule is exact if this function is replaced by a polynomial of degree 5, and the map is so smooth on the scale of a cell that the error is below 10⁻³ of the integral. The bound contains the factor 1.001.
+- The defect d = g_k − g̃_k is paired with ζ directly. For k ≥ 1, with the angular mean of ζ normalised to 0 at r = R_k,
+  ∫∫|dζ|dρdx ≤ (1 + ln R_k)(∫∫|d|²/Θ_x dρdx)^{1/2}‖z‖₂.
+  For k = 0, with the inequalities of Hardy in ρ and in θ,
+  ∫∫|dζ|dρdx ≤ 2(∫∫|d|²·2min(1,4θ²)(1+ρ)²r²/Θ_x dρdx)^{1/2}‖∇z‖₂.
+- Rounding in the running sums is bounded by n u times the sum of the absolute values, n < 4,000.
+
+*Proof of the two inequalities.* On the half circle ∫|ζ − ζ̄|²dθ ≤ ∫|ζ_θ|²dθ, and |ζ_θ| ≤ r|z|. This gives the 1. For the mean, |ζ̄(ρ)|² ≤ π^{−1}ln R_k‖z‖², and ∫∫Θ_xdxdρ = π ln R_k. For k = 0, ζ vanishes on the axis, so ∫|ζ|²dθ ≤ ∫|ζ_θ|²dθ and ∫|ζ|²/(4θ²)dθ ≤ ∫|ζ_θ|²dθ. Finally ∫|z|²/(r²(1+ρ)²)dA ≤ 4‖∇z‖². ∎
+
+## 5. The far wake, r > 5,600
+In parabolic coordinates x + iy = (s + it)² the explicit wake is 2st + P + L with L = Σs^{−n}ln^j(s)ℓ_nj(t), and the residual of the vorticity equation is a *finite* sum
+
+ E(s,t) = Σ_{a≥3,j}s^{−a}ln^j(s)e_aj(t).
+
+- ℓ₀₀ = −p₀ erfc(t/√ν) exactly. Then the order a = 2 vanishes identically. This matters: any error there, however small, would give a divergent integral ∫dx/x.
+- The other ℓ_nj are explicit polynomials on 0 ≤ t ≤ 8√ν with four zero derivatives at the end, corrected such that L + P = 0 on the axis.
+- The orders 3 ≤ a ≤ 10 vanish up to the accuracy of the ℓ_nj; what is left of them is computed. The first true remainder is a = 11.
+
+**Lemma 3.** Let m(s) = ∫₀^∞tE dt + νω(s,0) and Rh(s,t) = ∫_t^∞(t′−t)E dt′. Then
+
+ F⁺_{r>R} = ∫m ζ_t(s,0)ds + ∫∫Rh ζ_tt dsdt,
+
+ζ_t(s,0) = 2s∂_yζ, and with x = s²
+
+ ∫_R^∞|z(x,0)|²dx/(x(1+ln x)²) ≤ 1.53²‖∇z‖₂².
+
+*Proof.* Two integrations by parts in t. The term with ω is the one on the axis (913 §2). For the last inequality split z on the circle into its mean and the rest. The mean satisfies Hardy's inequality in ρ, ∫|z̄|²(1+ρ)^{−2}dρ ≤ 4∫|z̄_ρ|²dρ ≤ (2/π)‖∇z‖². The rest satisfies |z − z̄|² ≤ (π/6)∫|z_θ|²dθ at every point of the circle. ∎
+
+`far9.py` adds up all terms with the triangle inequality: @@FAR@@
+
+## 6. Result
+@@RESULT@@
+

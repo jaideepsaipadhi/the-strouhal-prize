@@ -2,7 +2,7 @@
    Coordinates rho = ln r , theta = Theta(rho,x) = a(rho) x + b(rho) sinh(gamma(rho) x).   psi_k = tensor splines + for k = 0 explicit terms:
      f(rho) sin(theta) , f = r - 3 r^-3 + 2 r^-5      (f = f' = 0 on the wall)
      ka1 P1 + ka2 P2 , P1 + P2 = Re sum_n exp(-n Z) q_n(Z - i pi/2) , Z = (rho + i theta)/2      (potential part of the far wake, harmonic functions; P1: terms n <= nlow, P2: the others)
-     - H(rho) E(x) , H = ka1 P1(rho,0) + ka2 P2(rho,0) , E = angular spline , 1 near x = 0      (then the spline part vanishes on the axis)
+     - H(rho) E(x) , H = ka1 P1(rho,0) + ka2 P2(rho,0) , E = 1 - x      (then the spline part vanishes on the axis)
    ka_i = erfc(-be_i ln(r/rm_i))/2.
      W_k = r^2 omega_k = -( psi_rr + A psi_rx + C psi_xx + B psi_x ) ,  A = -2 Theta_r t , C = (1+Theta_r^2) t^2 , B = -(1+Theta_r^2) t^3 Theta_xx + (2 Theta_r t Theta_rx - Theta_rr) t , t = 1/Theta_x   (index r: derivative in rho at fixed x)
      g_k = i k Om Theta_x W_k + r^-2 sum_l [ psi_l,x (W_h,r - 2 W_h) - psi_l,r W_h,x ] - nu r^-2 Theta_x [ W_rr + A W_rx + C W_xx + B W_x - 4 (W_r - Theta_r t W_x) + 4 W ]_k ,  h = k-l
