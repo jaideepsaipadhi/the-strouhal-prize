@@ -7,7 +7,7 @@
 import sys,os;import numpy as np
 from far912 import S5,hardy,eps0
 eta,nu,C0,delta,Om=.3,.04,.002,.2,.3831607264698;T_=2*np.pi/Om;cN=(4*eta*nu)**-.5;cW=(eta*nu)**-.5;GN=.1709**.5
-D0=dict(KS=.04,j2=36.,E=8.75,Ce=12.,z4=205.,Dd=1.87e5,D=6.43,R=.05,Xt=2200.,MX=6e6,umax=1.25,A2=60.,uz=.2,u2z=.02,oscT=.05,oscF=.02,s0=.05,lam=.1,R2=4000.,
+D0=dict(KS=.028,C3=.17,j2=32.2,fa=1.25,fb=.05,Ta=1.94,Tb=1.44,E=8.75,Ce=12.,z4=205.,Dd=1.87e5,D=6.43,R=.05,Xt=2200.,MX=6e6,umax=1.25,A2=60.,uz=.2,u2z=.02,oscT=.05,oscF=.02,s0=.05,lam=.1,R2=209999.,
         end=4600.,f2=20.,side1=7.,side2=5.,yA2=.5,T11=21000.,T12=15.,T11y=150.,a=2.3e6,b=5.3e5,da=32.,db=5.4,Rt=.015,nuT=.5,a1=1.5e6,b1=1e5,d1=600.,R700=700.,p1=.75,r1=250.,ca=1.42,H=0.)
 def cut(p=100.,q=300.,s=20.,t=200.):
     """box of 912: norms of the cut-off function zeta = 1 - A(x) B(y)"""
@@ -19,15 +19,15 @@ def reach(d,p):
     x=np.geomspace(p*.02,p*1e4,6000);rb=np.hypot(d['q'],d['t']);r=np.geomspace(p,p*1e4,6000);h=phi(r,p)/np.maximum(r-rb,1e-9);h=np.maximum.accumulate(h[::-1])[::-1];o=np.interp(x,r,h)/(2*np.pi);w=phi(x,p)/np.maximum(x-d['q'],1e-9)/np.pi
     return (2*d['t']*(np.trapezoid(np.maximum(o,w)**2,x)+np.trapezoid(o**2,x)+2*x[0]*o[0]**2))**.5
 def total(c,y,parts=False):
-    d=cut();s=np.sqrt(y*(1-y));g=1+2*c['E']*s;mu2=1/c['KS'];j2=c['j2'];X=mu2*y*y
+    d=cut();s=np.sqrt(y*(1-y));g=1+2*c['E']*s;mu2=1/c['KS']+c['C3'];j2=c['j2'];X=mu2*y*y
     for _ in range(400): X=mu2*y*y+np.sqrt(eta*X+C0*(j2*y)**2)+2*s*c['Ce']*y+c['H']*y                      # energy identity ; H: the pairing of the far part d_1(a^2) of the force with v
     G=np.sqrt(X/nu);vW=np.sqrt(eta*X+C0*(j2*y)**2);m=(c['umax']*j2+c['A2']**.5)*y;sup=np.sqrt((j2*y)**2+2*T_*(m*G+g*vW));v4=(GN**2*sup**2*G**2)**.25
     # steady part beyond the box
     r=lambda k:c[k]**.5*y;Tg=(eta*nu)**.5*g;osc=2**.5*c['oscT']*j2*y;oscF=c['oscF']*j2*y
     f1=2**.5*r('end')+(d['p']+d['q'])**.5*(r('side1')+d['H']*r('side2'))+2*(2*(d['q']-d['p']))**.5*r('yA2')+2*2**.5*(2*d['q'])**.5*r('Rt')+Tg*(2*d['dz']+2*d['dd'])+2*2**.5*oscF+2*nu*G*(d['dz']+d['dd'])
     f2=(2*(d['q']-d['p']))**.5*r('f2')+2*(2*d['q'])**.5*r('Rt')+Tg*2*d['dz']+2*oscF+2*nu*G*d['dz']
-    fa=(4.*(1e4/c['R2'])**.4)*y;Ta=(9.5+2*(1e4/c['R2'])**.1)*y;Tay=.5*G+.5*y                      # 912 section 5: force and tensor of the wake term beyond R2
-    f1+=fa;t11=r('T11')+Ta;t11y=2*(c['uz']+c['u2z'])*G+r('T11y')+Tay+2*r('Rt');k=(2*nu)**-.5;TT=r('T12')+2**.5*r('nuT')+Tg+osc;mu=f1+.5*f2+k*TT+.5*(t11*t11y)**.5
+    fa=c['fa']*y;Ta=c['Ta']*y;Tay=.1*(G+9.2*y)                      # the wake term beyond R2: force and tensor (Lemma 9A)
+    f1+=fa;f2+=c['fb']*y;t11=r('T11')+Ta;t11y=2*(c['uz']+c['u2z'])*G+r('T11y')+Tay+2*r('Rt');k=(2*nu)**-.5;TT=r('T12')+c['Tb']*y+2**.5*r('nuT')+Tg+osc;mu=f1+.5*f2+k*TT+.5*(t11*t11y)**.5
     ST=k*TT+.5*(t11*t11y)**.5;p=c['R700'];S=reach(d,p)*(f1+f2)+ST;secb=.5*(f1+f2)+k*TT+.5*(t11*t11y)**.5
     # v0 x v0 , tested with the steady part of s:  1 = t1 + t2 + t3 , t1 = eta1^4 (r < 1.32 r1), t2 = eta^4 - t1 , t3 = 1 - eta^4 ;  |sum t_i T|^2 <= sum t_i |T|^2.   a^2 d_1 s_1 outside t1: strong norm ; everything else: |grad s|
     Na,Nb,Da,Db=r('a'),r('b'),r('da'),r('db');L4=lambda N,D_:(GN*N*(G+D_))**.5;w0=lambda x:delta*(4.25*c['p1']+eps0(x))

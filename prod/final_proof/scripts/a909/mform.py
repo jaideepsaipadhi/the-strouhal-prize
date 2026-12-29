@@ -47,7 +47,7 @@ def cform(m,r,th,B,maps=False):
     if abs(cl['P']).max()>0:
         Wa,Wb,Wc,Wx=weights(r,th)[:,:,None,None];s_,c_=np.sin(th)[:,None,None],np.cos(th)[:,None,None];a_=plus(sc(s_,cs[0]),sc(c_,cs[1]));b_=plus(sc(-c_,cs[0]),sc(s_,cs[1]));add(a_,a_,-Wa);add(b_,b_,-Wb);add(cs[2],cs[2],-Wc);add(a_,cs[2],-2*Wx)
     if XY and r.min()>=XYR*(1-1e-9):
-        s_,c_=np.sin(th)[:,None,None],np.cos(th)[:,None,None];T0=lambda q:[None if a is None else a*P0 for a in q];q1,q2,h1_,h2_,h3_=[T0(q) for q in (p1,p2,[J,o,o,o,o,o],[o,J,o,o,o,o],[o,o,J,o,o,o])];gy=plus(sc(s_,q1),sc(c_,q2));gr_=plus(sc(s_,h1_),sc(c_,h2_),sc(-1.,gy));gt_=plus(sc(c_,q1),sc(s_,h2_),sc(-s_,q2),sc(c_,h3_));gx=plus(sc(c_,gr_),sc(-s_,gt_));wx=DL*cl['pf']*eps(r,th)[0]*np.ones(n)+(DL*eps2(r,th)[0]*np.ones(n) if two else 0.);add(gx,gx,-(wx/XY)[:,None,None])          # gx = r^2 d_x d_y psi
+        s_,c_=np.sin(th)[:,None,None],np.cos(th)[:,None,None];T0=lambda q:[None if a is None else a*P0 for a in q];q1,q2,h1_,h2_,h3_=[T0(q) for q in (p1,p2,[J,o,o,o,o,o],[o,J,o,o,o,o],[o,o,J,o,o,o])];gy=plus(sc(s_,q1),sc(c_,q2));gr_=plus(sc(s_,h1_),sc(c_,h2_),sc(-1.,gy));gt_=plus(sc(c_,q1),sc(s_,h2_),sc(-s_,q2),sc(c_,h3_));gx=plus(sc(c_,gr_),sc(-s_,gt_));wx=DL*cl['pf']*eps(r,th)[0]*np.ones(n)+(DL*eps2(r,th)[0]*np.ones(n) if two else 0.);add(gx,gx,-(wx/XY/r**2)[:,None,None])          # gx = r^2 d_x d_y psi
     if np.max(cl['wt'])>0 and N>1:
         w_=np.sqrt(np.asarray(cl['wt']))[m.k];O_=lambda q:[None if a is None else w_[:,None]*a for a in q]
         for q in (c1,c2): q=O_(q);add(q,q,-1.)
@@ -88,6 +88,6 @@ def form_val(v,w,ep,ep2=None,DN=5*Om,gm=GX,Tf=0.,h=(0.,0.),gf=0.,cr=None,comm=Tr
     if KS: add(c2,c2,KS*Sr);add(c1,c1,KS*Sr);add(c1,c2,2*KS*St)
     if KS and w<nu/(.9*TH0)**2*4: g_=e_[3]+e_[4];add(g_,cl['ch']**4*(c1+c2+g_),8*KS*(Sr+St))              # 8: |S5| on the ellipses used (|Im x| < 1/2) is at most 4
     if abs(cl['P']).max()>0: W=wmax();ab=cl['ch']*(c1+c2);add(ab,ab,W[0]+W[1]);add(c3,c3,W[2]);add(ab,c3,2*W[3])
-    if XY and w<=nu/(XYR*.95)**2: g_=e_[3]+e_[4];gx=cl['ch']**2*(e_[0]+2*e_[1]+e_[2]+2*g_);add(gx,gx,(DL*cl['pf']*ep[0]+(DL*ep2[0] if ep2 is not None else 0.))/XY)
+    if XY and w<=nu/(XYR*.95)**2: g_=e_[3]+e_[4];gx=cl['ch']**2*(e_[0]+2*e_[1]+e_[2]+2*g_);add(gx,gx,(DL*cl['pf']*ep[0]+(DL*ep2[0] if ep2 is not None else 0.))/XY*w/nu)
     if np.max(cl['wt'])>0 and comm: add(c1,c1,np.max(cl['wt']));add(c2,c2,np.max(cl['wt']))
     return V

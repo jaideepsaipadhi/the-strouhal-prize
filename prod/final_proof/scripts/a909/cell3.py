@@ -92,6 +92,14 @@ class Cells3(Cells):
             import flowerr;s.FE=flowerr.FlowErr(E_('RB',48)*1.03);s.coef=flowerr.coef
             if KMF(E_('RB',48))==0: s.FE0=flowerr.FlowErr(E_('RB',48)*1.03,[f for f in os.environ['FILES'].split(',') if abs(np.load(f)['c'][0,:,:,0]).max()>0],s.FE)            # the steady part of the flow alone (files that carry harmonic 0)
     def reset(s): s.rho=s.kap=s.cin=s.eC=s.sR=s.eQ=s.kf=0.;s.eF=np.zeros(3);s.bad=0;s.price=np.zeros(4);s.nbox={};s.nch={};s.npt=0;s.tmin=1e9
+    def join(s,st):
+        """the statistics of one more cell"""
+        for k,v in st.items():
+            if k in ('nbox','nch'):
+                for i,j in v.items(): getattr(s,k)[i]=getattr(s,k).get(i,0)+j
+            elif k in ('npt','bad'): setattr(s,k,getattr(s,k)+v)
+            elif k=='tmin': s.tmin=min(s.tmin,v)
+            else: setattr(s,k,np.maximum(getattr(s,k),v) if isinstance(v,np.ndarray) else max(getattr(s,k),v))
     def tailmax(s,cf,box,x0,h1):
         """tailk.maxima as guaranteed bounds for the polynomials, on 12 x 16 patches of a box ; and the smallest radius of the patches.
         All quantities are suprema of linear functionals of polynomials f.  In x = cos(phi) a polynomial of degree n is a trigonometric one, |f''| <= n^2 F with F = sup |f| (Bernstein), so linear interpolation between the points phi_j = pi (j+1/2)/N
@@ -113,7 +121,12 @@ class Cells3(Cells):
         def poly(n,g,q,BF):
             """the polynomial flow at the tensor points g x q (in [-1,1]^2) of cell n: radii, angles, fields as cform wants them"""
             nf=BF.shape[2];r=rat(g);b=np.einsum('qi,sj,fkij->fkqs',lagr(nf,g),lagr(nf,q),BF[:,:,:,n],optimize=True)/(r[None]**pw[:,None])[:,None,:,None];return np.repeat(r,len(q)),np.tile(th[n]+(th[n+1]-th[n])*(q+1)/2,len(g)),b.reshape(7,KB+1,-1)
+        CD=os.environ.get('CELLD');S_K='rho kap cin eC sR eQ kf eF price nbox nch npt tmin bad'.split()                       # CELLD: every finished cell is stored there (with the statistics), so an interrupted strip can go on
         for n in range(nc):
+            fc_=f'{CD}/x_{ra:.6g}_{n}.npy' if CD else None
+            if CD and os.path.exists(fc_):
+                q_=np.load(fc_,allow_pickle=True).item();out.append(q_['F']);s.join(q_['st']);s.pen.update(q_['pen']);continue
+            if CD: keep_={k:getattr(s,k) for k in S_K};s.reset()
             t0=time.time();h2=th[n+1]-th[n];Y=Leg(sd+2,h2);wh=(ra,th[n]);BF=fl[-1][0]
             # penalties from a coarse set of points, as in cell2.py
             rr,tt,b=poly(n,g5,g5,BF);C,PM=s.low(m_,H,rr,tt,b,wh);g1,g0=gq(sd+1)**2,gq(sd)**2;cap=nu*(1-ETA)/rb**2/max(g1*h1*h1,g1*h2*h2,g0*(h1*h1+h2*h2)/2);pmin=lambda C:max(-np.linalg.eigvalsh(C[:,3:5,:,3:5].reshape(-1,2*H,2*H))[:,0].min(),1e-3*cap);thf=lambda sm:min(max(np.sqrt(sm*cap),1.3*sm,.25*cap),.75*cap)
@@ -137,8 +150,15 @@ class Cells3(Cells):
                     return bst
                 res=np.r_[np.full(3,ETA*nu/rb**2),[min(C0,ETA*nu/rb**2/(g1*h_*h_)) for h_ in (h1,h2)]];_,q,kf,dg=choose(res);dg=dg+fun_
             if two: T1,T2=s.best2(Cp-np.diag(np.repeat(dg,H)),price,H,cap,sm,h1,h2,rb,tp)
+            me=lambda P:np.linalg.eigvalsh(P/np.sqrt(np.einsum('nii,njj->nij',abs(P),abs(P))))[:,0].min()
+            if not two and KM and ra<30:                                                     # a cell with little room (near the wall, where the strain is largest): the penalty with the largest smallest eigenvalue
+                q_=me(dgm(T1,T2))
+                if q_<.15:
+                    for c_ in (.2,.3,.4,.5,.6,.7):
+                        t_=np.where(hk<=K1n,c_*cap,0.);v_=me(dgm(t_,t_))
+                        if v_>q_: q_,T1,T2=v_,t_,t_
             if RIG:                                                                          # once more with the coefficients that are really there
-                me=lambda P:np.linalg.eigvalsh(P/np.sqrt(np.einsum('nii,njj->nij',abs(P),abs(P))))[:,0].min();C1=dgm(T1,T2);m1=me(C1);res1=.3*np.maximum(np.einsum('nii->ni',C1).min(0).reshape(6,H).min(1)[:5],1e-3*res);o=(dg,q,kf,res);_,q,kf,dg=choose(np.minimum(res,res1));dg=dg+fun_
+                C1=dgm(T1,T2);m1=me(C1);res1=.3*np.maximum(np.einsum('nii->ni',C1).min(0).reshape(6,H).min(1)[:5],1e-3*res);o=(dg,q,kf,res);_,q,kf,dg=choose(np.minimum(res,res1));dg=dg+fun_
                 if me(dgm(T1,T2))<m1: dg,q,kf,res=o
                 else: res=np.minimum(res,res1)
                 BF=fl[q][0];cF,eF,vF=[a[n] for a in fl[q][1:]];KF=kf*Tf;s.kf=max(s.kf,kf);q_=np.array([(dg[:3]/res[:3]).max(),(dg[3:5]/res[3:]).max(),dg[5],eF.max()]);dp=price(T1,T2);s.pen[round(ra,9),round(th[n],9)]=(Tf,T1,T2,Tp)
@@ -235,6 +255,10 @@ class Cells3(Cells):
                 if len(ext): X_=len(ext);z=Z[:,:,6*H:6*H+X_]+Z[:,:,6*H+X_:];zx=z[:,:6*H],z[:,6*H:6*H+X_]+z[:,6*H+X_:];Z=Z[:,:6*H,:6*H]
                 gx,gt=mp(gq3,a0,a1),mp(gq3,c0,c1);Z=tocart(Z,cart(np.tile(th[n]+h2*(gt+1)/2,NQ3)).transpose(0,2,1)) if CART else Z;done.append((Z.reshape(-1,6,H,6,H),(LQC@Q0.reshape(nn,-1)).reshape(-1,H,6*H),X.at(gx)*np.sqrt(wq3*h1*(a1-a0)/4),Y.at(gt)*np.sqrt(wq3*h2*(c1-c0)/4),np.repeat(rat(gx),NQ3),np.tile(th[n]+h2*(gt+1)/2,NQ3),np.outer(np.sqrt(wq3*h1*(a1-a0)/4),np.sqrt(wq3*h2*(c1-c0)/4)).ravel(),box,eg,zx))
             s.nbox[len(done)]=s.nbox.get(len(done),0)+1;t0=time.time();out.append(s.finish(done,Dp,h1,h2,Tf*(1+kq),T1,T2,Tp,fp));s.tm[3]+=time.time()-t0
+            if CD:
+                st={k:getattr(s,k) for k in S_K};np.save(fc_+'.tmp.npy',dict(F=out[-1],st=st,pen={k:v for k,v in s.pen.items() if k==(round(ra,9),round(th[n],9))}));os.replace(fc_+'.tmp.npy',fc_)
+                for k,v in keep_.items(): setattr(s,k,v)
+                s.join(st)
         return out
     def best2(s,C,price,H,cap,sm,h1,h2,rb,tp):
         """the two penalties for r > RAL (cells may be strongly anisotropic), searched as in cell2.py"""
@@ -347,7 +371,7 @@ if __name__=='__main__':
         log('ALLDONE')
     if MODE=='final':
         # cell3.py final s hfac DIR "t1:w1,t2:w2" (as for final9.py):  LOAD = result of the last stage ; the two functionals of Lemma 6 for the region outside, the weights of the functionals, and the count
-        from tail9 import corner,bound
+        from tail9 import corner;import tail17;bound=lambda R:tail17.bound(os.environ['WAKE9'],R)
         q=np.load(os.environ['LOAD']);S=q['S'];g=q['th'];R=float(q['r']);nB=int(q['nB']);ns_=int(q['nslot']);beta=q['beta']*(1-1e-3);N=len(S)-nB;m=sd+1;nc=len(g)-1;nF=nB-ns_;assert N==2*m*nc+nc+1 and int(q['H'])==1;CE.nslot=ns_;CE.used=int(q['neg']);P=bound(R)
         for a in sys.argv[5].split(','): t,w=[float(v) for v in a.split(':')];n=int(abs(g*(np.sqrt(R) if t>3.2 else 1)-t).argmin());c=FT*w*corner(R,g[n],P);S[2*m*nc+n,2*m*nc+n]+=c;log('tail term %.3g psi^2 at theta = %.4g (theta sqrt(R) = %.3g)'%(c,g[n],g[n]*np.sqrt(R)))
         i=np.arange(N,N+nF);S[i,i]-=1/(2*beta);ok=np.r_[np.where(np.diag(S)[:N]!=0)[0],np.arange(N,N+nB)];B=schur(S[np.ix_(ok,ok)],len(ok)-nB,CE);d=1/np.sqrt(abs(np.diag(B)));w=np.linalg.eigvalsh(B*d[:,None]*d);neg=int((w<1e-9).sum());log('R = %.6g: %d negative directions in slots, %d functionals ; the last matrix (%d) has %d negative eigenvalues (allowed: %d), next to 0: %s'%(R,CE.used,nF,nB,neg,nF,' '.join('%.3g'%v for v in w[np.argsort(abs(w))[:5]])));log('CONDITION (A) '+('HOLDS' if neg<=nF else 'IS NOT PROVED: %d directions left'%(neg-nF)))

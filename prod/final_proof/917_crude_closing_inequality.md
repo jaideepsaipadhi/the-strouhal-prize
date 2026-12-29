@@ -80,11 +80,34 @@ It remains to show ην|∇g|² + (C₀+0.04γ_kkΩ)|g|² ≥ κ_S(1+γ_k²)w|g|
 
 @@TABLE_T@@
 
-**The strain far out.** For r > 10⁴ one part of v·Sv does not become small compared with the reserve: 2S₁₂ψ_y∂_x(εφ). In M it carries a factor ϑ(r) that falls from 1 at r = 10⁴ to 0 at 10⁶.
+**The strain far out.** For large r one part of v·Sv does not become small compared with the reserve: 2S₁₂ψ_y∂_x(Eφ), where E = ε + ε₀. In M it carries a factor ϑ(r) that falls from 1 at r = R₂ to 0 at 100R₂. Here and in §6
 
-**Lemma 7.** 2∫(1−ϑ)S₁₂ψ_y∂_x(εφ) ≤ @@C3@@y².
+ R₂ = 209,999.
 
-*Proof.* Integrate by parts in x. The derivative falls on ψ_y, on S₁₂ or on ϑ. Each term contains S₁₂εφ, and S₁₂|y| ≤ 0.72r^{−1/2}, ‖ε^{1/2}φ/y‖₂ ≤ π‖ε^{1/2}∇φ‖₂ (Hardy's inequality on circles). For ψ_y use Lemma 4 of 909. ∎
+Beyond R₂ the steady flow is the explicit formula of 914 §5. `maj17.py` bounds each of its derivatives for all r ≥ R₂ at once: in parabolic coordinates every derivative is a finite sum of terms s^{−a}ln^b(s)c(t), and each term is largest at the smallest s. Some of the results, for x > 0:
+
+| | in the wake | potential part, in all directions |
+|---|---|---|
+| ∣u₁∣ | 1.987r^{−1/2} | 0.225r^{−1} |
+| ‖u₁(x,·)‖₂ | 1.41x^{−1/4} | |
+| ‖∂₁u₁(x,·)‖₂ | 0.611x^{−5/4} | ∣∂₁u₁∣ ≤ 0.226r^{−2} |
+| ∣yS₁₂∣ | 0.731r^{−1/2} | 0.226r^{−1} |
+| ‖y∂₁S₁₂(x,·)‖₂ | 0.506x^{−5/4} | ∣∂₁S₁₂∣ ≤ 0.452r^{−3} |
+
+The stream function ψ_s of z_s enters through three quantities: N(x) = ‖∂_y²ψ_s(x,·)‖₂ with ‖N‖₂ ≤ (ην)^{−1/2}y, D(x) = ‖w₀^{1/2}∂_x∂_yψ_s(x,·)‖₂ with ∫_{|x|>250}D² ≤ 2y² (w₀ = δ(pε+ε₀), Lemma 13), and the mean of ∂_yψ_s over the wake.
+
+**Lemma 7.** Let Y(x) = max(|x|,R₂)^{1/2} and m(x) = ψ_s(x,Y)/Y, which is the mean of ∂_yψ_s(x,·) over (0,Y). Then
+
+ |∂_yψ_s(x,y) − m(x)| ≤ 2^{−1/2}max(|y|,Y)^{1/2}N(x),
+ |m(x)| ≤ 2^{−1/2}{(∫_x^∞2dx′/(Yw₀))^{1/2} + (∫_x^∞dx′/(4Y³))^{1/2}(ην)^{−1/2}}y for x ≥ R₂.
+
+At x = R₂ this is 1.82y. For 250 < |x| < R₂ one has |m| ≤ 4.2y, and for |x| < 250 |m| ≤ 8.9y.
+
+*Proof.* ∂_yψ_s takes the value m(x) somewhere in (0,Y). This gives the first bound, by Cauchy–Schwarz on the half line. Next, m′ = ∂_xψ_s(x,Y)/Y + (Y′/Y)(∂_yψ_s(x,Y) − m), and |∂_xψ_s(x,Y)| ≤ Y^{1/2}(2w₀(x))^{−1/2}D(x) since ψ_s = 0 on the axis and w₀ increases with r. For fields of compact support m vanishes for large x, so the second bound follows by integration from ∞; it extends to all fields by density. For −R₂ < x < −250 integrate from −∞. On |x| < 250 use ‖∂_x∂_yψ_s‖₂ ≤ (2ην)^{−1/2}y without a weight. ∎
+
+**Lemma 8 (the strain beyond R₂).** 2∫(1−ϑ)S₁₂ψ_y∂_x(Eφ) ≤ 0.2y².
+
+*Proof.* Integrate by parts in x. The left side is −2∫Eφ{(1−ϑ)S₁₂ψ_xy + ((1−ϑ)∂₁S₁₂ − ∂₁ϑS₁₂)ψ_y}. On each half circle φ vanishes at both ends, so ∫φ²sin^{−2}θdθ ≤ 4∫φ_θ²dθ, that is ‖E^{1/2}φ/y‖₂ ≤ 2‖E^{1/2}∇φ‖₂ ≤ 2δ^{−1/2}y. So the first term is at most (4·2^{1/2}/δ)sup|yS₁₂|y² = 0.05y². In the second put |ψ_y| ≤ |m| + 2^{−1/2}max(|y|,Y)^{1/2}N. With the table this is at most 4δ^{−1/2}·0.014y². ∎
 
 ## 5. The abstract part
 Lv = g with g = f − 2Σβ_i^{1/2}c_ie_i.
@@ -123,7 +146,19 @@ where T_g = (ην)^{1/2}(1+2Es)/y, o_F = (∫sup_y(A₂(|∇ζ| + 2^{1/2}y|∇²
 
 *Proof.* The formulas for the forces are those of 912, Lemma 2. ∫|A′|dx = 2, ∫A dx = p + q, and A″, B are supported in |x| < q, so Cauchy–Schwarz in x gives the first terms; for the integrals over (y,∞) Hardy's inequality is used with C_H if the integrand lives in (s,t), and with 2 otherwise. The stress is −(u₀⊗v_s + v_s⊗u₀) − ⟨ũ⊗ṽ + ṽ⊗ũ⟩ + T_g. Multiplied with the derivatives of ζ it gives forces: 𝒯∇ζ, 𝒯^T∇^⊥ζ and ∫_y^∞𝒯:∇∇^⊥ζ. The trace is a pressure. A symmetric trace-free tensor satisfies |𝒯e| = 2^{−1/2}|𝒯||e|. T_g exists by Riesz's theorem with ‖T_g‖₂ ≤ (ην)^{1/2}‖g‖. The viscous forces are −2νΔχ∇ζ·∇σ − νσΔχΔζ in the test field σ. ∎
 
-**Lemma 10.** Let t_9 bound ∫4K(ζ(u₁a−u₂b))² and t_10 ∫4ζ²(∂_yu₁)²a² (K = 1 for r < R₂, 0 for r > 3R₂), T₁₁ = t_9^{1/2} + T_α, T₁₁′ = 2sup ζ(|u₁|+|u₂|)·G/y + t_10^{1/2} + …, and Λ = ½(T₁₁T₁₁′)^{1/2}. Then for every x
+**The wake term beyond R₂.** The tensor 2ζ(u₁a − u₂b)e₁⊗e₁ is not in L², but only just. Let K(r) = 1 for r < R₂ and 0 for r > 3R₂. The part with K is in L² and its norm is one of the t_j.
+
+**Lemma 10.** The part with 1−K is the sum of a tensor Te₁⊗e₁ with ‖T‖₂ ≤ 2y and of the divergence of a tensor that equals the force Fe₁ with ‖F‖_{1,2} ≤ 1.1y.
+
+*Proof.* Write a = ψ_y − ∂_y(Eφ) and b = −ψ_x + ∂_x(Eφ) (ψ = ψ_s; the oscillating flow vanishes there).
+*The tensor* is −2(1−K)(u₁∂_y(Eφ) + u₂b). Since ∫φ²dθ ≤ ∫φ_θ²dθ on half circles, ‖u₁∂_y(Eφ)‖₂ ≤ (1+κ)sup(|u₁|E^{1/2})δ^{−1/2}y with κ = sup rE′/E = 0.83. Here |u₁|E^{1/2} ~ r^{−0.1}. The terms with u₂ are smaller by a factor r^{−1/2}; for ψ_x = (φ − u₂ψ_y)/(1+u₁) use Hardy's inequality.
+*The force* is 2∂₁((1−K)u₁ψ_y) = 2(1−K)u₁ψ_xy + hψ_y, h = 2∂₁((1−K)u₁). The first term is at most ∫sup_y|2u₁w₀^{−1/2}|D dx ≤ 0.26y. In the second use Lemma 7:
+
+ ‖hψ_y‖_{1,2} ≤ ∫‖h(x,·)‖₂|m(x)|dx + 2^{−1/2}(∫‖max(|y|,Y)^{1/2}h(x,·)‖₂²dx)^{1/2}‖N‖₂,
+
+and the table gives 0.62 + 0.07 for the wake and 0.10 for the potential part. ∎
+
+**Lemma 11.** Let t_9 bound ∫4K(ζ(u₁a−u₂b))² and t_10 ∫4ζ²(∂_yu₁)²a² (K = 1 for r < R₂, 0 for r > 3R₂), T₁₁ = t_9^{1/2} + T_α, T₁₁′ = 2sup ζ(|u₁|+|u₂|)·G/y + t_10^{1/2} + …, and Λ = ½(T₁₁T₁₁′)^{1/2}. Then for every x
 
  ‖V₁(x,·)‖₂ ≤ μy, μ = F₁ + ½F₂ + (2ν)^{−1/2}T₀ + Λ; ‖V₂(x,·)‖₂ ≤ μ_by, μ_b = ½(F₁+F₂) + (2ν)^{−1/2}T₀ + Λ;
  (∫θ sup_y|V₂|²dx)^{1/2} ≤ S_by, S_b = ρ(F₁+F₂) + (2ν)^{−1/2}T₀ + Λ, θ = 1 − η⁴.
@@ -138,17 +173,24 @@ The part H of the force adds at most 0.71μGF to the first two and 6μGF to the 
 
 *Proof.* −(a²−b²)∂₁σ₁ − ab(∂₂σ₁+∂₁σ₂) without a²∂₁σ₁ is at most |b|(b²+4a²)^{1/2}·½|∇σ| ≤ (|ab| + ½b²)|∇σ|, because |∇σ|² ≥ 4(∂₁σ₁)² + (∂₂σ₁+∂₁σ₂)² after integration. Beyond r = 1,400 ‖a b‖₂ ≤ sup_x‖a(x,·)‖₂(∫sup_y|b|²dx)^{1/2}. The last sentence is Lemma 1. ∎
 
-**Lemma 12 (the term a²).** Let w₀(r) = δ(pε + ε₀) with p from Lemma 5 for σ = 0.05. Then
+**Lemma 13 (∂_x∂_yψ for the steady part of a field z).** Let w₀ = δ(pε + ε₀) with p from Lemma 5 for σ = 0.05, and φ = U₀·∇ψ_s. Then
 
- |∫(1−η₁⁴)a²∂₁σ₁| ≤ 1.45(∫(1−η₁⁴)a⁴/w₀)^{1/2}‖σ‖_+′,
- ∫(1−η₁⁴)a⁴/w₀ ≤ ‖ηa‖₄⁴/w₀(250) + μ³y³G(∫w₀^{−2}dx)^{1/2}.
+ ∫_{r>250}w₀(∂_x∂_yψ_s)² ≤ 1.6{0.03ην‖∇z_s‖₂² + ∫w₀|∇φ|²}.
 
-*Proof.* @@LEMMA12@@ ∎
+*Proof.* Far out ∂_x∂_yψ is nearly ∂_yφ, so the constant would be 1. The difference of the two sides is a quadratic form in the jets of ψ_s, and the cells of §4 show that it is positive (run `xy`; the largest value in a spline space is 1.18 instead of 1.6). For r > 9.57·10⁸ see `tail17.py`. ∎
+
+**Lemma 14 (the term a²).** The term −∫(1−η₁⁴)a²∂₁σ₁ is at most Q(0.03ην‖∇σ_s‖² + ∫w₀|∇φ_σ|²)^{1/2} with
+
+ Q² = 1.6∫(1−η₁⁴)a⁴/w₀ ≤ 1.6{‖ηa‖₄⁴/w₀(250) + μ³y³G(∫_{r>1400}w₀^{−2}dx)^{1/2}}.
+
+*Proof.* ∂₁σ₁ = ∂_x∂_yψ_σ, and 1−η₁⁴ vanishes for r < 250. Use Lemma 13 and Cauchy–Schwarz. The weight w₀ grows with r. Split 1 = η⁴ + (1−η⁴). For the second part, on a vertical line ∫a⁴dy ≤ sup|a|²∫a² ≤ ‖a‖³‖∂_ya‖ ≤ μ³y³‖∂_ya(x,·)‖₂; divide by w₀ ≥ w₀(|x|) and use Cauchy–Schwarz in x. The integral converges because w₀ ~ r^{0.8}. ∎
 
 **The mixed products.** ‖|v_s||ṽ|‖₂² ≤ ‖ηv_s‖₄²‖ṽ‖₄² + (μ²+S_b²)y²·j₂yG, because sup_y|ṽ|² ≤ ‖ṽ(x,·)‖₂‖∂_yṽ(x,·)‖₂ on each line, and the same with x for b. ‖|Xc||v|‖₂ ≤ s(X_t + X_s)y with
  X_s² the bound for ∫M|v_s|², M = max_{|c|=1}sup_t|Xc|², and X_t from Lemma 13.
 
-**Lemma 13.** X_t² = sup M/C₀ + @@XT@@.
+**Lemma 15.** ∫M|ṽ|² ≤ X_t²y² with X_t = 32.2 sup M^{1/2}, and j₂ ≤ 32.2.
+
+*Proof.* As Lemma 6 of 912, with one improvement. For k ≠ 0, ṽ_k = (1 − iγ_k sgn k)z_k − τ_k∇^⊥(εφ)_k. The reserve of z_k is C₀ + 0.04γ_kkΩ, not only C₀. Since γ_k = 0 for k ≤ 2, the quotient (1+γ_k²)/(C₀ + 0.04γ_kkΩ) is at most 1/C₀ = 500. The second part contributes δ^{−1}(4.25^{1/2} + 68.5^{1/2})² = 535. Both are parts of ‖z‖_+², so the squares add: 1,035 = 32.2². ∎
 
 **The frequency term with v.** 2δ(c)⟨v,∂_τσ⟩ = −2δ(c)⟨∂_τṽ,σ̃⟩, and the equation of ṽ gives the bound 2D|c|Ω̄^{−1}{1 + 2Es + (ην)^{−1/2}(νG + ‖ṽ‖₂ + ‖|u||ṽ|‖₂ + ‖A₂|v_s|‖₂)}, |δ(c)| ≤ D|c|.
 

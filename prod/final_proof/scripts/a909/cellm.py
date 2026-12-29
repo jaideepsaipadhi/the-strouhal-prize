@@ -2,7 +2,7 @@
  usage: cellm.py cells s hfac DIR p/P  |  cellm.py run s hfac DIR  |  cellm.py final s hfac DIR "t1:w1,t2:w2"      environment as for cell3.py with ETA=.7 DEL=.8 (see mform.py), KS, TAILK=0, CHI=0,0 ; WTAB = output of w917.py (constants of the cells)"""
 import os,sys;HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import numpy as np,form,formerr,tailk,cell2,mform
-assert abs(form.ETA-.7)+abs(form.DEL-.8)<1e-12 and form.CHI[1]==0 and cell2.TAILK==0
+assert abs(form.ETA-float(os.environ.get('ETAX','.7')))+abs(form.DEL-.8)<1e-12 and form.CHI[1]==0 and cell2.TAILK==0
 cell2.cform=mform.cform;formerr.form_err=mform.form_err;formerr.form_val=mform.form_val
 tailk.tail=lambda M,KM,r,dG=0.,dz=0.:(np.zeros((form.KB,len(r))),np.zeros((form.KB,len(r))),np.ones(len(r)))
 def xfm(ev_,Wm,rb):
@@ -40,8 +40,8 @@ def low(s,m_,H,rr,tt,b,wh):
     return _low(s,m_,H,rr,tt,b,wh)
 Cells3.low=low
 if sys.argv[1]=='final':
-    from tail9 import corner,bound
-    sd,hf=int(sys.argv[2]),float(sys.argv[3]);rk,thg,CE=setup(sd,E_('RA',1),E_('RB',48),hf);q=np.load(os.environ['LOAD']);S=q['S'];g=q['th'];R=float(q['r']);N=len(S);m=sd+1;nc=len(g)-1;assert N==2*m*nc+nc+1 and int(q['H'])==1 and int(q['nB'])==0;P=bound(R);P=(np.diag([.19,.29]),)+tuple(P[1:4])                                  # r > R: the reserve .2 b^2 + .3 a^2 , less than .01 of each is needed for the strain term there
+    from tail9 import corner;import tail17
+    sd,hf=int(sys.argv[2]),float(sys.argv[3]);rk,thg,CE=setup(sd,E_('RA',1),E_('RB',48),hf);q=np.load(os.environ['LOAD']);S=q['S'];g=q['th'];R=float(q['r']);N=len(S);m=sd+1;nc=len(g)-1;assert N==2*m*nc+nc+1 and int(q['H'])==1 and int(q['nB'])==0;P=tail17.bound(os.environ['WAKE9'],R);P=(np.diag([.099 if mform.XY else .199,1-form.ETA-.001]),)+tuple(P[1:4])                                  # r > R: the reserve .2 b^2 + .3 a^2 ; no weights and no strain term there ; with XY = 2 the term  E psi_xy^2 / 10 <= (1.0003 b + .0002 a)^2 / 10 is subtracted (E <= .16573 r^.8)
     for a in sys.argv[5].split(','): t,w=[float(v) for v in a.split(':')];n=int(abs(g*(np.sqrt(R) if t>3.2 else 1)-t).argmin());c=w*corner(R,g[n],P);S[2*m*nc+n,2*m*nc+n]+=c;log('tail term %.3g psi^2 at theta = %.4g'%(c,g[n]))
     ok=np.where(np.diag(S)!=0)[0]
     try: schur(S[np.ix_(ok,ok)],len(ok),None);log('R = %.6g: M IS POSITIVE'%R)
