@@ -15,7 +15,9 @@ def wcc():
     """the penalty of psi must be larger than the weight of chi^2"""
     mform.CELL['g']=(1.,1.);return 4*mform.wmax()[2]
 old4="cf=ev_[0].min()*(1-DEL)/(gf*hm);Tf=min(3*xf+.02*cf,.25*cf) if abs(np.array(ev_[1:])).max()>0 else 0.";assert src.count(old4)==1
-a_,b_=src.replace(old4,"cf=mform.CELL['pf']*ev_[0].min()*(1-DEL)/(gf*hm);Tf=min(3*xf+.02*cf,.25*cf)").replace(old,"xf=xfm(ev_,Wm,rb)").replace(old3,"tp=max(1e-3*cap/(g0*hm),wcc())").replace(old2,"mform.CELL.update(g=(g1_,g2_),ch=1. if g2_==1. else float(np.cosh(h2/2*lb[1]*.5*(R_-1/R_))));"+old2).split("if __name__=='__main__':",1);exec(compile(a_,'cell3.py','exec'))
+old6="max(np.sqrt(sm*cap),1.3*sm,.25*cap)";assert src.count(old6)==1
+TFX,TFM,TSQ,TMN=[float(v) for v in os.environ.get('PENM','3,.02,1,.25').split(',')]                    # penalties: small ones lose less on fields that vary slowly
+a_,b_=src.replace(old4,"cf=mform.CELL['pf']*ev_[0].min()*(1-DEL)/(gf*hm);Tf=min(TFX*xf+TFM*cf,.25*cf)").replace(old,"xf=xfm(ev_,Wm,rb)").replace(old3,"tp=max(1e-3*cap/(g0*hm),wcc())").replace(old6,"max(np.sqrt(sm*cap)*TSQ,1.3*sm,TMN*cap)").replace(old2,"mform.CELL.update(g=(g1_,g2_),ch=1. if g2_==1. else float(np.cosh(h2/2*lb[1]*.5*(R_-1/R_))));"+old2).split("if __name__=='__main__':",1);exec(compile(a_,'cell3.py','exec'))
 Cells3.tailmax=lambda s,cf,box,x0,h1:(None,np.ones(1))
 CDIR=os.environ.get('CACHE')                                                              # the polynomials of the flow and their errors do not depend on the weights: kept on disk for several runs with the same cells
 if CDIR:
@@ -39,11 +41,16 @@ def low(s,m_,H,rr,tt,b,wh):
     else: ra,rb,t0,t1,pf=_t[i,:5];mform.CELL.update(P=_P[i],box=(np.log(ra),np.log(rb/ra),t0,t1-t0),wt=np.r_[0.,_t[i,5:10]] if _t.shape[1]>=10 else np.zeros(6),pf=float(pf),g=(1.,1.),ch=1.)
     return _low(s,m_,H,rr,tt,b,wh)
 Cells3.low=low
+if os.environ.get('NSLOT0'):                                                              # only to look at a run that fails: the negative directions are moved to slots and counted
+    _setup=setup
+    def setup(*a): r=_setup(*a);r[2].nslot=int(os.environ['NSLOT0']);r[2].nf=r[2].nfun+r[2].nslot;return r
+    _as=assemble3
+    def assemble3(CE,ra,th,LI,LO,cells): return _as(CE,ra,th,LI,LO,[F.pad(((0,CE.nf),(0,CE.nf))) for F in cells])
 if sys.argv[1]=='final':
     from tail9 import corner;import tail17
-    sd,hf=int(sys.argv[2]),float(sys.argv[3]);rk,thg,CE=setup(sd,E_('RA',1),E_('RB',48),hf);q=np.load(os.environ['LOAD']);S=q['S'];g=q['th'];R=float(q['r']);N=len(S);m=sd+1;nc=len(g)-1;assert N==2*m*nc+nc+1 and int(q['H'])==1 and int(q['nB'])==0;P=tail17.bound(os.environ['WAKE9'],R);P=(np.diag([.099 if mform.XY else .199,1-form.ETA-.001]),)+tuple(P[1:4])                                  # r > R: the reserve .2 b^2 + .3 a^2 ; no weights and no strain term there ; with XY = 2 the term  E psi_xy^2 / 10 <= (1.0003 b + .0002 a)^2 / 10 is subtracted (E <= .16573 r^.8)
-    for a in sys.argv[5].split(','): t,w=[float(v) for v in a.split(':')];n=int(abs(g*(np.sqrt(R) if t>3.2 else 1)-t).argmin());c=w*corner(R,g[n],P);S[2*m*nc+n,2*m*nc+n]+=c;log('tail term %.3g psi^2 at theta = %.4g'%(c,g[n]))
-    ok=np.where(np.diag(S)!=0)[0]
+    sd,hf=int(sys.argv[2]),float(sys.argv[3]);rk,thg,CE=setup(sd,E_('RA',1),E_('RB',48),hf);q=np.load(os.environ['LOAD']);S=DD(q['S'],q['Sl']);g=q['th'];R=float(q['r']);N=len(S);m=sd+1;nc=len(g)-1;assert N==2*m*nc+nc+1 and int(q['H'])==1 and int(q['nB'])==0;P=tail17.bound(os.environ['WAKE9'],R);P=(np.diag([.099 if mform.XY else .199,1-form.ETA-.001]),)+tuple(P[1:4])                                  # r > R: the reserve .2 b^2 + .3 a^2 ; no weights and no strain term there ; with XY = 2 the term  E psi_xy^2 / 10 <= (1.0003 b + .0002 a)^2 / 10 is subtracted (E <= .16573 r^.8)
+    for a in sys.argv[5].split(','): t,w=[float(v) for v in a.split(':')];n=int(abs(g*(np.sqrt(R) if t>3.2 else 1)-t).argmin());c=w*corner(R,g[n],P);i=np.array([2*m*nc+n]);S[i,i]=S[i,i]+c;log('tail term %.3g psi^2 at theta = %.4g'%(c,g[n]))
+    ok=np.where(np.diag(S.h)!=0)[0]
     try: schur(S[np.ix_(ok,ok)],len(ok),None);log('R = %.6g: M IS POSITIVE'%R)
     except RuntimeError as e: log('R = %.6g: M IS NOT PROVED TO BE POSITIVE: %s'%(R,e))
 else: exec(compile("if __name__=='__main__':"+b_,'cell3.py','exec'))

@@ -37,7 +37,14 @@ def pfactor(c,f,s=.9):
     """q/(1+q) , q = s/( delta eps (A2^2/(eta nu) + B2^2/C0) ):  the first eps-term for the steady part alone, after the coupling to the other harmonics has been paid with the part s of their reserve"""
     q=s/(delta*eps1(c[:,1])*(f['A2']**2/(eta*nu)+f['B2']**2/C0)*(1+1e-9)+1e-300);return q/(1+q)
 if __name__=='__main__':
-    G,OUT=sys.argv[1:3];tt=[np.load(f) for f in sys.argv[3:]];nc_=min(z['t'].shape[1] for z in tt);c=np.concatenate([z['t'][:,:nc_] for z in tt]);names=tt[0]['names'].item().split()[:nc_];f={n:c[:,i] for i,n in enumerate(names)};T={k:float(v) for k,v in (p.split(':') for p in os.environ.get('T','').split(',') if p)};n=len(c);pf=pfactor(c,f,float(os.environ.get('SPL','.9'))) if int(os.environ.get('PF','1')) else np.ones(n);BOX=(100.,300.,20.,200.);t=lambda k:T.get(k,np.inf);MX=np.r_[np.load(os.environ['MXF'])['M'],np.zeros(n)][:n] if os.environ.get('MXF') else np.zeros(n)                # (beyond its table the products with the explicit part are estimated by hand: 915, Lemma 3)
+    G,OUT=sys.argv[1:3];tt=[np.load(f) for f in sys.argv[3:]];nc_=min(z['t'].shape[1] for z in tt);c=np.concatenate([z['t'][:,:nc_] for z in tt]);names=tt[0]['names'].item().split()[:nc_];
+    if os.environ.get('SPLITTH'):                                                             # finer cells in theta: the cells are cut at these angles (the bounds of the flow are kept) ; the cells must then be computed with the same angles in TH0
+        o=[]
+        for q in c:
+            g_=[q[2]]+[v for v in (float(a) for a in os.environ['SPLITTH'].split(',')) if q[2]+1e-9<v<q[3]-1e-9]+[q[3]]
+            for a,b in zip(g_[:-1],g_[1:]): q2=q.copy();q2[2],q2[3]=a,b;o.append(q2)
+        c=np.array(o)
+    f={n:c[:,i] for i,n in enumerate(names)};T={k:float(v) for k,v in (p.split(':') for p in os.environ.get('T','').split(',') if p)};n=len(c);pf=pfactor(c,f,float(os.environ.get('SPL','.9'))) if int(os.environ.get('PF','1')) else np.ones(n);BOX=(100.,300.,20.,200.);t=lambda k:T.get(k,np.inf);MX=np.r_[np.load(os.environ['MXF'])['M'],np.zeros(n)][:n] if os.environ.get('MXF') else np.zeros(n)                # (beyond its table the products with the explicit part are estimated by hand: 915, Lemma 3)
     def Wbox(q,i):
         p_,q_,s_,t_=BOX;z=cutoffs(q,*BOX);ax0,ax1,y0,y1=ranges(q);L=np.log(t_/s_);u0,u1=np.clip((ax0-p_)/(q_-p_),0,1),np.clip((ax1-p_)/(q_-p_),0,1);v0,v1=[np.clip(np.log(np.maximum(y,1e-9)/s_)/L,0,1) for y in (y0,y1)];A1l=low_(lambda v:s5(v)[1],u0,u1,LIP[1])/(q_-p_);Bl=1-s5(v1)[0];B1l=low_(lambda v:s5(v)[1],v0,v1,LIP[1])/L/np.maximum(y1,s_);rb,ra=q[:,1],q[:,0]
         KK=1-s5(np.log(q[:,0]/T.get('R2',209999.))/np.log(3.))[0];u2=(f['u1']**2+f['u2']**2)[i];gz=(z['A1']*z['B'])**2+(z['A']*z['B1'])**2;hz=2*z['y1']**2*((z['A2']*z['B'])**2+2*(z['A1']*z['B1'])**2+(z['A']*z['B2'])**2);lz=(z['A2']*z['B']+z['A']*z['B2'])**2

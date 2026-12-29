@@ -5,7 +5,9 @@
  the first integral is done by a Gauss rule, and the second is bounded by sup |R|^2 sup |C~^{-1}|.  |R| < 1 on the whole box also proves C~ > 0 there.     usage and env as for cell2.py
  env RIG=1: with all error terms (0: only for comparisons with cell2.py)"""
 import sys;from cell2 import *
+from ddla import DD,gemm,syrk,chol,trsm,tmapD,restrictL
 from formerr import form_err,form_val,diagonal,KG,KP
+KQ_=float(os.environ.get('KQ','1e-4'));KFL=[float(v) for v in os.environ.get('KFL','1e-3,5e-3,5e-2').split(',')]                       # parts of the penalty of phi that pay for the error of the flow
 NQ3=24;NM=int(os.environ.get('NM','18'));NFS=[int(v) for v in os.environ.get('NFS','10,14,18').split(',')];NCS=[int(v) for v in os.environ.get('NCS','14,18,22').split(',')];NYS=[int(v) for v in os.environ.get('NYS','7,9,11').split(',')]
 KAPM=float(os.environ.get('KAPM','3e-4'));ECM=float(os.environ.get('ECM','3e-4'));PRM=float(os.environ.get('PRM','.02'));KFU=1e-3;FT=float(os.environ.get('FT','1'));DBG=int(os.environ.get('DBG','0'));CART=int(os.environ.get('CART','0'));RIG=int(os.environ.get('RIG','1'));MXB=int(os.environ.get('MXB','200'))       # wanted: kappa, error of the interpolation of C~ (scaled), price of the flow / reserve ; largest number of boxes of a cell
 if RIG: assert KG>0 and KP>0,'KGP must be set'
@@ -131,7 +133,7 @@ class Cells3(Cells):
             # penalties from a coarse set of points, as in cell2.py
             rr,tt,b=poly(n,g5,g5,BF);C,PM=s.low(m_,H,rr,tt,b,wh);g1,g0=gq(sd+1)**2,gq(sd)**2;cap=nu*(1-ETA)/rb**2/max(g1*h1*h1,g1*h2*h2,g0*(h1*h1+h2*h2)/2);pmin=lambda C:max(-np.linalg.eigvalsh(C[:,3:5,:,3:5].reshape(-1,2*H,2*H))[:,0].min(),1e-3*cap);thf=lambda sm:min(max(np.sqrt(sm*cap),1.3*sm,.25*cap),.75*cap)
             th_=thf(pmin(C));ev_=epst(rr,tt);Wm=np.abs(np.einsum('kn,kt->nt',b[2]+b[4],m_.ph).real).max(1);gf=gq(QF)**2;xf=.5*max(ev_[3].max(),0)+KPSI*(Wm**2*(ev_[1]**2+ev_[2]**2)).max()/max(th_,1e-30);hm=max(h1*h1,h2*h2);tp=1e-3*cap/(g0*hm);cf=ev_[0].min()*(1-DEL)/(gf*hm);Tf=min(3*xf+.02*cf,.25*cf) if abs(np.array(ev_[1:])).max()>0 else 0.
-            kq=1e-4 if RIG else 0.;KF=1e-3*Tf if RIG else 0.
+            kq=KQ_ if RIG else 0.;KF=KFL[0]*Tf if RIG else 0.
             def phipen(PM,n_):
                 P=[q[:,:H][:,:,:,:H].reshape(n_,H,6*H) for q in PM];return (Tf*(1-kq)-KF)*np.matmul(P[0].transpose(0,2,1),P[0])-Tf*(1+kq)*gf*(h1*h1*np.matmul(P[1].transpose(0,2,1),P[1])+h2*h2*np.matmul(P[2].transpose(0,2,1),P[2]))
             Cp=C.reshape(-1,6*H,6*H)+phipen(PM,len(rr));sm=pmin(Cp.reshape(-1,6,H,6,H));th_=thf(sm);Th=th_*(hk<=K1n);s.fcap=max(getattr(s,'fcap',(0,)),(xf/cf,ra,th[n]));s.caps.append((sm/cap,ra,th[n]));T1,T2,Tp=Th,Th,np.full(H,tp)
@@ -143,7 +145,7 @@ class Cells3(Cells):
                 def choose(res):
                     """res: what the coefficients of |D^2 psi|^2, psi_rho^2, psi_theta^2 can spare (relative) -> index in NFS, KF/Tf, price"""
                     sc_=np.r_[1/np.sqrt(res),1.];bst=None
-                    for q,kf in [(q,kf) for kf in (1e-3,5e-3,5e-2) for q in range(len(NFS))]:
+                    for q,kf in [(q,kf) for kf in KFL for q in range(len(NFS))]:
                         cF,eF,vF=[a[n] for a in fl[q][1:]];d_=diagonal(form_err(vF,eF,ra,ep,kf*Tf,ep2,Tf=Tf,h=(h1,h2),gf=gf,kq=kq,cr=cr,sn=min(1.,th[n+1]),comm=KM>0),sc_);v=(d_[:5]/res).max()
                         if bst is None or v<bst[0]: bst=(v,q,kf,d_)
                         if v<PRM: break
@@ -254,7 +256,7 @@ class Cells3(Cells):
                 Z[:,np.arange(len(pos)),np.arange(len(pos))]+=kap;Z*=dl[:,None]*dl;zx=None
                 if len(ext): X_=len(ext);z=Z[:,:,6*H:6*H+X_]+Z[:,:,6*H+X_:];zx=z[:,:6*H],z[:,6*H:6*H+X_]+z[:,6*H+X_:];Z=Z[:,:6*H,:6*H]
                 gx,gt=mp(gq3,a0,a1),mp(gq3,c0,c1);Z=tocart(Z,cart(np.tile(th[n]+h2*(gt+1)/2,NQ3)).transpose(0,2,1)) if CART else Z;done.append((Z.reshape(-1,6,H,6,H),(LQC@Q0.reshape(nn,-1)).reshape(-1,H,6*H),X.at(gx)*np.sqrt(wq3*h1*(a1-a0)/4),Y.at(gt)*np.sqrt(wq3*h2*(c1-c0)/4),np.repeat(rat(gx),NQ3),np.tile(th[n]+h2*(gt+1)/2,NQ3),np.outer(np.sqrt(wq3*h1*(a1-a0)/4),np.sqrt(wq3*h2*(c1-c0)/4)).ravel(),box,eg,zx))
-            s.nbox[len(done)]=s.nbox.get(len(done),0)+1;t0=time.time();out.append(s.finish(done,Dp,h1,h2,Tf*(1+kq),T1,T2,Tp,fp));s.tm[3]+=time.time()-t0
+            s.nbox[len(done)]=s.nbox.get(len(done),0)+1;t0=time.time();s.cell=(ra,rb,th[n],th[n+1]);out.append(s.finish(done,Dp,h1,h2,Tf*(1+kq),T1,T2,Tp,fp));s.tm[3]+=time.time()-t0
             if CD:
                 st={k:getattr(s,k) for k in S_K};np.save(fc_+'.tmp.npy',dict(F=out[-1],st=st,pen={k:v for k,v in s.pen.items() if k==(round(ra,9),round(th[n],9))}));os.replace(fc_+'.tmp.npy',fc_)
                 for k,v in keep_.items(): setattr(s,k,v)
@@ -273,69 +275,85 @@ class Cells3(Cells):
                 if q>best: best=q;o=T
         return o
     def finish(s,done,Dp,h1,h2,Tf,T1,T2,Tp,fp=None):
-        """from the values of (an upper bound of) C~^{-1} at the points of the Gauss rules to the condensed matrix of the cell (Lemma 2 of 909) ; fp(rr,tt,box): densities of the functionals ; rounding: relative shifts of the diagonals (see schur)"""
-        sd,H=s.s,s.H;N=s.off[-1];nf=(QF+1)**2;g1,g0=gq(sd+1)**2,gq(sd)**2;Gm,Gf,Gx,Nff,GP,GF,nF=done.Gm,done.Gf,done.Gx,done.Nff,done.GP,done.GF,done.nF
+        """from the values of (an upper bound of) C~^{-1} at the points of the Gauss rules to the condensed matrix of the cell (Lemma 2 of 909), in double-double arithmetic ; fp(rr,tt,box): densities of the functionals.
+        Rounding: the sums over the Gauss points are double precision: |error_ij| <= g (D_i D_j)^{1/2} , g = 4 (n+50) u for n points, for all entries of the joint Gram matrix of the moments, of phi and of the functionals ; this is covered by a shift of its diagonal.  After that see shift().  s.cell = (ra, rb, t0, t1): the exact cell"""
+        sd,H=s.s,s.H;N=s.off[-1];nf=(QF+1)**2;g1,g0=gq(sd+1)**2,gq(sd)**2;Gm,Gf,Gx,Nff,GP,GF,nF=done.Gm,done.Gf,done.Gx,done.Nff,done.GP,done.GF,done.nF;NH=N*H;ar=np.arange
         n8=np.r_[np.array(s.nv)*H,nf*H,nF];t8=s.t8;eg=(done.eg*np.sqrt(np.outer(n8,n8))@t8)/t8                      # sum |E_ij||x_i||x_j| <= sum_i D_f(i) x_i^2 , D_f = sum_g B_fg (n_f n_g)^(1/2) t_g/t_f , B_fg >= |E_ij| , any t > 0
         s.eF=np.maximum(s.eF,[(eg[:6]*t8[:6]**2).max(),Tf*eg[6],eg[7]*t8[7]**2])
         for f in range(6):
             for g in range(f+1,6): Gm[s.off[g]:s.off[g+1],:,s.off[f]:s.off[f+1]]=Gm[s.off[f]:s.off[f+1],:,s.off[g]:s.off[g+1]].transpose(2,3,0,1)
-        Gm=Gm.reshape(N*H,N*H);Gm[np.arange(N*H),np.arange(N*H)]+=np.repeat(np.repeat(eg[:6],s.nv),H);d=1/np.sqrt(np.diag(Gm));Gm*=d[:,None]*d;dl=shift(N*H+NQ3**2);Gm[np.arange(N*H),np.arange(N*H)]+=dl;Lc=sl.cholesky(Gm,lower=True,overwrite_a=True,check_finite=False);T=tmap(sd,h1,h2);TH=(T[:,None,:,None]*np.eye(H)[None,:,None]).reshape(N*H,s.nd*H);nd_=TH.shape[1];Yy=sl.solve_triangular(Lc,np.c_[TH,GP]*d[:,None],lower=True,check_finite=False);F=Yy.T@Yy;Da=np.diag(F).copy()          # Da: sizes of the terms of the diagonal
-        if nF: Nff[np.arange(nF),np.arange(nF)]+=eg[7];F[-nF:,-nF:]-=Nff;Da[-nF:]+=np.diag(Nff)
+        dG=RND*4*(NH+(nf*H if Tf else 0)+nF)*(NQ3**2+50)*2.**-53;Gm=Gm.reshape(NH,NH);Gm=.5*(Gm+Gm.T);Gm[ar(NH),ar(NH)]=(Gm[ar(NH),ar(NH)]+np.repeat(np.repeat(eg[:6],s.nv),H))*(1+dG);d=2.**np.round(-.5*np.log2(np.diag(Gm)));Gm*=d[:,None]*d;Pk=np.diag(np.linalg.inv(Gm)).copy() if NH<3000 else np.full(NH,1e13);Lc=chol(DD(Gm))[0];del Gm
+        T=tmapD(sd,*s.cell);IH=np.eye(H);TH=DD((T.h[:,None,:,None]*IH[None,:,None]).reshape(NH,s.nd*H),(T.l[:,None,:,None]*IH[None,:,None]).reshape(NH,s.nd*H));nd_=s.nd*H;Yy=trsm(Lc,DD(np.c_[TH.h,GP]*d[:,None],np.c_[TH.l,0*GP]*d[:,None]));F=syrk(Yy);Da=np.diag(F.h).copy();Db=np.zeros(len(F));Db[:nd_]=2**-101.*nd_*((abs(TH.h)*d[:,None]).T@np.sqrt(2*abs(Pk)+1e-300))**2          # Da: sizes of the terms of the diagonal ; Db: effect of the errors of TH (relative 2^-104 , |F_ij| <= q_i q_j)
+        if nF: F[nd_:,nd_:]=F[nd_:,nd_:]-(Nff+np.diag(eg[7]+dG*np.diag(Nff)));Da[nd_:]+=np.diag(Nff)
         if Tf:
-            Yf=sl.solve_triangular(Lc,Gx.reshape(N*H,nf*H)*d[:,None],lower=True,check_finite=False);Gf=Gf.reshape(nf*H,nf*H);Gf[np.arange(nf*H),np.arange(nf*H)]+=eg[6];Sg=Gf-Yf.T@Yf;T5=TH.reshape(N,H,-1)[s.off[5]:];Wf=(Yf.T@Yy).reshape(nf,H,-1)
-            for i_ in range(QF+1):
-                for j_ in range(QF+1): Wf[i_*(QF+1)+j_][:,:nd_]+=Dp@T5[i_*(sd+1)+j_]
-            Wf=Wf.reshape(nf*H,-1)
-            if nF: Wf[:,nd_:]-=GF
-            Mf=np.eye(nf*H)-Tf*Sg;Mf=.5*(Mf+Mf.T);s.wood=min(getattr(s,'wood',1e9),np.linalg.eigvalsh(Mf)[0]);Mf-=dl*np.diag(1+2*Tf*np.diag(Gf));
-            if DBG: print('   Woodbury: smallest eigenvalue %.2e ; Tf %.3g ; Tf x (diagonal of the variance of phi) %.2e ; Tf x error of the Gauss rule %.2e, of all entries %s'%(np.linalg.eigvalsh(Mf)[0],Tf,Tf*np.diag(Gf).max(),Tf*eg[6],' '.join('%.1e'%v for v in eg)),flush=True)
-            Yw=sl.solve_triangular(np.linalg.cholesky(Mf),Wf,lower=True,check_finite=False);W2=Tf*(Yw.T@Yw);F-=W2;Da+=np.diag(W2)
+            Yf=trsm(Lc,DD(Gx.reshape(NH,nf*H)*d[:,None]));Gf=Gf.reshape(nf*H,nf*H);Gf=.5*(Gf+Gf.T);Gf[ar(nf*H),ar(nf*H)]=(Gf[ar(nf*H),ar(nf*H)]+eg[6])*(1+dG);Sg=syrk(Yf,DD(Gf),-1.);Wf=gemm(Yf.T,Yy)
+            if abs(Dp).max()>0:
+                for i_ in range(QF+1):
+                    for j_ in range(QF+1): r_=T[s.off[5]+i_*(sd+1)+j_];q=(i_*(QF+1)+j_)*H;K_=DD(Dp[:,None,:]*np.ones((1,s.nd,1)))*DD(r_.h[None,:,None],r_.l[None,:,None]);Wf[q:q+H,:nd_]=Wf[q:q+H,:nd_]+K_.reshape(H,nd_)
+            if nF: Wf[:,nd_:]=Wf[:,nd_:]-GF
+            Mf=DD(np.eye(nf*H))-Sg*Tf;Mf[ar(nf*H),ar(nf*H)]=Mf[ar(nf*H),ar(nf*H)]-shift(NH+nf*H)*(1+2*Tf*np.diag(Gf));Lm=chol(Mf)[0]
+            if DBG or Lm is None: print('   Woodbury: smallest eigenvalue %.2e ; Tf %.3g ; Tf x (diagonal of the variance of phi) %.2e ; Tf x error of the Gauss rule %.2e, of all entries %s'%(np.linalg.eigvalsh(Mf.h)[0],Tf,Tf*np.diag(Gf).max(),Tf*eg[6],' '.join('%.1e'%v for v in eg)),flush=True)
+            assert Lm is not None,'the penalty of phi is too large'
+            W2=syrk(trsm(Lm,Wf))*Tf;F=F-W2;Da+=np.diag(W2.h)
         def sub(f,a,c): A,Cc=s.sets[f];return np.array([s.off[f]+i*Cc+j for i in range(a) for j in range(c)])
         def cor(ix,w):
-            t=T[ix];M=t.T@t
-            for a in range(H): F[a:nd_:H,a:nd_:H]+=w[a]*M;Da[a:nd_:H]+=abs(w[a])*np.diag(M)
+            M=syrk(T[ix]);Mm=np.diag(M.h)
+            for a in range(H): v=F[a:nd_:H,a:nd_:H]+M*float(w[a]);F.h[a:nd_:H,a:nd_:H]=v.h;F.l[a:nd_:H,a:nd_:H]=v.l;Db[a:nd_:H]+=1e-14*abs(w[a])*Mm*(M.shape[0]+2)                    # (the weights w are products of a few double numbers)
         m=sd+1;cor(sub(3,sd+2,m),-T1);cor(sub(4,m,sd+2),-T2);cor(sub(0,m,m),T1*g1*h1*h1);cor(sub(1,sd+2,sd),T1*g0*h2*h2);cor(sub(1,sd,sd+2),T2*g0*h1*h1);cor(sub(2,m,m),T2*g1*h2*h2);cor(sub(5,m,m),-Tp);cor(sub(3,sd,m),Tp*g0*h1*h1);cor(sub(4,m,sd),Tp*g0*h2*h2)
-        F[np.arange(len(F)),np.arange(len(F))]-=dl*Da
-        if s.nf>nF: F=np.pad(F,((0,s.nf-nF),)*2)                                               # room for the functionals (if there are none here) and for the slots of schur
+        i=ar(len(F));F[i,i]=F[i,i]-(shift(NH+nd_)*Da+RND*Db)
+        if s.nf>nF: F=F.pad(((0,s.nf-nF),)*2)                                                  # room for the functionals (if there are none here) and for the slots of schur
         return schur(F,m*m*H)
 RND=float(os.environ.get('RND','1' if RIG else '0'))
 def shift(n):
-    """relative shift of the diagonal that covers all rounding errors of a matrix product, a Cholesky factorisation or a triangular solution with sums of at most n terms, for n x n matrices:  |error_ij| <= 2(n+2)u (D_i D_j)^{1/2} , so  error >= - 2(n+2)n u diag(D) ; a factor 2 to spare"""
-    return RND*4*(n+2.)**2*2.**-53
+    """relative shift of the diagonal that covers all rounding errors of a matrix product, a Cholesky factorisation or a triangular solution with sums of at most n terms, for n x n matrices, in double-double arithmetic (ddla.c: every accumulation has an error of at most 8 u^2 times the sizes of its terms):
+    |error_ij| <= 16 (n+2) u^2 (D_i D_j)^{1/2} , so  error >= - 16 (n+2) n u^2 diag(D) ; a factor 4 to spare"""
+    return RND*64*(n+2.)**2*2.**-106
 def schur(F,n,CE=None):
     """Eliminates the first n unknowns: a lower bound of the exact Schur complement.  The computed factorisation is the exact one of F + E with |E_ij| <= g (D_i D_j)^{1/2} , D = sizes of the diagonal terms, so it is enough to shift the diagonal by  n g D  before and after.
-    Where the block has negative directions v (value -t):  - t (v.x)^2 = min_s [ s^2 - 2 t^{1/2} s (v.x) ] ;  the numbers s are carried along in the last CE.nslot unknowns, so all pivots are positive, and only the small matrix that is left at the very end is indefinite."""
-    F=.5*(F+F.T);N=len(F);D=abs(np.diag(F));dl=shift(N);d=1/np.sqrt(np.where(D[:n]>0,D[:n],1.));A=F[:n,:n]*d[:,None]*d;Bk=F[:n,n:]*d[:,None];A[np.arange(n),np.arange(n)]-=dl
-    try: L=sl.cholesky(A,lower=True,check_finite=False);q=0
-    except np.linalg.LinAlgError:
-        ev,Q=np.linalg.eigh(A);b=np.where(ev<1e-9)[0];q=len(b);t=np.maximum(-2*ev[b],1e-2)
-        if CE is None or CE.nslot-CE.used<q: raise RuntimeError('no slots left: %d negative directions'%q)
-        V=Q[:,b]*np.sqrt(t);A+=V@V.T;Bk[:,N-n-CE.nslot+CE.used+np.arange(q)]-=V;CE.used+=q;A[np.arange(n),np.arange(n)]-=dl;L=sl.cholesky(A,lower=True,check_finite=False)
-    Y=sl.solve_triangular(L,Bk,lower=True,check_finite=False);S=F[n:,n:]-Y.T@Y;S[np.arange(N-n),np.arange(N-n)]-=dl*(D[n:]+(Y*Y).sum(0));return S
-def congr(S,P):
-    """P^T S P , with the rounding errors: entrywise bound E, and  2 E_ij |x_i||x_j| <= E_ij ( x_i^2 w_j/w_i + x_j^2 w_i/w_j )"""
-    R=P.T@S@P;R=.5*(R+R.T)
-    if RND: A=abs(P);E=RND*4*(len(S)+4)*2.**-53*(A.T@abs(S)@A);w=1/np.sqrt(np.maximum(np.diag(E),1e-300));R[np.arange(len(R)),np.arange(len(R))]-=(E@w)/w
-    return R
+    Where a pivot is negative, a square is added in the column j:  - q^2 x_j^2 = min_s [ s^2 - 2 q s x_j ] ;  the numbers s are carried along in the last CE.nslot unknowns, so all pivots are positive, and only the small matrix that is left at the very end is indefinite."""
+    N=len(F);i=np.arange(n);D=abs(np.diag(F.h));dl=shift(N);d=2.**np.round(-.5*np.log2(np.where(D[:n]>0,D[:n],1.)));A=DD(F.h[:n,:n]*d[:,None]*d,F.l[:n,:n]*d[:,None]*d);Bk=DD(F.h[:n,n:]*d[:,None],F.l[:n,n:]*d[:,None]);A[i,i]=A[i,i]-dl*np.maximum(D[:n]*d*d,.5)
+    L,j,q=chol(A,0 if CE is None else CE.nslot-CE.used)
+    if L is None: raise RuntimeError('no slots left' if CE is not None else 'a pivot is not positive')
+    if len(j): k=N-n-CE.nslot+CE.used+np.arange(len(j));Bk[j,k]=Bk[j,k]-q;CE.used+=len(j)
+    Y=trsm(L,Bk);S=syrk(Y,F[n:,n:],-1.);i=np.arange(N-n);S[i,i]=S[i,i]-dl*(D[n:]+(Y.h*Y.h).sum(0));return S
+def congr(S,P,eP=0.):
+    """P^T S P , with the rounding errors ; the entries of P may have the relative error eP: entrywise bound E, and  2 E_ij |x_i||x_j| <= E_ij ( x_i^2 w_j/w_i + x_j^2 w_i/w_j )"""
+    R=gemm(P.T,gemm(S,P));A=abs(P.h);E=RND*(64*(len(S)+4)*2.**-106+3*eP)*(A.T@abs(S.h)@A);w=1/np.sqrt(np.maximum(np.diag(E),1e-300));i=np.arange(len(R));R[i,i]=R[i,i]-(E@w)/w;return R
+def _bd(M,Hn,nb):
+    """block_diag(M x 1_Hn , 1_nb)"""
+    I=np.eye(Hn);h,l=[sl.block_diag(np.kron(v,I),np.eye(nb)*(q==0)) for q,v in enumerate((M.h,M.l))];return DD(h,l)
 def refine3(S,Hn,g0,g1,m,nb):
     """cell2.refine with the rounding errors"""
     if len(g0)==len(g1): return S
-    nc=len(g0)-1;nf=len(g1)-1;P=np.zeros((2*m*nc+nc+1,2*m*nf+nf+1))
+    nc=len(g0)-1;nf=len(g1)-1;P=np.zeros((2*m*nc+nc+1,2*m*nf+nf+1),np.longdouble)
     for n in range(nc):
-        i0=int(np.argmin(abs(g1-g0[n])));i1=int(np.argmin(abs(g1-g0[n+1])));R_=restrict(m,(g0[n],g0[n+1]),[(g1[q],g1[q+1]) for q in range(i0,i1)]);cA=np.concatenate([2*m*q+np.arange(m) for q in range(i0,i1)]);P[np.ix_(2*m*n+np.arange(m),cA)]=R_;P[np.ix_(2*m*n+m+np.arange(m),cA+m)]=R_;P[2*m*nc+n,2*m*nf+i0]=1;P[2*m*nc+n+1,2*m*nf+i1]=1
-    return congr(S,sl.block_diag(np.kron(P,np.eye(Hn)),np.eye(nb)))
+        i0=int(np.argmin(abs(g1-g0[n])));i1=int(np.argmin(abs(g1-g0[n+1])));R_=restrictL(m,(g0[n],g0[n+1]),[(g1[q],g1[q+1]) for q in range(i0,i1)]);cA=np.concatenate([2*m*q+np.arange(m) for q in range(i0,i1)]);P[np.ix_(2*m*n+np.arange(m),cA)]=R_;P[np.ix_(2*m*n+m+np.arange(m),cA+m)]=R_;P[2*m*nc+n,2*m*nf+i0]=1;P[2*m*nc+n+1,2*m*nf+i1]=1
+    return congr(S,_bd(DD.of(P),Hn,nb),EPL)
+EPL=2.**-56                                                                                    # relative errors of restrictL (long double precision, about 100 operations)
 def assemble3(CE,ra,th,LI,LO,cells):
     """cell2.assemble for given cells, with the rounding errors"""
-    m=CE.s+1;nc=len(th)-1;H=2*K1F(ra)+1;hk=np.array([0]+[k for k in range(1,K1F(ra)+1) for _ in (0,1)]);od=hk%2==1;nL=2*m*(len(LI)-1)+len(LI);nR=2*m*(len(LO)-1)+len(LO);nY=2*m*(nc+1);N=nY+nL+nR;nB=CE.nf;K=np.zeros((N*H+nB,N*H+nB));Ab=np.zeros(N*H+nB)
+    m=CE.s+1;nc=len(th)-1;H=2*K1F(ra)+1;hk=np.array([0]+[k for k in range(1,K1F(ra)+1) for _ in (0,1)]);od=hk%2==1;nL=2*m*(len(LI)-1)+len(LI);nR=2*m*(len(LO)-1)+len(LO);nY=2*m*(nc+1);N=nY+nL+nR;nB=CE.nf;K=DD(np.zeros((N*H+nB,N*H+nB)));Ab=np.zeros(N*H+nB)
     def edge(line,off,a,b):
-        i0=int(np.argmin(abs(line-a)));i1=int(np.argmin(abs(line-b)));nseg=len(line)-1;R=restrict(m,(a,b),[(line[q],line[q+1]) for q in range(i0,i1)]) if i1>i0+1 else np.eye(m);cA=np.concatenate([off+2*m*q+np.arange(m) for q in range(i0,i1)]);return R,cA,cA+m,off+2*m*nseg+i0,off+2*m*nseg+i1
+        i0=int(np.argmin(abs(line-a)));i1=int(np.argmin(abs(line-b)));nseg=len(line)-1;R=restrictL(m,(a,b),[(line[q],line[q+1]) for q in range(i0,i1)]) if i1>i0+1 else np.eye(m,dtype=np.longdouble);cA=np.concatenate([off+2*m*q+np.arange(m) for q in range(i0,i1)]);return R,cA,cA+m,off+2*m*nseg+i0,off+2*m*nseg+i1
     for n in range(nc):
-        Ra,a0,d0,cmm,cmp_=edge(LI,nY,th[n],th[n+1]);Rb,a1,d1,cpm,cpp=edge(LO,nY+nL,th[n],th[n+1]);b0=2*m*n+np.arange(m);b1=2*m*(n+1)+np.arange(m);cols=np.concatenate([a0,d0,a1,d1,b0,b0+m,b1,b1+m,[cmm,cmp_,cpm,cpp]]);Tm=sl.block_diag(Ra,Ra,Rb,Rb,np.eye(4*m),np.eye(4));F=cells[n]
-        if Tm.shape[0]!=Tm.shape[1]: F=congr(F,sl.block_diag(np.kron(Tm,np.eye(H)),np.eye(nB)))
-        ix=np.r_[(cols[:,None]*H+np.arange(H)).ravel(),N*H+np.arange(nB)];K[np.ix_(ix,ix)]+=F;w=1/np.sqrt(np.maximum(abs(np.diag(F)),1e-300));Ab[ix]+=(abs(F)@np.where(w<1e149,w,0))/w                                      # (sums of at most 4 cells)
-    K[np.arange(len(K)),np.arange(len(K))]-=RND*8*2.**-53*Ab;keep=np.ones((N,H),bool);keep[np.ix_(np.arange(m),~od)]=False;keep[np.ix_(2*m*nc+np.arange(m),~od)]=False;keep[np.ix_(m+np.arange(m),od)]=False;keep[np.ix_(2*m*nc+m+np.arange(m),od)]=False
+        Ra,a0,d0,cmm,cmp_=edge(LI,nY,th[n],th[n+1]);Rb,a1,d1,cpm,cpp=edge(LO,nY+nL,th[n],th[n+1]);b0=2*m*n+np.arange(m);b1=2*m*(n+1)+np.arange(m);cols=np.concatenate([a0,d0,a1,d1,b0,b0+m,b1,b1+m,[cmm,cmp_,cpm,cpp]]);F=cells[n]
+        if Ra.shape[1]+Rb.shape[1]>2*m: Tm=np.zeros((8*m+4,2*Ra.shape[1]+2*Rb.shape[1]+4*m+4),np.longdouble);r_=c_=0
+        else: Tm=None
+        if Tm is not None:
+            for M in (Ra,Ra,Rb,Rb,np.eye(4*m),np.eye(4)): Tm[r_:r_+M.shape[0],c_:c_+M.shape[1]]=M;r_+=M.shape[0];c_+=M.shape[1]
+            F=congr(F,_bd(DD.of(Tm),H,nB),EPL)
+        ix=np.r_[(cols[:,None]*H+np.arange(H)).ravel(),N*H+np.arange(nB)];I_=np.ix_(ix,ix);v=K[I_]+F;K.h[I_]=v.h;K.l[I_]=v.l;w=1/np.sqrt(np.maximum(abs(np.diag(F.h)),1e-300));Ab[ix]+=(abs(F.h)@np.where(w<1e149,w,0))/w                                      # (sums of at most 4 cells)
+    i=np.arange(len(K));K[i,i]=K[i,i]-RND*64*2.**-106*Ab;keep=np.ones((N,H),bool);keep[np.ix_(np.arange(m),~od)]=False;keep[np.ix_(2*m*nc+np.arange(m),~od)]=False;keep[np.ix_(m+np.arange(m),od)]=False;keep[np.ix_(2*m*nc+m+np.arange(m),od)]=False
     for off,line in ((nY,LI),(nY+nL,LO)): c0=off+2*m*(len(line)-1);keep[c0,~od]=False;keep[c0+len(line)-1,~od]=False
     return K,keep.ravel(),(nY,nL,nR,H)
+def compress(F,CE):
+    """The matrix of the slots that are in use has as many negative eigenvalues as there are negative directions so far (all pivots were positive).  Its positive directions are not needed any more: they are eliminated (positive pivots), and their slots are free again."""
+    ns,u=CE.nslot,CE.used
+    if not u: return F
+    i0=len(F)-ns;M=F.h[i0:i0+u,i0:i0+u];ds=1/np.sqrt(np.maximum(abs(np.diag(M)),1e-300));ev,Q=np.linalg.eigh(M*ds[:,None]*ds);k=int((ev>1e-9*u).sum())
+    if not k: return F
+    o=np.r_[np.arange(u-k,u),np.arange(u-k)];P=np.eye(len(F));P[i0:i0+u,i0:i0+u]=Q[:,o]*ds[:,None];j=np.arange(i0,i0+u);R=F.copy();R[:,j]=gemm(F[:,j],DD(P[i0:i0+u,i0:i0+u]));R[j,:]=gemm(DD(P[i0:i0+u,i0:i0+u]).T,R[j,:]);i=np.arange(len(F));w=1/np.sqrt(np.maximum(abs(np.diag(R.h)),1e-300));A=abs(P[i0:i0+u,i0:i0+u]);E=np.zeros((len(F),u));E[:i0]=abs(F.h[:i0,j])@A;E[j]=A.T@abs(F.h[i0:i0+u,i0:i0+u])@A;E*=RND*64*(u+4)*2.**-106;sh=np.zeros(len(F));sh[:i0]=(E[:i0]@w[j])/w[:i0];sh[j]=(E[:i0].T@w[:i0])/w[j]+2*(E[j]@w[j])/w[j];R[i,i]=R[i,i]-sh          # congruence in the slots, with its rounding errors as in congr
+    p=np.r_[i0+np.arange(k),np.arange(i0),i0+np.arange(k,ns)];R=schur(R[p][:,p],k,None);G=DD(np.zeros((len(R)+k,)*2));G[:len(R),:len(R)]=R;j=len(R)-(ns-u);assert abs(R.h[j:,:j]).max(initial=0.)==0 and np.allclose(R.h[j:,j:],np.eye(ns-u));q=np.arange(j,j+ns-u+k);G[q[:,None],q]=np.eye(len(q));CE.used=u-k;return G
 def run3(CE,rk,thg,S0=None,get=None):
     """cell2.run (no net swirl, last line kept) with positive pivots only: the negative directions are moved to the slots.   get(j): cells of strip j"""
     m=CE.s+1;ns=len(rk)-1;t0=time.time();nB=CE.nf;lines=[max([thg[q] for q in (j-1,j) if 0<=q<ns],key=len) for j in range(ns+1)];S=None;Hs=[2*K1F(r)+1 for r in rk]
@@ -343,14 +361,14 @@ def run3(CE,rk,thg,S0=None,get=None):
     else: assert rk[0]<1.0001
     for j in range(ns):
         cells=get(j);th=thg[j];LI,LO=lines[j],th;K,fl,(nY,nL,nR,H)=assemble3(CE,rk[j],th,LI,LO,cells);del cells;N=nY+nL+nR;iB=np.arange(N*H,N*H+nB)
-        if S is not None: iq=np.r_[np.arange(nY*H,(nY+nL)*H),iB];K[np.ix_(iq,iq)]+=S
-        else: iq=iB[nB-CE.nslot:];K[iq,iq]+=1.                                              # the slots:  + s^2
+        if S is not None: ia=np.r_[nY*H+np.arange(nL*H),iB];I_=np.ix_(ia,ia);v=K[I_]+S;K.h[I_]=v.h;K.l[I_]=v.l;w=1/np.sqrt(np.maximum(abs(np.diag(S.h)),1e-300));K[ia,ia]=K[ia,ia]-RND*32*2.**-106*(abs(S.h)@np.where(w<1e149,w,0))/w
+        else: iq=iB[nB-CE.nslot:];K[iq,iq]=K[iq,iq]+1.                                       # the slots:  + s^2
         iY=np.where(fl[:nY*H])[0];iL=nY*H+np.where(fl[nY*H:(nY+nL)*H])[0] if S is not None else np.zeros(0,int);iR=(nY+nL)*H+np.where(fl[(nY+nL)*H:])[0];ix=np.r_[iY,iL,iR,iB];F=K[np.ix_(ix,ix)];del K;nr=len(iR);n1=len(iY)+len(iL)
         # harmonics that the next strip does not carry end freely on this line
-        Hn=Hs[j+1];ir=iR-(nY+nL)*H;fr=(ir%H)>=Hn;zz=np.diag(F)[n1:n1+nr]==0;keep=~(fr&zz);o=np.r_[np.arange(n1),n1+np.where(fr&keep)[0],n1+np.where(~fr)[0],np.arange(n1+nr,n1+nr+nB)];F=F[np.ix_(o,o)];u0=CE.used;F=schur(F,len(iY),CE);F=schur(F,len(iL)+int((fr&keep).sum()),CE)
-        iq=ir[~fr];d_,a_=iq//H,iq%H;S=np.zeros((nR*Hn+nB,)*2);u=np.r_[d_*Hn+a_,nR*Hn+np.arange(nB)];S[np.ix_(u,u)]=F;fin=(S,th,Hn)
+        Hn=Hs[j+1];ir=iR-(nY+nL)*H;fr=(ir%H)>=Hn;zz=np.diag(F.h)[n1:n1+nr]==0;keep=~(fr&zz);o=np.r_[np.arange(n1),n1+np.where(fr&keep)[0],n1+np.where(~fr)[0],np.arange(n1+nr,n1+nr+nB)];F=F[np.ix_(o,o)];u0=CE.used;F=schur(F,len(iY),CE);F=schur(F,len(iL)+int((fr&keep).sum()),CE);u1=CE.used;F=compress(F,CE)
+        iq=ir[~fr];d_,a_=iq//H,iq%H;S=DD(np.zeros((nR*Hn+nB,)*2));u=np.r_[d_*Hn+a_,nR*Hn+np.arange(nB)];S[np.ix_(u,u)]=F;fin=(S,th,Hn)
         if j<ns-1: S=refine3(S,Hn,th,lines[j+1],m,nB)                                         # pass to the finer grid of the next strip
-        if j%8==7 or j==ns-1 or CE.used>u0: log('  r=%.2f  negative directions so far %d  %.0fs'%(rk[j+1],CE.used,time.time()-t0))
+        if j%8==7 or j==ns-1 or CE.used!=u0 or u1!=u0: log('  r=%.2f  negative directions so far %d  (slots %d)  %.0fs'%(rk[j+1],CE.used,u1,time.time()-t0))
     return fin
 def snap(r):
     """radii moved to the nearest edges of the master mesh of flowerr.py (cells of the master mesh that stick out of a strip would force the polynomials to be extrapolated)"""
@@ -366,17 +384,17 @@ if __name__=='__main__':
         p,P=[int(v) for v in sys.argv[5].split('/')];RR=[float(v) for v in os.environ.get('RR','0,1e99').split(',')];t0=time.time();log('strips %d, cells %d ; cells per strip %s'%(ns,sum(len(t)-1 for t in thg),' '.join(str(len(t)-1) for t in thg)))
         for j in range(ns-1,-1,-1) if os.environ.get('REV') else range(ns):
             if j%P!=p or os.path.exists(name(j)) or not RR[0]<=rk[j]<RR[1]: continue
-            CE.reset();CE.tm[:]=0;t=time.time();c=CE.strip(rk[j],rk[j+1],thg[j],K1F(rk[j+1]) if j<ns-1 else 99);np.savez(name(j)+'.tmp.npz',c=np.array(c),th=thg[j],ra=rk[j],rb=rk[j+1]);os.replace(name(j)+'.tmp.npz',name(j))
+            CE.reset();CE.tm[:]=0;t=time.time();c=CE.strip(rk[j],rk[j+1],thg[j],K1F(rk[j+1]) if j<ns-1 else 99);np.savez(name(j)+'.tmp.npz',c=np.array([v.h for v in c]),cl=np.array([v.l for v in c]),th=thg[j],ra=rk[j],rb=rk[j+1]);os.replace(name(j)+'.tmp.npz',name(j))
             log('r=%.4g H=%d cells %d: |R| %.1e , kappa %.1e , price/reserve %s (KF %g) , C %.1e , quadrature %.1e %.1e %.1e %.1e , boxes %s NC,ny %s , tail %.2f , bad %d ; %.0fs (%.0fs)'%(rk[j],CE.H,len(c),CE.sR,CE.kap,' '.join('%.1e'%v for v in CE.price),CE.kf,CE.eC,CE.eQ,*CE.eF,CE.nbox,CE.nch,CE.tmin,getattr(CE,'bad',0),time.time()-t,time.time()-t0))
         log('ALLDONE')
     if MODE=='final':
         # cell3.py final s hfac DIR "t1:w1,t2:w2" (as for final9.py):  LOAD = result of the last stage ; the two functionals of Lemma 6 for the region outside, the weights of the functionals, and the count
         from tail9 import corner;import tail17;bound=lambda R:tail17.bound(os.environ['WAKE9'],R)
-        q=np.load(os.environ['LOAD']);S=q['S'];g=q['th'];R=float(q['r']);nB=int(q['nB']);ns_=int(q['nslot']);beta=q['beta']*(1-1e-3);N=len(S)-nB;m=sd+1;nc=len(g)-1;nF=nB-ns_;assert N==2*m*nc+nc+1 and int(q['H'])==1;CE.nslot=ns_;CE.used=int(q['neg']);P=bound(R)
-        for a in sys.argv[5].split(','): t,w=[float(v) for v in a.split(':')];n=int(abs(g*(np.sqrt(R) if t>3.2 else 1)-t).argmin());c=FT*w*corner(R,g[n],P);S[2*m*nc+n,2*m*nc+n]+=c;log('tail term %.3g psi^2 at theta = %.4g (theta sqrt(R) = %.3g)'%(c,g[n],g[n]*np.sqrt(R)))
-        i=np.arange(N,N+nF);S[i,i]-=1/(2*beta);ok=np.r_[np.where(np.diag(S)[:N]!=0)[0],np.arange(N,N+nB)];B=schur(S[np.ix_(ok,ok)],len(ok)-nB,CE);d=1/np.sqrt(abs(np.diag(B)));w=np.linalg.eigvalsh(B*d[:,None]*d);neg=int((w<1e-9).sum());log('R = %.6g: %d negative directions in slots, %d functionals ; the last matrix (%d) has %d negative eigenvalues (allowed: %d), next to 0: %s'%(R,CE.used,nF,nB,neg,nF,' '.join('%.3g'%v for v in w[np.argsort(abs(w))[:5]])));log('CONDITION (A) '+('HOLDS' if neg<=nF else 'IS NOT PROVED: %d directions left'%(neg-nF)))
+        q=np.load(os.environ['LOAD']);S=DD(q['S'],q['Sl']);g=q['th'];R=float(q['r']);nB=int(q['nB']);ns_=int(q['nslot']);beta=q['beta']*(1-1e-3);N=len(S)-nB;m=sd+1;nc=len(g)-1;nF=nB-ns_;assert N==2*m*nc+nc+1 and int(q['H'])==1;CE.nslot=ns_;CE.used=int(q['neg']);P=bound(R)
+        for a in sys.argv[5].split(','): t,w=[float(v) for v in a.split(':')];n=int(abs(g*(np.sqrt(R) if t>3.2 else 1)-t).argmin());c=FT*w*corner(R,g[n],P);i=np.array([2*m*nc+n]);S[i,i]=S[i,i]+c;log('tail term %.3g psi^2 at theta = %.4g (theta sqrt(R) = %.3g)'%(c,g[n],g[n]*np.sqrt(R)))
+        i=np.arange(N,N+nF);S[i,i]=S[i,i]-1/(2*beta);ok=np.r_[np.where(np.diag(S.h)[:N]!=0)[0],np.arange(N,N+nB)];B=schur(S[np.ix_(ok,ok)],len(ok)-nB,CE).d();d=1/np.sqrt(abs(np.diag(B)));w=np.linalg.eigvalsh(B*d[:,None]*d);neg=int((w<1e-9).sum());log('R = %.6g: %d negative directions in slots, %d functionals ; the last matrix (%d) has %d negative eigenvalues (allowed: %d), next to 0: %s'%(R,CE.used,nF,nB,neg,nF,' '.join('%.3g'%v for v in w[np.argsort(abs(w))[:5]])));log('CONDITION (A) '+('HOLDS' if neg<=nF else 'IS NOT PROVED: %d directions left'%(neg-nF)))
     if MODE=='run':
         S0=None;LD=os.environ.get('LOAD')
-        if LD: q=np.load(LD);assert abs(q['r']-RA)<1e-9*RA;S0=(q['S'],q['th'],int(q['H']));CE.used=int(q['neg']);assert int(q['nB'])==CE.nf
-        def get(j): q=np.load(name(j));assert np.allclose(q['th'],thg[j]) and abs(q['rb']/rk[j+1]-1)<1e-12;return q['c']
-        S,g,H=run3(CE,rk,thg,S0,get);np.savez(os.environ['SAVE'],S=S,th=g,H=H,neg=CE.used,r=RB,nB=CE.nf,nslot=CE.nslot,beta=CE.fun.beta if CE.fun is not None else np.zeros(0));log('stored: %d negative directions in slots'%CE.used)
+        if LD: q=np.load(LD);assert abs(q['r']-RA)<1e-9*RA;S0=(DD(q['S'],q['Sl']),q['th'],int(q['H']));CE.used=int(q['neg']);assert int(q['nB'])==CE.nf
+        def get(j): q=np.load(name(j));assert np.allclose(q['th'],thg[j]) and abs(q['rb']/rk[j+1]-1)<1e-12;return [DD(a,b) for a,b in zip(q['c'],q['cl'])]
+        S,g,H=run3(CE,rk,thg,S0,get);np.savez(os.environ['SAVE'],S=S.h,Sl=S.l,th=g,H=H,neg=CE.used,r=RB,nB=CE.nf,nslot=CE.nslot,beta=CE.fun.beta if CE.fun is not None else np.zeros(0));log('stored: %d negative directions in slots'%CE.used)
