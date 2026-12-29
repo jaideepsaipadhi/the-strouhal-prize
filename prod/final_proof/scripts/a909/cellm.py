@@ -5,19 +5,38 @@ import numpy as np,form,formerr,tailk,cell2,mform
 assert abs(form.ETA-.7)+abs(form.DEL-.8)<1e-12 and form.CHI[1]==0 and cell2.TAILK==0
 cell2.cform=mform.cform;formerr.form_err=mform.form_err;formerr.form_val=mform.form_val
 tailk.tail=lambda M,KM,r,dG=0.,dz=0.:(np.zeros((form.KB,len(r))),np.zeros((form.KB,len(r))),np.ones(len(r)))
-def xfm(ev_,Wm):
+def xfm(ev_,Wm,rb):
     """size of the negative coefficient of |phi|^2 in M where eps varies (only used for the choice of the penalty)"""
-    c=mform.CELL;c['g']=(1.,1.);W=mform.wmax();g=ev_[1]**2+ev_[2]**2;return max(2*((mform.KS*Wm+W[0]+W[1]+c['wt'])*g).max()+3*W[2]*(np.asarray(ev_[0])**2).max(),1e-30)
+    c=mform.CELL;c['g']=(1.,1.);W=mform.wmax();g=ev_[1]**2+ev_[2]**2;return max(2*((mform.KS*Wm+W[0]+W[1]+np.max(c['wt']))*g).max()+3*W[2]*(np.asarray(ev_[0])**2).max(),.7*W[1]*rb*rb,1e-30)                                     # (last: b = - d_x psi is nearly phi, so |phi|^2 has to pay for Wbb b^2)
 src=open(HERE+'/cell3.py').read();old="xf=.5*max(ev_[3].max(),0)+KPSI*(Wm**2*(ev_[1]**2+ev_[2]**2)).max()/max(th_,1e-30)";assert src.count(old)==1
 old2="fa=np.einsum('fcij,i,j->fc',ac,g1_**p_f,g2_**p_f)*wt";assert src.count(old2)==1
-a_,b_=src.replace(old,"xf=xfm(ev_,Wm)").replace(old2,"mform.CELL.update(g=(g1_,g2_),ch=1. if g2_==1. else float(np.cosh(h2/2*lb[1]*.5*(R_-1/R_))));"+old2).split("if __name__=='__main__':",1);exec(compile(a_,'cell3.py','exec'))
+old3="tp=1e-3*cap/(g0*hm)";assert src.count(old3)==1
+def wcc():
+    """the penalty of psi must be larger than the weight of chi^2"""
+    mform.CELL['g']=(1.,1.);return 4*mform.wmax()[2]
+old4="cf=ev_[0].min()*(1-DEL)/(gf*hm);Tf=min(3*xf+.02*cf,.25*cf) if abs(np.array(ev_[1:])).max()>0 else 0.";assert src.count(old4)==1
+a_,b_=src.replace(old4,"cf=mform.CELL['pf']*ev_[0].min()*(1-DEL)/(gf*hm);Tf=min(3*xf+.02*cf,.25*cf)").replace(old,"xf=xfm(ev_,Wm,rb)").replace(old3,"tp=max(1e-3*cap/(g0*hm),wcc())").replace(old2,"mform.CELL.update(g=(g1_,g2_),ch=1. if g2_==1. else float(np.cosh(h2/2*lb[1]*.5*(R_-1/R_))));"+old2).split("if __name__=='__main__':",1);exec(compile(a_,'cell3.py','exec'))
 Cells3.tailmax=lambda s,cf,box,x0,h1:(None,np.ones(1))
-_T=np.load(os.environ['WTAB']);_t=_T['t'];_P=_T['P'];key=lambda r,t:'%.8g %.8g'%(r,round(t,10)+0.);TAB={key(q[0],q[2]):i for i,q in enumerate(_t)};RW=float(_t[:,0].max())              # t: ra, rb, th0, th1, pf, wt ; P: coefficients of the weights
+CDIR=os.environ.get('CACHE')                                                              # the polynomials of the flow and their errors do not depend on the weights: kept on disk for several runs with the same cells
+if CDIR:
+    import hashlib;os.makedirs(CDIR,exist_ok=True);_base=base
+    def _kept(tag,args,f):
+        n='%s/%s_%s.npy'%(CDIR,tag,hashlib.md5(b''.join(np.ascontiguousarray(np.asarray(a,float)).tobytes() for a in args)).hexdigest()[:20])
+        if os.path.exists(n): return np.load(n,allow_pickle=True)
+        v=f();np.save(n+'.tmp.npy',v);os.replace(n+'.tmp.npy',n);return v
+    def base(r,th): return _kept('b',(r,th),lambda:_base(r,th))
+    _init=Cells3.__init__
+    def init(s,sd):
+        _init(s,sd)
+        for nm in ('FE','FE0'):
+            if hasattr(s,nm): f=getattr(s,nm);setattr(s,nm,(lambda f,nm:lambda x0,x1,th,c:tuple(_kept(nm,(x0,x1,th,c.real,c.imag),lambda:np.stack([np.asarray(v,float) for v in f(x0,x1,th,c)]))))(f,nm))
+    Cells3.__init__=init
+_T=np.load(os.environ['WTAB']);_t=_T['t'];_P=_T['P'];key=lambda r,t:'%.8g %.8g'%(r,round(t,10)+0.);TAB={key(q[0],q[2]):i for i,q in enumerate(_t)};RW=float(_t[:,0].max())              # t: ra, rb, th0, th1, pf, wt (k = 1..5) ; P: coefficients of the weights
 _low=Cells3.low
 def low(s,m_,H,rr,tt,b,wh):
     i=TAB.get(key(*wh))
-    if i is None: assert wh[0]>RW*(1+1e-9),'no data for the cell %s'%(wh,);mform.CELL.update(P=np.zeros((4,1,1)),wt=0.,pf=1.)
-    else: ra,rb,t0,t1,pf,wt=_t[i];mform.CELL.update(P=_P[i],box=(np.log(ra),np.log(rb/ra),t0,t1-t0),wt=float(wt),pf=float(pf),g=(1.,1.),ch=1.)
+    if i is None: assert wh[0]>RW*(1+1e-9),'no data for the cell %s'%(wh,);mform.CELL.update(P=np.zeros((4,1,1)),wt=np.zeros(6),pf=1.)
+    else: ra,rb,t0,t1,pf=_t[i,:5];mform.CELL.update(P=_P[i],box=(np.log(ra),np.log(rb/ra),t0,t1-t0),wt=np.r_[0.,_t[i,5:10]] if _t.shape[1]>=10 else np.zeros(6),pf=float(pf),g=(1.,1.),ch=1.)
     return _low(s,m_,H,rr,tt,b,wh)
 Cells3.low=low
 if sys.argv[1]=='final':

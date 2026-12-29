@@ -1,12 +1,12 @@
 """917: the data of the form M (mform.py) on every cell: polynomials that are upper bounds of the weights, wt, pf.  From guaranteed bounds of the flow (oscb.py) and of the cut-off functions.
  The weights are  Waa a^2 + Wbb b^2 + Wcc chi^2 + 2 Wac a chi  (per unit of area) for the steady part v = (a, b) = (chi_y, -chi_x).  Every cell is cut into N1 x N2 small rectangles ; there each factor is bounded from both sides,
  a polynomial is fitted, and the largest amount by which the weights can exceed it anywhere is added to its constant term.
- usage: w917.py GROUP OUT flow1.npz flow2.npz ...     GROUP: box (912, section 3), eta (wake tensor, partitions, r < 170), osc (harmonics |k| <= 5), none     env: T = 'name:value,...' (the numbers t_j), PF=1 (factor of the first eps-term for the steady part alone), SPL, MXF = npz with cellwise bounds of max |X c|^2"""
+ usage: w917.py GROUP OUT flow1.npz flow2.npz ...     GROUP: box (912, section 3), eta (wake tensor, partition at R), near (r < 1.32 r1, |U~|, |X c|), osc (harmonics |k| <= 5), none     env: T = 'name:value,...' (the numbers t_j), PF=1 (factor of the first eps-term for the steady part alone), SPL, MXF = npz with cellwise bounds of max |X c|^2"""
 import sys,os;import numpy as np
 eta,nu,C0,delta=.3,.04,.002,.2
 def s5(t): t=np.clip(t,0,1);return t**3*(10-15*t+6*t*t),30*t*t*(1-t)**2,60*t*(1-t)*(1-2*t)
 LIP=(1.875,5.7736,60.)                                                                        # Lipschitz constants of S5, S5', S5''
-def rng(f,lo,hi,L,n=64):
+def rng(f,lo,hi,L,n=4):
     """upper bound of |f| on [lo,hi] (arrays of cells) from n+1 samples and the Lipschitz constant L"""
     t=lo[None]+(hi-lo)[None]*np.linspace(0,1,n+1)[:,None];return abs(f(t)).max(0)+L*(hi-lo)/(2*n)
 def ranges(c):
@@ -19,7 +19,7 @@ def cutoffs(c,p,q,s,t):
 def part(c,R,q=3.):
     """eta(r) = cos(pi/2 S5(ln(r/R)/ln q)): upper bounds of eta and |eta'|"""
     ra,rb=c[:,0],c[:,1];l=np.log(q);u0,u1=np.clip(np.log(ra/R)/l,0,1),np.clip(np.log(rb/R)/l,0,1);e=np.cos(np.pi/2*s5(u0)[0]);d=np.pi/2*rng(lambda v:np.sin(np.pi/2*s5(v)[0])*s5(v)[1],u0,u1,5.7736+np.pi/2*1.875**2)/l/ra;z=(u1<=0)|(u0>=1);d[z]=0;return e*(u0<1),d
-def low_(f,lo,hi,L,n=64):
+def low_(f,lo,hi,L,n=4):
     """lower bound of |f| on [lo,hi]"""
     t=lo[None]+(hi-lo)[None]*np.linspace(0,1,n+1)[:,None];return np.maximum(abs(f(t)).min(0)-L*(hi-lo)/(2*n),0)
 from numpy.polynomial.legendre import legvander,legder
@@ -37,18 +37,21 @@ def pfactor(c,f,s=.9):
     """q/(1+q) , q = s/( delta eps (A2^2/(eta nu) + B2^2/C0) ):  the first eps-term for the steady part alone, after the coupling to the other harmonics has been paid with the part s of their reserve"""
     q=s/(delta*eps1(c[:,1])*(f['A2']**2/(eta*nu)+f['B2']**2/C0)*(1+1e-9)+1e-300);return q/(1+q)
 if __name__=='__main__':
-    G,OUT=sys.argv[1:3];tt=[np.load(f) for f in sys.argv[3:]];nc_=min(z['t'].shape[1] for z in tt);c=np.concatenate([z['t'][:,:nc_] for z in tt]);names=tt[0]['names'].item().split()[:nc_];f={n:c[:,i] for i,n in enumerate(names)};T={k:float(v) for k,v in (p.split(':') for p in os.environ.get('T','').split(',') if p)};n=len(c);wt=np.zeros(n);pf=pfactor(c,f,float(os.environ.get('SPL','.9'))) if int(os.environ.get('PF','1')) else np.ones(n);BOX=(100.,300.,20.,200.);t=lambda k:T.get(k,np.inf);MX=np.load(os.environ['MXF'])['M'] if os.environ.get('MXF') else np.zeros(n)
+    G,OUT=sys.argv[1:3];tt=[np.load(f) for f in sys.argv[3:]];nc_=min(z['t'].shape[1] for z in tt);c=np.concatenate([z['t'][:,:nc_] for z in tt]);names=tt[0]['names'].item().split()[:nc_];f={n:c[:,i] for i,n in enumerate(names)};T={k:float(v) for k,v in (p.split(':') for p in os.environ.get('T','').split(',') if p)};n=len(c);pf=pfactor(c,f,float(os.environ.get('SPL','.9'))) if int(os.environ.get('PF','1')) else np.ones(n);BOX=(100.,300.,20.,200.);t=lambda k:T.get(k,np.inf);MX=np.load(os.environ['MXF'])['M'] if os.environ.get('MXF') else np.zeros(n)
     def Wbox(q,i):
         p_,q_,s_,t_=BOX;z=cutoffs(q,*BOX);ax0,ax1,y0,y1=ranges(q);L=np.log(t_/s_);u0,u1=np.clip((ax0-p_)/(q_-p_),0,1),np.clip((ax1-p_)/(q_-p_),0,1);v0,v1=[np.clip(np.log(np.maximum(y,1e-9)/s_)/L,0,1) for y in (y0,y1)];A1l=low_(lambda v:s5(v)[1],u0,u1,LIP[1])/(q_-p_);Bl=1-s5(v1)[0];B1l=low_(lambda v:s5(v)[1],v0,v1,LIP[1])/L/np.maximum(y1,s_);rb,ra=q[:,1],q[:,0]
         u2=(f['u1']**2+f['u2']**2)[i];gz=(z['A1']*z['B'])**2+(z['A']*z['B1'])**2;hz=2*z['y1']**2*((z['A2']*z['B'])**2+2*(z['A1']*z['B1'])**2+(z['A']*z['B2'])**2);lz=(z['A2']*z['B']+z['A']*z['B2'])**2
         wa=z['A1']*z['B']**2/t('end')+4*z['Z']**2*f['u2'][i]**2/t('T12')+u2*(gz+hz)/t('Rt')+12*nu**2*(z['A']*z['B1'])**2/t('nuT')
         wb=18*z['A1']**2*z['B']**2/t('f2')+4*z['A']*z['B1']**2/t('side1')+z['A']*z['B2y']**2/t('side2')+(z['y1']*z['A2']*z['B'])**2/t('yA2')+4*z['Z']**2*f['u1'][i]**2/t('T12')+u2*(gz+hz)/t('Rt')+12*nu**2*(z['A1']*z['B'])**2/t('nuT')
         wc=z['A1']*z['B1']**2/t('end')+2*(z['A2']*z['B'])**2/t('f2')+3*nu**2*lz/t('nuT');lo=np.zeros((4,len(q)));lo[3]=-z['A1']*z['B']*z['B1']*rb/t('end');return np.stack([wa,wb,wc*rb**2,-A1l*Bl*B1l*ra/t('end')]),lo
-    def Weta(q,i):
-        z=cutoffs(q,*BOX);e,d=part(q,T.get('R',700.));e1,d1=part(q,130.,170/130.);k=.05;K=1-s5(np.log(q[:,0]/T.get('R2',4000.))/np.log(3.))[0]
-        wa=(4*(1+k)*f['u1'][i]**2*K)*z['Z']**2/t('T11')+4*z['Z']**2*f['u1y'][i]**2/t('T11y')+e**2/t('a')+d**2/t('da')+e1**2/t('a17')+d1**2/t('d17')+f['A2'][i]**2/t('A2')+MX[i]/t('MX')
-        wb=(4*(1+1/k)*f['u2'][i]**2*K)*z['Z']**2/t('T11')+e**2/t('b')+d**2/t('db')+e1**2/t('b17')+d1**2/t('d17')+f['A2'][i]**2/t('A2')+MX[i]/t('MX');return np.stack([wa,wb,0*wa,0*wa]),np.zeros((4,len(q)))
+    def Weta(q,i):                                                                            # wake tensor T11 up to 3 R2, partition at R
+        z=cutoffs(q,*BOX);e,d=part(q,T.get('R',1400.));k=.05;K=1-s5(np.log(q[:,0]/T.get('R2',4000.))/np.log(3.))[0]
+        wa=(4*(1+k)*f['u1'][i]**2*K)*z['Z']**2/t('T11')+4*z['Z']**2*f['u1y'][i]**2/t('T11y')+e**2/t('a')+d**2/t('da')
+        wb=(4*(1+1/k)*f['u2'][i]**2*K)*z['Z']**2/t('T11')+e**2/t('b')+d**2/t('db');return np.stack([wa,wb,0*wa,0*wa]),np.zeros((4,len(q)))
+    def Wnear(q,i):                                                                           # r < 1.32 r1, products with the oscillating flow and with the explicit part
+        r1=T.get('r1',250.);e1,d1=part(q,r1,1.32);wa=e1**2/t('a1')+d1**2/t('d1')+f['A2'][i]**2/t('A2')+MX[i]/t('MX');wb=e1**2/t('b1')+d1**2/t('d1')+f['A2'][i]**2/t('A2')+MX[i]/t('MX');return np.stack([wa,wb,0*wa,0*wa]),np.zeros((4,len(q)))
     def Wosc(q,i): w=T['KS']*f['S6'][i];return np.stack([w,w,0*w,0*w]),np.stack([w,w,0*w,0*w])          # harmonics |k| <= 5 together: their coupling to |k| >= 6 through the strain (|S~| = So ; for the steady part only S_l with l >= 6)
-    if G=='osc': wt+=T['KS']*f['So'];pf[:]=1.
-    N1,N2=[int(v) for v in os.environ.get('SUB','8,256').split(',')];P=np.zeros((n,4,1,1)) if G=='none' else upper(c,dict(box=Wbox,eta=Weta,osc=Wosc)[G],N1,N2)
-    np.savez(OUT,t=np.c_[c[:,:4],pf,wt],P=P);print('%d cells ; largest constant terms of Waa %.3g Wbb %.3g Wcc r^2 %.3g Wac r %.3g ; wt %.3g ; smallest pf %.3f at r=%.3g'%(n,*abs(P[:,:,0,0]).max(0),wt.max(),pf.min(),c[pf.argmin(),0]))
+    WT=np.zeros((n,5));LK=(10.,10.,5.,3.,1.)                                                     # WT[k-1]: weight of |v_k|^2 , k = 1..5 ;  2 |v_k . S~ v_H| <= LK s_(6-k) |v_k|^2 + s_(6-k)/LK |v_H|^2  for the harmonics |k'| >= 6 (v_H), s_j = Sj , s_1 = So
+    if G=='osc': WT=T['KS']*np.stack([f[q]*l for q,l in zip(('S5','S4','S3','S2','So'),LK)],1);pf[:]=1.
+    N1,N2=[int(v) for v in os.environ.get('SUB','8,256').split(',')];P=np.zeros((n,4,1,1)) if G=='none' else upper(c,dict(box=Wbox,eta=Weta,near=Wnear,osc=Wosc)[G],N1,N2)
+    np.savez(OUT,t=np.c_[c[:,:4],pf,WT],P=P);print('%d cells ; largest constant terms of Waa %.3g Wbb %.3g Wcc r^2 %.3g Wac r %.3g ; wt %.3g ; smallest pf %.3f at r=%.3g'%(n,*abs(P[:,:,0,0]).max(0),WT.max(),pf.min(),c[pf.argmin(),0]))

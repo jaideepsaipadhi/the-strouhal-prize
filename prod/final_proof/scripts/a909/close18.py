@@ -1,13 +1,14 @@
 """917: the closing inequality with guaranteed constants.   All quantities per unit ||f|| = 1 ; y = |z|_+ , s = sqrt(y(1-y)) , |c| <= s.
  Input (environment T, 'name:value,...'): the numbers t_j for which  q_j(v) <= t_j |z|_+^2  is proved with the cells (w917.py, cellm.py), and the constants found by hand or from the explicit fields:
    KS (1/mu^2), j2, E, Ce, z4 (L^4 norm of the explicit part), Dd (its term with the frequency), R, Xt, MX (|Xc| times the oscillating / steady abstract part), umax = max |U - e1| , ...
- The term with the frequency change is a force paired with s~ (norm C0^(1/2)|s~|), all others are tensors paired with grad s:  b^2 = (sum of the tensors)^2 + (delta-term)^2.
+ The test field s has the independent parts  (eta nu)^(1/2)|grad s_steady| , (eta nu)^(1/2)|grad s~| , C0^(1/2)|s~| and the strong norm of its steady part ;  the terms are paired with these parts, so
+     b = [ (A1 + ((AW + lam^(1/2) aa)^2 + cross^2)^(1/2))^2 + aa^2 + (delta-term)^2 ]^(1/2) + (delta v) ,  A1 = tensors with the explicit part and v~ x v~ ,  AW = v0 x v0 without a^2 , aa = the term a^2 (strong norm, which contains the part lam of the viscous one).
  prints the largest b and the allowed error 1/(4b)."""
 import sys,os;import numpy as np
 from far912 import S5,hardy,eps0
 eta,nu,C0,delta,Om=.3,.04,.002,.2,.3831607264698;T_=2*np.pi/Om;cN=(4*eta*nu)**-.5;cW=(eta*nu)**-.5;GN=.1709**.5
-D0=dict(KS=.04,j2=36.,E=8.75,Ce=12.,z4=205.,Dd=1.87e5,D=6.43,R=.05,Xt=2200.,MX=6e6,umax=1.25,A2=60.,uz=.2,u2z=.02,oscT=.05,oscF=.02,sd=.05,R2=4000.,
-        end=4600.,f2=20.,side1=7.,side2=5.,yA2=.5,T11=21000.,T12=15.,T11y=150.,a=2.3e6,b=5.3e5,da=32.,db=5.4,Rt=.015,nuT=.5,a17=8e5,b17=5e4,d17=500.,R700=700.,p130=.65)
+D0=dict(KS=.04,j2=36.,E=8.75,Ce=12.,z4=205.,Dd=1.87e5,D=6.43,R=.05,Xt=2200.,MX=6e6,umax=1.25,A2=60.,uz=.2,u2z=.02,oscT=.05,oscF=.02,s0=.05,lam=.1,R2=4000.,
+        end=4600.,f2=20.,side1=7.,side2=5.,yA2=.5,T11=21000.,T12=15.,T11y=150.,a=2.3e6,b=5.3e5,da=32.,db=5.4,Rt=.015,nuT=.5,a1=1.5e6,b1=1e5,d1=600.,R700=700.,p1=.75,r1=250.,ca=1.42,H=0.)
 def cut(p=100.,q=300.,s=20.,t=200.):
     """box of 912: norms of the cut-off function zeta = 1 - A(x) B(y)"""
     L=np.log(t/s);yy=np.geomspace(s*.999,t*1.001,4000);b,b1,b2=S5(np.log(yy/s)/L);B1,B2=b1/L/yy,abs(b2/L**2-b1/L)/yy**2;x=np.linspace(p,q,2001);a,a1,a2=S5((x-p)/(q-p));A,A1,A2=1-a,a1/(q-p),abs(a2)/(q-p)**2;i=lambda f:2*np.trapezoid(f,x);m1,m2=B1.max(),(yy*B2).max()
@@ -19,23 +20,22 @@ def reach(d,p):
     return (2*d['t']*(np.trapezoid(np.maximum(o,w)**2,x)+np.trapezoid(o**2,x)+2*x[0]*o[0]**2))**.5
 def total(c,y,parts=False):
     d=cut();s=np.sqrt(y*(1-y));g=1+2*c['E']*s;mu2=1/c['KS'];j2=c['j2'];X=mu2*y*y
-    for _ in range(400): X=mu2*y*y+np.sqrt(eta*X+C0*(j2*y)**2)+2*s*c['Ce']*y                      # energy identity
+    for _ in range(400): X=mu2*y*y+np.sqrt(eta*X+C0*(j2*y)**2)+2*s*c['Ce']*y+c['H']*y                      # energy identity ; H: the pairing of the far part d_1(a^2) of the force with v
     G=np.sqrt(X/nu);vW=np.sqrt(eta*X+C0*(j2*y)**2);m=(c['umax']*j2+c['A2']**.5)*y;sup=np.sqrt((j2*y)**2+2*T_*(m*G+g*vW));v4=(GN**2*sup**2*G**2)**.25
     # steady part beyond the box
     r=lambda k:c[k]**.5*y;Tg=(eta*nu)**.5*g;osc=2**.5*c['oscT']*j2*y;oscF=c['oscF']*j2*y
-    f1=2**.5*r('end')+(d['p']+d['q'])**.5*(r('side1')+d['H']*r('side2'))+2*(2*(d['q']-d['p']))**.5*r('yA2')+2*2**.5*(2*d['q'])**.5*r('Rt')+Tg*(2*d['dz']+2*d['dd'])+2*oscF+2*nu*G*(d['dz']+d['dd'])
+    f1=2**.5*r('end')+(d['p']+d['q'])**.5*(r('side1')+d['H']*r('side2'))+2*(2*(d['q']-d['p']))**.5*r('yA2')+2*2**.5*(2*d['q'])**.5*r('Rt')+Tg*(2*d['dz']+2*d['dd'])+2*2**.5*oscF+2*nu*G*(d['dz']+d['dd'])
     f2=(2*(d['q']-d['p']))**.5*r('f2')+2*(2*d['q'])**.5*r('Rt')+Tg*2*d['dz']+2*oscF+2*nu*G*d['dz']
     fa=(4.*(1e4/c['R2'])**.4)*y;Ta=(9.5+2*(1e4/c['R2'])**.1)*y;Tay=.5*G+.5*y                      # 912 section 5: force and tensor of the wake term beyond R2
     f1+=fa;t11=r('T11')+Ta;t11y=2*(c['uz']+c['u2z'])*G+r('T11y')+Tay+2*r('Rt');k=(2*nu)**-.5;TT=r('T12')+2**.5*r('nuT')+Tg+osc;mu=f1+.5*f2+k*TT+.5*(t11*t11y)**.5
     ST=k*TT+.5*(t11*t11y)**.5;p=c['R700'];S=reach(d,p)*(f1+f2)+ST;secb=.5*(f1+f2)+k*TT+.5*(t11*t11y)**.5
-    # v0 x v0 , tested with the steady part of s:  1 = t1 + t2 + t3 , t1 = eta1^4 (r < 170), t2 = eta^4 - t1 , t3 = 1 - eta^4 ;  |sum t_i T|^2 <= sum t_i |T|^2.   a^2 d_1 s_1 outside t1: strong norm ; everything else: |grad s|
-    Na,Nb,Da,Db=r('a'),r('b'),r('da'),r('db');L4=lambda N,D_:(GN*N*(G+D_))**.5;w0=lambda x:delta*(4.25*c['p130']+eps0(x))
+    # v0 x v0 , tested with the steady part of s:  1 = t1 + t2 + t3 , t1 = eta1^4 (r < 1.32 r1), t2 = eta^4 - t1 , t3 = 1 - eta^4 ;  |sum t_i T|^2 <= sum t_i |T|^2.   a^2 d_1 s_1 outside t1: strong norm ; everything else: |grad s|
+    Na,Nb,Da,Db=r('a'),r('b'),r('da'),r('db');L4=lambda N,D_:(GN*N*(G+D_))**.5;w0=lambda x:delta*(4.25*c['p1']+eps0(x))
     x=np.geomspace(p,1e9,4000);I=2*np.trapezoid(w0(x)**-2,x)+2*p*w0(p)**-2
-    N17=(c['a17']+c['b17'])**.5*y;D17=c['d17']**.5*y;near=.5*GN*N17*(G+D17)*cW;mid=(L4(Na,Da)*L4(Nb,Db)+.5*L4(Nb,Db)**2)*cW;far=(mu+.5*secb)*S*cW
-    aa=1.17*((L4(Na,Da)**4/w0(130.))+(mu**3*G*I**.5))**.5
-    vv=(near**2+mid**2+far**2+aa**2)**.5
+    N17=(c['a1']+c['b1'])**.5*y;D17=c['d1']**.5*y;near=.5*GN*N17*(G+D17)*cW;mid=(L4(Na,Da)*L4(Nb,Db)+.5*L4(Nb,Db)**2)*cW;far=(mu+.5*secb)*S*cW
+    aa=c['ca']*((L4(Na,Da)**4/w0(c['r1']))+(mu**3*G*I**.5))**.5
     v0=(L4(Na,Da)**2+L4(Nb,Db)**2)**.5;cross=2*cN*(v0**2*v4**2+(mu**2+S**2)*(j2*y*G))**.5
-    dl=2*c['D']*s/Om*(g+cW*(nu*G+j2*y+m));q=np.array([4*cN*c['z4']**2*s*s,4*c['Dd']*s*s,4*cN*s*(c['Xt']+c['MX']**.5)*y,cN*v4**2,dl,(vv**2+cross**2)**.5]);b=((q.sum()-q[1])**2+q[1]**2)**.5*(1+c['sd'])/(1-c['R'])**2;q=np.r_[q,near,mid,far,aa,cross]
+    dl=2*c['D']*s/Om*(g+cW*(nu*G+j2*y+m));q=np.array([4*cN*c['z4']**2*s*s,4*c['Dd']*s*s,4*cN*s*(c['Xt']+c['MX']**.5)*y,cN*v4**2,dl,(((near**2+mid**2+far**2)**.5+c['lam']**.5*aa)**2+cross**2)**.5]);b=(((q.sum()-q[1]-q[4])**2+aa**2+q[1]**2)**.5+q[4])/(1-c['s0'])**.5/(1-c['R'])**2;q=np.r_[q,near,mid,far,aa,cross]
     return (b,q,dict(G=G,v4=v4,v0=v0,mu=mu,S=S,f1=f1,f2=f2,sup=sup,TT=TT,t11=t11,t11y=t11y)) if parts else b
 if __name__=='__main__':
     c=dict(D0);c.update({k:float(v) for k,v in (p.split(':') for p in os.environ.get('T','').split(',') if p)});Y=np.linspace(.02,1,99);B=[total(c,y) for y in Y];i=int(np.argmax(B));b,q,o=total(c,Y[i],True)
