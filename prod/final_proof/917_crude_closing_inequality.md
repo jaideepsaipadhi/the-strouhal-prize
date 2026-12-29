@@ -36,12 +36,29 @@ Two directions dominate: the L² norms of the y_a are 1,278, 309, 23, 14, … Th
 
 **The functionals.** e_i(z) = ∫L_iω(z), L_i = νχω_i.
 
-**Lemma 4.** (i) Σc_iβ_i^{1/2}e_i has at most the norm E|c| in the dual of W, where E² is the largest eigenvalue of (ην)^{−1}β^{1/2}(∫L_iL_j)β^{1/2}.
-(ii) |Σc_iβ_i^{1/2}e_i(Jz)| ≤ C_e|c|‖z‖_+, where C_e² is the largest eigenvalue of the sum of three Gram matrices: (1+γ²)-times the one in (i), and those of δ^{−1/2}ε^{−1/2}P_i for the two multipliers, with P_i = ε∇L_i + (q_i/r)e_r and q_i(r,θ) = ∫_r^∞ε′∂_rL_i r′dr′.
+**Lemma 4.** Let N₀, N₁, N₂, N₃ be the square roots of the largest eigenvalues of the Gram matrices (with the factors β^{1/2}) of L_i, ε^{1/2}∇L_i, ∂_rL_i and, for the steady part on r > 400, of (r/400)^{0.4}∇L_i. Put E = N₀(ην)^{−1/2}.
+(i) Σc_iβ_i^{1/2}e_i has at most the norm E|c| in the dual of W.
+(ii) |Σc_iβ_i^{1/2}e_i(Jz)| ≤ C_e|c|‖z‖_+ with C_e² = (1+γ²)E² + δ^{−1}(N₁ + 69^{1/2}N₂)² + δ^{−1}(20^{1/2} + 25.6^{1/2})²N₃².
 
-*Proof.* (i) ‖ω(z)‖₂ = ‖∇z‖₂ because z = 0 on the wall. (ii) Jz = z + 𝓗z − ∇^⊥h with h = Tεφ_T + ε₀φ₀. φ_T and its gradient vanish on the wall, so ∫L_iΔh = −∫∇L_i·∇h. For one multiplier ∫∇L·∇(εφ) = ∫ε∇L·∇φ + ∫φε′∂_rL, and the last term is ∫(q/r)∂_rφ, by an integration by parts on each ray. So it is ∫P·∇φ ≤ ‖ε^{−1/2}P‖₂‖ε^{1/2}∇φ‖₂. The three parts of ‖z‖_+² that are used are different, so the squares add. ∎
+*Proof.* (i) ‖ω(z)‖₂ = ‖∇z‖₂ because z = 0 on the wall. (ii) Jz = z + 𝓗z − ∇^⊥h with h = Tεφ_T + ε₀φ₀. φ_T and φ₀ and their gradients vanish on the wall, so ∫L_iΔh = −∫∇L_i·∇h. Here ∇(εφ) = ε∇φ + φ∇ε, and ∫ε′²φ² ≤ 69∫ε|∂_rφ|² (the inequality of Lemma 16). For ε₀ put v = r/400. Then ε₀ ≤ 20v^{0.8} and (rε₀′)² ≤ 25.6v^{0.8}ε₀: with w = v^{0.8} this says (w−1)² ≤ 2w(w − 1 − ln w), and the derivative of the difference is 2(w − 1 − ln w) ≥ 0. Since φ₀ vanishes on the axis, ∫φ₀²dθ ≤ ∫(∂_θφ₀)²dθ on each half circle, so ‖ε₀^{1/2}φ₀/r‖₂ ≤ ‖ε₀^{1/2}∇φ₀‖₂. The three parts of ‖z‖_+² that are used are different, so the squares add. ∎
 
-`gram17.py`: E = 8.69, C_e = 8.90. (912 had computed 6.9 and 4.6.)
+**The numbers.** `xn17.py` computes the norms of the y_a, for O = the eigenvectors of their Gram matrix. On each cell of the common mesh the derivatives of the stream functions are polynomials times known functions. So the error of the interpolation at 8 × 8 Gauss points is bounded as in 914, Lemma 2, with the ellipse that is best for the cell. For a product f = |y|² this gives
+
+ ‖f‖₂ ≤ (Gauss sum of f²)^{1/2} + (Σ|cell|·(interpolation error)²)^{1/2},
+
+because a Gauss rule with 8 points is exact for the square of the interpolant. In time 48 points are exact, since f² has the degree 44. The maximum over the time is bounded with the second derivative, whose size follows from the amplitudes. The errors are below 10⁻⁶ of the values. Beyond r = 12,441 only the steady part is left, apart from potential tails below 10⁻⁶; it is computed in the same way up to r = 2·10¹¹. The explicit parts of the x_i start at r = 1.9·10⁸. They are the derivatives of the explicit wake with respect to its constants, and `xfar17.py` bounds them for all r at once, like `maj17.py` below.
+
+| | bound |
+|---|---|
+| A₁, A₂, A₃ | 204.7, 77.2, 5.1 |
+| ζ₄ | **218.8** |
+| D = (Σβ_id_i²)^{1/2} | 6.4231 |
+| ‖∂_τXc‖₂ | 498.9 |
+| D₂ | **3,205** |
+| sup M^{1/2} = sup ∣Xc∣ | **85.73** |
+| r > 12,441: r^{1/2}∣X_s∣, r∣B∣ (X_s = (A,B)) | 17.5, 2.0; for r > 1.9·10⁸: 44, 103 |
+| r > 12,441: ‖X_s(x,·)‖₂ | 1.7 |
+
 @@GRAM@@
 
 ## 4. One quadratic form for all constants
@@ -94,7 +111,7 @@ Beyond R₂ the steady flow is the explicit formula of 914 §5. `maj17.py` bound
 | ∣yS₁₂∣ | 0.731r^{−1/2} | 0.226r^{−1} |
 | ‖y∂₁S₁₂(x,·)‖₂ | 0.506x^{−5/4} | ∣∂₁S₁₂∣ ≤ 0.452r^{−3} |
 
-The stream function ψ_s of z_s enters through three quantities: N(x) = ‖∂_y²ψ_s(x,·)‖₂ with ‖N‖₂ ≤ (ην)^{−1/2}y, D(x) = ‖w₀^{1/2}∂_x∂_yψ_s(x,·)‖₂ with ∫_{|x|>250}D² ≤ 2y² (w₀ = δ(pε+ε₀), Lemma 13), and the mean of ∂_yψ_s over the wake.
+The stream function ψ_s of z_s enters through three quantities: N(x) = ‖∂_y²ψ_s(x,·)‖₂ with ‖N‖₂ ≤ (ην)^{−1/2}y, D(x) = ‖w₀^{1/2}∂_x∂_yψ_s(x,·)‖₂ with ∫_{|x|>250}D² ≤ 2y² (w₀ = δ(pε+ε₀), Lemma 14), and the mean of ∂_yψ_s over the wake.
 
 **Lemma 7.** Let Y(x) = max(|x|,R₂)^{1/2} and m(x) = ψ_s(x,Y)/Y, which is the mean of ∂_yψ_s(x,·) over (0,Y). Then
 
@@ -116,10 +133,10 @@ Lv = g with g = f − 2Σβ_i^{1/2}c_ie_i.
 
  sup_x‖H(x,·)‖_{L¹}, ‖∂_xH‖_{L²_xL¹_y}, ‖∂_yH‖_{L²_xL¹_y}, ‖|∂_y|^{1/2}H‖₂ and ‖H w₀^{−1/2}‖₂
 
-are finite. For H = θa² they are at most μ²y², 2μGy, 2μGy, 2^{1/2}μGy and what is estimated in Lemma 12, if ‖a(x,·)‖₂ ≤ μy for all x and w₀ is the weight of the strong norm. Such forces form a convex set, closed under weak limits. The norm of ∂₁(He₁) in the dual of ‖·‖_+ is at most c‖Hw₀^{−1/2}‖₂ (Lemma 12), so Theorem D″ applies to all of them.
+are finite. For H = θa² they are at most μ²y², 2μGy, 2μGy, 2^{1/2}μGy and what is estimated in Lemma 15, if ‖a(x,·)‖₂ ≤ μy for all x and w₀ is the weight of the strong norm. Such forces form a convex set, closed under weak limits. The norm of ∂₁(He₁) in the dual of ‖·‖_+ is at most c‖Hw₀^{−1/2}‖₂ (Lemma 14), so Theorem D″ applies to all of them.
 
-**Lemma 8.** Put X = ν‖∇v‖₂², V_W = (ηX + C₀j₂²y²)^{1/2}. Then
-1. ‖ṽ‖₂ ≤ j₂y with j₂ = 36 (912, Lemma 6);
+**Lemma 9.** Put X = ν‖∇v‖₂², V_W = (ηX + C₀j₂²y²)^{1/2}. Then
+1. ‖ṽ‖₂ ≤ j₂y with j₂ = 32.3 (Lemma 16);
 2. X ≤ y²/κ_S′ + V_W + 2sC_ey + 2μGS_b·F y, where F is the norm of f before scaling, and S_b is the bound of (∫sup_y|b|²dx)^{1/2} per y;
 3. sup_t‖ṽ(t)‖₂² ≤ j₂²y² + 2T{(u_mj₂y + t_{A}^{1/2}y)G + (1+2Es)V_W}, u_m ≥ |U − e₁|, and t_A the bound for ∫A₂²|v_s|²;
 4. ‖ṽ‖₄⁴ ≤ 0.1709 sup_t‖ṽ(t)‖₂²·G².
@@ -130,7 +147,7 @@ are finite. For H = θa² they are at most μ²y², 2μGy, 2μGy, 2^{1/2}μGy an
 ## 6. The steady part beyond a box
 As in 912 let ζ = 1 − A(x)B(y) with the box p, q = 100, 300 and s, t = 20, 200, and V = ∇^⊥(ζχ). By Lemma 2 of 912 V solves the Oseen system in the plane with a force (f₁,f₂) and a tensor.
 
-**Lemma 9.** Write dζ = (∫sup_y|∇ζ|²dx)^{1/2}, ddζ = (∫sup_y(y|∇²ζ|)²dx)^{1/2}, C_H for the Hardy constant of 912 §3 on (s,t), and t_1,…,t_7 for the bounds of the following integrals per y²:
+**Lemma 10.** Write dζ = (∫sup_y|∇ζ|²dx)^{1/2}, ddζ = (∫sup_y(y|∇²ζ|)²dx)^{1/2}, C_H for the Hardy constant of 912 §3 on (s,t), and t_1,…,t_7 for the bounds of the following integrals per y²:
 
  t_1: ∫|A′|(Ba + B′χ)², t_2: ∫(3|A′|B|b| + |A″|B|χ|)², t_3: ∫4AB′²b², t_4: ∫Ay²B″²b², t_5: ∫y²A″²B²b²,
  t_6: ∫|u₀|²(|∇ζ|² + 2y²|∇²ζ|²)|v_s|², t_7: ∫2ζ²(u₂a + u₁b)²
@@ -148,7 +165,7 @@ where T_g = (ην)^{1/2}(1+2Es)/y, o_F = (∫sup_y(A₂(|∇ζ| + 2^{1/2}y|∇²
 
 **The wake term beyond R₂.** The tensor 2ζ(u₁a − u₂b)e₁⊗e₁ is not in L², but only just. Let K(r) = 1 for r < R₂ and 0 for r > 3R₂. The part with K is in L² and its norm is one of the t_j.
 
-**Lemma 10.** The part with 1−K is the sum of a tensor Te₁⊗e₁ with ‖T‖₂ ≤ 2y and of the divergence of a tensor that equals the force Fe₁ with ‖F‖_{1,2} ≤ 1.1y.
+**Lemma 11.** The part with 1−K is the sum of a tensor Te₁⊗e₁ with ‖T‖₂ ≤ 2y and of the divergence of a tensor that equals the force Fe₁ with ‖F‖_{1,2} ≤ 1.1y.
 
 *Proof.* Write a = ψ_y − ∂_y(Eφ) and b = −ψ_x + ∂_x(Eφ) (ψ = ψ_s; the oscillating flow vanishes there).
 *The tensor* is −2(1−K)(u₁∂_y(Eφ) + u₂b). Since ∫φ²dθ ≤ ∫φ_θ²dθ on half circles, ‖u₁∂_y(Eφ)‖₂ ≤ (1+κ)sup(|u₁|E^{1/2})δ^{−1/2}y with κ = sup rE′/E = 0.83. Here |u₁|E^{1/2} ~ r^{−0.1}. The terms with u₂ are smaller by a factor r^{−1/2}; for ψ_x = (φ − u₂ψ_y)/(1+u₁) use Hardy's inequality.
@@ -158,7 +175,7 @@ where T_g = (ην)^{1/2}(1+2Es)/y, o_F = (∫sup_y(A₂(|∇ζ| + 2^{1/2}y|∇²
 
 and the table gives 0.62 + 0.07 for the wake and 0.10 for the potential part. ∎
 
-**Lemma 11.** Let t_9 bound ∫4K(ζ(u₁a−u₂b))² and t_10 ∫4ζ²(∂_yu₁)²a² (K = 1 for r < R₂, 0 for r > 3R₂), T₁₁ = t_9^{1/2} + T_α, T₁₁′ = 2sup ζ(|u₁|+|u₂|)·G/y + t_10^{1/2} + …, and Λ = ½(T₁₁T₁₁′)^{1/2}. Then for every x
+**Lemma 12.** Let t_9 bound ∫4K(ζ(u₁a−u₂b))² and t_10 ∫4ζ²(∂_yu₁)²a² (K = 1 for r < R₂, 0 for r > 3R₂), T₁₁ = t_9^{1/2} + T_α, T₁₁′ = 2sup ζ(|u₁|+|u₂|)·G/y + t_10^{1/2} + …, and Λ = ½(T₁₁T₁₁′)^{1/2}. Then for every x
 
  ‖V₁(x,·)‖₂ ≤ μy, μ = F₁ + ½F₂ + (2ν)^{−1/2}T₀ + Λ; ‖V₂(x,·)‖₂ ≤ μ_by, μ_b = ½(F₁+F₂) + (2ν)^{−1/2}T₀ + Λ;
  (∫θ sup_y|V₂|²dx)^{1/2} ≤ S_by, S_b = ρ(F₁+F₂) + (2ν)^{−1/2}T₀ + Λ, θ = 1 − η⁴.
@@ -169,28 +186,36 @@ The part H of the force adds at most 0.71μGF to the first two and 6μGF to the 
 ## 7. The products
 η = η(r) is 1 for r < 1,400 and 0 for r > 4,200, η₁ is 1 for r < 250 and 0 for r > 330. The bounds of ‖ηa‖₂, ‖ηb‖₂, ‖a∇η‖₂, ‖b∇η‖₂ and the same for η₁v_s belong to the t_j. So ‖ηa‖₄² ≤ 0.1709^{1/2}‖ηa‖₂(G + ‖a∇η‖₂).
 
-**Lemma 11 (v_s⊗v_s without its largest part).** Split 1 = η₁⁴ + (η⁴−η₁⁴) + (1−η⁴). The first part of v_s⊗v_s is a tensor with bound (4ην)^{−1/2}‖η₁v_s‖₄². In the other two the term a²∂₁σ₁ is left out; what remains has the bounds (ην)^{−1/2}(‖ηa‖₄‖ηb‖₄ + ½‖ηb‖₄²) and (ην)^{−1/2}(μ + ½μ_b)S_by². The squares of the three numbers add.
+**Lemma 13 (v_s⊗v_s without its largest part).** Split 1 = η₁⁴ + (η⁴−η₁⁴) + (1−η⁴). The first part of v_s⊗v_s is a tensor with bound (4ην)^{−1/2}‖η₁v_s‖₄². In the other two the term a²∂₁σ₁ is left out; what remains has the bounds (ην)^{−1/2}(‖ηa‖₄‖ηb‖₄ + ½‖ηb‖₄²) and (ην)^{−1/2}(μ + ½μ_b)S_by². The squares of the three numbers add.
 
 *Proof.* −(a²−b²)∂₁σ₁ − ab(∂₂σ₁+∂₁σ₂) without a²∂₁σ₁ is at most |b|(b²+4a²)^{1/2}·½|∇σ| ≤ (|ab| + ½b²)|∇σ|, because |∇σ|² ≥ 4(∂₁σ₁)² + (∂₂σ₁+∂₁σ₂)² after integration. Beyond r = 1,400 ‖a b‖₂ ≤ sup_x‖a(x,·)‖₂(∫sup_y|b|²dx)^{1/2}. The last sentence is Lemma 1. ∎
 
-**Lemma 13 (∂_x∂_yψ for the steady part of a field z).** Let w₀ = δ(pε + ε₀) with p from Lemma 5 for σ = 0.05, and φ = U₀·∇ψ_s. Then
+**Lemma 14 (∂_x∂_yψ for the steady part of a field z).** Let w₀ = δ(pε + ε₀) with p from Lemma 5 for σ = 0.05, and φ = U₀·∇ψ_s. Then
 
  ∫_{r>250}w₀(∂_x∂_yψ_s)² ≤ 1.6{0.03ην‖∇z_s‖₂² + ∫w₀|∇φ|²}.
 
 *Proof.* Far out ∂_x∂_yψ is nearly ∂_yφ, so the constant would be 1. The difference of the two sides is a quadratic form in the jets of ψ_s, and the cells of §4 show that it is positive (run `xy`; the largest value in a spline space is 1.18 instead of 1.6). For r > 9.57·10⁸ see `tail17.py`. ∎
 
-**Lemma 14 (the term a²).** The term −∫(1−η₁⁴)a²∂₁σ₁ is at most Q(0.03ην‖∇σ_s‖² + ∫w₀|∇φ_σ|²)^{1/2} with
+**Lemma 15 (the term a²).** The term −∫(1−η₁⁴)a²∂₁σ₁ is at most Q(0.03ην‖∇σ_s‖² + ∫w₀|∇φ_σ|²)^{1/2} with
 
  Q² = 1.6∫(1−η₁⁴)a⁴/w₀ ≤ 1.6{‖ηa‖₄⁴/w₀(250) + μ³y³G(∫_{r>1400}w₀^{−2}dx)^{1/2}}.
 
-*Proof.* ∂₁σ₁ = ∂_x∂_yψ_σ, and 1−η₁⁴ vanishes for r < 250. Use Lemma 13 and Cauchy–Schwarz. The weight w₀ grows with r. Split 1 = η⁴ + (1−η⁴). For the second part, on a vertical line ∫a⁴dy ≤ sup|a|²∫a² ≤ ‖a‖³‖∂_ya‖ ≤ μ³y³‖∂_ya(x,·)‖₂; divide by w₀ ≥ w₀(|x|) and use Cauchy–Schwarz in x. The integral converges because w₀ ~ r^{0.8}. ∎
+*Proof.* ∂₁σ₁ = ∂_x∂_yψ_σ, and 1−η₁⁴ vanishes for r < 250. Use Lemma 14 and Cauchy–Schwarz. The weight w₀ grows with r. Split 1 = η⁴ + (1−η⁴). For the second part, on a vertical line ∫a⁴dy ≤ sup|a|²∫a² ≤ ‖a‖³‖∂_ya‖ ≤ μ³y³‖∂_ya(x,·)‖₂; divide by w₀ ≥ w₀(|x|) and use Cauchy–Schwarz in x. The integral converges because w₀ ~ r^{0.8}. ∎
 
 **The mixed products.** ‖|v_s||ṽ|‖₂² ≤ ‖ηv_s‖₄²‖ṽ‖₄² + (μ²+S_b²)y²·j₂yG, because sup_y|ṽ|² ≤ ‖ṽ(x,·)‖₂‖∂_yṽ(x,·)‖₂ on each line, and the same with x for b. ‖|Xc||v|‖₂ ≤ s(X_t + X_s)y with
- X_s² the bound for ∫M|v_s|², M = max_{|c|=1}sup_t|Xc|², and X_t from Lemma 13.
+ X_s² the bound for ∫_{r<12,441}M|v_s|², M = max_{|c|=1}sup_t|Xc|², and X_t from Lemma 16.
 
-**Lemma 15.** ∫M|ṽ|² ≤ X_t²y² with X_t = 32.2 sup M^{1/2}, and j₂ ≤ 32.2.
+**Lemma 16.** ∫M|ṽ|² ≤ X_t²y² with X_t = 32.3 sup M^{1/2}, and j₂ ≤ 32.3.
 
-*Proof.* As Lemma 6 of 912, with one improvement. For k ≠ 0, ṽ_k = (1 − iγ_k sgn k)z_k − τ_k∇^⊥(εφ)_k. The reserve of z_k is C₀ + 0.04γ_kkΩ, not only C₀. Since γ_k = 0 for k ≤ 2, the quotient (1+γ_k²)/(C₀ + 0.04γ_kkΩ) is at most 1/C₀ = 500. The second part contributes δ^{−1}(4.25^{1/2} + 68.5^{1/2})² = 535. Both are parts of ‖z‖_+², so the squares add: 1,035 = 32.2². ∎
+*Proof.* As Lemma 6 of 912, with one improvement. For k ≠ 0, ṽ_k = (1 − iγ_k sgn k)z_k − τ_k∇^⊥(εφ)_k. The reserve of z_k is C₀ + 0.04γ_kkΩ, not only C₀. Since γ_k = 0 for k ≤ 2, the quotient (1+γ_k²)/(C₀ + 0.04γ_kkΩ) is at most 1/C₀ = 500. The second part contributes δ^{−1}(4.25^{1/2} + 69^{1/2})² = 538, with the constant 69 in the Hardy inequality ∫ε′²φ² ≤ 69∫ε|∂_rφ|² (`hardy17.c`: a solution of the Riccati inequality on 1 < r < 121, where ε′ ≠ 0). Both are parts of ‖z‖_+², so the squares add: 1,038 < 32.3². ∎
+
+**Lemma 17 (products with the explicit part for r > ρ = 12,441).** Let X_s = (A,B) be the steady part of Xc and |c| ≤ s. For r > ρ let r^{1/2}|X_s| ≤ C_As, r|B| ≤ C_Bs, and let N_As be a bound of the L² norm of X_s on the part r > ρ of each vertical line. Then the terms with v_s and X_s in r > ρ are at most
+
+ 4·1.6^{1/2}C_Aμsy{2/w₀(ρ) + 2∫_ρ^∞dx/(xw₀(x))}^{1/2} in the norm of Lemma 14, and 2(ην)^{−1/2}sy{2(μ+μ_b)C_Bρ^{−1/2} + S_bN_A} in the viscous norm.
+
+*Proof.* 2(v_s⊗X_s + X_s⊗v_s):∇σ = 4(aA − bB)∂₁σ₁ + 2(aB + bA)(∂₂σ₁ + ∂₁σ₂). The term with aA is paired with ∂₁σ₁ in the strong norm, as in Lemma 15: ∫a²A²/w₀ ≤ ∫sup_y(A²/w₀)‖a(x,·)‖₂²dx, and r ≥ max(|x|,ρ). For the others Cauchy–Schwarz on each vertical line gives ‖aB‖₂ ≤ μyC_Bs(∫max(|x|,ρ)^{−2}dx)^{1/2} = 2μyC_Bsρ^{−1/2}, the same for bB, and ‖bA‖₂ ≤ S_bN_Asy. ∎
+
+These are small: 2,100 and 1,000 of 750,000. (The constants for r > 1.9·10⁸ are larger, but there the weights are.) The oscillating part of v and all parts of X with r < ρ are contained in X_t and X_s above.
 
 **The frequency term with v.** 2δ(c)⟨v,∂_τσ⟩ = −2δ(c)⟨∂_τṽ,σ̃⟩, and the equation of ṽ gives the bound 2D|c|Ω̄^{−1}{1 + 2Es + (ην)^{−1/2}(νG + ‖ṽ‖₂ + ‖|u||ṽ|‖₂ + ‖A₂|v_s|‖₂)}, |δ(c)| ≤ D|c|.
 

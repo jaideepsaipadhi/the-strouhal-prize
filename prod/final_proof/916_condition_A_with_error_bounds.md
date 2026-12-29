@@ -1,6 +1,6 @@
 # 916 — Condition (A) with every error bounded
 
-**Status.** Lemmas 1–8 are proved by hand. @@STATUS@@
+**Status.** Lemmas 1–9 are proved by hand. @@STATUS@@
 
 ## 1. The task
 Condition (A) says: for all test fields z
@@ -71,17 +71,31 @@ V_i comes from the coefficients of the polynomials (|P_k| ≤ R^k on E_R) and fr
 *Proof.* Each quantity is a supremum of linear functionals of polynomials f of degree n. In x = cos φ, f is a trigonometric polynomial, and |f″| ≤ n²F by Bernstein's inequality. So linear interpolation between grid points π/N apart in φ has an error of at most (πn/N)²F/8. F itself is at most the grid maximum divided by cosines (Ehlich and Zeller). The velocity is r times a polynomial; r is a polynomial of degree 6 in ρ up to 10⁻⁷. ∎
 
 ## 4. Rounding
-**Lemma 7.** Let F be a symmetric matrix with N rows and D_i ≥ |F_ii|. Every elimination step (matrix product, Cholesky factorisation, triangular solution) with double precision gives the exact result for a matrix F + ΔF with |ΔF_ij| ≤ γ(D_iD_j)^{1/2}, γ = 2(N+2)u. So it is enough to subtract NγD_i from the diagonal before and after the step.
+Double precision is not enough. In the data of a cell a slowly varying field is a sum of terms that cancel to about 10⁻⁷ of their size, because one diagonal entry is of the size h₁⁻⁴ (h₁ the length of the cell). A bound of the rounding errors is relative to the size of the terms, so it has to be far below that. With double precision it costs up to 0.3|v|² per cell for a uniform velocity v, which is more than the form itself. Therefore the condensed matrix of each cell and the whole elimination are computed with pairs of doubles (`ddla.c`).
 
-*Proof.* These are the standard backward error bounds. The rows of the Cholesky factor have the norm F_ii^{1/2}, so |L||L^T|_ij ≤ (F_iiF_jj)^{1/2} by Cauchy–Schwarz; the same holds for the triangular solution and the product Y^TY. And Σ_ijγ(D_iD_j)^{1/2}|x_i||x_j| ≤ Nγ ΣD_ix_i². ∎
+**Lemma 7.** Let u = 2⁻⁵³. One step s ← s + ab of `ddla.c` has an error of at most 8u²(|s| + |ab|). Let F be a symmetric matrix with N rows and D_i ≥ |F_ii|. Then the matrix product, the Cholesky factorisation and the triangular solution give the exact result for a matrix F + ΔF with |ΔF_ij| ≤ γ(D_iD_j)^{1/2}, γ = 16(N+2)u². So it is enough to subtract NγD_i from the diagonal before and after the step.
 
-I subtract twice as much. For the largest cells this is 6·10⁻⁸ of the diagonal.
+*Proof.* The first statement: a_hb_h is split exactly, a_lb_l is dropped, and the additions are the usual error-free ones. The others are the standard backward error bounds with this step in place of the usual one. The rows of the Cholesky factor have the norm F_ii^{1/2}, so |L||L^T|_ij ≤ (F_iiF_jj)^{1/2} by Cauchy–Schwarz; the same holds for the triangular solution and the product Y^TY. And Σ_ijγ(D_iD_j)^{1/2}|x_i||x_j| ≤ Nγ ΣD_ix_i². ∎
 
-**Negative directions.** The form of the first strips has negative directions; only the functionals remove them, and these are known at the very end. Lemma 7 needs positive pivots. So a negative direction v of a pivot block, with value −t, is written as
+I subtract four times as much. For the largest matrices, N ≈ 10⁴, this is 10⁻²² of the diagonal.
 
- −t(v·x)² = min_s[s² − 2t^{1/2}s(v·x)],
+The sums over the Gauss points are still made with doubles. For n points the error of an entry is at most 4(n+50)u(D_iD_j)^{1/2}, and this holds for all entries of the joint Gram matrix of the moments, of φ and of the functionals. It is covered by a shift of the diagonal of this matrix. The maps from the data of the cell to the moments are computed with balls of 200 bits.
 
-and the number s is carried along to the end as a new unknown, like the multipliers of the functionals. Then all pivots are positive. What is left is one matrix with 35 multipliers and 48 places for the numbers s. (A) holds if it has at most 35 negative eigenvalues.
+*A test.* For the field ψ = y, a uniform stream, and for smooth fields with random coefficients the bound of a cell agrees with the exact value of the form to three or four digits.
+
+**Negative directions.** The form of the first strips has negative directions; only the functionals remove them, and these are known at the very end. Lemma 7 needs positive pivots. So where a pivot of the factorisation is not positive, a square is added in its column j, and this is undone by a new unknown:
+
+ −q²x_j² = min_s[s² − 2qsx_j].
+
+The numbers s are carried along to the end, like the multipliers of the functionals. There are 48 places for them.
+
+**Lemma 8 (the places become free again).** Let G be the block of the places that are in use, after all fields of a strip have been eliminated. All pivots were positive, so G has as many negative eigenvalues as there are negative directions so far. The directions in which G is positive can be eliminated, with positive pivots, and their places can be used again.
+
+*Proof.* The value of the form is the minimum over all fields and all numbers s. The order of the minimisations does not matter, and after the elimination nothing depends on the eliminated combinations of the s any more. The first statement is the inertia theorem of Sylvester. ∎
+
+Without this step the 48 places were full at r = 25, because one negative direction can produce several negative pivots.
+
+What is left at the end is one matrix with 35 multipliers and 48 places. (A) holds if it has at most 35 negative eigenvalues.
 
 ## 5. The functionals
 e_i(z) = ν∫χω_iω(z). The densities νχω_i are splines on another mesh, so on a cell they are not analytic. They are replaced by polynomials of degree 17, the interpolation at 18 × 18 Gauss points. (The modes are those of 909, made smooth and written as splines of degree 11 on meshes whose knots belong to the common mesh.)
@@ -97,7 +111,7 @@ I use κ = κ′ = 10⁻³, so S ≤ 1.2·10⁻⁸ is needed. q_i is bounded lik
 ## 6. Far out
 For r > 2,600 only the steady harmonic is kept in the cells, and the flow is replaced by its steady part.
 
-**Lemma 8.** (i) *The oscillating part of the flow.* For r > 2,600 it consists of the potential tails of the harmonics 1 to 3, which end at r ≈ 7,000. Replacing the orbit by its steady part costs at most @@TAILS@@ of the viscous reserve ην|∇z|² and of C₀|z̃|².
+**Lemma 9.** (i) *The oscillating part of the flow.* For r > 2,600 it consists of the potential tails of the harmonics 1 to 3. They decay like r⁻². Replacing the orbit by its steady part costs at most @@TAILS@@ of the viscous reserve ην|∇z|² and of C₀|z̃|².
 (ii) *The steady flow.* Then the harmonics of z decouple. For each k ≥ 1 the form at a point is at least L_k|z_k|², with
 
  L_k = A′B(kΩ)²/(A′+B|U|²) + γ_k(kΩ − |∇U|) − γ_k²|U|²/(cA) − C₀ − |S| − c₁ − c₂,

@@ -7,7 +7,7 @@
 import sys;from cell2 import *
 from ddla import DD,gemm,syrk,chol,trsm,tmapD,restrictL
 from formerr import form_err,form_val,diagonal,KG,KP
-KQ_=float(os.environ.get('KQ','1e-4'));KFL=[float(v) for v in os.environ.get('KFL','1e-3,5e-3,5e-2').split(',')]                       # parts of the penalty of phi that pay for the error of the flow
+KQ_=float(os.environ.get('KQ','1e-4'));EGM=float(os.environ.get('EGM','5e-3'));KFL=[float(v) for v in os.environ.get('KFL','1e-3,5e-3,5e-2').split(',')]                       # parts of the penalty of phi that pay for the error of the flow
 NQ3=24;NM=int(os.environ.get('NM','18'));NFS=[int(v) for v in os.environ.get('NFS','10,14,18').split(',')];NCS=[int(v) for v in os.environ.get('NCS','14,18,22').split(',')];NYS=[int(v) for v in os.environ.get('NYS','7,9,11').split(',')]
 KAPM=float(os.environ.get('KAPM','3e-4'));ECM=float(os.environ.get('ECM','3e-4'));PRM=float(os.environ.get('PRM','.02'));KFU=1e-3;FT=float(os.environ.get('FT','1'));DBG=int(os.environ.get('DBG','0'));CART=int(os.environ.get('CART','0'));RIG=int(os.environ.get('RIG','1'));MXB=int(os.environ.get('MXB','200'))       # wanted: kappa, error of the interpolation of C~ (scaled), price of the flow / reserve ; largest number of boxes of a cell
 if RIG: assert KG>0 and KP>0,'KGP must be set'
@@ -250,6 +250,9 @@ class Cells3(Cells):
                         for q in (0,1):
                             y_=nY.sum(1-q);z_=np.convolve(np.convolve(y_,y_),nC.sum(1-q));z_[:ny]+=2*y_;z_[0]+=kap;u_,v_=(a0,a1) if q==0 else (c0,c1);sub_=lambda F:F if u_==-1 and v_==1 else F@abs(np.linalg.inv(legvander(leggauss(len(F))[0],len(F)-1))@legvander(u_+(v_-u_)*(leggauss(len(F))[0]+1)/2,len(F)-1)).T
                             us=np.einsum('fcij,c->fi' if q==0 else 'fcij,c->fj',ac[:2],wt);us[:,0]+=eF[:2];pr_=[np.r_[np.zeros(sd+2),(2*sd+7)*v] for v in D6]+[np.r_[np.zeros(sd+2),(2*sd+7)*sub_(us[1]*D6[3]+us[0]*D6[4])],np.zeros(1) if fp is None else sub_(FC.sum(1-q))*(D6[0]+D6[2])*np.sqrt(h1*h2)];eg+=2*lb[0]*lb[1]*np.array([[np.convolve(np.convolve(A_,B__),z_)[2*NQ3:].sum() for A_ in pr_] for B__ in pr_])
+                    if room and Tf:                                                         # the error of the Gauss rule of phi (times the penalty) must stay below EGM: smaller boxes
+                        n8_=np.r_[np.array(s.nv)*H,(QF+1)**2*H,s.nfun if fp is not None else 0]
+                        if Tf*((eg*np.sqrt(np.outer(n8_,n8_)))@s.t8)[6]/s.t8[6]>EGM: boxes+=split(0 if nY[-2:].sum()>nY[:,-2:].sum() else 1);continue
                     s.eQ=max(s.eQ,(np.diag(eg)[:6]/D6**2).max())
                 s.kap=max(s.kap,kap);s.sR=max(s.sR,rs);s.cin=max(s.cin,cin);s.nch[nc_,ny]=s.nch.get((nc_,ny),0)+1
                 if rs>=1 or not posd: s.bad+=1;raise RuntimeError('C~ is not positive at r=%.6g th=%.6g box %s'%(ra,th[n],box))

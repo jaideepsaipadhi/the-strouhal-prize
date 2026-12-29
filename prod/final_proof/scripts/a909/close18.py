@@ -8,7 +8,7 @@ import sys,os;import numpy as np
 from far912 import S5,hardy,eps0
 eta,nu,C0,delta,Om=.3,.04,.002,.2,.3831607264698;T_=2*np.pi/Om;cN=(4*eta*nu)**-.5;cW=(eta*nu)**-.5;GN=.1709**.5
 D0=dict(KS=.028,C3=.17,j2=32.2,fa=1.25,fb=.05,Ta=1.94,Tb=1.44,E=8.75,Ce=12.,z4=205.,Dd=1.87e5,D=6.43,R=.05,Xt=2200.,MX=6e6,umax=1.25,A2=60.,uz=.2,u2z=.02,oscT=.05,oscF=.02,s0=.05,lam=.1,R2=209999.,
-        end=4600.,f2=20.,side1=7.,side2=5.,yA2=.5,T11=21000.,T12=15.,T11y=150.,a=2.3e6,b=5.3e5,da=32.,db=5.4,Rt=.015,nuT=.5,a1=1.5e6,b1=1e5,d1=600.,R700=700.,p1=.75,r1=250.,ca=1.42,H=0.)
+        end=4600.,f2=20.,side1=7.,side2=5.,yA2=.5,T11=21000.,T12=15.,T11y=150.,a=2.3e6,b=5.3e5,da=32.,db=5.4,Rt=.015,nuT=.5,a1=1.5e6,b1=1e5,d1=600.,R700=700.,p1=.75,r1=250.,ca=1.42,H=0.,CA=17.5,CB=2.,CA2=44.,CB2=103.,NA=1.7,rX=12441.,rY=1.9e8)
 def cut(p=100.,q=300.,s=20.,t=200.):
     """box of 912: norms of the cut-off function zeta = 1 - A(x) B(y)"""
     L=np.log(t/s);yy=np.geomspace(s*.999,t*1.001,4000);b,b1,b2=S5(np.log(yy/s)/L);B1,B2=b1/L/yy,abs(b2/L**2-b1/L)/yy**2;x=np.linspace(p,q,2001);a,a1,a2=S5((x-p)/(q-p));A,A1,A2=1-a,a1/(q-p),abs(a2)/(q-p)**2;i=lambda f:2*np.trapezoid(f,x);m1,m2=B1.max(),(yy*B2).max()
@@ -34,12 +34,14 @@ def total(c,y,parts=False):
     x=np.geomspace(p,1e9,4000);I=2*np.trapezoid(w0(x)**-2,x)+2*p*w0(p)**-2
     N17=(c['a1']+c['b1'])**.5*y;D17=c['d1']**.5*y;near=.5*GN*N17*(G+D17)*cW;mid=(L4(Na,Da)*L4(Nb,Db)+.5*L4(Nb,Db)**2)*cW;far=(mu+.5*secb)*S*cW
     aa=c['ca']*((L4(Na,Da)**4/w0(c['r1']))+(mu**3*G*I**.5))**.5
+    # Lemma 17: steady products with the explicit part for r > rX (CA, CB: r^(1/2)|X_s| , r|B| ; the second pair of constants for r > rY ; NA: norm on vertical lines)
+    I1=lambda a:2/w0(a)+2*np.trapezoid(1/w0(np.geomspace(a,a*1e8,2000)),np.log(np.geomspace(a,a*1e8,2000)));aX=4*c['ca']*s*mu*(c['CA']**2*I1(c['rX'])+c['CA2']**2*I1(c['rY']))**.5;XF=2*cW*s*((mu+secb)*2*(c['CB']*c['rX']**-.5+c['CB2']*c['rY']**-.5)+S*c['NA']);aa=aa+aX
     v0=(L4(Na,Da)**2+L4(Nb,Db)**2)**.5;cross=2*cN*(v0**2*v4**2+(mu**2+S**2)*(j2*y*G))**.5
-    dl=2*c['D']*s/Om*(g+cW*(nu*G+j2*y+m));q=np.array([4*cN*c['z4']**2*s*s,4*c['Dd']*s*s,4*cN*s*(c['Xt']+c['MX']**.5)*y,cN*v4**2,dl,(((near**2+mid**2+far**2)**.5+c['lam']**.5*aa)**2+cross**2)**.5]);b=(((q.sum()-q[1]-q[4])**2+aa**2+q[1]**2)**.5+q[4])/(1-c['s0'])**.5/(1-c['R'])**2;q=np.r_[q,near,mid,far,aa,cross]
+    dl=2*c['D']*s/Om*(g+cW*(nu*G+j2*y+m));q=np.array([4*cN*c['z4']**2*s*s,4*c['Dd']*s*s,4*cN*s*(c['Xt']+c['MX']**.5)*y+XF,cN*v4**2,dl,(((near**2+mid**2+far**2)**.5+c['lam']**.5*aa)**2+cross**2)**.5]);b=(((q.sum()-q[1]-q[4])**2+aa**2+q[1]**2)**.5+q[4])/(1-c['s0'])**.5/(1-c['R'])**2;q=np.r_[q,near,mid,far,aa,cross,aX,XF]
     return (b,q,dict(G=G,v4=v4,v0=v0,mu=mu,S=S,f1=f1,f2=f2,sup=sup,TT=TT,t11=t11,t11y=t11y)) if parts else b
 if __name__=='__main__':
     c=dict(D0);c.update({k:float(v) for k,v in (p.split(':') for p in os.environ.get('T','').split(',') if p)});Y=np.linspace(.02,1,99);B=[total(c,y) for y in Y];i=int(np.argmax(B));b,q,o=total(c,Y[i],True)
-    print('b = %.4g , allowed |F| = %.3g  at y = %.2f'%(b,1/(4*b),Y[i]));print('  '+'  '.join('%s %.2e'%(n,v) for n,v in zip(('XX','delta','Xv','osc^2','delta v','v0v0 + v0v~','(near','mid','far','a^2','v0v~)'),q)));print('  '+'  '.join('%s %.3g'%kv for kv in o.items()))
+    print('b = %.4g , allowed |F| = %.3g  at y = %.2f'%(b,1/(4*b),Y[i]));print('  '+'  '.join('%s %.2e'%(n,v) for n,v in zip(('XX','delta','Xv','osc^2','delta v','v0v0 + v0v~','(near','mid','far','a^2','v0v~)','far X: strong','other'),q)));print('  '+'  '.join('%s %.3g'%kv for kv in o.items()))
     if len(sys.argv)>1:
         for k in D0:
             o=[]

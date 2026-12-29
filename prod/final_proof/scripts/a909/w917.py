@@ -37,7 +37,7 @@ def pfactor(c,f,s=.9):
     """q/(1+q) , q = s/( delta eps (A2^2/(eta nu) + B2^2/C0) ):  the first eps-term for the steady part alone, after the coupling to the other harmonics has been paid with the part s of their reserve"""
     q=s/(delta*eps1(c[:,1])*(f['A2']**2/(eta*nu)+f['B2']**2/C0)*(1+1e-9)+1e-300);return q/(1+q)
 if __name__=='__main__':
-    G,OUT=sys.argv[1:3];tt=[np.load(f) for f in sys.argv[3:]];nc_=min(z['t'].shape[1] for z in tt);c=np.concatenate([z['t'][:,:nc_] for z in tt]);names=tt[0]['names'].item().split()[:nc_];
+    G,OUT=sys.argv[1:3];tt=[np.load(f) for f in sys.argv[3:]];names=max((z['names'].item().split() for z in tt),key=len);c=np.concatenate([np.c_[z['t'],np.repeat(z['t'][:,[names.index('So')]],len(names)-z['t'].shape[1],1)] for z in tt])                  # (tables without the columns S2..S5: So is an upper bound);
     if os.environ.get('SPLITTH'):                                                             # finer cells in theta: the cells are cut at these angles (the bounds of the flow are kept) ; the cells must then be computed with the same angles in TH0
         o=[]
         for q in c:

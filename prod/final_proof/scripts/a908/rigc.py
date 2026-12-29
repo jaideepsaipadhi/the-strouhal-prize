@@ -7,7 +7,7 @@ from geo914 import arb,acb,arb_series,FL
 KO=28;cso=ctypes.CDLL(os.environ.get('CSO','/tmp/w915/rgc.so'));t0=time.time();z=dict(np.load(os.environ['WAKE']));CF=os.environ['CERT'].split(',');MD=os.environ['MODES'].split(',');BET=np.load('/tmp/w909/cl_h.npz')['beta'][:35]
 rk=np.load(os.environ['MESH']);RM=float(os.environ['RMAX']);kn=np.log(rk);kn=kn[int(np.argmin(abs(rk-float(os.environ.get("RMIN","1"))))):int(np.argmin(abs(rk-RM)))+1];ends={int(p.split(':')[0]):float(p.split(':')[1]) for p in os.environ['ENDS'].split(',')};ends[0]=float(os.environ.get('R0C','2.95e6'))
 for k in ends: ends[k]=float(rk[int(np.argmin(abs(rk-ends[k])))])
-O=Orbit(os.environ['FILES'].split(','),kn,ends);O.geometry(os.environ.get('GEOC'));Om=0.38316070181439055+O.w;NE=O.NE;nx=O.nxi;M2=nx*m;log('orbit and geometry (%.0fs)'%(time.time()-t0))
+O=Orbit([f for f in os.environ['FILES'].split(',') if f!='none'],kn,ends);O.geometry(os.environ.get('GEOC'));Om=0.38316070181439055+O.w;NE=O.NE;nx=O.nxi;M2=nx*m;log('orbit and geometry (%.0fs)'%(time.time()-t0))
 # ---- tangent vectors of the explicit wake: tables of H_j and coefficients of P_j ; absorbed localised parts
 TO=wakeorb._tangent_objects(z);NW=len(TO);p0=[1.]+[0.]*(NW-1)
 CRM=float(os.environ.get('CRM','0'));CBE=float(os.environ.get('CBE','3'))                    # switch of the explicit parts of the solutions (CRM = 0: as in the orbit)

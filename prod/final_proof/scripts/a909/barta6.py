@@ -5,7 +5,7 @@
  usage: barta6.py L flow1.npz ...      prints the smallest value of  [ - eta nu Lap h1 + (c0 - L w) h1 ] r^2  over the cells (must be > 0) and the data of the min"""
 import sys;import numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sla
 from scipy.interpolate import BSpline,make_interp_spline,PPoly
-L=float(sys.argv[1]);zs=[np.load(f) for f in sys.argv[2:]];nm=zs[0]['names'].item().split();c=np.concatenate([z['t'] for z in zs]);en=.3*.04;Om=.3831607264698;gam=lambda k:min(.022*k,.7)*min(max((k-2)/4,0),1);c0=.002+.04*gam(6)*6*Om;R1=20.;nr,nt=240,200
+L=float(sys.argv[1]);zs=[np.load(f) for f in sys.argv[2:]];nm=zs[0]['names'].item().split();c=np.concatenate([z['t'] for z in zs]);en=.3*.04;Om=.3831607264698;gam=lambda k:min(.022*k,.7)*min(max((k-2)/4,0),1);c0=float(__import__("os").environ.get("C0X",.002+.04*gam(6)*6*Om));R1=20.;nr,nt=240,200
 rho=np.linspace(0,np.log(R1),nr+1);th=np.linspace(0,np.pi,nt+1);r=np.exp(rho);hr,ht=rho[1],th[1];w=np.zeros((nr,nt));v=sum(c[:,nm.index(q)]*w_ for q,w_ in (('Sm',1.),('So',1.),('S2',1/3.),('S3',.2),('S4',.1),('S5',.1),('S6',1.)))
 for q,s in zip(c,v):                                                                          # largest value over the cells of oscb.py that touch a grid cell
     i0,i1=np.searchsorted(r,q[0]*(1+1e-12),'right')-1,np.searchsorted(r,q[1]*(1-1e-12),'left');j0,j1=np.searchsorted(th,q[2]+1e-12,'right')-1,np.searchsorted(th,q[3]-1e-12,'left')
