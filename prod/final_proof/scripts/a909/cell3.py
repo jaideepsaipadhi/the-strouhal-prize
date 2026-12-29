@@ -89,7 +89,7 @@ class Sums:
                 z4=ZFu.reshape(-1,6,H,nF);Nff+=np.einsum('g,gai,gaj->ij',qw**2,Fu,z4[:,0]+z4[:,2],optimize=True);ZF4=ZFu.reshape(-1,6,H*nF);GP+=np.concatenate([((V[f]*qw)@ZF4[:,f]).reshape(s.nv[f]*H,nF) for f in range(6)]);GF+=((Vf*qw)@np.matmul(Q0,ZFu).reshape(-1,H*nF)).reshape(nf*H,nF)
 class Cells3(Cells):
     def __init__(s,sd):
-        super().__init__(sd,NQ3);s.wr=None;s.nfun=0;s.nslot=0;s.used=0;s.tm=np.zeros(6);s.pw=None;s.reset()
+        super().__init__(sd,NQ3);s.wr=None;s.nfun=0;s.nslot=0;s.used=0;s.count=0;s.tm=np.zeros(6);s.pw=None;s.reset()
         if RIG:
             import flowerr;s.FE=flowerr.FlowErr(E_('RB',48)*1.03);s.coef=flowerr.coef
             if KMF(E_('RB',48))==0: s.FE0=flowerr.FlowErr(E_('RB',48)*1.03,[f for f in os.environ['FILES'].split(',') if abs(np.load(f)['c'][0,:,:,0]).max()>0],s.FE)            # the steady part of the flow alone (files that carry harmonic 0)
@@ -311,17 +311,40 @@ def shift(n):
     """relative shift of the diagonal that covers all rounding errors of a matrix product, a Cholesky factorisation or a triangular solution with sums of at most n terms, for n x n matrices, in double-double arithmetic (ddla.c: every accumulation has an error of at most 8 u^2 times the sizes of its terms):
     |error_ij| <= 16 (n+2) u^2 (D_i D_j)^{1/2} , so  error >= - 16 (n+2) n u^2 diag(D) ; a factor 4 to spare"""
     return RND*64*(n+2.)**2*2.**-106
+def rowmax(A,d,b=256):
+    """max_j |A_ij| d_i d_j , in blocks of rows (little memory)"""
+    return np.concatenate([np.abs(A[i:i+b]*d).max(1)*d[i:i+b] for i in range(0,len(A),b)])
+def equil(A,it=12):
+    """scaling d > 0 with |A_ij| d_i d_j <= 1 and rows of size about 1 (A may be indefinite, with diagonal entries next to 0 ; d = 1 for rows that vanish)"""
+    d=np.ones(len(A))
+    for _ in range(it): q=rowmax(A,d);d/=np.sqrt(np.where(q>0,q,1.))
+    return d/np.sqrt(max(1.,rowmax(A,d).max()*(1+1e-12)))
+def sizes(A): d=equil(A);return np.where(rowmax(A,d)>0,d**-2.,0.)*(1+1e-12)                    # D with |A_ij| <= (D_i D_j)^{1/2} , for any symmetric matrix
 def schur(F,n,CE=None):
-    """Eliminates the first n unknowns: a lower bound of the exact Schur complement.  The computed factorisation is the exact one of F + E with |E_ij| <= g (D_i D_j)^{1/2} , D = sizes of the diagonal terms, so it is enough to shift the diagonal by  n g D  before and after.
-    Where a pivot is negative, a square is added in the column j:  - q^2 x_j^2 = min_s [ s^2 - 2 q s x_j ] ;  the numbers s are carried along in the last CE.nslot unknowns, so all pivots are positive, and only the small matrix that is left at the very end is indefinite."""
-    N=len(F);i=np.arange(n);D=abs(np.diag(F.h));dl=shift(N);d=2.**np.round(-.5*np.log2(np.where(D[:n]>0,D[:n],1.)));A=DD(F.h[:n,:n]*d[:,None]*d,F.l[:n,:n]*d[:,None]*d);Bk=DD(F.h[:n,n:]*d[:,None],F.l[:n,n:]*d[:,None]);A[i,i]=A[i,i]-dl*np.maximum(D[:n]*d*d,.5)
-    L,j,q=chol(A,0 if CE is None else CE.nslot-CE.used)
-    if L is None: raise RuntimeError('no slots left' if CE is not None else 'a pivot is not positive')
-    if len(j): k=N-n-CE.nslot+CE.used+np.arange(len(j));Bk[j,k]=Bk[j,k]-q;CE.used+=len(j)
+    """Eliminates the first n unknowns: a lower bound of the exact Schur complement.  The computed factorisation is the exact one of F + E with |E_ij| <= g (D_i D_j)^{1/2} , D = sizes of the terms (|F_ij| <= (D_i D_j)^{1/2}), so it is enough to shift the diagonal by  n g D  before and after.
+    If the block is not positive, squares are added for (approximate) negative directions v:  - (v.x)^2 = min_s [ s^2 - 2 s (v.x) ] , for any vector v ;  the numbers s are carried along in the last CE.nslot unknowns, so all pivots are positive."""
+    N=len(F);i=np.arange(n);D=sizes(F.h);dl=shift(N);d=2.**np.round(-.5*np.log2(np.where(D[:n]>0,D[:n],1.)));A=DD(F.h[:n,:n]*d[:,None]*d,F.l[:n,:n]*d[:,None]*d);Bk=DD(F.h[:n,n:]*d[:,None],F.l[:n,n:]*d[:,None]);A[i,i]=A[i,i]-dl*np.maximum(D[:n]*d*d,.5)
+    L=chol(A,0)[0]
+    if L is None:                                                                             # approximate negative directions v_q (scaled, double precision): their squares are added, exactly
+        if CE is None or not CE.nslot:
+            if DBG: ev,Q=np.linalg.eigh(A.h);log('     schur(%d of %d): smallest eigenvalues (scaled) %s ; largest components of the first: %s'%(n,N,' '.join('%.2e'%v for v in ev[:6]),' '.join('%d:%.2f(%.1e)'%(j,Q[j,0],D[j]) for j in np.argsort(-abs(Q[:,0]))[:10])))
+            raise RuntimeError('a pivot is not positive')
+        for thr in (1e-14,1e-12,1e-10,1e-8,1e-6):
+            ev,Q=sl.eigh(.5*(A.h+A.h.T),subset_by_value=(-np.inf,thr),driver='evr');q=len(ev)
+            if DBG: log('     schur(%d of %d), threshold %.0e: %d eigenvalues %s'%(n,N,thr,q,' '.join('%.1e'%v for v in ev[:30])))
+            if CE.used+q>CE.nslot: raise RuntimeError('no slots left: %d negative directions'%q)
+            V=DD(Q*np.sqrt(np.maximum(-2*ev,1e-2)));A2=A+syrk(V.T);A2[i,i]=A2[i,i]-dl*(V.h**2).sum(1);L=chol(A2,0)[0]
+            if L is not None: break
+        if L is None: raise RuntimeError('negative directions not found')
+        k=N-n-CE.nslot+CE.used+np.arange(q);Bk[:,k]=Bk[:,k]-V;CE.used+=q
     Y=trsm(L,Bk);S=syrk(Y,F[n:,n:],-1.);i=np.arange(N-n);S[i,i]=S[i,i]-dl*(D[n:]+(Y.h*Y.h).sum(0));return S
+def drop(F,n):
+    """The first n unknowns have a negative definite block G.  By the additivity of the inertia the number of negative eigenvalues of F is n plus that of the Schur complement S - W^T G^{-1} W .  A lower bound of the latter: F with the opposite sign and all shifts reversed."""
+    N=len(F);i=np.arange(n);D=sizes(F.h);dl=shift(N);d=2.**np.round(-.5*np.log2(D[:n]));A=DD(-F.h[:n,:n]*d[:,None]*d,-F.l[:n,:n]*d[:,None]*d);A0=A.copy();A0[i,i]=A0[i,i]-dl*D[:n]*d*d;assert chol(A0,0)[0] is not None,'the block is not negative definite'
+    A[i,i]=A[i,i]+dl*D[:n]*d*d;Y=trsm(chol(A,0)[0],DD(F.h[:n,n:]*d[:,None],F.l[:n,n:]*d[:,None]));S=syrk(Y,F[n:,n:],1.);i=np.arange(N-n);S[i,i]=S[i,i]-dl*(D[n:]+(Y.h*Y.h).sum(0));return S
 def congr(S,P,eP=0.):
     """P^T S P , with the rounding errors ; the entries of P may have the relative error eP: entrywise bound E, and  2 E_ij |x_i||x_j| <= E_ij ( x_i^2 w_j/w_i + x_j^2 w_i/w_j )"""
-    R=gemm(P.T,gemm(S,P));A=abs(P.h);E=RND*(64*(len(S)+4)*2.**-106+3*eP)*(A.T@abs(S.h)@A);w=1/np.sqrt(np.maximum(np.diag(E),1e-300));i=np.arange(len(R));R[i,i]=R[i,i]-(E@w)/w;return R
+    R=gemm(P.T,gemm(S,P));A=abs(P.h);E=RND*(64*(len(S)+4)*2.**-106+3*eP)*(A.T@abs(S.h)@A);w=equil(E,2);i=np.arange(len(R));R[i,i]=R[i,i]-(E@w)/w;return R
 def _bd(M,Hn,nb):
     """block_diag(M x 1_Hn , 1_nb)"""
     I=np.eye(Hn);h,l=[sl.block_diag(np.kron(v,I),np.eye(nb)*(q==0)) for q,v in enumerate((M.h,M.l))];return DD(h,l)
@@ -345,18 +368,21 @@ def assemble3(CE,ra,th,LI,LO,cells):
         if Tm is not None:
             for M in (Ra,Ra,Rb,Rb,np.eye(4*m),np.eye(4)): Tm[r_:r_+M.shape[0],c_:c_+M.shape[1]]=M;r_+=M.shape[0];c_+=M.shape[1]
             F=congr(F,_bd(DD.of(Tm),H,nB),EPL)
-        ix=np.r_[(cols[:,None]*H+np.arange(H)).ravel(),N*H+np.arange(nB)];I_=np.ix_(ix,ix);v=K[I_]+F;K.h[I_]=v.h;K.l[I_]=v.l;w=1/np.sqrt(np.maximum(abs(np.diag(F.h)),1e-300));Ab[ix]+=(abs(F.h)@np.where(w<1e149,w,0))/w                                      # (sums of at most 4 cells)
+        ix=np.r_[(cols[:,None]*H+np.arange(H)).ravel(),N*H+np.arange(nB)];I_=np.ix_(ix,ix);v=K[I_]+F;K.h[I_]=v.h;K.l[I_]=v.l;w=equil(F.h,2);Ab[ix]+=(abs(F.h)@w)/w                                      # (sums of at most 4 cells)
     i=np.arange(len(K));K[i,i]=K[i,i]-RND*64*2.**-106*Ab;keep=np.ones((N,H),bool);keep[np.ix_(np.arange(m),~od)]=False;keep[np.ix_(2*m*nc+np.arange(m),~od)]=False;keep[np.ix_(m+np.arange(m),od)]=False;keep[np.ix_(2*m*nc+m+np.arange(m),od)]=False
     for off,line in ((nY,LI),(nY+nL,LO)): c0=off+2*m*(len(line)-1);keep[c0,~od]=False;keep[c0+len(line)-1,~od]=False
     return K,keep.ravel(),(nY,nL,nR,H)
 def compress(F,CE):
-    """The matrix of the slots that are in use has as many negative eigenvalues as there are negative directions so far (all pivots were positive).  Its positive directions are not needed any more: they are eliminated (positive pivots), and their slots are free again."""
+    """The matrix G of the slots that are in use, in the basis of its approximate eigenvectors.  Its positive directions are eliminated (positive pivots) ; the negative ones are eliminated as well and counted (drop), as long as they are clearly negative.  Their slots are free again."""
     ns,u=CE.nslot,CE.used
     if not u: return F
-    i0=len(F)-ns;M=F.h[i0:i0+u,i0:i0+u];ds=1/np.sqrt(np.maximum(abs(np.diag(M)),1e-300));ev,Q=np.linalg.eigh(M*ds[:,None]*ds);k=int((ev>1e-9*u).sum())
+    i0=len(F)-ns;M=F.h[i0:i0+u,i0:i0+u];ds=equil(M);ev,Q=np.linalg.eigh(M*ds[:,None]*ds);a,b=np.where(ev>1e-9*u)[0],np.where(ev<-1e-6)[0];kp,kn=len(a),len(b);k=kp+kn
     if not k: return F
-    o=np.r_[np.arange(u-k,u),np.arange(u-k)];P=np.eye(len(F));P[i0:i0+u,i0:i0+u]=Q[:,o]*ds[:,None];j=np.arange(i0,i0+u);R=F.copy();R[:,j]=gemm(F[:,j],DD(P[i0:i0+u,i0:i0+u]));R[j,:]=gemm(DD(P[i0:i0+u,i0:i0+u]).T,R[j,:]);i=np.arange(len(F));w=1/np.sqrt(np.maximum(abs(np.diag(R.h)),1e-300));A=abs(P[i0:i0+u,i0:i0+u]);E=np.zeros((len(F),u));E[:i0]=abs(F.h[:i0,j])@A;E[j]=A.T@abs(F.h[i0:i0+u,i0:i0+u])@A;E*=RND*64*(u+4)*2.**-106;sh=np.zeros(len(F));sh[:i0]=(E[:i0]@w[j])/w[:i0];sh[j]=(E[:i0].T@w[:i0])/w[j]+2*(E[j]@w[j])/w[j];R[i,i]=R[i,i]-sh          # congruence in the slots, with its rounding errors as in congr
-    p=np.r_[i0+np.arange(k),np.arange(i0),i0+np.arange(k,ns)];R=schur(R[p][:,p],k,None);G=DD(np.zeros((len(R)+k,)*2));G[:len(R),:len(R)]=R;j=len(R)-(ns-u);assert abs(R.h[j:,:j]).max(initial=0.)==0 and np.allclose(R.h[j:,j:],np.eye(ns-u));q=np.arange(j,j+ns-u+k);G[q[:,None],q]=np.eye(len(q));CE.used=u-k;return G
+    o=np.r_[a,b,np.setdiff1d(np.arange(u),np.r_[a,b])].astype(int);P=np.eye(len(F));P[i0:i0+u,i0:i0+u]=Q[:,o]*ds[:,None];j=np.arange(i0,i0+u);R=F.copy();R[:,j]=gemm(F[:,j],DD(P[i0:i0+u,i0:i0+u]));R[j,:]=gemm(DD(P[i0:i0+u,i0:i0+u]).T,R[j,:]);i=np.arange(len(F));w=equil(R.h);A=abs(P[i0:i0+u,i0:i0+u]);E=np.zeros((len(F),u));E[:i0]=abs(F.h[:i0,j])@A;E[j]=A.T@abs(F.h[i0:i0+u,i0:i0+u])@A;E*=RND*64*(u+4)*2.**-106;sh=np.zeros(len(F));sh[:i0]=(E[:i0]@w[j])/w[:i0];sh[j]=(E[:i0].T@w[:i0])/w[j]+2*(E[j]@w[j])/w[j];R[i,i]=R[i,i]-sh          # congruence in the slots, with its rounding errors as in congr
+    if DBG: log('     slots: %d in use ; eigenvalues %s'%(u,' '.join('%.1e'%v for v in ev)))
+    if kp: p=np.r_[i0+np.arange(kp),np.arange(i0),i0+np.arange(kp,ns)];R=schur(R[p][:,p],kp,None)
+    if kn: p=np.r_[i0+np.arange(kn),np.arange(i0),i0+np.arange(kn,ns-kp)];R=drop(R[p][:,p],kn);CE.count+=kn
+    G=DD(np.zeros((len(R)+k,)*2));G[:len(R),:len(R)]=R;j=len(R)-(ns-u);assert abs(R.h[j:,:j]).max(initial=0.)==0 and np.allclose(R.h[j:,j:],np.eye(ns-u));q=np.arange(j,j+ns-u+k);G[q[:,None],q]=np.eye(len(q));CE.used=u-k;return G
 def run3(CE,rk,thg,S0=None,get=None):
     """cell2.run (no net swirl, last line kept) with positive pivots only: the negative directions are moved to the slots.   get(j): cells of strip j"""
     m=CE.s+1;ns=len(rk)-1;t0=time.time();nB=CE.nf;lines=[max([thg[q] for q in (j-1,j) if 0<=q<ns],key=len) for j in range(ns+1)];S=None;Hs=[2*K1F(r)+1 for r in rk]
@@ -364,14 +390,14 @@ def run3(CE,rk,thg,S0=None,get=None):
     else: assert rk[0]<1.0001
     for j in range(ns):
         cells=get(j);th=thg[j];LI,LO=lines[j],th;K,fl,(nY,nL,nR,H)=assemble3(CE,rk[j],th,LI,LO,cells);del cells;N=nY+nL+nR;iB=np.arange(N*H,N*H+nB)
-        if S is not None: ia=np.r_[nY*H+np.arange(nL*H),iB];I_=np.ix_(ia,ia);v=K[I_]+S;K.h[I_]=v.h;K.l[I_]=v.l;w=1/np.sqrt(np.maximum(abs(np.diag(S.h)),1e-300));K[ia,ia]=K[ia,ia]-RND*32*2.**-106*(abs(S.h)@np.where(w<1e149,w,0))/w
+        if S is not None: ia=np.r_[nY*H+np.arange(nL*H),iB];I_=np.ix_(ia,ia);v=K[I_]+S;K.h[I_]=v.h;K.l[I_]=v.l;w=equil(S.h);K[ia,ia]=K[ia,ia]-RND*32*2.**-106*(abs(S.h)@w)/w
         else: iq=iB[nB-CE.nslot:];K[iq,iq]=K[iq,iq]+1.                                       # the slots:  + s^2
         iY=np.where(fl[:nY*H])[0];iL=nY*H+np.where(fl[nY*H:(nY+nL)*H])[0] if S is not None else np.zeros(0,int);iR=(nY+nL)*H+np.where(fl[(nY+nL)*H:])[0];ix=np.r_[iY,iL,iR,iB];F=K[np.ix_(ix,ix)];del K;nr=len(iR);n1=len(iY)+len(iL)
         # harmonics that the next strip does not carry end freely on this line
-        Hn=Hs[j+1];ir=iR-(nY+nL)*H;fr=(ir%H)>=Hn;zz=np.diag(F.h)[n1:n1+nr]==0;keep=~(fr&zz);o=np.r_[np.arange(n1),n1+np.where(fr&keep)[0],n1+np.where(~fr)[0],np.arange(n1+nr,n1+nr+nB)];F=F[np.ix_(o,o)];u0=CE.used;F=schur(F,len(iY),CE);F=schur(F,len(iL)+int((fr&keep).sum()),CE);u1=CE.used;F=compress(F,CE)
+        Hn=Hs[j+1];ir=iR-(nY+nL)*H;fr=(ir%H)>=Hn;zz=np.diag(F.h)[n1:n1+nr]==0;keep=~(fr&zz);o=np.r_[np.arange(n1),n1+np.where(fr&keep)[0],n1+np.where(~fr)[0],np.arange(n1+nr,n1+nr+nB)];F=F[np.ix_(o,o)];u0=CE.count+CE.used;F=schur(F,len(iY),CE);F=schur(F,len(iL)+int((fr&keep).sum()),CE);u1=CE.used;F=compress(F,CE)
         iq=ir[~fr];d_,a_=iq//H,iq%H;S=DD(np.zeros((nR*Hn+nB,)*2));u=np.r_[d_*Hn+a_,nR*Hn+np.arange(nB)];S[np.ix_(u,u)]=F;fin=(S,th,Hn)
         if j<ns-1: S=refine3(S,Hn,th,lines[j+1],m,nB)                                         # pass to the finer grid of the next strip
-        if j%8==7 or j==ns-1 or CE.used!=u0 or u1!=u0: log('  r=%.2f  negative directions so far %d  (slots %d)  %.0fs'%(rk[j+1],CE.used,u1,time.time()-t0))
+        if j%8==7 or j==ns-1 or CE.count+CE.used!=u0: log('  r=%.2f  negative directions so far %d  (slots %d, now %d)  %.0fs'%(rk[j+1],CE.count+CE.used,u1,CE.used,time.time()-t0))
     return fin
 def snap(r):
     """radii moved to the nearest edges of the master mesh of flowerr.py (cells of the master mesh that stick out of a strip would force the polynomials to be extrapolated)"""
@@ -393,11 +419,16 @@ if __name__=='__main__':
     if MODE=='final':
         # cell3.py final s hfac DIR "t1:w1,t2:w2" (as for final9.py):  LOAD = result of the last stage ; the two functionals of Lemma 6 for the region outside, the weights of the functionals, and the count
         from tail9 import corner;import tail17;bound=lambda R:tail17.bound(os.environ['WAKE9'],R)
-        q=np.load(os.environ['LOAD']);S=DD(q['S'],q['Sl']);g=q['th'];R=float(q['r']);nB=int(q['nB']);ns_=int(q['nslot']);beta=q['beta']*(1-1e-3);N=len(S)-nB;m=sd+1;nc=len(g)-1;nF=nB-ns_;assert N==2*m*nc+nc+1 and int(q['H'])==1;CE.nslot=ns_;CE.used=int(q['neg']);P=bound(R)
+        q=np.load(os.environ['LOAD']);S=DD(q['S'],q['Sl']);g=q['th'];R=float(q['r']);nB=int(q['nB']);ns_=int(q['nslot']);beta=(np.load(os.environ['BETA'])['beta'] if os.environ.get('BETA') else q['beta'])*(1-1e-3);N=len(S)-nB;m=sd+1;nc=len(g)-1;nF=nB-ns_;assert N==2*m*nc+nc+1 and int(q['H'])==1;CE.nslot=ns_;CE.used=int(q['neg']);CE.count=int(q['count']) if 'count' in q.files else 0;P=bound(R)
         for a in sys.argv[5].split(','): t,w=[float(v) for v in a.split(':')];n=int(abs(g*(np.sqrt(R) if t>3.2 else 1)-t).argmin());c=FT*w*corner(R,g[n],P);i=np.array([2*m*nc+n]);S[i,i]=S[i,i]+c;log('tail term %.3g psi^2 at theta = %.4g (theta sqrt(R) = %.3g)'%(c,g[n],g[n]*np.sqrt(R)))
-        i=np.arange(N,N+nF);S[i,i]=S[i,i]-1/(2*beta);ok=np.r_[np.where(np.diag(S.h)[:N]!=0)[0],np.arange(N,N+nB)];B=schur(S[np.ix_(ok,ok)],len(ok)-nB,CE).d();d=1/np.sqrt(abs(np.diag(B)));w=np.linalg.eigvalsh(B*d[:,None]*d);neg=int((w<1e-9).sum());log('R = %.6g: %d negative directions in slots, %d functionals ; the last matrix (%d) has %d negative eigenvalues (allowed: %d), next to 0: %s'%(R,CE.used,nF,nB,neg,nF,' '.join('%.3g'%v for v in w[np.argsort(abs(w))[:5]])));log('CONDITION (A) '+('HOLDS' if neg<=nF else 'IS NOT PROVED: %d directions left'%(neg-nF)))
+        i=np.arange(N,N+nF);S[i,i]=S[i,i]-1/(2*beta);ok=np.r_[np.where(np.diag(S.h)[:N]!=0)[0],np.arange(N,N+nB)];B=schur(S[np.ix_(ok,ok)],len(ok)-nB,CE).d();d=1/np.sqrt(abs(np.diag(B)));w=np.linalg.eigvalsh(B*d[:,None]*d);neg=CE.count+int((w<1e-9).sum());log('R = %.6g: %d negative directions counted, %d in slots, %d functionals ; together with those of the last matrix (%d): %d (allowed: %d), eigenvalues next to 0: %s'%(R,CE.count,CE.used,nF,nB,neg,nF,' '.join('%.3g'%v for v in w[np.argsort(abs(w))[:5]])));log('CONDITION (A) '+('HOLDS' if neg<=nF else 'IS NOT PROVED: %d directions left'%(neg-nF)))
     if MODE=='run':
         S0=None;LD=os.environ.get('LOAD')
-        if LD: q=np.load(LD);assert abs(q['r']-RA)<1e-9*RA;S0=(DD(q['S'],q['Sl']),q['th'],int(q['H']));CE.used=int(q['neg']);assert int(q['nB'])==CE.nf
-        def get(j): q=np.load(name(j));assert np.allclose(q['th'],thg[j]) and abs(q['rb']/rk[j+1]-1)<1e-12;return [DD(a,b) for a,b in zip(q['c'],q['cl'])]
-        S,g,H=run3(CE,rk,thg,S0,get);np.savez(os.environ['SAVE'],S=S.h,Sl=S.l,th=g,H=H,neg=CE.used,r=RB,nB=CE.nf,nslot=CE.nslot,beta=CE.fun.beta if CE.fun is not None else np.zeros(0));log('stored: %d negative directions in slots'%CE.used)
+        if LD:
+            q=np.load(LD);assert abs(q['r']-RA)<1e-9*RA;S0=DD(q['S'],q['Sl']);ad=CE.nslot-int(q['nslot']);CE.used=int(q['neg']);CE.count=int(q['count']) if 'count' in q.files else 0;assert ad>=0 and int(q['nB'])+ad==CE.nf
+            if ad: S0=S0.pad(((0,ad),)*2);iq=np.arange(len(S0)-ad,len(S0));S0[iq,iq]=S0[iq,iq]+1.                 # more slots:  + s^2
+            S0=(S0,q['th'],int(q['H']))
+        def get(j):
+            q=np.load(name(j));assert np.allclose(q['th'],thg[j]) and abs(q['rb']/rk[j+1]-1)<1e-12;m2=4*(sd+1)*(2*K1F(rk[j])+1)*2+4*(2*K1F(rk[j])+1)+CE.nf;ad=m2-q['c'].shape[1];assert ad>=0;c=[DD(a,b) for a,b in zip(q['c'],q['cl'])]          # (the cells may have been stored with fewer slots)
+            return [v.pad(((0,ad),)*2) for v in c] if ad else c
+        S,g,H=run3(CE,rk,thg,S0,get);np.savez(os.environ['SAVE'],S=S.h,Sl=S.l,th=g,H=H,neg=CE.used,count=CE.count,r=RB,nB=CE.nf,nslot=CE.nslot,beta=CE.fun.beta if CE.fun is not None else np.zeros(0));log('stored: %d negative directions counted, %d in slots'%(CE.count,CE.used))

@@ -1,6 +1,9 @@
 /* 915: residuals of the approximate solutions x_b (b = 0..nb-1):  g = strong form of  L x + d d_tau ubar - e ,  e(z) = nu int om(m) om(z) , at Gauss nodes, with majorants (see rg.c, whose static functions and conventions are used).
    L is the linearisation at the orbit ubar.  Flow 1 = orbit (groups gi,gd, explicit part), flow 2 = x_b (groups ci,cd ; explicit part: a combination of the tangent vectors of the explicit wake), flow 3 = mode m_b (viscous term only). */
 #include "rg.c"
+#ifndef GRT
+#define GRT float                              /* storage of the residual (double for the steady harmonic far out) */
+#endif
 #define NCM (2*KM+1)
 typedef struct {int m,nxi,nrho,nlow;const real*xg,*RT,*RH,*S2,*C2,*ET,*EA,*EL,*SA,*CA;const double*MR,*MA,*ME,*rhoV,*cr;} Env;       /* cr: (NE,2) centre and half width of the cells in rho */
 typedef struct {V*F,*W,*VS;double*mj;char act[64];} Flow;
@@ -97,7 +100,7 @@ static int last(const char*act){int L=0;for(int k=0;k<=KM;k++)if(act[k?2*k-1:0]|
 void rgcert(int m,int nxi,int NE,const real*xg,const real*RT,const real*RH,const real*S2,const real*C2,const real*ET,const real*EA,const real*EL,const real*SA,const real*CA,const double*MR,const double*MA,const double*ME,const double*cr,int nrho,const double*rhoV,int nlow,
   int ng,const long*gi,const void**gd,const real*XT,const real*PQ,const double*MX,const double*PA,
   int nb,int ngc,const long*ci,const void**cd,const real*XTc,const real*PQc,const double*MXc,const double*PAc,int ngm,const long*mi,const void**md_,const real*chi,const double*chm,
-  double Om,const double*dOm,int nk,const int*ko,const int*NG,float**Gr,double*er,double*ax,double*axe,double*out,double*fe,const int*fcell,const double*Rend,const double*rl,const double*gw,int KO,const real*LW,double Lam,double Nu,double cv3,double cw3)
+  double Om,const double*dOm,int nk,const int*ko,const int*NG,GRT**Gr,double*er,double*ax,double*axe,double*out,double*fe,const int*fcell,const double*Rend,const double*rl,const double*gw,int KO,const real*LW,double Lam,double Nu,double cv3,double cw3)
 /* flow 3 enters as  cv3 (viscous term) + cw3 Theta_x W ; residuals of approximate solutions: 1, 0 ; Riesz representatives in the test norm: eta, -C0 (k > 0) */
 /* chi: (NE,m,3) cut-off of the vorticity of flow 3 and its two derivatives in rho ; chm: (NE,2,nrho,3) majorants */
 /* Gr[b*nk+i]: (2, NG[i]*m, nxi*m) ; er: (nb,nk,NE,nxi) ; ax: (nb,nk,NE*m,4) ; axe: (nb,nk,NE,2) ; out: (nb,KO+1,NE,nxi) ; fe: (nb,nk,2,m,nxi*m) */
@@ -119,7 +122,7 @@ void rgcert(int m,int nxi,int NE,const real*xg,const real*RT,const real*RH,const
       for(int i=0;i<nk;i++)
       {
         int k=ko[i];double*er_=er+(((size_t)b*nk+i)*NE+e)*nxi;for(int n=0;n<nxi;n++)er_[n]=0;double*ax_=ax+(((size_t)b*nk+i)*NE+e)*m*4;memset(ax_,0,sizeof(double)*m*4);double*axe_=axe+(((size_t)b*nk+i)*NE+e)*2;axe_[0]=axe_[1]=0;
-        if((r_>=Rend[k]*(1-1e-12)&&k>0)||e>=NG[i])continue;float*G=Gr[(size_t)b*nk+i];
+        if((r_>=Rend[k]*(1-1e-12)&&k>0)||e>=NG[i])continue;GRT*G=Gr[(size_t)b*nk+i];
         for(size_t z=0;z<SW;z++)
         {
           V sr=set1(0.),si=set1(0.);

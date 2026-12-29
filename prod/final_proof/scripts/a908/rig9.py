@@ -94,12 +94,14 @@ def walld(O,k,a,b_):
         for ic,c in enumerate(G['comp']):
             if (c+1)//2==k: f=1. if k==0 else (2**-.5 if c%2 else -1j*2**-.5);o=o+sg*f*np.einsum('nsj,nj->ns',G['BX'][b_].astype(float),np.array([G['D'][a,b_][ic][0][G['jx'][n]:G['jx'][n]+PD+1-b_] for n in range(O.nxi)]).astype(float)).ravel()
     return o
+W0F=[float(v) for v in os.environ.get('W0FAR','0,0').split(',')]                        # harmonic 0, 915 section 4: W0FAR = R_s , c_x :  int_{r>R_s} w_0 (zeta_xx^2 + zeta_xy^2) <= c_x |z|_+^2  (run xx) ; Hardy constant 6.25 for the weight w_1 = delta eps_0
+def w1far(r): q=np.maximum(r/400.,1.);return .2*20.*(q**.8-1-.8*np.log(q))
 def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
     XG_=O.xg.astype(float)
     """gk: nodal values on the cells inside R_k ; er: rms bounds of the defect per cell ; ff: r f_{k,r} Theta_x at the nodes of the first cell outside ; Outer2: int_{r>R_k} |f_k|^2 dA ; TF: geometry tables at the nodes sf"""
     g_=next(g for g in O.G if any((c+1)//2==k for c in g['comp']));BXF=[b.astype(float) for b in g_['BX']];jx=g_['jx'];kn=O.kn;nx=O.nxi;hx=1/nx;E_=gk.shape[0]//m;h=np.diff(kn[:E_+1]);R=float(np.exp(kn[E_]));odd=k%2;M2=nx*m;wx=np.tile(w_,nx)*hx/2;i0=g_['i0'][:E_];assert abs(R-O.R[k])<1e-9*R and i0.min()>=0
     B0=g_['BR'][0][:E_].astype(float);hi=int(np.argmin(abs(g_['ks']-kn[E_])));lo=2;NR=g_['NR']
-    if k==0: assert hi==len(g_['ks'])-1;hi=NR                                   # harmonic 0: all splines up to the end of the mesh (R1 and its derivative are then small there)
+    if k==0 and hi==len(g_['ks'])-1: hi=NR                                   # harmonic 0: all splines up to the end of the mesh (R1 and its derivative are then small there)
     ab=np.zeros((PD+1,NR));b=np.zeros((NR,M2),complex)
     for e in range(E_):
         Bw=B0[e]*(w_*h[e]/2)[:,None];Q=Bw.T@B0[e];b[i0[e]:i0[e]+PD+1]+=Bw.T@gk[e*m:e*m+m]

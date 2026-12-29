@@ -1,0 +1,31 @@
+boxa stage 5 cells done Tue Dec 29 15:30:36 EST 2026
+R = 9.57257e+08: M IS POSITIVE
+boxa finished Tue Dec 29 15:31:24 EST 2026
+boxb stage 1 cells done Tue Dec 29 15:31:41 EST 2026
+boxb stage 2 cells done Tue Dec 29 15:32:14 EST 2026
+boxb stage 3 cells done Tue Dec 29 15:33:40 EST 2026
+boxb stage 4 cells done Tue Dec 29 15:36:28 EST 2026
+boxb stage 5 cells done Tue Dec 29 15:40:59 EST 2026
+R = 9.57257e+08: M IS POSITIVE
+boxb finished Tue Dec 29 15:41:35 EST 2026
+eta2 stage 1 cells done Tue Dec 29 15:41:55 EST 2026
+eta2 stage 2 cells done Tue Dec 29 15:42:11 EST 2026
+eta2 stage 3 cells done Tue Dec 29 15:42:39 EST 2026
+eta2 stage 4 cells done Tue Dec 29 15:44:17 EST 2026
+eta2 stage 5 cells done Tue Dec 29 15:47:20 EST 2026
+eta2: elimination stopped in stage 5: RuntimeError: a pivot is not positive
+xy stage 1 cells done Tue Dec 29 15:47:57 EST 2026
+xy stage 2 cells done Tue Dec 29 15:48:12 EST 2026
+xy stage 3 cells done Tue Dec 29 15:48:37 EST 2026
+xy stage 4 cells done Tue Dec 29 15:50:22 EST 2026
+xy stage 5 cells done Tue Dec 29 16:00:00 EST 2026
+R = 9.57257e+08: M IS POSITIVE
+xy finished Tue Dec 29 16:00:58 EST 2026
+K0C Tue Dec 29 16:00:58 EST 2026
+eta3 stage 1 cells done Tue Dec 29 16:09:39 EST 2026
+eta3 stage 2 cells done Tue Dec 29 16:09:55 EST 2026
+eta3 stage 3 cells done Tue Dec 29 16:10:24 EST 2026
+eta3 stage 4 cells done Tue Dec 29 16:11:56 EST 2026
+eta3 stage 5 cells done Tue Dec 29 16:14:47 EST 2026
+R = 9.57257e+08: M IS NOT PROVED TO BE POSITIVE: a pivot is not positive
+eta3 finished Tue Dec 29 16:15:19 EST 2026

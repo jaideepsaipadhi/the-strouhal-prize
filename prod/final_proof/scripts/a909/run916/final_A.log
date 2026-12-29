@@ -1,0 +1,4 @@
+tail term 1.41e-12 psi^2 at theta = 0.005469 (theta sqrt(R) = 169)
+tail term 4.92e-16 psi^2 at theta = 1.05 (theta sqrt(R) = 3.25e+04)
+R = 9.57257e+08: 34 negative directions counted, 0 in slots, 35 functionals ; together with those of the last matrix (83): 35 (allowed: 35), eigenvalues next to 0: 0.0416 0.248 0.357 0.448 0.494
+CONDITION (A) HOLDS
