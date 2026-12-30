@@ -11,7 +11,7 @@ Units: the cylinder is |x| ≤ 1, the stream at infinity is e₁. Re = 50 means 
 
 such that u has the period 2π/Ω in time and **does depend on time**. It has the symmetry of the vortex street: a shift by half a period is the reflection at the axis y = 0.
 
-**Status, 30 December, 00:30.** The theorem is not proved yet. The last computations (steps 4, 7 and 9 below) are still running. The numbers marked @@ will come from them. (STATUS)
+**Status, 30 December 2026.** Every step of the table in §3 is done, and all numbers in it are upper bounds. So this is a complete proof as far as I can tell. But nobody else has checked it yet, neither the lemmas nor the programs. Until that has happened it should be treated as a draft.
 
 ## 2. The idea in five lines
 - ū is an explicit flow: 17 harmonics in time, each a spline, with explicit formulas far from the cylinder. It satisfies the equations up to a residual F(ū) that is very small in the right norm.
@@ -30,22 +30,23 @@ such that u has the period 2π/Ω in time and **does depend on time**. It has th
 | 4 | **(A) holds** with 35 functionals | 916 | `cell3.py`, `osc8.py`, `mode8.py` |
 | 5 | the flow ū, explicit wake | 910, 912 §9, 914 §2 | `orb9.py` |
 | 6 | **‖F(ū)‖ ≤ 2.04·10⁻⁷** | 913, 914 | `rig9.py` |
-| 7 | (B), (C): the 35 solutions, @@R@@ | 915 | `cert9.py`, `rigc.py` |
+| 7 | (B), (C): the 35 solutions, **R ≤ 0.2053** | 915 | `cert9.py`, `rigc.py` |
 | 8 | five quadratic forms, one per group of constants | 917 §4 | `cellm.py` |
 | 9 | norms of the explicit part | 917 §3 | `xn17.py`, `modes17.py` |
-| 10 | **b ≤ @@B@@**, so 4b‖F(ū)‖ ≤ @@Q@@ < 1 | 917 | `close18.py` |
+| 10 | **b ≤ 1.057·10⁶**, so 4b‖F(ū)‖ ≤ 0.863 < 1 | 917 | `close18.py` |
 
 ## 4. Why the solution depends on time
-The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square over a period, whole exterior). The correction w = u − ū satisfies ‖w̃‖₂ ≤ @@W@@. So u is not steady.
+The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square over a period, whole exterior). The correction w = u − ū satisfies ‖w̃‖₂ ≤ 7.1·10⁻⁴. So u is not steady.
 
 ## 5. What has been checked twice
 - The form of (A): the pointwise formula against the definition by spectral differentiation (`identity909.py`), 15 digits.
 - The cells: against exact values of the form for smooth fields, one to two per cent apart, always on the right side.
 - The residual of ū: guaranteed upper bound against lower bounds from test fields, 14 to 29 per cent apart (913 §4), and against the discrete equations of the solver (914 §6).
 - The residual of the x_i: against a polarisation of the kernel for ū, and against the identity Lx = ∂_τF(ū) for x = ∂_τū (915 §3).
-- The norms of the explicit part: two programs that share no code (`xn17.py`, `xf17.py`).
+- The norms of the explicit part: two programs that share no code (`xn17.py`, `xf17.py`) agree in 13 digits for the final solutions.
+- The part of Lemma 2 of 915 against the exact dual norm on the corresponding test fields: 1.73·10⁻³ and 1.67·10⁻³.
 
 ## 6. What a referee should know
 - Everything numerical is done with floating-point numbers and explicit bounds for the rounding errors, not with interval arithmetic throughout. The bounds assume the IEEE standard. Ball arithmetic (`flint`) is used for the tables of the geometry and of the explicit wake.
-- The last inequality (`close18.py`) is evaluated in double precision without error bounds. It is a formula with about 60 operations on positive numbers, and its margin is @@M@@ per cent.
+- The last inequality (`close18.py`) is evaluated in double precision without error bounds. It is a formula with about 60 operations on positive numbers, and its margin is 14 per cent.
 - The programs have not been checked by a second person.

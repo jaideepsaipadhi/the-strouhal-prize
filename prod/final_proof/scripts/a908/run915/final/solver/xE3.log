@@ -1,0 +1,7 @@
+iter: degree 11, lines 417, block 366, nodes 4060 x 520, harmonics [9, 10, 11]
+rows of the other harmonics, the functionals and the explicit parts (129s)
+factors 540s, largest entry of U-factor 3.2e+00, 5.9 GB
+step 0: rows by harmonic 8.75e-05 1.03e-05 1.95e-06 (878s)
+   solve 15s, |swirl| 1.6e-12, |w| 0.0e+00
+   change by harmonic (max, weighted) 6.5e-05 1.7e-05 5.0e-06 ; frequency 0.00e+00 ; |par| 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; spline part for r > 1e5: - , r > 1e6: - (894s)
+ALLDONE

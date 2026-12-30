@@ -1,6 +1,7 @@
 """916 par. 5: guaranteed error of the replacement of the functionals by polynomials on the cells (cell3.py), including the harmonics that are left out.
    S = 2 sum_i beta_i sum_cells q_i^2 r^2 |cell|  ( q_i >= |nu chi om_i - polynomial| , amplitudes summed over the harmonics )   must satisfy   S <= kappa KFU eta nu ,  kappa = 1e-3 .
- Between r = R2 = 3000.56 and 10147 the cut-off chi is a polynomial of degree 5 in ln r on every strip.  So the interpolation error of chi om_i is at most (1 + Lambda^2) sup |om_i - P| for every polynomial P of degree NM-6 in ln r and NM-1 in theta ;
+ Between r = R2 = 3000.56 and 10147 the cut-off chi is a polynomial of degree 5 in ln r on every strip.  So chi om_i - I(chi om_i) = f - I f with f = chi (om_i - P) for every polynomial P of degree NM-6 in ln r and NM-1 in theta (I: interpolation at the NM x NM Gauss points) ;
+ and the square root of the mean square of f - I f over the cell is at most 2 sup |f| , because the Gauss rule is exact for |I f|^2 .  Only mean squares enter S .
  here P is the interpolation of om_i at (NM-5) x NM Gauss points.     usage: in the environment of a stage of the cells:  python3 mode8.py s hfac OUT"""
 import sys;from cell3 import *
 import flowerr
@@ -15,7 +16,7 @@ if __name__=='__main__':
     MO=flowerr.FlowErr.__new__(flowerr.FlowErr);MO.kn=FE.kn;MO.K2=FE.K2;Ob=O.__class__.__new__(O.__class__);Ob.__dict__.update(O.__dict__);MO.O=Ob;Ob.T=T;Ob.G=[]
     dct=lambda z,c:dict(c=c[None],rk=z['rk'],nxi=z['nxi'],PD=z['PD'],rc=z['rc'],w=np.zeros(1))
     base_=[Ob.group(dct(z,abs(C).max(0)+1e-30*(abs(C).max((0,1,2))>0))) for z,C in X]                                                # tables of the knots, all components
-    log('modes: %d, groups %s (%.0fs)'%(nM,[(list(g['comp']),g['NR']) for g in base_],time.time()-t0));LAM=1+tab('L',NM)**2;S=np.zeros((len(rk)-1,nM));V=np.linalg.inv(legvander(leggauss(NM)[0],NM-1));g=leggauss(NM)[0];W=1e99
+    log('modes: %d, groups %s (%.0fs)'%(nM,[(list(g['comp']),g['NR']) for g in base_],time.time()-t0));LAM=2.;S=np.zeros((len(rk)-1,nM));V=np.linalg.inv(legvander(leggauss(NM)[0],NM-1));g=leggauss(NM)[0];W=1e99
     use=[j for j in range(len(rk)-1) if RR[0]<=rk[j]<RR[1] and np.log(rk[j])<MF.b];EXT={};N3=NM-5;V3=np.linalg.inv(legvander(leggauss(N3)[0],N3-1));g3=leggauss(N3)[0]
     chi=lambda r:(lambda x:1-x**3*(10-15*x+6*x*x))(np.clip(np.log(r/CHK_[0])/np.log(CHK_[1]/CHK_[0]),0,1))
     DCH={j:((1-chi(rk[j+1])) if rk[j]<CHK_[0] else chi(rk[j]) if rk[j+1]>CHK_[1] else 0.) if rk[j+1]>R2 else None for j in use}                    # a strip that contains an end of the cut-off: chi differs from the polynomial 1 or 0 by at most this

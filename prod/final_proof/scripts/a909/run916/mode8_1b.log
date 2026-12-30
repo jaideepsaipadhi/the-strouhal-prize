@@ -1,0 +1,39 @@
+modes: 35, groups [([np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)], 1172), ([np.int32(5), np.int32(6), np.int32(7), np.int32(8), np.int32(9), np.int32(10)], 1037)] (3s)
+strips in the range of the cut-off: 
+strips 18 ; harmonics above K1 carried: [()] (3s)
+modes 0..0: S 4.02e-09 , largest strip 1.0e-09 at r=39.86 ; largest error / largest |om| in a strip 6.0e-05 ; total so far 4.02e-09  20s
+modes 1..1: S 1.07e-10 , largest strip 4.7e-11 at r=11.41 ; largest error / largest |om| in a strip 1.9e-04 ; total so far 4.12e-09  37s
+modes 2..2: S 6.36e-11 , largest strip 1.4e-11 at r=11.41 ; largest error / largest |om| in a strip 4.9e-04 ; total so far 4.19e-09  60s
+modes 3..3: S 8.14e-11 , largest strip 3.0e-11 at r=11.41 ; largest error / largest |om| in a strip 3.5e-05 ; total so far 4.27e-09  77s
+modes 4..4: S 1.36e-10 , largest strip 7.1e-11 at r=11.41 ; largest error / largest |om| in a strip 3.9e-05 ; total so far 4.40e-09  95s
+modes 5..5: S 3.21e-10 , largest strip 2.4e-10 at r=11.41 ; largest error / largest |om| in a strip 6.0e-05 ; total so far 4.72e-09  114s
+modes 6..6: S 9.06e-11 , largest strip 3.8e-11 at r=11.41 ; largest error / largest |om| in a strip 4.7e-05 ; total so far 4.81e-09  136s
+modes 7..7: S 5.55e-10 , largest strip 4.3e-10 at r=11.41 ; largest error / largest |om| in a strip 1.3e-04 ; total so far 5.37e-09  157s
+modes 8..8: S 7.53e-10 , largest strip 4.8e-10 at r=11.41 ; largest error / largest |om| in a strip 1.6e-04 ; total so far 6.12e-09  175s
+modes 9..9: S 1.61e-12 , largest strip 4.0e-13 at r=11.41 ; largest error / largest |om| in a strip 4.1e-04 ; total so far 6.12e-09  193s
+modes 10..10: S 1.94e-12 , largest strip 5.5e-13 at r=11.41 ; largest error / largest |om| in a strip 2.5e-04 ; total so far 6.13e-09  212s
+modes 11..11: S 6.30e-10 , largest strip 3.7e-10 at r=11.41 ; largest error / largest |om| in a strip 1.8e-04 ; total so far 6.75e-09  229s
+modes 12..12: S 1.43e-09 , largest strip 1.1e-09 at r=11.41 ; largest error / largest |om| in a strip 2.8e-04 ; total so far 8.19e-09  248s
+modes 13..13: S 6.99e-10 , largest strip 2.4e-10 at r=9.834 ; largest error / largest |om| in a strip 1.7e-04 ; total so far 8.89e-09  284s
+modes 14..14: S 6.02e-10 , largest strip 2.6e-10 at r=11.41 ; largest error / largest |om| in a strip 3.2e-04 ; total so far 9.49e-09  319s
+modes 15..15: S 2.00e-09 , largest strip 9.1e-10 at r=11.41 ; largest error / largest |om| in a strip 3.7e-04 ; total so far 1.15e-08  356s
+modes 16..16: S 1.66e-10 , largest strip 6.9e-11 at r=11.41 ; largest error / largest |om| in a strip 2.7e-04 ; total so far 1.17e-08  391s
+modes 17..17: S 9.89e-11 , largest strip 3.4e-11 at r=11.41 ; largest error / largest |om| in a strip 1.9e-04 ; total so far 1.18e-08  427s
+modes 18..18: S 3.48e-09 , largest strip 2.2e-09 at r=11.41 ; largest error / largest |om| in a strip 5.1e-04 ; total so far 1.52e-08  462s
+modes 19..19: S 6.04e-09 , largest strip 4.8e-09 at r=11.41 ; largest error / largest |om| in a strip 6.7e-04 ; total so far 2.13e-08  497s
+modes 20..20: S 2.64e-09 , largest strip 2.1e-09 at r=11.41 ; largest error / largest |om| in a strip 6.1e-04 ; total so far 2.39e-08  533s
+modes 21..21: S 6.57e-09 , largest strip 2.6e-09 at r=11.41 ; largest error / largest |om| in a strip 4.9e-04 ; total so far 3.05e-08  568s
+modes 22..22: S 3.17e-08 , largest strip 1.9e-08 at r=11.41 ; largest error / largest |om| in a strip 7.5e-04 ; total so far 6.22e-08  590s
+modes 23..23: S 4.50e-09 , largest strip 1.4e-09 at r=11.41 ; largest error / largest |om| in a strip 4.5e-04 ; total so far 6.67e-08  607s
+modes 24..24: S 1.66e-08 , largest strip 9.2e-09 at r=11.41 ; largest error / largest |om| in a strip 6.7e-04 ; total so far 8.32e-08  625s
+modes 25..25: S 3.28e-09 , largest strip 2.3e-09 at r=11.41 ; largest error / largest |om| in a strip 8.4e-04 ; total so far 8.65e-08  642s
+modes 26..26: S 1.25e-08 , largest strip 7.3e-09 at r=11.41 ; largest error / largest |om| in a strip 1.1e-03 ; total so far 9.90e-08  659s
+modes 27..27: S 1.04e-08 , largest strip 8.4e-09 at r=11.41 ; largest error / largest |om| in a strip 1.4e-03 ; total so far 1.09e-07  676s
+modes 28..28: S 9.12e-09 , largest strip 6.1e-09 at r=11.41 ; largest error / largest |om| in a strip 1.2e-03 ; total so far 1.19e-07  694s
+modes 29..29: S 1.17e-08 , largest strip 5.7e-09 at r=11.41 ; largest error / largest |om| in a strip 1.0e-03 ; total so far 1.30e-07  712s
+modes 30..30: S 7.47e-09 , largest strip 3.4e-09 at r=11.41 ; largest error / largest |om| in a strip 1.1e-03 ; total so far 1.38e-07  729s
+modes 31..31: S 1.21e-09 , largest strip 6.1e-10 at r=11.41 ; largest error / largest |om| in a strip 1.0e-03 ; total so far 1.39e-07  747s
+modes 32..32: S 1.08e-09 , largest strip 8.2e-10 at r=11.41 ; largest error / largest |om| in a strip 1.5e-03 ; total so far 1.40e-07  764s
+modes 33..33: S 8.26e-10 , largest strip 5.1e-10 at r=11.41 ; largest error / largest |om| in a strip 1.1e-03 ; total so far 1.41e-07  782s
+modes 34..34: S 2.80e-09 , largest strip 1.8e-09 at r=11.41 ; largest error / largest |om| in a strip 1.8e-03 ; total so far 1.44e-07  799s
+S = 1.436e-07 ; allowed kappa KFU eta nu = 1.200e-08

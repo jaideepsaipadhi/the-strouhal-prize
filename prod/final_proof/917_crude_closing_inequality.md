@@ -1,6 +1,6 @@
 # 917 — The closing inequality with guaranteed constants
 
-**Status.** Lemmas 1–12 are proved by hand. @@STATUS@@
+**Status.** Lemmas 1–17 are proved by hand. Every constant is an upper bound. With the results of 914, 915 and 916 **the closing inequality holds: 4b‖F(ū)‖ ≤ 0.863 < 1** (§8). The programs have not been checked by a second person.
 
 ## 1. What this document does
 The closing inequality of 912 had about 25 constants, all of them floating-point numbers. Here it is proved again so that every constant is either estimated by hand, or follows from a quadratic form that is shown to be positive with the cells of 916.
@@ -19,7 +19,7 @@ After that the constants may be crude. Most of the t_j are 3 to 6 times larger t
 ‖σ‖_W² = ην‖∇σ‖² + C₀‖σ̃‖². G is a bound of ‖∇v‖₂, and y² splits into the parts of the reserve.
 
 ## 2. How the terms add
-**Lemma 1.** Let N(σ) = ⟨T,∇σ⟩ + ⟨h,σ̃⟩. Then |N(σ)| ≤ (½‖T_*‖₂²·2/(ην) + ‖h‖₂²/C₀)^{1/2}‖σ‖_W, where T_* is the symmetric trace-free part of T. If T = T_s + T̃ is split into its steady and its oscillating part, then ‖T_*‖₂² is the sum of the two squares. If T = Σθ_iT with functions θ_i ≥ 0, Σθ_i = 1, then ‖T‖₂² = Σ‖θ_i^{1/2}T‖₂².
+**Lemma 1.** Let N(σ) = ⟨T,∇σ⟩ + ⟨h,σ̃⟩. Then |N(σ)| ≤ (‖T_*‖₂²/(2ην) + ‖h‖₂²/C₀)^{1/2}‖σ‖_W, where T_* is the symmetric trace-free part of T. If T = T_s + T̃ is split into its steady and its oscillating part, then ‖T_*‖₂² is the sum of the two squares. If T = Σθ_iT with functions θ_i ≥ 0, Σθ_i = 1, then ‖T‖₂² = Σ‖θ_i^{1/2}T‖₂².
 
 *Proof.* Only the strain e(σ) sees T, and ‖e(σ)‖₂² = ½‖∇σ‖₂². So |⟨T,∇σ⟩| ≤ 2^{−1/2}‖T_*‖₂‖∇σ‖₂. The rest is the Cauchy–Schwarz inequality; the steady and the oscillating part of ∇σ are orthogonal. ∎
 
@@ -32,7 +32,7 @@ For a product u⊗v + v⊗u in two dimensions |T_*| = 2^{1/2}|u||v|, and for v�
 
 *Proof.* Xc = Σ(Oc)_ay_a. Use the triangle inequality and Cauchy–Schwarz, first in the sum over a ≥ 3 at each point, then in the three parts. ∎
 
-Two directions dominate: the L² norms of the y_a are 1,278, 309, 23, 14, … The first one is the slowly decaying amplitude of the vortex street. Its frequency change is 6.42, all others together have 0.2.
+Two directions dominate: the L² norms of the y_a are 1,336, 332, 44, 16, … The first one is the slowly decaying amplitude of the vortex street. Its frequency change is 6.68, all others together have 0.27.
 
 **The functionals.** e_i(z) = ∫L_iω(z), L_i = νχω_i.
 
@@ -46,20 +46,22 @@ Two directions dominate: the L² norms of the y_a are 1,278, 309, 23, 14, … Th
 
  ‖f‖₂ ≤ (Gauss sum of f²)^{1/2} + (Σ|cell|·(interpolation error)²)^{1/2},
 
-because a Gauss rule with 8 points is exact for the square of the interpolant. In time 48 points are exact, since f² has the degree 44. The maximum over the time is bounded with the second derivative, whose size follows from the amplitudes. The errors are below 10⁻⁶ of the values. Beyond r = 12,441 only the steady part is left, apart from potential tails below 10⁻⁶; it is computed in the same way up to r = 2·10¹¹. The explicit parts of the x_i start at r = 1.9·10⁸. They are the derivatives of the explicit wake with respect to its constants, and `xfar17.py` bounds them for all r at once, like `maj17.py` below.
+because a Gauss rule with 8 points is exact for the square of the interpolant. In time 48 points are exact, since f² has the degree 44. The maximum over the time is bounded with the second derivative, whose size follows from the amplitudes. The errors are below 10⁻⁶ of the values. Beyond r = 12,441 only the steady part is left, apart from potential tails below 10⁻⁶; it is computed in the same way up to r = 2·10¹¹. The explicit part of the x_i is switched on around r = 3·10⁹; for r < 1.8·10⁸ it is below 10⁻³⁰. It is the derivative of the explicit wake with respect to its strength, and `xfar17.py` bounds it for all r at once, like `maj17.py` below.
 
 | | bound |
 |---|---|
-| A₁, A₂, A₃ | 204.7, 77.2, 5.1 |
-| ζ₄ | **218.8** |
-| D = (Σβ_id_i²)^{1/2} | 6.4231 |
-| ‖∂_τXc‖₂ | 498.9 |
-| D₂ | **3,205** |
-| sup M^{1/2} = sup ∣Xc∣ | **85.73** |
-| r > 12,441: r^{1/2}∣X_s∣, r∣B∣ (X_s = (A,B)) | 17.5, 2.0; for r > 1.9·10⁸: 44, 103 |
+| A₁, A₂, A₃ | 213.2, 81.4, 5.2 |
+| ζ₄ | **228.2** |
+| D = (Σβ_id_i²)^{1/2} | 6.682 |
+| ‖∂_τXc‖₂ | 518.8 |
+| D₂ | **3,466** |
+| sup M^{1/2} = sup ∣Xc∣ | **89.96** |
+| r > 12,441: r^{1/2}∣X_s∣, r∣B∣ (X_s = (A,B)) | 18.7, 2.07; for r > 1.9·10⁸: 44, 103 |
 | r > 12,441: ‖X_s(x,·)‖₂ | 1.7 |
 
-@@GRAM@@
+(`xsum17.py` adds up the ranges of r. The L⁴ norm contains the part r > 2·10¹¹. An independent program, `xf17.py`, gives the same Gauss sums in 13 digits, and 87.8 for the largest value of |Xc| at the Gauss points.)
+
+For the functionals `modes17.py` does the same, with the weights β of 916. It gives N₀ = 1.319, N₁ = 0.856, N₂ = 0.782 and N₃ = 0.0015, so **E ≤ 12.05** and **C_e ≤ 22.1**.
 
 ## 4. One quadratic form for all constants
 Let q_j be nonnegative quadratic forms of v = Jz and t_j > 0. If
@@ -107,7 +109,7 @@ It remains to show ην|∇g|² + (C₀+0.04γ_kkΩ)|g|² ≥ κ_S(1+γ_k²)w|g|
 | | | ∫(ηa)², ∫(ηb)² | 1.1·10⁷, 5.1·10⁵ | |
 | | | ∫a²∣∇η∣², ∫b²∣∇η∣² | 22, 1.43 | |
 
-(The factor belongs to t_j^{1/2}. The quantities are defined in §6 and §7.)
+(The factor belongs to t_j^{1/2}. The quantities are defined in §6 and §7. In the run of the cells M was a table with slightly rounded values. The final solutions exceed it by at most the factor 1.0752, so 5.17·10⁷ is used for the last number of the first group.)
 
 **The flow far out.** For r > 2,600 the cells use the steady part of the flow. The tails of its harmonics 1 to 3 change M by at most 2·10⁻³ of the reserve (`osctail.py`, as in Lemma 9 of 916). The harmonics of z are then independent. For k ≥ 1 the form is positive at every point: there |S₀| ≤ 10⁻³ (`osc8.py`), and |v_k| ≤ 1.23|z_k| + ε|∇φ_k|, so κ_S|S₀||v_k|² is below C₀|z_k|² + δε|∇φ_k|².
 
@@ -164,25 +166,26 @@ are finite. For H = θa² they are at most μ²y², 2μGy, 2μGy, 2^{1/2}μGy an
 ## 6. The steady part beyond a box
 As in 912 let ζ = 1 − A(x)B(y) with the box p, q = 100, 300 and s, t = 20, 200, and V = ∇^⊥(ζχ). By Lemma 2 of 912 V solves the Oseen system in the plane with a force (f₁,f₂) and a tensor.
 
-**Lemma 10.** Write dζ = (∫sup_y|∇ζ|²dx)^{1/2}, ddζ = (∫sup_y(y|∇²ζ|)²dx)^{1/2}, C_H for the Hardy constant of 912 §3 on (s,t), and t_1,…,t_7 for the bounds of the following integrals per y²:
+**Lemma 10.** Write dζ = (∫sup_y|∇ζ|²dx)^{1/2}, ddζ = (∫sup_y(y|∇²ζ|)²dx)^{1/2} with |∇²ζ| = |ζ_xx| + 2|ζ_xy| + |ζ_yy|, C_H for the Hardy constant of 912 §3 on (s,t), and t_1,…,t_7 for the bounds of the following integrals per y²:
 
  t_1: ∫|A′|(Ba + B′χ)², t_2: ∫(3|A′|B|b| + |A″|B|χ|)², t_3: ∫4AB′²b², t_4: ∫Ay²B″²b², t_5: ∫y²A″²B²b²,
- t_6: ∫|u₀|²(|∇ζ|² + 2y²|∇²ζ|²)|v_s|², t_7: ∫2ζ²(u₂a + u₁b)²
+ t_6: ∫|u₀|²(|∇ζ|² + 2y²|∇²ζ|²)|v_s|², t_7: ∫2Kζ²(u₂a + u₁b)²
 
-(u₀ = (u₁,u₂) = U₀ − e₁). Then ‖f_1‖_{1,2} and ‖f_2‖_{1,2} are at most y times
+(u₀ = (u₁,u₂) = U₀ − e₁; K = K(r) is 1 for r < R₂ and 0 for r > 3R₂). Then ‖f_1‖_{1,2} and ‖f_2‖_{1,2} are at most y times
 
  F₁ = (2t_1)^{1/2} + (p+q)^{1/2}(t_3^{1/2} + C_Ht_4^{1/2}) + 2(2(q−p)t_5)^{1/2} + 4(qt_6)^{1/2} + T_g(2dζ+2ddζ) + 2o_Fj₂ + 2νG(dζ+ddζ) + F_α,
- F₂ = (2(q−p)t_2)^{1/2} + 2(2qt_6)^{1/2} + 2T_gdζ + 2o_Fj₂ + 2νGdζ,
+ F₂ = (2(q−p)t_2)^{1/2} + 2(2qt_6)^{1/2} + 2T_gdζ + 2o_Fj₂ + 2νGdζ + F_β,
 
-where T_g = (ην)^{1/2}(1+2Es)/y, o_F = (∫sup_y(A₂(|∇ζ| + 2^{1/2}y|∇²ζ|))²dx)^{1/2}, and F_α is the force of 912 §5 beyond r = R₂ = 4,000. The tensors other than T₁₁ have together at most the L² norm
+where T_g = (ην)^{1/2}(1+2Es)/y, o_F = (∫sup_y(A₂(|∇ζ| + 2^{1/2}y|∇²ζ|))²dx)^{1/2}, and F_α ≤ 1.26, F_β ≤ 0.06, T_β ≤ 1.5 are the numbers of Lemma 11, which come from the wake beyond R₂. The tensors other than T₁₁ have together at most the L² norm
 
- T₀ = t_7^{1/2} + (2t_8)^{1/2} + T_g + 2^{1/2}j₂ sup(ζA₂), t_8: ∫ν²(χΔζ + 2∇ζ·∇χ)².
+ T₀ = t_7^{1/2} + T_β + (2t_8)^{1/2} + T_g + 2^{1/2}j₂ sup(ζA₂), t_8: ∫ν²(χΔζ + 2∇ζ·∇χ)².
 
 *Proof.* The formulas for the forces are those of 912, Lemma 2. ∫|A′|dx = 2, ∫A dx = p + q, and A″, B are supported in |x| < q, so Cauchy–Schwarz in x gives the first terms; for the integrals over (y,∞) Hardy's inequality is used with C_H if the integrand lives in (s,t), and with 2 otherwise. The stress is −(u₀⊗v_s + v_s⊗u₀) − ⟨ũ⊗ṽ + ṽ⊗ũ⟩ + T_g. Multiplied with the derivatives of ζ it gives forces: 𝒯∇ζ, 𝒯^T∇^⊥ζ and ∫_y^∞𝒯:∇∇^⊥ζ. The trace is a pressure. A symmetric trace-free tensor satisfies |𝒯e| = 2^{−1/2}|𝒯||e|. T_g exists by Riesz's theorem with ‖T_g‖₂ ≤ (ην)^{1/2}‖g‖. The viscous forces are −2νΔχ∇ζ·∇σ − νσΔχΔζ in the test field σ. ∎
 
-**The wake term beyond R₂.** The tensor 2ζ(u₁a − u₂b)e₁⊗e₁ is not in L², but only just. Let K(r) = 1 for r < R₂ and 0 for r > 3R₂. The part with K is in L² and its norm is one of the t_j.
+**The wake term beyond R₂.** The tensor 2ζ(u₁a − u₂b)e₁⊗e₁ is not in L², but only just. The part with the factor K is in L², and its norm is one of the t_j.
 
-**Lemma 11.** The part with 1−K is the sum of a tensor Te₁⊗e₁ with ‖T‖₂ ≤ 2y and of the divergence of a tensor that equals the force Fe₁ with ‖F‖_{1,2} ≤ 1.1y.
+**Lemma 11.** (i) The part with 1−K is the sum of a tensor Te₁⊗e₁ with ‖T‖₂ ≤ T_αy, T_α = 2, and of the divergence of a tensor that equals the force Fe₁ with ‖F‖_{1,2} ≤ 1.05y. Moreover ‖∂_yT‖₂ ≤ 0.05(G + 9.2y).
+(ii) The same part of the off-diagonal component, (1−K)(u₂a + u₁b)(e₁⊗e₂ + e₂⊗e₁), is the sum of a tensor with norm at most 1.5y and of forces with ‖F₁‖_{1,2} ≤ 0.21y and ‖F₂‖_{1,2} ≤ 0.06y.
 
 *Proof.* Write a = ψ_y − ∂_y(Eφ) and b = −ψ_x + ∂_x(Eφ) (ψ = ψ_s; the oscillating flow vanishes there).
 *The tensor* is −2(1−K)(u₁∂_y(Eφ) + u₂b). Since ∫φ²dθ ≤ ∫φ_θ²dθ on half circles, ‖u₁∂_y(Eφ)‖₂ ≤ (1+κ)sup(|u₁|E^{1/2})δ^{−1/2}y with κ = sup rE′/E = 0.83. Here |u₁|E^{1/2} ~ r^{−0.1}. The terms with u₂ are smaller by a factor r^{−1/2}; for ψ_x = (φ − u₂ψ_y)/(1+u₁) use Hardy's inequality.
@@ -190,14 +193,16 @@ where T_g = (ην)^{1/2}(1+2Es)/y, o_F = (∫sup_y(A₂(|∇ζ| + 2^{1/2}y|∇²
 
  ‖hψ_y‖_{1,2} ≤ ∫‖h(x,·)‖₂|m(x)|dx + 2^{−1/2}(∫‖max(|y|,Y)^{1/2}h(x,·)‖₂²dx)^{1/2}‖N‖₂,
 
-and the table gives 0.62 + 0.07 for the wake and 0.10 for the potential part. ∎
+and the table gives 0.62 + 0.07 for the wake and 0.10 for the potential part.
+*The derivative of T.* ∂_y²(Eφ) = ψ_yy − ∂_ya, so its main part is at most 2sup|u₁|((ην)^{−1/2}y + G) with sup|u₁| ≤ 0.0044 for r > R₂. In the other parts a derivative falls on u₁, u₂ or K, and they are smaller by a factor r^{−1/2}.
+(ii) The largest part of the tensor is u₁∂_x(Eφ), estimated like u₁∂_y(Eφ). In u₁ψ_x one uses ψ_x = (φ − u₂ψ_y)/(1+u₁) again. The product u₂ψ_y is treated as a force, like u₁ψ_y; it is smaller by the factor r^{−1/2}. (`maj17.py` contains all these estimates: `farwake`, `farwake12`.) ∎
 
-**Lemma 12.** Let t_9 bound ∫4K(ζ(u₁a−u₂b))² and t_10 ∫4ζ²(∂_yu₁)²a² (K = 1 for r < R₂, 0 for r > 3R₂), T₁₁ = t_9^{1/2} + T_α, T₁₁′ = 2sup ζ(|u₁|+|u₂|)·G/y + t_10^{1/2} + …, and Λ = ½(T₁₁T₁₁′)^{1/2}. Then for every x
+**Lemma 12.** Let t_9 bound ∫4K(ζ(u₁a−u₂b))² and t_10 ∫4ζ²(∂_yu₁)²a² (K = 1 for r < R₂, 0 for r > 3R₂), T₁₁ = t_9^{1/2} + T_α, T₁₁′ = 2(sup ζ(|u₁|+|u₂|) + sup ζ|u₂|)G/y + t_10^{1/2} + 2t_6^{1/2} + 0.1(G/y + 9.2), and Λ = ½(T₁₁T₁₁′)^{1/2}. Then for every x
 
  ‖V₁(x,·)‖₂ ≤ μy, μ = F₁ + ½F₂ + (2ν)^{−1/2}T₀ + Λ; ‖V₂(x,·)‖₂ ≤ μ_by, μ_b = ½(F₁+F₂) + (2ν)^{−1/2}T₀ + Λ;
  (∫θ sup_y|V₂|²dx)^{1/2} ≤ S_by, S_b = ρ(F₁+F₂) + (2ν)^{−1/2}T₀ + Λ, θ = 1 − η⁴.
 
-*Proof.* Lemma 1 of 912. (For the sections of V₂ and a general tensor: |V̂₂| ≤ |ξ₁||T̂|/|iξ₁ + ν|ξ|²| ≤ |T̂|/(1+ν²ξ₁²)^{1/2}, and ∫dξ₁/(1+ν²ξ₁²) = π/ν, so the constant is the same as for V₁.) ρ comes from part 4 of that lemma: `reach` in `close18.py`.
+*Proof.* Lemma 1 of 912, with ‖T₁₁‖₂ ≤ T₁₁y and ‖∂_yT₁₁‖₂ ≤ T₁₁′y. In T₁₁′ the first three terms belong to ζ∂_ya and ζ∂_yb, to a∂_yu₁ and to ∂_yζ. The last one contains ∂_yT of Lemma 11 and the term 2ζb∂_yu₂; this one is small, since ζ|∂_yu₂| ≤ 3.5·10⁻⁴ (`dyu2.py`). (For the sections of V₂ and a general tensor: |V̂₂| ≤ |ξ₁||T̂|/|iξ₁ + ν|ξ|²| ≤ |T̂|/(1+ν²ξ₁²)^{1/2}, and ∫dξ₁/(1+ν²ξ₁²) = π/ν, so the constant is the same as for V₁.) ρ comes from part 4 of that lemma: `reach` in `close18.py`.
 The part H of the force adds at most 0.71μGF to the first two and 6μGF to the last one: with |ξ_i||Ĥ| ≤ p_i(ξ₁), ‖p_i‖₂ ≤ (2π)^{1/2}·2μGF, the multiplier −iξ₁²ξ₂/(|ξ|²(iξ₁+ν|ξ|²)) gives ∫|V̂₂|dξ₂ ≤ ∫min(|ξ₂|p₁,|ξ₁|p₂)|ξ|^{−2}dξ₂ ≤ p₁ + 2p₂. These numbers are of the order 10⁻³ and are included in S_b and μ. ∎
 
 ## 7. The products
@@ -232,12 +237,35 @@ The part H of the force adds at most 0.71μGF to the first two and 6μGF to the 
 
 *Proof.* 2(v_s⊗X_s + X_s⊗v_s):∇σ = 4(aA − bB)∂₁σ₁ + 2(aB + bA)(∂₂σ₁ + ∂₁σ₂). The term with aA is paired with ∂₁σ₁ in the strong norm, as in Lemma 15: ∫a²A²/w₀ ≤ ∫sup_y(A²/w₀)‖a(x,·)‖₂²dx, and r ≥ max(|x|,ρ). For the others Cauchy–Schwarz on each vertical line gives ‖aB‖₂ ≤ μyC_Bs(∫max(|x|,ρ)^{−2}dx)^{1/2} = 2μyC_Bsρ^{−1/2}, the same for bB, and ‖bA‖₂ ≤ S_bN_Asy. ∎
 
-These are small: 2,100 and 1,000 of 750,000. (The constants for r > 1.9·10⁸ are larger, but there the weights are.) The oscillating part of v and all parts of X with r < ρ are contained in X_t and X_s above.
+These are small: 2,340 and 1,160 of 665,000. (The constants for r > 1.9·10⁸ are larger, but there the weights are.) The oscillating part of v and all parts of X with r < ρ are contained in X_t and X_s above.
 
 **The frequency term with v.** 2δ(c)⟨v,∂_τσ⟩ = −2δ(c)⟨∂_τṽ,σ̃⟩, and the equation of ṽ gives the bound 2D|c|Ω̄^{−1}{1 + 2Es + (ην)^{−1/2}(νG + ‖ṽ‖₂ + ‖|u||ṽ|‖₂ + ‖A₂|v_s|‖₂)}, |δ(c)| ≤ D|c|.
 
 ## 8. The result
-@@RESULT@@
+The constants are R ≤ 0.2053 (915), the t_j of §4 with their factors, those of §3, and the sections of Lemma 12 (at y = 0.86: μy = 241, μ_by = 162, S_by = 95). `close18.py` puts them together:
+
+ b(1−R)² = max_{0≤y≤1}(0.95)^{−1/2}[(V² + a_*² + d²)^{1/2} + d_v],
+
+where V collects the terms that are paired with (ην)^{1/2}‖∇σ‖, a_* the terms of Lemmas 15 and 17 that are paired with the norm of Lemma 14, d the frequency term of Xc and d_v that of v. (Lemma 14 uses 5 per cent of the reserve of the oscillating part. This gives the factor 0.95.) The largest value is taken near y = 0.86, and there
+
+| part | size |
+|---|---|
+| Xc⊗Xc | 1.15·10⁵ |
+| Xc⊗v | 5.7·10⁴ |
+| ṽ⊗ṽ | 2.0·10⁴ |
+| v_s⊗v_s and v_s⊗ṽ | 4.26·10⁵ |
+| frequency change times ∂_τXc | 3.7·10⁴ |
+| frequency change times ∂_τv | 1.3·10⁴ |
+| products with Xc for r > 12,441 | 3.5·10³ |
+
+All quantities are nondecreasing in y and in s = (y(1−y))^{1/2}. So on each of 500 intervals of y the value at the right end, with the largest s of the interval, is an upper bound. The result is
+
+ **b ≤ 1.057·10⁶, so ‖F(ū)‖ ≤ 2.36·10⁻⁷ is enough.**
+
+The flow of 914 has ‖F(ū)‖ ≤ 2.04·10⁻⁷. Hence 4b‖F(ū)‖ ≤ 0.863 < 1.
+
+*How sensitive is this?* Without the error of the solutions x_i (R = 0) the allowed value would be 3.8·10⁻⁷, for R = 0.25 it is 2.1·10⁻⁷. The largest contribution comes from the steady part of v, whose constants are the crudest ones.
 
 ## 9. What is missing
-@@MISSING@@
+1. An independent check. The lemmas and the programs have been checked by their author only.
+2. The formula of §8 is evaluated in double precision, without bounds for the rounding. It has about 60 operations with positive numbers. The integrals in it are one-dimensional; with four times as many points they change by 10⁻⁷ of their value. The margin is 14 per cent.

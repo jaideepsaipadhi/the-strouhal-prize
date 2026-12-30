@@ -1,7 +1,7 @@
 # 914 — Guaranteed bounds for the residual of the orbit
 
 **Status.** Lemmas 1–4 are proved by hand. The evaluation is a computer calculation with proved error bounds for the interpolation and the rounding.
-**Result: ‖F(ū)‖_{Z′} ≤ 2.04·10⁻⁷ for the orbit of 913 §6, on the whole exterior and for all harmonics.** The closing inequality allows 1.1·10⁻⁶ (912 §7).
+**Result: ‖F(ū)‖_{Z′} ≤ 2.04·10⁻⁷ for the orbit of 913 §6, on the whole exterior and for all harmonics.** The closing inequality with guaranteed constants allows 2.36·10⁻⁷ (917 §8; the first version in 912 §7 had 1.1·10⁻⁶).
 
 ## 1. What is guaranteed here, and what is not
 Until now every number in the proof was a floating-point number. This document replaces the first of them: the error ‖F(ū)‖ of the computed orbit. The estimate is that of 913. What is new is that every step from the coefficients of the orbit to the final number comes with a proved error bound.
@@ -133,7 +133,6 @@ In parabolic coordinates x + iy = (s + it)² the explicit wake is 2st + P + L wi
 - The complete output is in `scripts/a908/run914/bounds914.txt`. The run takes 25 minutes on two processor cores.
 - Harmonics above 34 do not occur, because the flow has 17.
 - What is left comes from the angular mesh at r = 10 to 30, for the harmonics 1 to 6. With 64 instead of 52 intervals it would fall by a factor of about 8. This is not needed.
-- By the table in 912 §10, all other constants of the closing inequality may be wrong by a factor of 2.9 at the same time.
 
 **Consistency checks.**
 - The rows of the discrete equations, computed once from the strong form (this kernel) and once from the weak form (the solver), agree to 3·10⁻⁶ of their size (`check914.py`).

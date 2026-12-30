@@ -2,6 +2,8 @@
 
 **Status.** Lemmas 1–6 and K are proved below. The computation is in floating point. In it, **condition (A) holds for all fields on the whole exterior, with all time harmonics, using 35 functionals** (η = 0.3): by a finite computation for r < 10⁹ and by hand beyond. The complete run takes about 35 minutes on one processor core. §8 lists what is missing for a proof.
 
+> **Later (30 Dec, see 916).** The structure of this document is used in the final proof: the multiplier, the form at a point, the cells, and the lemmas of §7 for the region far out. The computation has been done again in 916 with all errors bounded and with larger weights.
+
 ## 1. What this does
 908 reduced the problem to one inequality. Its largest gap was condition (A): the lower bound
 

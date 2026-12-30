@@ -1,0 +1,20 @@
+iter: degree 11, lines 1293, block 113, nodes 12820 x 1040, harmonics [0]
+rows of the other harmonics, the functionals and the explicit parts (726s)
+factors read from /tmp/w915/keep/Zs
+step 0: rows by harmonic 7.03e+00 (727s)
+   solve 12s, |swirl| 0.0e+00, |w| 0.0e+00
+   constants of the wake: what is left of the spline part between r = 6.0e+09 and 6.0e+10, relative: vorticity 8.5e-01, values 1.0e+00 ; sizes relative to the prior sizes (max) 1.2e+00
+   change by harmonic (max, weighted) 3.6e+01 ; frequency 0.00e+00 ; |par| 3.08e-02 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; spline part for r > 1e5: 3.5e+00 , r > 1e6: 3.5e+00 (739s) ; harmonic 0 (max, weighted) between the radii  1e+05:3.5e+00 3e+05:3.5e+00 1e+06:3.5e+00 3e+06:3.5e+00 1e+07:3.5e+00 3e+07:3.5e+00 1e+08:3.5e+00 3e+08:3.5e+00 1e+09:3.5e+00 3e+09:1.1e+00 1e+10:7.9e-04 3e+10:1.9e-04 1e+11:3.8e-04
+step 1: rows by harmonic 1.68e-04 (1178s)
+   solve 12s, |swirl| 0.0e+00, |w| 0.0e+00
+   constants of the wake: what is left of the spline part between r = 6.0e+09 and 6.0e+10, relative: vorticity 9.9e-01, values 9.9e-01 ; sizes relative to the prior sizes (max) 1.2e+00
+   change by harmonic (max, weighted) 1.6e-02 ; frequency 0.00e+00 ; |par| 3.07e-02 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; spline part for r > 1e5: 3.5e+00 , r > 1e6: 3.5e+00 (1190s) ; harmonic 0 (max, weighted) between the radii  1e+05:3.5e+00 3e+05:3.5e+00 1e+06:3.5e+00 3e+06:3.5e+00 1e+07:3.5e+00 3e+07:3.5e+00 1e+08:3.5e+00 3e+08:3.5e+00 1e+09:3.5e+00 3e+09:1.1e+00 1e+10:7.1e-04 3e+10:2.9e-04 1e+11:5.4e-04
+step 2: rows by harmonic 7.28e-07 (1577s)
+   solve 12s, |swirl| 0.0e+00, |w| 0.0e+00
+   constants of the wake: what is left of the spline part between r = 6.0e+09 and 6.0e+10, relative: vorticity 1.0e+00, values 1.0e+00 ; sizes relative to the prior sizes (max) 1.1e+00
+   change by harmonic (max, weighted) 4.5e-03 ; frequency 0.00e+00 ; |par| 3.07e-02 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; spline part for r > 1e5: 3.5e+00 , r > 1e6: 3.5e+00 (1589s) ; harmonic 0 (max, weighted) between the radii  1e+05:3.5e+00 3e+05:3.5e+00 1e+06:3.5e+00 3e+06:3.5e+00 1e+07:3.5e+00 3e+07:3.5e+00 1e+08:3.5e+00 3e+08:3.5e+00 1e+09:3.5e+00 3e+09:1.1e+00 1e+10:4.9e-04 3e+10:2.7e-04 1e+11:7.9e-04
+step 3: rows by harmonic 2.50e-07 (1953s)
+   solve 11s, |swirl| 0.0e+00, |w| 0.0e+00
+   constants of the wake: what is left of the spline part between r = 6.0e+09 and 6.0e+10, relative: vorticity 1.0e+00, values 1.0e+00 ; sizes relative to the prior sizes (max) 1.1e+00
+   change by harmonic (max, weighted) 3.6e-03 ; frequency 0.00e+00 ; |par| 3.07e-02 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; spline part for r > 1e5: 3.5e+00 , r > 1e6: 3.5e+00 (1965s) ; harmonic 0 (max, weighted) between the radii  1e+05:3.5e+00 3e+05:3.5e+00 1e+06:3.5e+00 3e+06:3.5e+00 1e+07:3.5e+00 3e+07:3.5e+00 1e+08:3.5e+00 3e+08:3.5e+00 1e+09:3.5e+00 3e+09:1.1e+00 1e+10:3.3e-04 3e+10:4.6e-04 1e+11:8.2e-04
+ALLDONE

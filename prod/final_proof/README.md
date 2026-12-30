@@ -1,3 +1,31 @@
+# final_proof
+
+## The proof for Re = 50 (documents 906–918)
+
+Read [`918`](918_proof_at_a_glance.md) first. The logical order of the others is this.
+
+| step | document | what it contains |
+|---|---|---|
+| idea | [906](906_energy_mode_duality.md), [907](907_material_multiplier.md) | why an inequality for the adjoint operator plus a few computed solutions is enough. Only background, nothing is quoted from here |
+| 1, 2 | [908](908_closing_inequality.md) | Theorem D″ (right inverse), Theorem C (fixed point), Lemma V. Its numbers are outdated |
+| 3 | [909](909_condition_A_all_fields.md) | the multiplier, the form of (A), the reduction to a finite matrix |
+| 4 | [916](916_condition_A_with_error_bounds.md) | (A) with every error bounded |
+| 5 | [910](910_far_wake.md), [912](912_steady_far_wake.md) §9 | the approximate flow; the explicit wake |
+| 6 | [913](913_two_integrations.md), [914](914_guaranteed_residual.md) | the error of the approximate flow, from above |
+| 7 | [915](915_solutions_from_above.md) | the 35 approximate solutions and their error |
+| – | [911](911_certificates_and_test_norm.md) | first version of step 7 and of the last inequality. Replaced by 915 and 917 |
+| 8–10 | [912](912_steady_far_wake.md) §§1–5, 8, [917](917_crude_closing_inequality.md) | the steady flow far away; all constants; the last inequality |
+
+Earlier documents contain numbers that later ones replace. If two documents disagree, the one with the higher number counts.
+
+**How to repeat the computations.** Every program is in `scripts/a908/` or `scripts/a909/`. The run scripts with all parameters are in `scripts/a908/run914/`, `run915/` and `scripts/a909/run916/`, `run917/`, together with the logs. The data are in `data/re50/`. The programs need Python with numpy, scipy and python-flint, and a C compiler; two processors and 8 GB of memory are enough.
+
+---
+
+# The older attempt at Re = 65 (documents 00–905)
+
+Not finished and not used for the proof above. The rest of this page is the old guide, unchanged.
+
 # final_proof — PPL 010, Re = 65 periodic orbit (assembly folder)
 
 This folder holds the proof as it currently stands. Nothing enters a numbered file until it has been refereed.

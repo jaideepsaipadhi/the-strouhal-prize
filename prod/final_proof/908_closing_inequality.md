@@ -3,6 +3,8 @@
 **Status.** Proved below: Theorem D″, Lemma N, Theorem C, Lemma V, Lemmas P and O, Proposition S, Lemmas M′, T and H. Every number is floating point.
 **With the present numbers the closing inequality holds**: the allowed error is about 6.7·10⁻⁷ and the computed orbit has 3.0·10⁻⁷ (§11). This is not yet a proof. §13 lists what is missing.
 
+> **Later (30 Dec, see 918).** Theorem D″, Theorem C, Lemma N and Lemma V are used in the final proof. All numbers of this document are outdated.
+>
 > **Correction (26 Dec, see 910).** The residual 3.0·10⁻⁷ below was measured for r < 800 only. Further out the computed steady wake was wrong: the residual grows to 2.8·10⁻⁴ at r = 3,000. With the explicit wake of 910 it is 3–5·10⁻⁷ on the whole exterior. Condition (A) for all fields is done in 909, with a changed multiplier. The constants of §§5, 10 and 11 still belong to the old multiplier. The value R² = 0.043 was measured with test fields that were too coarse for r > 120 and should not be used. New certificates and constants: 911.
 
 ## 1. What changed

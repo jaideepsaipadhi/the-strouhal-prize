@@ -3,6 +3,8 @@
 **Status.** Lemma 1 is proved. All numbers are floating point.
 **The certificates now have R² = 0.0011, and the closing inequality holds with a margin of 3 to 4**, up to one constant that is still a guess (§6). This is not yet a proof. §7 lists what is missing.
 
+> **Later (30 Dec, see 915 and 917).** This was the first version of two steps of the proof. Both have been done again with upper bounds, and nothing is quoted from here any more.
+>
 > **Later (27 Dec, see 912).** The constant g₄ is settled; the inequality allows 1.1·10⁻⁶. The orbit has been computed again. Two numbers below are too optimistic, because the test fields for the oscillating harmonics ended too early: the certificates end at r ≈ 650 and 1,750, which adds about 0.015 to R, and the residuals of the old orbit say nothing about harmonics k ≥ 1 beyond r = 1,200.
 
 ## 1. Why again

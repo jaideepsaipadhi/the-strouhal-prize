@@ -1,5 +1,5 @@
 # xruns.sh TAG [ROT] : all radial ranges of xn17.py
-export MESH_=/tmp/w915/rkR2.npy GEOM=/tmp/w915/geoR12b.npz CERT=${CERTX:-/tmp/w915/xA7.npz,/tmp/w915/xF2.npz,/tmp/w915/xD2.npz,/tmp/w915/xE2.npz}; . /tmp/w915/envr.sh; export TANA=/tmp/w917/tails.npz OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=${T3:-1}
+export MESH_=/tmp/w915/rkR3.npy GEOM=/tmp/w915/geoR12c.npz CERT=${CERTX:-/tmp/w915/xA7.npz,/tmp/w915/xF2.npz,/tmp/w915/xD2.npz,/tmp/w915/xE2.npz}; . /tmp/w915/envr.sh; export TANA=/tmp/w917/tails.npz OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=${T3:-1}
 echo 930 > /proc/self/oom_score_adj; [ -n "$2" ] && export ROT=$2; cd /home/claude/the-strouhal-prize/prod/final_proof/scripts/a908
 a=1; for b in ${LST:-6 12 20 30 42 55 70 90 120 160 220 300 420 600 900 1500 2600}; do o=/tmp/w917/n/$1_$a.npz; [ -f $o ] || R0=$a R1=$b nice -n 3 python3 xn17.py $o 2>&1 | tail -${TL:-1}; a=$b; done
 [ -n "$LST" ] && exit

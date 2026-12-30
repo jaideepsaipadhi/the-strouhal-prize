@@ -1,27 +1,30 @@
-# PPL 010 Strouhal prize — computer-assisted proof workspace (Re = 65, R0 = 300)
+# The Strouhal prize (PPL 010) — a computer-assisted proof for Re = 50
 
-Private working archive for Ridgway Scott's Strouhal Prize (PPL 010): existence of a nonconstant
-time-periodic 2D Navier–Stokes flow past a cylinder, attacked at Re = 65 by a computer-assisted
-Newton–Kantorovich proof around a numerically computed periodic orbit. Large files (> 50 MB) are
-stored with Git LFS.
+Private working archive for Ridgway Scott's Strouhal Prize (PPL 010): existence of a nonconstant time-periodic flow of a two-dimensional viscous fluid past a cylinder. The proof is of Newton–Kantorovich type. A very accurate approximate solution is computed, and it is shown that an exact solution lies next to it.
 
-## Where to start
+**Start here: [`prod/final_proof/918_proof_at_a_glance.md`](prod/final_proof/918_proof_at_a_glance.md).** It states the theorem, lists the steps, and says which document and which program belongs to which step.
+
+**Status, 30 December 2026.** Every step is done, with an upper bound for every number. The last inequality holds with a margin of 14 per cent (4b‖F(ū)‖ ≤ 0.863 < 1). Nobody else has checked the lemmas or the programs yet, so this should be treated as a draft of a proof.
+
+## Where to find things
 
 | What | Where |
 |---|---|
-| Theorem statement | [`prod/final_proof/00_THEOREM.md`](prod/final_proof/00_THEOREM.md) |
-| Master ledger (latest entries at the bottom) | [`prod/final_proof/02_LEAF_LEDGER.md`](prod/final_proof/02_LEAF_LEDGER.md) |
-| Assembly checklist | [`prod/final_proof/scripts/a379/380_THRESHOLDS.md`](prod/final_proof/scripts/a379/380_THRESHOLDS.md) |
-| Folder guide and status tags | [`prod/final_proof/README.md`](prod/final_proof/README.md) |
-| Referee decisions, dated | [`prod/final_proof/REFEREE_LOG.md`](prod/final_proof/REFEREE_LOG.md) |
-| Numbered proof docs | `prod/final_proof/NNN_*.md`; later docs sit with their scripts in `prod/final_proof/scripts/aNNN/` |
-| Scripts behind each number | `prod/final_proof/scripts/a***/`, `scratch_scripts/`, and the `gal/` solver |
-| Certificates | `prod/final_proof/cert/` |
-| Pod run outputs (2026-09-30: orbits, logs) | [`prod/pod_results/`](prod/pod_results/) |
+| Overview of the proof | [`918_proof_at_a_glance.md`](prod/final_proof/918_proof_at_a_glance.md) |
+| The abstract theorem | [`908_closing_inequality.md`](prod/final_proof/908_closing_inequality.md), §§3–5 |
+| The inequality for the adjoint operator (condition (A)) | [`909`](prod/final_proof/909_condition_A_all_fields.md) (structure), [`916`](prod/final_proof/916_condition_A_with_error_bounds.md) (with all errors) |
+| The approximate flow and its error | [`910`](prod/final_proof/910_far_wake.md), [`913`](prod/final_proof/913_two_integrations.md), [`914`](prod/final_proof/914_guaranteed_residual.md) |
+| The 35 approximate solutions | [`915`](prod/final_proof/915_solutions_from_above.md) |
+| The steady flow far away, the last inequality | [`912`](prod/final_proof/912_steady_far_wake.md), [`917`](prod/final_proof/917_crude_closing_inequality.md) |
+| Programs and logs | `prod/final_proof/scripts/a908/`, `prod/final_proof/scripts/a909/` |
+| Data (flow, functionals, solutions) | `prod/final_proof/data/re50/final/` and `prod/final_proof/data/re50/run915/` |
+| Guide to the folder and to the older documents | [`prod/final_proof/README.md`](prod/final_proof/README.md) |
+
+Documents 00–905 belong to an earlier attempt at Re = 65. It was not finished and is not used. It is kept for the record.
 
 ## Layout
 
-- `prod/` — the active proof workspace (`final_proof/`, ledgers, ASM_* component notes).
+- `prod/final_proof/` — the proof. The rest of `prod/` (ledgers, ASM_* component notes, `prod/pod_results/`) belongs to the attempt at Re = 65.
 - `notes/`, `dnsval/` — earlier notes and DNS validation.
 - Top-level `*.py`, `*.log`, `*.json`, `*.out` — scratch scripts and run output from the early
   phases, kept in place because older docs cite them by path.

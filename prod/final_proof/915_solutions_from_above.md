@@ -1,6 +1,6 @@
 # 915 — The 35 approximate solutions once more, bounded from above
 
-**Status.** Lemmas 1–5 are proved by hand. @@STATUS@@
+**Status.** Lemmas 1–5 are proved by hand. With them the computation of §4 shows that **condition (C) holds with R ≤ 0.2053**. All errors of the interpolation and of rounding are included. The programs have not been checked by a second person.
 
 ## 1. What was wrong
 The closing inequality uses 35 approximate solutions x_i of
@@ -73,20 +73,40 @@ The number A(ρ) has a meaning. ζ = y belongs to the field e₁, so A is the mo
 
 This replaces the estimate of the interpolation error of 914 for θ < 1. It matters in the wake far out, where θ is of the size 10⁻⁵ and ζ is small in proportion.
 
-**Lemma 4 (beyond the mesh).** For r > R_e only the explicit part a_iT_0 of the steady harmonic is left. Its residual there is at most 10⁻¹³|a_i|.
+**Lemma 4 (beyond R_e).** For r > R_e the solution x_i is a_iT_0. This region contributes at most 8.9·10⁻⁴|a_i| to R_i. Since (Σβ_ia_i²)^{1/2} = 6.27, it adds at most 0.0056 to R.
 
-*Proof.* As for the orbit in 914 §5. The residual of T_0 is the linearisation of the vorticity equation at the explicit wake W,
+*Proof.* The spline part of the orbit ends at R_∞ = 2.036·10¹¹.
+*Between R_e and R_∞* the same program is run once more, for T_0 alone and with 16 × 16 nodes. The integrals along θ need no data from other radii, and A(ρ) of Lemma 2 is constant for r < R_e, so the two regions can be treated separately. The bound 8.9·10⁻⁴ is the one for the interpolation error. The residual itself is about 10⁻¹⁰.
+*For r > R_∞* the residual of T_0 is the linearisation of the vorticity equation at the explicit wake W,
 
  E = A_W∂_sω_T + A_T∂_sω_W − B_W∂_tω_T − B_T∂_tω_W − νΔω_T
 
-in the notation of that section. It is again a finite sum of terms s^{−a}ln^j(s)e_aj(t), and the order a = 2 vanishes identically. Lemma 4 of 914 bounds its pairing with a test field; `far9t.py` adds up the terms (9.4·10⁻¹⁴). The switch of T_0 differs from 1 by less than 6·10⁻²⁵ there. The oscillating harmonics of x_i and of ū are potential flows and have no vorticity, and the functionals vanish. ∎
+in the notation of 914 §5. It is a finite sum of terms s^{−a}ln^j(s)e_aj(t), and the order a = 2 vanishes identically. Lemma 4 of 914 bounds its pairing with a test field; `far9t.py` adds up the terms, and the sum is 3·10⁻¹⁴. The switch of T_0 differs from 1 by less than 10⁻⁶⁰ there.
+The oscillating harmonics of x_i and of ū are potential flows of size r^{−2} for r > R_e, and their products with the vorticity of the wake are below 10⁻²⁰. The functionals vanish. ∎
 
 **Checks of the kernel.**
 - Against the polarisation [g(ū + sx) − g(ū − sx)]/2s with the kernel of 914, for random smooth x with all explicit parts, at r ≈ 50, 700 and 3,000: relative difference 4·10⁻⁸, the precision in which the values are stored.
 - Against theory: for x = ∂_τū, d = 0, m = 0 the residual is exactly ∂_τF(ū). So harmonic k must give k times the bound of 914. It gives 1.2·10⁻⁷, 5.9·10⁻⁸ and 7.2·10⁻⁸ for k = 9, 10, 11. The bounds of 914 are 1.03·10⁻⁸, 4.9·10⁻⁹ and 6.2·10⁻⁹; 9, 10 and 11 times these numbers are 9.3·10⁻⁸, 4.9·10⁻⁸ and 6.8·10⁻⁸.
+- Of Lemma 2: for the test fields rg(ln r)sin θ the exact dual norm is a one-dimensional problem. For x_0 it is 1.67·10⁻³, and the bound of the lemma is 1.73·10⁻³ (`modechk.py`).
 
 ## 4. Result
-@@RESULT@@
+**R ≤ 0.2053.** This is 0.1998 from r < R_e and 0.0056 from Lemma 4. The closing inequality of 917 needs R below about 0.26.
+
+By harmonics, always with the weights β_i^{1/2} and all 35 solutions together:
+
+| harmonic | contribution to R | where most of it comes from |
+|---|---|---|
+| 0 | 0.109 | x_0 near θ = π between r = 150 and 450. The angular cells are half a radian wide there |
+| 1 | 0.039 | |
+| 2 | 0.120 | r = 30 to 150. The harmonics 3 to 5 were changed once more after this group had been solved |
+| 3 | 0.019 | |
+| 4, 5 | 0.050, 0.097 | the ends at r = 470 and 355. These two harmonics have no potential tails |
+| 6 – 11 | 0.009 | |
+| 12 and higher | 4·10⁻⁵ | products only |
+
+The squares add. The largest single solutions are x_0 (0.116), x_32 (0.058) and x_7 (0.053). `sumR.py` adds everything up; the complete output for each solution is in `run915/final/`.
+
+One more sweep over the groups and tails for the harmonics 4 and 5 would bring R down to about 0.13. This is not needed.
 
 ## 5. The frequency term
 912 §11 lists two small terms that had been left out. One of them, the products with the explicit part far out, is now Lemma 17 of 917. The other one follows here.

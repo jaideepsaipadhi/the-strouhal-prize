@@ -17,7 +17,8 @@ n2=np.sqrt(main)+np.sqrt(e2);far=[float(v) for v in sys.argv[3:6]] or [0.]*3;s8=
 A=((n2*(1+1e-8))**2+(s8+f4)**4-s8**4)**.25;print('A1, A2, A3 = %s ; zeta_4 <= %.5g   (parts r > 12,441: %s)'%(A.round(4),(A**2).sum()**.5,s8.round(4)))
 Gt=sum(z['Gt'] for z in Z);dt=np.linalg.eigvalsh(Gt)[-1]**.5+sum(float(z['Gte'][0]) for z in Z)**.5;D=float(Z[0]['D']);print('|d_t X| <= %.6g ; D = %.6g ; D2 = D |d_t X| <= %.6g'%(dt,D,dt*D))
 top=max(float(z['MX'].max()) for z in Z)**.5;print('largest |X c|: %.4f ; X_t = 32.2 x this = %.1f'%(top,32.2*top))
-i=[k for k,z in enumerate(Z) if z['rk'][0]>1e4][0];z=Z[i];r=z['rk'][1:,None];CA=float((r*z['MX']).max())**.5;CB=float(z['MB'].max())**.5;q=r[:,0]<1.9e8;print('r > %.5g: r^(1/2)|S| <= %.3f , r|S_2| <= %.3f ; for r < 1.9e8: %.3f , %.3f'%(z['rk'][0],CA,CB,float((r*z['MX'])[q].max())**.5,float(z['MB'][q].max())**.5))
+i=[k for k,z in enumerate(Z) if z['rk'][0]>1e4][0];pz=Z[i-1];j0=int(np.searchsorted(pz['rk'],12441.*(1+1e-9)))-1                # Lemma 17 starts at rho = 12,441: with the cells of the previous range beyond it
+z=dict(rk=np.r_[pz['rk'][j0:-1],Z[i]['rk']],MX=np.r_[pz['MX'][j0:],Z[i]['MX']],MB=np.r_[pz['MB'][j0:],Z[i]['MB']],nx=Z[i]['nx']);assert z['rk'][0]<=12441*(1+1e-9);r=z['rk'][1:,None];CA=float((r*z['MX']).max())**.5;CB=float(z['MB'].max())**.5;q=r[:,0]<1.9e8;print('r > %.5g: r^(1/2)|S| <= %.3f , r|S_2| <= %.3f ; for r < 1.9e8: %.3f , %.3f'%(z['rk'][0],CA,CB,float((r*z['MX'])[q].max())**.5,float(z['MB'][q].max())**.5))
 # the design M on the cells of the flow tables
 if os.environ.get('MXF'):
     t=np.concatenate([np.load(f)['t'][:,:4] for f in os.environ['TABS'].split(',')]);M=np.load(os.environ['MXF'])['M'];t=t[:len(M)];w=0;bad=0

@@ -1,0 +1,73 @@
+orbit and geometry (7s)
+ready (51s)
+stage 1 for the solutions [0] (79s) ; largest interpolation error 1.5e-08 of max|g| 6.1e-02
+x_0: weight 6.63 ; bounds times the weight: 1:1.4e-02 2:5.1e-02 3:4.6e-03 4:2.0e-03 5:2.8e-02 6:9.0e-06 7:2.5e-04 8:1.1e-04 9:1.3e-05 10:3.9e-06 11:5.1e-05 ; products k>11: 4.9e-07 ; total 6.050e-02  (105s)
+stage 1 for the solutions [1] (72s) ; largest interpolation error 3.1e-07 of max|g| 3.8e-01
+x_1: weight 3.26 ; bounds times the weight: 1:1.3e-02 2:6.5e-03 3:2.8e-04 4:2.0e-04 5:4.3e-03 6:5.3e-05 7:9.7e-04 8:6.2e-04 9:2.4e-04 10:7.6e-05 11:1.5e-03 ; products k>11: 5.7e-06 ; total 1.531e-02  (97s)
+stage 1 for the solutions [2] (96s) ; largest interpolation error 3.3e-07 of max|g| 1.0e+00
+x_2: weight 3.14 ; bounds times the weight: 1:1.3e-02 2:3.6e-03 3:4.0e-04 4:3.5e-04 5:9.4e-03 6:1.1e-04 7:2.2e-03 8:1.2e-03 9:5.1e-04 10:1.7e-04 11:2.3e-03 ; products k>11: 1.5e-05 ; total 1.705e-02  (148s)
+stage 1 for the solutions [3] (108s) ; largest interpolation error 1.1e-07 of max|g| 1.0e-01
+x_3: weight 2.93 ; bounds times the weight: 1:4.6e-03 2:6.5e-03 3:3.4e-04 4:1.8e-04 5:5.8e-03 6:1.8e-05 7:3.2e-04 8:1.5e-04 9:2.8e-05 10:4.0e-06 11:3.5e-04 ; products k>11: 1.7e-06 ; total 9.890e-03  (134s)
+stage 1 for the solutions [4] (72s) ; largest interpolation error 2.3e-07 of max|g| 3.5e-01
+x_4: weight 2.3 ; bounds times the weight: 1:6.2e-03 2:1.1e-02 3:3.3e-04 4:1.2e-04 5:7.2e-03 6:3.6e-05 7:6.6e-04 8:3.2e-04 9:6.3e-05 10:1.7e-05 11:5.6e-04 ; products k>11: 4.1e-06 ; total 1.465e-02  (99s)
+stage 1 for the solutions [5] (72s) ; largest interpolation error 5.0e-07 of max|g| 2.0e+00
+x_5: weight 2.08 ; bounds times the weight: 1:9.3e-03 2:8.8e-03 3:5.7e-04 4:5.3e-04 5:1.4e-02 6:1.4e-04 7:2.9e-03 8:1.7e-03 9:7.1e-04 10:2.3e-04 11:3.5e-03 ; products k>11: 1.9e-05 ; total 1.970e-02  (98s)
+stage 1 for the solutions [6] (73s) ; largest interpolation error 4.2e-07 of max|g| 1.1e+00
+x_6: weight 1.85 ; bounds times the weight: 1:8.1e-03 2:2.4e-02 3:7.0e-04 4:5.8e-04 5:1.1e-02 6:6.9e-05 7:1.4e-03 8:6.9e-04 9:2.2e-04 10:7.4e-05 11:9.8e-04 ; products k>11: 8.8e-06 ; total 2.756e-02  (99s)
+stage 1 for the solutions [7] (74s) ; largest interpolation error 5.5e-07 of max|g| 2.1e+00
+x_7: weight 1.56 ; bounds times the weight: 1:1.2e-02 2:4.8e-02 3:1.1e-03 4:8.4e-04 5:1.2e-02 6:1.0e-04 7:2.1e-03 8:1.2e-03 9:4.6e-04 10:1.5e-04 11:2.1e-03 ; products k>11: 1.4e-05 ; total 5.130e-02  (99s)
+stage 1 for the solutions [8] (80s) ; largest interpolation error 6.2e-07 of max|g| 8.6e-01
+x_8: weight 1.58 ; bounds times the weight: 1:9.7e-03 2:3.3e-02 3:1.0e-03 4:6.5e-04 5:9.3e-03 6:7.2e-05 7:1.3e-03 8:8.8e-04 9:3.4e-04 10:1.1e-04 11:1.9e-03 ; products k>11: 8.4e-06 ; total 3.578e-02  (105s)
+stage 1 for the solutions [9] (86s) ; largest interpolation error 5.2e-07 of max|g| 1.5e-01
+x_9: weight 1.67 ; bounds times the weight: 1:2.1e-04 2:1.1e-04 3:1.4e-02 4:1.2e-02 5:4.0e-04 6:1.1e-06 7:1.5e-05 8:5.3e-06 9:1.3e-06 10:5.2e-07 11:7.5e-06 ; products k>11: 6.4e-08 ; total 1.847e-02  (112s)
+stage 1 for the solutions [10] (73s) ; largest interpolation error 5.2e-07 of max|g| 1.5e-01
+x_10: weight 1.38 ; bounds times the weight: 1:2.4e-04 2:3.2e-04 3:1.2e-02 4:9.9e-03 5:2.9e-04 6:1.2e-06 7:1.8e-05 8:9.3e-06 9:2.7e-06 10:9.4e-07 11:1.7e-05 ; products k>11: 8.7e-08 ; total 1.529e-02  (100s)
+stage 1 for the solutions [11] (73s) ; largest interpolation error 6.6e-07 of max|g| 1.4e+00
+x_11: weight 1.27 ; bounds times the weight: 1:5.0e-03 2:1.2e-02 3:8.9e-04 4:2.7e-04 5:1.7e-02 6:5.2e-05 7:1.0e-03 8:5.1e-04 9:1.9e-04 10:6.1e-05 11:8.1e-04 ; products k>11: 6.9e-06 ; total 2.118e-02  (101s)
+stage 1 for the solutions [12] (73s) ; largest interpolation error 6.5e-07 of max|g| 1.5e+00
+x_12: weight 1.19 ; bounds times the weight: 1:7.6e-03 2:2.6e-02 3:7.6e-04 4:6.9e-04 5:1.5e-02 6:6.4e-05 7:1.3e-03 8:7.9e-04 9:3.1e-04 10:1.0e-04 11:1.6e-03 ; products k>11: 8.3e-06 ; total 3.144e-02  (99s)
+stage 1 for the solutions [13] (86s) ; largest interpolation error 5.9e-07 of max|g| 1.2e+00
+x_13: weight 1.05 ; bounds times the weight: 1:3.3e-03 2:1.0e-02 3:7.2e-04 4:2.2e-04 5:1.5e-02 6:4.0e-05 7:8.0e-04 8:4.2e-04 9:1.6e-04 10:5.3e-05 11:6.8e-04 ; products k>11: 5.4e-06 ; total 1.835e-02  (113s)
+stage 1 for the solutions [14] (68s) ; largest interpolation error 1.4e-07 of max|g| 1.3e-01
+x_14: weight 0.949 ; bounds times the weight: 1:5.6e-03 2:2.0e-02 3:5.6e-04 4:4.4e-04 5:1.3e-02 6:6.8e-06 7:1.3e-04 8:1.0e-04 9:2.5e-05 10:7.7e-06 11:1.1e-04 ; products k>11: 6.7e-07 ; total 2.450e-02  (94s)
+stage 1 for the solutions [15] (77s) ; largest interpolation error 1.1e-06 of max|g| 1.0e+00
+x_15: weight 0.969 ; bounds times the weight: 1:8.3e-03 2:3.9e-02 3:8.3e-04 4:7.9e-04 5:1.5e-02 6:4.4e-05 7:8.9e-04 8:5.6e-04 9:2.2e-04 10:7.1e-05 11:1.2e-03 ; products k>11: 5.6e-06 ; total 4.224e-02  (109s)
+stage 1 for the solutions [16] (79s) ; largest interpolation error 4.8e-07 of max|g| 3.2e-01
+x_16: weight 0.843 ; bounds times the weight: 1:2.1e-03 2:8.9e-03 3:5.8e-04 4:5.3e-04 5:5.1e-03 6:8.9e-06 7:1.7e-04 8:1.0e-04 9:3.6e-05 10:1.3e-05 11:1.7e-04 ; products k>11: 1.1e-06 ; total 1.047e-02  (106s)
+stage 1 for the solutions [17] (79s) ; largest interpolation error 4.7e-07 of max|g| 1.4e-01
+x_17: weight 0.868 ; bounds times the weight: 1:2.9e-03 2:1.2e-02 3:5.6e-04 4:5.5e-04 5:4.4e-03 6:4.0e-06 7:8.4e-05 8:5.4e-05 9:1.2e-05 10:4.5e-06 11:8.4e-05 ; products k>11: 4.0e-07 ; total 1.293e-02  (106s)
+stage 1 for the solutions [18] (93s) ; largest interpolation error 8.7e-07 of max|g| 1.1e+00
+x_18: weight 0.817 ; bounds times the weight: 1:7.3e-03 2:2.9e-02 3:5.0e-04 4:4.8e-04 5:9.9e-03 6:2.2e-05 7:4.8e-04 8:2.2e-04 9:9.7e-05 10:3.3e-05 11:4.2e-04 ; products k>11: 3.4e-06 ; total 3.190e-02  (122s)
+stage 1 for the solutions [19] (86s) ; largest interpolation error 1.3e-06 of max|g| 1.4e+00
+x_19: weight 0.702 ; bounds times the weight: 1:5.4e-03 2:1.5e-02 3:9.0e-04 4:3.4e-04 5:1.6e-02 6:3.5e-05 7:6.7e-04 8:3.9e-04 9:1.8e-04 10:5.8e-05 11:8.7e-04 ; products k>11: 4.7e-06 ; total 2.215e-02  (130s)
+stage 1 for the solutions [20] (75s) ; largest interpolation error 3.7e-07 of max|g| 1.0e+00
+x_20: weight 0.679 ; bounds times the weight: 1:2.9e-03 2:7.9e-03 3:9.0e-04 4:3.9e-04 5:1.3e-02 6:2.1e-05 7:4.6e-04 8:2.6e-04 9:9.8e-05 10:3.3e-05 11:4.5e-04 ; products k>11: 2.9e-06 ; total 1.512e-02  (101s)
+stage 1 for the solutions [21] (69s) ; largest interpolation error 1.1e-06 of max|g| 9.6e-01
+x_21: weight 0.634 ; bounds times the weight: 1:1.0e-02 2:3.9e-02 3:6.9e-04 4:7.1e-04 5:1.4e-02 6:1.5e-05 7:2.9e-04 8:1.2e-04 9:5.9e-05 10:2.0e-05 11:2.8e-04 ; products k>11: 2.4e-06 ; total 4.241e-02  (97s)
+stage 1 for the solutions [22] (82s) ; largest interpolation error 1.4e-06 of max|g| 1.0e+00
+x_22: weight 0.543 ; bounds times the weight: 1:2.0e-03 2:5.7e-03 3:3.7e-04 4:1.2e-03 5:8.6e-03 6:9.0e-06 7:1.4e-04 8:7.5e-05 9:4.6e-05 10:1.4e-05 11:2.3e-04 ; products k>11: 1.2e-06 ; total 1.059e-02  (129s)
+stage 1 for the solutions [23] (114s) ; largest interpolation error 4.7e-07 of max|g| 1.3e+00
+x_23: weight 0.526 ; bounds times the weight: 1:4.6e-03 2:7.4e-03 3:8.1e-04 4:5.4e-04 5:1.6e-02 6:2.5e-05 7:5.0e-04 8:3.2e-04 9:1.2e-04 10:3.9e-05 11:5.6e-04 ; products k>11: 3.3e-06 ; total 1.825e-02  (155s)
+stage 1 for the solutions [24] (81s) ; largest interpolation error 1.2e-06 of max|g| 8.9e-01
+x_24: weight 0.515 ; bounds times the weight: 1:4.2e-03 2:1.9e-02 3:5.2e-04 4:2.5e-03 5:4.9e-03 6:5.7e-06 7:8.6e-05 8:5.0e-05 9:6.3e-06 10:2.5e-06 11:6.6e-05 ; products k>11: 3.4e-07 ; total 2.025e-02  (114s)
+stage 1 for the solutions [25] (115s) ; largest interpolation error 1.2e-06 of max|g| 6.0e-01
+x_25: weight 0.477 ; bounds times the weight: 1:5.1e-03 2:2.0e-02 3:5.4e-04 4:2.3e-03 5:9.7e-03 6:4.4e-06 7:7.1e-05 8:4.6e-05 9:7.3e-06 10:1.2e-06 11:1.1e-04 ; products k>11: 5.5e-07 ; total 2.252e-02  (159s)
+stage 1 for the solutions [26] (73s) ; largest interpolation error 7.4e-07 of max|g| 8.3e-01
+x_26: weight 0.451 ; bounds times the weight: 1:4.9e-03 2:1.7e-02 3:5.7e-04 4:3.0e-03 5:1.0e-02 6:8.2e-06 7:1.6e-04 8:1.1e-04 9:3.3e-05 10:9.9e-06 11:1.8e-04 ; products k>11: 7.7e-07 ; total 2.019e-02  (100s)
+stage 1 for the solutions [27] (71s) ; largest interpolation error 6.8e-07 of max|g| 1.1e+00
+x_27: weight 0.343 ; bounds times the weight: 1:2.6e-03 2:5.7e-03 3:5.0e-04 4:5.6e-03 5:6.4e-03 6:1.5e-05 7:2.4e-04 8:1.4e-04 9:5.2e-05 10:1.8e-05 11:2.6e-04 ; products k>11: 1.5e-06 ; total 1.060e-02  (102s)
+stage 1 for the solutions [28] (71s) ; largest interpolation error 1.3e-06 of max|g| 1.0e+00
+x_28: weight 0.414 ; bounds times the weight: 1:2.7e-03 2:1.1e-02 3:7.9e-04 4:1.3e-02 5:8.0e-03 6:1.4e-05 7:1.0e-04 8:5.4e-05 9:1.4e-05 10:4.9e-06 11:5.4e-05 ; products k>11: 5.2e-07 ; total 1.857e-02  (97s)
+stage 1 for the solutions [29] (69s) ; largest interpolation error 4.1e-07 of max|g| 1.2e+00
+x_29: weight 0.289 ; bounds times the weight: 1:2.5e-03 2:1.1e-02 3:6.9e-04 4:1.4e-02 5:7.8e-03 6:2.2e-05 7:1.3e-04 8:5.2e-05 9:2.0e-05 10:6.6e-06 11:8.8e-05 ; products k>11: 7.7e-07 ; total 1.982e-02  (96s)
+stage 1 for the solutions [30] (75s) ; largest interpolation error 9.0e-07 of max|g| 1.3e+00
+x_30: weight 0.238 ; bounds times the weight: 1:1.6e-03 2:2.9e-03 3:3.6e-04 4:1.1e-02 5:8.8e-03 6:2.7e-05 7:6.6e-05 8:4.6e-05 9:1.2e-05 10:3.7e-06 11:9.3e-05 ; products k>11: 3.2e-07 ; total 1.446e-02  (102s)
+stage 1 for the solutions [31] (73s) ; largest interpolation error 2.0e-06 of max|g| 5.9e-01
+x_31: weight 0.239 ; bounds times the weight: 1:1.3e-03 2:3.7e-03 3:4.7e-04 4:2.4e-02 5:1.8e-02 6:8.7e-05 7:3.0e-05 8:7.9e-06 9:2.3e-06 10:7.2e-07 11:1.9e-05 ; products k>11: 6.7e-08 ; total 3.009e-02  (99s)
+stage 1 for the solutions [32] (76s) ; largest interpolation error 1.1e-06 of max|g| 1.3e+00
+x_32: weight 0.318 ; bounds times the weight: 1:2.3e-03 2:8.5e-03 3:2.4e-04 4:3.0e-02 5:4.8e-02 6:2.5e-04 7:5.2e-05 8:4.3e-05 9:8.6e-06 10:3.0e-06 11:3.6e-05 ; products k>11: 2.6e-07 ; total 5.769e-02  (103s)
+stage 1 for the solutions [33] (77s) ; largest interpolation error 1.3e-06 of max|g| 1.3e+00
+x_33: weight 0.22 ; bounds times the weight: 1:1.2e-03 2:4.2e-03 3:2.0e-04 4:1.3e-02 5:3.7e-02 6:1.9e-04 7:4.2e-05 8:2.7e-05 9:7.3e-06 10:2.4e-06 11:3.1e-05 ; products k>11: 2.2e-07 ; total 3.992e-02  (103s)
+stage 1 for the solutions [34] (84s) ; largest interpolation error 6.9e-07 of max|g| 9.5e-01
+x_34: weight 0.243 ; bounds times the weight: 1:1.7e-03 2:6.2e-03 3:3.6e-04 4:5.6e-03 5:3.3e-02 6:1.7e-04 7:7.1e-05 8:5.0e-05 9:1.3e-05 10:4.3e-06 11:5.5e-05 ; products k>11: 3.9e-07 ; total 3.430e-02  (114s)
+all solutions so far (35): R <= 1.671e-01 ; by harmonic 1:3.9e-02 2:1.2e-01 3:1.9e-02 4:5.0e-02 5:9.7e-02 6:4.6e-04 7:5.3e-03 8:3.0e-03 9:1.2e-03 10:4.0e-04 11:6.0e-03 12:6.7e-07 13:3.0e-07 14:1.5e-07 15:2.8e-08 16:9.1e-09 17:3.2e-09 18:3.4e-05 19:7.6e-06 20:1.6e-06 21:3.3e-07 22:6.7e-08 23:1.2e-08 24:2.2e-09 25:3.5e-10 26:5.3e-11 27:5.7e-12 28:4.9e-13

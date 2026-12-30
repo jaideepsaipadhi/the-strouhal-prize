@@ -1,0 +1,7 @@
+iter: degree 11, lines 1037, block 366, nodes 10260 x 520, harmonics [3, 4, 5]
+rows of the other harmonics, the functionals and the explicit parts (727s)
+factors read from /tmp/w915/keepF/F
+step 0: rows by harmonic 5.35e-04 5.38e-05 1.26e-05 (1186s)
+   solve 38s, |swirl| 6.1e-04, |w| 0.0e+00
+   change by harmonic (max, weighted) 1.9e-04 6.6e-05 2.3e-05 ; frequency 0.00e+00 ; |par| 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; spline part for r > 1e5: - , r > 1e6: - (1224s)
+ALLDONE

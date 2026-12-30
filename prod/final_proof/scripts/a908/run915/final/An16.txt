@@ -1,0 +1,7 @@
+geometry of 144 radial cells (3s)
+orbit and geometry (7s)
+tables of the tangent vectors (9s)
+ready (12s)
+stage 1 for the solutions [0] (7s) ; largest interpolation error 2.7e-11 of max|g| 3.5e-10
+x_0: weight 6.63 ; bounds times the weight: 0:5.9e-03 ; products k>11: 0.0e+00 ; total 5.896e-03  (8s)
+all solutions so far (1): R <= 5.896e-03 ; by harmonic 0:5.9e-03

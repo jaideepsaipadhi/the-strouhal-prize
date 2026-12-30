@@ -121,7 +121,9 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
         for c in range(PD+1): ab[c,i0[e]:i0[e]+PD+1-c]+=np.diag(Q,-c)
     A=ab[:,lo:hi].copy()
     for c in range(1,PD+1): A[c,hi-lo-c:]=0
-    p=np.zeros_like(b);p[lo:hi]=solveh_banded(A,b[lo:hi],lower=True);del b
+    p=np.zeros_like(b)
+    if k or RPX[1]==0 or np.exp(kn[0])<RPX[1]*(1-1e-9): p[lo:hi]=solveh_banded(A,b[lo:hi],lower=True)                # (an annulus beyond r_b: everything is integrated in the angle, p = 0)
+    del b
     pmax=abs(p).max();AXF=lambda e:XF@AX[e*m:e*m+m];tau=np.zeros(E_)                              # AX: data on the axis (theta = 0, pi)
     if odd: pm=p@wx;tau=np.array([abs(AX[e*m:e*m+m,1]-AX[e*m:e*m+m,0]-B0[e]@pm[i0[e]:i0[e]+PD+1]).max() for e in range(E_)])                           # mean of p over x minus its value from the axis data (zero for a Galerkin solution)
     # radial antiderivatives at the edges of the cells
@@ -171,7 +173,7 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
     if N1:
         # A(rho) = int_rho^end c r drho ;  (pi/2) int c f_1 drho = (pi/2) int A g_1' drho , f_1 = r g_1 , and  int |D^2 zeta|^2 >= 2 pi int g_1'^2 drho  (half plane; g_1 = g_1' = 0 on the cylinder)
         Hc=h/2;It=Hc*(AN@wf);tl=np.concatenate([np.cumsum(It[::-1])[::-1],[0.]]);An=tl[:-1,None]-Hc[:,None]*(AN@J1F.T);eA=1e-11*float(AS.sum());rl_=np.exp(kn[:E_]);n1c=(np.pi/2)/(2*np.pi)**.5*2**.5/(ETA*nu)**.5
-        E1=n1c*(float(((abs(An)+eA)**2@wf*Hc).sum())**.5)*QF;EDn=[1,1e2,1e3,3e3,1e4,3e4,1e5,3e5,1e6,1e7,1e8,1e9,3e9,1e10,1e12];log('      part n = 1: %.2e (rounding %.1e) ; momentum of the residual outside r: '%(E1,n1c*eA*float(kn[E_])**.5)+' '.join('%.0e:%.1e'%(a,tl[int(np.searchsorted(rl_,a*(1-1e-9)))]) for a in EDn[:-1] if a<rl_[-1])+' ; bound by radius '+' '.join('%.0e:%.1e'%(a,n1c*float(((An**2@wf*Hc)[(rl_>=a)&(rl_<b)]).sum())**.5) for a,b in zip(EDn[:-1],EDn[1:]) if a<rl_[-1]))
+        E1=n1c*(float(((abs(An)+eA)**2@wf*Hc).sum())+(abs(tl[0])+eA)**2*float(kn[0]))**.5*QF;EDn=[1,1e2,1e3,3e3,1e4,3e4,1e5,3e5,1e6,1e7,1e8,1e9,3e9,1e10,1e12];log('      part n = 1: %.2e (rounding %.1e) ; momentum of the residual outside r: '%(E1,n1c*eA*float(kn[E_])**.5)+' '.join('%.0e:%.1e'%(a,tl[int(np.searchsorted(rl_,a*(1-1e-9)))]) for a in EDn[:-1] if a<rl_[-1])+' ; bound by radius '+' '.join('%.0e:%.1e'%(a,n1c*float(((An**2@wf*Hc)[(rl_>=a)&(rl_<b)]).sum())**.5) for a,b in zip(EDn[:-1],EDn[1:]) if a<rl_[-1]))
     # defect
     MA=O.T[6];it_=MA[:E_,:,:,0,1].max(2);pcl=np.array([abs(B0[e]@p[i0[e]:i0[e]+PD+1]).max() for e in range(E_)]);dd=er[:E_]+(1e-14*(pcl+np.array([abs(gk[e*m:e*m+m]).max() for e in range(E_)]))[:,None] if OUT0 else 1e-14*pmax)+tau[:,None];rR=float(kn[E_]);re_=np.exp(kn[1:E_+1])[:,None]
     if k==0: thm=np.empty((E_,nx));thm[:]=[RT[e,-1,2]*x1+RT[e,-1,7]*np.sinh(RT[e,-1,12]*x1) for e in range(E_) for x1 in [np.arange(1,nx+1)/nx]];wd=2*np.minimum(1.,4*(1.01*thm)**2)*(1+kn[1:E_+1])[:,None]**2*re_**2         # Hardy in rho and in theta
