@@ -4,7 +4,7 @@ Private working archive for Ridgway Scott's Strouhal Prize (PPL 010): existence 
 
 **Start here: [`prod/final_proof/918_proof_at_a_glance.md`](prod/final_proof/918_proof_at_a_glance.md).** It states the theorem, lists the steps, and says which document and which program belongs to which step.
 
-**Status, 30 December 2026.** Every step is done, with an upper bound for every number. The last inequality holds with a margin of 14 per cent (4b‖F(ū)‖ ≤ 0.863 < 1). Nobody else has checked the lemmas or the programs yet, so this should be treated as a draft of a proof.
+**Status, 30 December 2026.** Every step is done, with an upper bound for every number. The last inequality holds with a margin of about 14 per cent (4b‖F(ū)‖ ≤ 0.864 < 1). Nobody else has checked the lemmas or the programs yet, so this should be treated as a draft of a proof.
 
 ## Where to find things
 

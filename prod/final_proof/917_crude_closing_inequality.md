@@ -1,6 +1,6 @@
 # 917 — The closing inequality with guaranteed constants
 
-**Status.** Lemmas 1–17 are proved by hand. Every constant is an upper bound. With the results of 914, 915 and 916 **the closing inequality holds: 4b‖F(ū)‖ ≤ 0.863 < 1** (§8). The programs have not been checked by a second person.
+**Status.** Lemmas 1–17 are proved by hand. Every constant is an upper bound. With the results of 914, 915 and 916 **the closing inequality holds: 4b‖F(ū)‖ ≤ 0.864 < 1** (§8). The programs have not been checked by a second person.
 
 ## 1. What this document does
 The closing inequality of 912 had about 25 constants, all of them floating-point numbers. Here it is proved again so that every constant is either estimated by hand, or follows from a quadratic form that is shown to be positive with the cells of 916.
@@ -148,19 +148,19 @@ At x = R₂ this is 1.82y. For 250 < |x| < R₂ one has |m| ≤ 4.2y, and for |x
 ## 5. The abstract part
 Lv = g with g = f − 2Σβ_i^{1/2}c_ie_i.
 
-**The set of forces.** The fixed point is taken among forces f = f_w + ∂₁(He₁) with a steady function H that vanishes near the cylinder. f_w is bounded in the dual of W. H stands for the part a² of the quadratic term far out: it is not in L², but
+**The set of forces.** The fixed point is taken among forces f = f_w + ∂₁(He₁) with a steady function H that vanishes near the cylinder. f_w is bounded in the dual of W. H stands for the two parts of the quadratic term that are not known to be in L² far out: a², and the product 4aA with the steady part X_s = (A,B) of the explicit term for r > 12,441 (Lemma 17). For such an H the numbers
 
  sup_x‖H(x,·)‖_{L¹}, ‖∂_xH‖_{L²_xL¹_y}, ‖∂_yH‖_{L²_xL¹_y}, ‖|∂_y|^{1/2}H‖₂ and ‖H w₀^{−1/2}‖₂
 
-are finite. For H = θa² they are at most μ²y², 2μGy, 2μGy, 2^{1/2}μGy and what is estimated in Lemma 15, if ‖a(x,·)‖₂ ≤ μy for all x and w₀ is the weight of the strong norm. Such forces form a convex set, closed under weak limits. The norm of ∂₁(He₁) in the dual of ‖·‖_+ is at most c‖Hw₀^{−1/2}‖₂ (Lemma 14), so Theorem D″ applies to all of them.
+are finite. For H = θa² they are at most μ²y², 2μGy, 2μGy, 2^{1/2}μGy and what is estimated in Lemma 15, if ‖a(x,·)‖₂ ≤ μy for all x and w₀ is the weight of the strong norm. For 4aA the same estimates hold with ‖A(x,·)‖₂ ≤ 1.7s and ‖∂_yA‖₂ ≤ 5s (`dya17.py`: a Gauss sum gives 4.4; these numbers are only used multiplied by ‖F(ū)‖). They add at most 15 per cent. Such forces form a convex set, closed under weak limits. The norm of ∂₁(He₁) in the dual of ‖·‖_+ is at most c‖Hw₀^{−1/2}‖₂ (Lemma 14), so Theorem D″ applies to all of them.
 
 **Lemma 9.** Put X = ν‖∇v‖₂², V_W = (ηX + C₀j₂²y²)^{1/2}. Then
 1. ‖ṽ‖₂ ≤ j₂y with j₂ = 32.3 (Lemma 16);
-2. X ≤ y²/κ_S′ + V_W + 2sC_ey + 2μGS_b·F y, where F is the norm of f before scaling, and S_b is the bound of (∫sup_y|b|²dx)^{1/2} per y;
+2. X ≤ y²/κ_S′ + V_W + 2sC_ey + 2.3μGS_b·F y, where F is the norm of f before scaling (at most 5.2·10⁻⁷), and S_b is the bound of (∫sup_y|b|²dx)^{1/2} per y;
 3. sup_t‖ṽ(t)‖₂² ≤ j₂²y² + 2T{(u_mj₂y + t_{A}^{1/2}y)G + (1+2Es)V_W}, u_m ≥ |U − e₁|, and t_A the bound for ∫A₂²|v_s|²;
 4. ‖ṽ‖₄⁴ ≤ 0.1709 sup_t‖ṽ(t)‖₂²·G².
 
-*Proof.* 2. is the energy identity ν‖∇v‖² = −∫v·Sv + g(v) (912, §4). Its last term comes from H: ⟨∂₁(He₁),v⟩ = −∫H∂₁a = ∫H∂₂b = −∫∂₂H b, which is at most ‖∂_yH‖_{L²L¹}(∫sup_y|b|²dx)^{1/2}.
+*Proof.* 2. is the energy identity ν‖∇v‖² = −∫v·Sv + g(v) (912, §4). Its last term comes from H: ⟨∂₁(He₁),v⟩ = −∫H∂₁a = ∫H∂₂b = −∫∂₂H b, which is at most ‖∂_yH‖_{L²L¹}(∫sup_y|b|²dx)^{1/2}. (With the numbers of §8 it is below 1.2y, about two per cent of the sum.)
 3. The equation of ṽ is paired with ṽ over [s,t], and averaged over s (908, Lemma V). The tensor is the oscillating part of u⊗v + v⊗u, u = U − e₁, which is u⊗ṽ + ṽ⊗u + Ũ⊗v_s + v_s⊗Ũ up to a steady part. By the remark after Lemma 1 it is at most (‖|u||ṽ|‖₂ + ‖A₂|v_s|‖₂)‖∇ṽ‖₂. H is steady and does not act on ṽ. 4. is the Gagliardo–Nirenberg inequality. ∎
 
 ## 6. The steady part beyond a box
@@ -203,7 +203,7 @@ and the table gives 0.62 + 0.07 for the wake and 0.10 for the potential part.
  (∫θ sup_y|V₂|²dx)^{1/2} ≤ S_by, S_b = ρ(F₁+F₂) + (2ν)^{−1/2}T₀ + Λ, θ = 1 − η⁴.
 
 *Proof.* Lemma 1 of 912, with ‖T₁₁‖₂ ≤ T₁₁y and ‖∂_yT₁₁‖₂ ≤ T₁₁′y. In T₁₁′ the first three terms belong to ζ∂_ya and ζ∂_yb, to a∂_yu₁ and to ∂_yζ. The last one contains ∂_yT of Lemma 11 and the term 2ζb∂_yu₂; this one is small, since ζ|∂_yu₂| ≤ 3.5·10⁻⁴ (`dyu2.py`). (For the sections of V₂ and a general tensor: |V̂₂| ≤ |ξ₁||T̂|/|iξ₁ + ν|ξ|²| ≤ |T̂|/(1+ν²ξ₁²)^{1/2}, and ∫dξ₁/(1+ν²ξ₁²) = π/ν, so the constant is the same as for V₁.) ρ comes from part 4 of that lemma: `reach` in `close18.py`.
-The part H of the force adds at most 0.71μGF to the first two and 6μGF to the last one: with |ξ_i||Ĥ| ≤ p_i(ξ₁), ‖p_i‖₂ ≤ (2π)^{1/2}·2μGF, the multiplier −iξ₁²ξ₂/(|ξ|²(iξ₁+ν|ξ|²)) gives ∫|V̂₂|dξ₂ ≤ ∫min(|ξ₂|p₁,|ξ₁|p₂)|ξ|^{−2}dξ₂ ≤ p₁ + 2p₂. These numbers are of the order 10⁻³ and are included in S_b and μ. ∎
+The part H of the force adds at most 0.9μGF to the first two and 7μGF to the last one: with |ξ_i||Ĥ| ≤ p_i(ξ₁), ‖p_i‖₂ ≤ (2π)^{1/2}·2.3μGF, the multiplier −iξ₁²ξ₂/(|ξ|²(iξ₁+ν|ξ|²)) gives ∫|V̂₂|dξ₂ ≤ ∫min(|ξ₂|p₁,|ξ₁|p₂)|ξ|^{−2}dξ₂ ≤ p₁ + 2p₂. These numbers are below 0.03. The constants F_α and T_β are rounded up by more than that. ∎
 
 ## 7. The products
 η = η(r) is 1 for r < 1,400 and 0 for r > 4,200, η₁ is 1 for r < 250 and 0 for r > 330. The bounds of ‖ηa‖₂, ‖ηb‖₂, ‖a∇η‖₂, ‖b∇η‖₂ and the same for η₁v_s belong to the t_j. So ‖ηa‖₄² ≤ 0.1709^{1/2}‖ηa‖₂(G + ‖a∇η‖₂).
@@ -260,9 +260,9 @@ where V collects the terms that are paired with (ην)^{1/2}‖∇σ‖, a_* the
 
 All quantities are nondecreasing in y and in s = (y(1−y))^{1/2}. So on each of 500 intervals of y the value at the right end, with the largest s of the interval, is an upper bound. The result is
 
- **b ≤ 1.057·10⁶, so ‖F(ū)‖ ≤ 2.36·10⁻⁷ is enough.**
+ **b ≤ 1.058·10⁶, so ‖F(ū)‖ ≤ 2.36·10⁻⁷ is enough.**
 
-The flow of 914 has ‖F(ū)‖ ≤ 2.04·10⁻⁷. Hence 4b‖F(ū)‖ ≤ 0.863 < 1.
+The flow of 914 has ‖F(ū)‖ ≤ 2.04·10⁻⁷. Hence 4b‖F(ū)‖ ≤ 0.864 < 1.
 
 *How sensitive is this?* Without the error of the solutions x_i (R = 0) the allowed value would be 3.8·10⁻⁷, for R = 0.25 it is 2.1·10⁻⁷. The largest contribution comes from the steady part of v, whose constants are the crudest ones.
 

@@ -33,7 +33,7 @@ such that u has the period 2π/Ω in time and **does depend on time**. It has th
 | 7 | (B), (C): the 35 solutions, **R ≤ 0.2053** | 915 | `cert9.py`, `rigc.py` |
 | 8 | five quadratic forms, one per group of constants | 917 §4 | `cellm.py` |
 | 9 | norms of the explicit part | 917 §3 | `xn17.py`, `modes17.py` |
-| 10 | **b ≤ 1.057·10⁶**, so 4b‖F(ū)‖ ≤ 0.863 < 1 | 917 | `close18.py` |
+| 10 | **b ≤ 1.058·10⁶**, so 4b‖F(ū)‖ ≤ 0.864 < 1 | 917 | `close18.py` |
 
 ## 4. Why the solution depends on time
 The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square over a period, whole exterior). The correction w = u − ū satisfies ‖w̃‖₂ ≤ 7.1·10⁻⁴. So u is not steady.

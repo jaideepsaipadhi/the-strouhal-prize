@@ -3,7 +3,7 @@ import os,subprocess,sys
 os.chdir('/home/claude/the-strouhal-prize/prod/final_proof/scripts/a909')
 near=(1.0446,dict(a1=1.4e6,b1=1e5,d1=500,A2=750,MX=4.8e7*1.0752));ba=(1.0005,dict(end=800,side1=5.3,nuT=2.3));bb=(1.0569,dict(f2=4.9,side2=4.3,yA2=.135,Rt=.053,T12=9.));eta=(1.0004,dict(T11=24700,T11y=273,a=1.1e7,da=22,db=1.43,b=5.1e5));P=.002
 def run(**k):
-    T=dict(oscT=.0123,oscF=.0037,uz=.135,u2z=.0027,umax=2.31,Xt=2905.5,Ce=22.1,E=12.05,z4=228.2,Dd=7.75e4,D=6.69,j2=32.3,KS=.028,R700=1400*1.0004,H=1.,p1=.676,lam=.03,ca=1.265,CA=18.7,CB=2.07,NA=1.7,R=.2053,C3=.2,Ta=2.,Tb=1.5,fa=1.26,fb=.06)
+    T=dict(oscT=.0123,oscF=.0037,uz=.135,u2z=.0027,umax=2.31,Xt=2905.5,Ce=22.1,E=12.05,z4=228.2,Dd=7.75e4,D=6.69,j2=32.3,KS=.028,R700=1400*1.0004,H=1.2,p1=.676,lam=.03,ca=1.265,CA=18.7,CB=2.07,NA=1.7,R=.2053,C3=.2,Ta=2.,Tb=1.5,fa=1.26,fb=.06)
     for f,D in (near,ba,bb,eta): T.update({q:f*v*(1+3*P) for q,v in D.items()})                         # J and the weights beta_i are divided by 1 - P
     for q in ('Xt','Ce','E','D'): T[q]*=1+P
     for q in ('z4',): T[q]*=1+P/2
