@@ -53,6 +53,7 @@ The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square ov
 - Everything numerical is done with floating-point numbers and explicit bounds for the rounding errors, not with interval arithmetic throughout. The bounds assume the IEEE standard. Ball arithmetic (`flint`) is used for the tables of the geometry and of the explicit wake.
 - A few small auxiliary computations have no bounds for the rounding errors: the explicit wake far out (`maj17.py`, `tail17.py`), the linear programmes behind Lemma 1 of 916, one norm that is only used multiplied by 5·10⁻⁷ (`dya17.py`), and the last formula. They are one-dimensional sums and integrals of moderate size, and their results are used with a margin of a few per cent.
 - The second program for (A) has no error bounds. It confirms 916 but does not replace it. The lemma about the cells (909 §4) and the estimate for r > 10⁹ (909 §7) are used by both programs.
+- The five forms of 917 §4 (step 8) use the cells of 916 with additional terms. They have not been repeated with the second program.
 - The estimate of the dual norms of the residuals from above (913) has been programmed only once. The residuals themselves and lower bounds of the norms come from two programs.
 - Two versions of the flow are used, which differ by about 10⁻¹⁴ far out. ū is the flow of 914. 919 §8 shows that the difference does not change any stated bound.
 - The last inequality (`close18.py`) is evaluated in double precision without error bounds. It is a formula with about 60 operations on positive numbers, and its margin is 27 per cent.
