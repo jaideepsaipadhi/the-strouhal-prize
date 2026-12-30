@@ -1,0 +1,12 @@
+below1.py near,boxa,boxb,far 1
+204 radial and 67 angular intervals, 13464 unknowns, matrices 125 s
+near  lambda >= 0.41885   (next 0.1759 0.1393)   half of Q inside r = 145.7, 10 per cent 27.08, 90 per cent 314.5   126 s
+boxa  lambda >= 0.48332   (next 0.3664 0.1858)   half of Q inside r = 194.5, 10 per cent 152.9, 90 per cent 235.7   127 s
+boxb  lambda >= 0.55290   (next 0.3837 0.3342)   half of Q inside r = 160.4, 10 per cent 138.9, 90 per cent 204   128 s
+far   lambda >= 0.43014   (next 0.3100 0.2241)   half of Q inside r = 1954, 10 per cent 965.4, 90 per cent 3125   129 s
+RMAX=1e9 AMIN=1e-5 below1.py far 1.3
+172 radial and 67 angular intervals, 11352 unknowns, matrices 18 s
+far   lambda >= 0.45644   (next 0.3102 0.2265)   half of Q inside r = 1996, 10 per cent 1002, 90 per cent 3410   19 s
+below1.py xy 1.3
+158 radial and 57 angular intervals, 8848 unknowns, matrices 13 s
+xy    lambda >= 1.19505   (next 1.1875 1.1765)   half of Q inside r = 298.2, 10 per cent 281.2, 90 per cent 316.2   14 s

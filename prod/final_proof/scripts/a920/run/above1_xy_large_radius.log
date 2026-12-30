@@ -1,0 +1,30 @@
+244 strips, 12002 cells; runs [('xy', 1.6), ('xy', 1.3)]
+r < 1.0815    cells 15  quality 0.38 0.38   0 s
+r < 2.5722    cells 15  quality 0.45 0.45   3 s
+r < 6.74      cells 18  quality 0.43 0.43   5 s
+r < 18.238    cells 18  quality 0.43 0.43   7 s
+r < 46.293    cells 21  quality 0.43 0.43   9 s
+r < 110.23    cells 21  quality 0.43 0.43   11 s
+r < 199.58    cells 24  quality 0.45 0.45   14 s
+   xy s = 1.3: r = 250: quality -51.6
+r < 355.66    cells 24  quality 0.45   16 s
+r < 588.12    cells 27  quality 0.45   17 s
+r < 952.19    cells 27  quality 0.45   19 s
+r < 1571.6    cells 30  quality 0.45   20 s
+r < 2802      cells 30  quality 0.45   22 s
+r < 5594      cells 33  quality 0.42   24 s
+r < 14542     cells 33  quality 0.42   26 s
+r < 39008     cells 36  quality 0.42   28 s
+r < 1.05e+05  cells 39  quality 0.42   29 s
+r < 2.8265e+05 cells 48  quality 0.42   31 s
+r < 7.6083e+05 cells 48  quality 0.42   34 s
+r < 2.048e+06 cells 53  quality 0.42   37 s
+r < 5.5128e+06 cells 65  quality 0.79   41 s
+r < 1.4839e+07 cells 65  quality 0.79   44 s
+r < 3.9945e+07 cells 89  quality 0.88   50 s
+r < 1.0752e+08 cells 149  quality 0.88   63 s
+r < 2.8943e+08 cells 152  quality 0.88   78 s
+r < 7.7909e+08 cells 152  quality 0.88   94 s
+r < 1.0486e+09 cells 152  quality 0.88   99 s
+xy s = 1.6: all pivots positive up to r = 1.049e+09 ; free data there: 3 negative directions, with the terms of Lemma 6 2 (smallest eigenvalue -1.6e-08) -> not positive   [smallest quality 0.255]
+xy s = 1.3: NOT positive (a cell failed)

@@ -86,7 +86,7 @@ Three constants enter. Each is the largest ratio of two quadratic forms in z₀,
 
 *Proof.* 1 is the definition of j₂. 2 is the energy identity ν‖∇v‖² = g(v) − ∫v·Sv.
 For 3 write the equation of ṽ as ∂_tṽ + ∂₁ṽ − νΔṽ + ∇p = g̃ − div Ã, with Ã the oscillating part of A(z₀). Pairing with ṽ removes ∂₁ṽ, so d/dt ½‖ṽ‖² ≤ ∫Ã:∇ṽ + g̃(ṽ). Integrate over [s,t] and average over s.
-4 is the Gagliardo–Nirenberg inequality with its sharp constant 2/‖Q‖₂² = 0.1709 (Weinstein), applied to |ṽ| at each time. ∎
+4 is the Gagliardo–Nirenberg inequality with its sharp constant 2/‖Q‖₂² = 0.17093 (Weinstein), applied to |ṽ| at each time. ∎
 
 (v is first obtained only in L². It solves a linear parabolic problem with smooth bounded coefficients and right side in L²H⁻¹, so it has the regularity used in 2 and 3. A force ∂₁(He₁) of §6 is split off first, as in the proof of Proposition S.)
 

@@ -1,0 +1,32 @@
+279 strips, 16758 cells; runs [('xy', 1.6), ('xy', 1.45)]
+r < 1.0605    cells 30  quality 0.71 0.71   0 s
+r < 1.9346    cells 30  quality 0.25 0.25   6 s
+r < 3.6434    cells 30  quality 0.81 0.81   11 s
+r < 6.9674    cells 36  quality 0.81 0.81   17 s
+r < 13.529    cells 36  quality 0.81 0.81   22 s
+r < 26.271    cells 36  quality 0.81 0.81   29 s
+r < 47.651    cells 42  quality 0.81 0.81   34 s
+r < 84.97     cells 42  quality 0.81 0.81   41 s
+r < 140.26    cells 48  quality 0.81 0.81   47 s
+r < 206.19    cells 48  quality 0.81 0.81   54 s
+r < 304.08    cells 48  quality 0.81 0.81   61 s
+r < 441.58    cells 54  quality 0.82 0.82   68 s
+r < 614.03    cells 54  quality 0.82 0.82   75 s
+r < 853.82    cells 54  quality 0.82 0.82   83 s
+r < 1187.2    cells 54  quality 0.82 0.82   90 s
+r < 1703.4    cells 60  quality 0.81 0.81   97 s
+r < 2521.9    cells 60  quality 0.81 0.81   104 s
+r < 3733.6    cells 60  quality 0.81 0.81   113 s
+r < 6559.5    cells 66  quality 0.81 0.81   122 s
+r < 12402     cells 66  quality 0.81 0.81   131 s
+r < 23776     cells 72  quality 0.80 0.80   141 s
+r < 46008     cells 72  quality 0.80 0.80   150 s
+r < 89028     cells 78  quality 0.80 0.80   162 s
+r < 1.7228e+05 cells 78  quality 0.80 0.80   173 s
+r < 3.3336e+05 cells 96  quality 0.80 0.80   185 s
+r < 6.4508e+05 cells 96  quality 0.80 0.80   198 s
+r < 1.2483e+06 cells 106  quality 0.80 0.80   210 s
+r < 2.4155e+06 cells 106  quality 0.80 0.80   224 s
+r < 4.096e+06 cells 106  quality 0.80 0.80   236 s
+xy s = 1.6: all pivots positive up to r = 4.096e+06 ; free data there: 1 negative directions, with the terms of Lemma 6 0 (smallest eigenvalue 4.0e-12) -> M IS POSITIVE: lambda <= 1.6   [smallest quality 0.250]
+xy s = 1.45: all pivots positive up to r = 4.096e+06 ; free data there: 0 negative directions, with the terms of Lemma 6 0 (smallest eigenvalue 5.1e-12) -> M IS POSITIVE: lambda <= 1.45   [smallest quality 0.250]

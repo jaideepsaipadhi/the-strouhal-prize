@@ -1,0 +1,35 @@
+279 strips, 16758 cells; runs [('far', 1.0), ('far', 0.75), ('far', 0.6), ('far', 0.5)]
+r < 1.0605    cells 30  quality 0.71 0.71 0.71 0.71   1 s
+r < 1.9346    cells 30  quality 0.25 0.25 0.25 0.25   7 s
+r < 3.6434    cells 30  quality 0.81 0.81 0.81 0.81   15 s
+r < 6.9674    cells 36  quality 0.81 0.81 0.81 0.81   21 s
+r < 13.529    cells 36  quality 0.81 0.81 0.81 0.81   32 s
+r < 26.271    cells 36  quality 0.81 0.81 0.81 0.81   45 s
+r < 47.651    cells 42  quality 0.81 0.81 0.81 0.81   56 s
+r < 84.97     cells 42  quality 0.81 0.82 0.82 0.82   67 s
+r < 140.39    cells 48  quality 0.83 0.84 0.84 0.85   79 s
+r < 206.9     cells 48  quality 0.85 0.86 0.86 0.87   93 s
+r < 304.91    cells 48  quality 0.87 0.89 0.90 0.90   102 s
+r < 441.58    cells 54  quality 0.91 0.92 0.93 0.93   111 s
+r < 614.03    cells 54  quality 0.93 0.94 0.94 0.94   122 s
+r < 853.82    cells 54  quality 0.94 0.95 0.94 0.94   132 s
+r < 1187.2    cells 54  quality 0.94 0.93 0.92 0.91   141 s
+r < 1703.4    cells 60  quality 0.91 0.88 0.85 0.83   152 s
+r < 2521.9    cells 60  quality 0.86 0.82 0.78 0.73   163 s
+r < 3733.6    cells 60  quality 0.90 0.91 0.92 0.93   174 s
+r < 6559.5    cells 66  quality 0.81 0.81 0.81 0.81   187 s
+r < 12402     cells 66  quality 0.81 0.81 0.81 0.81   201 s
+r < 23776     cells 72  quality 0.80 0.80 0.80 0.80   216 s
+r < 46008     cells 72  quality 0.80 0.80 0.80 0.80   232 s
+r < 89028     cells 78  quality 0.80 0.80 0.80 0.80   253 s
+r < 1.7228e+05 cells 78  quality 0.80 0.80 0.80 0.80   270 s
+r < 3.3336e+05 cells 96  quality 0.80 0.80 0.80 0.80   289 s
+r < 6.4508e+05 cells 96  quality 0.80 0.80 0.80 0.80   313 s
+r < 1.2483e+06 cells 106  quality 0.80 0.80 0.80 0.80   337 s
+r < 2.4155e+06 cells 106  quality 0.80 0.80 0.80 0.80   365 s
+   far s = 0.5: 1 negative pivots at r = 3.8343e+06 .. 4.096e+06
+r < 4.096e+06 cells 106  quality 0.80 0.80 0.80 0.80   393 s
+far s = 1: all pivots positive up to r = 4.096e+06 ; free data there: 1 negative directions, with the terms of Lemma 6 1 (smallest eigenvalue -1.0e-07) -> not positive   [smallest quality 0.250]
+far s = 0.75: all pivots positive up to r = 4.096e+06 ; free data there: 1 negative directions, with the terms of Lemma 6 1 (smallest eigenvalue -2.9e-07) -> not positive   [smallest quality 0.250]
+far s = 0.6: all pivots positive up to r = 4.096e+06 ; free data there: 1 negative directions, with the terms of Lemma 6 1 (smallest eigenvalue -1.1e-06) -> not positive   [smallest quality 0.250]
+far s = 0.5: NOT positive (1 negative pivots)

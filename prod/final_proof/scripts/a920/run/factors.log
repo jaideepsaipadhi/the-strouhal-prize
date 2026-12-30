@@ -1,0 +1,4 @@
+near  gamma = 0.00435 at r = 15.98, theta = 0.014 :  1 + gamma/(1 - 0.7) = 1.01451 , root 1.00723     195 s
+boxa  gamma = 0.00003 at r = 150.4, theta = 0.000 :  1 + gamma/(1 - 0.9) = 1.00032 , root 1.00016     195 s
+boxb  gamma = 0.00191 at r = 196.8, theta = 0.000 :  1 + gamma/(1 - 0.9) = 1.01915 , root 1.00953     195 s
+far   gamma = 0.00005 at r = 46.02, theta = 0.000 :  1 + gamma/(1 - 0.8) = 1.00027 , root 1.00014     195 s

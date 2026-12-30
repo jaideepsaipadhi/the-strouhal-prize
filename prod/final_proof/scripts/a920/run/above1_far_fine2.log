@@ -1,0 +1,54 @@
+482 strips, 47720 cells; runs [('far', 0.55), ('far', 0.75)]
+r < 1.0437    cells 30  quality 0.72 0.72   0 s
+r < 1.6       cells 30  quality 0.26 0.26   3 s
+r < 2.6259    cells 30  quality 0.82 0.82   7 s
+r < 4.3095    cells 30  quality 0.81 0.81   10 s
+r < 7.084     cells 36  quality 0.81 0.81   13 s
+r < 11.653    cells 36  quality 0.81 0.81   17 s
+r < 19.168    cells 36  quality 0.81 0.81   21 s
+r < 31.33     cells 42  quality 0.81 0.81   25 s
+r < 48.345    cells 42  quality 0.82 0.82   29 s
+r < 74.602    cells 42  quality 0.82 0.82   34 s
+r < 115.12    cells 42  quality 0.83 0.83   40 s
+r < 156.53    cells 48  quality 0.85 0.84   50 s
+r < 209.86    cells 48  quality 0.87 0.86   61 s
+r < 281.36    cells 48  quality 0.89 0.88   69 s
+r < 377.22    cells 48  quality 0.92 0.91   74 s
+r < 486.86    cells 54  quality 0.94 0.93   81 s
+r < 622.42    cells 54  quality 0.94 0.94   100 s
+r < 795.73    cells 54  quality 0.94 0.95   124 s
+r < 1017.3    cells 54  quality 0.93 0.94   139 s
+r < 1300.5    cells 54  quality 0.90 0.92   168 s
+r < 1723.4    cells 60  quality 0.84 0.88   202 s
+r < 2319.2    cells 60  quality 0.76 0.82   229 s
+r < 3121      cells 60  quality 0.90 0.92   236 s
+r < 4200      cells 60  quality 0.82 0.82   243 s
+r < 6892.7    cells 66  quality 0.81 0.81   252 s
+r < 11312     cells 66  quality 0.81 0.81   260 s
+r < 18562     cells 72  quality 0.81 0.81   267 s
+r < 30454     cells 72  quality 0.81 0.81   275 s
+r < 49965     cells 72  quality 0.81 0.81   286 s
+r < 81977     cells 78  quality 0.81 0.81   312 s
+r < 1.345e+05 cells 78  quality 0.81 0.81   322 s
+r < 2.2067e+05 cells 78  quality 0.81 0.81   334 s
+r < 3.6204e+05 cells 96  quality 0.81 0.81   345 s
+r < 5.9399e+05 cells 96  quality 0.81 0.81   358 s
+r < 9.7454e+05 cells 96  quality 0.81 0.81   382 s
+r < 1.5989e+06 cells 106  quality 0.81 0.81   463 s
+r < 2.6233e+06 cells 106  quality 0.81 0.81   562 s
+r < 4.3039e+06 cells 130  quality 0.95 0.95   660 s
+r < 7.0613e+06 cells 130  quality 0.95 0.95   761 s
+r < 1.1585e+07 cells 130  quality 0.95 0.95   858 s
+r < 1.9008e+07 cells 178  quality 0.97 0.97   954 s
+   far s = 0.55: 1 negative pivots at r = 2.2051e+07 .. 2.317e+07
+r < 3.1185e+07 cells 178  quality 0.97   1034 s
+r < 5.1165e+07 cells 178  quality 0.97   1156 s
+r < 8.3944e+07 cells 298  quality 0.97   1415 s
+r < 1.3772e+08 cells 298  quality 0.97   1643 s
+r < 2.2596e+08 cells 298  quality 0.97   1811 s
+r < 3.7073e+08 cells 304  quality 0.97   1887 s
+r < 6.0824e+08 cells 304  quality 0.97   1966 s
+r < 9.9792e+08 cells 304  quality 0.97   2054 s
+r < 1.0486e+09 cells 304  quality 0.97   2061 s
+far s = 0.55: NOT positive (1 negative pivots)
+far s = 0.75: all pivots positive up to r = 1.049e+09 ; free data there: 3 negative directions, with the terms of Lemma 6 1 (smallest eigenvalue -4.3e-12) -> not positive   [smallest quality 0.258]

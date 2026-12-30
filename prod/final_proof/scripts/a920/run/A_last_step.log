@@ -1,0 +1,16 @@
+r < 9.4972e+08 unknowns  3985 ; negative directions with zero data 34 , after the end of harmonics 34 ; with functionals 0 , smallest factor of beta 0.8464   (pivot 2.2e-05  609 s)
+r < 9.97925e+08 unknowns  3985 ; negative directions with zero data 34 , after the end of harmonics 34 ; with functionals 0 , smallest factor of beta 0.8464   (pivot 2.2e-05  610 s)
+r < 1.04858e+09 unknowns  3985 ; negative directions with zero data 34 , after the end of harmonics 34 ; with functionals 0 , smallest factor of beta 0.8464   (pivot 2.2e-05  611 s)
+   tail term 1.59e-12 psi^2 at theta = 0.005113  (c y1^2 = 65.35)
+   tail term 5.43e-16 psi^2 at theta = 1.047  (c y1^2 = 1492)
+ALL FIELDS (free data at r = 1.049e+09, outer terms x 1): at most 34 negative directions, smallest admissible factor of beta 0.84637
+   tail term 7.96e-13 psi^2 at theta = 0.005113  (c y1^2 = 65.35)
+   tail term 2.71e-16 psi^2 at theta = 1.047  (c y1^2 = 1492)
+ALL FIELDS (free data at r = 1.049e+09, outer terms x 0.5): at most 34 negative directions, smallest admissible factor of beta 0.84637
+   tail term 3.98e-13 psi^2 at theta = 0.005113  (c y1^2 = 65.35)
+   tail term 1.36e-16 psi^2 at theta = 1.047  (c y1^2 = 1492)
+ALL FIELDS (free data at r = 1.049e+09, outer terms x 0.25): at most 34 negative directions, smallest admissible factor of beta 0.84639
+   tail term 1.59e-13 psi^2 at theta = 0.005113  (c y1^2 = 65.35)
+   tail term 5.43e-17 psi^2 at theta = 1.047  (c y1^2 = 1492)
+ALL FIELDS (free data at r = 1.049e+09, outer terms x 0.1): at most 34 negative directions, smallest admissible factor of beta 0.84645
+RESULT: at most 34 negative directions, with the functionals 0 ; smallest admissible factor of beta 0.84636

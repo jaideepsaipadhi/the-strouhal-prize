@@ -6,7 +6,7 @@
  prints the largest b and the allowed error 1/(4b)."""
 import sys,os;import numpy as np
 from far912 import S5,hardy,eps0
-eta,nu,C0,delta,Om=.3,.04,.002,.2,.3831607264698;T_=2*np.pi/Om;cN=(4*eta*nu)**-.5;cW=(eta*nu)**-.5;GN=.1709**.5
+eta,nu,C0,delta,Om=.3,.04,.002,.2,.3831607264698;T_=2*np.pi/Om;cN=(4*eta*nu)**-.5;cW=(eta*nu)**-.5;GN=.17093**.5                              # 2/|Q|_2^2 = 0.170927, rounded up
 D0=dict(KS=.028,C3=.17,j2=32.2,fa=1.25,fb=.05,Ta=1.94,Tb=1.44,E=8.75,Ce=12.,z4=205.,Dd=1.87e5,D=6.43,R=.05,Xt=2200.,MX=6e6,umax=1.25,A2=60.,uz=.2,u2z=.02,oscT=.05,oscF=.02,s0=.05,lam=.1,R2=209999.,
         end=4600.,f2=20.,side1=7.,side2=5.,yA2=.5,T11=21000.,T12=15.,T11y=150.,a=2.3e6,b=5.3e5,da=32.,db=5.4,Rt=.015,nuT=.5,a1=1.5e6,b1=1e5,d1=600.,R700=700.,p1=.75,r1=250.,ca=1.42,H=0.,CA=17.5,CB=2.,CA2=44.,CB2=103.,NA=1.7,rX=12441.,rY=1.9e8)
 def cut(p=100.,q=300.,s=20.,t=200.):

@@ -1,0 +1,5 @@
+near  1542 cells: smallest eigenvalue of majorant - weights (scaled) 0.0e+00 ;  weights/majorant (a^2, b^2): mean 0.39, largest 1.000 ;  first p / second p <= 1.000000
+boxa  2154 cells: smallest eigenvalue of majorant - weights (scaled) 2.3e-03 ;  weights/majorant (a^2, b^2): mean 0.87, largest 0.982 ;  first p / second p <= 1.000000
+boxb  2154 cells: smallest eigenvalue of majorant - weights (scaled) 0.0e+00 ;  weights/majorant (a^2, b^2): mean 0.38, largest 0.988 ;  first p / second p <= 1.000000
+far   2154 cells: smallest eigenvalue of majorant - weights (scaled) 0.0e+00 ;  weights/majorant (a^2, b^2): mean 0.71, largest 1.000 ;  first p / second p <= 1.000000
+V     2154 cells: smallest value of (majorant - kappa_S s_6) 0.0e+00 , of the weights of the harmonics 1-5 -3.7e-10

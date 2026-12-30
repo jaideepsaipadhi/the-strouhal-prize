@@ -1,6 +1,6 @@
 # 917 — The closing inequality with guaranteed constants
 
-**Status.** Lemmas 1–17 are proved by hand. Every constant is an upper bound. With the results of 914, 915 and 916 **the closing inequality holds: 4b‖F(ū)‖ ≤ 0.732 < 1** (§8). The programs have not been checked by a second person.
+**Status.** Lemmas 1–17 are proved by hand. Every constant is an upper bound. With the results of 914, 915 and 916 **the closing inequality holds: 4b‖F(ū)‖ ≤ 0.745 < 1** (§8). The programs have not been checked by a second person. The forms of §4 have been computed again by a second program (920). It found a wrong factor in the evaluation of b; the numbers in §8 are the corrected ones (before: 0.732).
 
 ## 1. What this document does
 The closing inequality of 912 had about 25 constants, all of them floating-point numbers. Here it is proved again so that every constant is either estimated by hand, or follows from a quadratic form that is shown to be positive with the cells of 916.
@@ -113,7 +113,7 @@ It remains to show ην|∇g|² + (C₀+0.04γ_kkΩ)|g|² ≥ κ_S(1+γ_k²)w|g|
 
 **The flow far out.** For r > 2,600 the cells use the steady part of the flow. The tails of its harmonics 1 to 3 change M by at most 2·10⁻³ of the reserve (`osctail.py`, as in Lemma 9 of 916). The harmonics of z are then independent. For k ≥ 1 the form is positive at every point: there |S₀| ≤ 10⁻³ (`osc8.py`), and |v_k| ≤ 1.23|z_k| + ε|∇φ_k|, so κ_S|S₀||v_k|² is below C₀|z_k|² + δε|∇φ_k|².
 
-In what follows the t_j, κ_S^{−1} and β_i are multiplied by 1.006, 1.006 and 1.002. This takes care of these 2·10⁻³ and of the same factor in (A). (A further loss of at most 4·10⁻⁴ comes from the two versions of the flow, 919 §8. The bound b ≤ 8.97·10⁵ of §8 covers it: it holds for a loss of up to 4·10⁻³.)
+In what follows the t_j, κ_S^{−1} and β_i are multiplied by 1.012, 1.012 and 1.004. This pays for a loss of 4·10⁻³ in the forms and in (A). Needed are the 2·10⁻³ above and at most 5·10⁻⁴ for the two versions of the flow (919 §8).
 
 
 **The strain far out.** For large r one part of v·Sv does not become small compared with the reserve: 2S₁₂ψ_y∂_x(Eφ), where E = ε + ε₀. In M it carries a factor ϑ(r) that falls from 1 at r = R₂ to 0 at 100R₂. Here and in §6
@@ -158,7 +158,7 @@ are finite. For H = θa² they are at most μ²y², 2μGy, 2μGy, 2^{1/2}μGy an
 1. ‖ṽ‖₂ ≤ j₂y with j₂ = 32.3 (Lemma 16);
 2. X ≤ y²/κ_S′ + V_W + 2sC_ey + 2.3μGS_b·F y, where F is the norm of f before scaling (at most 5.2·10⁻⁷), and S_b is the bound of (∫sup_y|b|²dx)^{1/2} per y;
 3. sup_t‖ṽ(t)‖₂² ≤ j₂²y² + 2T{(u_mj₂y + t_{A}^{1/2}y)G + (1+2Es)V_W}, u_m ≥ |U − e₁|, and t_A the bound for ∫A₂²|v_s|²;
-4. ‖ṽ‖₄⁴ ≤ 0.1709 sup_t‖ṽ(t)‖₂²·G².
+4. ‖ṽ‖₄⁴ ≤ 0.17093 sup_t‖ṽ(t)‖₂²·G².
 
 *Proof.* 2. is the energy identity ν‖∇v‖² = −∫v·Sv + g(v) (912, §4). Its last term comes from H: ⟨∂₁(He₁),v⟩ = −∫H∂₁a = ∫H∂₂b = −∫∂₂H b, which is at most ‖∂_yH‖_{L²L¹}(∫sup_y|b|²dx)^{1/2}. (With the numbers of §8 it is below 1.2y, about two per cent of the sum.)
 3. The equation of ṽ is paired with ṽ over [s,t], and averaged over s (908, Lemma V). The tensor is the oscillating part of u⊗v + v⊗u, u = U − e₁, which is u⊗ṽ + ṽ⊗u + Ũ⊗v_s + v_s⊗Ũ up to a steady part. By the remark after Lemma 1 it is at most (‖|u||ṽ|‖₂ + ‖A₂|v_s|‖₂)‖∇ṽ‖₂. H is steady and does not act on ṽ. 4. is the Gagliardo–Nirenberg inequality. ∎
@@ -206,7 +206,7 @@ and the table gives 0.62 + 0.07 for the wake and 0.10 for the potential part.
 The part H of the force adds at most 0.9μGF to the first two and 7μGF to the last one: with |ξ_i||Ĥ| ≤ p_i(ξ₁), ‖p_i‖₂ ≤ (2π)^{1/2}·2.3μGF, the multiplier −iξ₁²ξ₂/(|ξ|²(iξ₁+ν|ξ|²)) gives ∫|V̂₂|dξ₂ ≤ ∫min(|ξ₂|p₁,|ξ₁|p₂)|ξ|^{−2}dξ₂ ≤ p₁ + 2p₂. These numbers are below 0.03. The constants F_α and T_β are rounded up by more than that. ∎
 
 ## 7. The products
-η = η(r) is 1 for r < 1,400 and 0 for r > 4,200, η₁ is 1 for r < 250 and 0 for r > 330. The bounds of ‖ηa‖₂, ‖ηb‖₂, ‖a∇η‖₂, ‖b∇η‖₂ and the same for η₁v_s belong to the t_j. So ‖ηa‖₄² ≤ 0.1709^{1/2}‖ηa‖₂(G + ‖a∇η‖₂).
+η = η(r) is 1 for r < 1,400 and 0 for r > 4,200, η₁ is 1 for r < 250 and 0 for r > 330. The bounds of ‖ηa‖₂, ‖ηb‖₂, ‖a∇η‖₂, ‖b∇η‖₂ and the same for η₁v_s belong to the t_j. So ‖ηa‖₄² ≤ 0.17093^{1/2}‖ηa‖₂(G + ‖a∇η‖₂).
 
 **Lemma 13 (v_s⊗v_s without its largest part).** Split 1 = η₁⁴ + (η⁴−η₁⁴) + (1−η⁴). The first part of v_s⊗v_s is a tensor with bound (4ην)^{−1/2}‖η₁v_s‖₄². In the other two the term a²∂₁σ₁ is left out; what remains has the bounds (ην)^{−1/2}(‖ηa‖₄‖ηb‖₄ + ½‖ηb‖₄²) and (ην)^{−1/2}(μ + ½μ_b)S_by². The squares of the three numbers add.
 
@@ -237,35 +237,37 @@ The part H of the force adds at most 0.9μGF to the first two and 7μGF to the l
 
 *Proof.* 2(v_s⊗X_s + X_s⊗v_s):∇σ = 4(aA − bB)∂₁σ₁ + 2(aB + bA)(∂₂σ₁ + ∂₁σ₂). The term with aA is paired with ∂₁σ₁ in the strong norm, as in Lemma 15: ∫a²A²/w₀ ≤ ∫sup_y(A²/w₀)‖a(x,·)‖₂²dx, and r ≥ max(|x|,ρ). For the others Cauchy–Schwarz on each vertical line gives ‖aB‖₂ ≤ μyC_Bs(∫max(|x|,ρ)^{−2}dx)^{1/2} = 2μyC_Bsρ^{−1/2}, the same for bB, and ‖bA‖₂ ≤ S_bN_Asy. ∎
 
-These are small: 2,340 and 1,160 of 665,000. (The constants for r > 1.9·10⁸ are larger, but there the weights are.) The oscillating part of v and all parts of X with r < ρ are contained in X_t and X_s above.
+These are small: 2,330 and 1,150 of 676,000. (The constants for r > 1.9·10⁸ are larger, but there the weights are.) The oscillating part of v and all parts of X with r < ρ are contained in X_t and X_s above.
 
 **The frequency term with v.** 2δ(c)⟨v,∂_τσ⟩ = −2δ(c)⟨∂_τṽ,σ̃⟩, and the equation of ṽ gives the bound 2D|c|Ω̄^{−1}{1 + 2Es + (ην)^{−1/2}(νG + ‖ṽ‖₂ + ‖|u||ṽ|‖₂ + ‖A₂|v_s|‖₂)}, |δ(c)| ≤ D|c|.
 
 ## 8. The result
-The constants are R ≤ 0.1371 (915), the t_j of §4 with their factors, those of §3, and the sections of Lemma 12 (at y = 0.86: μy = 241, μ_by = 162, S_by = 95). `close18.py` puts them together:
+The constants are R ≤ 0.1371 (915), the t_j of §4 with their factors, those of §3, and the sections of Lemma 12 (at y = 0.87: μy = 247, μ_by = 166, S_by = 98). `close18.py` puts them together:
 
  b(1−R)² = max_{0≤y≤1}(0.95)^{−1/2}[(V² + a_*² + d²)^{1/2} + d_v],
 
-where V collects the terms that are paired with (ην)^{1/2}‖∇σ‖, a_* the terms of Lemmas 15 and 17 that are paired with the norm of Lemma 14, d the frequency term of Xc and d_v that of v. (Lemma 14 uses 5 per cent of the reserve of the oscillating part. This gives the factor 0.95.) The largest value is taken near y = 0.86, and there
+where V collects the terms that are paired with (ην)^{1/2}‖∇σ‖, a_* the terms of Lemmas 15 and 17 that are paired with the norm of Lemma 14, d the frequency term of Xc and d_v that of v. (Lemma 14 uses 5 per cent of the reserve of the oscillating part. This gives the factor 0.95.) The largest value is taken near y = 0.87, and there
 
 | part | size |
 |---|---|
-| Xc⊗Xc | 1.15·10⁵ |
+| Xc⊗Xc | 1.08·10⁵ |
 | Xc⊗v | 5.7·10⁴ |
 | ṽ⊗ṽ | 2.0·10⁴ |
-| v_s⊗v_s and v_s⊗ṽ | 4.26·10⁵ |
-| frequency change times ∂_τXc | 3.7·10⁴ |
+| v_s⊗v_s and v_s⊗ṽ | 4.43·10⁵ |
+| frequency change times ∂_τXc | 3.5·10⁴ |
 | frequency change times ∂_τv | 1.3·10⁴ |
 | products with Xc for r > 12,441 | 3.5·10³ |
 
 All quantities are nondecreasing in y and in s = (y(1−y))^{1/2}. So on each of 500 intervals of y the value at the right end, with the largest s of the interval, is an upper bound. The result is
 
- **b ≤ 8.97·10⁵, so ‖F(ū)‖ ≤ 2.78·10⁻⁷ is enough.**
+ **b ≤ 9.13·10⁵, so ‖F(ū)‖ ≤ 2.74·10⁻⁷ is enough.**
 
-The flow of 914 has ‖F(ū)‖ ≤ 2.04·10⁻⁷. Hence 4b‖F(ū)‖ ≤ 0.732 < 1.
+The flow of 914 has ‖F(ū)‖ ≤ 2.04·10⁻⁷. Hence 4b‖F(ū)‖ ≤ 0.745 < 1.
 
-*How sensitive is this?* Without the error of the solutions x_i (R = 0) the allowed value would be 3.8·10⁻⁷, for R = 0.25 it is 2.1·10⁻⁷. The largest contribution comes from the steady part of v, whose constants are the crudest ones.
+(A first version had 8.97·10⁵ and 0.732. The program had multiplied the t_j by the numbers in the last column of the table in §4 instead of their squares, and two small factors were missing: 920 §6.)
+
+*How sensitive is this?* Without the error of the solutions x_i (R = 0) the allowed value would be 3.7·10⁻⁷, for R = 0.25 it is 2.0·10⁻⁷. The largest contribution comes from the steady part of v, whose constants are the crudest ones.
 
 ## 9. What is missing
 1. An independent check. The lemmas and the programs have been checked by their author only.
-2. The formula of §8 is evaluated in double precision, without bounds for the rounding. It has about 60 operations with positive numbers. The integrals in it are one-dimensional; with four times as many points they change by 10⁻⁷ of their value. The margin is 27 per cent.
+2. The formula of §8 is evaluated in double precision, without bounds for the rounding. It has about 60 operations with positive numbers. The integrals in it are one-dimensional; with four times as many points they change by 10⁻⁷ of their value. The margin is 25 per cent.

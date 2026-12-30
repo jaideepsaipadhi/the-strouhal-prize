@@ -1,0 +1,23 @@
+188 strips, 5632 cells; runs [('xy', 1.6), ('xy', 1.45)]
+r < 1.0815    cells 15  quality 0.38 0.38   0 s
+r < 2.5722    cells 15  quality 0.45 0.45   4 s
+r < 6.74      cells 18  quality 0.43 0.43   7 s
+r < 18.238    cells 18  quality 0.43 0.43   11 s
+r < 46.293    cells 21  quality 0.43 0.43   15 s
+r < 110.23    cells 21  quality 0.43 0.43   19 s
+r < 199.58    cells 24  quality 0.45 0.45   24 s
+r < 355.66    cells 24  quality 0.45 0.45   27 s
+r < 588.12    cells 27  quality 0.45 0.45   32 s
+r < 952.19    cells 27  quality 0.45 0.45   36 s
+r < 1571.6    cells 30  quality 0.45 0.45   40 s
+r < 2802      cells 30  quality 0.45 0.45   44 s
+r < 5594      cells 33  quality 0.42 0.43   50 s
+r < 14542     cells 33  quality 0.42 0.42   55 s
+r < 39008     cells 36  quality 0.42 0.42   60 s
+r < 1.05e+05  cells 39  quality 0.42 0.42   65 s
+r < 2.8265e+05 cells 48  quality 0.42 0.42   70 s
+r < 7.6083e+05 cells 48  quality 0.42 0.42   77 s
+r < 2.048e+06 cells 53  quality 0.42 0.42   84 s
+r < 4.096e+06 cells 53  quality 0.42 0.42   89 s
+xy s = 1.6: all pivots positive up to r = 4.096e+06 ; free data there: 0 negative directions, with the terms of Lemma 6 0 (smallest eigenvalue 2.6e-11) -> M IS POSITIVE: lambda <= 1.6   [smallest quality 0.255]
+xy s = 1.45: all pivots positive up to r = 4.096e+06 ; free data there: 0 negative directions, with the terms of Lemma 6 0 (smallest eigenvalue 3.1e-11) -> M IS POSITIVE: lambda <= 1.45   [smallest quality 0.255]

@@ -10,6 +10,8 @@ The check also found two gaps in the other documents. Both are closed, and no st
 - *In 915* a part of the residuals of the 35 solutions had not been counted (§6). R goes from 0.13709 to 0.13710, so R ≤ 0.1371 stays.
 - *Between 914 and 915–917:* they use two versions of the flow that differ by about 10⁻¹⁴ far out (§8). A lemma shows that this does not matter.
 
+(Document 920, written on the same day, found a third mistake: a wrong factor in the evaluation of b. The values of b below are the corrected ones.)
+
 In addition the residuals themselves have been compared at 2,360 single points. The two programs agree there to between 4 and 11 digits (§7).
 
 ## 1. The question
@@ -143,9 +145,9 @@ For r < R₀ the two velocities agree to 10⁻¹⁷. Beyond R₀ the difference 
 The second one is Lemma 4 of 909, which holds for r > R₀ as well. The form at a point is quadratic in the derivatives of ψ and in φ = U·∇ψ (Lemma 1 of 909). So the change is a sum of products of two of these norms. The coefficients are maxima of d, of its strain s, its vorticity w and ∇w, with weights in r and ρ. `twoflows.py` computes them at 196 points of every cell of the spline and adds everything up, including the exact divergence of 909 §7. For r < 9.57·10⁸, where the cells end, the sum is at most 3.1·10⁻⁴(0.3a² + 0.2b²). Two thirds of it come from the term −2∫s₁₂ψ_xψ_y, with sup|s₁₂|rρ^{0.6}E^{−1/2} = 8.7·10⁻⁷. Beyond r = 9.57·10⁸ the estimates of 909, 916 and 917 use the explicit formula anyway. The forms of 917 contain two more kinds of terms, κ_S∫v·Sv and the weighted squares of v = Jz. There d enters through E|s| ≤ 9·10⁻¹¹ and through E^{1/2}∇(d·∇ψ), and both are smaller than the terms above.
 2. The residual of a combination X = Σβ_i^{1/2}c_ix_i with |c| ≤ 1 changes by div(d⊗X + X⊗d). This costs at most 2(ην)^{−1/2}‖d⊗X‖₂. For r > R₀ the steady part of X satisfies ‖X(x,·)‖₂ ≤ 1.7 (917 §3), so its norm up to r = 2.04·10¹¹ is at most 1.1·10⁶. The oscillating part decays like r^{−2} and is negligible. And |d| ≤ 2.5·10⁻¹⁴. ∎
 
-*Consequences.* 917 already allows for a loss of 2·10⁻³‖z‖_+² in (A) and in the forms M. With 2.5·10⁻³ instead, b becomes 8.946·10⁵ (before: 8.938·10⁵). The stated bound b ≤ 8.97·10⁵ covers both. R is at most 0.137096 + 5·10⁻⁷ < 0.1371. So **4b‖F(ū)‖ ≤ 0.732 remains true.**
+*Consequences.* 917 has to pay for a loss of 2·10⁻³‖z‖_+² in (A) and in the forms M already. Now it is 2.5·10⁻³, and b changes from 9.08·10⁵ to 9.09·10⁵. The stated bound b ≤ 9.13·10⁵ covers both. R is at most 0.137096 + 5·10⁻⁷ < 0.1371. So **the two versions do not change any stated bound.**
 
-(The maxima are taken over the 196 points of each cell and not proved between them. There is room: b ≤ 8.97·10⁵ holds for a loss of up to 4·10⁻³, so the change of the forms could be six times larger.)
+(The maxima are taken over the 196 points of each cell and not proved between them. There is room: b ≤ 9.13·10⁵ holds for a loss of up to 4·10⁻³, so the change of the forms could be six times larger.)
 
 ## 9. What this does and does not show
 - Condition (A) and its count have been reproduced by a second program, for smooth fields from the definition and for all fields by a second cell computation.

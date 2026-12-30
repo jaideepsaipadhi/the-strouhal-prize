@@ -3,7 +3,7 @@
 **Status.** Lemmas 1–6 and the energy identity are proved by hand. All numbers are floating point.
 **The last open constant of the closing inequality is settled: it allows ‖F(ū)‖ ≤ 1.1·10⁻⁶. The recomputed orbit has about 5·10⁻⁸ on test spaces, and at most 2.2·10⁻⁷ by an estimate from above (r < 2,200).** This is not yet a proof. §11 lists what is missing.
 
-> **Later (30 Dec, see 917).** Lemmas 1–3 and the energy identity (2) are used in the final proof. The numbers of §§5–7 are not: they were computed on test spaces, and 917 replaces them by upper bounds. With those the inequality allows 2.78·10⁻⁷ instead of 1.1·10⁻⁶.
+> **Later (30 Dec, see 917).** Lemmas 1–3 and the energy identity (2) are used in the final proof. The numbers of §§5–7 are not: they were computed on test spaces, and 917 replaces them by upper bounds. With those the inequality allows 2.74·10⁻⁷ instead of 1.1·10⁻⁶.
 >
 > **Later (28 Dec, see 913 and 914).** The residual now has a guaranteed bound: ‖F(ū)‖ ≤ 2.04·10⁻⁷ on the whole exterior, for an orbit that was improved once more (17 harmonics, a better explicit part). Lemma 5 below, whose constant is not known on a graded mesh, is no longer needed. In the table of §9 the entry for the harmonics 15–20 is only a lower bound from a coarse test space; by my estimate the true value was nearer 10⁻⁸. The certificates are computed again in 915, and the two small terms of §11 are bounded there.
 

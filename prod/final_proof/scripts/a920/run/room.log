@@ -1,0 +1,6 @@
+first program, corrected             b = 9.09e+05 at y = 0.865 , 4 b F = 0.742
+second program s=1                   b = 8.927e+05 at y = 0.860 , 4 b F = 0.728
+second, s=(.5,.52,.65,1), V 1        b = 7.81e+05 at y = 0.820 , 4 b F = 0.637
+second, s=(.5,.52,.65,1), V .7       b = 7.485e+05 at y = 0.795 , 4 b F = 0.611
+second, s=(.5,.52,.65,.85), V .7     b = 7.268e+05 at y = 0.785 , 4 b F = 0.593
+test fields                          b = 6.032e+05 at y = 0.780 , 4 b F = 0.492

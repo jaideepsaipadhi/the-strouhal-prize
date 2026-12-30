@@ -1,0 +1,5 @@
+c6 = 0.01414, kappa_S (1 + gamma_6^2) = 0.02849, eta nu = 0.012;  positive at every point where w < 0.4963
+  r = 1      max w = 3.2776  r = 1.04266  max w = 2.5451  r = 1.08715  max w = 1.9546  r = 1.28489  max w = 1.0256  r = 1.58339  max w = 0.7742  r = 1.95124  max w = 0.6209  r = 2.96316  max w = 0.4664  r = 4.89201  max w = 0.4096  r = 7.74597  max w = 0.3733  r = 11.763  max w = 0.3183  r = 19.4201  max w = 0.2238  r = 39.51  max w = 0.1194
+largest r with kappa max w > c6: 2.614
+radial majorant: positive solution for every factor mu < 1.2479
+two dimensions, spline space with 7038 functions: the inequality fails first at the factor 2.0742  (next 2.2741)

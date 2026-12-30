@@ -9,7 +9,7 @@ import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 import flow2, cell2nd
 from cell2nd import SD, n1, IN, DATA, ortho, Failed
-from form2 import harmonic, XS
+from form2 import harmonic, eps0, XS
 
 RF = float(np.load(flow2.X + 'mF.npz')['rk'][-1])            # here the harmonics 3-5 of the functionals end (their vorticity is zero beyond): must be a line
 # radial lines:  (r_end, width in ln r, harmonics coupled K1, harmonics kept at the points KM, angular level)
@@ -302,18 +302,21 @@ if __name__ == '__main__':
             R = np.exp(rho[last])
 
             def c6(th):
+                """psi(R, th) = int_0^th (R cos psi_y - R sin psi_x);  first part <= 2.457 k1^(1/2) b + (k2/nu)^(1/2) a ,  second part <= R (int_0^th sin^2)^(1/2) eps0(R)^(-1/2) b  (this one was missing until Dec 30, see 920 section 5)"""
                 y, X = R * np.sin(th), R * 10 ** np.linspace(0, 12, 4001)
                 k1, k2 = y * (5 * (X ** .2 - (R * np.cos(th)) ** .2) + 2.5 * X ** .2), .3 * y ** 3 / X
-                return (.089 / (2.457 ** 2 * k1 + k2 / .04)).max()
-            A = S.copy()
-            for th, w in ((173 / R ** .5, .7), (np.pi / 3, .3)):
-                j = int(abs(LINE[last] - th).argmin())
-                a = keys.index(('c', j, 0))
-                t = float(os.environ['TAIL']) * w * c6(LINE[last][j])
-                A[a, a] += t
-                print('   tail term %.3g psi^2 at theta = %.4g  (c y1^2 = %.4g)' % (t, LINE[last][j], c6(LINE[last][j]) * (R * np.sin(LINE[last][j])) ** 2))
-            W, k = eliminate(A, len(keys), log)
-            print('ALL FIELDS (free data at r = %.4g): at most %d negative directions, smallest admissible factor of beta %.5f' % (R, neg + k, crit(W, neg + k)))
+                t = R * np.sqrt((th - np.sin(th) * np.cos(th)) / 2 / float(eps0(np.array(R))))
+                return (.089 / ((2.457 * np.sqrt(k1) + t) ** 2 + k2 / .04)).max()
+            for tail in [float(v) for v in os.environ['TAIL'].split(',')]:          # TAIL = 1: as in the lemma;  smaller numbers: only a part of the two terms
+                A = S.copy()
+                for th, w in ((173 / R ** .5, .7), (np.pi / 3, .3)):
+                    j = int(abs(LINE[last] - th).argmin())
+                    a = keys.index(('c', j, 0))
+                    t = tail * w * c6(LINE[last][j])
+                    A[a, a] += t
+                    print('   tail term %.3g psi^2 at theta = %.4g  (c y1^2 = %.4g)' % (t, LINE[last][j], c6(LINE[last][j]) * (R * np.sin(LINE[last][j])) ** 2))
+                W, k = eliminate(A, len(keys), log)
+                print('ALL FIELDS (free data at r = %.4g, outer terms x %g): at most %d negative directions, smallest admissible factor of beta %.5f' % (R, tail, neg + k, crit(W, neg + k)), flush=True)
         print('RESULT: at most %d negative directions, with the functionals %d ; smallest admissible factor of beta %.5f' % (prof[-1][1], prof[-1][2], crit(hist[-1], prof[-1][1])))
         if os.environ.get('OUT'):
             np.savez(os.environ['OUT'], hist=np.array(hist), profile=np.array(prof), beta=beta)

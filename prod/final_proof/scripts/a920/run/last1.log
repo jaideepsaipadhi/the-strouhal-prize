@@ -1,0 +1,11 @@
+V    s = 1      outer form >= 0.2751 a^2 + 0.1763 b^2 ;  free data: 1 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 5.9e-13 ; 0 per cent of the outer terms are enough
+V    s = 0.7    outer form >= 0.2644 a^2 + 0.1661 b^2 ;  free data: 1 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 5.4e-13 ; 0 per cent of the outer terms are enough
+boxa s = 0.52   outer form >= 0.3000 a^2 + 0.2000 b^2 ;  free data: 1 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 7.0e-13 ; 12 per cent of the outer terms are enough
+boxa s = 1      outer form >= 0.3000 a^2 + 0.2000 b^2 ;  free data: 0 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 7.0e-13 ; 0 per cent of the outer terms are enough
+boxb s = 0.65   outer form >= 0.3000 a^2 + 0.2000 b^2 ;  free data: 1 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 7.0e-13 ; 2 per cent of the outer terms are enough
+boxb s = 1      outer form >= 0.3000 a^2 + 0.2000 b^2 ;  free data: 0 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 7.0e-13 ; 0 per cent of the outer terms are enough
+far  s = 0.75   outer form >= 0.3000 a^2 + 0.2000 b^2 ;  free data: 1 negative directions ; with the outer terms at theta = 0.005113, 1.047: 1 , smallest eigenvalue -6.3e-07
+far  s = 0.85   outer form >= 0.3000 a^2 + 0.2000 b^2 ;  free data: 1 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 7.0e-13 ; 17 per cent of the outer terms are enough
+far  s = 1      outer form >= 0.3000 a^2 + 0.2000 b^2 ;  free data: 1 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 7.0e-13 ; 5 per cent of the outer terms are enough
+near s = 0.5    outer form >= 0.3000 a^2 + 0.2000 b^2 ;  free data: 1 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 7.0e-13 ; 2 per cent of the outer terms are enough
+near s = 1      outer form >= 0.3000 a^2 + 0.2000 b^2 ;  free data: 0 negative directions ; with the outer terms at theta = 0.005113, 1.047: 0 , smallest eigenvalue 7.0e-13 ; 0 per cent of the outer terms are enough
