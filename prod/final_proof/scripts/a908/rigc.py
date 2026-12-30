@@ -4,7 +4,7 @@
 import sys,os;KS=[int(v) for v in sys.argv[1].split(',')];IL=[int(v) for v in sys.argv[2].split(',')] if ',' in sys.argv[2] or '-' not in sys.argv[2] else list(range(int(sys.argv[2].split('-')[0]),int(sys.argv[2].split('-')[1])+1));OUT=sys.argv[3];sys.argv=['x'];from rig9 import *
 import absorb,far9,wakeorb,geo914,multiprocessing as mp
 from geo914 import arb,acb,arb_series,FL
-KO=28;GTY=np.float64 if os.environ.get('GR64') else np.float32;cso=ctypes.CDLL(os.environ.get('CSO','/tmp/w915/rgc64.so' if os.environ.get('GR64') else '/tmp/w915/rgc.so'));t0=time.time();z=dict(np.load(os.environ['WAKE']));CF=os.environ['CERT'].split(',');MD=os.environ['MODES'].split(',');BET=np.load('/tmp/w909/cl_h.npz')['beta'][:35]
+KO=28;cso=ctypes.CDLL(os.environ.get('CSO','/tmp/w915/rgc.so'));t0=time.time();z=dict(np.load(os.environ['WAKE']));CF=os.environ['CERT'].split(',');MD=os.environ['MODES'].split(',');BET=np.load(os.environ.get('BETA','/home/claude/the-strouhal-prize/prod/final_proof/scripts/a909/beta916.npz'))['beta'][:35]
 rk=np.load(os.environ['MESH']);RM=float(os.environ['RMAX']);kn=np.log(rk);kn=kn[int(np.argmin(abs(rk-float(os.environ.get("RMIN","1"))))):int(np.argmin(abs(rk-RM)))+1];ends={int(p.split(':')[0]):float(p.split(':')[1]) for p in os.environ['ENDS'].split(',')};ends[0]=float(os.environ.get('R0C','2.95e6'))
 for k in ends: ends[k]=float(rk[int(np.argmin(abs(rk-ends[k])))])
 O=Orbit([f for f in os.environ['FILES'].split(',') if f!='none'],kn,ends);O.geometry(os.environ.get('GEOC'));Om=0.38316070181439055+O.w;NE=O.NE;nx=O.nxi;M2=nx*m;log('orbit and geometry (%.0fs)'%(time.time()-t0))
@@ -82,7 +82,7 @@ def coefs(Z,i,cert):
     c,ks,r,n=Z;C=np.zeros((c.shape[1],c.shape[2],2*max(ks)+1))
     for t,(k,a) in enumerate(cols(ks)): C[:,:,0 if k==0 else 2*k-1+a]=c[i,:,:,t]
     if cert:
-        if 0 in ks and abs(PAR[i]).max()>0: C[:,:,0]+=np.tensordot(PAR[i],AT_[0],1)
+        if 0 in ks and Z is ZA[0] and abs(PAR[i]).max()>0: C[:,:,0]+=np.tensordot(PAR[i],AT_[0],1)
         for t,k in enumerate(z['tk']):
             if int(k) in ks and TCF[i,t]!=0: C[:,:,2*k-1]+=TCF[i,t].real*TT_[t];C[:,:,2*k]-=TCF[i,t].imag*TT_[t]
     return C
@@ -112,14 +112,16 @@ if os.path.exists(OUT): q_=np.load(OUT);RES={int(k):v for k,v in zip(q_['i'],q_[
 class View: pass
 def pad(e,g):
     """adds the rounding error of the single precision storage of g"""
-    e=e.copy();n=g.shape[1]//m;e[:n]+=(1.2e-16 if GTY is np.float64 else 6e-8)*np.abs(g).reshape(2,n,m,nx,m).max((0,2,4));return e
+    e=e.copy();n=g.shape[1]//m
+    for a in range(0,n,64): e[a:a+64]+=(1.2e-16 if g.dtype==np.float64 else 6e-8)*np.abs(g[:,a*m:(a+64)*m]).reshape(len(g),-1,m,nx,m).max((0,2,4))
+    return e
 if os.environ.get('CHECKONLY'): exec(open(os.environ['CHECKONLY']).read());sys.exit()
 for b0 in range(0,len(IL),NB):
     I=[i for i in IL[b0:b0+NB]];nb=len(I);t1=time.time();GC=[[grp(('c',a),Z,i,True) for a,Z in enumerate(ZA)] for i in I];GM=[[grp(('m',a),Z,i,False) for a,Z in enumerate(ZM)] for i in I];pc,pm=pack(sum(GC,[])),pack(sum(GM,[]));nk=len(KS)
     XTc=np.zeros((nb,)+XT.shape);MXc=np.zeros((nb,)+MX.shape);XTc[:,:,:,5:15]=XKA[None];XTc[...,20]=XT[None,...,20];MXc[...,5:15]=XKM[None];MXc[...,20]=MX[None,...,20];XTc[...,15:20]=np.tensordot(PAR[I],XTT,1);MXc[...,15:20]=np.tensordot(abs(PAR[I]),MXT,1)*(1+1e-9);PQc=np.ascontiguousarray(np.stack([sum(PAR[i,j]*WT[j].PQ.astype(float) for j in range(NW)) for i in I]));PAc=np.ascontiguousarray(np.stack([ab(q) for q in PQc]))
-    Gr=[np.zeros((2,int(NG[a])*m,M2),GTY) for _ in range(nb) for a in range(nk)];Gp=(P_*len(Gr))(*[g.ctypes.data for g in Gr]);er=np.zeros((nb,nk,NE,nx));ax=np.zeros((nb,nk,NE*m,4));axe=np.zeros((nb,nk,NE,2));out=np.zeros((nb,KO+1,NE,nx));fe=np.zeros((nb,nk,2,m,M2));d=ctypes.c_double;I_=ctypes.c_int;rh=np.array(RH);ko=np.array(KS,np.int32);dOm=np.ascontiguousarray(WF[I]);cc=np.ascontiguousarray
+    Gr=[np.zeros((2,int(NG[a])*m,M2),np.float32) if KS[a] else np.zeros((1,int(NG[a])*m,M2)) for _ in range(nb) for a in range(nk)];Gp=(P_*len(Gr))(*[g.ctypes.data for g in Gr]);er=np.zeros((nb,nk,NE,nx));ax=np.zeros((nb,nk,NE*m,4));axe=np.zeros((nb,nk,NE,2));out=np.zeros((nb,KO+1,NE,nx));fe=np.zeros((nb,nk,2,m,M2));d=ctypes.c_double;I_=ctypes.c_int;rh=np.array(RH);ko=np.array(KS,np.int32);dOm=np.ascontiguousarray(WF[I]);cc=np.ascontiguousarray
     cso.rgcert(I_(m),I_(nx),I_(NE),ptr(O.xg),ptr(cc(RT)),ptr(cc(RHO)),ptr(cc(S2)),ptr(cc(C2)),ptr(O.ET),ptr(cc(EA)),ptr(cc(EL)),ptr(cc(SA)),ptr(cc(CA)),ptr(cc(MR)),ptr(cc(MA)),ptr(O.ME),ptr(cr),I_(len(rh)),ptr(rh),I_(O.wk.nlow),I_(len(O.G)),ptr(gA[0]),gA[1],ptr(cc(XT)),ptr(PQ),ptr(cc(MX)),ptr(ab(PQ)),I_(nb),I_(len(ZA)),ptr(pc[0]),pc[1],ptr(XTc),ptr(PQc),ptr(MXc),ptr(PAc),I_(len(ZM)),ptr(pm[0]),pm[1],ptr(CHI),ptr(CHM),d(Om),ptr(dOm),I_(nk),ptr(ko),ptr(NG),Gp,ptr(er),ptr(ax),ptr(axe),ptr(out),ptr(fe),ptr(fc),ptr(O.R),ptr(rl),ptr(w_),I_(KO),ptr(lw),d(Lam),d(600.),d(1.),d(0.))
-    log('stage 1 for the solutions %s (%.0fs) ; largest interpolation error %.1e of max|g| %.1e'%(I,time.time()-t1,er.max(),max(abs(g).max() for g in Gr)))
+    log('stage 1 for the solutions %s (%.0fs) ; largest interpolation error %.1e of max|g| %.1e'%(I,time.time()-t1,er.max(),max(max(g.max(),-g.min()) for g in Gr)))
     if os.environ.get('DUMPG'): np.savez(os.environ['DUMPG'],g=Gr[0][0][int(np.searchsorted(rl,float(os.environ.get('DUMPR','500'))))*m:],er=er[0,0],ax=ax[0,0],kn=kn)     # for diagnostics
     del XTc,MXc
     def job(t):

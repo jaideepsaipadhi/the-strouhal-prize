@@ -2,7 +2,7 @@
  Bounds of E for ALL r >= R = 1.8e8 with the majorants of maj17.py.   usage: xfar17.py WAKE   (env CERT, ROT)"""
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../a909')
 import numpy as np;import maj17,wakeorb;from maj17 import Maj,Lz,cc;from far9 import *
-z=dict(np.load(sys.argv[1]));R=1.8e8;ZC=[np.load(f) for f in os.environ['CERT'].split(',')];sb=np.sqrt(np.load('/tmp/w909/cl_h.npz')['beta'][:35]);O=np.load(os.environ['ROT'])['O'] if os.environ.get('ROT') else np.eye(35)
+z=dict(np.load(sys.argv[1]));R=1.8e8;ZC=[np.load(f) for f in os.environ['CERT'].split(',')];sb=np.sqrt(np.load(os.environ.get('BETA','/home/claude/the-strouhal-prize/prod/final_proof/scripts/a909/beta916.npz'))['beta'][:35]);O=np.load(os.environ['ROT'])['O'] if os.environ.get('ROT') else np.eye(35)
 PAR=sum(f['par'][:35] for f in ZC if 'par' in f.files and abs(f['par']).max()>0);PAR=(O*sb)@PAR;TO=wakeorb._tangent_objects(z);NW=len(TO);p0=[1.]+[0.]*(NW-1);print('largest coefficients',abs(PAR).max(0))
 g=np.exp(-zg*zg);sp=np.sqrt(pi);erfc_=np.array([LD(float(arb(float(q)).erfc().mid())) for q in zg]);l0=[-erfc_,2/sp*g/sq,-4/sp*zg*g/nu]
 class T(Maj):

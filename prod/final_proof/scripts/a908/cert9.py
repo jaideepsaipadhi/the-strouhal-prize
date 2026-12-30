@@ -179,7 +179,7 @@ if __name__=='__main__':
         save9(d,KS,par,tc,w);v=SB[:,None]*d.reshape(n,-1);log('   size of the change by harmonic (max, weighted) %s ; frequency parts %.2e, change %.2e ; |par| %s ; tails %s  (%.0fs)'%(' '.join('%.1e'%(abs(D_[:,:,ci[k]]).max((0,1,2))*SB).max() for k in KS),abs(w*SB).max(),abs((w-wold)*SB).max(),' '.join('%.2e'%x for x in abs(par*SB[:,None]).max(0)),' '.join('%.1e'%x for x in abs(tc*SB[:,None]).max(0)),time.time()-t1))
     if MODE=='iter':
         # as pass, but the matrix is factored once (class Factor) and the residual is computed and solved for again NREF times: the errors of the elimination, of the damping (DMP) and of the fit of the explicit parts go down each time
-        CFL=[f for f in os.environ.get('CF','').split(',') if f];files=[SplF(f) for f in CFL];mf=[SplF(f) for f in MFL];own=[f for f in files if f.ks==KS];oth=[f for f in files if f.ks!=KS];del files;unit=([('w',j,0) for j in range(NW_)] if 0 in KS else [])+[('t',j,im) for j,t in enumerate(TL) if t[0] in KS for im in (0,1)];nu_=len(unit)
+        CFL=[f for f in os.environ.get('CF','').split(',') if f];files=[SplF(f) for f in CFL];mf=[SplF(f) for f in MFL];own=[f for f in files if f.ks==KS];oth=[f for f in files if f.ks!=KS];del files;unit=([('w',j,0) for j in range(int(os.environ.get('NWU',NW_)))] if 0 in KS else [])+[('t',j,im) for j,t in enumerate(TL) if t[0] in KS for im in (0,1)];nu_=len(unit)
         par,tc,w,d=np.zeros((n,NW_)),np.zeros((n,len(TL)),complex),np.zeros(n),np.zeros((n,G.NR,nx,H))
         if own: z=np.load(own[0].f);assert np.allclose(z['rk'],rk) and int(z['nxi'])==nxi;d=z['c'][:n].astype(float);par,tc,w=z['par'][:n].copy(),z['tc'][:n].copy(),z['w'][:n].copy()
         KP_=os.environ.get('FSAVE');key=repr([(f,os.path.getmtime(f)) for f in CFL+MFL if f!=(own[0].f if own else None)]+[os.environ.get(q) for q in ('CRM','CBE','KENDS','WAKE','OTH')]+[KS,len(rk),float(rk.sum()),nxi]);RS_=os.environ.get('RSAVE',KP_);KEYF=repr([os.environ.get(q) for q in ('DMP','DMPR','DMPF','KENDS','WAKE','OTH')]+[KS,len(rk),float(rk.sum()),nxi])      # FSAVE, RSAVE: prefixes of files that keep the factors and these rows for later runs
@@ -199,6 +199,7 @@ if __name__=='__main__':
                 return s.V[:,:,q[2].start-m*40*NQ:q[2].stop-m*40*NQ]
         JB=Fly();LUF=Factor(DCF,act,KP_,KEYF);JB=None;NREF=int(os.environ.get('NREF','3'));TMP=OUT+'.tmp.npz';OUT_=OUT;Rl=np.exp(np.array([G.t[i+1:i+PD+1].mean() for i in range(G.NR)]));wt=np.sqrt(np.gradient(np.log(Rl)));RCF,RCE=[float(v) for v in os.environ.get('RCF2','6e4,8e5').split(',')];XU=None
         for it in range(NREF+1):
+            if it==NREF and os.environ.get('NOLAST'): break
             R=R0[...,:n].copy()
             if it or own: OUT=TMP;save9(d,KS,par,tc,w);OUT=OUT_;R+=certrows([SplF(TMP)],[])[0]
             q=rsize(hmask(R,2))[:,:n]*SB;log('step %d: rows by harmonic %s (%.0fs)'%(it,' '.join('%.2e'%np.linalg.norm(q[ci[k]],axis=0).max() for k in KS),time.time()-t1))
@@ -219,7 +220,7 @@ if __name__=='__main__':
             if os.environ.get('DUMPX'): np.savez(os.environ['DUMPX'],T0=(X[...,:n]+d.transpose(1,2,3,0))[:,:,ci[0]] if 0 in KS else X[...,:n],U0=XU[:,:,ci[0]] if 0 in KS else XU,Rl=Rl,wt=wt,par=par,SB=SB,yU=yU if nu_ else 0,y=y,xi=G.xi,unit=np.array([str(u) for u in unit]));log('dumped');sys.exit()
             if nu_:
                 # the coefficients of the explicit parts: the spline part shall vanish far out.  Harmonics k > 0: least squares.  Harmonic 0: least squares with prior sizes: beyond the source a term of order n is at most A PR^n where the explicit parts are switched on (radius CRM) , A = size of the solution
-                xj=(np.arange(nx)+.5)/nx;tj=np.array([np.interp(xj,G.xi,G.th[int(np.argmin(abs(G.r[:,0]-v)))]) for v in Rl]);ii=np.arange(G.NR)<G.NR-2;A,b=[],[];tot=X[...,:n]+d.transpose(1,2,3,0);iw=[q for q,u in enumerate(unit) if u[0]=='w'];it_=[q for q,u in enumerate(unit) if u[0]=='t']
+                xj=(np.arange(nx)+.5)/nx;tj=np.array([np.interp(xj,G.xi,G.th[int(np.argmin(abs(G.r[:,0]-v)))]) for v in Rl]);ii=np.arange(G.NR)<G.NR-2;A,b=[],[];tot=X[...,:n]+d.transpose(1,2,3,0);iw=[q for q,u in enumerate(unit) if u[0]=='w'];wj=[unit[q][1] for q in iw];it_=[q for q,u in enumerate(unit) if u[0]=='t']
                 for k in KS:
                     if k==0 or not any(t[0]==k for t in TL): continue
                     RE=KEN.get(k,rk[-1]);m=(Rl>.7*RE)&(Rl<RE)&ii;W_=(wt[m][:,None]*(tj[m]>.3)*np.ones((1,nx)))[:,:,None,None];sc=1/max(np.linalg.norm(tot[m][:,:,ci[k]]*W_),1e-300);A.append((XU[m][:,:,ci[k]][...,it_]*W_*sc).reshape(-1,len(it_)));b.append(-(tot[m][:,:,ci[k]]*W_*sc).reshape(-1,n))
@@ -230,7 +231,7 @@ if __name__=='__main__':
                     sys.path.insert(0,'../a909');from flow9 import Spl as Spl9,fwd as fwd9
                     tf,tx=fwd9(np.log(Rf),np.tile(xf,(24,1)))[:2];ev=lambda A:(lambda o:(o[5][:,0],o[2][:,0]+o[4][:,0]))(Spl9(A[:,:,z0:z0+1].transpose(3,0,1,2).astype(float),rk,nxi,PD,[0]).polar(np.log(Rf),tf,val=True));W_=np.sqrt(tx/(4*nxi))*Rf[:,None]**-.25*(Rf[:,None]/RCF)**.5;V_=1/np.sqrt(24*4*nxi)
                     pU,wU=ev(XU[...,iw]);pT,wT=ev(tot);Aw,Ap=(wU*W_).reshape(len(iw),-1).T,(pU*V_).reshape(len(iw),-1).T;bw,bp=-(wT*W_).reshape(n,-1).T,-(pT*V_).reshape(n,-1).T;us=abs(pU[:,0]).max(1);od=np.array([(unit[q][1]+1)//2 for q in iw]);mf_=[]
-                    for i in range(n): Mw,Mp=[max(np.linalg.norm(b_[:,i]),np.linalg.norm(A_@par[i])) for A_,b_ in ((Aw,bw),(Ap,bp))];a_=Mp*PR**od;cs=a_/us;p_[i,iw]=np.linalg.lstsq(np.r_[Aw/(SW*Mw),Ap/(SP*Mp),np.diag(us/a_)]*cs,np.r_[bw[:,i]/(SW*Mw),bp[:,i]/(SP*Mp),-us/a_*par[i]],rcond=1e-15)[0]*cs;mf_.append((np.linalg.norm(Aw@p_[i,iw]-bw[:,i])/Mw,np.linalg.norm(Ap@p_[i,iw]-bp[:,i])/Mp,abs((par[i]+p_[i,iw])*us/a_)))
+                    for i in range(n): Mw,Mp=[max(np.linalg.norm(b_[:,i]),np.linalg.norm(A_@par[i,wj])) for A_,b_ in ((Aw,bw),(Ap,bp))];a_=Mp*PR**od;cs=a_/us;p_[i,iw]=np.linalg.lstsq(np.r_[Aw/(SW*Mw),Ap/(SP*Mp),np.diag(us/a_)]*cs,np.r_[bw[:,i]/(SW*Mw),bp[:,i]/(SP*Mp),-us/a_*par[i,wj]],rcond=1e-15)[0]*cs;mf_.append((np.linalg.norm(Aw@p_[i,iw]-bw[:,i])/Mw,np.linalg.norm(Ap@p_[i,iw]-bp[:,i])/Mp,abs((par[i,wj]+p_[i,iw])*us/a_)))
                     log('   constants of the wake: what is left of the spline part between r = %.1e and %.1e, relative: vorticity %.1e, values %.1e ; sizes relative to the prior sizes (max) %s'%(RCF,RCE,max(v[0] for v in mf_),max(v[1] for v in mf_),' '.join('%.1e'%v for v in np.max([v[2] for v in mf_],0))))
             D_=X[...,:n]+(XU@p_.T if nu_ else 0.);wold=w.copy();w+=y[:n]+(p_@yU if nu_ else 0.);d=d+D_.transpose(3,0,1,2);del X
             for q,(ty,j,im) in enumerate(unit):

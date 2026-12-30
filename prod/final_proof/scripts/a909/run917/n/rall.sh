@@ -1,0 +1,3 @@
+# rall.sh "ILIST" OUT : guaranteed residuals of the solutions ILIST (one after the other), all harmonics in one pass , 12 x 12 nodes, mesh = union of the knots ; environment CERTX = files
+echo 980 > /proc/self/oom_score_adj; export CERT=${CERTX:-/tmp/w915/xA7.npz,/tmp/w915/xF2.npz,/tmp/w915/xD2.npz,/tmp/w915/xE2.npz} T=${TT:-1} MESH_=/tmp/w915/rkR2.npy; . /tmp/w915/envr.sh; export M=12 CSO=/tmp/w915/rgcn.so TCACHE=${TC:-/tmp/w917/n/tan12b} W0FAR=250,1.7 RBINS=1,10,30,60,100,150,200,300,450,700,1000,2000,3000,1e4,1e5,1e6,1e7,1e8,1e9,1e10,1e11,1e12
+RMAX=2.1e11 NB=1 NP=${NP_:-1} GEOC=/tmp/w915/geoR12b.npz nice -n 4 python3 rigc.py ${KL:-0,1,2,3,4,5,6,7,8,9,10,11} $1 $2 > $2.txt 2>&1

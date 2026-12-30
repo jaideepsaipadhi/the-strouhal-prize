@@ -1,9 +1,9 @@
 """917, Lemma 4: guaranteed constants E and C_e of the functionals.   Run through rigc.py (CHECKONLY=modes17.py ; RMIN, RMAX = radial block ; KLIST ILIST OUT: 0 0 file): Gram matrices of the block ; then  modes17.py PATTERN : the constants.
   C_e^2 = (1+gam^2) E^2 + [ d^(-1/2) ( |eps^(1/2) grad L| + 69^(1/2) |d_r L| ) ]^2 + [ d^(-1/2) (20^(1/2)+25.6^(1/2)) |(r/400)^0.4 grad L_s|_(r>400) ]^2 , norms = largest eigenvalues of the Gram matrices"""
-import numpy as np,sys
+import numpy as np,sys,os
 if 'ZM' not in globals():
     import glob;Z=[np.load(f) for f in sorted(glob.glob(sys.argv[1]+'_*.npz'),key=lambda f:float(f[:-4].split('_')[-1]))];r=[(z['r'][0],z['r'][1]) for z in Z];assert abs(r[0][0]-1)<1e-12 and all(abs(a[1]/b[0]-1)<1e-12 for a,b in zip(r[:-1],r[1:])),r
-    b=np.sqrt(np.load('/tmp/w909/cl_h.npz')['beta'][:35]);G=sum(z['G'] for z in Z);e=np.sqrt(sum(z['E2'] for z in Z));G=np.stack([np.tril(g)+np.tril(g,-1).T for g in G]);S=[b[:,None]*g*b for g in G];N=[np.linalg.eigvalsh(s)[-1]**.5+x*b.max() for s,x in zip(S,e)];eta,nu,d=.3,.04,.2;E=N[0]/(eta*nu)**.5;gam=.7
+    b=np.sqrt(np.load(os.environ.get('BETA','/home/claude/the-strouhal-prize/prod/final_proof/scripts/a909/beta916.npz'))['beta'][:35]);G=sum(z['G'] for z in Z);e=np.sqrt(sum(z['E2'] for z in Z));G=np.stack([np.tril(g)+np.tril(g,-1).T for g in G]);S=[b[:,None]*g*b for g in G];N=[np.linalg.eigvalsh(s)[-1]**.5+x*b.max() for s,x in zip(S,e)];eta,nu,d=.3,.04,.2;E=N[0]/(eta*nu)**.5;gam=.7
     C1=(N[1]+69**.5*N[2])/d**.5;C2=(20**.5+25.6**.5)*N[3]/d**.5;print('r < %.5g ; norms %s ; errors %s (times %.2f) ; traces^(1/2) %s'%(r[-1][1],np.round(N,4),e,b.max(),np.round([np.trace(s)**.5 for s in S],3)));print('E <= %.4f ; C_e <= %.4f  (parts %.3f %.3f %.3f)'%(E,((1+gam**2)*E*E+C1**2+C2**2)**.5,(1+gam**2)**.5*E,C1,C2));sys.exit()
 SM=ctypes.CDLL('/tmp/w917/n/modes17.so');nb=35;js=[(max(0,int(i0m[i0m>=0].min())) if (i0m:=np.array(grp(('m',a),Z,0,False)['i0'])).max()>=0 else -1) for a,Z in enumerate(ZM)];GMo=[]
 def cutg(g,j,n):

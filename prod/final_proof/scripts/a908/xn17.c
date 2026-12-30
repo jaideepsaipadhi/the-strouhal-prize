@@ -14,8 +14,8 @@ typedef __m512d V;
 #define S1 _mm512_set1_pd
 #define FM _mm512_fmadd_pd
 static const double RHO[NR_]={4,6,10,16,24};
-/* ng groups ; per group: nc components with index cc, coefficients c (nc,ns,NR,NX) ; i0 (NE) first radial spline or -1 ; BR (NE,2,Q,P): values and rho-derivatives at the nodes ; XR (NE,2,P,P): the same as Chebyshev coefficients */
-void near(int e0,int e1,int ns,int nx,int ng,const int*nc,const int**cc,const double**c,const int*NR,int NX,const int**i0,const double**BR,const double**XR,const int*jx,const double*BX,const double*XX,
+/* ng groups ; per group: nc components with index cc, coefficients c (nc,ns,NR,NXg) ; the component k uses the angular splines of the type ty[k]: jx (types,nx) , BX (types,nx,2,P,Q) , XX (types,nx,2,P,16) ; NX = largest NXg ; i0 (NE) first radial spline or -1 ; BR (NE,2,Q,P): values and rho-derivatives at the nodes ; XR (NE,2,P,P): the same as Chebyshev coefficients */
+void near(int e0,int e1,int ns,int nx,int ng,const int*nc,const int**cc,const double**c,const int*NR,int NX,const int*NXg,const int*ty,const int**i0,const double**BR,const double**XR,const int*jx,const double*BX,const double*XX,
  const double*rinv,const double*tx,const double*ht,const double*GM,const double*hr,double hx,const double*w,int NT,const double*TT,const double*TQ,double Lam,double Om,int nk,double*L4,double*L4e,double*MX,double*G2,double*Gt,double*Gte,int gram,const double*sn,const double*cn,double*MB)
 /* rinv (NE,Q) ; tx, ht (NE,Q,nx,Q) ; GM (NE,nx,2,NR_,6): majorants of 1/Theta_x, T, Theta_x, 1/r, sin theta, cos theta ; sn, cn (NE,Q,nx,Q): sin, cos at the nodes ; MB: bound of sup r^2 sum_a (y-component of y_a)^2 ; TT (nk,NT) ; TQ (Q,Q): Chebyshev coefficients of the interpolant */
 {
@@ -30,16 +30,16 @@ void near(int e0,int e1,int ns,int nx,int ng,const int*nc,const int**cc,const do
   {
     char act[64]={0};
     for(int ig=0;ig<ng;ig++){int i=i0[ig][e];if(i<0)continue;const double*br=BR[ig]+(size_t)e*2*Q*P,*xr=XR[ig]+(size_t)e*2*P*P;
-      for(int ic=0;ic<nc[ig];ic++){int k=cc[ig][ic];act[k]=1;for(int s=0;s<ns;s++){const double*C=c[ig]+(((size_t)ic*ns+s)*NR[ig]+i)*NX;
-        for(int d=0;d<2;d++){for(int q=0;q<Q;q++){double*o=RV+((((size_t)s*nk+k)*2+d)*Q+q)*NX;memset(o,0,sizeof(double)*NX);for(int a=0;a<P;a++){double z=br[(d*Q+q)*P+a];const double*ci=C+(size_t)a*NX;for(int j=0;j<NX;j++)o[j]+=z*ci[j];}}
-          for(int q=0;q<P;q++){double*o=RX+((((size_t)s*nk+k)*2+d)*P+q)*NX;memset(o,0,sizeof(double)*NX);for(int a=0;a<P;a++){double z=xr[(d*P+q)*P+a];const double*ci=C+(size_t)a*NX;for(int j=0;j<NX;j++)o[j]+=z*ci[j];}}}}}}
+      for(int ic=0;ic<nc[ig];ic++){int k=cc[ig][ic];act[k]=1;for(int s=0;s<ns;s++){const int NG=NXg[ig];const double*C=c[ig]+(((size_t)ic*ns+s)*NR[ig]+i)*NG;
+        for(int d=0;d<2;d++){for(int q=0;q<Q;q++){double*o=RV+((((size_t)s*nk+k)*2+d)*Q+q)*NX;memset(o,0,sizeof(double)*NX);for(int a=0;a<P;a++){double z=br[(d*Q+q)*P+a];const double*ci=C+(size_t)a*NG;for(int j=0;j<NG;j++)o[j]+=z*ci[j];}}
+          for(int q=0;q<P;q++){double*o=RX+((((size_t)s*nk+k)*2+d)*P+q)*NX;memset(o,0,sizeof(double)*NX);for(int a=0;a<P;a++){double z=xr[(d*P+q)*P+a];const double*ci=C+(size_t)a*NG;for(int j=0;j<NG;j++)o[j]+=z*ci[j];}}}}}}
     int al[64],na=0;for(int k=0;k<nk;k++)if(act[k])al[na++]=k;if(!na)continue;
     for(int n=0;n<nx;n++)
     {
-      const double*bx=BX+(size_t)n*2*P*Q,*xx=XX+(size_t)n*2*P*16;const int j0=jx[n];                             /* bx (2,P,Q): values and derivatives ; xx (2,P,16): Chebyshev coefficients */
+                                   /* bx (2,P,Q): values and derivatives ; xx (2,P,16): Chebyshev coefficients */
       V ri[Q],tx1[Q],h_[Q],wt[Q],sf[Q];for(int q=0;q<Q;q++){V t=_mm512_loadu_pd(tx+(((size_t)e*Q+q)*nx+n)*Q);h_[q]=_mm512_loadu_pd(ht+(((size_t)e*Q+q)*nx+n)*Q);tx1[q]=_mm512_div_pd(S1(1.),t);ri[q]=S1(rinv[(size_t)e*Q+q]);
         wt[q]=S1(2*hr[e]*hx*w[q]/4)*_mm512_loadu_pd(w);sf[q]=_mm512_sqrt_pd(t)*ri[q];}
-      for(int s=0;s<ns;s++)for(int ia=0;ia<na;ia++){int k=al[ia];const double*r0=RV+(((size_t)s*nk+k)*2)*Q*NX,*r1=r0+(size_t)Q*NX;V*o=(V*)(VV+((size_t)s*na+ia)*2*Q*Q);
+      for(int s=0;s<ns;s++)for(int ia=0;ia<na;ia++){int k=al[ia];const size_t tn=(size_t)ty[k]*nx+n;const double*bx=BX+tn*2*P*Q,*xx=XX+tn*2*P*16;const int j0=jx[tn];const double*r0=RV+(((size_t)s*nk+k)*2)*Q*NX,*r1=r0+(size_t)Q*NX;V*o=(V*)(VV+((size_t)s*na+ia)*2*Q*Q);
         for(int q=0;q<Q;q++){V a=S1(0.),b=a;const double*x0=r0+(size_t)q*NX+j0,*x1=r1+(size_t)q*NX+j0;for(int j=0;j<P;j++){a=FM(S1(x0[j]),_mm512_loadu_pd(bx+(P+j)*Q),a);b=FM(S1(x1[j]),_mm512_loadu_pd(bx+j*Q),b);}
           o[q]=a*tx1[q];o[Q+q]=b-h_[q]*a;}                                                                         /* v r: components p/Theta_x , q - T p */
         const double*y0=RX+(((size_t)s*nk+k)*2)*P*NX,*y1=y0+(size_t)P*NX;double*M=mj+((size_t)s*na+ia)*2*2*(NR_+1);memset(M,0,sizeof(double)*4*(NR_+1));V qa[2][2]={{S1(0.),S1(0.)},{S1(0.),S1(0.)}};double cp[2][16]={{0}};

@@ -1,6 +1,6 @@
 # 916 — Condition (A) with every error bounded
 
-**Status.** Lemmas 1–9 are proved by hand. @@STATUS@@
+**Status.** Lemmas 1–9 are proved by hand. With them the computation of §7 shows that **condition (A) holds for Re = 50**, for the orbit of 914 and 35 functionals, with the errors of the flow, of the integrals, of the functionals and of rounding included. The programs have not been checked by a second person.
 
 ## 1. The task
 Condition (A) says: for all test fields z
@@ -29,6 +29,8 @@ of the orbit are replaced by polynomials in (ρ,θ) of degree 9, 13 or 17 in eac
 δ_d is bounded by the majorants of 914 on Bernstein ellipses. The best d is used. K(d,m) is the value of a linear programme; for example K(9,14) < 2. ∎
 
 The multiplication by a function of time with amplitudes a_k is an operator in L²(time) with norm at most Σ|a_k|. So e_j bounds the norm of the j-th difference as an operator.
+
+*Far out* the largest part of the flow is the uniform stream, and its distance from a polynomial must be about 10⁻¹⁴ there, because the cells are long: a velocity error δ costs δr/ν compared with the viscosity. The majorants above give only 10⁻¹¹ for 14 nodes. So for r > 3·10⁵ the uniform stream is compared with its own polynomial, where the error of the interpolation is known, and only the rest is treated as above.
 
 **Lemma 2 (price).** For suitable numbers E_ij ≥ 0 that are computed from the e_j (`formerr.py`),
 
@@ -73,29 +75,31 @@ V_i comes from the coefficients of the polynomials (|P_k| ≤ R^k on E_R) and fr
 ## 4. Rounding
 Double precision is not enough. In the data of a cell a slowly varying field is a sum of terms that cancel to about 10⁻⁷ of their size, because one diagonal entry is of the size h₁⁻⁴ (h₁ the length of the cell). A bound of the rounding errors is relative to the size of the terms, so it has to be far below that. With double precision it costs up to 0.3|v|² per cell for a uniform velocity v, which is more than the form itself. Therefore the condensed matrix of each cell and the whole elimination are computed with pairs of doubles (`ddla.c`).
 
-**Lemma 7.** Let u = 2⁻⁵³. One step s ← s + ab of `ddla.c` has an error of at most 8u²(|s| + |ab|). Let F be a symmetric matrix with N rows and D_i ≥ |F_ii|. Then the matrix product, the Cholesky factorisation and the triangular solution give the exact result for a matrix F + ΔF with |ΔF_ij| ≤ γ(D_iD_j)^{1/2}, γ = 16(N+2)u². So it is enough to subtract NγD_i from the diagonal before and after the step.
+**Lemma 7.** Let u = 2⁻⁵³. One step s ← s + ab of `ddla.c` has an error of at most 8u²(|s| + |ab|). Let F be a symmetric matrix with N rows and let |F_ij| ≤ (D_iD_j)^{1/2}. Then the matrix product, the Cholesky factorisation of a block and the triangular solution give the exact result for a matrix F + ΔF with |ΔF_ij| ≤ γ(D_iD_j)^{1/2}, γ = 16(N+2)u². So it is enough to subtract NγD_i from the diagonal before and after the step.
 
-*Proof.* The first statement: a_hb_h is split exactly, a_lb_l is dropped, and the additions are the usual error-free ones. The others are the standard backward error bounds with this step in place of the usual one. The rows of the Cholesky factor have the norm F_ii^{1/2}, so |L||L^T|_ij ≤ (F_iiF_jj)^{1/2} by Cauchy–Schwarz; the same holds for the triangular solution and the product Y^TY. And Σ_ijγ(D_iD_j)^{1/2}|x_i||x_j| ≤ Nγ ΣD_ix_i². ∎
+*Proof.* The first statement: a_hb_h is split exactly, a_lb_l is dropped, and the additions are the usual error-free ones. The others are the standard backward error bounds with this step in place of the usual one. The rows of the Cholesky factor have the norm F_ii^{1/2}, so |L||L^T|_ij ≤ (F_iiF_jj)^{1/2} by Cauchy–Schwarz; the same holds for the triangular solution and the product Y^TY, if the squares of the columns of Y are added to D. And Σ_ijγ(D_iD_j)^{1/2}|x_i||x_j| ≤ Nγ ΣD_ix_i². ∎
 
-I subtract four times as much. For the largest matrices, N ≈ 10⁴, this is 10⁻²² of the diagonal.
+For a positive matrix D_i = F_ii will do. The matrices of the elimination are not positive (see below), and there an off-diagonal entry can be larger than the diagonal ones. So D comes from a scaling of the matrix that makes all entries at most 1 (`equil`). I subtract four times as much as the lemma asks for. For the largest matrices, N ≈ 10⁴, this is 10⁻²² of the diagonal.
 
 The sums over the Gauss points are still made with doubles. For n points the error of an entry is at most 4(n+50)u(D_iD_j)^{1/2}, and this holds for all entries of the joint Gram matrix of the moments, of φ and of the functionals. It is covered by a shift of the diagonal of this matrix. The maps from the data of the cell to the moments are computed with balls of 200 bits.
 
-*A test.* For the field ψ = y, a uniform stream, and for smooth fields with random coefficients the bound of a cell agrees with the exact value of the form to three or four digits.
+*A test.* For the field ψ = y, a uniform stream, and for smooth fields the bound of a cell agrees with the exact value of the form to one or two per cent, mostly much better.
 
-**Negative directions.** The form of the first strips has negative directions; only the functionals remove them, and these are known at the very end. Lemma 7 needs positive pivots. So where a pivot of the factorisation is not positive, a square is added in its column j, and this is undone by a new unknown:
+**Negative directions.** The form of the first strips has negative directions; only the functionals remove them, and these are known at the very end. Lemma 7 needs positive pivots. So if the block A that is to be eliminated is not positive, its approximate negative eigenvectors v_q are computed in double precision, and the squares (v_q·x)² are added to the block. This is exact for any vectors v_q, because it is undone by new unknowns:
 
- −q²x_j² = min_s[s² − 2qsx_j].
+ −(v·x)² = min_s[s² − 2s(v·x)].
 
-The numbers s are carried along to the end, like the multipliers of the functionals. There are 48 places for them.
+The numbers s are carried along in the last rows of the matrix. All pivots are positive then.
 
-**Lemma 8 (the places become free again).** Let G be the block of the places that are in use, after all fields of a strip have been eliminated. All pivots were positive, so G has as many negative eigenvalues as there are negative directions so far. The directions in which G is positive can be eliminated, with positive pivots, and their places can be used again.
+**Lemma 8 (counting).** After the elimination of all fields of a strip let G be the block of the numbers s, in a basis in which it is nearly diagonal.
+(i) The directions in which G is positive can be eliminated, with positive pivots.
+(ii) If G is negative definite on n of the others, these can be eliminated as well: the number of negative eigenvalues of the whole matrix is n plus that of the Schur complement. The errors are treated as in Lemma 7, with −F in place of F.
 
-*Proof.* The value of the form is the minimum over all fields and all numbers s. The order of the minimisations does not matter, and after the elimination nothing depends on the eliminated combinations of the s any more. The first statement is the inertia theorem of Sylvester. ∎
+*Proof.* The value of the form is the minimum over all fields and all numbers s, and the order of the minimisations does not matter. This gives (i). (ii) is the additivity of the inertia (Haynsworth). A lower bound of S − W^TG^{−1}W is an upper bound of the Schur complement of −F, so all shifts are reversed. ∎
 
-Without this step the 48 places were full at r = 25, because one negative direction can produce several negative pivots.
+Step (ii) is essential. Without it the numbers in the matrix grow by a constant factor from strip to strip, because the same negative direction is met again in every strip. After 340 strips they were 10³⁰⁰. With it a new square is needed only when a new negative direction appears, and the total is counted along the way.
 
-What is left at the end is one matrix with 35 multipliers and 48 places. (A) holds if it has at most 35 negative eigenvalues.
+What is left at the end is one matrix with 35 multipliers of the functionals. (A) holds if the count together with the negative eigenvalues of this matrix is at most 35.
 
 ## 5. The functionals
 e_i(z) = ν∫χω_iω(z). The densities νχω_i are splines on another mesh, so on a cell they are not analytic. They are replaced by polynomials of degree 17, the interpolation at 18 × 18 Gauss points. (The modes are those of 909, made smooth and written as splines of degree 11 on meshes whose knots belong to the common mesh.)
@@ -111,7 +115,7 @@ I use κ = κ′ = 10⁻³, so S ≤ 1.2·10⁻⁸ is needed. q_i is bounded lik
 ## 6. Far out
 For r > 2,600 only the steady harmonic is kept in the cells, and the flow is replaced by its steady part.
 
-**Lemma 9.** (i) *The oscillating part of the flow.* For r > 2,600 it consists of the potential tails of the harmonics 1 to 3. They decay like r⁻². Replacing the orbit by its steady part costs at most @@TAILS@@ of the viscous reserve ην|∇z|² and of C₀|z̃|².
+**Lemma 9.** (i) *The oscillating part of the flow.* For r > 2,600 it is a potential flow Ũ, the sum of the tails of the harmonics 1 to 3, and |Ũ| ≤ 3.1·10⁻⁹(2600/r)². If the orbit is replaced there by its steady part U₀, the two sides of (A) change together by at most 2·10⁻³(ην‖∇z‖² + C₀‖z̃‖²).
 (ii) *The steady flow.* Then the harmonics of z decouple. For each k ≥ 1 the form at a point is at least L_k|z_k|², with
 
  L_k = A′B(kΩ)²/(A′+B|U|²) + γ_k(kΩ − |∇U|) − γ_k²|U|²/(cA) − C₀ − |S| − c₁ − c₂,
@@ -120,7 +124,7 @@ For r > 2,600 only the steady harmonic is kept in the cells, and the flow is rep
 
 Here A′ = A if γ_k = 0 (k ≤ 2). For k = 3, 4, 5 A′ = A/2 and c = 2. For k ≥ 6 the first term is absent, and c = 4.
 
-*Proof.* (i) is Lemma 2 with e_j = the amplitudes of the tails.
+*Proof.* (i) Beyond 2,600 the vorticity of Ũ is zero and ε is constant. Every term of the form that is linear in Ũ connects two different harmonics of z, so at least one of its two factors belongs to z̃. For the other one, if it is the steady part z₀ itself, use ∫|z₀|²/(4r²(1+ln r)²) ≤ ∫|∂_rz₀|², which holds because z₀ = 0 on the wall. So every term is a product of two of the numbers ‖∇z‖₂ and ‖z̃‖₂ with a coefficient that decreases with r. The largest one is (ε+ε₀)|∇U₀||Ũ|·2r(1+ln r). `osctail.py` adds all of them.
 (ii) Write z = z_k, D = D_tz = ikΩz + U·∇z. The terms of Lemma 1 of 909 are, at a point:
 1. ν(1−η)|∇z|² − (C₀ + |S|)|z|² at least.
 2. With 𝓗: γ_kkΩ|z|² − γ_k(|U||∇z||z| + |∇U||z|²) at least.
@@ -128,19 +132,30 @@ Here A′ = A if γ_k = 0 (k ≤ 2). For k = 3, 4, 5 A′ = A/2 and c = 2. For k
 4. The viscous part with ε is at most ντ_k²ε(4|S||∇z|² + √2|∇W||z||∇z|), since |S:∇²ψ| ≤ √2|S||∇z| and |Δψ| ≤ √2|∇z|.
 Now ikΩz = D − U·∇z, so kΩ|z| ≤ |D| + |U||∇z| ≤ (1/B + |U|²/A′)^{1/2}(B|D|² + A′|∇z|²)^{1/2}. The rest of A|∇z|² pays for γ_k|U||∇z||z|. ∎
 
-`osc8.py` evaluates L_k with bounds of |U|, |S|, |∇U| on 192 patches of each cell (Lemma 6) and of |∇W|. @@OSC@@
+`osc8.py` evaluates L_k with bounds of |U|, |S|, |∇U| on 192 patches of each cell (Lemma 6) and of |∇W|. The smallest values for k = 1,…,6 are 0.00088, 0.012, 0.027, 0.055, 0.065 and 0.12. For larger k they grow, since γ_k does not decrease and τ_k = 0. So all oscillating harmonics are positive at every point with r > 2,600.
 
 So only the steady harmonic is left, and its cells are cheap. They go up to R = 9.57·10⁸. Beyond, the lemmas of 909 §7 apply.
 
 The matrix C̃ is extreme there: ε̂ ≈ 2·10⁶ stands next to ν/r² ≈ 4·10⁻²⁰, and the cells are 10³ times longer than high. What makes the bounds work are three observations. The commutator of 907 vanishes for a steady flow and the steady harmonic, so its price does not have to be paid. In the exact divergence of 909 §7 the terms with sin θ are small, because the wake is thin. And the two penalties of a cell are chosen after the price of the flow has been subtracted, not before.
 
 ## 7. Result
-@@RESULT@@
+**The weights.** With the weights β_i of 909 the count is 39 instead of 35: the reserve of the functionals was too small for the errors. So I use larger ones (`beta916.npz`). This is allowed, since (A) may hold with any β_i ≥ 0. The weights then enter the constants of 915 and 917. Most of the β_i^{1/2} are at most 14 per cent larger than before. The first one is 39 per cent larger (6.64), and i = 9, 28, 31, 32, 33, 34 are 15 to 75 per cent larger.
+
+| r | strips | cells | negative directions counted at the end |
+|---|---|---|---|
+| 1 – 48 | 29 | 387 | 22 |
+| 48 – 120 | 23 | 340 | 27 |
+| 120 – 400 | 55 | 692 | 34 |
+| 400 – 1,050 | 92 | 1,257 | 34 |
+| 1,050 – 9.57·10⁸ | 344 | 7,113 | 34 |
+
+After the last strip a matrix with 83 rows is left. It belongs to the multipliers of the 35 functionals and to the free data at r = R. The two terms of Lemma 6 of 909 are added with the factors 0.7 and 0.3. Their constants are now upper bounds for all r ≥ R (`tail17.py`, with the majorants of 917 §4): the lower bound in Lemma 5 of 909 is 0.073(a² + b²), and the numbers of Lemma 6 are 55.7 and 1,130.
+
+The last matrix has exactly one negative eigenvalue; the next ones are 0.042, 0.25, 0.36. So the count is 34 + 1 = 35, as many as there are functionals. **Therefore (A) holds**, with the factor 1 − 2·10⁻³ in front of ‖z‖_+² because of Lemma 9 (i).
 
 ## 8. What is still missing
-1. The constants of Lemmas 5 and 6 of 909 (`tail9.py`) are floating-point numbers.
-2. An independent check of the programs.
-3. The other constants of the closing inequality (911 §5, 912 §6). Each is the largest ratio of a quadratic form to ‖z‖_+². So each can be bounded with the same cells: C̃ is then t times the reserve minus that form.
+1. An independent check of the programs.
+2. The other constants of the closing inequality (912 §6). They are the subject of 917.
 
 ## Files
-`scripts/a909/`: `cell3.py` (cells, elimination, last step), `formerr.py` (Lemma 2), `flowerr.py` and `fa.c` (Lemma 1), `flow9.py` (orbit of 914 at arbitrary points), `tailk.py` (Lemma K). `run916/`: run scripts and output.
+`scripts/a909/`: `cell3.py` (cells, elimination, last step), `formerr.py` (Lemma 2), `flowerr.py` and `fa.c` (Lemma 1), `flow9.py` (orbit of 914 at arbitrary points), `tailk.py` (Lemma K), `mode8.py` (the error of the functionals), `osctail.py` and `osc8.py` (Lemma 9), `tail17.py` and `maj17.py` (the region r > R), `ddla.c` and `ddla.py` (pairs of doubles). `run916/`: run scripts and output.

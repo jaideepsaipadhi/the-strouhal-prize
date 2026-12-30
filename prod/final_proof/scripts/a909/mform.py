@@ -1,13 +1,13 @@
 """917: the constants of the abstract part v = J z.  The quadratic form
      M(z) = |z|_+^2 + KS int v.S v - int ( Waa a^2 + Wbb b^2 + Wcc chi^2 + 2 Wac a chi + sum_k wt_k |v_k|^2 ) ,     v = curl chi ,  (a, b) = (chi_y, -chi_x) its steady part ,  v~ its oscillating part
-     With XY = c2,r1 in the environment the term  - int_{r > r1} (weight of |grad phi_s|^2 in the reserve) (d_x d_y psi_s)^2 / c2  is added (for the test fields: a bound of d_1 sigma_1 by the strong norm).
+     With XY = c2,r1 in the environment the term  - int_{r > r1} (weight of |grad phi_s|^2 in the reserve) (d_x d_y psi_s)^2 / c2  is added (for the test fields: a bound of d_1 sigma_1 by the strong norm) ; with XX = 1 also the same term with d_x^2 psi_s.
      ( for r > TH0 the part  2 S_12 psi_y d_x(eps phi)  of v.Sv is multiplied by th(r) = 1 - S5(ln(r/TH0)/ln(TH1/TH0)) : it is the only one that does not become small far out, and what is left out is small after an integration by parts )
  at a point, with the conventions of form.py, its change if the flow is replaced by polynomials, and majorants on complex ellipses.  Same interfaces as cform (form.py), form_err and form_val (formerr.py), so that cell3.py can be used for M (cellm.py).
  The coefficients of the reserve are  1-ETA (of nu|grad z|^2)  and  1-DEL (of eps|grad phi|^2) of the environment:  ETA=.7 DEL=.8 mean  eta = .3 , delta = .2 .  CELL: the data of the current cell:  P (4, n, n): Legendre coefficients in (rho, theta) of the weights Waa, Wbb, Wcc r^2, Wac r  (w917.py), box = (ln ra, h1, th0, h2), wt (for the harmonics k = 0..5, wt[0] = 0), pf (factor of the first eps-term) ; g, ch: growth of the polynomials and of the trigonometric functions on the ellipses (set by cellm.py)."""
 import os,numpy as np
 from form import Modes,base,Om,KB,nu,eps,eps2,E_,ETA,DEL,C0,CH,GAM,KP,AL,RAL,GX
 from formerr import Q,unit
-KS=E_('KS',0.);TH0,TH1=[float(v) for v in os.environ.get('THR','1e4,1e6').split(',')];XY,XYR=[float(v) for v in os.environ.get('XY','0,250').split(',')];ET,DL=1-ETA,1-DEL;CELL=dict(P=np.zeros((4,1,1)),box=(0.,1.,0.,1.),wt=np.zeros(6),pf=1.,en=1.,g=(1.,1.),ch=1.)
+KS=E_('KS',0.);TH0,TH1=[float(v) for v in os.environ.get('THR','1e4,1e6').split(',')];XY,XYR=[float(v) for v in os.environ.get('XY','0,250').split(',')];XX=int(os.environ.get('XX','0'));ET,DL=1-ETA,1-DEL;CELL=dict(P=np.zeros((4,1,1)),box=(0.,1.,0.,1.),wt=np.zeros(6),pf=1.,en=1.,g=(1.,1.),ch=1.)
 from numpy.polynomial.legendre import legvander
 def weights(r,th):
     """Waa, Wbb, Wcc r^2, Wac r at points: per d rho d theta the form is  Waa (r a)^2 + Wbb (r b)^2 + (Wcc r^2) chi^2 + 2 (Wac r) (r a) chi"""
@@ -47,7 +47,8 @@ def cform(m,r,th,B,maps=False):
     if abs(cl['P']).max()>0:
         Wa,Wb,Wc,Wx=weights(r,th)[:,:,None,None];s_,c_=np.sin(th)[:,None,None],np.cos(th)[:,None,None];a_=plus(sc(s_,cs[0]),sc(c_,cs[1]));b_=plus(sc(-c_,cs[0]),sc(s_,cs[1]));add(a_,a_,-Wa);add(b_,b_,-Wb);add(cs[2],cs[2],-Wc);add(a_,cs[2],-2*Wx)
     if XY and r.min()>=XYR*(1-1e-9):
-        s_,c_=np.sin(th)[:,None,None],np.cos(th)[:,None,None];T0=lambda q:[None if a is None else a*P0 for a in q];q1,q2,h1_,h2_,h3_=[T0(q) for q in (p1,p2,[J,o,o,o,o,o],[o,J,o,o,o,o],[o,o,J,o,o,o])];gy=plus(sc(s_,q1),sc(c_,q2));gr_=plus(sc(s_,h1_),sc(c_,h2_),sc(-1.,gy));gt_=plus(sc(c_,q1),sc(s_,h2_),sc(-s_,q2),sc(c_,h3_));gx=plus(sc(c_,gr_),sc(-s_,gt_));wx=DL*cl['pf']*eps(r,th)[0]*np.ones(n)+(DL*eps2(r,th)[0]*np.ones(n) if two else 0.);add(gx,gx,-(wx/XY/r**2)[:,None,None])          # gx = r^2 d_x d_y psi
+        s_,c_=np.sin(th)[:,None,None],np.cos(th)[:,None,None];T0=lambda q:[None if a is None else a*P0 for a in q];q1,q2,h1_,h2_,h3_=[T0(q) for q in (p1,p2,[J,o,o,o,o,o],[o,J,o,o,o,o],[o,o,J,o,o,o])];gy=plus(sc(s_,q1),sc(c_,q2));gr_=plus(sc(s_,h1_),sc(c_,h2_),sc(-1.,gy));gt_=plus(sc(c_,q1),sc(s_,h2_),sc(-s_,q2),sc(c_,h3_));gx=plus(sc(c_,gr_),sc(-s_,gt_));wx=DL*cl['pf']*eps(r,th)[0]*np.ones(n)+(DL*eps2(r,th)[0]*np.ones(n) if two else 0.);add(gx,gx,-(wx/XY/r**2)[:,None,None]);q0_=plus(sc(c_,q1),sc(-s_,q2)) if XX else None
+        if XX: er_=plus(sc(c_,h1_),sc(-s_,h2_),sc(-1.,q0_));et_=plus(sc(-s_,q1),sc(c_,h2_),sc(-c_,q2),sc(-s_,h3_));gxx=plus(sc(c_,er_),sc(-s_,et_));add(gxx,gxx,-(wx/XY/r**2)[:,None,None])          # gx = r^2 d_x d_y psi
     if np.max(cl['wt'])>0 and N>1:
         w_=np.sqrt(np.asarray(cl['wt']))[m.k];O_=lambda q:[None if a is None else w_[:,None]*a for a in q]
         for q in (c1,c2): q=O_(q);add(q,q,-1.)
@@ -88,6 +89,6 @@ def form_val(v,w,ep,ep2=None,DN=5*Om,gm=GX,Tf=0.,h=(0.,0.),gf=0.,cr=None,comm=Tr
     if KS: add(c2,c2,KS*Sr);add(c1,c1,KS*Sr);add(c1,c2,2*KS*St)
     if KS and w<nu/(.9*TH0)**2*4: g_=e_[3]+e_[4];add(g_,cl['ch']**4*(c1+c2+g_),8*KS*(Sr+St))              # 8: |S5| on the ellipses used (|Im x| < 1/2) is at most 4
     if abs(cl['P']).max()>0: W=wmax();ab=cl['ch']*(c1+c2);add(ab,ab,W[0]+W[1]);add(c3,c3,W[2]);add(ab,c3,2*W[3])
-    if XY and w<=nu/(XYR*.95)**2: g_=e_[3]+e_[4];gx=cl['ch']**2*(e_[0]+2*e_[1]+e_[2]+2*g_);add(gx,gx,(DL*cl['pf']*ep[0]+(DL*ep2[0] if ep2 is not None else 0.))/XY*w/nu)
+    if XY and w<=nu/(XYR*.95)**2: g_=e_[3]+e_[4];gx=cl['ch']**2*(e_[0]+2*e_[1]+e_[2]+2*g_);add(gx,gx,(DL*cl['pf']*ep[0]+(DL*ep2[0] if ep2 is not None else 0.))*(1+XX)/XY*w/nu)
     if np.max(cl['wt'])>0 and comm: add(c1,c1,np.max(cl['wt']));add(c2,c2,np.max(cl['wt']))
     return V

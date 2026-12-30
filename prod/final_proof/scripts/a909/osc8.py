@@ -16,7 +16,7 @@ def margins(U,S,D,G,eps,k):
     if g>0: L=L+g*((1-form.CH)*k*Om-D)-g*g*U*U/((2 if t2>0 else 4)*A)
     return L
 if __name__=='__main__':
-    np.set_printoptions(precision=3,linewidth=200);r0=float(sys.argv[1]);r1=float(sys.argv[2]) if len(sys.argv)>2 else 1e99;assert E_('EPS0R',400)<2600;rk,thg,A=setup(3,E_('RA',1),E_('RB',1));print('Omega %.6f eta %g C0 %g delta %g ; gamma_k %s ; tau_k %s'%(Om,ETA,C0,DEL,gam_[:8],tau[:7]));tot=None;mu=np.zeros(4);mp_=0.;t0=time.time();nT=0;assert sorted(gam_[33:])==list(gam_[33:]) and abs(gam_[33:]-form.GX).max()<1e-12
+    np.set_printoptions(precision=3,linewidth=200);r0=float(sys.argv[1]);r1=float(sys.argv[2]) if len(sys.argv)>2 else 1e99;assert E_('EPS0R',400)<2600;rk,thg,A=setup(3,E_('RA',1),E_('RB',1));print('Omega %.6f eta %g C0 %g delta %g ; gamma_k %s ; tau_k %s'%(Om,ETA,C0,DEL,gam_[:8],tau[:7]));tot=None;mu=np.zeros(4);mr=np.zeros(4);mp_=0.;t0=time.time();nT=0;assert sorted(gam_[33:])==list(gam_[33:]) and abs(gam_[33:]-form.GX).max()<1e-12
     for j in range(len(rk)-1):
         ra,rb=rk[j],rk[j+1]
         if ra<r0*.999 or ra>r1: continue
@@ -31,6 +31,6 @@ if __name__=='__main__':
         else: assert oc.max()==0
         for n in range(nc):
             U,S,D=maxima0(c[n,:,0],x0,h1);U=U+rb*(e[n,0]+e[n,1]);S=S+e[n,3]+.5*(e[n,2]+e[n,4]);D=D+e[n,3]+e[n,2]+e[n,4];G=np.hypot(v[n,5],v[n,6])/ra
-            L=np.array([margins(U,S,D,G,eps,k).min() for k in range(1,41)]);mu=np.maximum(mu,[U.max(),S.max(),D.max(),G]);w=n if tot is None or L[0]<tot[0] else None;tot=L if tot is None else np.minimum(tot,L)
+            L=np.array([margins(U,S,D,G,eps,k).min() for k in range(1,41)]);v_=np.array([U.max(),S.max(),D.max(),G]);mu=np.maximum(mu,v_);mr=np.maximum(mr,v_*[1,rb,rb,rb]);w=n if tot is None or L[0]<tot[0] else None;tot=L if tot is None else np.minimum(tot,L)
         if j%24==0: print('r=%.4g  |U| <= %.4f |S| <= %.2e |grad U| <= %.2e |grad W| <= %.1e ; smallest L_1..L_6: %s ; %.0fs'%(ra,*mu,tot[:6],time.time()-t0),flush=True);mu[:]=0
-    print('smallest margins L_k, k=1..40:',tot);print('price of the oscillating tails of the flow: at most %.2e of the viscous reserve (%d strips, to r=%.5g)'%(mp_,nT,rb))
+    print('largest |U| %.4f , r|S| %.4f , r|grad U| %.4f , r|grad W| %.4f'%tuple(mr));print('smallest margins L_k, k=1..40:',tot);print('price of the oscillating tails of the flow: at most %.2e of the viscous reserve (%d strips, to r=%.5g)'%(mp_,nT,rb))

@@ -5,7 +5,7 @@
 import sys,os,time;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../a909')
 import numpy as np;from scipy.interpolate import BSpline;from scipy.special import erfc;from numpy.polynomial.legendre import leggauss
 nu,Om=.04,.38316070181439055;E=os.environ.get;Q=int(E('Q','8'));NT=int(E('NT','48'));OUT=sys.argv[1];t0=time.time();z=dict(np.load(E('WAKE')))
-beta=np.load('/tmp/w909/cl_h.npz')['beta'][:35];sb=np.sqrt(beta)
+beta=np.load(os.environ.get('BETA','/home/claude/the-strouhal-prize/prod/final_proof/scripts/a909/beta916.npz'))['beta'][:35];sb=np.sqrt(beta)
 rk=np.load(E('MESH'));RMAX=float(E('RMAX','12441'));rk=rk[:int(np.argmin(abs(rk-RMAX)))+1];ends={int(p.split(':')[0]):float(p.split(':')[1]) for p in E('ENDS').split(',')};p_,P_=[int(v) for v in E('PART','0/1').split('/')]
 ZC=[np.load(f) for f in E('CERT').split(',')];PD=int(ZC[0]['PD'])
 CRM,CBE=float(E('CRM','3e9')),float(E('CBE','3'));assert RMAX<CRM*np.exp(-8.3/CBE)*1.001,'the explicit parts of the steady solutions are switched on further out ; they are not needed here'
@@ -19,10 +19,10 @@ TT=tails()
 TC=np.zeros((35,len(z['tk'])),complex)
 for f in ZC:
     if 'tc' in f.files: TC[:len(f['tc'])]+=f['tc'][:35]
-g,w=leggauss(Q);NXC=int(ZC[0]['nxi']);xa=((np.arange(NXC)[:,None]+(1+g)/2)/NXC).ravel();wx=np.tile(w/2/NXC,NXC)
+g,w=leggauss(Q);NXC=max(int(f['nxi']) for f in ZC);xa=((np.arange(NXC)[:,None]+(1+g)/2)/NXC).ravel();wx=np.tile(w/2/NXC,NXC)
 class Grp:
     def __init__(s,f):
-        ks=[int(v) for v in f['ks']];c=f['c'][:35].astype(float).copy();nx=int(f['nxi']);n=c.shape[2];assert nx==NXC;cols=[(k,a) for k in ks for a in ((0,) if k==0 else (0,1))];s.rk=np.log(f['rk']);s.t=np.r_[[s.rk[0]]*PD,s.rk,[s.rk[-1]]*PD];s.cc=[0 if k==0 else 2*k-1+a for k,a in cols]
+        ks=[int(v) for v in f['ks']];c=f['c'][:35].astype(float).copy();nx=int(f['nxi']);n=c.shape[2];assert NXC%nx==0;cols=[(k,a) for k in ks for a in ((0,) if k==0 else (0,1))];s.rk=np.log(f['rk']);s.t=np.r_[[s.rk[0]]*PD,s.rk,[s.rk[-1]]*PD];s.cc=[0 if k==0 else 2*k-1+a for k,a in cols]
         for i,(k,a) in enumerate(cols):
             if k:
                 for t,kt in enumerate(z['tk']):

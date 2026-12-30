@@ -82,7 +82,7 @@ The steady part of v is v^♯ − ∇^⊥(εg), where v^♯ = ∇^⊥(ψ_s − (
 
  |∇^⊥(εg)|² ≤ G_g(ην|∇z̃|² + C₀|z̃|²), G_g = ε²A₂²/(ην) + (εB₂+ε′A₂)²/C₀.
 
-So if the weights satisfy Σq_j(v^♯)/t_j ≤ (reserve of z_s) and γ is the largest value of G_g times the weights, then q_j(v_s) ≤ t_j(1 + γ/(1−σ))y². This factor is 1.20 for the first group of weights and 1.32 for the second (`gfac17.py`).
+So if the weights satisfy Σq_j(v^♯)/t_j ≤ (reserve of z_s) and γ is the largest value of G_g times the weights, then q_j(v_s) ≤ t_j(1 + γ/(1−σ))y².
 
 **Lemma 6 (the harmonics |k| ≥ 6).** Let S_* be the largest value of |S| in time at a point, and s_j the sum of the norms of the harmonics l ≥ j of S as multiplication operators. Suppose h > 0 is continuous, with a gradient that jumps only downwards, and
 
@@ -95,7 +95,24 @@ It remains to show ην|∇g|² + (C₀+0.04γ_kkΩ)|g|² ≥ κ_S(1+γ_k²)w|g|
 
 `barta6.py` finds h = min(h₁,H): h₁ is a cubic spline on r < 20 with −ηνΔh₁ + … > 0 checked by Bernstein coefficients on 48,000 cells, and H is a constant, which is enough where S_* is small.
 
-@@TABLE_T@@
+**The groups.** The more weights are treated at the same time, the larger the t_j must be. So the weights of v_s are divided into four groups, each with its own σ and its own run of the cells. Together with the run for the harmonics 1 to 5 and the strain (κ_S = 0.028) these are five forms M, and all five are positive (`cellm.py`, elimination up to r = 9.57·10⁸, the lemmas of 909 §7 beyond).
+
+| group | σ | quantity | t_j | factor (1 + γ/(1−σ))^{1/2} |
+|---|---|---|---|---|
+| near | 0.7 | ∫(η₁a)², ∫(η₁b)² | 1.4·10⁶, 10⁵ | 1.0446 |
+| | | ∫∣∇η₁∣²∣v_s∣² , ∫A₂²∣v_s∣² , ∫M∣v_s∣² | 500, 750, 4.8·10⁷ | |
+| box, a | 0.9 | t_1, t_3, t_8 | 800, 5.3, 2.3 | 1.0005 |
+| box, b | 0.9 | t_2, t_4, t_5, t_6, t_7 | 4.9, 4.3, 0.135, 0.053, 9 | 1.0569 |
+| far | 0.8 | t_9, t_10 | 24,700, 273 | 1.0004 |
+| | | ∫(ηa)², ∫(ηb)² | 1.1·10⁷, 5.1·10⁵ | |
+| | | ∫a²∣∇η∣², ∫b²∣∇η∣² | 22, 1.43 | |
+
+(The factor belongs to t_j^{1/2}. The quantities are defined in §6 and §7.)
+
+**The flow far out.** For r > 2,600 the cells use the steady part of the flow. The tails of its harmonics 1 to 3 change M by at most 2·10⁻³ of the reserve (`osctail.py`, as in Lemma 9 of 916). The harmonics of z are then independent. For k ≥ 1 the form is positive at every point: there |S₀| ≤ 10⁻³ (`osc8.py`), and |v_k| ≤ 1.23|z_k| + ε|∇φ_k|, so κ_S|S₀||v_k|² is below C₀|z_k|² + δε|∇φ_k|².
+
+In what follows the t_j, κ_S^{−1} and β_i are multiplied by 1.006, 1.006 and 1.002. This takes care of these 2·10⁻³ and of the same factor in (A).
+
 
 **The strain far out.** For large r one part of v·Sv does not become small compared with the reserve: 2S₁₂ψ_y∂_x(Eφ), where E = ε + ε₀. In M it carries a factor ϑ(r) that falls from 1 at r = R₂ to 0 at 100R₂. Here and in §6
 

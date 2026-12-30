@@ -94,8 +94,16 @@ def walld(O,k,a,b_):
         for ic,c in enumerate(G['comp']):
             if (c+1)//2==k: f=1. if k==0 else (2**-.5 if c%2 else -1j*2**-.5);o=o+sg*f*np.einsum('nsj,nj->ns',G['BX'][b_].astype(float),np.array([G['D'][a,b_][ic][0][G['jx'][n]:G['jx'][n]+PD+1-b_] for n in range(O.nxi)]).astype(float)).ravel()
     return o
-W0F=[float(v) for v in os.environ.get('W0FAR','0,0').split(',')]                        # harmonic 0, 915 section 4: W0FAR = R_s , c_x :  int_{r>R_s} w_0 (zeta_xx^2 + zeta_xy^2) <= c_x |z|_+^2  (run xx) ; Hardy constant 6.25 for the weight w_1 = delta eps_0
-def w1far(r): q=np.maximum(r/400.,1.);return .2*20.*(q**.8-1-.8*np.log(q))
+W0F=[float(v) for v in os.environ.get('W0FAR','0,0').split(',')]                        # harmonic 0, 915 section 4: W0FAR = R_s , c_x :  int_{r>R_s} w_0 (zeta_xx^2 + zeta_xy^2) <= c_x ( .03 eta nu |grad z_s|^2 + int w_0 |grad phi|^2 )  (run xxy of 917)
+def w0low(ra,rb,_t=[None]):
+    """lower bound of w_0 = delta (p eps + eps_0) for ra < r < rb (table w0tab917.npy up to r = 10^4 ; beyond: 0.85 + delta eps_0 , increasing)"""
+    if _t[0] is None: _t[0]=np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../a909/w0tab917.npy'))
+    t=_t[0];far=lambda r:.85*(1-1e-9)+4.*((r/400.)**.8-1-.8*np.log(r/400.))
+    if ra>=t[-1,1]*(1-1e-9): return far(ra)
+    q=t[(t[:,0]<rb*(1-1e-12))&(t[:,1]>ra*(1+1e-12))];m=q[:,2].min();return min(m,far(t[-1,1])) if rb>t[-1,1] else m
+def hardy0(kn):
+    """constant C with  int w_0 f^2 dt <= C int w_0 f_t^2 dt (t = ln r > ln R_s , f -> 0 at infinity): 4 sup (int^t w_0)(int_t 1/w_0) , for the step function w_0low on the cells ; beyond the mesh w_0 grows at least like r^0.79"""
+    w=np.array([w0low(np.exp(a),np.exp(b)) for a,b in zip(kn[:-1],kn[1:])]);h=np.diff(kn);A=np.cumsum(w*h);B=np.cumsum((h/w)[::-1])[::-1]+1/(.79*w[-1]);return 4*float((A*B).max())*1.0001,w
 def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
     XG_=O.xg.astype(float)
     """gk: nodal values on the cells inside R_k ; er: rms bounds of the defect per cell ; ff: r f_{k,r} Theta_x at the nodes of the first cell outside ; Outer2: int_{r>R_k} |f_k|^2 dA ; TF: geometry tables at the nodes sf"""
@@ -116,9 +124,14 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
     for e in range(E_):
         G=g1(e);H=h[e]/2;q1[e+1]=q1[e]+H*(T1@G);q0[e+1]=q0[e]+h[e]*q1[e]+H*H*(T2@G);I1+=H*(w_@abs(G));xi=H*(1+s_);rho=kn[e]+xi;v=q0[e]+np.outer(xi,q1[e])+H*H*(J2m@G);w=w_*H*np.exp(2*(rho-kn[E_]));s0+=w@v;s1+=(w*rho)@v;m0+=w.sum();m1+=w@rho;m2+=w@rho**2                 # the free linear function in R1: least squares with the weight r^2 of the norm
     be=(m0*s1-m1*s0)/(m0*m2-m1**2);al=(s0-be*m1)/m0
+    OUT0=k==0 and W0F[0]>0 and hi==NR                                               # harmonic 0 on the whole mesh: integrals from the outer end (no terms on a circle there, and the rounding errors are relative to what lies outside)
+    if OUT0:
+        be,al=0.,0.;q1[E_]=0;q0[E_]=0;I1L=np.zeros(E_+1)
+        for e in range(E_-1,-1,-1): G=g1(e);H=h[e]/2;m1_=H*(T1@G);q1[e]=q1[e+1]-m1_;q0[e]=q0[e+1]-h[e]*q1[e+1]+h[e]*m1_-H*H*(T2@G);I1L[e]=I1L[e+1]+(H*(w_@abs(G))).max()
     SL=np.zeros((E_+1,M2),complex)
     for e in range(E_-1,-1,-1): H=h[e]/2;SL[e]=SL[e+1]-(h[e]*(q0[e]-al-be*kn[e])+h[e]**2/2*(q1[e]-be)+H**3*(T3@g1(e)))
     e1=q1[E_]-be-(LE@ff if fc>=0 else 0.);e0=q0[E_]-al-be*kn[E_]
+    if W0F[0] and k==0: CH_,W0_=hardy0(kn[np.searchsorted(kn,np.log(W0F[0])-1e-9):E_+1]);W0_=np.r_[np.zeros(E_-len(W0_)),W0_]
     # angular antiderivatives of the coefficients of p at the fine nodes
     pc=p.reshape(NR,nx,m);tc=pc@w_*hx/2;D1=(pc@JX.T*hx/2+np.concatenate([np.zeros((NR,1)),np.cumsum(tc,1)[:,:-1]],1)[:,:,None]).reshape(NR,nx*MF)
     RT,EA,EL=TF;Bf=basis(g_['t'],PD,i0+PD,kn[:E_],kn[1:E_+1],sf).astype(float);xf=((np.arange(nx)[:,None]+(1+sf)/2)*hx).ravel();wxf=np.tile(wf,nx)*hx/2;cum=lambda f:(lambda v,t:((v@J1F.T)*hx/2+np.concatenate([np.zeros((MF,1),t.dtype),np.cumsum(t,1)[:,:-1]],1)[:,:,None]).reshape(MF,-1))(f.reshape(MF,nx,MF),f.reshape(MF,nx,MF)@wf*hx/2)
@@ -139,12 +152,14 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
         iT=1/tx;Mnn=(R1-S1*an)*iT;Mtt=(R1*tr**2-S1*at*tr)*iT;Mnt=(R1*tr-.5*S1*(an*tr+at))*iT;r2=(RT[e,:,1]**2)[:,None];W=(wf*H)[:,None]*wxf[None];Hw=1. if k else r2*(1+kn[e]+xi)[:,None]**2;sq=lambda z:z.real**2+z.imag**2
         v=np.array([((sq(Mnn)+sq(Mtt+R2)+2*sq(Mnt+.5*S2))*r2*tx*W).sum(),(sq(S1)*(a3n**2+a3t**2)*iT*W*Hw).sum(),(sq(S2)*tx*W*Hw).sum(),((sq(Mnn)+sq(Mtt)+2*sq(Mnt))*r2*tx*W).sum(),((sq(R2)+.5*sq(S2))*r2*tx*W).sum(),0]);S+=v;rr.append(v[[0,3,4]]);r3.append(v[[1,2]])
     # defect
-    MA=O.T[6];it_=MA[:E_,:,:,0,1].max(2);dd=er[:E_]+1e-14*pmax+tau[:,None];rR=float(kn[E_]);re_=np.exp(kn[1:E_+1])[:,None]
+    MA=O.T[6];it_=MA[:E_,:,:,0,1].max(2);pcl=np.array([abs(B0[e]@p[i0[e]:i0[e]+PD+1]).max() for e in range(E_)]);dd=er[:E_]+(1e-14*(pcl+abs(gk[:E_*m]).reshape(E_,m,-1).max((1,2)))[:,None] if OUT0 else 1e-14*pmax)+tau[:,None];rR=float(kn[E_]);re_=np.exp(kn[1:E_+1])[:,None]
     if k==0: thm=np.empty((E_,nx));thm[:]=[RT[e,-1,2]*x1+RT[e,-1,7]*np.sinh(RT[e,-1,12]*x1) for e in range(E_) for x1 in [np.arange(1,nx+1)/nx]];wd=2*np.minimum(1.,4*(1.01*thm)**2)*(1+kn[1:E_+1])[:,None]**2*re_**2         # Hardy in rho and in theta
     else: wd=1.
     D_=float((dd**2*it_*wd*h[:,None]*hx).sum())**.5;Da=float((dd*h[:,None]*hx).sum());N_=S[0]**.5*QF*2*KN/(ETA*nu)**.5;Tr=lambda q:2*TC_*q
     # rounding of the running integrals
-    eR=4e-13*(I1.max()*rR+rR*abs(al).max()+rR*rR*abs(be).max()*0+0);eS=rR*eR;pc=np.array([abs(B0[e]@p[i0[e]:i0[e]+PD+1]).max() for e in range(E_)]);pc=np.maximum(pc,1e-9*pmax);rnd=((3*(eR+eS)*it_.max(1)+4e-13*np.pi**2*3*(1+np.pi)*pc)**2*np.exp(2*kn[1:E_+1])*np.pi*h).sum()**.5;N_+=2*KN/(ETA*nu)**.5*3*rnd
+    eR=4e-13*(I1.max()*rR+rR*np.max(abs(al)));eS=rR*eR;
+    if OUT0: Lo=(kn[E_]-kn[:E_]);eR=4e-13*(I1L[:-1]*Lo+1e-300);eS=eR*Lo
+    pc=np.array([abs(B0[e]@p[i0[e]:i0[e]+PD+1]).max() for e in range(E_)]);pc=np.maximum(pc,0. if OUT0 else 1e-9*pmax);rnd=((3*(eR+eS)*it_.max(1)+4e-13*np.pi**2*3*(1+np.pi)*pc)**2*np.exp(2*kn[1:E_+1])*np.pi*h).sum()**.5;N_+=2*KN/(ETA*nu)**.5*3*rnd
     sw=0.
     if odd:
         z=lambda a,b_:walld(O,k,a,b_);r_,a_,b_,gg=[np.array(v,float) for v in geo914.wall()];x=XG_;S_,C_=np.sinh(gg[0]*x),np.cosh(gg[0]*x);tx=a_[0]+b_[0]*gg[0]*C_;tr=a_[1]*x+b_[1]*S_+b_[0]*gg[1]*x*C_
