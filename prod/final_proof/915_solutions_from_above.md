@@ -1,6 +1,6 @@
 # 915 — The 35 approximate solutions once more, bounded from above
 
-**Status.** Lemmas 1–5 are proved by hand. With them the computation of §4 shows that **condition (C) holds with R ≤ 0.2053**. All errors of the interpolation and of rounding are included. The programs have not been checked by a second person.
+**Status.** Lemmas 1–5 are proved by hand. With them the computation of §4 shows that **condition (C) holds with R ≤ 0.1371**. All errors of the interpolation and of rounding are included. The programs have not been checked by a second person.
 
 ## 1. What was wrong
 The closing inequality uses 35 approximate solutions x_i of
@@ -17,10 +17,12 @@ The norm is ‖z‖_Z² = ην‖∇z‖² + C₀‖z̃‖². This is the norm i
 They now have the same form as the orbit (914 §2).
 - *Meshes.* Harmonics 1 and 2 use the radial mesh of the orbit and end at r = 2,600 and 1,100. Harmonics 3 to 11 are as in the orbit. There are 52 angular intervals, degree 11.
 - *The steady part* has 104 angular intervals. The finer mesh is needed because of the solution x_0: the mode m_0 is large near θ = π, and 52 intervals do not resolve what it produces upstream between r = 100 and 450.
-- *Explicit parts.* For harmonics 1 to 3 the potential tails, as in the orbit. For the steady part the derivative T_0 of the explicit wake with respect to its strength p₀. It is switched on around r = 3·10⁹. There the wake is much wider than the region where the solution is produced, so T_0 alone describes it. The coefficient a_i is an unknown of the linear system, fixed by the requirement that the spline part dies out.
+- *Explicit parts.* For harmonics 1 to 5 potential tails r^{−n}cos nθ or r^{−n}sin nθ. (The orbit has them for harmonics 1 to 3 only.) Harmonics 4 and 5 need the dipole term n = 1 because of the solutions x_28 to x_34: far from the wake they are ψ ≈ c cos θ/r with c up to 0.01. Without it these two harmonics would end with a jump of the stress at r = 470 and 355. For the steady part the derivative T_0 of the explicit wake with respect to its strength p₀. It is switched on around r = 3·10⁹. There the wake is much wider than the region where the solution is produced, so T_0 alone describes it. The coefficient a_i is an unknown of the linear system, fixed by the requirement that the spline part dies out.
 - *Functionals.* e_i(z) = ν∫χω(m_i)ω(z) as in 909, where m_i is the i-th mode, one spline per harmonic on the meshes above, and χ a cut-off in ln r between r = 3,000 and 10,147.
 
 `cert9.py` solves the groups of harmonics (0–2, 3–5, 6–8, 9–11, and again 0 on the finer mesh) one after another. Each group is solved with a direct factorisation of its matrix and one to three steps of iterative refinement.
+
+*The end of the iteration.* Going through the groups one after another is a Gauss–Seidel iteration. A change dF of the harmonics 3–5 causes a change dA = T dF of the harmonics 0–2, and this one a change G dF of the harmonics 3–5. T and G are the same linear maps for all 35 solutions, and G is about 0.3 in size. After the last regular step I computed T and G once for the 35 fields dF_i. On their span G is a 35 × 35 matrix g up to a small rest, and the series 1 + g + g² + … can be summed there (`extrap.py`). This took one solve per group. It lowered the contribution of harmonic 2 to R by a factor of 14.
 
 *A damping term in the solver.* The system for the steady part is nearly singular. Far out and away from the wake vorticity is only carried along by the stream, so streaks ω = f(y) that enter at the upstream end solve the equation almost exactly. The solver therefore has an additional term σω, σ = 15/r. It is switched on between r = 3·10⁴ and 10⁵, upstream and at distances from the axis above 12,000 (more where the wake is wider). The true solution has practically no vorticity there. This term only helps to find x_i. The residual below is the one of the true equation, without it.
 
@@ -90,23 +92,25 @@ The oscillating harmonics of x_i and of ū are potential flows of size r^{−2} 
 - Of Lemma 2: for the test fields rg(ln r)sin θ the exact dual norm is a one-dimensional problem. For x_0 it is 1.67·10⁻³, and the bound of the lemma is 1.73·10⁻³ (`modechk.py`).
 
 ## 4. Result
-**R ≤ 0.2053.** This is 0.1998 from r < R_e and 0.0056 from Lemma 4. The closing inequality of 917 needs R below about 0.26.
+**R ≤ 0.1371.** This is 0.1315 from r < R_e and 0.0056 from Lemma 4. The closing inequality of 917 needs R below about 0.26.
 
 By harmonics, always with the weights β_i^{1/2} and all 35 solutions together:
 
 | harmonic | contribution to R | where most of it comes from |
 |---|---|---|
 | 0 | 0.109 | x_0 near θ = π between r = 150 and 450. The angular cells are half a radian wide there |
-| 1 | 0.039 | |
-| 2 | 0.120 | r = 30 to 150. The harmonics 3 to 5 were changed once more after this group had been solved |
+| 1 | 0.027 | |
+| 2 | 0.009 | |
 | 3 | 0.019 | |
-| 4, 5 | 0.050, 0.097 | the ends at r = 470 and 355. These two harmonics have no potential tails |
-| 6 – 11 | 0.009 | |
+| 4 | 0.003 | |
+| 5 | 0.064 | r = 10 to 60. The harmonics 6 to 8 were changed once more after this group had been solved |
+| 6 – 11 | 0.010 | |
 | 12 and higher | 4·10⁻⁵ | products only |
 
-The squares add. The largest single solutions are x_0 (0.116), x_32 (0.058) and x_7 (0.053). `sumR.py` adds everything up; the complete output for each solution is in `run915/final/`.
+The squares add. The largest single solutions are x_0 (0.103), x_5 (0.029) and x_2 (0.024). `sumR.py` adds everything up; the complete output for each solution is in `run915/final/`.
 
-One more sweep over the groups and tails for the harmonics 4 and 5 would bring R down to about 0.13. This is not needed.
+- An earlier version of the solutions, without the end of the iteration and without the tails of the harmonics 4 and 5 (§2), had R ≤ 0.2053. Its output is in `run915/final/first/`.
+- The programs carry the tails of the harmonics 3 to 5 up to r = 720. Further out these tails are smaller than 4·10⁻⁸ in velocity. Their products with the vorticity of the wake add less than 10⁻⁶ to R.
 
 ## 5. The frequency term
 912 §11 lists two small terms that had been left out. One of them, the products with the explicit part far out, is now Lemma 17 of 917. The other one follows here.
@@ -120,4 +124,4 @@ One more sweep over the groups and tails for the harmonics 4 and 5 would bring R
 The point: ∂_τṽ is not small in any norm that is at hand, but the equation trades it for quantities that are. In 917 this term is the entry "delta v" of the closing inequality. It is about 1.5 per cent of the total.
 
 ## Files
-`scripts/a908/`: `cert9.py` (the solutions), `merge0.py` and `smooth0.py` (the steady part), `rgc.c`, `rigc.py` and `rig9.py` (residual from above), `far9t.py` (Lemma 4), `run915/` (run scripts and output).
+`scripts/a908/`: `cert9.py` (the solutions), `merge0.py` and `smooth0.py` (the steady part), `rgc.c`, `rigc.py` and `rig9.py` (residual from above), `far9t.py` (Lemma 4), `sumR.py`. `run915/final/`: run scripts and output of the final certificates; `run915/final/solver/`: the last steps of the solver (`extrap.py`: end of the iteration, `addtails.py`: tails of the harmonics 4 and 5).

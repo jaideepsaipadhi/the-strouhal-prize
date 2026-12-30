@@ -1,7 +1,7 @@
 # 914 — Guaranteed bounds for the residual of the orbit
 
 **Status.** Lemmas 1–4 are proved by hand. The evaluation is a computer calculation with proved error bounds for the interpolation and the rounding.
-**Result: ‖F(ū)‖_{Z′} ≤ 2.04·10⁻⁷ for the orbit of 913 §6, on the whole exterior and for all harmonics.** The closing inequality with guaranteed constants allows 2.36·10⁻⁷ (917 §8; the first version in 912 §7 had 1.1·10⁻⁶).
+**Result: ‖F(ū)‖_{Z′} ≤ 2.04·10⁻⁷ for the orbit of 913 §6, on the whole exterior and for all harmonics.** The closing inequality with guaranteed constants allows 2.78·10⁻⁷ (917 §8; the first version in 912 §7 had 1.1·10⁻⁶).
 
 ## 1. What is guaranteed here, and what is not
 Until now every number in the proof was a floating-point number. This document replaces the first of them: the error ‖F(ū)‖ of the computed orbit. The estimate is that of 913. What is new is that every step from the coefficients of the orbit to the final number comes with a proved error bound.

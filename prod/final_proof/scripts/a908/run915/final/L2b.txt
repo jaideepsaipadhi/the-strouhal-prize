@@ -1,0 +1,11 @@
+orbit and geometry (6s)
+ready (50s)
+stage 1 for the solutions [31] (72s) ; largest interpolation error 2.0e-06 of max|g| 4.8e-01
+x_31: weight 0.239 ; bounds times the weight: 1:4.1e-04 2:1.1e-04 3:4.7e-04 4:8.2e-05 5:2.0e-03 6:2.0e-04 7:1.4e-04 8:1.2e-05 9:1.1e-05 10:5.3e-07 11:1.9e-05 ; products k>11: 6.7e-08 ; total 2.092e-03  (98s)
+stage 1 for the solutions [32] (73s) ; largest interpolation error 1.1e-06 of max|g| 5.8e-01
+x_32: weight 0.318 ; bounds times the weight: 1:4.7e-04 2:3.0e-04 3:2.4e-04 4:1.5e-04 5:2.3e-03 6:4.5e-04 7:2.8e-04 8:4.0e-05 9:2.8e-05 10:3.5e-06 11:3.7e-05 ; products k>11: 2.6e-07 ; total 2.439e-03  (99s)
+stage 1 for the solutions [33] (76s) ; largest interpolation error 1.3e-06 of max|g| 5.1e-01
+x_33: weight 0.22 ; bounds times the weight: 1:2.9e-04 2:1.4e-04 3:2.0e-04 4:7.8e-05 5:1.4e-03 6:3.0e-04 7:1.3e-04 8:2.5e-05 9:1.6e-05 10:2.7e-06 11:3.2e-05 ; products k>11: 2.2e-07 ; total 1.487e-03  (103s)
+stage 1 for the solutions [34] (69s) ; largest interpolation error 6.9e-07 of max|g| 9.4e-01
+x_34: weight 0.243 ; bounds times the weight: 1:3.3e-04 2:2.4e-04 3:3.6e-04 4:1.1e-04 5:2.1e-03 6:3.2e-04 7:1.9e-04 8:4.6e-05 9:2.5e-05 10:4.7e-06 11:5.6e-05 ; products k>11: 3.9e-07 ; total 2.164e-03  (95s)
+all solutions so far (4): R <= 4.150e-03 ; by harmonic 1:7.6e-04 2:4.2e-04 3:6.7e-04 4:2.2e-04 5:3.9e-03 6:6.6e-04 7:3.9e-04 8:6.7e-05 9:4.2e-05 10:6.5e-06 11:7.6e-05 12:9.5e-09 13:4.2e-09 14:2.1e-09 15:3.9e-10 16:1.3e-10 17:4.9e-11 18:5.1e-07 19:1.1e-07 20:2.4e-08 21:4.9e-09 22:9.8e-10 23:1.8e-10 24:3.3e-11 25:5.2e-12 26:7.8e-13 27:8.4e-14 28:7.2e-15

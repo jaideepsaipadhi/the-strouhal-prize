@@ -1,0 +1,2 @@
+echo 985 > /proc/self/oom_score_adj; export CERT=/tmp/w915/tA.npz,/tmp/w915/tF.npz,/tmp/w915/tD.npz,/tmp/w915/tE.npz,/tmp/w915/tZ.npz MESH_=/tmp/w915/rkR3.npy; . /tmp/w915/envr.sh; export WAKE=/tmp/w915/ws28.npz; export TANA=/tmp/w917/tails28.npz ROT=/tmp/w917/n/rotG.npz RMAX=12441 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for p in 0 1; do PART=$p/2 nice -n 3 python3 xf17.py /tmp/w917/n/XG_$p.npz > /tmp/w917/n/XG_$p.log 2>&1 & done; wait; echo XGDONE

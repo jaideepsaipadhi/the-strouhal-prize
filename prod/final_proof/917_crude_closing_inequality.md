@@ -1,6 +1,6 @@
 # 917 — The closing inequality with guaranteed constants
 
-**Status.** Lemmas 1–17 are proved by hand. Every constant is an upper bound. With the results of 914, 915 and 916 **the closing inequality holds: 4b‖F(ū)‖ ≤ 0.864 < 1** (§8). The programs have not been checked by a second person.
+**Status.** Lemmas 1–17 are proved by hand. Every constant is an upper bound. With the results of 914, 915 and 916 **the closing inequality holds: 4b‖F(ū)‖ ≤ 0.732 < 1** (§8). The programs have not been checked by a second person.
 
 ## 1. What this document does
 The closing inequality of 912 had about 25 constants, all of them floating-point numbers. Here it is proved again so that every constant is either estimated by hand, or follows from a quadratic form that is shown to be positive with the cells of 916.
@@ -242,7 +242,7 @@ These are small: 2,340 and 1,160 of 665,000. (The constants for r > 1.9·10⁸ a
 **The frequency term with v.** 2δ(c)⟨v,∂_τσ⟩ = −2δ(c)⟨∂_τṽ,σ̃⟩, and the equation of ṽ gives the bound 2D|c|Ω̄^{−1}{1 + 2Es + (ην)^{−1/2}(νG + ‖ṽ‖₂ + ‖|u||ṽ|‖₂ + ‖A₂|v_s|‖₂)}, |δ(c)| ≤ D|c|.
 
 ## 8. The result
-The constants are R ≤ 0.2053 (915), the t_j of §4 with their factors, those of §3, and the sections of Lemma 12 (at y = 0.86: μy = 241, μ_by = 162, S_by = 95). `close18.py` puts them together:
+The constants are R ≤ 0.1371 (915), the t_j of §4 with their factors, those of §3, and the sections of Lemma 12 (at y = 0.86: μy = 241, μ_by = 162, S_by = 95). `close18.py` puts them together:
 
  b(1−R)² = max_{0≤y≤1}(0.95)^{−1/2}[(V² + a_*² + d²)^{1/2} + d_v],
 
@@ -260,12 +260,12 @@ where V collects the terms that are paired with (ην)^{1/2}‖∇σ‖, a_* the
 
 All quantities are nondecreasing in y and in s = (y(1−y))^{1/2}. So on each of 500 intervals of y the value at the right end, with the largest s of the interval, is an upper bound. The result is
 
- **b ≤ 1.058·10⁶, so ‖F(ū)‖ ≤ 2.36·10⁻⁷ is enough.**
+ **b ≤ 8.97·10⁵, so ‖F(ū)‖ ≤ 2.78·10⁻⁷ is enough.**
 
-The flow of 914 has ‖F(ū)‖ ≤ 2.04·10⁻⁷. Hence 4b‖F(ū)‖ ≤ 0.864 < 1.
+The flow of 914 has ‖F(ū)‖ ≤ 2.04·10⁻⁷. Hence 4b‖F(ū)‖ ≤ 0.732 < 1.
 
 *How sensitive is this?* Without the error of the solutions x_i (R = 0) the allowed value would be 3.8·10⁻⁷, for R = 0.25 it is 2.1·10⁻⁷. The largest contribution comes from the steady part of v, whose constants are the crudest ones.
 
 ## 9. What is missing
 1. An independent check. The lemmas and the programs have been checked by their author only.
-2. The formula of §8 is evaluated in double precision, without bounds for the rounding. It has about 60 operations with positive numbers. The integrals in it are one-dimensional; with four times as many points they change by 10⁻⁷ of their value. The margin is 14 per cent.
+2. The formula of §8 is evaluated in double precision, without bounds for the rounding. It has about 60 operations with positive numbers. The integrals in it are one-dimensional; with four times as many points they change by 10⁻⁷ of their value. The margin is 27 per cent.

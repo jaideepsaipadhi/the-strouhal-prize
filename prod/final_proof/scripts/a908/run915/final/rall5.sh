@@ -1,0 +1,3 @@
+# final certificates of the improved solutions: rall3.sh ILIST OUT   (env KL = harmonics, TT = threads, NP_, MM_ = nodes)
+echo 980 > /proc/self/oom_score_adj; RE=33660220619.366; export CERT=${SOL:-/tmp/w915/tA.npz,/tmp/w915/tF.npz,/tmp/w915/tD.npz,/tmp/w915/tE.npz,/tmp/w915/tZ.npz} T=${TT:-2} MESH_=/tmp/w915/rkR3.npy; . /tmp/w915/envr.sh; export WAKE=/tmp/w915/ws28.npz; export ENDS=0:$RE,${ENDS#*,} R0C=$RE M=${MM_:-12} CSO=${CSO_:-/tmp/w915/rgcn.so} TCACHE=${TC:-/tmp/w917/n/tan28} W0FAR=250,0 RPX=1e5,1e6 RBINS=1,10,30,60,100,150,200,300,450,700,1000,2000,3000,1e4,1e5,1e6,1e7,1e8,1e9,1e10,1e11
+RMAX=$RE NB=1 NP=${NP_:-2} GEOC=${GEO_:-/tmp/w915/geoR12d.npz} nice -n 4 python3 rigc.py ${KL:-0,1,2,3,4,5,6,7,8,9,10,11} $1 $2 > $2.txt 2>&1

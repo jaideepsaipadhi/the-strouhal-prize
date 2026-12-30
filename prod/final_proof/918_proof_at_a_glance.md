@@ -30,13 +30,13 @@ such that u has the period 2π/Ω in time and **does depend on time**. It has th
 | 4 | **(A) holds** with 35 functionals | 916 | `cell3.py`, `osc8.py`, `mode8.py` |
 | 5 | the flow ū, explicit wake | 910, 912 §9, 914 §2 | `orb9.py` |
 | 6 | **‖F(ū)‖ ≤ 2.04·10⁻⁷** | 913, 914 | `rig9.py` |
-| 7 | (B), (C): the 35 solutions, **R ≤ 0.2053** | 915 | `cert9.py`, `rigc.py` |
+| 7 | (B), (C): the 35 solutions, **R ≤ 0.1371** | 915 | `cert9.py`, `rigc.py` |
 | 8 | five quadratic forms, one per group of constants | 917 §4 | `cellm.py` |
 | 9 | norms of the explicit part | 917 §3 | `xn17.py`, `modes17.py` |
-| 10 | **b ≤ 1.058·10⁶**, so 4b‖F(ū)‖ ≤ 0.864 < 1 | 917 | `close18.py` |
+| 10 | **b ≤ 8.97·10⁵**, so 4b‖F(ū)‖ ≤ 0.732 < 1 | 917 | `close18.py` |
 
 ## 4. Why the solution depends on time
-The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square over a period, whole exterior). The correction w = u − ū satisfies ‖w̃‖₂ ≤ 7.1·10⁻⁴. So u is not steady.
+The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square over a period, whole exterior). The correction w = u − ū satisfies ‖w̃‖₂ ≤ 6.5·10⁻⁴. So u is not steady.
 
 ## 5. What has been checked twice
 - The form of (A): the pointwise formula against the definition by spectral differentiation (`identity909.py`), 15 digits.
@@ -48,5 +48,5 @@ The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square ov
 
 ## 6. What a referee should know
 - Everything numerical is done with floating-point numbers and explicit bounds for the rounding errors, not with interval arithmetic throughout. The bounds assume the IEEE standard. Ball arithmetic (`flint`) is used for the tables of the geometry and of the explicit wake.
-- The last inequality (`close18.py`) is evaluated in double precision without error bounds. It is a formula with about 60 operations on positive numbers, and its margin is 14 per cent.
+- The last inequality (`close18.py`) is evaluated in double precision without error bounds. It is a formula with about 60 operations on positive numbers, and its margin is 27 per cent.
 - The programs have not been checked by a second person.
