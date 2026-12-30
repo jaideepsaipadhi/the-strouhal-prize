@@ -37,7 +37,7 @@ Lemma 1 of 913 applies word for word. It only needs the strong form of the resid
 
  ρ_i: g = (linearisation of the orbit's g at ū in the direction x_i) + ikd_iΘ_xW_k(ū) + νr^{−2}Θ_x[…](m_i) with the vorticity χω(m_i),
 
-and its values on the axis. The linearisation of a quadratic expression is bilinear, so the same kernel computes it from the fields of ū and of x_i (`rgc.c`), with majorants for the interpolation and the rounding. The mesh has 3,168 × 104 cells and contains all knots. On each cell 12 × 12 Gauss points are used, for the steady harmonic 14 × 14.
+and its values on the axis. (The localised part of the steady wake enters as a spline out to r = 2.04·10¹¹. For the difference from the flow of 914 see 919 §8. It changes R by at most 5·10⁻⁷.) The linearisation of a quadratic expression is bilinear, so the same kernel computes it from the fields of ū and of x_i (`rgc.c`), with majorants for the interpolation and the rounding. The mesh has 3,168 × 104 cells and contains all knots. On each cell 12 × 12 Gauss points are used, for the steady harmonic 14 × 14.
 
 **Lemma 1.** Let ‖ρ_i‖_{Z′} ≤ R_i. Then (C) holds with R² = Σβ_iR_i².
 

@@ -25,7 +25,7 @@ and γ(ρ) > 0 is defined by Θ(ρ,1) = π. For |y| < (r+100)^{1/2} the spacing 
 - H = κ₁P₁ + κ₂P₂ at θ = 0. So the explicit part vanishes on the axis, and so does the spline.
 - The localised part of the wake (the functions ℓ_nj of 910) has been put into the spline by interpolation. This changes the flow by less than 2·10⁻¹⁴.
 
-For r > R₀ the steady flow is the explicit wake itself.
+For r > R₀ the steady flow is the explicit wake itself. (915, 916 and 917 use a spline for the localised part beyond R₀ as well. The difference is about 10⁻¹⁴; 919 §8 shows that it does not matter.)
 
 **The jumps.** At r = R_k the two formulas for ψ_k do not agree exactly. The flow is therefore corrected outside: with the jumps J₀ = [ψ_k], J₁ = [∂_ρψ_k] and s = ln(r/R_k),
 

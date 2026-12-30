@@ -6,7 +6,11 @@
 
 Both sides give the same answer as the first program: **34 negative directions, and none left with the 35 functionals.** The second program uses ordinary floating point without error bounds. It is a check, not a replacement for 916.
 
-The check also found **a gap in 915**. A part of the residuals of the 35 solutions had not been counted (§6). The gap is closed now. The missing part is small: R goes from 0.13709 to 0.13710, so the stated bound R ≤ 0.1371 and everything that uses it stay as they are.
+The check also found two gaps in the other documents. Both are closed, and no stated bound had to be changed.
+- *In 915* a part of the residuals of the 35 solutions had not been counted (§6). R goes from 0.13709 to 0.13710, so R ≤ 0.1371 stays.
+- *Between 914 and 915–917:* they use two versions of the flow that differ by about 10⁻¹⁴ far out (§8). A lemma shows that this does not matter.
+
+In addition the residuals themselves have been compared at 2,360 single points. The two programs agree there to between 4 and 11 digits (§7).
 
 ## 1. The question
 Condition (A) (908, 916) says for all test fields z
@@ -109,9 +113,41 @@ The squares add. So the sum for r < R_e is 0.13151 as before (it changes in the 
 | contribution to R, upper bound (915) | 0.109 | 0.027 | 0.009 | 0.019 | 0.003 | 0.064 | 0.008 |
 | lower bound | 0.0084 | 0.0018 | 0.0008 | 0.0003 | 0.0002 | 0.0011 | 0.0003 |
 
-The bounds for R are far from sharp. What is left in the harmonics 1 to 8 are smooth waves from the last steps of the iteration in 915 §2. They vary along r but are integrated along θ, because the splines of the solver represent them. This is allowed, and it is good enough: 917 needs R below about 0.26.
+The bounds for R are far from sharp. What is left in the harmonics 1 to 8 are mainly smooth waves from the last steps of the iteration in 915 §2. They vary along r, but they are integrated along θ, because the splines of the solver represent them. This is allowed, and it is good enough: 917 needs R below about 0.26.
 
-## 7. What this does and does not show
+## 7. The residuals at single points
+§6 compares norms. The function under the norm can be compared directly. The programs of 914 and 915 evaluate the residual of the vorticity equation at their Gauss nodes, from formulas with derivatives of the splines and of the angular map. `check_residual.py` evaluates the same equations at the same nodes in a different way: it takes only values of the stream functions, in extended precision, on the cell around the node, and differentiates the interpolating polynomial.
+
+- *The orbit:* harmonics 0, 1, 2, 3, 5, 8, 12 and 16, 40 random nodes each, r < 126. (Harmonic 0 between r = 8 and 60, where its residual is largest. Elsewhere it is below the rounding errors of this check.)
+- *The solutions* x_0, x_2, x_5, x_9 and x_28: harmonics 0 to 5, 7, 11 and 13, 40 nodes each, r < 388. For x_0 and x_5 also the harmonic 0 out to r = 9·10⁷.
+
+The difference is measured against the largest residual at the same radius. For each harmonic the median is between 2·10⁻¹² and 4·10⁻⁵, and nine out of ten nodes are below 1.1·10⁻³ (`run/residual_points.txt`). The larger numbers belong to harmonic 0 and to places near the cylinder where the residual is of the size of the rounding errors.
+
+So the functions that 914 and 915 integrate are right. What is left with one program only is the estimate of their dual norms (913), and that is bracketed from below by §6.
+
+## 8. One flow in two versions
+In every step ū must be the same function. While reading the data files I noticed that this is not literally so. The difference is in the localised part of the steady wake.
+- *914* uses a spline for r < R₀ = 201,300 and the explicit formula beyond.
+- *915, 916 and 917* use a spline out to r = 2.04·10¹¹.
+
+For r < R₀ the two velocities agree to 10⁻¹⁷. Beyond R₀ the difference d is the interpolation error of the longer spline. It is at most 2.5·10⁻¹⁴, but it extends over a very large region: its L² norm is 4·10⁻⁶. So the residual of the longer spline could be much larger than the bound of 914. **Therefore ū is the flow of 914**, and the other steps need a lemma.
+
+**Lemma 2.** If the flow of 915–917 is replaced by that of 914, then
+1. the form of (A) and the forms M of 917 §4 change by at most 5·10⁻⁴‖z‖_+²;
+2. R changes by at most 5·10⁻⁷.
+
+*Proof.* 1. d is steady and lives in r > R₀. There the oscillating harmonics of z are positive at every point, and d is too small to matter for them (916, Lemma 9). For the steady part put E = ε + ε₀, a² = ν∫|∇²ψ|², b² = ∫E|∇φ|² and ρ² = x² + |y|^{10/3}, all over r > R₀. Then ‖z‖_+² contains 0.3a² + 0.2b². As in 909 §7,
+
+ ‖r^{0.4}ψ_xy‖ ≤ 2.75b, ‖ρ^{−0.6}ψ_y‖ ≤ 13.75b + 15a, ‖E^{1/2}φ/r‖ ≤ b, ‖E^{1/2}ψ_x/r‖ ≤ 1.02b.
+
+The second one is Lemma 4 of 909, which holds for r > R₀ as well. The form at a point is quadratic in the derivatives of ψ and in φ = U·∇ψ (Lemma 1 of 909). So the change is a sum of products of two of these norms. The coefficients are maxima of d, of its strain s, its vorticity w and ∇w, with weights in r and ρ. `twoflows.py` computes them at 196 points of every cell of the spline and adds everything up, including the exact divergence of 909 §7. For r < 9.57·10⁸, where the cells end, the sum is at most 3.1·10⁻⁴(0.3a² + 0.2b²). Two thirds of it come from the term −2∫s₁₂ψ_xψ_y, with sup|s₁₂|rρ^{0.6}E^{−1/2} = 8.7·10⁻⁷. Beyond r = 9.57·10⁸ the estimates of 909, 916 and 917 use the explicit formula anyway. The forms of 917 contain two more kinds of terms, κ_S∫v·Sv and the weighted squares of v = Jz. There d enters through E|s| ≤ 9·10⁻¹¹ and through E^{1/2}∇(d·∇ψ), and both are smaller than the terms above.
+2. The residual of a combination X = Σβ_i^{1/2}c_ix_i with |c| ≤ 1 changes by div(d⊗X + X⊗d). This costs at most 2(ην)^{−1/2}‖d⊗X‖₂. For r > R₀ the steady part of X satisfies ‖X(x,·)‖₂ ≤ 1.7 (917 §3), so its norm up to r = 2.04·10¹¹ is at most 1.1·10⁶. The oscillating part decays like r^{−2} and is negligible. And |d| ≤ 2.5·10⁻¹⁴. ∎
+
+*Consequences.* 917 already allows for a loss of 2·10⁻³‖z‖_+² in (A) and in the forms M. With 2.5·10⁻³ instead, b becomes 8.946·10⁵ (before: 8.938·10⁵). The stated bound b ≤ 8.97·10⁵ covers both. R is at most 0.137096 + 5·10⁻⁷ < 0.1371. So **4b‖F(ū)‖ ≤ 0.732 remains true.**
+
+(The maxima are taken over the 196 points of each cell and not proved between them. There is room: b ≤ 8.97·10⁵ holds for a loss of up to 4·10⁻³, so the change of the forms could be six times larger.)
+
+## 9. What this does and does not show
 - Condition (A) and its count have been reproduced by a second program, for smooth fields from the definition and for all fields by a second cell computation.
 - The second program has no error bounds. The rigorous statement is still that of 916.
 - The mathematics of the cell bound (909 §4) is the same in both programs. The test fields do not use it, and they agree.
@@ -119,6 +155,6 @@ The bounds for R are far from sharp. What is left in the harmonics 1 to 8 are sm
 - Nobody else has checked the lemmas or the programs yet.
 
 ## Files
-`scripts/a919/`: `flow2.py` (values of the flow and of the functionals), `wakepot.npz` (constants of the explicit wake), `form2.py`, `mesh2.py`, `strips.py`, `count2.py` (test fields), `point2.py`, `cell2nd.py`, `cells2nd.py` (cells), `compare.py` (table and matrix inequality), `dual2.py` (dual norms of the residuals), `check_flow2.py`, `check_form2.py`, `check_cell2nd.py`, `scan_K1.py`, `tail_km.py` (checks), `against_first/` (comparison with the first program; only these scripts import it), `run/` (output). `scripts/a908/run919/`: the harmonics 12 to 17 of the residuals.
+`scripts/a919/`: `flow2.py` (values of the flow and of the functionals), `wakepot.npz` (constants of the explicit wake), `form2.py`, `mesh2.py`, `strips.py`, `count2.py` (test fields), `point2.py`, `cell2nd.py`, `cells2nd.py` (cells), `compare.py` (table and matrix inequality), `dual2.py` (dual norms of the residuals), `check_residual.py` (§7), `against_first/twoflows.py` (§8), `check_flow2.py`, `check_form2.py`, `check_cell2nd.py`, `scan_K1.py`, `tail_km.py` (checks), `against_first/` (comparison with the first program; only these scripts import it), `run/` (output). `scripts/a908/run919/`: the harmonics 12 to 17 of the residuals.
 
 The programs read the unpacked data files from two folders, given by the variables ORBIT919 (the orbit, `data/re50/run915/orbit914b.tar.xz`) and MODES919 (modes and solutions, `data/re50/final/` and `data/re50/run915/`).

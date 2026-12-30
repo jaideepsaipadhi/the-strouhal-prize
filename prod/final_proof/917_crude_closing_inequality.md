@@ -113,7 +113,7 @@ It remains to show ην|∇g|² + (C₀+0.04γ_kkΩ)|g|² ≥ κ_S(1+γ_k²)w|g|
 
 **The flow far out.** For r > 2,600 the cells use the steady part of the flow. The tails of its harmonics 1 to 3 change M by at most 2·10⁻³ of the reserve (`osctail.py`, as in Lemma 9 of 916). The harmonics of z are then independent. For k ≥ 1 the form is positive at every point: there |S₀| ≤ 10⁻³ (`osc8.py`), and |v_k| ≤ 1.23|z_k| + ε|∇φ_k|, so κ_S|S₀||v_k|² is below C₀|z_k|² + δε|∇φ_k|².
 
-In what follows the t_j, κ_S^{−1} and β_i are multiplied by 1.006, 1.006 and 1.002. This takes care of these 2·10⁻³ and of the same factor in (A).
+In what follows the t_j, κ_S^{−1} and β_i are multiplied by 1.006, 1.006 and 1.002. This takes care of these 2·10⁻³ and of the same factor in (A). (A further loss of at most 4·10⁻⁴ comes from the two versions of the flow, 919 §8. The bound b ≤ 8.97·10⁵ of §8 covers it: it holds for a loss of up to 4·10⁻³.)
 
 
 **The strain far out.** For large r one part of v·Sv does not become small compared with the reserve: 2S₁₂ψ_y∂_x(Eφ), where E = ε + ε₀. In M it carries a factor ϑ(r) that falls from 1 at r = R₂ to 0 at 100R₂. Here and in §6

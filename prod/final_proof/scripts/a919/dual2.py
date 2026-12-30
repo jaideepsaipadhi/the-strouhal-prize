@@ -16,9 +16,8 @@ env OUT: output file, NODES=8,12: numbers of the points for quadrature and inter
 import os, sys, time
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
-from scipy.special import erfc
 import flow2, form2
-from flow2 import Spline, to_x, gauss, interp_matrices, X as DX
+from flow2 import Spline, to_x, gauss, interp_matrices, erfc, X as DX
 from form2 import nu, Om, KF, C0, ETA, P, timefunctions, all_bsplines, angular_knots, radial_knots, fold
 
 BETA = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../a909/beta916.npz'))['beta'][:35]
@@ -41,7 +40,7 @@ class Solutions:
 
     def values(s, r, theta):
         x = to_x(r, theta)
-        out = np.zeros((35, 23, len(r), len(theta)))
+        out = np.zeros((35, 23, len(r), len(theta)), x.dtype)
         for first, p in s.parts:
             v = p.values(r, theta, x)
             out[:, first:first + v.shape[1]] += v

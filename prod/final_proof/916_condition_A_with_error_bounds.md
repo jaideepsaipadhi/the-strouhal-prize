@@ -18,7 +18,7 @@ On each cell the seven quantities
 
  u_r/r, u_θ/r, Ψ_rr, (Ψ_θ/r)_r, Ψ_θθ/r² + Ψ_r/r, rW_r, rW_θ
 
-of the orbit are replaced by polynomials in (ρ,θ) of degree 9, 13 or 17 in each variable, for each time harmonic. The coefficients are those of the interpolation at Gauss points, but this does not matter: any polynomials are allowed.
+of the orbit are replaced by polynomials in (ρ,θ) of degree 9, 13 or 17 in each variable, for each time harmonic. The coefficients are those of the interpolation at Gauss points, but this does not matter: any polynomials are allowed. (Far out the localised part of the steady wake is taken from a spline that differs from the flow of 914 by about 10⁻¹⁴. This costs at most 4·10⁻⁴ of ‖z‖_+²; see 919 §8.)
 
 **Lemma 1 (distance).** `flowerr.py` returns numbers e₁,…,e₇ for each cell such that, at every point of the cell, the sum over all time harmonics of the amplitudes of the difference is at most e_j.
 

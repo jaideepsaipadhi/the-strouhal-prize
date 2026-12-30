@@ -40,7 +40,8 @@ The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square ov
 
 ## 5. What has been checked twice
 - **Condition (A)** as a whole, by a second program that shares no code with the first one (919). It works from both sides: smooth test fields put into the definition, and a bound for all fields with other cells. Both give 34 negative directions, and none with the 35 functionals. The comparison is sharper than a count: the 35 × 35 matrices that remain are ordered as they must be.
-- The dual norms of the residuals of ū and of the x_i, by test fields of the second program (919 §6). This check found a gap: the harmonics 12 to 17 of the residuals of the x_i had been left out for small r. They have been added, and the bound R ≤ 0.1371 did not change.
+- The residuals of ū and of the x_i at 2,360 single points, by a program that uses only values of the stream functions (919 §7): 4 to 11 digits.
+- Their dual norms, from below by test fields of the second program (919 §6). This check found a gap: the harmonics 12 to 17 of the residuals of the x_i had been left out for small r. They have been added, and the bound R ≤ 0.1371 did not change.
 - The form of (A): the pointwise formula against the definition by spectral differentiation (`identity909.py`), 15 digits.
 - The cells: against exact values of the form for smooth fields, one to two per cent apart, always on the right side.
 - The residual of ū: guaranteed upper bound against lower bounds from test fields, 14 to 29 per cent apart (913 §4), and against the discrete equations of the solver (914 §6).
@@ -52,6 +53,7 @@ The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square ov
 - Everything numerical is done with floating-point numbers and explicit bounds for the rounding errors, not with interval arithmetic throughout. The bounds assume the IEEE standard. Ball arithmetic (`flint`) is used for the tables of the geometry and of the explicit wake.
 - A few small auxiliary computations have no bounds for the rounding errors: the explicit wake far out (`maj17.py`, `tail17.py`), the linear programmes behind Lemma 1 of 916, one norm that is only used multiplied by 5·10⁻⁷ (`dya17.py`), and the last formula. They are one-dimensional sums and integrals of moderate size, and their results are used with a margin of a few per cent.
 - The second program for (A) has no error bounds. It confirms 916 but does not replace it. The lemma about the cells (909 §4) and the estimate for r > 10⁹ (909 §7) are used by both programs.
-- The upper bounds of the residuals (914, 915) come from one program each. The second program only gives lower bounds, which are consistent with them.
+- The estimate of the dual norms of the residuals from above (913) has been programmed only once. The residuals themselves and lower bounds of the norms come from two programs.
+- Two versions of the flow are used, which differ by about 10⁻¹⁴ far out. ū is the flow of 914. 919 §8 shows that the difference does not change any stated bound.
 - The last inequality (`close18.py`) is evaluated in double precision without error bounds. It is a formula with about 60 operations on positive numbers, and its margin is 27 per cent.
 - The programs have not been checked by a second person.
