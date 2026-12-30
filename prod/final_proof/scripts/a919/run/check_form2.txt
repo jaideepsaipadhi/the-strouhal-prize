@@ -1,0 +1,10 @@
+check_form2.py 1 2.5 5
+r 1 .. 2.5, harmonics <= 5:  A  4441.94304765  4441.94308505  rel. difference 8.4e-09     N  1302.95676956  1302.95676945  rel. difference 8.9e-11
+check_form2.py 6 8 5
+r 6 .. 8, harmonics <= 5:  A  15677.8298707  15677.8323481  rel. difference 1.6e-07     N  3386.18140168  3386.1810634  rel. difference 1.0e-07
+check_form2.py 20 23 3
+r 20 .. 23, harmonics <= 3:  A  27763.8643759  27763.8642503  rel. difference 4.5e-09     N  5707.84755398  5707.84754932  rel. difference 8.2e-10
+check_form2.py 300 500 3
+r 300 .. 500, harmonics <= 3:  A  15825.607581  15825.6060185  rel. difference 9.9e-08     N  3163.51556694  3163.51552023  rel. difference 1.5e-08
+check_form2.py 2000 4000 1
+r 2000 .. 4000, harmonics <= 1:  A  273.80584465  273.80584442  rel. difference 8.4e-10     N  55.6391157327  55.6391158576  rel. difference 2.2e-09

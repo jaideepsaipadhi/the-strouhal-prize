@@ -1,0 +1,2 @@
+test fields 1000 < r < 1e+09: 382 radial intervals, 92 angular, 637 s
+harmonic 0: |F| >= 1.042e-08 ; R: largest eigenvalue 0.0084, sum of squares 0.0084 ; largest single x0:0.0084 x3:0.0006 x4:0.0004

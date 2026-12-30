@@ -2,6 +2,8 @@
 
 **Status.** Lemmas 1–5 are proved by hand. With them the computation of §4 shows that **condition (C) holds with R ≤ 0.1371**. All errors of the interpolation and of rounding are included. The programs have not been checked by a second person.
 
+> **Correction (30 December, see 919 §6).** In the first version the harmonics 12 to 17 of the residuals were counted only for r > R_k. They have now been computed for all r (`run919/`). R changes from 0.13709 to 0.13710, so the bound 0.1371 stays.
+
 ## 1. What was wrong
 The closing inequality uses 35 approximate solutions x_i of
 
@@ -86,6 +88,8 @@ This replaces the estimate of the interpolation error of 914 for θ < 1. It matt
 in the notation of 914 §5. It is a finite sum of terms s^{−a}ln^j(s)e_aj(t), and the order a = 2 vanishes identically. Lemma 4 of 914 bounds its pairing with a test field; `far9t.py` adds up the terms, and the sum is 3·10⁻¹⁴. The switch of T_0 differs from 1 by less than 10⁻⁶⁰ there.
 The oscillating harmonics of x_i and of ū are potential flows of size r^{−2} for r > R_e, and their products with the vorticity of the wake are below 10⁻²⁰. The functionals vanish. ∎
 
+**The harmonics above 11.** The solutions have none, but the residual has: products of a solution with the flow. For harmonics 12 to 17 the kernel is run as for the others, but the splitting into the two integrations uses radial splines with steps of 3 (`coarse` in `rigc.py`). The splines of the solver would be wrong here, since the residual is not orthogonal to them. For the harmonics 18 to 28 the L² norm of the products is enough.
+
 **Checks of the kernel.**
 - Against the polarisation [g(ū + sx) − g(ū − sx)]/2s with the kernel of 914, for random smooth x with all explicit parts, at r ≈ 50, 700 and 3,000: relative difference 4·10⁻⁸, the precision in which the values are stored.
 - Against theory: for x = ∂_τū, d = 0, m = 0 the residual is exactly ∂_τF(ū). So harmonic k must give k times the bound of 914. It gives 1.2·10⁻⁷, 5.9·10⁻⁸ and 7.2·10⁻⁸ for k = 9, 10, 11. The bounds of 914 are 1.03·10⁻⁸, 4.9·10⁻⁹ and 6.2·10⁻⁹; 9, 10 and 11 times these numbers are 9.3·10⁻⁸, 4.9·10⁻⁸ and 6.8·10⁻⁸.
@@ -105,9 +109,9 @@ By harmonics, always with the weights β_i^{1/2} and all 35 solutions together:
 | 4 | 0.003 | |
 | 5 | 0.064 | r = 10 to 60. The harmonics 6 to 8 were changed once more after this group had been solved |
 | 6 – 11 | 0.010 | |
-| 12 and higher | 4·10⁻⁵ | products only |
+| 12 and higher | 0.0013 | products only, almost all of it from harmonic 12 |
 
-The squares add. The largest single solutions are x_0 (0.103), x_5 (0.029) and x_2 (0.024). `sumR.py` adds everything up; the complete output for each solution is in `run915/final/`.
+The squares add. The largest single solutions are x_0 (0.103), x_5 (0.029) and x_2 (0.024). `sumR.py` adds everything up; the complete output for each solution is in `run915/final/`, for the harmonics 12 to 17 in `run919/`.
 
 - An earlier version of the solutions, without the end of the iteration and without the tails of the harmonics 4 and 5 (§2), had R ≤ 0.2053. Its output is in `run915/final/first/`.
 - The programs carry the tails of the harmonics 3 to 5 up to r = 720. Further out these tails are smaller than 4·10⁻⁸ in velocity. Their products with the vorticity of the wake add less than 10⁻⁶ to R.

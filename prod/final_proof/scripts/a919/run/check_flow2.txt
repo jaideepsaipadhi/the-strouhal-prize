@@ -1,0 +1,13 @@
+r        1 th  0.500 : |residual| 7.4e-07   sizes: time 2.4e-02  transport 5.0e-03  viscous 2.4e-02
+r      1.2 th  2.000 : |residual| 1.2e-06   sizes: time 6.0e-03  transport 8.8e-01  viscous 8.9e-01
+r        2 th  0.900 : |residual| 4.7e-08   sizes: time 3.7e-03  transport 2.5e-01  viscous 2.5e-01
+r        3 th  0.200 : |residual| 1.9e-08   sizes: time 3.6e-02  transport 4.5e-02  viscous 1.4e-02
+r        6 th  0.100 : |residual| 3.1e-08   sizes: time 7.0e-02  transport 9.3e-02  viscous 2.9e-02
+r       10 th  0.100 : |residual| 5.8e-07   sizes: time 8.4e-02  transport 7.9e-02  viscous 2.6e-02
+r       20 th  0.050 : |residual| 3.2e-07   sizes: time 1.2e-01  transport 1.2e-01  viscous 1.0e-02
+r       47 th  0.010 : |residual| 3.0e-09   sizes: time 5.1e-02  transport 5.1e-02  viscous 2.2e-03
+r      120 th  0.000 : |residual| 3.6e-10   sizes: time 1.5e-02  transport 1.5e-02  viscous 3.7e-04
+r      300 th  0.010 : |residual| 3.4e-10   sizes: time 1.2e-03  transport 1.2e-03  viscous 8.4e-05
+r     1000 th  0.004 : |residual| 2.6e-11   sizes: time 7.6e-07  transport 5.1e-06  viscous 4.6e-06
+r     9000 th  0.001 : |residual| 4.1e-15   sizes: time 0.0e+00  transport 5.6e-08  viscous 5.6e-08
+r   100000 th  0.000 : |residual| 3.6e-17   sizes: time 0.0e+00  transport 4.6e-10  viscous 4.6e-10

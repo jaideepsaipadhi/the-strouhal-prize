@@ -166,7 +166,7 @@ After the last strip a matrix with 83 rows is left. It belongs to the multiplier
 The last matrix has exactly one negative eigenvalue; the next ones are 0.017, 0.22, 0.32. (They are for κ = 0.02 in §5. For κ = 0.01 the first one is 0.030, for κ = 0.03 it is 0.003.) So the count is 34 + 1 = 35, as many as there are functionals. **Therefore (A) holds**, with the factor 1 − 2·10⁻³ in front of ‖z‖_+² because of Lemma 9 (i).
 
 ## 8. What is still missing
-1. An independent check of the programs.
+1. An independent check of the programs by another person. (A second program for (A), written from scratch, gives the same count from both sides: document 919.)
 2. The other constants of the closing inequality (912 §6). They are the subject of 917.
 
 ## Files

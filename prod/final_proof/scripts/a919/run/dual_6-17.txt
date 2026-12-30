@@ -1,0 +1,13 @@
+test fields r < 200: 533 radial intervals, 45 angular, 733 s
+harmonic 6: |F| >= 4.159e-08 ; R: largest eigenvalue 0.0001, sum of squares 0.0001 ; largest single x0:0.0001 x7:0.0000 x15:0.0000
+harmonic 7: |F| >= 1.250e-08 ; R: largest eigenvalue 0.0000, sum of squares 0.0000 ; largest single x5:0.0000 x2:0.0000 x7:0.0000
+harmonic 8: |F| >= 4.965e-09 ; R: largest eigenvalue 0.0003, sum of squares 0.0003 ; largest single x5:0.0002 x2:0.0001 x7:0.0001
+harmonic 9: |F| >= 2.276e-09 ; R: largest eigenvalue 0.0000, sum of squares 0.0000 ; largest single x5:0.0000 x2:0.0000 x7:0.0000
+harmonic 10: |F| >= 9.536e-10 ; R: largest eigenvalue 0.0000, sum of squares 0.0000 ; largest single x5:0.0000 x2:0.0000 x7:0.0000
+harmonic 11: |F| >= 3.910e-10 ; R: largest eigenvalue 0.0000, sum of squares 0.0000 ; largest single x5:0.0000 x2:0.0000 x7:0.0000
+harmonic 12: |F| >= 2.053e-10 ; R: largest eigenvalue 0.0009, sum of squares 0.0009 ; largest single x5:0.0005 x2:0.0004 x7:0.0004
+harmonic 13: |F| >= 2.059e-10 ; R: largest eigenvalue 0.0001, sum of squares 0.0001 ; largest single x5:0.0001 x2:0.0000 x7:0.0000
+harmonic 14: |F| >= 2.482e-10 ; R: largest eigenvalue 0.0000, sum of squares 0.0000 ; largest single x5:0.0000 x2:0.0000 x7:0.0000
+harmonic 15: |F| >= 3.073e-10 ; R: largest eigenvalue 0.0000, sum of squares 0.0000 ; largest single x5:0.0000 x2:0.0000 x7:0.0000
+harmonic 16: |F| >= 2.158e-10 ; R: largest eigenvalue 0.0000, sum of squares 0.0000 ; largest single x5:0.0000 x2:0.0000 x7:0.0000
+harmonic 17: |F| >= 5.998e-11 ; R: largest eigenvalue 0.0000, sum of squares 0.0000 ; largest single x5:0.0000 x2:0.0000 x7:0.0000

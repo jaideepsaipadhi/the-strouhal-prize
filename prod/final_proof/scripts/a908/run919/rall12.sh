@@ -1,0 +1,3 @@
+# 919: the harmonics 12-17 of the residuals of the 35 solutions (they were missing in 915).   rall12.sh ILIST OUT     (as run915/final/rall5.sh, other harmonics, r < 200 is enough: these harmonics end at r = 115)
+RE=33660220619.366; export CERT=/tmp/w915/tA.npz,/tmp/w915/tF.npz,/tmp/w915/tD.npz,/tmp/w915/tE.npz,/tmp/w915/tZ.npz T=${TT:-2} MESH_=/tmp/w915/rkR3.npy; . /tmp/w915/envr.sh; export WAKE=/tmp/w915/ws28.npz; export ENDS=0:$RE,${ENDS#*,} R0C=$RE M=12 CSO=${CSO_:-/tmp/w915/rgcn.so} TCACHE=/tmp/w917/n/tan28 W0FAR=250,0 RPX=1e5,1e6 RBINS=1,10,30,60,100,150,200
+export COARSE=3; RMAX=${RM_:-200} NB=1 NP=${NP_:-2} GEOC=/tmp/w919/r12/geo.npz python3 rigc.py 12,13,14,15,16,17 $1 $2 > $2.txt 2>&1

@@ -1,0 +1,9 @@
+r = 2.2 .. 2.653, theta = 1.31 .. 1.57, harmonics <= 24 instead of 18: largest change of an entry 6.7e-14, eigenvalues of the change -3.6e-13 .. 3.5e-13 ; penalties equal: True
+r = 2.2 .. 2.653, theta = 0.131 .. 0.262, harmonics <= 24 instead of 18: largest change of an entry 5.5e-14, eigenvalues of the change -1.8e-13 .. 1.8e-13 ; penalties equal: True
+r = 5.916 .. 7, theta = 0.524 .. 0.654, harmonics <= 21 instead of 15: largest change of an entry 2.9e-14, eigenvalues of the change -1.5e-13 .. 1.4e-13 ; penalties equal: True
+r = 11.73 .. 12.82, theta = 0.131 .. 0.196, harmonics <= 20 instead of 14: largest change of an entry 1.4e-13, eigenvalues of the change -3.2e-13 .. 9.5e-14 ; penalties equal: True
+r = 57.68 .. 60.38, theta = 0.0654 .. 0.0982, harmonics <= 18 instead of 13: largest change of an entry 4.0e-14, eigenvalues of the change -1.8e-13 .. 1.4e-13 ; penalties equal: True
+r = 128.9 .. 133.5, theta = 0.0327 .. 0.0491, harmonics <= 18 instead of 13: largest change of an entry 1.9e-14, eigenvalues of the change -6.5e-14 .. 7.0e-14 ; penalties equal: True
+r = 486.5 .. 500.4, theta = 0.0164 .. 0.0245, harmonics <= 14 instead of 9: largest change of an entry 1.9e-14, eigenvalues of the change -7.4e-14 .. 9.3e-14 ; penalties equal: True
+r = 2920 .. 3159, theta = 0.00818 .. 0.0123, harmonics <= 13 instead of 8: largest change of an entry 0.0e+00, eigenvalues of the change 0.0e+00 .. 0.0e+00 ; penalties equal: True
+r = 1.118 .. 1.25, theta = 1.83 .. 2.09, harmonics <= 36 instead of 30: largest change of an entry 4.2e-13, eigenvalues of the change -2.0e-12 .. 2.1e-12 ; penalties equal: True

@@ -1,0 +1,24 @@
+         1 .. 1.25         2 strips of width 0.112, 12 cells each, K1 = 21, KM = 30, finest cell 0.2618
+      1.25 .. 1.6          2 strips of width 0.123, 12 cells each, K1 = 15, KM = 25, finest cell 0.2618
+       1.6 .. 2.2          2 strips of width 0.159, 12 cells each, K1 = 12, KM = 21, finest cell 0.2618
+       2.2 .. 3.2          2 strips of width 0.187, 15 cells each, K1 = 10, KM = 18, finest cell 0.1309
+       3.2 .. 5            3 strips of width 0.149, 15 cells each, K1 = 8, KM = 17, finest cell 0.1309
+         5 .. 7            2 strips of width 0.168, 15 cells each, K1 = 7, KM = 15, finest cell 0.1309
+         7 .. 9            2 strips of width 0.126, 18 cells each, K1 = 7, KM = 15, finest cell 0.06545
+         9 .. 14           5 strips of width 0.088, 18 cells each, K1 = 6, KM = 14, finest cell 0.06545
+        14 .. 30           8 strips of width 0.095, 18 cells each, K1 = 5, KM = 13, finest cell 0.06545
+        30 .. 120.222     26 strips of width 0.078, 21 cells each, K1 = 5, KM = 13, finest cell 0.03272
+   120.222 .. 250         21 strips of width 0.035, 24 cells each, K1 = 2, KM = 13, finest cell 0.01636
+       250 .. 400         14 strips of width 0.034, 24 cells each, K1 = 1, KM = 13, finest cell 0.01636
+       400 .. 1050        40 strips of width 0.028, 27 cells each, K1 = 1, KM = 9, finest cell 0.008181
+      1050 .. 4000        17 strips of width 0.079, 30 cells each, K1 = 0, KM = 8, finest cell 0.004091
+      4000 .. 16000       14 strips of width 0.099, 33 cells each, K1 = 0, KM = 8, finest cell 0.002045
+     16000 .. 64000       14 strips of width 0.099, 36 cells each, K1 = 0, KM = 8, finest cell 0.001023
+     64000 .. 256000      14 strips of width 0.099, 39 cells each, K1 = 0, KM = 8, finest cell 0.0005113
+    256000 .. 1.024e+06   14 strips of width 0.099, 48 cells each, K1 = 0, KM = 8, finest cell 0.0002557
+ 1.024e+06 .. 4.096e+06   14 strips of width 0.099, 53 cells each, K1 = 0, KM = 8, finest cell 0.0001278
+ 4.096e+06 .. 1.6384e+07  14 strips of width 0.099, 65 cells each, K1 = 0, KM = 8, finest cell 6.392e-05
+1.6384e+07 .. 6.5536e+07  14 strips of width 0.099, 89 cells each, K1 = 0, KM = 8, finest cell 3.196e-05
+6.5536e+07 .. 2.62144e+08  24 strips of width 0.058, 149 cells each, K1 = 0, KM = 8, finest cell 1.598e-05
+2.62144e+08 .. 1.04858e+09  28 strips of width 0.050, 152 cells each, K1 = 0, KM = 8, finest cell 7.989e-06
+296 strips, 16337 cells

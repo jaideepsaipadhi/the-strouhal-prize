@@ -1,0 +1,8 @@
+r 1 theta 0.5 K 8 : max |C| 0.578, max difference 5.2e-11  by groups [5.2e-11 7.3e-14 5.2e-11 1.5e-11 5.2e-11 3.5e-12]
+r 1.3 theta 2 K 8 : max |C| 0.714, max difference 1.3e-11  by groups [1.3e-11 2.0e-13 1.3e-11 7.5e-12 1.3e-11 1.4e-12]
+r 3 theta 0.2 K 8 : max |C| 0.672, max difference 8.8e-11  by groups [3.8e-11 4.4e-14 3.8e-11 3.8e-11 1.7e-11 8.8e-11]
+r 20 theta 0.05 K 6 : max |C| 1.61, max difference 1.8e-10  by groups [3.7e-11 1.1e-14 3.7e-11 3.7e-11 9.6e-13 1.8e-10]
+r 70 theta 0.02 K 5 : max |C| 3.79, max difference 2.8e-10  by groups [7.6e-12 2.0e-15 7.6e-12 3.0e-12 7.6e-12 2.8e-10]
+r 130 theta 0.01 K 3 : max |C| 4.51, max difference 2.5e-12  by groups [2.5e-12 1.4e-15 2.5e-12 2.2e-13 2.5e-12 0.0e+00]
+r 420 theta 0.004 K 1 : max |C| 0.497, max difference 1.7e-12  by groups [1.7e-12 2.6e-16 1.7e-12 1.1e-13 1.7e-12 0.0e+00]
+r 2000 theta 0.001 K 1 : max |C| 0.497, max difference 3.6e-11  by groups [1.9e-13 3.0e-13 1.4e-13 3.6e-11 3.5e-11 0.0e+00]

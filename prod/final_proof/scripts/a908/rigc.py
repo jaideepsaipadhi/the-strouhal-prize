@@ -122,11 +122,26 @@ for b0 in range(0,len(IL),NB):
     Gr=[np.zeros((2,int(NG[a])*m,M2),np.float32) if KS[a] else np.zeros((1,int(NG[a])*m,M2)) for _ in range(nb) for a in range(nk)];Gp=(P_*len(Gr))(*[g.ctypes.data for g in Gr]);er=np.zeros((nb,nk,NE,nx));ax=np.zeros((nb,nk,NE*m,4));axe=np.zeros((nb,nk,NE,2));out=np.zeros((nb,KO+1,NE,nx));fe=np.zeros((nb,nk,2,m,M2));d=ctypes.c_double;I_=ctypes.c_int;rh=np.array(RH);ko=np.array(KS,np.int32);dOm=np.ascontiguousarray(WF[I]);cc=np.ascontiguousarray
     cso.rgcert(I_(m),I_(nx),I_(NE),ptr(O.xg),ptr(cc(RT)),ptr(cc(RHO)),ptr(cc(S2)),ptr(cc(C2)),ptr(O.ET),ptr(cc(EA)),ptr(cc(EL)),ptr(cc(SA)),ptr(cc(CA)),ptr(cc(MR)),ptr(cc(MA)),ptr(O.ME),ptr(cr),I_(len(rh)),ptr(rh),I_(O.wk.nlow),I_(len(O.G)),ptr(gA[0]),gA[1],ptr(cc(XT)),ptr(PQ),ptr(cc(MX)),ptr(ab(PQ)),I_(nb),I_(len(ZA)),ptr(pc[0]),pc[1],ptr(XTc),ptr(PQc),ptr(MXc),ptr(PAc),I_(len(ZM)),ptr(pm[0]),pm[1],ptr(CHI),ptr(CHM),d(Om),ptr(dOm),I_(nk),ptr(ko),ptr(NG),Gp,ptr(er),ptr(ax),ptr(axe),ptr(out),ptr(fe),ptr(fc),ptr(O.R),ptr(rl),ptr(w_),I_(KO),ptr(lw),d(Lam),d(600.),d(1.),d(0.))
     log('stage 1 for the solutions %s (%.0fs) ; largest interpolation error %.1e of max|g| %.1e'%(I,time.time()-t1,er.max(),max(max(g.max(),-g.min()) for g in Gr)))
-    if os.environ.get('DUMPG'): np.savez(os.environ['DUMPG'],g=Gr[0][0][int(np.searchsorted(rl,float(os.environ.get('DUMPR','500'))))*m:],er=er[0,0],ax=ax[0,0],kn=kn)     # for diagnostics
+    if os.environ.get('DUMPG'): np.savez(os.environ['DUMPG'],g=Gr[0][0][int(np.searchsorted(rl,float(os.environ.get('DUMPR','500'))))*m:],er=er[0,0],ax=ax[0,0],kn=kn,**{'g%d'%k:Gr[a_] for a_,k in enumerate(KS)})     # for diagnostics ; g%d: all harmonics of the first solution (real, imaginary part), used by ../a919/check_residual.py
     del XTc,MXc
+    def coarse(G,k,H=float(os.environ.get('COARSE','3')),hl=.25):
+        """919: splines for the splitting in stage 2 for the harmonics k > 11 (env COARSEK: another limit).  The solution has no such harmonic, so its residual is not orthogonal to the splines of the solver: with these splines everything would be
+        integrated along theta.  Radial splines with steps >= H take out the slowly varying part only, and the waves (length 2 pi U/(k Om)) are integrated along rho."""
+        from scipy.interpolate import BSpline
+        g=dict(next((q for q in G if any((c+1)//2==k for c in q['comp'])),max(G,key=lambda q:max(q['comp']))));ks=np.asarray(g['ks'],float);iR=int(np.argmin(abs(ks-np.log(O.R[k]))));sel=[iR]
+        for i in range(iR-1,-1,-1):
+            if (np.exp(ks[sel[0]])-np.exp(ks[i])>=H and ks[sel[0]]-ks[i]>=hl) or i==0: sel.insert(0,i)
+        if len(sel)>2 and ks[sel[1]]-ks[0]<.6*hl: del sel[1]
+        for i in range(iR+1,len(ks)):
+            if np.exp(ks[i])-np.exp(ks[sel[-1]])>=H or i==len(ks)-1: sel.append(i)
+        kc=ks[sel];t=np.r_[[kc[0]]*PD,kc,[kc[-1]]*PD];n=int(np.searchsorted(kn,kc[-1]-1e-12));sn=np.asarray(s_,float);i0=np.zeros(NE,int)-1;B=np.zeros((NE,m,PD+1))
+        for e in range(min(n,NE)):
+            i0[e]=int(np.searchsorted(kc,(kn[e]+kn[e+1])/2)-1);x=kn[e]+(kn[e+1]-kn[e])*(1+sn)/2
+            B[e]=np.array([BSpline(t,np.eye(len(kc)-1+PD)[i0[e]+j],PD)(x) for j in range(PD+1)]).T
+        g.update(ks=kc,t=t,i0=i0,BR=[B],NR=len(kc)-1+PD,comp=np.array([2*k-1,2*k]));return g
     def job(t):
         """the two integrations for solution b, harmonic KS[a]"""
-        b,a=t;k=KS[a];v=View();v.kn,v.nxi,v.xg,v.R,v.T,v.G=O.kn,O.nxi,O.xg,O.R,O.T,GC[b];v.GW=[(g,1.) for g in GC[b]]+[(g,-1.) for g in GM[b]];g=Gr[b*nk+a];E_=int(NG[a]) if k else int(np.argmin(abs(np.exp(kn)-O.R[0])));import io,contextlib;f=io.StringIO()
+        b,a=t;k=KS[a];v=View();v.kn,v.nxi,v.xg,v.R,v.T,v.G=O.kn,O.nxi,O.xg,O.R,O.T,GC[b] if k<=int(os.environ.get('COARSEK','11')) else [coarse(GC[b],k)];v.GW=[(g,1.) for g in GC[b]]+[(g,-1.) for g in GM[b]];g=Gr[b*nk+a];E_=int(NG[a]) if k else int(np.argmin(abs(np.exp(kn)-O.R[0])));import io,contextlib;f=io.StringIO()
         with contextlib.redirect_stdout(f): r=stage2(v,k,(g[0,:E_*m]+1j*g[1,:E_*m]) if k else np.asarray(g[0,:E_*m],float),pad(er[b,a],g),fe[b,a,0]+1j*fe[b,a,1],fc[a],outer_int(O,out[b],k,hb),TF,ax[b,a,:,0::2]+1j*ax[b,a,:,1::2],axe[b,a])
         return r,f.getvalue()
     T_=[(b,a) for b in range(nb) for a in range(nk)]
@@ -140,7 +155,8 @@ for b0 in range(0,len(IL),NB):
         for (b_,a),(r,t) in zip(T_,R_):
             if b_==b: res[KS[a]]=r
         if max(KS)>=11:
-            for k in range(12,KO+1): res[k]=2/C0**.5*outer_int(O,out[b],k,hb)**.5
+            for k in range(12,KO+1):
+                if k not in KS: res[k]=2/C0**.5*outer_int(O,out[b],k,hb)**.5                         # 919: for 12 <= k <= 17 this is only the part r > R_k ; the part r < R_k needs a run with KL=12,...,17
         old=RES.get(i,np.zeros(KO+1));RES[i]=old*(res==0)+res;s=BET[i]**.5;log('x_%d: weight %.3g ; bounds times the weight: %s ; products k>11: %.1e ; total %.3e  (%.0fs)'%(i,s,' '.join('%d:%.1e'%(k,s*res[k]) for k in KS),s*(res[12:]**2).sum()**.5,s*(RES[i]**2).sum()**.5,time.time()-t1))
         np.savez(OUT,i=np.array(sorted(RES)),b=np.array([RES[k] for k in sorted(RES)]))
     del Gr,Gp,er,ax,axe,out,fe
