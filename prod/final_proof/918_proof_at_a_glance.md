@@ -48,5 +48,7 @@ The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square ov
 
 ## 6. What a referee should know
 - Everything numerical is done with floating-point numbers and explicit bounds for the rounding errors, not with interval arithmetic throughout. The bounds assume the IEEE standard. Ball arithmetic (`flint`) is used for the tables of the geometry and of the explicit wake.
+- A few small auxiliary computations have no bounds for the rounding errors: the explicit wake far out (`maj17.py`, `tail17.py`), the linear programmes behind Lemma 1 of 916, one norm that is only used multiplied by 5·10⁻⁷ (`dya17.py`), and the last formula. They are one-dimensional sums and integrals of moderate size, and their results are used with a margin of a few per cent.
+- Condition (A) is the only large computation without a second, independent program. Its cells have been tested on smooth fields (§5), but the elimination has not been repeated with other code.
 - The last inequality (`close18.py`) is evaluated in double precision without error bounds. It is a formula with about 60 operations on positive numbers, and its margin is 27 per cent.
 - The programs have not been checked by a second person.
