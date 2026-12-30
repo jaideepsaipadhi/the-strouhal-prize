@@ -127,7 +127,9 @@ def certrows(files,mfiles,unit=(),dcol=False):
             Wr=np.zeros((n,3,KT+1,l1-l0,G.ns));Wi=np.zeros_like(Wr);[f.add(l0,l1,Wr,Wi,True) for f in mfiles if min(f.ks)<=KT and max(f.ks)>=min(KS)];ch=CHI_(G.rho[l0:l1])[None,:,None];dA=G.dA[l0:l1]*2
             for a,k in enumerate(KS):
                 wr,wi=nu*Xr[:,2,k],nu*Xi[:,2,k];wr[:n]-=nu*ch*Wr[:,2,k];wi[:n]-=nu*ch*Wi[:,2,k]
-                if k==0: adjB(l0,l1,Fr[:,a]*dA,Tr[:,a]*dA,wr*dA,out[k])
+                if k==0:
+                    adjB(l0,l1,Fr[:,a]*dA,Tr[:,a]*dA,wr*dA,out[k])
+                    if SPO: sponge_rows(l0,l1,Xr[:,2,0],out[k])
                 else: adjB(l0,l1,S2*np.concatenate([Fr[:,a],-Fi[:,a]])*dA,S2*np.concatenate([Tr[:,a],-Ti[:,a]])*dA,S2*np.concatenate([wr,-wi])*dA,out[k])
     R=np.zeros((G.NR,nx,H,nf))
     for k in KS:
@@ -182,7 +184,7 @@ if __name__=='__main__':
         CFL=[f for f in os.environ.get('CF','').split(',') if f];files=[SplF(f) for f in CFL];mf=[SplF(f) for f in MFL];own=[f for f in files if f.ks==KS];oth=[f for f in files if f.ks!=KS];del files;unit=([('w',j,0) for j in range(int(os.environ.get('NWU',NW_)))] if 0 in KS else [])+[('t',j,im) for j,t in enumerate(TL) if t[0] in KS for im in (0,1)];nu_=len(unit)
         par,tc,w,d=np.zeros((n,NW_)),np.zeros((n,len(TL)),complex),np.zeros(n),np.zeros((n,G.NR,nx,H))
         if own: z=np.load(own[0].f);assert np.allclose(z['rk'],rk) and int(z['nxi'])==nxi;d=z['c'][:n].astype(float);par,tc,w=z['par'][:n].copy(),z['tc'][:n].copy(),z['w'][:n].copy()
-        KP_=os.environ.get('FSAVE');key=repr([(f,os.path.getmtime(f)) for f in CFL+MFL if f!=(own[0].f if own else None)]+[os.environ.get(q) for q in ('CRM','CBE','KENDS','WAKE','OTH')]+[KS,len(rk),float(rk.sum()),nxi]);RS_=os.environ.get('RSAVE',KP_);KEYF=repr([os.environ.get(q) for q in ('DMP','DMPR','DMPF','KENDS','WAKE','OTH')]+[KS,len(rk),float(rk.sum()),nxi])      # FSAVE, RSAVE: prefixes of files that keep the factors and these rows for later runs
+        KP_=os.environ.get('FSAVE');key=repr([(f,os.path.getmtime(f)) for f in CFL+MFL if f!=(own[0].f if own else None)]+[os.environ.get(q) for q in ('CRM','CBE','KENDS','WAKE','OTH')]+[KS,len(rk),float(rk.sum()),nxi]);RS_=os.environ.get('RSAVE',KP_);KEYF=repr([os.environ.get(q) for q in ('DMP','DMPR','DMPF','KENDS','WAKE','OTH')+(('SPONGE',) if SPO else ())]+[KS,len(rk),float(rk.sum()),nxi])      # FSAVE, RSAVE: prefixes of files that keep the factors and these rows for later runs
         if os.environ.get('KEYFIX') and os.path.exists(RS_+'_R0.npz'): q_=dict(np.load(RS_+'_R0.npz'));q_['key']=key;np.savez(RS_+'_R0.npz',**q_);del q_                   # (rows that are known to belong to these settings)
         if RS_ and os.path.exists(RS_+'_R0.npz') and str(np.load(RS_+'_R0.npz')['key'])==key: q_=np.load(RS_+'_R0.npz');R0,DCF,O=q_['R0'],q_['DCF'],float(q_['O']);log('rows read from '+RS_)
         else:

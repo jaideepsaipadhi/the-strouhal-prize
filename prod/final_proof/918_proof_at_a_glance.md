@@ -1,0 +1,51 @@
+# 918 — The proof for Re = 50 at a glance
+
+This page says what is proved, which document contains which step, and which computation supplies which number. It replaces the ledger of the older attempt at Re = 65 (documents 00–905), which was not finished.
+
+## 1. The theorem
+Units: the cylinder is |x| ≤ 1, the stream at infinity is e₁. Re = 50 means ν = 0.04 (Re is formed with the diameter).
+
+**Theorem.** There are a number Ω with |Ω − 0.38316| < 10⁻⁵ and a velocity field u that solve the Navier–Stokes equations
+
+ ∂_tu + u·∇u − νΔu + ∇p = 0, div u = 0 for |x| > 1, u = 0 for |x| = 1, u → e₁ for |x| → ∞,
+
+such that u has the period 2π/Ω in time and **does depend on time**. It has the symmetry of the vortex street: a shift by half a period is the reflection at the axis y = 0.
+
+**Status, 30 December, 00:30.** The theorem is not proved yet. The last computations (steps 4, 7 and 9 below) are still running. The numbers marked @@ will come from them. (STATUS)
+
+## 2. The idea in five lines
+- ū is an explicit flow: 17 harmonics in time, each a spline, with explicit formulas far from the cylinder. It satisfies the equations up to a residual F(ū) that is very small in the right norm.
+- The linearised operator L has a right inverse G. It is built from one inequality for the adjoint operator, condition (A), and from 35 computed solutions x_i of L x_i ≈ e_i.
+- (A) says that a quadratic form with 35 squares added is positive. The form is local. So it is bounded from below cell by cell, and only a finite matrix remains.
+- The equation for the correction w = u − ū becomes a fixed point problem for the force f = Lw.
+- It has a solution if 4b‖F(ū)‖ < 1, where b bounds the quadratic term.
+
+## 3. The steps
+
+| step | statement | where | computed by |
+|---|---|---|---|
+| 1 | right inverse from (A), (B), (C) | 908, Theorem D″ | by hand |
+| 2 | fixed point | 908, Theorem C; 912 §8 (only a self-map is needed) | by hand |
+| 3 | the multiplier J and the form of (A) | 909 §§2–4, 7 | by hand |
+| 4 | **(A) holds** with 35 functionals | 916 | `cell3.py`, `osc8.py`, `mode8.py` |
+| 5 | the flow ū, explicit wake | 910, 912 §9, 914 §2 | `orb9.py` |
+| 6 | **‖F(ū)‖ ≤ 2.04·10⁻⁷** | 913, 914 | `rig9.py` |
+| 7 | (B), (C): the 35 solutions, @@R@@ | 915 | `cert9.py`, `rigc.py` |
+| 8 | five quadratic forms, one per group of constants | 917 §4 | `cellm.py` |
+| 9 | norms of the explicit part | 917 §3 | `xn17.py`, `modes17.py` |
+| 10 | **b ≤ @@B@@**, so 4b‖F(ū)‖ ≤ @@Q@@ < 1 | 917 | `close18.py` |
+
+## 4. Why the solution depends on time
+The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square over a period, whole exterior). The correction w = u − ū satisfies ‖w̃‖₂ ≤ @@W@@. So u is not steady.
+
+## 5. What has been checked twice
+- The form of (A): the pointwise formula against the definition by spectral differentiation (`identity909.py`), 15 digits.
+- The cells: against exact values of the form for smooth fields, one to two per cent apart, always on the right side.
+- The residual of ū: guaranteed upper bound against lower bounds from test fields, 14 to 29 per cent apart (913 §4), and against the discrete equations of the solver (914 §6).
+- The residual of the x_i: against a polarisation of the kernel for ū, and against the identity Lx = ∂_τF(ū) for x = ∂_τū (915 §3).
+- The norms of the explicit part: two programs that share no code (`xn17.py`, `xf17.py`).
+
+## 6. What a referee should know
+- Everything numerical is done with floating-point numbers and explicit bounds for the rounding errors, not with interval arithmetic throughout. The bounds assume the IEEE standard. Ball arithmetic (`flint`) is used for the tables of the geometry and of the explicit wake.
+- The last inequality (`close18.py`) is evaluated in double precision without error bounds. It is a formula with about 60 operations on positive numbers, and its margin is @@M@@ per cent.
+- The programs have not been checked by a second person.

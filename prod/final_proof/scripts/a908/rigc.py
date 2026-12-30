@@ -64,10 +64,10 @@ def absorbed(rkA,nxA):
             return v
         o.append(absorb.absorb(z,0,rkA,nxA,ex)[0].astype(float))
     return np.array(o)
-ZC=[np.load(f) for f in CF];ta=os.environ['TCACHE']+'_absorbed.npz'
+ZC=[np.load(f) for f in CF];jz=max((j for j,q in enumerate(ZC) if 0 in q['ks']),key=lambda j:int(ZC[j]['nxi']));ta=os.environ['TCACHE']+'_absorbed_%d.npz'%int(ZC[jz]['nxi'])          # the localised explicit parts of the harmonic 0 go into the splines of the file with the finest angular mesh
 if os.path.exists(ta): q_=np.load(ta,allow_pickle=True);AT_,TT_={0:q_['A']},q_['T']
 else:
-    AT_={0:absorbed(ZC[0]['rk'],int(ZC[0]['nxi']))};TT_=np.empty(len(z['tk']),object)
+    AT_={0:absorbed(ZC[jz]['rk'],int(ZC[jz]['nxi']))};TT_=np.empty(len(z['tk']),object)
     for t,(k,n,rm,be) in enumerate(zip(z['tk'],z['tn'],z['trm'],z['tbe'])): f=next(q for q in ZC if int(k) in q['ks']);TT_[t]=absorb.absorb(dict(tk=[k],tn=[n],tc=[1.],trm=[rm],tbe=[be]),int(k),f['rk'],int(f['nxi']))[0].astype(float)
     np.savez(ta,A=AT_[0],T=TT_)
     log('explicit parts of the approximate solutions in splines (%.0fs)'%(time.time()-t0))
@@ -82,7 +82,7 @@ def coefs(Z,i,cert):
     c,ks,r,n=Z;C=np.zeros((c.shape[1],c.shape[2],2*max(ks)+1))
     for t,(k,a) in enumerate(cols(ks)): C[:,:,0 if k==0 else 2*k-1+a]=c[i,:,:,t]
     if cert:
-        if 0 in ks and Z is ZA[0] and abs(PAR[i]).max()>0: C[:,:,0]+=np.tensordot(PAR[i],AT_[0],1)
+        if 0 in ks and Z is ZA[jz] and abs(PAR[i]).max()>0: C[:,:,0]+=np.tensordot(PAR[i],AT_[0],1)
         for t,k in enumerate(z['tk']):
             if int(k) in ks and TCF[i,t]!=0: C[:,:,2*k-1]+=TCF[i,t].real*TT_[t];C[:,:,2*k]-=TCF[i,t].imag*TT_[t]
     return C
@@ -113,7 +113,7 @@ class View: pass
 def pad(e,g):
     """adds the rounding error of the single precision storage of g"""
     e=e.copy();n=g.shape[1]//m
-    for a in range(0,n,64): e[a:a+64]+=(1.2e-16 if g.dtype==np.float64 else 6e-8)*np.abs(g[:,a*m:(a+64)*m]).reshape(len(g),-1,m,nx,m).max((0,2,4))
+    for a in range(0,n,64): e[a:min(a+64,n)]+=(1.2e-16 if g.dtype==np.float64 else 6e-8)*np.abs(g[:,a*m:(a+64)*m]).reshape(len(g),-1,m,nx,m).max((0,2,4))
     return e
 if os.environ.get('CHECKONLY'): exec(open(os.environ['CHECKONLY']).read());sys.exit()
 for b0 in range(0,len(IL),NB):
@@ -127,10 +127,12 @@ for b0 in range(0,len(IL),NB):
     def job(t):
         """the two integrations for solution b, harmonic KS[a]"""
         b,a=t;k=KS[a];v=View();v.kn,v.nxi,v.xg,v.R,v.T,v.G=O.kn,O.nxi,O.xg,O.R,O.T,GC[b];v.GW=[(g,1.) for g in GC[b]]+[(g,-1.) for g in GM[b]];g=Gr[b*nk+a];E_=int(NG[a]) if k else int(np.argmin(abs(np.exp(kn)-O.R[0])));import io,contextlib;f=io.StringIO()
-        with contextlib.redirect_stdout(f): r=stage2(v,k,(g[0,:E_*m]+1j*g[1,:E_*m]) if k else g[0,:E_*m].astype(float),pad(er[b,a],g),fe[b,a,0]+1j*fe[b,a,1],fc[a],outer_int(O,out[b],k,hb),TF,ax[b,a,:,0::2]+1j*ax[b,a,:,1::2],axe[b,a])
+        with contextlib.redirect_stdout(f): r=stage2(v,k,(g[0,:E_*m]+1j*g[1,:E_*m]) if k else np.asarray(g[0,:E_*m],float),pad(er[b,a],g),fe[b,a,0]+1j*fe[b,a,1],fc[a],outer_int(O,out[b],k,hb),TF,ax[b,a,:,0::2]+1j*ax[b,a,:,1::2],axe[b,a])
         return r,f.getvalue()
     T_=[(b,a) for b in range(nb) for a in range(nk)]
-    with mp.get_context('fork').Pool(int(os.environ.get('NP','2'))) as pool: R_=pool.map(job,T_,chunksize=1)
+    if int(os.environ.get('NP','2'))<1: R_=[job(t) for t in T_]                                          # NP = 0: in this process (less memory)
+    else:
+        with mp.get_context('fork').Pool(int(os.environ.get('NP','2'))) as pool: R_=pool.map(job,T_,chunksize=1)
     with open(OUT+'.log','a') as f:
         for (b,a),(r,t) in zip(T_,R_): f.write('x_%d '%I[b]+t)
     for b,i in enumerate(I):

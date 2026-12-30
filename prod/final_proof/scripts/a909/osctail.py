@@ -1,6 +1,6 @@
 """916, Lemma 9 (i): the oscillating part of the flow for r > 2600 is a potential flow U~ = sum of the tails of the harmonics 1-3.  Bound of what it changes in the form of (A), in the norm |.|_+ and in the form M of 917,
  by  p ( eta nu |grad z|^2 + C0 |z~|^2 ).  Every term that is linear in U~ connects different harmonics of z, so it contains z~ .   For z_0: int |z_0|^2/h^2 <= int |grad z_0|^2 , h = 2 r (1 + ln r) .
- usage: osctail.py WAKE"""
+ usage: osctail.py WAKE     r|S_0| <= 2.4 and r|grad U_0| <= 4.8 : osc8.py """
 import sys,numpy as np
 nu,eta,C0,dl,Om=.04,.3,.002,.2,.38316070181439055;z=np.load(sys.argv[1]);eps,gm,kO,KS=4.25,.7,5*Om,.028           # eps = const for r > 121 ; |gamma_k| <= 0.7 ; tau_k = 0 for k > 5 ; kappa_S
 def tails(r):
@@ -28,4 +28,4 @@ def price(r,S,g,u=1.04):
     def bv(c): nonlocal xx,xy,yy;x,z0,t=V;x_=x+z0*h;xy+=2*c*x_*t;yy+=c*t*t;xx+=2*c*x_*eps*u                         # v.S~v ; the oscillating part of v also contains eps u |grad z~|
     bv(KS*b);w=(eta*nu*C0)**.5;return np.linalg.eigvalsh(np.array([[xx/(eta*nu),xy/2/w],[xy/2/w,yy/C0]]))[1],a,b,xx,xy,yy
 if __name__=='__main__':
-    for r in (2600.,5000.,1e4,1e5,1e6,1e8,1e10,1e12): p,a,b,xx,xy,yy=price(r,6.5,13.);print('r=%.4g: |U~| <= %.2e , |grad U~| <= %.2e ; coefficients %.2e %.2e %.2e ; p <= %.2e'%(r,a,b,xx,xy,yy,p))
+    for r in (2600.,5000.,1e4,1e5,1e6,1e8,1e10,1e12): p,a,b,xx,xy,yy=price(r,2.4,4.8);print('r=%.4g: |U~| <= %.2e , |grad U~| <= %.2e ; coefficients %.2e %.2e %.2e ; p <= %.2e'%(r,a,b,xx,xy,yy,p))

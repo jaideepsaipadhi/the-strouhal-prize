@@ -62,8 +62,9 @@ def lcoefs(W,p0):
         if k==(0,0) or abs(l).max()<1e-300: continue
         a=np.r_[wake9.chder(l[:,None],0)[:,0].astype(LD),np.zeros(NG-NC,LD)];w=cval(a,xg);a=cmul(a,C_);dl=ax.get(k,LD(0))-(a*(-1)**np.arange(NG+1)).sum();out[k]=(a+dl*Q0,float(abs(l).max()),float(abs(w[zg>6.5]).max()),float(dl))
     return out
-def build(z,verbose=True):
-    W=wake(z);p0=LD(float(z['q'][0]));L=[{} for _ in range(5)];big={}
+def build(z,verbose=True,W=None,p0=None):
+    if W is None: W=wake(z);p0=LD(float(z['q'][0]))
+    p0=LD(p0);L=[{} for _ in range(5)];big={}
     for k,(a,s1,s2,s3) in lcoefs(W,p0).items():
         big[k]=(s1,max(s2,abs(s3)))
         c=a

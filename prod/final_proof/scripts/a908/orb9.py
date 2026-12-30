@@ -50,6 +50,7 @@ def ELEM(S,W,e,CJ):
     Tx=T(0,1);ur=g(G.a1)*Tx;ut=g(G.a0)*T(1,0)+g(G.a2)*Tx;om=g(G.w1)*T(2,0)+g(G.w2)*T(1,1)+g(G.w3)*T(0,2)+g(G.w4)*Tx;w=g(G.dA)*2;wr,wt,wo=w*ur,w*ut,w*om;ix=np.ascontiguousarray(np.array(CJ),dtype=np.int64);D_=np.ascontiguousarray(DT)
     _so.elem(ptr(S),L_(W),L_(nxi),L_(NQ*NQ),L_(q),L_(H),ptr(ix),ptr(wr),ptr(wt),ptr(wo),ptr(ur),ptr(ut),ptr(om),ptr(Wm),ptr(Ur),ptr(Ut),ptr(D_),ctypes.c_double(nu))
     if DMP: damp(S,e)
+    if SPO: sponge(S,W,e,CJ)
 DMP=float(os.environ.get('DMP','0'));DMR=[float(v) for v in os.environ.get('DMPR','60,200').split(',')]          # 915: damping of the shortest waves along the lines, in the matrix only (not in the residual) ; DMPR: radii between which it is switched on
 if DMP:
     from scipy.interpolate import BSpline as _BS
@@ -263,6 +264,35 @@ def startfile(d):
     return float(s_['w'][0])
 def size(F): f=F.copy();f[:2]=0;f[-2:]=0;return np.linalg.norm(f)
 def save(d,w): np.savez(DO,c=d[None],w=np.array([w]),rk=rk,nxi=nxi,PD=PD,KH=KC,lam=np.zeros(1),c0=2.8,rc=RCM)
+SPO=[float(v) for v in os.environ.get('SPONGE','').split(',') if v]                                    # 915: SPONGE = c,r1,r2,y0,ka (harmonic 0 only): the term  sigma om , sigma = c/r for r > r2 and distance > 2 yc from the wake axis (0 for r < r1 or distance < yc) , yc = max(y0, ka (4 nu r)^(1/2)), is added to the vorticity equation, in the matrix and in the residual (om = the whole vorticity, that of the explicit parts included).  The solution has no vorticity there ; the term removes rounding noise om = f(y) that comes from the upstream end of the mesh and is not seen by the viscous terms
+if SPO:
+    assert KS==[0]
+    def sigma2dA(l0,l1):
+        """2 sigma dA at the nodes of the lines l0..l1 , or None"""
+        c,r1,r2,y0,ka=SPO;s=slice(l0,l1);r=G.r[s,0];u=np.clip(np.log(r/r1)/np.log(r2/r1),0,1);u=u*u*(3-2*u)
+        if u.max()==0: return None
+        th=G.th[s];d=r[:,None]*np.where(th<np.pi/2,np.sin(np.minimum(th,np.pi/2)),1.);yc=np.maximum(y0,ka*np.sqrt(4*nu*r))[:,None];v=np.clip(np.log(np.maximum(d,1e-300)/yc)/np.log(2.),0,1);v=v*v*(3-2*v);sg=(c*u/r)[:,None]*v*G.dA[s]*2
+        return sg if sg.max()>0 else None
+    def _spc(e):
+        """cell matrices of  2 int sigma zeta om dA  for the radial interval e , (nxi, q, q) , or None"""
+        s=slice(e*NQ,(e+1)*NQ);sg=sigma2dA(e*NQ,(e+1)*NQ)
+        if sg is None: return None
+        q=(PD+1)**2;sh=lambda a:np.ascontiguousarray(np.broadcast_to(a,G.th[s].shape).reshape(NQ,nxi,NQ).transpose(1,0,2).reshape(nxi,NQ*NQ))[:,:,None];bt=G.B[:,e];T=lambda a,b:np.einsum('qi,nsj->nqsij',bt[a],G.C[b],optimize=True).reshape(nxi,NQ*NQ,q)
+        om=sh(G.w1[s])*T(2,0)+sh(G.w2[s])*T(1,1)+sh(G.w3[s])*T(0,2)+sh(G.w4[s])*T(0,1);return np.matmul((T(0,0)*sh(sg)).transpose(0,2,1),om)
+    def sponge(S,W,e,CJ):
+        M=_spc(e)
+        if M is None: return
+        for n in range(nxi):
+            ix=np.asarray(CJ[n]);ok=ix>=0
+            if abs(M[n]).max()>0: S[np.ix_(ix[ok],ix[ok])]+=M[n][np.ix_(ok,ok)]
+    def sponge_rows(l0,l1,om,out):
+        """om (fields, lines, nodes): vorticity of the fields , explicit parts included ; adds  2 int sigma zeta om dA  to the rows out (NR, fields, NX)"""
+        sg=sigma2dA(l0,l1)
+        if sg is None: return
+        Z=np.matmul(om*sg,C0F)
+        for l in range(l1-l0): e,q=divmod(l0+l,NQ);out[e:e+PD+1]+=(G.B[0,e,q][:,None]*Z[:,l].ravel()).reshape(PD+1,Z.shape[0],-1)
+    C0F=np.zeros((G.ns,nxi+PD))
+    for n_ in range(nxi): C0F[n_*NQ:(n_+1)*NQ,n_:n_+PD+1]=G.C[0,n_]
 if __name__=='__main__':
     Q0=np.load(os.environ['WAKE'])['q'].astype(float);Q0=np.r_[Q0,np.zeros(max(int(os.environ.get('NPAR','1'))-len(Q0),0))];P0=bool(WO) and 0 in KS;NPAR=int(os.environ.get('NPAR','1')) if P0 else 0;log('degree %d, lines %d, block %d, unknowns %d, nodes %d x %d'%(PD,G.NR,nb,G.NR*nb,*G.th.shape));d=np.zeros((G.NR,nx,2*KC+1));w=0.;t1=time.time();pass
     if os.environ.get('START'): w=startfile(d)

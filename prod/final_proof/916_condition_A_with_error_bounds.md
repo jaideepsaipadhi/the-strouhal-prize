@@ -110,7 +110,7 @@ e_i(z) = ν∫χω_iω(z). The densities νχω_i are splines on another mesh, s
 
  S := 2Σ_iβ_iΣ_cellsq_i²r²|cell| ≤ κκ′ην.
 
-I use κ = κ′ = 10⁻³, so S ≤ 1.2·10⁻⁸ is needed. q_i is bounded like the distance in Lemma 1, by the same program without the explicit parts (`mode8.py`). @@MODES@@
+I use κ = 10⁻² and κ′ = 10⁻³, so S ≤ 1.2·10⁻⁷ is needed. q_i is bounded like the distance in Lemma 1, by the same program without the explicit parts (`mode8.py`). @@MODES@@
 
 ## 6. Far out
 For r > 2,600 only the steady harmonic is kept in the cells, and the flow is replaced by its steady part.
@@ -151,7 +151,7 @@ The matrix C̃ is extreme there: ε̂ ≈ 2·10⁶ stands next to ν/r² ≈ 4·
 
 After the last strip a matrix with 83 rows is left. It belongs to the multipliers of the 35 functionals and to the free data at r = R. The two terms of Lemma 6 of 909 are added with the factors 0.7 and 0.3. Their constants are now upper bounds for all r ≥ R (`tail17.py`, with the majorants of 917 §4): the lower bound in Lemma 5 of 909 is 0.073(a² + b²), and the numbers of Lemma 6 are 55.7 and 1,130.
 
-The last matrix has exactly one negative eigenvalue; the next ones are 0.042, 0.25, 0.36. So the count is 34 + 1 = 35, as many as there are functionals. **Therefore (A) holds**, with the factor 1 − 2·10⁻³ in front of ‖z‖_+² because of Lemma 9 (i).
+The last matrix has exactly one negative eigenvalue; the next ones are 0.030, 0.23, 0.34. (With κ = 0.03 in place of 0.01 in §5 it would still be so.) So the count is 34 + 1 = 35, as many as there are functionals. **Therefore (A) holds**, with the factor 1 − 2·10⁻³ in front of ‖z‖_+² because of Lemma 9 (i).
 
 ## 8. What is still missing
 1. An independent check of the programs.
