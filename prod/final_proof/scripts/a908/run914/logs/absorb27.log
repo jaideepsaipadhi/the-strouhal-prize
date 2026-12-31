@@ -1,0 +1,12 @@
+   error by radius: 1:4e-25 5:3e-17 20:7e-16 50:1e-15 100:9e-16 200:5e-16 300:4e-16 400:3e-16 600:3e-16 1000:2e-16 2000:2e-16 4000:1e-14
+harmonic 0: explicit part (largest value 0.607) in the splines, error at the mid points 1.4e-14 (at r=196330, theta=0.004)
+saved /tmp/w914/i_wake0.npz
+saved /tmp/w914/i_y5f.npz
+   error by radius: 1:2e-96 5:2e-92 20:4e-86 50:1e-76 100:3e-61 200:5e-49 300:1e-37 400:1e-24 600:3e-15 1000:5e-15 2000:4e-15 4000:2e-15
+harmonic 1: explicit part (largest value 9.16e-06) in the splines, error at the mid points 5.1e-15 (at r=1144, theta=1.254)
+   error by radius: 1:5e-71 5:5e-67 20:1e-60 50:3e-51 100:2e-38 200:1e-23 300:9e-19 400:4e-18 600:3e-18 1000:2e-18 2000:2e-18 4000:1e-18
+harmonic 2: explicit part (largest value 2.07e-08) in the splines, error at the mid points 4.0e-18 (at r=495, theta=1.329)
+saved /tmp/w914/i_b4.npz
+   error by radius: 1:4e-85 5:7e-77 20:6e-64 50:1e-44 100:2e-24 200:3e-20 300:4e-20 400:4e-20 600:4e-20
+harmonic 3: explicit part (largest value 2.97e-10) in the splines, error at the mid points 3.8e-20 (at r=389, theta=1.628)
+saved /tmp/w914/i_f5.npz

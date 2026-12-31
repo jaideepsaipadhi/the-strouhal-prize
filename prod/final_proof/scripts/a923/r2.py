@@ -1,6 +1,6 @@
-"""923: the bounds (6.1) of the explicit wake for all r >= R2 = 209,999, in ball arithmetic.     usage: r2.py DATA [M]"""
+"""923: the bounds (6.1) of the explicit wake for all r >= R2 = 209,999, in ball arithmetic.     usage: r2.py DATA [M]     (M = number of parts of the t-axis; 1600 as for the stored log, with 800 one of the bounds comes out too large)"""
 import sys;from wakearb import *
-t0=time.time();w=Wake(np.load(sys.argv[1]),M=int(sys.argv[2]) if len(sys.argv)>2 else 800).setR(209999);t=w.t;q=w.q;print('Taylor coefficients: %.0fs'%(time.time()-t0));bad=0
+t0=time.time();w=Wake(np.load(sys.argv[1]),M=int(sys.argv[2]) if len(sys.argv)>2 else 1600).setR(209999);t=w.t;q=w.q;print('Taylor coefficients: %.0fs'%(time.time()-t0));bad=0
 # in the wake  s^-p <= x^(-p/2) , dy = 2 s (1 + t^2/s^2) dt , so  int |f| dy <= 4 q x^((1-p)/2) int E dt  (p >= 1)  and  int f^2 dy <= 4 q x^((1-2p)/2) int E^2 dt .   weight: max(|y|,x^(1/2)) <= x^(1/2) max(2 t q , 1)
 def show(n,v,b):
     global bad

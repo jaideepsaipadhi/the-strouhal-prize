@@ -1,0 +1,5 @@
+harmonic 0, r = 199297: |J0|, |J0_t|, |J0_tt| = 5.3e-16 3.1e-12 5.6e-08 ; |J1|, |J1_t|, |J1_tt| = 1.1e-13 2.4e-10 1.4e-04 (L2 on the half circle) ; change of the residual at most 9.7e-10
+harmonic 1, r = 2600.31: |J0|, |J0_t|, |J0_tt| = 2.4e-15 3.3e-14 6.2e-13 ; |J1|, |J1_t|, |J1_tt| = 2.5e-15 4.1e-14 2.8e-10 (L2 on the half circle) ; change of the residual at most 1.5e-12
+harmonic 2, r = 1100.47: |J0|, |J0_t|, |J0_tt| = 1.9e-18 3.0e-17 9.8e-16 ; |J1|, |J1_t|, |J1_tt| = 1.8e-18 3.0e-17 6.9e-15 (L2 on the half circle) ; change of the residual at most 1.7e-15
+harmonic 3, r = 700.072: |J0|, |J0_t|, |J0_tt| = 3.4e-20 4.8e-19 8.1e-18 ; |J1|, |J1_t|, |J1_tt| = 4.3e-20 7.1e-19 4.1e-15 (L2 on the half circle) ; change of the residual at most 3.7e-17
+sum 9.7e-10

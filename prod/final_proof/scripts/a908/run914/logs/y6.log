@@ -1,0 +1,5 @@
+degree 11, lines 546, block 113, unknowns 61698, nodes 5350 x 1040
+rows with the finer quadrature: difference 6.72e-12
+it 0: |rows| 1.720e-12 by harmonic 1.7e-12 ; Om 0.3831607264698 (156s)
+elimination 254s, largest entry of U-factor 8.7e+01, |swirl| 0.0e+00, |w| 0.0e+00
+   size of the correction by harmonic 2.3e-10

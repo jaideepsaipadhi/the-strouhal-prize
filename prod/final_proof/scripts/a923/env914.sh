@@ -1,0 +1,1 @@
+Y=/tmp/w914; export MESH=$Y/rkM3.npy WAKE=$Y/ws27.npz FILES=$Y/i_wake0.npz,$Y/y6f.npz,$Y/i_b4.npz,$Y/i_f5.npz,$Y/d4.npz,$Y/e4.npz,$Y/t4.npz,$Y/u4.npz,$Y/c3.npz,$Y/g1.npz ENDS=0:199000,1:2600,2:1100,3:700,4:470,5:355,6:275,7:235,8:200,9:160,10:140,11:125,12:115,13:105,14:95,15:92,16:85,17:78 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 PYTHONWARNINGS=ignore M=16 LDB=1

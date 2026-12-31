@@ -1,0 +1,25 @@
+fields and geometry of 2083 radial cells (7s)
+stage 1 (56s) , Om 0.3831607264698
+k=9 max|g| 2.56e-04 ; bound of the interpolation and rounding error (rms per cell): largest 9.4e-14 at r=21.1, median 0.0e+00
+k=10 max|g| 1.16e-04 ; bound of the interpolation and rounding error (rms per cell): largest 4.0e-14 at r=21.1, median 0.0e+00
+k=11 max|g| 4.59e-05 ; bound of the interpolation and rounding error (rms per cell): largest 1.6e-14 at r=21.1, median 0.0e+00
+geometry at the fine nodes (36s)
+     swirl: 2.12e-16 -3.49e-16i (wall) , sum 2.4e-16
+k= 9: guaranteed bound 1.028e-08 = main part 9.383e-09 (radial 2.33e-09, angular 9.06e-09) , E 2.0e-11 , defect 2.8e-10 , outside 7.8e-10 , end 8.4e-10 , swirl 1.4e-14
+      error of the data on the axis: 5.3e-12
+      main part by radius: 1:2.1e-12(2e-12|2e-15) 2:3.6e-12(4e-12|9e-14) 5:3.2e-10(6e-12|3e-10) 10:7.8e-09(1e-09|8e-09) 20:5.1e-09(2e-09|5e-09) 30:1.2e-09(8e-10|9e-10) 44:2.8e-10(3e-10|7e-11) 60:4.1e-10(4e-10|7e-12) 80:4.0e-11(4e-11|1e-12) 100:3.4e-11(3e-11|6e-13) 150:1.8e-10(2e-10|6e-12)
+
+     (5s)
+k=10: guaranteed bound 4.890e-09 = main part 4.540e-09 (radial 2.45e-09, angular 3.81e-09) , E 7.2e-12 , defect 3.8e-12 , outside 4.4e-10 , end 3.3e-10 , swirl 0.0e+00
+      error of the data on the axis: 1.7e-15
+      main part by radius: 1:5.9e-13(6e-13|4e-18) 2:1.0e-12(1e-12|2e-15) 5:8.5e-11(4e-12|8e-11) 10:3.3e-09(1e-09|3e-09) 20:2.9e-09(2e-09|2e-09) 30:9.2e-10(8e-10|4e-10) 44:2.0e-10(2e-10|3e-11) 60:2.9e-10(3e-10|2e-12) 80:2.1e-11(2e-11|3e-13) 100:5.3e-11(5e-11|1e-13)
+
+     (5s)
+     swirl: 7.06e-17 -7.17e-17i (wall) , sum 3.9e-17
+k=11: guaranteed bound 6.204e-09 = main part 3.998e-09 (radial 2.29e-09, angular 3.27e-09) , E 2.2e-10 , defect 4.1e-09 , outside 2.6e-10 , end 1.3e-10 , swirl 2.2e-15
+      error of the data on the axis: 7.3e-13
+      main part by radius: 1:2.5e-13(3e-13|3e-15) 2:4.7e-13(4e-13|2e-13) 5:2.0e-11(3e-12|2e-11) 10:1.7e-09(1e-09|1e-09) 20:3.3e-09(2e-09|3e-09) 30:1.4e-09(7e-10|1e-09) 44:1.3e-10(1e-10|3e-11) 60:1.9e-10(2e-10|4e-12) 80:1.0e-11(1e-11|1e-12) 100:1.9e-11(2e-11|2e-12)
+
+     (5s)
+harmonics 18..34 (products only): 18:1.1e-08 19:2.6e-09 20:5.8e-10 21:1.3e-10 22:2.7e-11 23:5.4e-12 24:1.1e-12 25:2.0e-13 26:3.6e-14 27:6.2e-15 28:1.0e-15 29:1.6e-16 30:2.4e-17 31:3.1e-18 32:3.6e-19 33:2.9e-20 34:2.0e-21
+GUARANTEED BOUND for the harmonics [9, 10, 11]: 1.2970e-08
