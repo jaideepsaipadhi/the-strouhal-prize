@@ -1,6 +1,6 @@
 # The Strouhal prize (PPL 010) — a computer-assisted proof for Re = 50
 
-Private working archive for Ridgway Scott's Strouhal Prize (PPL 010): existence of a nonconstant time-periodic flow of a two-dimensional viscous fluid past a cylinder. The proof is of Newton–Kantorovich type. A very accurate approximate solution is computed, and it is shown that an exact solution lies next to it.
+Programs, data, output and working notes for a proof of Ridgway Scott's Strouhal Prize problem (PPL 010): existence of a nonconstant time-periodic flow of a two-dimensional viscous fluid past a cylinder. The proof is of Newton–Kantorovich type. A very accurate approximate solution is computed, and it is shown that an exact solution lies next to it.
 
 **Start here: [`prod/final_proof/918_proof_at_a_glance.md`](prod/final_proof/918_proof_at_a_glance.md).** It states the theorem, lists the steps, and says which document and which program belongs to which step.
 
