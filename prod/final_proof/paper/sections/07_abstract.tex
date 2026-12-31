@@ -1,0 +1,151 @@
+\section{The abstract part}\label{sec:abstract}
+
+\subsection{The set of forces}
+The fixed point will be found among functionals $f$ of the form
+\begin{equation}\label{eq:split}
+ f(z)=g(z)-\int H\,\partial_x\partial_y\psi_0\,dx\,dy ,
+\end{equation}
+where $g\in W'$ and $H$ is a steady function that vanishes for $r<R_1=1{,}400$. The second term is the force $\partial_x(He_1)$. It is needed because the quadratic term contains $a^2$, which is not in $L^2$ far out. Let $\theta_1=1-\kappa^4$; so $\theta_1=0$ for $r<R_1$ and $\theta_1=1$ for $r>3R_1$.
+
+In this section we assume
+\begin{equation}\label{eq:fbounds}
+\begin{gathered}
+ \|f\|_{Z'}\le1,\qquad\|g\|_{W'}\le1.02,\\
+ \|H\|_3\le0.007,\quad\|\nabla H\|_{3/2}\le0.005,\quad\|\theta_1^{-1/2}\partial_yH\|_{L^2_xL^1_y}\le0.01,\quad \|w_0^{-1/2}H\|_2<\infty .
+\end{gathered}
+\end{equation}
+Let $z_0$, $c$ and $\mu\in[0,1]$ be as in Theorem~\ref{thm:right}, and put $s=(\mu(1-\mu))^{1/2}$, so that $|c|\le s$. The abstract part $v=Jz_0$ satisfies by \eqref{eq:lin} and (B)
+\begin{equation}\label{eq:v}
+ \langle v,L^*z\rangle=g_*(z)-\int H\,\partial_x\partial_y\psi_0,\qquad g_*=g-2\sum_i\beta_i^{1/2}c_ie_i,\qquad\|g_*\|_{W'}\le G_*:=1.02+2Es .
+\end{equation}
+All statements of Proposition~\ref{prop:forms} extend to $z_0\in Z$ by continuity; for the strain this uses that $\langle Jz,SJz\rangle$ is a bounded quadratic form on $Z$, which for $r>R_2$ follows from \eqref{eq:wake}--\eqref{eq:psiy}.
+
+\begin{lemma}\label{lem:reg}
+$\nabla v$ is locally square integrable on $\overline{\mathcal E}\times\mathbb T$, $v=0$ on the wall, and \eqref{eq:v} holds in the usual weak form with $-\nu\langle v,\Delta z\rangle$ replaced by $\nu\langle\nabla v,\nabla z\rangle$.
+\end{lemma}
+
+\begin{proof}
+Move the terms with $U$ to the right side. Then $\langle v,-\bar\Omega\partial_\tau z-\nu\Delta z\rangle=G_1(z)$, and $|G_1(z)|\le C_R\|\nabla z\|_2$ if $z$ is supported in $r<R$, because $v\in L^2_{\mathrm{loc}}$. Consider one harmonic $v_k=\nabla^\perp\chi_k$ and a cut-off function $\lambda(r)$. In the annulus $1<r<R$ the field $\nabla^\perp(\lambda\chi_k)$ satisfies the same relation with test fields of harmonic $k$ that vanish on both circles, with another functional that is bounded by $C_{R,k}\|\nabla z\|_2$. Let $v'$ be the solution of this Stokes problem in $H^1_0$. The difference $d$ is a solenoidal $L^2$ field whose normal component vanishes on the boundary, and it is orthogonal to $(ik\bar\Omega+\mathbb A)z$ for all smooth $z$ in the domain of the Stokes operator $\mathbb A$ of the annulus. Since $\mathbb A$ is self-adjoint and positive, $d=0$. So $v_k\in H^1$ near the wall and locally, with $v_k=0$ on the wall.
+
+Now test the equation of $v_k$ with $\nabla^\perp(\lambda^2\bar\chi_k)$ and take the real part. This gives
+\[
+ \nu\|\lambda\nabla v_k\|_2^2\le C_R\big(\|(G_1)_k\|^2+(1+|k|)\|v_k\|^2_{L^2(r<R)}\big).
+\]
+The factor $|k|$ comes from the time derivative, where $\lambda$ is differentiated. For $|k|\ge6$ we have $v_k=(1-i\gamma_{|k|}\mathrm{sgn}\,k)(z_0)_k$, and \eqref{eq:plus} contains $C_1\gamma_{|k|}|k|\bar\Omega\|z_k\|_2^2$. So the right side can be summed over $k$.
+\end{proof}
+
+\subsection{Cutting out a box}
+Let $v_s=(a,b)=\nabla^\perp\chi$ be the steady part of $v$ and
+\[
+ V=\nabla^\perp(\zeta\chi),\qquad\text{extended by $0$ to the whole plane.}
+\]
+So $V=v_s$ outside the box $|x|<q$, $|y|<s_2$. We use the numbers
+\[
+ d_\zeta=\Big(\int\sup_y|\nabla\zeta|^2dx\Big)^{1/2}\le0.310,\qquad d_\zeta'=\Big(\int\sup_yy^2(|\zeta_{xx}|+2|\zeta_{xy}|+|\zeta_{yy}|)^2dx\Big)^{1/2}\le0.967,
+\]
+the first two bounds $o_1=0.0123$ and $o_2=0.0037$ of Proposition~\ref{prop:flowbounds}, and the best constant $C_H\le1.278$ in $\|\int_y^\infty g\|_{L^2(0,\infty)}\le C_H\|yg\|_{L^2(0,\infty)}$ for functions $g$ with support in $[s_1,s_2]$. (It is $(\frac14+\omega^2)^{-1/2}$, where $\omega$ is the first positive root of $\tan(\omega\ln\frac{s_2}{s_1})=4\omega/(4\omega^2-1)$.) Without the condition on the support the constant is $2$.
+
+\begin{lemma}\label{lem:box}
+$V$ is the solution of the Oseen system \eqref{eq:oseen} in the plane, in the sense of Section~\ref{sec:oseen}, for the sum of the following right sides.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A force $f^\square$ that vanishes outside the box. With $\mathcal G=\|\nabla v\|_2$ and $T_g=(\eta\nu)^{1/2}G_*$ its components satisfy $\|f^\square_i\|_{1,2}\le F_i$,
+\begin{align*}
+ F_1&=\big\{(2t_1)^{1/2}+(p+q)^{1/2}(t_3^{1/2}+C_Ht_4^{1/2})+2(2(q-p)t_5)^{1/2}+4(qt_6)^{1/2}+2o_2j_2\big\}\mu\\
+ &\qquad+2(T_g+\nu\mathcal G)(d_\zeta+d_\zeta'),\\
+ F_2&=\big\{(2(q-p)t_2)^{1/2}+2(2qt_6)^{1/2}+2o_2j_2\big\}\mu+2(T_g+\nu\mathcal G)d_\zeta .
+\end{align*}
+\item The divergence of the tensor $\mathcal T''$ of Lemma~\ref{lem:wake}.
+\item The divergence of a tensor that has only the entry $T_{11}$, with
+\begin{gather*}
+ \|T_{11}\|_2\le\mathcal T_1:=(t_9^{1/2}+2)\mu,\\
+ \|\partial_yT_{11}\|_2\le\mathcal T_1':=2(\sup\zeta|u_1|+\sup\zeta|u_2|)\mathcal G+(t_{10}^{1/2}+2t_6^{1/2}+1)\mu+0.01\mathcal G .
+\end{gather*}
+The two suprema are bounded in Proposition~\ref{prop:flowbounds}.
+\item The divergence of a tensor with norm at most $T_0=\big(t_7^{1/2}+1.7+(2t_8)^{1/2}+2^{1/2}o_1j_2\big)\mu+T_g$.
+\item The force $\partial_x(He_1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\sigma=\nabla^\perp\varsigma$ with $\varsigma\in C_c^\infty(\R^2)$ odd in $y$. The field $\sigma'=\nabla^\perp(\zeta\varsigma)$ is an admissible test field for \eqref{eq:v}. We compare the terms for $V$ and $\sigma$ with those for $v_s$ and $\sigma'$.
+
+\emph{Transport.} From $V\cdot\sigma=\nabla(\zeta\chi)\cdot\nabla\varsigma$ and an integration by parts
+\[
+ \int(\partial_xV\cdot\sigma-\partial_xv_s\cdot\sigma')=\int(\chi\nabla\zeta_x+\zeta_x\nabla\chi+2\chi_x\nabla\zeta)\cdot\nabla\varsigma+\int\chi_x\Delta\zeta\,\varsigma .
+\]
+Insert $\nabla\varsigma=(-\sigma_2,\sigma_1)$, $\chi_x=-b$, $\chi_y=a$. In the last integral write $\varsigma(x,y)=\int_0^y\sigma_1dy'$ and exchange the order of integration. The result is a force with
+\begin{gather*}
+ f_1=-A'(Ba+B'\chi)+2AB'b+\int_y^\infty(AB''+A''B)\,b\,dy'\quad(y>0,\ \text{even in }y),\\
+ f_2=-3A'Bb+A''B\chi .
+\end{gather*}
+We have $\int|A'|dx=2$ and $\int A\,dx=p+q$, and $A''$ is supported on a set of measure $2(q-p)$. The Cauchy--Schwarz inequality in $x$ gives the terms with $t_1,\dots,t_5$. For the integrals over $(y,\infty)$ Hardy's inequality is used, with the constant $C_H$ for the part with $B''$.
+
+\emph{Stresses.} All other first order terms of \eqref{eq:v} have the form $-\int\mathcal S:\nabla\sigma'$ with a stress $\mathcal S$, namely
+\[
+ \mathcal S=-(u\otimes v_s+v_s\otimes u)-(\tilde U\otimes\tilde v+\tilde v\otimes\tilde U)_0+\mathcal S_g .
+\]
+Here $\mathcal S_g$ represents the steady part of $g_*$. It exists by Riesz's theorem, and $\|\mathcal S_g\|_2\le T_g$. Since $\sigma'=\zeta\sigma+\varsigma\nabla^\perp\zeta$,
+\[
+ \mathcal S:\nabla\sigma'=\zeta\,\mathcal S:\nabla\sigma+(\mathcal S\nabla\zeta)\cdot\sigma+(\mathcal S^T\nabla^\perp\zeta)\cdot\nabla\varsigma+\varsigma\,\mathcal S:\nabla\nabla^\perp\zeta .
+\]
+The first term belongs to the tensor $\zeta\mathcal S$. The others are forces supported in the box; for the last one we again use $\varsigma=\int_0^y\sigma_1$ and Hardy's inequality with the constant $2$. A multiple of the unit matrix may be subtracted from $\mathcal S$. If $\mathcal S$ is symmetric with trace zero, then $|\mathcal Se|=2^{-1/2}|\mathcal S||e|$ and $|\mathcal S:\nabla\nabla^\perp\zeta|\le|\mathcal S||\nabla^2\zeta|$, and for $u\otimes v_s+v_s\otimes u$ without its trace $|\mathcal S|=2^{1/2}|u||v_s|$. So the first stress contributes to $f_1$ at most $(2q)^{1/2}(2\|\,|u||v_s||\nabla\zeta|\,\|_2+2\|\,|u||v_s|2^{1/2}y|\nabla^2\zeta|\,\|_2)\le4(qt_6)^{1/2}\mu$, and the first two forces give $2(2qt_6)^{1/2}\mu$ in $f_2$. The second stress is at most $2^{1/2}A_2(|\tilde v|^2)_0^{1/2}$ and gives the terms with $o_2$, and $\mathcal S_g$ gives those with $T_g$.
+
+\emph{Viscosity.} Since $\int\nabla V:\nabla\sigma=\int\Delta(\zeta\chi)\Delta\varsigma$ and $\int\nabla v_s:\nabla\sigma'=\int\Delta\chi\,\Delta(\zeta\varsigma)$, the difference is $\int(\chi\Delta\zeta+2\nabla\zeta\cdot\nabla\chi)\Delta\varsigma-\int\Delta\chi(2\nabla\zeta\cdot\nabla\varsigma+\varsigma\Delta\zeta)$. The first integral is a tensor with norm at most $(2t_8)^{1/2}\mu$, the second one consists of forces with $\|\Delta\chi\|_2\le\mathcal G$.
+
+\emph{The tensors.} The trace-free part of $-\zeta(u\otimes v_s+v_s\otimes u)$, up to a multiple of the unit matrix, has the entries $-2\zeta(u_1a-u_2b)$, $-\zeta(u_2a+u_1b)$ and $0$. We split it with $1=K+(1-K)$. The parts with $K$ are bounded by $t_9$ and $t_7$, the parts with $1-K$ are $-\mathcal T=-\mathcal T'-\mathcal T''$. In $\partial_yT_{11}$ the derivative falls on $a$ or $b$, on $u$ or on the cut-off functions. Here $2|\partial_y\zeta||u_1a-u_2b|\le2|\nabla\zeta||u||v_s|$. The term $2\zeta|\partial_yu_2||b|$ is at most $0.6\mu$ in $L^2$: we use Proposition~\ref{prop:flowbounds}, for $r<R_1$ together with $t_{12}$ and for $r>R_1$ together with $b=-\psi_x+\partial_x(\mathcal E_0\phi)$ and the arguments of \eqref{eq:phiy} and \eqref{eq:psiy}, which give $\|r^{-3/2}b\|_{L^2(r>R_1)}\le0.026\mu$. The term with $\partial_yK$ is at most $0.1\mu$, because $|\partial_yK|\le1.71|y|/r^2$ and $|yu_1|\le0.57$ for $r>R_2$.
+
+\emph{Uniqueness.} Let $V'$ be the solution given by the Fourier multipliers for all these right sides, and $D=V-V'$. Then $D$ is a tempered solenoidal field with $-\nu\Delta D+\partial_xD+\nabla P=0$, so its Fourier transform is supported at $\xi=0$ and $D$ is a polynomial. By Lemmas~\ref{lem:oseen} and \ref{lem:H} the integral of $|V'|^2$ over the box $|x|<R$, $|y|<R^{0.6}$ is $O(R)$. By \eqref{eq:psiy} and \eqref{eq:phiy} the integral of $|V|^2$ over this box is $O(R^{1.2})$. A polynomial $D\ne0$ would give at least $cR^{1.6}$. Hence $D=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:sections}
+Let $\varrho_1=0.186$ and
+\[
+ \Lambda=(2\nu)^{-1/2}T_0+\tfrac12(\mathcal T_1\mathcal T_1')^{1/2}+0.031 .
+\]
+With $\hat F_1=F_1+1.26\mu$ and $\hat F_2=F_2+0.06\mu$ we have for every $x$, on the part $r>R_1$ of the vertical line through $x$,
+\begin{gather*}
+ \|a(x,\cdot)\|_2\le M_1:=\hat F_1+\tfrac12\hat F_2+\Lambda,\qquad\|b(x,\cdot)\|_2\le M_2:=\tfrac12(\hat F_1+\hat F_2)+\Lambda,\\
+ \Big(\int\sup_y\theta_1b^2dx\Big)^{1/2}\le S_2:=\varrho_1(F_1+F_2)+\Lambda+1.4\mu .
+\end{gather*}
+Moreover $R^{-1}\int_{|x|<R}\|v_s(x,\cdot)\|^2_{L^2(r>R_1)}dx\to0$ as $R\to\infty$.
+\end{lemma}
+
+\begin{proof}
+For $r>R_1$ we have $v_s=V$. Lemma~\ref{lem:oseen} (i), (iii), Lemma~\ref{lem:H} and Lemma~\ref{lem:wake} (ii) give the first two bounds; the part $H$ contributes at most $3(0.007\cdot0.005)^{1/2}+0.7(2\nu)^{-1/2}0.005\le0.031$. In the third one Lemma~\ref{lem:wake} (iii) is used for $\mathcal T''$. For the force $f^\square$ we use Lemma~\ref{lem:oseen} (iv): the number $\varrho_1$ is an upper bound of $(\int\sup_y\theta_1g^2dx)^{1/2}$, where $g$ is the right side of (iv) for forces of norm $1$. The last statement follows from the statements in Lemmas~\ref{lem:oseen} and \ref{lem:H} on $|x|\to\infty$.
+\end{proof}
+
+\subsection{The energy of the abstract part}
+\begin{lemma}\label{lem:energy}
+$\nabla v\in L^2$. The number $X=\nu\|\nabla v\|_2^2=\nu\mathcal G^2$ satisfies
+\[
+ X\le36.35\mu^2+1.02\,V_W+2sC_e\mu+0.01S_2+3\cdot10^{-4}\mathcal G,\qquad V_W=(\eta X+C_0j_2^2\mu^2)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Z_R$ be the fourth power of a smooth cut-off function that is $1$ for $|x|,|y|<R$ and $0$ if $|x|$ or $|y|$ is larger than $2R$. By Lemma~\ref{lem:reg} we may test \eqref{eq:v} with $\nabla^\perp(Z_R\chi^v)$, $v=\nabla^\perp\chi^v$, where $\chi^v$ vanishes on the wall. (For the oscillating part, which can have a net swirl, we choose $Z_R(\chi^v-\chi^v_\infty)+\chi^v_\infty$ with the mean value $\chi^v_\infty(\tau)$ over $R<r<2R$.) This gives
+\begin{equation}\label{eq:energy}
+ \nu\int Z_R|\nabla v|^2=-\langle Z_Rv,Sv\rangle+g_*(\nabla^\perp(Z_R\chi^v))-\int H\,\partial_x\partial_y(Z_R\chi)+\mathrm{rest}.
+\end{equation}
+The rest consists of terms with derivatives of $Z_R$. Those that come from the transport are bounded by $CR^{-1}\int_{R<|(x,y)|_\infty<2R}(|v|^2+R^{-2}|\chi^v|^2)$. For the steady part $|\chi(x,y)|^2\le|y|\|a(x,\cdot)\|_2^2$. So by Lemma~\ref{lem:sections} the rest from the transport tends to $0$. The one from the time derivative is at most $C\sum|k|\|v_k\|^2$ over the region $R<|(x,y)|_\infty<2R$, and tends to $0$ as well, because the sum over the whole domain is finite (see the end of the proof of Lemma~\ref{lem:reg}). The viscous terms are at most $CR^{-1}\|v\|_{L^2(|(x,y)|_\infty<2R)}\|\nabla v\|_{L^2(|(x,y)|_\infty<2R)}$, and they are absorbed first to show that $\nabla v\in L^2$, and then tend to $0$. (In Lemma~\ref{lem:sections} only the finiteness is needed at this point. It follows without $\partial_yT_{11}$ from Lemma~\ref{lem:oseen} (i), and the norm $\mathcal G$ in $F_i$ is needed in the box only.) The integral $\langle v,Sv\rangle$ converges absolutely: for $r>R_2$ this follows from \eqref{eq:wake}--\eqref{eq:psiy}. So we may pass to the limit.
+
+By Proposition~\ref{prop:forms} (i) and Lemma~\ref{lem:strain} the first term of \eqref{eq:energy} is at most $36.35\mu^2$. By \eqref{eq:v} the second one is at most $1.02V_W+2s(C_e\mu+3\cdot10^{-4}\mathcal G)$, where Proposition~\ref{prop:explicit} is used for the functionals, and $2s\le1$. For the third one note that $\partial_x\partial_y\chi=\partial_xa=-\partial_yb$. Hence it is $-\int\partial_yH\,b\le\|\theta_1^{-1/2}\partial_yH\|_{L^2_xL^1_y}S_2\le0.01S_2$.
+\end{proof}
+
+The right side of the inequality for $X$ is a concave increasing function of $X$. So the inequality implies $X\le X_*$, where $X_*(\mu,s)$ is the fixed point. All quantities $F_i$, $T_0$, $\mathcal T_1$, $\mathcal T'_1$, $M_i$ and $S_2$ are increasing functions of $\mathcal G$, $\mu$ and $s$, and from now on they are evaluated with $\mathcal G=(X_*/\nu)^{1/2}$.
+
+\begin{lemma}\label{lem:osc}
+Let $P=2\pi/\bar\Omega$ be the period and $\mathcal M=(2.31j_2+t_{18}^{1/2})\mu$. Then $\|\tilde v\|_2\le j_2\mu$, and
+\[
+ \sup_\tau\|\tilde v(\tau)\|_2^2\le j_2^2\mu^2+2P(\mathcal M\mathcal G+G_*V_W),\qquad
+ \|\tilde v\|_4^4\le V_4^2:=0.17093\,\sup_\tau\|\tilde v(\tau)\|_2^2\,\mathcal G^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The oscillating part of \eqref{eq:v} is the equation
+\[
+ \bar\Omega\partial_\tau\tilde v+\partial_x\tilde v-\nu\Delta\tilde v+\nabla p=\tilde g_*-\operatorname{div}\tilde{\mathcal S},\qquad\mathcal S=(U-e_1)\otimes v+v\otimes(U-e_1).
+\]
+Pair it with $\tilde v$ over the time interval between $\tau_1$ and $\tau_2$, $\tau_1<\tau_2<\tau_1+2\pi$. The transport drops out and the viscous term has a sign. The oscillating part of $\mathcal S$ is that of $(U-e_1)\otimes\tilde v+\tilde v\otimes(U-e_1)+\tilde U\otimes v_s+v_s\otimes\tilde U$. Removing the mean does not increase the $L^2$ norm in time. Since $|U-e_1|\le2.31$, and since only the strain of $\tilde v$ is seen by a symmetric stress, the pairing is at most $P\,\mathcal M\mathcal G$. The functional $\tilde g_*$ is applied to $\tilde v$ times the characteristic function of the interval; this field does not have the symmetry \eqref{eq:sym}, but we may project it onto the fields that do. The result is at most $P\,G_*V_W$, because $\|\cdot\|_W$ contains no time derivative. So $\|\tilde v(\tau_2)\|_2^2\le\|\tilde v(\tau_1)\|_2^2+2P(\mathcal M\mathcal G+G_*V_W)$. Average over $\tau_1$. The last inequality is that of Gagliardo and Nirenberg with its best constant $2/\|Q\|_2^2=0.170927\dots$ \cite{Weinstein}, applied to $|\tilde v|$ at each time.
+\end{proof}

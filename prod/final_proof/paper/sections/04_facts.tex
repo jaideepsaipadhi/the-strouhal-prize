@@ -1,0 +1,87 @@
+\section{What is computed}\label{sec:facts}
+
+The proof consists of two parts. In this section we collect the inequalities that are proved with the help of a computer. In Sections~\ref{sec:oseen}--\ref{sec:end} we deduce Theorem~\ref{thm:main} from them; this part uses no computer apart from the evaluation of a formula. In Sections~\ref{sec:flow}--\ref{sec:programs} we explain how the inequalities are proved.
+
+All constants below contain the losses that are explained in Section~\ref{sec:loss}; in particular $J$ and $\beta_i$ now denote the multiplier and the weights after division by $1-0.003$.
+
+\begin{proposition}\label{prop:F}
+$\|F\|_{W'}\le F_*:=2.04\cdot10^{-7}$.
+\end{proposition}
+
+\begin{proposition}\label{prop:A}
+Inequality \textup{(A)} holds for all $z\in\mathcal D$, for the $35$ functionals $e_i$ and the weights $\beta_i$.
+\end{proposition}
+
+\begin{proposition}\label{prop:cert}
+There are explicit fields $x_i$ and numbers $d_i$ with \textup{(B)} and \textup{(C)}, $R=0.1374$. The fields $x_i$ have the harmonics $|k|\le11$, vanish on the wall and have the symmetry \eqref{eq:sym}.
+\end{proposition}
+
+\begin{proposition}\label{prop:explicit}
+Let $|c|\le1$. The explicit part satisfies
+\begin{gather*}
+ \|Xc\|_4\le\zeta_4=228.7,\qquad \sup|Xc|\le 90.1,\qquad\|\partial_\tau Xc\|_2\le520,\\
+ \Big|\sum\beta_i^{1/2}c_id_i\Big|\le D=6.72,\qquad \Big|\sum\beta_i^{1/2}c_id_i\Big|\,\|\partial_\tau Xc\|_2\le D_2=3{,}480 .
+\end{gather*}
+Let $X_s=(A,B)$ be the steady part of $Xc$. For $r>12{,}441$ the oscillating part of $Xc$ is a potential flow and smaller than $10^{-6}$, $\|X_s(x,\cdot)\|_2\le1.7$ on the part $r>12{,}441$ of every vertical line, $\|\nabla X_s\|_{L^2(r>12{,}441)}\le5$, and
+\[
+ r^{1/2}|X_s|\le18.7,\ \ r|B|\le2.07\quad(r<1.9\cdot10^8),\qquad r^{1/2}|X_s|\le44,\ \ r|B|\le103\quad(r\ge1.9\cdot10^8).
+\]
+The functionals satisfy $\big\|\sum\beta_i^{1/2}c_ie_i\big\|_{W'}\le E=12.1$ and, if $\nabla Jz\in L^2$, $\big|\sum\beta_i^{1/2}c_ie_i(Jz)\big|\le C_e\|z\|_++3\cdot10^{-4}\|\nabla Jz\|_2$ with $C_e=22.2$.
+\end{proposition}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\toprule
+& quadratic form $q_j(v_s)$ & $t_j$ & & quadratic form $q_j(v_s)$ & $t_j$\\
+\midrule
+$t_1$ & $\int|A'|(Ba+B'\chi)^2$ & $811$ & $t_9$ & $\int4K\zeta^2(u_1a-u_2b)^2$ & $25{,}020$\\
+$t_2$ & $\int(3|A'|B|b|+|A''|B|\chi|)^2$ & $5.54$ & $t_{10}$ & $\int4K\zeta^2(\partial_yu_1)^2a^2$ & $277$\\
+$t_3$ & $\int4AB'^2b^2$ & $5.37$ & $t_{11}$ & $\int\kappa^2a^2$ & $1.115\cdot10^7$\\
+$t_4$ & $\int Ay^2B''^2b^2$ & $4.87$ & $t_{12}$ & $\int\kappa^2b^2$ & $5.17\cdot10^5$\\
+$t_5$ & $\int y^2A''^2B^2b^2$ & $0.153$ & $t_{13}$ & $\int|\nabla\kappa|^2a^2$ & $22.3$\\
+$t_6$ & $\int|u|^2(|\nabla\zeta|^2+2y^2|\nabla^2\zeta|^2)|v_s|^2$ & $0.060$ & $t_{14}$ & $\int|\nabla\kappa|^2b^2$ & $1.45$\\
+$t_7$ & $\int2K\zeta^2(u_2a+u_1b)^2$ & $10.2$ & $t_{15}$ & $\int\kappa_1^2a^2$ & $1.55\cdot10^6$\\
+$t_8$ & $\int\nu^2(\chi\Delta\zeta+2\nabla\zeta\cdot\nabla\chi)^2$ & $2.34$ & $t_{16}$ & $\int\kappa_1^2b^2$ & $1.11\cdot10^5$\\
+& & & $t_{17}$ & $\int|\nabla\kappa_1|^2|v_s|^2$ & $553$\\
+& & & $t_{18}$ & $\int A_2^2|v_s|^2$ & $829$\\
+& & & $t_{19}$ & $\int_{r<12{,}441}\sup_{|c|=1,\tau}|Xc|^2|v_s|^2$ & $5.70\cdot10^7$\\
+\bottomrule
+\end{tabular}
+\caption{The quadratic forms of Proposition~\ref{prop:forms}. The integrals are over $\mathcal E$.}\label{tab:forms}
+\end{table}
+
+The abstract part $v=Jz$ is controlled by quadratic forms. We write its steady part as
+\[
+ v_s=(a,b)=\nabla^\perp\chi=(\chi_y,-\chi_x),\qquad \chi\ \text{odd in }y .
+\]
+The forms contain the following auxiliary functions. Let $\sigma_5(t)=t^3(10-15t+6t^2)$ be the smooth step from $0$ to $1$ on $[0,1]$, continued by constants. The functions
+\[
+ A(x)=1-\sigma_5\Big(\frac{|x|-p}{q-p}\Big),\quad B(y)=1-\sigma_5\Big(\frac{\ln(|y|/s_1)}{\ln(s_2/s_1)}\Big),\quad (p,q)=(100,300),\ (s_1,s_2)=(20,200),
+\]
+define the cut-off function $\zeta=1-A(x)B(y)$ of a box that contains the cylinder. The function $K(r)=1-\sigma_5(\ln(r/R_2)/\ln3)$ switches from $1$ to $0$ between $R_2=209{,}999$ and $3R_2$. The functions $\kappa$ and $\kappa_1$ are partitions in $r$, $\kappa=\cos(\frac\pi2\sigma_5(\ln(r/R_1)/\ln3))$ with $R_1=1{,}400$ and $\kappa_1=\cos(\frac\pi2\sigma_5(\ln(r/r_1)/\ln1.32))$ with $r_1=250$. Finally $A_2(x,y)$ is the root mean square of $|\tilde U|$ over a period, and $|\nabla^2\zeta|^2=\zeta_{xx}^2+2\zeta_{xy}^2+\zeta_{yy}^2$.
+
+\begin{proposition}\label{prop:forms}
+For all $z\in\mathcal D$ and $v=Jz$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $-\langle v,\vartheta Sv\rangle\le36.15\,\|z\|_+^2$. Here $\langle v,\vartheta Sv\rangle$ stands for $\langle v,Sv\rangle$ without the part $2\int(1-\vartheta)S_{12}\,\partial_y\psi_0\,\partial_x\big((\eps+\eps_0)U_0\cdot\nabla\psi_0\big)$, and $\vartheta(r)=1-\sigma_5(\ln(r/R_2)/\ln100)$.
+\item $q_j(v_s)\le t_j\|z\|_+^2$ for the forms $q_j$ of Table~\ref{tab:forms}.
+\item $\|\tilde v\|_2\le j_2\|z\|_+$ with $j_2=32.5$.
+\item Let $w_0=\delta_0(0.676\,\eps+\eps_0)$ and $\phi=U_0\cdot\nabla\psi_0$. Then for $r>250$ and all $z$
+\[
+ 0.95\big(\eta\nu\|\nabla\tilde z\|_2^2+C_0\|\tilde z\|_2^2\big)+\eta\nu\|\nabla z_0\|_2^2+\int_{r>250}w_0|\nabla\phi|^2\le\|z\|_+^2,
+\]
+\[
+ \int_{r>250}w_0(\partial_x\partial_y\psi_0)^2\le1.6\Big(0.03\,\eta\nu\|\nabla z_0\|_2^2+\int_{r>250}w_0|\nabla\phi|^2\Big).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}\label{prop:flowbounds}
+The flow $U$ satisfies $|U-e_1|\le2.31$, and outside the box
+\begin{gather*}
+ \sup\zeta A_2\le0.0123,\qquad\Big(\int\sup_y\big(A_2(|\nabla\zeta|+2^{1/2}y|\nabla^2\zeta|)\big)^2dx\Big)^{1/2}\le0.0037,\\
+ \sup\zeta|u_1|\le0.135,\qquad\sup\zeta|u_2|\le0.0027,\qquad\sup\zeta|\partial_yu_2|\le3.5\cdot10^{-4}.
+\end{gather*}
+For $r>R_1$ we have $|\partial_yu_2|\le1.7r^{-3/2}$, and for $r\ge R_2$ the bounds \eqref{eq:wake} below hold. The first harmonic of $U$ has an $L^2$ norm of at least $1$.
+\end{proposition}

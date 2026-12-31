@@ -1,0 +1,8 @@
+sup |Xc| >= 87.05 (r = 11.4 , theta = 0.045)    paper: 90.1
+r^(1/2)|X_s| >= 17.49 , r|B| >= 2.054 for r < 1.9e8 (paper: 18.7 , 2.07) ; 16.74 , 2.0 for 1.9e8 < r < 1e9 (paper, all r: 44 , 103)
+|grad X_s|_2 on 12441 < r < 1e9: about 4.37    paper: 5
+|X_s(x,.)|_2 on vertical lines, part r > 12441: x = 0: 0.025 , x = 6e+03: 0.026 , x = 1.25e+04: 1.230 , x = 5e+04: 0.856 , x = 3e+05: 0.541 , x = 3e+06: 0.301 , x = 3e+07: 0.168 , x = 1.5e+08: 0.112 , x = 6e+08: 0.079 , x = -1.3e+04: 0.031 , x = -1e+06: 0.004    paper: 1.7
+Gram matrices of the functionals, roots of the largest eigenvalues: L 1.3209 , eps grad 0.85708 , d_r 0.78338 , far 0.0015797    paper: 1.319 , 0.856 , 0.782 , 0.0015
+end of the harmonics 3 to 5 of the functionals, r = 719.872: norms on the circle for |c| <= 1: L 4.49e-08 , its derivatives 4.52e-10 (radial) , 2.08e-08 ; what it adds to R: 8.4e-06
+jump on the axis for |c| <= 1: L2 norm along the axis 0.000763 , of the r-derivative at most 0.00149 ; the function j: norm 0.00028 , eps^(1/2) d_s j 0.0024 , d_r j 0.00077
+C_e with j: 22.176 (without 22.158)    paper: 22.2

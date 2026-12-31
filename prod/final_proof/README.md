@@ -1,8 +1,8 @@
 # final_proof
 
-## The proof for Re = 50 (documents 906–920)
+## The proof for Re = 50 (documents 906–922)
 
-Read [`918`](918_proof_at_a_glance.md) first. The logical order of the others is this.
+**The complete proof is written as a paper: [`paper/strouhal.pdf`](paper/strouhal.pdf).** The numbered documents contain more detail, the history and the checks. Read [`918`](918_proof_at_a_glance.md) first. The logical order of the others is this.
 
 | step | document | what it contains |
 |---|---|---|
@@ -17,10 +17,12 @@ Read [`918`](918_proof_at_a_glance.md) first. The logical order of the others is
 | 8–10 | [912](912_steady_far_wake.md) §§1–5, 8, [917](917_crude_closing_inequality.md) | the steady flow far away; all constants; the last inequality |
 | check of 4 (and 6, 7) | [919](919_second_program_for_A.md) | a second program for (A), written from scratch; test fields for the residuals |
 | check of 8 | [920](920_second_program_for_the_five_forms.md) | the second program for the five forms behind b; correction of b |
+| check of 6, 7 | [921](921_second_bound_for_the_residuals.md) | a second upper bound for the errors of the flow and of the 35 solutions |
+| check of 10 | [922](922_the_last_lemmas_again.md) | the lemmas derived again, with seven small repairs; the final value of b |
 
 Earlier documents contain numbers that later ones replace. If two documents disagree, the one with the higher number counts.
 
-**How to repeat the computations.** Every program is in `scripts/a908/` or `scripts/a909/`, the second program for (A) in `scripts/a919/` and for the five forms in `scripts/a920/`. The run scripts with all parameters are in `scripts/a908/run914/`, `run915/` and `scripts/a909/run916/`, `run917/`, together with the logs. The data are in `data/re50/`. The programs need Python with numpy, scipy and python-flint, and a C compiler; two processors and 8 GB of memory are enough.
+**How to repeat the computations.** Every program is in `scripts/a908/` or `scripts/a909/`, the second program for (A) in `scripts/a919/` for the five forms in `scripts/a920/`, for the errors in `scripts/a921/`. The last inequality is `scripts/a922/last.py`. The run scripts with all parameters are in `scripts/a908/run914/`, `run915/` and `scripts/a909/run916/`, `run917/`, together with the logs. The data are in `data/re50/`. The programs need Python with numpy, scipy and python-flint, and a C compiler; two processors and 8 GB of memory are enough.
 
 ---
 

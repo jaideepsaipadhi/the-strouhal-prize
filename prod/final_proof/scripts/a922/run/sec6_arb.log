@@ -1,0 +1,68 @@
+--- the known norms
+|K'| r: 1.71 >= 1.875/ln 3                                                 1.7100       >= 1.7068
+1.875/ln 3                                                                 1.7067       <= 1.71
+E0 d0/w0                                                                   1.0005       <= 1.001
+(eta nu)^(-1/2)                                                            9.1287       <= 9.13
+int w0 psi_xy^2                                                            1.6000       <= 2
+E0^(1/2) phi/y                                                             4.4744       <= 4.48
+E0(R2)^(1/2)                                                               53.705       >= 53.7
+E0(R2)^(1/2) from above                                                    53.705       <= 53.71
+r^0.8/w0 at R2                                                             31.399       <= 31.6
+w0(R2)                                                                     576.58       >= 576
+r E0'/E0 at R2                                                             0.82662      <= .83
+weighted norm of psi_y                                                     67.139       <= 67.2
+--- Lemma 6.1
+first part of m(R2)                                                        1.6285       <= 1.63
+second part of m(R2)                                                       0.21325      <= .22
+|m'|_2                                                                     0.0022755    <= 2.3e-3
+|m| for 250 < |x| < R2                                                     4.1965       <= 4.2
+|m| for |x| < 250                                                          7.5718       <= 9
+--- Lemma 6.2
+first part                                                                 0.045273     <= .05
+   parts: 0.007765 0.001247 0.009350
+wake part                                                                  0.0090121    <= .0091
+   times 2 E0^(1/2) phi/y                                                  0.081536     <= .082
+potential part                                                             0.041836     <= .043
+together                                                                   0.17500      <= .2
+--- Lemma 6.3 (i)
+E^(-1/2) grad(E phi)                                                       4.0940       <= 4.1
+|u1| E0^(1/2)                                                              0.23330      <= .234
+sup |u1|                                                                   0.0043436    <= .0044
+r |u2|                                                                     0.39617      <= .4
+|y u1|                                                                     0.56700      <= .57
+T'11, main part                                                            1.9188       <= 1.92
+T'11, rest                                                                 0.034418     <= .05
+T'12 with the factor 2^(1/2)                                               1.6150       <= 1.65
+d_y T'11: terms with derivatives of u or K                                 0.0091381    <= .01
+d_y T'11: factor of |grad v_s|                                             0.0088038    <= .01
+d_y T'11: factor of y                                                      0.0090344    <= .01
+--- Lemma 6.3 (ii)
+u1 psi_xy                                                                  0.26227      <= .27
+wake part of h, with m                                                     0.63450      <= .65
+wake part of h, with N                                                     0.070232     <= .08
+potential part of h                                                        0.081582     <= .12
+d_y T''12                                                                  0.049756     <= .06
+d_x T''12                                                                  0.047130     <= .06
+f1 together                                                                1.1800       <= 1.26
+--- Lemma 6.3 (iii)
+2 u1p psi_y                                                                30.240       <= 30.3
+u2p psi_y                                                                  15.120       <= 15.2
+its derivative                                                             0.00041045   <= 4.2e-4
+half of it                                                                 0.00020522   <= 2.1e-4
+potential part                                                             0.11290      <= .12
+wake without the mean                                                      18.206       <= 18.3
+its derivative                                                             0.17967      <= .18
+together                                                                   0.90747      <= .91
+|d_x H^|                                                                   0.028404     <= .032
+coefficient of h^(-0.7)                                                    58.216       <= 59
+coefficient of h^(-2)                                                      0.069033     <= .07
+low part                                                                   0.098567     <= .10
+high part                                                                  0.031818     <= .04
+mean part                                                                  0.31059      <= .32
+(iii) together                                                             1.3500       <= 1.4
+--- two terms in the proof of Lemma 7.2
+r^(-3/2) b for r > R1                                                      0.025111     <= .026
+2 zeta |d_y u2| |b|                                                        0.59172      <= .6
+the term with d_y K                                                        0.00063972   <= .1
+last terms of T_1prime                                                     0.80000      <= 1
+ALL TRUE

@@ -1,6 +1,6 @@
 # 916 — Condition (A) with every error bounded
 
-**Status.** Lemmas 1–9 are proved by hand. With them the computation of §7 shows that **condition (A) holds for Re = 50**, for the orbit of 914 and 35 functionals, with the errors of the flow, of the integrals, of the functionals and of rounding included. The programs have not been checked by a second person.
+**Status.** Lemmas 1–9 are proved by hand. With them the computation of §7 shows that **condition (A) holds for Re = 50**, for the orbit of 914 and 35 functionals, with the errors of the flow, of the integrals, of the functionals and of rounding included. The programs have not been checked by a second person. (922 §1 (7) adds a small correction: in φ = D_t(Tψ) a slightly smoothed flow has to be used. It costs 3·10⁻⁴‖z‖_+².)
 
 ## 1. The task
 Condition (A) says: for all test fields z

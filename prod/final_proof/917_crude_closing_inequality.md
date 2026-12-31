@@ -2,6 +2,8 @@
 
 **Status.** Lemmas 1–17 are proved by hand. Every constant is an upper bound. With the results of 914, 915 and 916 **the closing inequality holds: 4b‖F(ū)‖ ≤ 0.745 < 1** (§8). The programs have not been checked by a second person. The forms of §4 have been computed again by a second program (920). It found a wrong factor in the evaluation of b; the numbers in §8 are the corrected ones (before: 0.732).
 
+> **Later (30 Dec, see 922 and the paper).** Lemmas 1–8, 10, 11, 13–17 are used as they stand here. Lemma 9.2 and Lemma 12 had gaps: the force H started inside the box, one integral had been estimated in the wrong order, and the forces beyond R₂ had been treated like forces in the box. All of this is repaired in 922. The result is even a little better: **b ≤ 8.77·10⁵ and 4b‖F(ū)‖ ≤ 0.716.** The numbers of §8 below belong to the version before the repair.
+
 ## 1. What this document does
 The closing inequality of 912 had about 25 constants, all of them floating-point numbers. Here it is proved again so that every constant is either estimated by hand, or follows from a quadratic form that is shown to be positive with the cells of 916.
 
@@ -61,7 +63,7 @@ because a Gauss rule with 8 points is exact for the square of the interpolant. I
 
 (`xsum17.py` adds up the ranges of r. The L⁴ norm contains the part r > 2·10¹¹. An independent program, `xf17.py`, gives the same Gauss sums in 13 digits, and 87.8 for the largest value of |Xc| at the Gauss points.)
 
-For the functionals `modes17.py` does the same, with the weights β of 916. It gives N₀ = 1.319, N₁ = 0.856, N₂ = 0.782 and N₃ = 0.0015, so **E ≤ 12.05** and **C_e ≤ 22.1**.
+For the functionals `modes17.py` does the same, with the weights β of 916. It gives N₀ = 1.319, N₁ = 0.856, N₂ = 0.782 and N₃ = 0.0015, so **E ≤ 12.05** and **C_e ≤ 22.1**. (The functionals have small jumps, see 922 §1 (6).)
 
 ## 4. One quadratic form for all constants
 Let q_j be nonnegative quadratic forms of v = Jz and t_j > 0. If

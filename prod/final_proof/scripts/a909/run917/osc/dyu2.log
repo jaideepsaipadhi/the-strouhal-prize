@@ -1,0 +1,7 @@
+r 18.79 - 47.86: 190 cells ; zeta |d_y U_2| <= 7.864e-05 at r = 45.06 , theta = 1.400 ; r^(3/2) zeta |d_y U_2| <= 0.026  (26s)
+r 47.86 - 76.54: 140 cells ; zeta |d_y U_2| <= 7.827e-05 at r = 47.86 , theta = 1.400 ; r^(3/2) zeta |d_y U_2| <= 0.038  (16s)
+r 76.54 - 120.2: 200 cells ; zeta |d_y U_2| <= 5.500e-05 at r = 76.54 , theta = 1.400 ; r^(3/2) zeta |d_y U_2| <= 0.040  (20s)
+r 120.2 - 400: 692 cells ; zeta |d_y U_2| <= 3.425e-04 at r = 248.7 , theta = 0.000 ; r^(3/2) zeta |d_y U_2| <= 1.592  (75s)
+r 400 - 1050: 1257 cells ; zeta |d_y U_2| <= 1.934e-04 at r = 400 , theta = 0.000 ; r^(3/2) zeta |d_y U_2| <= 1.583  (86s)
+r 1050 - 1.244e+04: 862 cells ; zeta |d_y U_2| <= 4.499e-05 at r = 1050 , theta = 0.000 ; r^(3/2) zeta |d_y U_2| <= 1.643  (53s)
+DYDONE

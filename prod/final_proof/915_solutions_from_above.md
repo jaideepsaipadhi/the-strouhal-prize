@@ -3,6 +3,10 @@
 **Status.** Lemmas 1–5 are proved by hand. With them the computation of §4 shows that **condition (C) holds with R ≤ 0.1371**. All errors of the interpolation and of rounding are included. The programs have not been checked by a second person.
 
 > **Correction (30 December, see 919 §6).** In the first version the harmonics 12 to 17 of the residuals were counted only for r > R_k. They have now been computed for all r (`run919/`). R changes from 0.13709 to 0.13710, so the bound 0.1371 stays.
+>
+> **Second correction (30 December, see 922 §1 (6)).** The harmonics 3 to 5 of the functionals end at r = 719.9 with a very small jump. The strong form of e_i has terms on this circle, which are not in the computation below. They add at most 1.1·10⁻⁵ to R. **So R ≤ 0.1372.** The proof uses 0.1374.
+>
+> A second program (921) finds R ≤ 0.0196. The estimate below is right but far from sharp, because the residuals are mostly long smooth waves.
 
 ## 1. What was wrong
 The closing inequality uses 35 approximate solutions x_i of

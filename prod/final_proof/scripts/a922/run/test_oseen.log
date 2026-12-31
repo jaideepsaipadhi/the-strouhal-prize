@@ -1,0 +1,9 @@
+sections V^T             0.652
+sup V2^T                 0.163
+off-diagonal: sup V2     0.828
+T11 only: sections       0.833
+T11 only: sup V2         0.524
+H: sections              0.061
+H: sup V2                0.029
+f: sections V1           0.827
+f: sections V2           0.720

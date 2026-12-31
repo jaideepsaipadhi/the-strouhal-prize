@@ -4,7 +4,7 @@ sd,hf,OUT=int(sys.argv[1]),float(sys.argv[2]),sys.argv[3];rk,thg,CE=setup(sd,E_(
 P,Q,S,T=100.,300.,20.,200.;s5=lambda t:(lambda u:u**3*(10-15*u+6*u*u))(np.clip(t,0,1))
 for j in range(len(rk)-1):
     ra,rb,th=rk[j],rk[j+1],thg[j]
-    if not RR[0]<=ra<RR[1] or rb<=S or ra>1.3e4: continue
+    if not RR[0]<=ra<RR[1] or rb<=S or ra>E_('RTOP',1.3e4): continue
     x0,h1=np.log(ra),np.log(rb/ra);nc=len(th)-1;rF=np.exp(x0+h1*(g+1)/2);BF=base(rF,np.concatenate([th[n]+(th[n+1]-th[n])*(g+1)/2 for n in range(nc)])).reshape(7,KB+1,nf,nc,nf)*(rF[None]**pw[:,None])[:,None,:,None,None];cf=CE.coef(BF);er,_=CE.FE(x0,x0+h1,th,cf)
     for n in range(nc):
         m=np.einsum('qi,sj,fij->fqs',LX,LY,cf[n][:5,0],optimize=True);e=er[n];tt=th[n]+(th[n+1]-th[n])*(Y_+1)/2;c,s=np.cos(tt),np.sin(tt);v=c*s*(m[2]-m[4])+(c*c-s*s)*m[3];b=patchmax(abs(v)[None],nf+5,nf+9,NX,NY)[0]*(1+1e-6)+np.sqrt(e[2]**2+e[4]**2+2*e[3]**2)+1e-12

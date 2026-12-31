@@ -1,0 +1,106 @@
+\section{The wake far away}\label{sec:far}
+
+Beyond $R_2=209{,}999$ the steady flow is an explicit formula (Section~\ref{sec:flow}). We write there
+\[
+ u=u^w+u^p .
+\]
+The part $u^w$ is the wake: it vanishes for $x<0$ and for $|y|>3.2\sqrt x$. The part $u^p$ is a potential flow. The following bounds are part of Proposition~\ref{prop:flowbounds}. They hold for all $r\ge R_2$; norms are taken over vertical lines.
+\begin{equation}\label{eq:wake}
+\begin{gathered}
+ |u^w_1|\le1.99x^{-1/2},\quad |\partial_yu_1^w|\le4.26x^{-1},\quad |u_2^w|\le0.171x^{-1},\quad |yu_1^w|\le0.342,\\
+ \|u^w_1\|_{L^2_y}\le1.41x^{-1/4},\quad \|\partial_yu_1^w\|_{L^2_y}\le3.52x^{-3/4},\\ |\partial_xu_1^w|\le x^{-3/2},\quad \|\partial_xu_1^w\|_{L^2_y}\le0.611x^{-5/4},\quad \|u_2^w\|_{L^2_y}\le0.141x^{-3/4},\\
+ \|u_1^w\|_{L^1_y}\le1.41,\quad \|\partial_xu_1^w\|_{L^1_y}\le0.684x^{-1},\quad \|\partial_y^2u_1^w\|_{L^1_y}\le17.1x^{-1},\\
+ |u^p|\le0.225r^{-1},\quad |\nabla u^p|\le0.226r^{-2},\quad |\nabla^2u^p|\le0.452r^{-3}.
+\end{gathered}
+\end{equation}
+(Here $|\nabla u^p|$ and $|\nabla^2u^p|$ stand for the largest first and second derivatives of a component in any direction.) Moreover $S_{12}=S_{12}^w+S_{12}^p$ satisfies $|yS_{12}^w|\le0.731x^{-1/2}$, $\|yS_{12}^w\|_{L^2_y}\le0.61x^{-1/4}$ and $\|y\partial_xS^w_{12}\|_{L^2_y}\le0.506x^{-5/4}$. All the bounds in $L^2_y$ remain true with the weight $\max(|y|,\sqrt x)^{1/2}x^{-1/4}$ inside the norm.
+
+In this section $z\in\mathcal D$ and $\|z\|_+\le\mu$. We write $\psi$ for the steady part of its stream function, $\phi=U_0\cdot\nabla\psi=(1+u_1)\psi_x+u_2\psi_y$, and $\mathcal E_0=\eps+\eps_0$. For $r\ge R_2$ we have $\mathcal E_0\le1.001\,w_0/\delta_0$. Proposition~\ref{prop:forms} (iv) and \eqref{eq:plus} give
+\begin{equation}\label{eq:known}
+ \int_{r>R_2}\mathcal E_0|\nabla\phi|^2\le1.001\,\delta_0^{-1}\mu^2,\qquad \int_{r>250}w_0\psi_{xy}^2\le2\mu^2,\qquad \|\nabla^2\psi\|_2\le(\eta\nu)^{-1/2}\mu\le9.13\mu .
+\end{equation}
+Since $\psi$ and $\phi$ are odd in $y$, Hardy's inequality on half circles gives
+\begin{equation}\label{eq:phiy}
+ \|\mathcal E_0^{1/2}\phi/y\|_{L^2(r>R_2)}\le2\,\|\mathcal E_0^{1/2}\nabla\phi\|_{L^2(r>R_2)}\le4.48\mu,\qquad \mathcal E_0(R_2)^{1/2}\ge53.7 .
+\end{equation}
+Lemma~\ref{lem:hardy} with $g=\psi_y$ and $r^{0.8}\le31.6\,w_0$ for $r\ge R_2$ gives
+\begin{equation}\label{eq:psiy}
+ \Big(\int_{r>R_2}\varrho^{-1.2}\psi_y^2\Big)^{1/2}\le67.2\mu,\qquad\text{in particular}\quad \|\psi_y/r\|_{L^2(r>R_2)}\le67.2\mu .
+\end{equation}
+
+\begin{lemma}\label{lem:mean}
+Let $Y(x)=\max(|x|,R_2)^{1/2}$, $m(x)=\psi(x,Y(x))/Y(x)$ and $N(x)=\|\psi_{yy}(x,\cdot)\|_{L^2(\R)}$. Then
+\begin{equation}\label{eq:meandiff}
+ |\psi_y(x,y)-m(x)|\le2^{-1/2}\max(|y|,Y)^{1/2}N(x),
+\end{equation}
+and
+\[
+ |m(x)|\le1.85\,(R_2/|x|)^{0.15}\mu\quad(|x|\ge R_2),\qquad \|m'\|_{L^2(x>R_2)}\le2.3\cdot10^{-3}\mu .
+\]
+Moreover $|m|\le4.2\mu$ for $250<|x|<R_2$ and $|m|\le9\mu$ for $|x|\le250$.
+\end{lemma}
+
+\begin{proof}
+Since $\psi(x,0)=0$, the number $m(x)$ is the mean of $\psi_y(x,\cdot)$ over $(0,Y)$, and it is attained somewhere in this interval. The integral of $\psi_{yy}^2$ over the half line is $N^2/2$, so \eqref{eq:meandiff} follows from the Cauchy--Schwarz inequality. Next
+\[
+ m'=\frac{\psi_x(x,Y)}Y+\frac{Y'}Y\big(\psi_y(x,Y)-m\big),\quad |\psi_x(x,Y)|\le\int_0^Y|\psi_{xy}|dy\le\Big(\frac Y{2w_0(x)}\int_\R w_0\psi_{xy}^2dy\Big)^{1/2}.
+\]
+Here $w_0$ is evaluated at $r=|x|$, which is allowed because $w_0$ increases. For $x\ge R_2$ the last term of $m'$ is at most $2^{-3/2}x^{-3/4}N$. For $z\in\mathcal D$ the function $m$ vanishes for large $x$. So we integrate from $\infty$ and use \eqref{eq:known} and $w_0(x)\ge w_0(R_2)(x/R_2)^{0.8}$ with $w_0(R_2)\ge576$:
+\[
+ |m(x)|\le\Big(\int_x^\infty\frac{dx'}{Yw_0}\Big)^{1/2}\mu+\Big(\int_x^\infty\frac{dx'}{8x'^{3/2}}\Big)^{1/2}9.13\mu\le(1.63+0.22)\,(R_2/x)^{0.15}\mu .
+\]
+For $x\le-R_2$ one integrates from $-\infty$. The bound of $m'$ in $L^2$ follows from the same two terms. For $250<|x|<R_2$ we have $Y'=0$, and $\int_{250}^{R_2}dx/(R_2^{1/2}w_0)$ gives $|m|\le4.2\mu$. For $|x|\le250$ one uses $\|\psi_{xy}\|_2\le2^{-1/2}9.13\mu$ without the weight.
+\end{proof}
+
+\begin{lemma}\label{lem:strain}
+$\big|2\int(1-\vartheta)S_{12}\,\psi_y\,\partial_x(\mathcal E_0\phi)\big|\le0.2\mu^2$, where $\vartheta$ is the function of Proposition~\ref{prop:forms} \textup{(i)}.
+\end{lemma}
+
+\begin{proof}
+Integrate by parts in $x$. The integral, with the factor $2$, is
+\[
+ -2\int\mathcal E_0\phi\,\big\{(1-\vartheta)S_{12}\psi_{xy}+\big((1-\vartheta)\partial_xS_{12}-\partial_x\vartheta\,S_{12}\big)\psi_y\big\}.
+\]
+By \eqref{eq:known} and \eqref{eq:phiy} the first part is at most $2\sup|yS_{12}|\cdot4.48\mu\cdot1.001(2/\delta_0)^{1/2}\mu\le0.05\mu^2$. In the second part $|\partial_x\vartheta|\le1.875/(r\ln100)$. For the wake part of $S_{12}$ we insert $|\psi_y|\le|m|+2^{-1/2}\max(|y|,Y)^{1/2}N$ and use $\|\mathcal E_0^{1/2}\phi/y\|_2\le4.48\mu$. There remain one-dimensional integrals in $x$ of the bounds \eqref{eq:wake} times $\mathcal E_0^{1/2}|m|$ or $\mathcal E_0^{1/2}N$. They converge because $\mathcal E_0\sim r^{0.8}$, and they are at most $0.0091\mu$. This gives $2\cdot4.48\cdot0.0091\mu^2\le0.082\mu^2$. For the potential part we use $\|\mathcal E_0^{1/2}\phi/r\|_2\le2.24\mu$ and \eqref{eq:psiy}. It is at most $0.043\mu^2$.
+\end{proof}
+
+The products of $u$ with $v_s$ are not in $L^2$, but only just. Let
+\[
+ v_s=(a,b),\qquad a=\psi_y-\partial_y(\mathcal E_0\phi),\qquad b=-\psi_x+\partial_x(\mathcal E_0\phi)
+\]
+be the steady part of $v=Jz$ for $r\ge R_2$. (The factor $1/(1-0.003)$ of $J$ and the products with $\tilde U$, which is smaller than $10^{-12}$ there, are covered by the rounding of the constants below.) In the stress $u\otimes v_s+v_s\otimes u$ we subtract the multiple $2u_2b$ of the unit matrix, which is a pressure. What is left has the entries $2(u_1a-u_2b)$, $u_2a+u_1b$ and $0$.
+
+\begin{lemma}\label{lem:wake}
+Let $\mathcal T$ be the symmetric tensor with $\mathcal T_{11}=2(1-K)(u_1a-u_2b)$, $\mathcal T_{12}=(1-K)(u_2a+u_1b)$ and $\mathcal T_{22}=0$. Then $\mathcal T=\mathcal T'+\mathcal T''$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\|\mathcal T'_{11}\|_2\le2\mu$, $\|\partial_y\mathcal T'_{11}\|_2\le0.01(\|\nabla v_s\|_2+10\mu)$ and $\sqrt2\,\|\mathcal T'_{12}\|_2\le1.7\mu$.
+\item $\operatorname{div}\mathcal T''$ is a force $f$ with $\|f_1\|_{1,2}\le1.26\mu$ and $\|f_2\|_{1,2}\le0.06\mu$.
+\item The solution $V$ of \eqref{eq:oseen} with the right side $\operatorname{div}\mathcal T''$ satisfies $\big(\int\sup_y|V_2|^2dx\big)^{1/2}\le1.4\mu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We take $\mathcal T''_{11}=2(1-K)u_1\psi_y$ and $\mathcal T''_{12}=(1-K)u_2^p\psi_y$.
+
+(i) The largest part of $\mathcal T'_{11}$ is $-2(1-K)u_1\partial_y(\mathcal E_0\phi)$. Since $\int\phi^2d\theta\le\int\phi_\theta^2d\theta$ on half circles and $r\mathcal E_0'\le0.83\mathcal E_0$, we have $\|\mathcal E_0^{-1/2}\nabla(\mathcal E_0\phi)\|_2\le1.83\|\mathcal E_0^{1/2}\nabla\phi\|_2\le4.1\mu$ for $r>R_2$. The function $|u_1|\mathcal E_0^{1/2}$ is largest at $R_2$, where it is at most $0.234$. So this part is at most $1.92\mu$. The rest is $-2(1-K)u_2b$. Here $\psi_x=(\phi-u_2\psi_y)/(1+u_1)$, and \eqref{eq:phiy}, \eqref{eq:psiy} and $|u_2|\le0.4/r$ show that it is at most $0.05\mu$. In $\mathcal T'_{12}$ the terms are $u_1\partial_x(\mathcal E_0\phi)$, half as large as before; $u_1\psi_x$, for which $|yu_1|\le0.57$ is used together with \eqref{eq:phiy}, and $|u_1u_2|\le1.8\cdot10^{-3}/r$ together with \eqref{eq:psiy}; $u_2^w\psi_y$, for which Lemma~\ref{lem:mean} is used; and $u_2\partial_y(\mathcal E_0\phi)$. Together, with the factor $\sqrt2$, they are at most $1.65\mu$. For the derivative note that $\partial_y^2(\mathcal E_0\phi)=\psi_{yy}-\partial_ya$. So the main part of $\partial_y\mathcal T'_{11}$ is at most $2\sup|u_1|(9.13\mu+\|\partial_ya\|_2)$ with $\sup|u_1|\le0.0044$. In all other terms a derivative falls on $u$ or on $K$, and they are at most $0.01\mu$.
+
+(ii) We have $\partial_x\mathcal T''_{11}=2(1-K)u_1\psi_{xy}+h\psi_y$ with $h=2\partial_x((1-K)u_1)$. By the Cauchy--Schwarz inequality in $x$ and \eqref{eq:known} the first term is at most $0.27\mu$. In the second we insert \eqref{eq:meandiff}:
+\[
+ \|h\psi_y\|_{1,2}\le\int\|h(x,\cdot)\|_2|m(x)|dx+2^{-1/2}\Big(\int\big\|\max(|y|,Y)^{1/2}h(x,\cdot)\big\|_2^2dx\Big)^{1/2}\|N\|_2 .
+\]
+With \eqref{eq:wake}, $|\nabla K|\le1.71/r$ and Lemma~\ref{lem:mean} the wake part of $h$ gives $0.65\mu+0.08\mu$ and the potential part $0.12\mu$. The force that belongs to $\mathcal T''_{12}$ has the components $\partial_y\mathcal T''_{12}$ and $\partial_x\mathcal T''_{12}$. In the same way each is at most $0.06\mu$.
+
+(iii) We treat three parts of $\mathcal T''$ separately. \emph{The potential part.} By \eqref{eq:psiy} the tensors $2(1-K)u_1^p\psi_y$ and $(1-K)u_2^p\psi_y$ have norms at most $30.3\mu$ and $15.2\mu$ in $L^2$. Their derivatives with respect to $y$ are at most $4.2\cdot10^{-4}\mu$ and $2.1\cdot10^{-4}\mu$. So Lemma~\ref{lem:oseen} (ii) and (iii) give at most $0.12\mu$.
+
+\emph{The wake without the mean.} The tensor $2(1-K)u_1^w(\psi_y-m)$ has by \eqref{eq:meandiff} a norm of at most $2^{1/2}\cdot1.41\cdot9.13\mu\le18.3\mu$, and its $y$-derivative is at most $0.18\mu$. So Lemma~\ref{lem:oseen} (iii) gives $\frac12(18.3\cdot0.18)^{1/2}\mu\le0.91\mu$.
+
+\emph{The mean.} Let $H=2(1-K)u_1^wm(x)$. The multiplier that takes $\hat H$ to $\hat V_2$ is $-i\xi_1^2\xi_2/(|\xi|^2(i\xi_1+\nu|\xi|^2))$. Hence $|\hat V_2|\le\min(h^{-1}|\xi_1\hat H|,\frac12|\hat H|)$ with $h=|\xi_2|$, and by Minkowski's inequality
+\[
+ \Big(\int\sup_y|V_2|^2dx\Big)^{1/2}\le\frac1\pi\int_0^\infty\min\Big(\frac1h\|\partial_x\hat H(\cdot,h)\|_{L^2_x},\ \frac12\|\hat H(\cdot,h)\|_{L^2_x}\Big)dh,
+\]
+where the hat now denotes the transform in $y$ only. By \eqref{eq:wake} and Lemma~\ref{lem:mean}
+\[
+ \|\partial_x\hat H(\cdot,h)\|_{L^2_x}\le2\cdot1.41\|m'\|_2+2(0.684+1.71\cdot1.41)\,\|m/x\|_{L^2(x>R_2)}\le0.032\mu .
+\]
+Moreover $|\hat H(x,h)|\le2|m(x)|\min(1.41,17.1/(xh^2))$. With $|m|\le1.85(R_2/x)^{0.15}\mu$ this gives $\frac12\|\hat H(\cdot,h)\|_{L^2_x}\le59h^{-0.7}\mu$, and with $|m|\le1.85\mu$ it gives $\frac12\|\hat H(\cdot,h)\|_{L^2_x}\le0.07h^{-2}\mu$. We use the second bound of the minimum for $h<10^{-11}$ and for $h>2.2$, and the first one between. The sum is at most $(0.10+0.032\ln(2.2\cdot10^{11})+0.04)\mu/\pi\le0.32\mu$.
+\end{proof}

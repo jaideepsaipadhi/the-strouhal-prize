@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\title{A time-periodic flow past a circular cylinder:\\ a computer-assisted proof at Reynolds number $50$}
+\author{Jaideep Sai Padhi\\[2pt]
+\normalsize Purdue University, West Lafayette, Indiana\\
+\normalsize\texttt{jpadhi@purdue.edu}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the two-dimensional Navier--Stokes equations have a time-periodic solution that is not steady and that describes the flow past a circular cylinder in an unbounded fluid at Reynolds number $50$. The proof is computer-assisted. We compute an approximate solution with an error of about $2\cdot10^{-7}$ in a suitable dual norm and show that an exact solution lies next to it. The central step is an inequality for the adjoint of the linearised operator with an explicit multiplier. It holds for all test fields up to $35$ explicit functionals, and it is local, so that it can be proved cell by cell. The slow decay of the steady wake is treated with an estimate for the Oseen equation in which the coordinate in the direction of the stream plays the role of the time. All large computations have been repeated with independent programs.
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_setting}
+\input{sections/03_scheme}
+\input{sections/04_facts}
+\input{sections/05_oseen}
+\input{sections/06_farwake}
+\input{sections/07_abstract}
+\input{sections/08_quadratic}
+\input{sections/09_end}
+\input{sections/10_flow}
+\input{sections/11_solutions}
+\input{sections/12_condition}
+\input{sections/13_forms}
+\input{sections/14_programs}
+
+\section*{Statement on the use of AI}
+The proofs in this paper were developed with Claude (Anthropic), a large language model; the key ideas came mainly from the model. The text was drafted by the model and then revised by the author.
+
+\input{sections/99_references}
+
+\end{document}
