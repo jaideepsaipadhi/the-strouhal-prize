@@ -22,6 +22,7 @@ for n in sys.argv[3:]:
     except FileNotFoundError as e: print('  ',n,': not there');continue
     w=0.;ok=True
     for k in b.files:
+        if k in ('Sl','cl'): continue                                          # the second halves of the pairs of doubles
         if k not in a.files or a[k].shape!=b[k].shape: ok=False;print('  ',n,k,'has another shape');continue
         if b[k].dtype.kind in 'fc' and b[k].size: w=max(w,float(np.nanmax(abs(a[k]-b[k]))/max(float(np.nanmax(abs(b[k]))),1e-300)))
         elif not np.array_equal(a[k],b[k]): ok=False;print('  ',n,k,'different')

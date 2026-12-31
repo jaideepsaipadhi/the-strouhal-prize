@@ -55,5 +55,28 @@ To this 0.65 is added for r > R_e and less than 0.02 for the small terms.
 ## 5. What is still open
 Nothing in the chain of the proof that I know of. Another person should read the paper and run or rewrite the programs.
 
+## 6. The repository (31 December)
+All files of the working folders were compared with the repository by their checksums. The following had been missing and is there now.
+
+- Two pieces of the definitions: the localised part of the steady wake for r < 199,297 as a spline (`data/re50/final/i_wake0.npz`, part of the flow), and the same for T₀ (`tan28_absorbed_104.npz.xz`, part of the solutions).
+- The compiler options of the C programs (`scripts/build.sh`). They were found again by comparing the machine code of newly compiled libraries with the libraries that the proof had used. No kernel of the proof uses `-ffast-math`.
+- The states of the eliminations after every stage, the norms of the solutions on the radial ranges, and 1,168 small files (run scripts, logs, notes, tests).
+
+[`REPRODUCE.md`](REPRODUCE.md) says how to set everything up, how to repeat the short programs with one command (`check_all.py`), and how to run the large ones (`reproduce.sh`).
+
+**Test with a fresh copy.** The repository was cloned from GitHub, and the programs were run with nothing else on the disk.
+
+| repeated from the fresh copy | result |
+|---|---|
+| the 26 programs of `check_all.py --long` | same output as the stored logs |
+| residual of the flow, all harmonics (Proposition 4.1) | same table |
+| one of the 35 solutions, x₂₈ | same bounds up to 10⁻¹⁴ |
+| last step of (A) and of the six quadratic forms, from the stored states | same output |
+| the form `xy` from the beginning | positive; the states after the stages 1 to 4 are identical, after stage 5 they agree up to 2·10⁻⁹ of the largest entry |
+
+Not repeated from the fresh copy: the other 34 solutions, the cells of (A), the other five forms from the beginning, the bounds of the flow on the cells, the functionals, and the second programs.
+
+**One difference was found.** `rig9.py` printed 2.90·10⁻⁸ for harmonic 0 of the flow. The stored log and the paper have 3.33·10⁻⁸. After the run for the flow the program had been improved for the solutions (Section 11 of the paper, the part c cos θ), and the improvement was then also used for the flow. Both numbers are upper bounds. The program now uses for the flow the method of Section 10 again, and the stored log comes out.
+
 ## Files
 `scripts/a923/`: the programs named above, `geo923.py` (the angular map in ball arithmetic), `circles.py` (the size of the jumps in extended precision), `run/` (output). The programs expect the unpacked data of `data/re50/` (see the guides there); the first lines of each program give its arguments.
