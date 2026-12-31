@@ -1,0 +1,2 @@
+NODES=8,12 ANG=1 AMIN=.0025 : 180 x 51 cells, r < 150 : harmonic 0: "|F| >= 5.133e-10"   (120 s)
+NODES=8,12 ANG=1 AMIN=.0025 : 232 x 51 cells, r < 2700 : harmonic 0: "|F| >= 7.948e-10"   (161 s)

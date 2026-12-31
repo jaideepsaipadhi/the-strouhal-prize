@@ -1,0 +1,3 @@
+# usage: solutions.sh ILIST OUT.npz      second upper bound of the residuals of the solutions (921); the settings are those of run915/final/rall5.sh and run919/rall12.sh     env KL = harmonics
+RE=33660220619.366; export CERT=/tmp/w915/tA.npz,/tmp/w915/tF.npz,/tmp/w915/tD.npz,/tmp/w915/tE.npz,/tmp/w915/tZ.npz T=${TT:-2} MESH_=/tmp/w915/rkR3.npy; . /tmp/w915/envr.sh; export WAKE=/tmp/w915/ws28.npz; export ENDS=0:$RE,${ENDS#*,} R0C=$RE M=${MM_:-12} CSO=/tmp/w915/rgcn.so TCACHE=${TC:-/tmp/w917/n/tan28} W0FAR=250,0
+RMAX=${RM_:-$RE} NB=1 GEOC=${GEO_:-/tmp/w915/geoR12d.npz} OPENBLAS_NUM_THREADS=1 python3 ../a921/against_first/solutions.py ${KL:-0,1,2,3,4,5,6,7,8,9,10,11} $1 $2

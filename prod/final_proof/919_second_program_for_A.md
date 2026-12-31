@@ -7,7 +7,7 @@
 Both sides give the same answer as the first program: **34 negative directions, and none left with the 35 functionals.** The second program uses ordinary floating point without error bounds. It is a check, not a replacement for 916.
 
 The check also found two gaps in the other documents. Both are closed, and no stated bound had to be changed.
-- *In 915* a part of the residuals of the 35 solutions had not been counted (§6). R goes from 0.13709 to 0.13710, so R ≤ 0.1371 stays.
+- *In 915* a part of the residuals of the 35 solutions had not been counted (§6). R goes from 0.13709 to 0.13710, so R ≤ 0.1371 stays. (A later correction in 922 makes it 0.1372.)
 - *Between 914 and 915–917:* they use two versions of the flow that differ by about 10⁻¹⁴ far out (§8). A lemma shows that this does not matter.
 
 (Document 920, written on the same day, found a third mistake: a wrong factor in the evaluation of b. The values of b below are the corrected ones.)
@@ -111,11 +111,13 @@ The squares add. So the sum for r < R_e is 0.13151 as before (it changes in the 
 | harmonic | 0 | 1 | 2 | 3 | 4 | 5 | 6–8 |
 |---|---|---|---|---|---|---|---|
 | ‖F(ū)‖, upper bound (914) | 3.4·10⁻⁸ | 1.2·10⁻⁷ | 7.4·10⁻⁸ | 7.5·10⁻⁸ | 7.7·10⁻⁸ | 6.4·10⁻⁸ | 6.4·10⁻⁸ |
-| lower bound | 1.9·10⁻⁸ | 2.1·10⁻⁸ | 3.0·10⁻⁸ | 2.8·10⁻⁸ | 2.9·10⁻⁸ | 2.8·10⁻⁸ | 3.0·10⁻⁸ |
+| lower bound | (noise) | 2.1·10⁻⁸ | 3.0·10⁻⁸ | 2.8·10⁻⁸ | 2.9·10⁻⁸ | 2.8·10⁻⁸ | 3.0·10⁻⁸ |
 | contribution to R, upper bound (915) | 0.109 | 0.027 | 0.009 | 0.019 | 0.003 | 0.064 | 0.008 |
 | lower bound | 0.0084 | 0.0018 | 0.0008 | 0.0003 | 0.0002 | 0.0011 | 0.0003 |
 
-The bounds for R are far from sharp. What is left in the harmonics 1 to 8 are mainly smooth waves from the last steps of the iteration in 915 §2. They vary along r, but they are integrated along θ, because the splines of the solver represent them. This is allowed, and it is good enough: 917 needs R below about 0.26.
+*(Corrected on 30 December.)* The table had the lower bound 1.9·10⁻⁸ for harmonic 0 of the flow. That was rounding noise of the test program: the number grows like 1/h² if the mesh is refined, and the true norm is 4.4·10⁻¹⁰ (921 §6).
+
+The bounds for R are far from sharp; 921 §4 explains why. What is left in the harmonics 1 to 8 are mainly smooth waves from the last steps of the iteration in 915 §2. They vary along r, but they are integrated along θ, because the splines of the solver represent them. This is allowed, and it is good enough: 917 needs R below about 0.26.
 
 ## 7. The residuals at single points
 §6 compares norms. The function under the norm can be compared directly. The programs of 914 and 915 evaluate the residual of the vorticity equation at their Gauss nodes, from formulas with derivatives of the splines and of the angular map. `check_residual.py` evaluates the same equations at the same nodes in a different way: it takes only values of the stream functions, in extended precision, on the cell around the node, and differentiates the interpolating polynomial.
@@ -125,7 +127,7 @@ The bounds for R are far from sharp. What is left in the harmonics 1 to 8 are ma
 
 The difference is measured against the largest residual at the same radius. For each harmonic the median is between 2·10⁻¹² and 4·10⁻⁵, and nine out of ten nodes are below 1.1·10⁻³ (`run/residual_points.txt`). The larger numbers belong to harmonic 0 and to places near the cylinder where the residual is of the size of the rounding errors.
 
-So the functions that 914 and 915 integrate are right. What is left with one program only is the estimate of their dual norms (913), and that is bracketed from below by §6.
+So the functions that 914 and 915 integrate are right. What was left with one program only is the estimate of their dual norms (913). It is bracketed from below by §6, and 921 has now done it a second time from above.
 
 ## 8. One flow in two versions
 In every step ū must be the same function. While reading the data files I noticed that this is not literally so. The difference is in the localised part of the steady wake.
@@ -145,7 +147,7 @@ For r < R₀ the two velocities agree to 10⁻¹⁷. Beyond R₀ the difference 
 The second one is Lemma 4 of 909, which holds for r > R₀ as well. The form at a point is quadratic in the derivatives of ψ and in φ = U·∇ψ (Lemma 1 of 909). So the change is a sum of products of two of these norms. The coefficients are maxima of d, of its strain s, its vorticity w and ∇w, with weights in r and ρ. `twoflows.py` computes them at 196 points of every cell of the spline and adds everything up, including the exact divergence of 909 §7. For r < 9.57·10⁸, where the cells end, the sum is at most 3.1·10⁻⁴(0.3a² + 0.2b²). Two thirds of it come from the term −2∫s₁₂ψ_xψ_y, with sup|s₁₂|rρ^{0.6}E^{−1/2} = 8.7·10⁻⁷. Beyond r = 9.57·10⁸ the estimates of 909, 916 and 917 use the explicit formula anyway. The forms of 917 contain two more kinds of terms, κ_S∫v·Sv and the weighted squares of v = Jz. There d enters through E|s| ≤ 9·10⁻¹¹ and through E^{1/2}∇(d·∇ψ), and both are smaller than the terms above.
 2. The residual of a combination X = Σβ_i^{1/2}c_ix_i with |c| ≤ 1 changes by div(d⊗X + X⊗d). This costs at most 2(ην)^{−1/2}‖d⊗X‖₂. For r > R₀ the steady part of X satisfies ‖X(x,·)‖₂ ≤ 1.7 (917 §3), so its norm up to r = 2.04·10¹¹ is at most 1.1·10⁶. The oscillating part decays like r^{−2} and is negligible. And |d| ≤ 2.5·10⁻¹⁴. ∎
 
-*Consequences.* 917 has to pay for a loss of 2·10⁻³‖z‖_+² in (A) and in the forms M already. Now it is 2.5·10⁻³, and b changes from 9.08·10⁵ to 9.09·10⁵. The stated bound b ≤ 9.13·10⁵ covers both. R is at most 0.137096 + 5·10⁻⁷ < 0.1371. So **the two versions do not change any stated bound.**
+*Consequences.* 917 has to pay for a loss of 2·10⁻³‖z‖_+² in (A) and in the forms M already. Now it is 2.5·10⁻³, and b changes from 9.08·10⁵ to 9.09·10⁵. The stated bound b ≤ 9.13·10⁵ covers both. R is at most 0.137096 + 5·10⁻⁷ < 0.1371. So **the two versions do not change any stated bound.** (922 has new constants. They contain a loss of 3·10⁻³; the additional part comes from 922 §1 (7).)
 
 (The maxima are taken over the 196 points of each cell and not proved between them. There is room: b ≤ 9.13·10⁵ holds for a loss of up to 4·10⁻³, so the change of the forms could be six times larger.)
 

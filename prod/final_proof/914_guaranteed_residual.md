@@ -1,7 +1,7 @@
 # 914 — Guaranteed bounds for the residual of the orbit
 
 **Status.** Lemmas 1–4 are proved by hand. The evaluation is a computer calculation with proved error bounds for the interpolation and the rounding.
-**Result: ‖F(ū)‖_{Z′} ≤ 2.04·10⁻⁷ for the orbit of 913 §6, on the whole exterior and for all harmonics.** The closing inequality with guaranteed constants allows 2.74·10⁻⁷ (917 §8; the first version in 912 §7 had 1.1·10⁻⁶).
+**Result: ‖F(ū)‖_{Z′} ≤ 2.04·10⁻⁷ for the orbit of 913 §6, on the whole exterior and for all harmonics.** The closing inequality with guaranteed constants allows 2.85·10⁻⁷ (922; the first version in 912 §7 had 1.1·10⁻⁶). A second program finds the upper bound 1.55·10⁻⁷ (921).
 
 ## 1. What is guaranteed here, and what is not
 Until now every number in the proof was a floating-point number. This document replaces the first of them: the error ‖F(ū)‖ of the computed orbit. The estimate is that of 913. What is new is that every step from the coefficients of the orbit to the final number comes with a proved error bound.
@@ -127,10 +127,10 @@ In parabolic coordinates x + iy = (s + it)² the explicit wake is 2st + P + L wi
 | 9–11 | | | | | | **1.3·10⁻⁸** |
 | 12–14 | | | | | | **4·10⁻⁹** |
 | 15–17 | | | | | | **1.8·10⁻⁸** |
-| 18–34 (products only) | | | | | | **1.1·10⁻⁸** |
+| 18–34 (products only) | | | | | | **1.2·10⁻⁸** |
 | **all** | | | | | | **2.04·10⁻⁷** |
 
-- The complete output is in `scripts/a908/run914/bounds914.txt`. The run takes 25 minutes on two processor cores.
+- The complete output is in `scripts/a908/run914/bounds914.txt`. `sum914.py` adds the numbers of this output. They are printed with a few digits. In the first version the rounded numbers were added; now each of them is first rounded up (`total914.txt`). The sum goes from 2.035 to 2.036·10⁻⁷. The run takes 25 minutes on two processor cores.
 - Harmonics above 34 do not occur, because the flow has 17.
 - What is left comes from the angular mesh at r = 10 to 30, for the harmonics 1 to 6. With 64 instead of 52 intervals it would fall by a factor of about 8. This is not needed.
 
