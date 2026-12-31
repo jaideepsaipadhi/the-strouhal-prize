@@ -1,0 +1,4 @@
+T_0 , r >= 1.8e+08: s|u1| <= 2.8214 , s^2|u2| <= 0.2420 , r|grad P| <= 0.3184 , |psi| <= 2.0004
+explicit part: r^(1/2)|E| <= 17.725 , r|E_2| <= 24.789 , sup_x |E(x,.)|_2 <= 0.1115
+with the spline part and the factor (1-.003)^(-1/2): r^(1/2)|X_s| <= 36.45 (paper 44) , r|B| <= 35.48 (paper 103) , sup_x |X_s(x,.)|_2 <= 1.6801 (paper 1.7)
+L^4 norm of the explicit part over r > R <= 3.118 ; zeta_4 <= 228.205 , with the factor 228.548 (paper 228.7)

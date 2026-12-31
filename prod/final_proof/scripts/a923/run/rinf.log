@@ -1,0 +1,16 @@
+Cr = 0.165723 , kR = 0.165706 , q2 = 1.02420
+constants: K_1 0.004065 , K_2 0.007074 , K_3 4.53e-05 , K_3e 5.872e-10 , K_3x 1.844e-05 , K_4 1.62e-05 , K_5 2.176e-07 , K_6 0.02252 , K_7 8.244e-06 , K_8 3.322e-06 , K_9 0.00212 , K_e1 1.331e-06 , K_e2 1.065e-06 , K_k 2.457 , K_10 0.0001113 , K_11 3.25e-05 , K_12 8.044e-06 , K_P 0.32 , K_s2 1.125e-07 , K_s3 7.218e-10 , K_s3e 6.155e-15 , K_s5 2.442e-20 , K_s7 2.166e-10 , K_s10 1.773e-09
+D <= 2.45725 b + 0.000496 a , N <= 12.2862 b + 15.0025 a
+Q >= 0.14731 b^2 - 0.40618 ab + 0.67526 a^2
+Q >= .073 (a^2+b^2): True
+Q >= .143 b^2 - .411 ab + .675 a^2: True
+  (A) theta = 0.00546875: Q >= 2.1397e-12 psi^2 = 58.638 (psi/y1)^2 ; the program uses 2.014e-12
+  (A) theta = 1.05: Q >= 1.8155e-15 psi^2 = 1251.7 (psi/y1)^2 ; the program uses 1.64e-15
+  strain theta = 0.00546875: Q >= 4.9298e-12 psi^2 = 135.1 (psi/y1)^2 ; the program uses 4.914e-12
+  strain theta = 1.05: Q >= 4.1999e-15 psi^2 = 2895.8 (psi/y1)^2 ; the program uses 4.033e-15
+  groups theta = 0.00546875: Q >= 5.703e-12 psi^2 = 156.29 (psi/y1)^2 ; the program uses 5.686e-12
+  groups theta = 1.05: Q >= 4.8716e-15 psi^2 = 3358.8 (psi/y1)^2 ; the program uses 4.667e-15
+  xy theta = 0.00546875: Q >= 1.1923e-12 psi^2 = 32.676 (psi/y1)^2 ; the program uses 1.189e-12
+  xy theta = 1.05: Q >= 1.1434e-15 psi^2 = 788.33 (psi/y1)^2 ; the program uses 1.107e-15
+strain: sup |S11| rho^1.2 in the wake 0.002062 , outside r^2 |S11| <= 0.2237 , sigma eh <= 0.005631 ; .028 x strain <= 0.01211 b^2 + 0.02510 ab + 0.01350 a^2
+strain term <= .025 b^2 + .026 a^2: True (43s)

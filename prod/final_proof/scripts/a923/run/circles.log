@@ -1,0 +1,4 @@
+harmonic 0, r = 199296.8: sup |J0| 9.8e-14 , |J1| 3.0e-11 , |J2| 2.7e-07 , |J0_tt| 2.3e-05 ; jump of the vorticity at most 1.1e-15
+harmonic 1, r = 2600.313: sup |J0| 2.2e-14 , |J1| 3.2e-14 , |J2| 9.9e-11 , |J0_tt| 5.8e-12 ; jump of the vorticity at most 1.6e-17
+harmonic 2, r = 1100.472: sup |J0| 1.9e-17 , |J1| 2.5e-17 , |J2| 5.0e-13 , |J0_tt| 5.0e-14 ; jump of the vorticity at most 5.0e-19
+harmonic 3, r = 700.072: sup |J0| 3.3e-19 , |J1| 5.2e-19 , |J2| 1.9e-15 , |J0_tt| 6.0e-17 ; jump of the vorticity at most 4.1e-21

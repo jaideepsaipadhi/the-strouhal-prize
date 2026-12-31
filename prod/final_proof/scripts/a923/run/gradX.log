@@ -1,0 +1,7 @@
+coefficients (35, 1293, 113) float64 , radial knots 1283 1 .. 2.03632e+11
+cells from r = 12320.3 (0s)
+norms over both half planes: tt 4.589 tt01 0.05459 rt11 0.0001699 rt02 0.004013 rt01 0.004968 t 0.009356 rr20 4.262e-06 rr11 7.17e-06 rr02 2.104e-05 rr01 0.0005266 r10 1.014e-05 r01 0.0001039 ; rounding 5.1e-11 (115s)
+norms over both half planes: tt 0.3718 tt01 0.01158 rt11 1.135e-06 rt02 2.926e-06 rt01 4.293e-06 t 7.385e-06 rr20 1.138e-08 rr11 2.06e-09 rr02 9.077e-09 rr01 1.334e-07 r10 3.615e-09 r01 1.897e-08 ; rounding 3.1e-12 (115s)
+spline part: |D^2 S| <= 4.6703 for r < 1.8e8 , 0.3834 beyond
+T_0 for r > 1.8e8: s|u1| <= 2.822 , s^2|u2| <= 0.242 , r|D P| <= 0.3184 , |psi| <= 2.001 ; a = (sum beta a_i^2)^(1/2) = 6.2811 ; |D^2 T_0|_2 <= 0.06098
+explicit part: 0.4714 ; together |grad X_s|_2 <= 4.7479 (127s)
