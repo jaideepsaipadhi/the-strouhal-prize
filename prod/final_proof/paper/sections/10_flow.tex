@@ -1,84 +1,215 @@
 \section{The approximate flow and its residual}\label{sec:flow}
 
-\subsection{The flow}\label{sec:flowdef}
-The approximate flow is a definite function: all knots, coefficients and constants are floating-point numbers and are taken as exact rational numbers. We describe its stream function $\Psi=\sum\Psi_ke^{ik\tau}$ in the upper half plane.
+In this section we describe the flow $U$ and prove Proposition~\ref{prop:F}. Let $\Psi=\sum_k\Psi_ke^{ik\tau}$ be the stream function of $U$. By the symmetry it is enough to describe it in the upper half plane. The letter $\psi$ is the stream function of a test field.
 
-\emph{The angular map.} We use the coordinates $\rho=\ln r$ and $x\in[0,1]$, where from now on $x$ no longer denotes the Cartesian coordinate, and $\theta=\Theta(\rho,x)$ with
+\subsection*{Coordinates}
+We use $\rho=\ln r$ and an angular variable $\alpha\in[0,1]$. The angle is $\theta=\Theta(\rho,\alpha)$ with
 \[
- \Theta(\rho,x)=C(\rho)\Big[(1-d)x+d\,\frac{\sinh(\gamma x)}\gamma\Big],\quad C^{-2}=\frac1{2.2^2}+\frac{r^2}{4(r+100)},\quad d=0.02,
+ \Theta(\rho,\alpha)=C(\rho)\Big[(1-d)\alpha+d\,\frac{\sinh(\gamma\alpha)}\gamma\Big],\qquad C^{-2}=\frac1{2.2^2}+\frac{r^2}{4(r+100)},
 \]
-and $\gamma(\rho)>0$ is defined by $\Theta(\rho,1)=\pi$. So the spacing of a uniform mesh in $x$ is almost uniform for $|y|<(r+100)^{1/2}$ and grows geometrically outside.
+and $d=0.02$. Here $\gamma(\rho)>0$ is defined by $\Theta(\rho,1)=\pi$. A uniform mesh in $\alpha$ is almost uniform in $\theta$ for $|y|<(r+100)^{1/2}$, and outside of this region its cells grow geometrically.
 
-\emph{The harmonics.} For $1\le k\le17$ and $r<R^{(k)}$ the function $\Psi_k$ is a tensor product spline of degree $11$ in $(\rho,x)$. The radii $R^{(k)}$ decrease from $R^{(1)}=2{,}600$ to $R^{(17)}=78$. For $r>R^{(k)}$ the function $\Psi_k$ is zero if $k\ge4$, and for $k\le3$ it is a sum of a few potentials $c_nr^{-n}\cos n\theta$ (odd $k$) or $c_nr^{-n}\sin n\theta$ (even $k$). An oscillating force on the cylinder always leaves such a dipole in the far field. For $k=0$ and $r<R^{(0)}=201{,}300$
-\[
- \Psi_0=(r-3r^{-3}+2r^{-5})\sin\theta+\kappa_1'P_1+\kappa_2'P_2-\Pi(\rho)(1-x)+\text{spline of degree }11 .
-\]
-Here $P_1+P_2$ is the potential part of the explicit wake described below, $\kappa_i'$ are switches of the form $\frac12\operatorname{erfc}(-\beta\ln(r/r_i))$ at $r_1=45$ and $r_2=600$, and $\Pi$ is the value of $\kappa_1'P_1+\kappa_2'P_2$ at $\theta=0$. For $r>R^{(0)}$ the steady flow is the explicit wake itself. At $r=R^{(k)}$ the two formulas for $\Psi_k$ do not agree exactly. There a small correction is added on $R^{(k)}<r<eR^{(k)}$ that makes $\Psi_k$ and its first derivatives continuous. The second derivatives keep tiny jumps.
+\subsection*{The harmonics}
+All knots, coefficients and constants below are floating-point numbers. We take them as exact rational numbers. So $U$ is a definite function, and it does not matter how it was computed. (It was computed with Newton's method.) The data are in \cite{repo}.
 
-\emph{The explicit wake.} Let $x+iy=(\sigma+it)^2$ in Cartesian coordinates, so that $t=0$ on the axis behind the cylinder. We take
-\[
- \Psi_0=2\sigma t+\mathcal P+\sum_{n,j}\sigma^{-n}(\ln\sigma)^j\ell_{nj}(t),
-\]
-where $\mathcal P$ is a finite sum of real or imaginary parts of $c\,(\sigma+it)^{-n}(\ln(\sigma+it)-i\frac\pi2)^j$ and the $\ell_{nj}$ vanish for $t>8\sqrt\nu$. If this is inserted into the vorticity equation and ordered by powers of $\sigma$, one obtains a sequence of linear ordinary differential equations for the $\ell_{nj}$. The first one gives $\ell_{00}=-p_0\operatorname{erfc}(t/\sqrt\nu)$, the classical wake. In every even order there is one solvability condition, which is met by a power of $\ln\sigma$, and one free constant. The potentials in $\mathcal P$ are determined by the condition that $\Psi_0$ vanishes on the axis. We use the orders $n\le8$. The five free constants were fitted in the computation of the flow; $-2p_0=1.40515$ is the drag coefficient.
-
-The flow was computed with Newton's method. How this was done does not matter for the proof.
-
-\subsection{The strong form}
-Fix a harmonic $k$. For a test field $z=\nabla^\perp\zeta$ let $F^+(z)$ be half of the pairing, the integral over the upper half plane. Let $\varrho_k$ be harmonic $k$ of $\bar\Omega\partial_\tau W+U\cdot\nabla W-\nu\Delta W$ and $g=\varrho_kr^2\Theta_x$. In the coordinates $(\rho,x)$ the nonlinear term is a determinant, so that $\Theta$ drops out of it, and $g$ is an explicit expression in $\Psi$, $r^2W$ and their derivatives up to the second order.
-
-The approximate vorticity does not satisfy the symmetry conditions on the axis exactly, because splines in $x$ do not know about them. This leaves terms on the axis. Integration by parts gives for $r<R^{(k)}$, up to terms on the circle $r=R^{(k)}$ that are treated later,
-\begin{equation}\label{eq:strong}
- F^+=\iint g\,\zeta\,d\rho\,dx+\begin{cases}\displaystyle\nu\int\big(W_k\zeta_\theta|_{\theta=0}-W_k\zeta_\theta|_{\theta=\pi}\big)d\rho&(k\text{ even}),\\[8pt]\displaystyle-\int\big(q_k\zeta|_{\theta=0}-q_k\zeta|_{\theta=\pi}\big)d\rho-\nu c\int_0^\pi\partial_\rho W_k|_{\rho=0}\,d\theta&(k\text{ odd}),\end{cases}
-\end{equation}
-where $q_k=\nu\partial_\theta W_k+\sum_{l\text{ even}}W_l\,\partial_\rho\Psi_{k-l}$, and $c$ is the value of $\zeta$ on the wall.
-
-\subsection{Two integrations}
-Since the flow solves the discrete equations of Galerkin's method very accurately, $g$ is not small but oscillates with the period of the mesh. We integrate it twice before the norm is taken. Let $n,t$ now denote the unit vectors in the directions $r$ and $\theta$, and put
-\[
- \mathbf v=n+\Theta_\rho t,\qquad\mathbf a=(1-\Theta_\rho^2)n+(2\Theta_\rho+\Theta_{\rho\rho})t,\qquad r\mathbf a_3=\partial_\rho(r\mathbf a).
-\]
-These are $\partial_\rho X/r$ and $\partial_\rho^2X/r$ for the position $X(\rho,x)$.
-
-Let $\mathcal B$ be the space of splines of degree $11$ in $\rho$ on the mesh of harmonic $k$ that vanish of second order at the end $R^{(k)}$ and satisfy the conditions on the wall, and let $\mathsf P$ be the $L^2(d\rho)$ projection onto $\mathcal B$, for each $x$. Then $(1-\mathsf P)g=\partial_\rho^2\mathsf R_1$ with a function $\mathsf R_1$ that is orthogonal to all splines of degree $9$, and we put $\mathsf P g\,dx=\partial_\theta^2\mathsf R_2\,d\theta$, where the constants of integration are chosen such that
-\[
- \mathsf R_2=-\nu W_k\ \text{ on the axis ($k$ even)},\qquad\partial_\theta\mathsf R_2=-q_k\ \text{ on the axis and }\int_0^\pi\mathsf R_2d\theta=0\ \text{ ($k$ odd)}.
-\]
-Let $\partial_\rho\mathsf S_1=\mathsf R_1$ and $\partial_\theta\mathsf S_2=\mathsf R_2$, with $\mathsf S_1=0$ at $R^{(k)}$ and $\mathsf S_2=0$ on the axis for odd $k$.
-
-\begin{lemma}\label{lem:two}
-Up to the terms on the circle $r=R^{(k)}$,
+For $1\le k\le17$ and $r<R^{(k)}$ the function $\Psi_k$ is a tensor product spline of degree $11$ in $(\rho,\alpha)$, with $52$ equal intervals in $\alpha$. The radii $R^{(1)},\dots,R^{(17)}$ are
 \begin{gather*}
- F^+(z)=\int\mathsf M:D^2\zeta\,dA-\iint\mathsf S_1\,r\mathbf a_3\cdot\nabla\zeta\,d\rho\,dx+\iint\mathsf S_2\,\partial_\theta\zeta\,d\rho\,d\theta,\\
- \mathsf M=\Theta_x^{-1}\big(\mathsf R_1\,\mathbf v\otimes\mathbf v-\mathsf S_1\operatorname{sym}(\mathbf a\otimes\mathbf v)\big)+\mathsf R_2\,t\otimes t+\mathsf S_2\operatorname{sym}(n\otimes t).
+ 2{,}600,\ 1{,}100,\ 700,\ 470,\ 355,\ 275,\ 235,\ 200,\ 160,\ 140,\\
+ 125,\ 115,\ 105,\ 95,\ 92,\ 85,\ 78,
 \end{gather*}
-Hence $|F^+(z)|\le\|\mathsf M\|_2\|\nabla z\|_2$ plus terms of lower order.
+rounded to integers. For $r>R^{(k)}$ the function $\Psi_k$ is zero if $k\ge4$. For $k\le3$ it is a sum of a few potentials $c_nr^{-n}\cos n\theta$ (odd $k$) or $c_nr^{-n}\sin n\theta$ (even $k$). An oscillating force on the cylinder always leaves such a dipole in the far field.
+
+For $k=0$ and $r<R^{(0)}=199{,}297$ we have
+\[
+ \Psi_0=(r-3r^{-3}+2r^{-5})\sin\theta+\kappa_1'P_1+\kappa_2'P_2-\Pi(\rho)(1-\alpha)+\text{spline of degree }11,
+\]
+with $104$ intervals in $\alpha$. Here $P_1+P_2$ is the potential part of the explicit wake that is described below. The $\kappa_i'$ are switches of the form $\frac12\erfc(-\beta_i'\ln(r/r_i'))$ at $r_1'=45$ and $r_2'=600$, and $\Pi$ is the value of $\kappa_1'P_1+\kappa_2'P_2$ at $\theta=0$. For $r>R^{(0)}$ the steady flow is the explicit wake itself.
+
+At $r=R^{(k)}$, $k\le3$, the two formulas for $\Psi_k$ do not agree exactly. Let $J_0(\theta)$ and $J_1(\theta)$ be the differences of $\Psi_k$ and of $\partial_\rho\Psi_k$, inside minus outside. For $0<s=\ln(r/R^{(k)})<1$ we add $J_0(1+2s)(1-s)^2+J_1s(1-s)^2$ to the formula outside. Then $\Psi_k$ and its first derivatives are continuous. The second derivatives keep tiny jumps.
+
+\subsection*{The explicit wake}
+Let $x+iy=(s+it)^2$ in Cartesian coordinates, so that $t=0$ on the axis behind the cylinder, $y=2st$ and $r=s^2+t^2$. The steady vorticity equation is
+\begin{equation}\label{eq:parab}
+\begin{gathered}
+ E:=\Psi_tW_s-\Psi_sW_t-\nu(W_{ss}+W_{tt})=0,\\
+ W=-\frac{\Psi_{ss}+\Psi_{tt}}{4(s^2+t^2)} .
+\end{gathered}
+\end{equation}
+We take
+\begin{equation}\label{eq:wakeform}
+ \Psi_0=2st+\mathcal P+\sum_{n,j}s^{-n}(\ln s)^j\ell_{nj}(t)
+\end{equation}
+with $0\le n\le8$, and $j=0$ if $n=0$. Here $\mathcal P$ is a finite sum of real parts (for odd $n$) or imaginary parts (for even $n$) of $c\,(s+it)^{-n}(\ln(s+it)-i\frac\pi2)^j$ with real numbers $c$. Such a function is harmonic, and it vanishes on the axis in front of the cylinder, where $s=0$. The first function is
+\[
+ \ell_{00}=-p_0\erfc(t/\sqrt\nu),\qquad -2p_0=1.40515 .
+\]
+This is the classical wake, and $-2p_0$ is the drag coefficient. The other $\ell_{nj}$ are explicit polynomials for $0\le t\le8\sqrt\nu$. They vanish for larger $t$, and four derivatives are continuous there. We have $\mathcal P+\sum s^{-n}(\ln s)^j\ell_{nj}(0)=0$, so $\Psi_0=0$ on the axis. (To be precise, $\ell_{00}$ is multiplied by a smooth function that is $1$ for $t<8\sqrt\nu$ and $0$ for $t>8.02\sqrt\nu$. There $\erfc(t/\sqrt\nu)<10^{-28}$, so no number below is affected.)
+
+These functions were found as follows. If \eqref{eq:wakeform} is inserted into \eqref{eq:parab} and ordered by powers of $s$, one gets a sequence of linear ordinary differential equations for the $\ell_{nj}$. In every even order there is one solvability condition, which is met by a power of $\ln s$, and one free constant. The free constants were fitted in the computation of the flow. For the proof this does not matter, because we estimate the residual of \eqref{eq:wakeform}.
+
+\subsection*{The strong form}
+Let $\mathbb H$ be the upper half plane without the disc, and let $f_k$ be harmonic $k$ of $UW$. For a function $\psi$ on $\mathbb H$ let
+\begin{equation}\label{eq:Fplus}
+ F_k^+(\psi)=\int_{\mathbb H}\big\{ik\bar\Omega W_k\psi-f_k\cdot\nabla\psi-\nu W_k\Delta\psi\big\}\,dx\,dy .
+\end{equation}
+Let $z\in\D$ have harmonic $k$ only, with the stream function $\psi e^{-ik\tau}$ plus its conjugate, or $\psi$ for $k=0$. Then
+\[
+ F(z)=4\operatorname{Re}F_k^+(\psi)\quad(k\ge1),\qquad F(z)=2F_0^+(\psi)\quad(k=0).
+\]
+Indeed $U\cdot\nabla U$ is the sum of a gradient and of $W(-U_2,U_1)$, and $W(-U_2,U_1)\cdot\nabla^\perp\psi=-WU\cdot\nabla\psi$. The viscous term is $\nu\langle\nabla U,\nabla z\rangle=\nu\langle W,\omega(z)\rangle$, and in the time derivative we integrated by parts. The two half planes contribute the same by \eqref{eq:sym}. We have $\psi=0$ on the axis if $k$ is even, and $\psi_\theta=0$ on the axis if $k$ is odd. On the wall $\nabla\psi=0$ and $\psi=c$ is constant, with $c=0$ for even $k$. For odd $k$ we may add a constant to $\psi$, and we choose it such that the mean of $\psi$ over the half circle $r=R^{(k)}$ is zero.
+
+Let $\varrho_k=ik\bar\Omega W_k+\Div f_k-\nu\Delta W_k$, let $w_k=r^2W_k$ and $g_k=r^2\Theta_\alpha\varrho_k$. With derivatives in $(\rho,\alpha)$ we have
+\begin{align*}
+ g_k={}&ik\bar\Omega\,\Theta_\alpha w_k+r^{-2}\sum_l\big\{\Psi_{l,\alpha}(w_{k-l,\rho}-2w_{k-l})-\Psi_{l,\rho}w_{k-l,\alpha}\big\}\\
+ &-\nu r^{-2}\Theta_\alpha\big\{\mathsf Lw_k-4(w_{k,\rho}-\Theta_\rho\Theta_\alpha^{-1}w_{k,\alpha})+4w_k\big\},
+\end{align*}
+where $\mathsf L=\partial_\rho^2+\partial_\theta^2$, expressed in $(\rho,\alpha)$, and $w_k=-\mathsf L\Psi_k$. The nonlinear term is a determinant, so $\Theta$ drops out of it.
+
+The approximate vorticity does not satisfy the conditions of symmetry on the axis exactly, because splines in $\alpha$ do not know about them. This leaves terms on the axis.
+
+\begin{lemma}\label{lem:strong}
+Let $q_k=\nu\partial_\theta W_k+\sum_{l\text{ even}}W_l\,\partial_\rho\Psi_{k-l}$. The integral \eqref{eq:Fplus} over $r<R$ is equal to $\iint g_k\psi\,d\rho\,d\alpha$ plus
+\begin{align*}
+ &\nu\int\big(W_k\psi_\theta|_{\theta=0}-W_k\psi_\theta|_{\theta=\pi}\big)d\rho&&(k\text{ even}),\\
+ &{-}\int\big(q_k\psi|_{\theta=0}-q_k\psi|_{\theta=\pi}\big)d\rho-\nu c\int_0^\pi\partial_\rho W_k|_{\rho=0}\,d\theta&&(k\text{ odd})
+\end{align*}
+plus the terms $-\int_0^\pi\{R(f_k)_r\psi+\nu(W_k\psi_\rho-\psi\,\partial_\rho W_k)\}d\theta$ on the circle $r=R$.
 \end{lemma}
 
 \begin{proof}
-On the wall $\nabla\zeta=0$. If $\zeta=c\ne0$ there, which is possible for odd $k$, subtract $c$ times the sum $\zeta_s$ of the first two radial B-splines. This function is $1$ on the wall with derivative $0$. The number $F^+(\nabla^\perp\zeta_s)$ vanishes up to rounding, by Galerkin's equation for the net swirl; it is computed, and $c$ times this number is added to the terms of lower order. Since $\zeta_s''$ is a spline of degree $9$, $\zeta_s$ does not contribute to the integral with $\mathsf R_1$. So $\iint(1-\mathsf P)g\,\zeta=\iint\mathsf R_1\partial_\rho^2\zeta\,d\rho\,dx$, with the derivative at fixed $x$. By the chain rule $\partial_\rho^2\zeta=r^2D^2\zeta(\mathbf v,\mathbf v)+r\mathbf a\cdot\nabla\zeta$. In the last term write $\mathsf R_1=\partial_\rho\mathsf S_1$ and integrate by parts once more:
-\[
- \iint\mathsf R_1\,r\mathbf a\cdot\nabla\zeta=-\iint\mathsf S_1\big(r^2D^2\zeta(\mathbf a,\mathbf v)+r\mathbf a_3\cdot\nabla\zeta\big).
-\]
-For the second part integrate by parts in $\theta$. The terms on the axis cancel those in \eqref{eq:strong}: for even $k$ the function $\zeta$ vanishes on the axis, and the boundary values of $\mathsf R_2$ cancel the terms with $\nu W_k$; for odd $k$ the function $\zeta_\theta$ vanishes there, and those of $\partial_\theta\mathsf R_2$ cancel the terms with $q_k$. There remains $\iint\mathsf R_2\zeta_{\theta\theta}\,d\rho\,d\theta$, and $\zeta_{\theta\theta}=r^2D^2\zeta(t,t)-r\zeta_r$. In the last term $\mathsf R_2=\partial_\theta\mathsf S_2$, and $\partial_\theta\zeta_r=rD^2\zeta(n,t)+\zeta_\theta/r$. The boundary terms vanish, because $\zeta_r=0$ on the axis for even $k$ and $\mathsf S_2=0$ there for odd $k$. Finally $dA=r^2\Theta_xd\rho\,dx=r^2d\rho\,d\theta$ and $|D^2\zeta|=|\nabla z|$.
+We integrate by parts:
+\begin{align*}
+ -\int f_k\cdot\nabla\psi&=\int\psi\Div f_k-\oint\psi f_k\cdot n\,ds,\\
+ -\nu\int W_k\Delta\psi&=-\nu\int\psi\Delta W_k-\nu\oint(W_k\partial_n\psi-\psi\,\partial_nW_k)ds .
+\end{align*}
+On the wall $U=0$ and $\nabla\psi=0$, so only the term with $c$ is left. On the axis the outer normal is $-e_2$. If $k$ is even, then $\psi=0$ there, and what is left is $\nu\int W_k\psi_y\,dx$. If $k$ is odd, then $\psi_y=0$, and what is left is $\int\psi\{(f_k)_2-\nu\partial_yW_k\}dx$. Here $(f_k)_2=-\sum_lW_l\partial_x\Psi_{k-l}$, and only even $l$ contribute, because $\Psi_m=0$ on the axis for even $m$. In both cases we express the derivatives by $\partial_\rho$ and $\partial_\theta$, where $\partial_y=\pm r^{-1}\partial_\theta$ and $\partial_x=\pm r^{-1}\partial_\rho$ at $\theta=0$ and $\theta=\pi$.
 \end{proof}
 
-The proof uses no property of the flow. In particular $\mathsf Pg$ may be replaced by any other function of the form $\sum B_i(\rho)p_i(x)$; a poor choice only makes the bound larger. This is important, because the coefficients $p_i$ come from a floating-point computation.
-
-\subsection{The other parts}
-\emph{Beyond $R^{(k)}$.} For $k\ge1$ and $r>R^{(k)}$ harmonic $k$ of the flow is a potential flow or zero, and the residual is the divergence of $f_k=\sum_l(U-e_1)_lW_{k-l}$. The same holds for $18\le k\le34$ and all $r$. This part contributes at most $2C_0^{-1/2}\|f_k\|_2$, with the norm over the half plane. On the circle $r=R^{(k)}$ there remains $\int(e_1'\zeta-e_0'\partial_\rho\zeta)dx$ with known functions. It is estimated with $\int_{r=R}|z|^2ds\le(C_0\eta\nu)^{-1/2}(\eta\nu\|\nabla z\|_2^2+C_0\|z\|_2^2)$.
-
-\emph{Lower order terms.} The terms in Lemma~\ref{lem:two} that contain $\nabla\zeta$ are paired with $C_0^{1/2}\|z\|_2$ if $k\ge1$. For $k=0$ Hardy's inequality $\|z/(r(1+\ln r))\|_2\le2\|\nabla z\|_2$ is used. These terms are small.
-
-\emph{The jumps.} The corrections at $r=R^{(k)}$ are treated as a perturbation $w'$ of the flow. It changes the residual by at most $(4/\eta\nu)^{1/2}(2.02\|w'\|_2+\nu\|\omega(w')\|_2)+2C_0^{-1/2}k\bar\Omega\|w'\|_2$, and this is less than $10^{-9}$.
-
-\emph{Together} one gets
+\subsection*{Two integrations}
+The flow solves the discrete equations of Galerkin's method very accurately. Therefore $g_k$ is not small, but it oscillates with the period of the mesh. We integrate it twice before we take the norm. Let $\mathbf n,\mathbf t$ be the unit vectors in the directions $r$ and $\theta$, and put
 \[
- \|F_k\|_{W'}\le\Big(\frac4{\eta\nu}\|\mathsf M\|_2^2+\frac4{C_0}(\cdots)^2\Big)^{1/2}+(\text{circle})\quad(k\ge1),\qquad\|F_0\|_{W'}\le\Big(\frac2{\eta\nu}\Big)^{1/2}\|\mathsf M\|_2+\cdots ,
+ \mathbf v=\mathbf n+\Theta_\rho\mathbf t,\qquad\mathbf a=(1-\Theta_\rho^2)\mathbf n+(2\Theta_\rho+\Theta_{\rho\rho})\mathbf t,\qquad r\mathbf a_3=\partial_\rho(r\mathbf a).
 \]
-where the factors $4$ and $2$ come from the normalisation of the harmonics and from the half plane. The harmonics are orthogonal in $\|\cdot\|_W$, so $\|F\|_{W'}^2\le\sum_k\|F_k\|_{W'}^2$.
+Then $r\mathbf v$ and $r\mathbf a$ are the first two derivatives with respect to $\rho$ of the position, at fixed $\alpha$.
 
-\subsection{Interpolation and rounding}\label{sec:interp}
-The knots of all harmonics are nested. On each cell of the common mesh, which has $2{,}569\times104$ cells, every spline is one polynomial and all other functions are analytic. On every cell $g$ is evaluated at $16\times16$ Gauss nodes and replaced by the interpolating polynomial.
+Let $R=R^{(k)}$. Let $\mathcal B$ be the space of splines of degree $11$ in $\rho$ on the mesh of harmonic $k$ that vanish on the wall together with the first derivative, and that vanish at $R$ together with the first ten derivatives. For each $\alpha$ let $\mathsf Pg$ be the $L^2(d\rho)$ projection of $g=g_k(\cdot,\alpha)$ onto $\mathcal B$. We choose functions $\mathsf R_1,\mathsf S_1$ with
+\[
+ \partial_\rho^2\mathsf R_1=(1-\mathsf P)g,\qquad\partial_\rho\mathsf S_1=\mathsf R_1,\qquad\mathsf S_1=0\ \text{ at }r=R,
+\]
+and functions $\mathsf R_2,\mathsf S_2$ of $(\rho,\theta)$ with
+\[
+ \partial_\alpha\partial_\theta\mathsf R_2=\mathsf Pg,\qquad\partial_\theta\mathsf S_2=\mathsf R_2 .
+\]
+The function $\mathsf R_1$ is determined up to a linear function of $\rho$, which we choose such that the weighted norm $\|r\mathsf R_1\|$ is as small as possible. For $\mathsf R_2$ we prescribe
+\begin{equation}\label{eq:R2}
+\begin{aligned}
+ &\mathsf R_2=-\nu W_k\text{ for }\theta=0\text{ and }\theta=\pi&&(k\text{ even}),\\
+ &\partial_\theta\mathsf R_2=-q_k\text{ for }\theta=0\text{ and }\theta=\pi,\quad\textstyle\int_0^\pi\mathsf R_2d\theta=0&&(k\text{ odd}).
+\end{aligned}
+\end{equation}
+For odd $k$ this requires $\int_0^1\mathsf Pg\,d\alpha=q_k|_{\theta=0}-q_k|_{\theta=\pi}$. The difference of the two sides is a tiny function of $\rho$. We subtract it from $\mathsf Pg$ and add it to the defect that is treated below. For odd $k$ we take $\mathsf S_2=0$ on the axis.
+
+\begin{lemma}\label{lem:two}
+Let $\mathsf M$ be the symmetric matrix function
+\[
+ \mathsf M=\Theta_\alpha^{-1}\big(\mathsf R_1\,\mathbf v\otimes\mathbf v-\mathsf S_1\sym(\mathbf a\otimes\mathbf v)\big)+\mathsf R_2\,\mathbf t\otimes\mathbf t+\mathsf S_2\sym(\mathbf n\otimes\mathbf t).
+\]
+Then the integral \eqref{eq:Fplus} over $r<R$ is equal to
+\begin{align*}
+ &\int\mathsf M:D^2\psi\,dx\,dy-\iint\mathsf S_1\,r\mathbf a_3\cdot\nabla\psi\,d\rho\,d\alpha+\iint\mathsf S_2\,\psi_\theta\,d\rho\,d\theta+c\,\varpi_k\\
+ &\qquad+\int_0^1\big(\partial_\rho\mathsf R_1\,\psi-\mathsf R_1\,\partial_\rho\psi\big)\big|_{r=R}\,d\alpha
+\end{align*}
+plus the terms of Lemma~\ref{lem:strong} on the circle $r=R$. Here $\partial_\rho\psi$ is the derivative at fixed $\alpha$, and
+\[
+ \varpi_k=-\int_0^1\partial_\rho\mathsf R_1|_{\rho=0}\,d\alpha-\nu\int_0^\pi\partial_\rho W_k|_{\rho=0}\,d\theta .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We integrate $\iint(1-\mathsf P)g\,\psi$ twice by parts in $\rho$ at fixed $\alpha$. On the wall $\psi=c$ and $\partial_\rho\psi=0$. So we get $\iint\mathsf R_1\partial_\rho^2\psi$, the first part of $c\,\varpi_k$, and the terms with $\mathsf R_1$ on the circle. By the chain rule
+\[
+ \partial_\rho^2\psi=r^2D^2\psi(\mathbf v,\mathbf v)+r\mathbf a\cdot\nabla\psi .
+\]
+In the last term we write $\mathsf R_1=\partial_\rho\mathsf S_1$ and integrate by parts once more. There are no boundary terms, because $\nabla\psi=0$ on the wall and $\mathsf S_1=0$ at $R$. Hence
+\[
+ \iint\mathsf R_1\,r\mathbf a\cdot\nabla\psi=-\iint\mathsf S_1\big(r^2D^2\psi(\mathbf a,\mathbf v)+r\mathbf a_3\cdot\nabla\psi\big).
+\]
+
+\emph{Step 2.} For the second part we integrate by parts in $\theta$:
+\[
+ \int_0^1\mathsf Pg\,\psi\,d\alpha=\big[\partial_\theta\mathsf R_2\,\psi-\mathsf R_2\psi_\theta\big]_{\theta=0}^{\theta=\pi}+\int_0^\pi\mathsf R_2\psi_{\theta\theta}\,d\theta .
+\]
+By \eqref{eq:R2} the boundary terms cancel the terms on the axis in Lemma~\ref{lem:strong}. For even $k$ the function $\psi$ vanishes on the axis and only $\mathsf R_2\psi_\theta$ matters. For odd $k$ the function $\psi_\theta$ vanishes there and only $\partial_\theta\mathsf R_2\,\psi$ matters. Next $\psi_{\theta\theta}=r^2D^2\psi(\mathbf t,\mathbf t)-r\psi_r$. In the last term $\mathsf R_2=\partial_\theta\mathsf S_2$, and
+\[
+ r\,\partial_\theta\psi_r=r^2D^2\psi(\mathbf n,\mathbf t)+\psi_\theta .
+\]
+The boundary terms vanish. For even $k$ we have $\psi_r=0$ on the axis. For odd $k$ we have $\mathsf S_2=0$ there, at $\theta=\pi$ because the integral of $\mathsf R_2$ is zero.
+
+\emph{Step 3.} Finally $dx\,dy=r^2\Theta_\alpha d\rho\,d\alpha=r^2d\rho\,d\theta$. We collect the terms.
+\end{proof}
+
+The proof uses no property of the flow. In particular $\mathsf Pg$ may be replaced by any other function. A poor choice only makes the bound larger. This is important, because $\mathsf Pg=\sum_iB_i(\rho)p_i(\alpha)$ with coefficients $p_i$ that come from a floating-point computation.
+
+\subsection*{The inequalities that are used}
+In the next lemma all norms are over $\mathbb H$, and $z=\nabla^\perp\psi$.
+
+\begin{lemma}\label{lem:ineq}
+\textup{(a)} For $R\ge1$ we have
+\begin{gather*}
+ \int_0^\pi|z(R,\theta)|^2R\,d\theta\le2\|z\|_2\|\nabla z\|_2,\qquad\int_0^\pi|z(R,\theta)|^2d\theta\le\ln R\,\|\nabla z\|_2^2,\\
+ \int_1^\infty|z(r,0)|^2dr\le\pi^{-1}\|z\|_2^2+2\|z\|_2\|\nabla z\|_2 .
+\end{gather*}
+
+\textup{(b)} $\|z/(r(1+\ln r))\|_2\le2\|\nabla z\|_2$. If $\psi=0$ on the axis, then also
+\begin{gather*}
+ \iint\frac{\psi^2}{\min(1,4\theta^2)(1+\rho)^2r^2}\,d\rho\,d\theta\le8\|\nabla z\|_2^2,\\
+ \int_0^\infty|z(\rho,0)|^2\frac{d\rho}{(1+\rho)^2}\le2\cdot1.53^2\,\|\nabla z\|_2^2,
+\end{gather*}
+and the last inequality also holds for $\theta=\pi$.
+
+\textup{(c)} Let $k$ be odd, and let the mean of $\psi$ over the half circle $r=R$ be zero. Then $|c|^2\le\pi^{-1}\ln R\,\|z\|_2^2$ and
+\[
+ \Big(\iint_{r<R}|\psi|^2d\rho\,d\theta\Big)^{1/2}\le(1+\ln R)\|z\|_2 .
+\]
+If $\psi=0$ on the axis, then the last inequality holds as well.
+\end{lemma}
+
+\begin{proof}
+(a) We have $R|z(R,\theta)|^2\le\int_R^\infty2|z||\partial_rz|r\,dr$, and we integrate over $\theta$. Next $|z(R,\theta)|^2\le\ln R\int|\partial_\rho z|^2d\rho$, because $z=0$ on the wall, and $|\partial_\rho z|\le r|\nabla z|$. For the third inequality we use $|z(r,0)|^2\le\pi^{-1}\int|z|^2d\theta+2\int|z||z_\theta|d\theta$ and $|z_\theta|\le r|\nabla z|$.
+
+(b) The first inequality is Hardy's inequality $\int|z|^2(1+\rho)^{-2}d\rho\le4\int|\partial_\rho z|^2d\rho$ for each $\theta$. If $\psi=0$ for $\theta=0$ and $\theta=\pi$, then $\int\psi^2d\theta\le\int\psi_\theta^2d\theta$ and $\int\psi^2(4\theta^2)^{-1}d\theta\le\int\psi_\theta^2d\theta$, and $|\psi_\theta|\le r|z|$. This gives the second inequality. For the third one we extend $z$ to the lower half plane and split it on each circle into its mean $\bar z$ and the rest. The mean satisfies $\int|\bar z|^2(1+\rho)^{-2}d\rho\le4\int|\bar z_\rho|^2d\rho\le\frac2\pi\|\nabla z\|^2$, and $|z-\bar z|^2\le\frac\pi6\int_0^{2\pi}|z_\theta|^2d\theta$ at every point of the circle. Here $\|\nabla z\|$ is the norm over the plane. Its square is twice the square of the norm over $\mathbb H$, and $(2/\pi)^{1/2}+(\pi/6)^{1/2}\le1.53$.
+
+(c) Let $\bar\psi(\rho)$ be the mean over the half circle. Then $\int|\psi-\bar\psi|^2d\theta\le\int|\psi_\theta|^2d\theta\le r^2\int|z|^2d\theta$, and this integrates to $\|z\|_2^2$. Moreover $|\bar\psi(\rho)|\le\pi^{-1}\iint_{r<R}|\psi_\rho|d\rho\,d\theta\le(\pi^{-1}\ln R)^{1/2}\|z\|_2$. On the wall $\bar\psi=c$. If $\psi=0$ on the axis, then $\int|\psi|^2d\theta\le\int|\psi_\theta|^2d\theta$.
+\end{proof}
+
+\subsection*{The norm of one harmonic}
+We now put the pieces together. Let $k\ge1$. For $r>R^{(k)}$ we have $W_k=0$, and \eqref{eq:Fplus} is $-\int f_k\cdot\nabla\psi$. (The corrections near $R^{(k)}$ and the jumps on the circle are treated in Lemma~\ref{lem:jump}.) The same holds for $18\le k\le34$ and all $r$. Let $z$ be a field with harmonic $k$ only. Then the norms of $z$ over $\E\times\T$ are twice the norms of $\nabla^\perp\psi$ over $\mathbb H$. So
+\begin{equation}\label{eq:Fk}
+ \|F_k\|_{W'}\le\Big(\frac4{\eta\nu}\|\mathsf M\|_2^2+\frac4{C_0}\,\mathsf m^2\Big)^{1/2}+\mathsf c+\frac2{C_0^{1/2}}\Big(\frac{\ln R^{(k)}}\pi\Big)^{1/2}|\varpi_k|
+\end{equation}
+with
+\[
+ \mathsf m=\big\|\mathsf S_1|\mathbf a_3|\Theta_\alpha^{-1/2}\big\|_2+\big\|\mathsf S_2\Theta_\alpha^{1/2}\big\|_2+\|f_k\|_{L^2(r>R^{(k)})}+(1+\ln R^{(k)})\big\|\mathsf d\,\Theta_\alpha^{-1/2}\big\|_2 .
+\]
+Here the norm of $\mathsf M$ is taken with $dx\,dy$ over $\mathbb H$, and the norms with $\mathsf S_i$ and $\mathsf d$ are taken with $d\rho\,d\alpha$. The function $\mathsf d$ is the defect. It contains all parts of $g_k$ that are not integrated twice, and it is paired with $\psi$ directly by Lemma~\ref{lem:ineq}(c). The number $\mathsf c$ belongs to the circle $r=R=R^{(k)}$. There we have the terms $\int(e_1\psi-e_0\,\partial_\rho\psi)d\alpha$ with $e_1=\partial_\rho\mathsf R_1-\Theta_\alpha R(f_k)_r$ and $e_0=\mathsf R_1$. We have $|\psi(R,\theta)-\psi(R,0)|\le(R\theta)^{1/2}(\int|z|^2ds)^{1/2}$ and $|\partial_\rho\psi|\le R|\mathbf v||z|$. So by Lemma~\ref{lem:ineq}(a), with $T_c=(C_0\eta\nu)^{-1/4}\le14.3$,
+\begin{align*}
+ \mathsf c=2T_c\Big\{&\tfrac23(\pi R)^{1/2}\Big|\int e_1d\alpha\Big|+\int|e_1|(R\Theta)^{1/2}d\alpha\\
+ &+\Big(\int|e_0|^2|\mathbf v|^2R\,\Theta_\alpha^{-1}d\alpha\Big)^{1/2}\Big\},
+\end{align*}
+where the first term is needed for odd $k$ only.
+
+For $k=0$ the norm has no term with $C_0$. In the same way we get
+\begin{equation}\label{eq:F0}
+ \|F_0\|_{W'}\le\Big(\frac2{\eta\nu}\Big)^{1/2}\big(\|\mathsf M\|_2+\mathsf m_0+\mathsf c_0\big),
+\end{equation}
+where the terms of lower order are estimated with Lemma~\ref{lem:ineq}(b) and the circle with the second inequality in (a). For example, $\|\mathsf S_2\Theta_\alpha^{1/2}\|_2$ is replaced by $2\|\mathsf S_2\Theta_\alpha^{1/2}r(1+\rho)\|_2$.
+
+The values of $\nu W_k$ and $q_k$ on the axis, which enter $\mathsf R_2$, have errors that come from interpolation and rounding. They are paired with $z$ on the axis by Lemma~\ref{lem:ineq}(a) and (b).
+
+The harmonics are orthogonal in $\|\cdot\|_W$. So $\|F\|_{W'}^2\le\sum_{k\ge0}\|F_k\|_{W'}^2$.
+
+\subsection*{Interpolation}
+The knots of all harmonics are nested. On each cell of the common mesh every spline is one polynomial, and all other functions are analytic. The common mesh has $2{,}569\times104$ cells. On every cell $g_k$ is evaluated at $16\times16$ Gauss nodes and replaced by the polynomial that interpolates it there.
 
 \begin{lemma}\label{lem:interp}
 Let $f$ be continuous on $[-1,1]^2$. For each real $s$ let $f(\cdot,s)$ and $f(s,\cdot)$ be analytic in the ellipse with foci $\pm1$ and semi-axes $(\varrho\pm\varrho^{-1})/2$, and bounded there by $G_1$ and $G_2$. Let $\mathcal I$ be the interpolation at the $m\times m$ Gauss nodes. Then
@@ -88,46 +219,90 @@ Let $f$ be continuous on $[-1,1]^2$. For each real $s$ let $f(\cdot,s)$ and $f(s
 \end{lemma}
 
 \begin{proof}
-A function of one variable has a polynomial $p$ of degree $m-1$ with $|f-p|\le\epsilon$, namely the truncated Chebyshev series. The Gauss weights are positive with sum $2$, and the rule is exact for $|\mathcal I(p-f)|^2$. So $\|\mathcal I(p-f)\|_2\le\sqrt2\epsilon$ and $\|f-\mathcal If\|_2\le2\sqrt2\epsilon$. In two variables write $f-\mathcal I_1\mathcal I_2f=(f-\mathcal I_2f)+\mathcal I_2(f-\mathcal I_1f)$ and use the positivity of the weights once more.
+A function of one variable has a polynomial $p$ of degree $m-1$ with $|f-p|\le\epsilon$, namely the truncated Chebyshev series. The Gauss weights are positive with sum $2$, and the rule is exact for $|\mathcal I(p-f)|^2$. So $\|\mathcal I(p-f)\|_2\le\sqrt2\epsilon$ and $\|f-\mathcal If\|_2\le2\sqrt2\epsilon$. In two variables we write $f-\mathcal I_1\mathcal I_2f=(f-\mathcal I_2f)+\mathcal I_2(f-\mathcal I_1f)$ and use the positivity of the weights once more.
 \end{proof}
 
-The bounds $G_i$ come from a \emph{majorant}: the formula for $g$ is evaluated once more with every term replaced by an upper bound of its absolute value on the ellipse and every minus by a plus. A polynomial $\sum c_{pq}T_pT_q$ is bounded by $\sum|c_{pq}|(\varrho^p+\varrho^{-p})/2$; only one variable is complex at a time. The same majorant bounds the rounding errors. Every term of $g$ is computed with at most $600$ rounded operations on any path from the data, so the error is at most $600u(1+10^{-10})$ times the majorant with real arguments, $u$ the unit roundoff \cite{Higham}. The values of the B-splines have small relative errors, since the recursion of de Boor and Cox only adds, multiplies and divides positive numbers. The coefficients of derivatives of splines are formed with pairs of extended numbers. The functions $C$, $\gamma$, $\kappa_i'$, $\Pi$, $P_i$ and their derivatives are computed in ball arithmetic \cite{Johansson}. Harmonic $0$ is computed with a mantissa of $64$ bits.
+The bounds $G_i$ come from a \emph{majorant}. The formula for $g_k$ is evaluated once more, with every term replaced by an upper bound of its absolute value on the ellipse and every minus by a plus. A polynomial $\sum c_{pq}T_pT_q$ is bounded by $\sum|c_{pq}|(\varrho^p+\varrho^{-p})/2$. Only one variable is complex at a time, and $\varrho$ is one of the numbers $4$, $6$, $10$, $16$ and $24$, whichever is best.
 
-From here on the interpolant is an explicit piecewise polynomial. The functions $\mathsf R_i$ and $\mathsf S_i$ are defined by it, and the integrals of $|\mathsf M|^2$ are Gauss sums that are exact up to a factor $1.001$. The difference between $g$ and its interpolant is paired with $\zeta$ directly.
+\subsection*{Rounding}
+The same majorant, now with real arguments, bounds the rounding errors. Every term of $g_k$ is computed with at most $600$ rounded operations on any path from the data. So by the standard analysis \cite{Higham} the error is at most $600u(1+10^{-10})$ times the majorant, where $u$ is the unit roundoff. This does not depend on the order of the additions. We have to say how the data of this formula are computed.
 
-\subsection{The wake beyond $R^{(0)}$}
-In parabolic coordinates the residual of the explicit wake is a \emph{finite} sum
+The values of the B-splines have small relative errors, because the recursion of de Boor and Cox only adds, multiplies and divides positive numbers if differences of knots are formed first. The coefficients of the derivatives of a spline are differences of its coefficients. They are formed with pairs of extended numbers, and a bound for their error is carried along. The functions $C$, $\gamma$, $\kappa'_i$, $\Pi$, $P_i$ and their derivatives are computed at the nodes in ball arithmetic \cite{Johansson}. The same is done for their bounds on the ellipses. Harmonic $0$ is computed with a mantissa of $64$ bits, because far out the weights in \eqref{eq:F0} are large.
+
+From here on the interpolant is an explicit piecewise polynomial. The functions $\mathsf R_i$ and $\mathsf S_i$ are defined by it and by the coefficients $p_i$. Their values are computed with integration matrices that are exact for polynomials. The errors of the running sums are bounded by $4{,}000u$ times the sum of the absolute values. The difference between $g_k$ and its interpolant goes into the defect $\mathsf d$. The norm of $\mathsf M$ is computed with $20\times20$ Gauss nodes on each cell. The integrand is a sum of products of polynomials, for which the rule would be exact, with functions of the map $\Theta$. On one cell these functions differ from polynomials of degree $3$ by less than $10^{-4}$ of their size. The bound contains the factor $1.001$ for this error.
+
+\subsection*{The circles}
+At $r=R^{(k)}$, $k\le3$, we have added a small correction outside, and the vorticity has a small jump. Both change the residual.
+
+\begin{lemma}\label{lem:jump}
+\textup{(a)} Let $w'$ be the velocity of the correction of harmonic $k$, and let $A_0\ge\|w'\|_2$ and $A_1\ge\|\omega(w')\|_2$ on the half plane. It changes the residual by at most
 \[
- E(\sigma,t)=\sum_{a\ge3,j}\sigma^{-a}(\ln\sigma)^je_{aj}(t).
+ (4/\eta\nu)^{1/2}(2.02A_0+\nu A_1)+2C_0^{-1/2}k\bar\Omega A_0 .
 \]
-The order $a=2$ vanishes identically, because $\ell_{00}$ is exact. This matters, since any error in this order would give a divergent integral. The orders $3\le a\le10$ vanish up to the accuracy of the $\ell_{nj}$, and what is left of them is computed.
 
-\begin{lemma}\label{lem:farres}
-Let $m(\sigma)=\int_0^\infty tE\,dt+\nu W(\sigma,0)$ and $\mathsf Q(\sigma,t)=\int_t^\infty(t'-t)E\,dt'$. For $r>R$
+\textup{(b)} Let $J_m$ be the difference of $\partial_\rho^m\Psi_k$, inside minus outside, at $r=R=R^{(k)}$ and fixed $\theta$. Here the formula outside is taken without the correction. Let $B_2=J_2+J_0''$ and $B_3=J_3+J_1''$, where the primes are derivatives with respect to $\theta$. The terms on the circle add at most
 \[
- F^+=\int m\,\zeta_t(\sigma,0)\,d\sigma+\iint\mathsf Q\,\zeta_{tt}\,d\sigma\,dt,\qquad\int_R^\infty\frac{|z(x,0)|^2}{x(1+\ln x)^2}\,dx\le1.53^2\|\nabla z\|_2^2 ,
+ X\cdot2T_cR^{-1/2}\quad(k\ge1),\qquad X\cdot(2\ln R/\eta\nu)^{1/2}\quad(k=0),
 \]
-where $\zeta_t(\sigma,0)=2\sigma z_1(\sigma^2,0)$.
+where, with the norms of $L^2(0,\pi)$ and with $Y=\nu R^{-1}(3\|B_2\|+\|B_3\|)$,
+\begin{align*}
+ X&=12.1\|J_0'\|+1.01(\|J_1\|+\|J_2\|)+Y&&(k=0),\\
+ X&=6.1\|J_0'\|+(k\bar\Omega R+1.03)\|J_1\|+1.03\|B_2\|+Y&&(k\ge1).
+\end{align*}
 \end{lemma}
 
 \begin{proof}
-The first formula is two integrations by parts in $t$. For the second one split $z$ on the circle of radius $r$ into its mean $\bar z$ and the rest. The mean satisfies $\int|\bar z|^2(1+\rho)^{-2}d\rho\le4\int|\bar z_\rho|^2d\rho\le\frac2\pi\|\nabla z\|_2^2$, and $|z-\bar z|^2\le\frac\pi6\int|z_\theta|^2d\theta$ on the circle.
+(a) We write the terms that contain $w'$ in the velocity form. The nonlinear ones are $\Div(U\otimes w'+w'\otimes U)$ and $\Div(w'\otimes w')$, and $|U|\le1.005$ for $r>R^{(k)}$. They are paired with $\nabla z$. The viscous term is $\nu\int\omega(w')\omega(z)$, and the time derivative gives $k\bar\Omega\int w'\cdot z$. The factors $(4/\eta\nu)^{1/2}$ and $2C_0^{-1/2}$ are those of \eqref{eq:Fk}. For $k=0$ they are larger than necessary.
+
+(b) Let $W^\pm$ and $\Psi^\pm$ denote the formulas outside and inside, and $[W]=W^--W^+$. We integrate by parts on both sides of the circle. The terms on the circle in Lemma~\ref{lem:strong} do not cancel, and what is left is
+\[
+ -\int_0^\pi\big(\Psi_\theta^-[W]+J_0'W^+\big)\psi\,d\theta-\nu\int_0^\pi\big([W]\psi_\rho-\psi[\partial_\rho W]\big)d\theta .
+\]
+In (a) we have used the velocity form, but \eqref{eq:Fplus} is the vorticity form. The two forms differ by integrals over the circle. The time derivative leaves $ik\bar\Omega\int J_1\psi\,d\theta$. The nonlinear terms leave at most $\int R|U||w'||z|d\theta$, and $R|w'|=(|J_0'|^2+|J_1|^2)^{1/2}$ on the circle.
+
+We have $R^2[W]=-B_2$ and $R^2[\partial_\rho W]=2B_2-B_3$. Moreover $|\psi_\rho|\le R|z|$ and $\|\psi\|\le\|\psi_\theta\|\le R\|z(R,\cdot)\|$ in $L^2(0,\pi)$, and $|\Psi_\theta^-|\le1.005R$ for the steady part. For $k\ge1$ we use $R|W^+|\le5$ for the steady part. For $k=0$ we integrate the term with $J_0''$ by parts in $\theta$, and use $|\Psi^-_{\theta\theta}|\le5.5R$ and $R|W^+|\le4.5$. Products of the jumps with the oscillating part of $U$ are negligible. For $z(R,\cdot)$ we use Lemma~\ref{lem:ineq}(a).
 \end{proof}
 
-The sum of all terms, added with the triangle inequality, is less than $4\cdot10^{-13}$ for harmonic $0$ and less than $10^{-12}$ for harmonics $1$ to $3$.
+The functions $J_m$ were computed in ball arithmetic. For harmonic $0$ the result is $\|J_0'\|_2\le3.1\cdot10^{-12}$ and $\|J_2\|_2\le10^{-13}$. This is the error of the interpolation of the $\ell_{nj}$ by splines. The two parts of Lemma~\ref{lem:jump} give less than $2.1\cdot10^{-9}$ for $k=0$, and less than $10^{-11}$ for $k=1$, $2$ and $3$. Lemma~\ref{lem:jump} also covers the places where a switch $\kappa_i'$ is smaller than $10^{-30}$ and is replaced by $0$. The splines of the harmonics $k\ge4$ end smoothly.
 
-\subsection{The result}
-Table~\ref{tab:res} contains the bounds. Their squares add up to $(2.04\cdot10^{-7})^2$, which proves Proposition~\ref{prop:F}.
+\subsection*{The wake beyond \texorpdfstring{$R^{(0)}$}{R0}}
+For $r>R^{(0)}$ the residual of the steady flow is the function $E$ of \eqref{eq:parab}, and $F_0^+$ is the integral of $E\psi$ over $s$ and $t$ plus $\nu\int W\psi_y\,dx$ on the axis.
 
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lccccccccccc@{}}
-\toprule
-harmonic & 0 & 1 & 2 & 3 & 4 & 5 & 6--8 & 9--11 & 12--14 & 15--17 & 18--34\\
-\midrule
-bound & 3.4 & 12.0 & 7.4 & 7.5 & 7.7 & 6.4 & 6.4 & 1.3 & 0.4 & 1.8 & 1.2\\
-second bound & 0.05 & 6.6 & 6.9 & 6.8 & 6.6 & 5.6 & 5.4 & 0.9 & 0.24 & 0.08 & 1.2\\
-\bottomrule
-\end{tabular}
-\caption{Bounds of $\|F_k\|_{W'}$ in units of $10^{-8}$. The second bound is explained in Section~\ref{sec:second}.}\label{tab:res}
-\end{table}
+\begin{lemma}\label{lem:farres}
+Let $m(s)=\int_0^\infty tE\,dt+\nu W(s,0)$ and $\mathsf Q(s,t)=\int_t^\infty(t'-t)E\,dt'$.
+
+\textup{(a)} The part $r>R$ of $F_0^+$ is, up to terms on the circle,
+\[
+ \int m\,\psi_t(s,0)\,ds+\iint\mathsf Q\,\psi_{tt}\,ds\,dt,\qquad\psi_t(s,0)=2s\,z_1(s^2,0).
+\]
+
+\textup{(b)} For large $s$ the function $E$ has an expansion
+\[
+ E=\sum_{a\ge2}\sum_js^{-a}(\ln s)^je_{aj}(t),
+\]
+and the terms with $a=2$ vanish for $t<8\sqrt\nu$. The part of $m$ with $a=2$ vanishes identically.
+\end{lemma}
+
+\begin{proof}
+(a) We have $\partial_t^2\mathsf Q=E$ and $\psi(s,0)=0$. Two integrations by parts in $t$ give the claim, since $\mathsf Q(s,0)=\int tE\,dt$. On the axis $\psi_y\,dx=\psi_t\,ds$.
+
+(b) We expand $1/(s^2+t^2)$ and the derivatives of $\mathcal P$ in powers of $t/s$. The term of lowest order in $E$ comes from $\Psi_0=2st+\ell(t)$ with $\ell=\ell_{00}$. With $w=-\ell''/4$ it is
+\[
+ 2s\,\partial_s(s^{-2}w)-2t\,s^{-2}w'-\nu s^{-2}w''=-s^{-2}(\nu w''+2tw'+4w).
+\]
+For $\ell_{00}$ the function $w$ is a multiple of $te^{-t^2/\nu}$, and the bracket is zero. For every function $\ell$ that vanishes for large $t$ we have $\int_0^\infty t(\nu w''+2tw'+4w)dt=\nu w(0)$ by integration by parts. This cancels the term $\nu W(s,0)$ in $m$.
+\end{proof}
+
+The last statement matters, because an error in the part $a=2$ of $m$ would give a divergent integral, however small it is. Since $\psi_{tt}=4rD^2\psi(e,e)-2\psi_x$ with a unit vector $e$, and $dx\,dy=4r\,ds\,dt$, the Cauchy--Schwarz inequality and Lemma~\ref{lem:ineq}(b) give a bound by one-dimensional integrals of $m$ and $\mathsf Q$. The orders $3\le a\le10$ vanish up to the accuracy of the $\ell_{nj}$, and what is left of them is computed. We have evaluated the sum for all $r>R^{(0)}$ at once in ball arithmetic, with bounds for the rests of the two expansions. The contribution to $\|F_0\|_{W'}$ is less than $4\cdot10^{-13}$, and the terms on the circle in Lemma~\ref{lem:farres}(a) are smaller still. For the harmonics $1$ to $3$ the products of the dipoles with the vorticity of the wake contribute less than $10^{-12}$ for $r>R^{(0)}$.
+
+\subsection*{The result}
+The computation gives the following bounds, in units of $10^{-8}$. For groups of harmonics it is the root of the sum of the squares.
+\[
+\begin{array}{l@{\qquad}cccccc}
+ k&0&1&2&3&4&5\\
+ \|F_k\|_{W'}&3.529&12.011&7.401&7.492&7.688&6.417\\[6pt]
+ k&\text{6--8}&\text{9--11}&\text{12--14}&\text{15--17}&\text{18--34}\\
+ \|F_k\|_{W'}&6.392&1.298&0.368&1.830&1.182
+\end{array}
+\]
+The squares add up to less than $(20.4)^2$. This proves Proposition~\ref{prop:F}. Most of what is left comes from the angular mesh between $r=10$ and $r=30$.

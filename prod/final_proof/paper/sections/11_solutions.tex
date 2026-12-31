@@ -1,64 +1,113 @@
 \section{The approximate solutions}\label{sec:cert}
 
-\subsection{The solutions}
-The fields $x_i$ of Proposition~\ref{prop:cert} are approximate solutions of
+In this section we describe the fields $x_i=\nabla^\perp\xi_i$ of Proposition~\ref{prop:cert} and prove this proposition. They are approximate solutions of
 \[
  Lx_i+d_i\partial_\tau U=e_i .
 \]
-They have the same form as $U$: splines of degree $11$ in $(\rho,x)$ for the harmonics $0$ to $11$, potential tails for the harmonics $1$ to $5$, and for the steady part an explicit field $a_iT_0$ that is switched on near $r=3\cdot10^9$. Here $T_0$ is the derivative of the explicit wake with respect to its strength $p_0$. For $r>R_e=3.366\cdot10^{10}$ the steady part is exactly $a_iT_0$. The far wake of $x_i$ is much wider than the region where the solution is produced, so one function describes it.
 
-The solver treats the harmonics in groups ($0$--$2$, $3$--$5$, $6$--$8$, $9$--$11$) with direct factorisations and iterative refinement. For the proof only the final fields matter. Their residual is $\varrho_i(z)=\langle L^*z,x_i\rangle+d_i\langle\partial_\tau U,z\rangle-e_i(z)$.
+\subsection*{The fields}
+The fields $x_i$ have the same form as $U$. For the harmonics $0$ to $11$ the stream function $\xi_i$ is a spline of degree $11$ in $(\rho,\alpha)$. For the harmonics $1$ to $5$ there are potential tails outside. The harmonics $1$ and $2$ end at $r=2{,}600$ and $r=1{,}100$, and the harmonics $3$ to $11$ end at the radii $R^{(k)}$ of the flow. The steady part contains in addition an explicit field $a_iT_0$. Here $T_0$ is the derivative of the explicit wake with respect to its strength $p_0$. It is switched on near $r=3\cdot10^9$, and its localized part is replaced by an interpolating spline. The spline part of the steady harmonic is multiplied by a cut-off function between $r=8\cdot10^9$ and
+\[
+ R_e=3.366\cdot10^{10} .
+\]
+For $r>R_e$ the steady part of $x_i$ is $a_iT_0$, given by its formula. This is possible because the wake is much wider there than the region where the solution is produced, so one function describes it. We have $(\sum_i\beta_ia_i^2)^{1/2}\le6.29$.
 
-\subsection{The estimate of the residuals}
-We estimate each residual separately and use $R\le(\sum_i\beta_i\|\varrho_i\|_{W'}^2)^{1/2}$. Lemma~\ref{lem:two} applies word for word; the function $g$ is now the linearisation of the expression for the flow in the direction $x_i$, plus $ikd_i\Theta_xr^2W_k$ and the contribution of $e_i$. It is computed on $3{,}168\times104$ cells with $12\times12$ nodes ($14\times14$ for harmonic $0$), with majorants for the interpolation and the rounding as in Section~\ref{sec:interp}.
+The splines were computed with direct factorizations and iterative refinement. For the proof only the final fields matter.
 
-For the steady harmonic the mesh reaches so far that Hardy's inequality with its factor $2(1+\ln r)\approx50$ would be wasteful. There all integrals over $\rho$ start at the outer end. For $r>10^6$ everything is integrated twice along $\theta$, and the lower order terms are treated with the next lemma.
+\subsection*{The residual}
+The residual is the functional $\varrho_i(z)=\langle L^*z,x_i\rangle+d_i\langle\partial_\tau U,z\rangle-e_i(z)$. For a field $z$ with harmonic $k$ it is given by \eqref{eq:Fplus}, if we replace $W_k$ in the first term, $f_k$, and $W_k$ in the last term by
+\[
+ \omega(x_i)_k+\bar\Omega^{-1}d_iW_k,\qquad \big(U\omega(x_i)+Wx_i\big)_k,\qquad\omega(x_i)_k-\chi\,\omega(m_i)_k .
+\]
+So Lemmas~\ref{lem:strong} and \ref{lem:two} and the estimates of Section~\ref{sec:flow} apply word for word. The function $g_k$ is now the linearization of the expression for the flow in the direction $x_i$, plus $ikd_i\Theta_\alpha r^2W_k$ and the contribution of $e_i$. The function $q_k$ changes in the same way. We compute $g_k$ on $3{,}168\times104$ cells with $12\times12$ nodes, and $14\times14$ nodes for harmonic $0$. The interpolation and the rounding errors are bounded with majorants as before. The residual has also harmonics above $11$, from products with the flow. For the harmonics $12$ to $17$ the same program is used, and for $18$ to $28$ the $L^2$ norm of $f_k$. We estimate each residual separately and use
+\[
+ R\le\Big(\sum_i\beta_i\|\varrho_i\|_{W'}^2\Big)^{1/2}.
+\]
+
+For the steady harmonic the mesh reaches so far that \eqref{eq:F0} would be wasteful. The factor $2(1+\ln r)$ from Hardy's inequality is about $50$ at the end. We make three changes. The functions $\mathsf R_1$ and $\mathsf S_1$ are integrated from the outer end, so there are no terms on a circle. For $r>10^6$ the whole function $g_0$ is integrated along $\theta$, with a smooth transition from $r=10^5$ on. The terms of lower order are treated with the following two lemmas. In both of them $\psi$ vanishes on the axis, and $z=\nabla^\perp\psi$ vanishes on the wall.
 
 \begin{lemma}\label{lem:low}
-Let $\zeta=\sum_{n\ge1}f_n(\rho)\sin n\theta$ vanish of second order on the wall. Split $\mathsf S_2=c(\rho)\cos\theta+\mathsf S_2^\perp$ with $\mathsf S_2^\perp(\rho,\cdot)$ orthogonal to $\cos\theta$ on $(0,\pi)$, and put $A(\rho)=\int_\rho^\infty c\,e^{t}dt$. Then
+Let $\mathsf S_2=c(\rho)\cos\theta+\mathsf S_2^\perp$, where $\mathsf S_2^\perp(\rho,\cdot)$ is orthogonal to $\cos\theta$ on $(0,\pi)$, and put $A(\rho)=\int_\rho^\infty c\,e^{t}dt$. Then
 \[
- \Big|\iint\mathsf S_2\zeta_\theta\,d\theta\,d\rho\Big|\le\Big\{\Big(\frac\pi8\Big)^{1/2}\|A\|_{L^2(d\rho)}+\frac23\|r\mathsf S_2^\perp\|_{L^2(d\rho\,d\theta)}\Big\}\|D^2\zeta\|_2 ,
+ \Big|\iint\mathsf S_2\psi_\theta\,d\theta\,d\rho\Big|\le\Big\{\Big(\frac\pi8\Big)^{1/2}\|A\|_{L^2(d\rho)}+\frac23\|r\mathsf S_2^\perp\|_{L^2(d\rho\,d\theta)}\Big\}\|D^2\psi\|_{L^2(\mathbb H)} .
 \]
-with the last norm over the half plane.
 \end{lemma}
 
 \begin{proof}
-Since $\cos\theta$ is orthogonal to $\cos n\theta$ for $n\ge2$, the first part of $\mathsf S_2$ sees only $f_1=rg_1$, and it gives $\frac\pi2\int c\,rg_1d\rho=\frac\pi2\int A\,g_1'd\rho$. With $g_n=f_n/r$ one computes
+Let $\psi=\sum_{n\ge1}rg_n(\rho)\sin n\theta$. Since $\cos\theta$ is orthogonal to $\cos n\theta$ for $n\ge2$, the first part of $\mathsf S_2$ sees only $g_1$. It gives $\frac\pi2\int c\,rg_1d\rho=\frac\pi2\int A\,g_1'd\rho$. A computation shows that
 \[
- \iint|D^2\zeta|^2r^2d\theta\,d\rho=\frac\pi2\sum_n\int\Big\{(g_n''+g_n')^2+2n^2g_n'^2+\big(g_n'-(n^2-1)g_n\big)^2\Big\}d\rho .
+ \int_{\mathbb H}|D^2\psi|^2=\frac\pi2\sum_n\int\Big\{(g_n''+g_n')^2+2n^2g_n'^2+\big(g_n'-(n^2-1)g_n\big)^2\Big\}d\rho .
 \]
-Since $\zeta$ and $\nabla\zeta$ vanish on the wall, $\int(g''+g')^2=\int g''^2+\int g'^2$. So the term $n=1$ is at least $2\pi\int g_1'^2$, and this gives the first bound. For $n\ge2$ the mixed product $g_n'g_n$ integrates to zero, so the term is at least $\frac\pi2(n^2-1)^2\int g_n^2$. As $n/(n^2-1)\le\frac23$, the part of $\zeta_\theta/r$ with $n\ge2$ has a norm of at most $\frac23\|D^2\zeta\|_2$.
+Since $\psi$ and $\nabla\psi$ vanish on the wall, $\int(g''+g')^2=\int g''^2+\int g'^2$. So the term with $n=1$ is at least $2\pi\int g_1'^2$, and this gives the first bound. For $n\ge2$ the mixed product $g_n'g_n$ integrates to zero. So the term is at least $\frac\pi2(n^2-1)^2\int g_n^2$. As $n/(n^2-1)\le\frac23$, the part of $\psi_\theta/r$ with $n\ge2$ has a norm of at most $\frac23\|D^2\psi\|$ in $L^2(d\rho\,d\theta)$.
 \end{proof}
 
-The number $A(\rho)$ has a meaning: it is the momentum in the direction of the stream that the residual contains outside the radius $r$. This is the quantity that decides far out.
+The number $A(\rho)$ has a meaning. It is the momentum in the direction of the stream that the residual contains outside the radius $r$. This is the quantity that decides far out.
 
-The errors of the interpolation near the axis are paired with $\zeta=\theta\zeta_\theta(\rho,0)+\int_0^\theta(\theta-s)\zeta_{\theta\theta}ds$, where Lemma~\ref{lem:farres} bounds the first term; this takes into account that $\zeta$ is small in the thin wake. For the harmonics $12$ to $17$ of the residual, which consist of products only, the same program is used, and for $18$ to $28$ the $L^2$ norm of the products.
+The second lemma concerns the defect $\mathsf d$ near the axis. The function $\psi$ is small in the thin wake, and the lemma takes this into account.
 
-\emph{Beyond $R_e$.} There the solution is $a_iT_0$. Up to $r=2.04\cdot10^{11}$, where the spline for the localised part of the wake of $U$ ends, the same program is run for $T_0$ alone. It gives the bound $8.9\cdot10^{-4}|a_i|$, which is the bound of the interpolation error; the residual itself is about $10^{-10}$. Farther out the residual is the linearisation of the finite sum of Lemma~\ref{lem:farres}, whose order $a=2$ vanishes identically, and its contribution is $3\cdot10^{-14}$. Since $(\sum\beta_ia_i^2)^{1/2}\le6.28$, this region adds at most $0.0056$ to $R$.
-
-\emph{Small terms.} The strong form of $e_i$ leaves terms on the circle $r=719.9$, where the harmonics $3$ to $5$ of $m_i$ end. They are estimated like those of the flow at $R^{(k)}$ and add at most $1.1\cdot10^{-5}$ to $R$. The products of the potential tails of the harmonics $3$ to $5$ of $x_i$ with the vorticity of the wake beyond this circle add less than $10^{-6}$.
-
-\subsection{The result}
-Table~\ref{tab:sol} shows how much the harmonics of all $35$ residuals contribute, with the weights $\beta_i^{1/2}$. Together with the region beyond $R_e$ and the small terms this gives $R\le0.1372$, and $R\le0.1374$ if the weights are enlarged as described in Section~\ref{sec:loss}.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lccccccccc@{}}
-\toprule
-harmonic & 0 & 1 & 2 & 3 & 4 & 5 & 6--11 & $\ge12$ & $r>R_e$\\
-\midrule
-bound & 109 & 27 & 9 & 19 & 3 & 64 & 10 & 1.3 & 5.6\\
-second bound & 13.7 & 1.9 & 0.9 & 0.5 & 0.4 & 1.1 & 0.4 & & \\
-\bottomrule
-\end{tabular}
-\caption{Contributions of the harmonics to $R$, in units of $10^{-3}$. The squares add.}\label{tab:sol}
-\end{table}
-
-\subsection{A second estimate}\label{sec:second}
-The bounds for $F$ and for $R$ have been computed a second time, by a method that shares only the values of $g$ with the first one. In the variables $(\rho,\theta)$ on the half plane the norm $\eta\nu\|\nabla z\|^2+C_0\|\tilde z\|^2$ separates. If $\zeta$ is expanded in $\sin n\theta$ or $\cos n\theta$, the dual norm of a residual is therefore a sum of dual norms of one-dimensional problems, one for each $n$. By weak duality every approximate solution of such a problem gives an upper bound: if $\mathcal W''-n^2\mathcal W=g_n+h$ and $-\phi''+n^2\phi=h/C_0$, $\phi(0)=0$, then
+\begin{lemma}\label{lem:defect}
+Let $\mathsf d$ be a function that vanishes for $\theta>1$, with $|\mathsf d|\le\delta_j(\rho)$ on the angular cell number $j$. Let $\Delta$ be the width of the cells in $\alpha$, let $\theta_j$ be the largest angle in the cell, and
 \[
- \int e^{2\rho}|\mathcal W|^2d\rho\,\big/\,\eta\nu+\int h\,\phi\,d\rho
+ m=\sum_j\delta_j\Delta\,\theta_j,\qquad n=\int_0^1\Big(\sum_j\delta_j\Delta(\theta_j-s)_+\Big)^2ds .
 \]
-bounds the square of the norm of $g_n$. The bound is nearly sharp if $h$ is chosen in proportion to $e^{2\rho}\mathcal W$. For large $n$ the tail is estimated with Parseval's identity for the second antiderivative of $g$ in $\theta$. The programs were tested on functionals with known norms, and the loads were compared with values obtained directly from the weak form.
+Then $|\iint\mathsf d\,\psi\,d\alpha\,d\rho|$ is at most
+\[
+ \Big\{1.53\Big(\int m^2r^2(1+\rho)^2d\rho\Big)^{1/2}+\Big(\int nr^2\big(1+4(1+\rho)^2\big)d\rho\Big)^{1/2}\Big\}\sqrt2\,\|\nabla z\|_{L^2(\mathbb H)} .
+\]
+\end{lemma}
 
-The results are in the last rows of Tables~\ref{tab:res} and \ref{tab:sol}. Apart from the harmonics $18$ to $34$ of $F$, which consist of products only, the second bounds are smaller than the first ones. They give $\|F\|_{W'}\le1.55\cdot10^{-7}$ and $R\le0.020$. The largest gain is in harmonic $0$ and in the long waves, where the first method uses only the part $\eta\nu\|\nabla z\|^2$ of the norm. The second estimate has no bounds for the rounding errors, so the proof uses the first one.
+\begin{proof}
+We have $\psi=\theta\psi_\theta(\rho,0)+\int_0^\theta(\theta-s)\psi_{\theta\theta}(\rho,s)ds$, and $|\psi_\theta(\rho,0)|=r|z|$ on the axis. So Lemma~\ref{lem:ineq}(b) gives the first term. In the second one $|\psi_{\theta\theta}|\le r^2|D^2\psi|+r|z|$. Let $a(\rho)$ and $b(\rho)$ be the norms of $r|D^2\psi|$ and $|z|/(1+\rho)$ in $L^2(0,\pi)$. Then
+\begin{align*}
+ \int_0^1\Big(\sum_j\delta_j\Delta(\theta_j-s)_+\Big)|\psi_{\theta\theta}|ds&\le n^{1/2}r\big(a+(1+\rho)b\big)\\
+ &\le n^{1/2}r\big(1+4(1+\rho)^2\big)^{1/2}\big(a^2+\tfrac14b^2\big)^{1/2} .
+\end{align*}
+The integrals of $a^2$ and of $\frac14b^2$ over $\rho$ are at most $\|\nabla z\|^2_{L^2(\mathbb H)}$ by Hardy's inequality.
+\end{proof}
+
+\subsection*{Beyond \texorpdfstring{$R_e$}{Re}}
+For $r>R_e$ the steady part of the residual comes from the linearization of \eqref{eq:parab} at the explicit wake in the direction $T_0$. Lemma~\ref{lem:farres} holds for it as well. In the order $a=2$ only the function $\ell_{00}$ occurs, and linearly. In ball arithmetic we find that this region contributes less than $10^{-13}|a_i|$ to $\|\varrho_i\|_{W'}$.
+
+At $r=R_e$ the spline version of $T_0$ is joined to the formula, as for the flow at $R^{(0)}$. For the terms on the circle we use Lemma~\ref{lem:jump}, whose proof applies to the linearized expression. The jumps are concentrated in the wake, that is, in a small angle. For this case there is a better inequality than the one in Lemma~\ref{lem:ineq}(a).
+
+\begin{lemma}\label{lem:trace}
+Let $0<a\le0.04$ and $R\ge10$. Then
+\[
+ \int_0^a|z(R,\theta)|^2d\theta\le a\Big(\frac{2\ln R}\pi+\frac4\pi\Big(1+\ln\frac1a\Big)+2.1\Big)\|\nabla z\|_{L^2(\mathbb H)}^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $z(R,\theta)=\sum_{n\ge0}a_n\cos n\theta$ and $\mathsf E=\|\nabla z\|^2=\iint(|z_\rho|^2+|z_\theta|^2)d\rho\,d\theta$. We have $|a_0|^2\le\pi^{-1}\ln R\,\mathsf E$. For $n\ge1$ the harmonic extension to both sides of the circle has the smallest energy, and so $\pi\sum n|a_n|^2\le\mathsf E$. Let $N$ be the integer part of $1/a$. Then
+\begin{gather*}
+ \Big(\sum_{1\le n\le N}|a_n|\Big)^2\le\sum_{n\ge1}n|a_n|^2\sum_{n\le N}\frac1n\le\frac{\mathsf E}\pi(1+\ln N),\\
+ \int_0^\pi\Big|\sum_{n>N}a_n\cos n\theta\Big|^2d\theta=\frac\pi2\sum_{n>N}|a_n|^2\le\frac{\mathsf E}{2N} .
+\end{gather*}
+We use $(p+q)^2\le2p^2+2q^2$ twice.
+\end{proof}
+
+In ball arithmetic we have $\|J_0'\|_2\le1.3\cdot10^{-6}$ for $T_0$ at $R_e$, and $\|J_1\|_2$ and $\|J_2\|_2$ are at most $5\cdot10^{-11}$. So Lemmas~\ref{lem:jump} and \ref{lem:trace} show that the correction and the jumps contribute at most $1.03\cdot10^{-4}|a_i|$. All $35$ residuals together get at most $6.5\cdot10^{-4}$ from the region $r\ge R_e$. The oscillating harmonics of $x_i$ and $U$ are smaller than $10^{-20}$ there, and the functionals $e_i$ vanish.
+
+\subsection*{Small terms}
+There are four more small terms.
+
+(a) The harmonics $3$ to $5$ of $m_i$ end at $r=719.87$ with a tiny jump. The strong form of $e_i$ therefore has terms on this circle. If $|c|\le1$, then the $L^2$ norms of the jump of $\sum\beta_i^{1/2}c_i\nu\chi\omega(m_i)$ and of its derivatives in $r$ and $\theta$ are at most $4.5\cdot10^{-8}$, $4.6\cdot10^{-10}$ and $2.1\cdot10^{-8}$. With Lemma~\ref{lem:ineq}(a) this adds at most $10^{-5}$ to $R$.
+
+(b) The potential tails of the $x_i$ are replaced by interpolating splines for $r<R^{(k)}$. The jumps on the circles are estimated with Lemma~\ref{lem:jump}. They add at most $10^{-6}$ to $R$.
+
+(c) For $r>719.87$ the products of the tails of the harmonics $3$ to $5$ with the vorticity of $U$ were left out in the computation. These tails are smaller than $10^{-7}(720/r)^2$. We have $|W_0|\le2|S_{12}|+2|\partial_yu_1|$, where $S_{12}$ belongs to $U_0$, and the bounds of the flow on the cells of Section~\ref{sec:A} show that the $L^2$ norm of $(720/r)^2W_0$ over this region is at most $1.2$. So the products add at most $6\cdot10^{-6}$ to $R$.
+
+(d) For the $x_i$ the program used a spline for the localized part of the wake of $U$ also between $R^{(0)}$ and $R_e$. We call this flow $U'$. The difference $U'-U$ is smaller than $2\cdot10^{-14}$. It changes $\varrho_i$ by $\langle(U'-U)\otimes x_i+x_i\otimes(U'-U),\nabla z\rangle$. By Proposition~\ref{prop:explicit}(a) the $L^2$ norm of each $\beta_i^{1/2}x_i$ between $R^{(0)}$ and $R_e$ is at most $1.7(2R_e)^{1/2}\le4.5\cdot10^5$. So this adds at most $10^{-6}$ to $R$.
+
+\subsection*{The result}
+The harmonics of all $35$ residuals together, with the weights $\beta_i^{1/2}$, contribute the following amounts to $R$ for $r<R_e$, in units of $10^{-3}$. The squares add.
+\[
+\begin{array}{l@{\qquad}cccccccc}
+ k&0&1&2&3&4&5&\text{6--11}&\ge12\\
+ &109.4&27.0&8.5&19.2&3.0&63.8&9.8&1.3
+\end{array}
+\]
+
+\begin{proof}[Proof of Proposition~\ref{prop:cert}]
+The table gives $0.1316$. With the region $r\ge R_e$ and the small terms we get $R\le0.1324$. The weights are later divided by $1-0.003$, and then $R\le0.1327$. In (B) both $e_i$ and $\varrho_i$ are bounded in $W'$. In the proof of Theorem~\ref{thm:main} we use the weaker number $0.1374$.
+\end{proof}

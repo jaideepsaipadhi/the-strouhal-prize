@@ -1,53 +1,59 @@
 \section{The end of the proof}\label{sec:end}
 
-Let
+In this section we prove Theorem~\ref{thm:main}, assuming the propositions of Section~\ref{sec:facts}. Let
 \[
- \mathbf b=\frac{\mathbf N_*}{(1-R)^2}\le8.77\cdot10^5,\qquad 4\mathbf bF_*\le0.716<1 .
+ \mathbf b=\frac{\mathbf N_*}{(1-R)^2}\le8.77\cdot10^5,\qquad\text{so that}\qquad 4\,\mathbf b\,F_*\le0.716<1 .
 \]
-Let $\varphi$ be the smaller root of $\varphi=F_*+\mathbf b\varphi^2$ and $\varphi_1=\varphi/(1-R)$. Then $\varphi\le2.67\cdot10^{-7}$ and $\varphi_1\le3.1\cdot10^{-7}$.
+Let $\varphi$ be the smaller root of $\varphi=F_*+\mathbf b\varphi^2$ and let $\varphi_1=\varphi/(1-R)$. Then $\varphi\le2.67\cdot10^{-7}$ and $\varphi_1\le3.1\cdot10^{-7}$.
 
-Let $\mathcal K$ be the set of all pairs $(g,H)$, $g\in W'$ and $H$ a steady function that is even in $y$ and vanishes for $r<R_1$, such that the functional $f$ of \eqref{eq:split} satisfies $\|f\|_{Z'}\le\varphi$ and
+\subsection*{The fixed point problem}
+Let $\mathcal K$ be the set of all pairs $(g,H)$ with the following properties. We have $g\in W'$, and $H$ is a steady function that is even in $y$ and vanishes for $r<R_1$. The functional $f$ of \eqref{eq:split} satisfies $\|f\|_{Z'}\le\varphi$. Moreover
 \begin{gather*}
  \|g\|_{W'}\le1.02\varphi,\qquad\|H\|_3\le0.007\varphi_1,\qquad\|\nabla H\|_{3/2}\le0.005\varphi_1,\\
- \|\theta_1^{-1/2}\partial_yH\|_{L_x^2L_y^1}\le0.01\varphi_1,\qquad\|w_0^{-1/2}H\|_2\le C .
+ \|\theta_1^{-1/2}\partial_yH\|_{L_x^2L_y^1}\le0.01\varphi_1,\qquad\|w_0^{-1/2}H\|_2\le C ,
 \end{gather*}
-Here $C$ is a large constant. (By \eqref{eq:xy} the last condition makes $\int H\partial_x\partial_y\psi_0$ continuous on $Z$.) The set $\mathcal K$ is convex, and it is compact in the weak topology of $W'\times L^3$, because all norms that occur are weakly lower semicontinuous.
+where $C$ is a large constant. By \eqref{eq:xy} the last condition makes $\int H\partial_x\partial_y\psi_0$ continuous on $Z$. The set $\mathcal K$ is convex. It is compact in the weak topology of $W'\times L^3$, because all norms that occur are weakly lower semicontinuous.
 
-For $(g,H)\in\mathcal K$ let $f'=(1+\mathsf K)^{-1}f$ and let $(w,\delta)$ be the solution of \eqref{eq:lin} for the right side $f'$. By Remark~\ref{rem:solve}
+For $(g,H)\in\mathcal K$ let $f'=(1+\mathsf K)^{-1}f$, and let $(w,\delta)$ be the solution of \eqref{eq:lin} for the right side $f'$. By Remark~\ref{rem:solve}
 \begin{equation}\label{eq:lin2}
- \langle w,L^*z\rangle+\delta\langle\partial_\tau U,z\rangle=f(z)\qquad(z\in\mathcal D),\qquad\|f'\|_{Z'}\le\varphi_1 .
+ \langle w,L^*z\rangle+\delta\langle\partial_\tau U,z\rangle=f(z)\qquad(z\in\D),\qquad\|f'\|_{Z'}\le\varphi_1 .
 \end{equation}
-Since $f'=f-\mathsf Kf'$, the functional $f'$ has the form \eqref{eq:split} with the same $H$ and with $g'=g-\mathsf Kf'$, and $\|g'\|_{W'}\le1.02\varphi+R\varphi_1\le1.02\varphi_1$. So $f'/\varphi_1$ satisfies \eqref{eq:fbounds}, and the results of Sections~\ref{sec:abstract} and \ref{sec:quadratic} apply to $w/\varphi_1$. With the notation of Remark~\ref{rem:weak} we define
+Since $f'=f-\mathsf Kf'$, the functional $f'$ has the form \eqref{eq:split} with the same $H$ and with $g'=g-\mathsf Kf'$, and $\|g'\|_{W'}\le1.02\varphi+R\varphi_1\le1.02\varphi_1$. So $f'/\varphi_1$ satisfies \eqref{eq:fbounds}, and the results of Sections~\ref{sec:abstract} and \ref{sec:quadratic} apply to $w/\varphi_1$. With the notation of \eqref{eq:newH} we define
 \[
  \Phi(g,H)=(-F-N_g,\ H') .
 \]
-The functional that belongs to this pair is $-F-N$. By Propositions~\ref{prop:F} and \ref{prop:N} its norm in $Z'$ is at most $F_*+\mathbf N_*\varphi_1^2=F_*+\mathbf b\varphi^2=\varphi$. By Remark~\ref{rem:weak}
+The functional that belongs to this pair is $-F-N$. By Propositions~\ref{prop:F} and \ref{prop:N} its norm in $Z'$ is at most $F_*+\mathbf N_*\varphi_1^2=F_*+\mathbf b\varphi^2=\varphi$. By Lemma~\ref{lem:weak}
 \[
  \|F+N_g\|_{W'}\le F_*+6.93\cdot10^5\varphi_1^2\le\varphi+0.41\cdot10^5\varphi_1^2\le1.02\varphi ,
 \]
-and $\|H'\|_3\le1.9\cdot10^4\varphi_1^2\le0.006\varphi_1$, in the same way for the other norms of $H'$. So $\Phi$ maps $\mathcal K$ into itself.
+and $\|H'\|_3\le1.9\cdot10^4\varphi_1^2\le0.006\varphi_1$. The other norms of $H'$ are treated in the same way. So $\Phi$ maps $\mathcal K$ into itself.
 
-\begin{lemma}
+\begin{lemma}\label{lem:cont}
 $\Phi$ is weakly continuous on $\mathcal K$.
 \end{lemma}
 
 \begin{proof}
-Let $(g_n,H_n)\to(g,H)$ weakly in $\mathcal K$. Then $f_n\to f$ weakly in $Z'$. The maps $f\mapsto f'\mapsto(z_0,c)$ are linear and bounded, so $c_n\to c$, $\delta_n\to\delta$ and $(z_0)_n\to z_0$ weakly in $Z$, and $v_n\to v$ weakly in $L^2_{\mathrm{loc}}$. We claim that $v_n\to v$ strongly in $L^2_{\mathrm{loc}}(\overline{\mathcal E}\times\mathbb T)$. By Lemma~\ref{lem:reg} and its proof every harmonic of $v_n$ is bounded in $H^1$ on bounded sets, so it converges strongly by Rellich's theorem. And the harmonics $|k|>k_0\ge6$ of $v_n$ have together an $L^2$ norm of at most $Ck_0^{-1/2}$, uniformly in $n$, because of the term with $C_1$ in \eqref{eq:plus}. This proves the claim. The explicit part converges because $c_n$ does.
+Let $(g_n,H_n)\to(g,H)$ weakly in $\mathcal K$. Then $f_n\to f$ weakly in $Z'$. The maps $f\mapsto f'\mapsto(z_0,c)$ are linear and bounded. So $c_n\to c$ and $\delta_n\to\delta$, and $(z_0)_n\to z_0$ weakly in $Z$, and $v_n\to v$ weakly in $L^2_{\mathrm{loc}}$.
 
-So $\langle w_n\otimes w_n,\nabla\sigma\rangle$, $\delta_n\langle w_n,\partial_\tau\sigma\rangle$ and $\int H'_n\partial_x\partial_y\varsigma$ converge to the right limits for every $\sigma\in\mathcal D$. Since $N_g$ is bounded in $W'$ and $H'$ in $L^3$, this is weak convergence.
+We claim that $v_n\to v$ strongly in $L^2_{\mathrm{loc}}(\overline{\E}\times\T)$. By Lemma~\ref{lem:reg} and its proof every harmonic of $v_n$ is bounded in $H^1$ on bounded sets. So it converges strongly by Rellich's theorem. For $k_0\ge6$ the harmonics $|k|>k_0$ of $v_n$ have together an $L^2$ norm of at most $Ck_0^{-1/2}$, uniformly in $n$, because of the term with $C_1$ in \eqref{eq:plus}. This proves the claim. The explicit part converges because $c_n$ does.
+
+So $\langle w_n\otimes w_n,\nabla\sigma\rangle$, $\delta_n\langle w_n,\partial_\tau\sigma\rangle$ and $\int H'_n\partial_x\partial_y\varsigma$ converge to the right limits for every $\sigma\in\D$. Since $N_g$ is bounded in $W'$ and $H'$ is bounded in $L^3$, this is weak convergence.
 \end{proof}
 
-By the theorem of Schauder and Tychonoff $\Phi$ has a fixed point. For it $f=-F-N$, so \eqref{eq:lin2} is the equation \eqref{eq:weak}. Since $U$ and $w$ have the symmetry \eqref{eq:sym}, the equation then holds for all solenoidal test fields, not only for symmetric ones. Hence $U+w$ is a weak solution of the Navier--Stokes equations with the frequency $\Omega=\bar\Omega+\delta$, which vanishes on the wall and has the symmetry \eqref{eq:sym}. We have
+By the theorem of Schauder and Tychonoff $\Phi$ has a fixed point. For it $f=-F-N$, so \eqref{eq:lin2} is the equation \eqref{eq:weak}. Since $U$ and $w$ have the symmetry \eqref{eq:sym}, the equation then holds for all solenoidal test fields, and not only for symmetric ones. Hence $U+w$ is a weak solution of the Navier--Stokes equations with the frequency $\Omega=\bar\Omega+\delta$. It vanishes on the wall and has the symmetry \eqref{eq:sym}. We have
 \[
  |\delta|\le2Ds\varphi_1\le D\varphi_1\le2.1\cdot10^{-6}.
 \]
 
-\emph{Regularity.} By Lemma~\ref{lem:reg}, $w\in L^2(\mathbb T;H^1)$ on bounded sets, and by Lemma~\ref{lem:osc} and Proposition~\ref{prop:explicit} $w\in L^4$ on bounded sets of $\overline{\mathcal E}\times\mathbb T$. In two space dimensions this is a class of Ladyzhenskaya, Prodi and Serrin, in which weak solutions are smooth up to the boundary (see \cite{GaldiIBVP}). So $U+w$ is smooth on $\overline{\mathcal E}\times\R$.
+\subsection*{Regularity}
+By Lemma~\ref{lem:reg} $w\in L^2(\T;H^1)$ on bounded sets. By Lemma~\ref{lem:osc} and Proposition~\ref{prop:explicit} $w\in L^4$ on bounded sets of $\overline{\E}\times\T$. In two space dimensions this is a class of Ladyzhenskaya, Prodi and Serrin, in which weak solutions are smooth up to the boundary; see \cite{GaldiIBVP}. So $U+w$ is smooth on $\overline{\E}\times\R$.
 
-\emph{Behaviour at infinity.} The oscillating part of $w$ is in $L^4$ up to potential tails of order $r^{-2}$, $a$ is in $L^6$ for $r>R_1$, and $\int\sup_y\theta_1b^2dx<\infty$, while the sections $b(x,\cdot)$ are in $L^2$. The explicit part decays by Proposition~\ref{prop:explicit}. So the $L^2$ norm of $w$ over the unit disc around a point tends to $0$ as the point tends to infinity. Interior regularity estimates are uniform in the centre of the disc, and therefore $w\to0$ uniformly as $r\to\infty$. Since $U\to e_1$, also $U+w\to e_1$.
+\subsection*{Behaviour at infinity}
+The oscillating part of $w$ is in $L^4$ up to potential tails of order $r^{-2}$. For $r>R_1$ the function $a$ is in $L^6$, we have $\int\sup_y\theta_1b^2dx<\infty$, and the sections $b(x,\cdot)$ are in $L^2$. The explicit part decays by Proposition~\ref{prop:explicit}. So the $L^2$ norm of $w$ over the unit disc around a point tends to $0$ as the point tends to infinity. Interior regularity estimates are uniform in the centre of the disc. Therefore $w\to0$ uniformly as $r\to\infty$. Since $U\to e_1$, also $U+w\to e_1$.
 
-\emph{The solution depends on time.} The first harmonic of $U$ satisfies $\|U_1e^{i\tau}+U_{-1}e^{-i\tau}\|_2\ge1$, while
+\subsection*{The solution depends on time}
+The first harmonic of $U$ satisfies $\|U_1e^{i\tau}+U_{-1}e^{-i\tau}\|_2\ge0.4$ by Proposition~\ref{prop:flowbounds}. By Proposition~\ref{prop:explicit} we have $\|(Xc)^\sim\|_2\le\|\partial_\tau Xc\|_2\le520\,|c|$, and therefore
 \[
- \|\tilde w\|_2\le\big(j_2+2\cdot\tfrac12\cdot520\big)\varphi_1\le1.8\cdot10^{-4};
+ \|\tilde w\|_2\le\big(j_2+2\cdot\tfrac12\cdot520\big)\varphi_1\le1.8\cdot10^{-4}.
 \]
-here $\|(Xc)^\sim\|_2\le\|\partial_\tau Xc\|_2\le520\,|c|$ was used (Proposition~\ref{prop:explicit}). So the first harmonic of $U+w$ is not zero. Hence the solution is not steady, and $2\pi/\Omega$ is its smallest period. This completes the proof of Theorem~\ref{thm:main}, up to the propositions of Section~\ref{sec:facts}. \qed
+So the first harmonic of $U+w$ is not zero. Hence the solution is not steady, and $2\pi/\Omega$ is its smallest period. This completes the proof of Theorem~\ref{thm:main}, up to the propositions of Section~\ref{sec:facts}.\qed

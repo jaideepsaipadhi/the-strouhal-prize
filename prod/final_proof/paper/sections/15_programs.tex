@@ -1,0 +1,28 @@
+\section{The programs}\label{sec:programs}
+
+The programs, the data and the output are in the repository \cite{repo}. A guide in the folder of this paper says which program and which file of output belongs to which statement.
+
+\subsection*{What is guaranteed}
+The statements of Section~\ref{sec:facts} are proved by floating-point computations with explicit bounds for all errors. These are the errors of the interpolation, of the quadrature and of the rounding. The bounds assume that the arithmetic follows the IEEE standard and that the compiler does not reorder the operations inside a product. Ball arithmetic \cite{Johansson} is used for the geometry of the mesh, for everything that concerns the explicit wake far out, for the jumps of the vorticity and for the constants of polynomials at Gauss nodes. The last inequality, Proposition~\ref{prop:N}, is also evaluated in ball arithmetic. The remaining sums have nonnegative terms. They are made in double or extended precision, and the margin by which the printed constants are rounded up is many orders of magnitude larger than their rounding errors.
+
+\subsection*{What has been computed twice}
+Every large computation has been repeated with a second program. The second programs were written from the definitions and share no code with the first ones. They have no error bounds. They are checks, and they are not used in the proof.
+
+The values of $U$ and of the $x_i$ and their residuals were compared at $2{,}360$ single points. For this we used a program that computes only values of the stream functions and differentiates polynomials that interpolate them. Between $4$ and $11$ digits agree. The identity of Lemma~\ref{lem:identity} was compared with the definition for random fields, and $15$ digits agree.
+
+The dual norms of the residuals were bounded a second time from above, starting from the values of the $g_k$ at the nodes. In the variables $(\rho,\theta)$ on the half plane the norm $\|\cdot\|_W$ separates. If $\psi$ is expanded in $\sin n\theta$ or $\cos n\theta$, then the square of the dual norm of a residual is the sum of the squares of the dual norms of one-dimensional problems, one for each $n$. Let $\mathcal W$ and $h$ satisfy $\mathcal W''-n^2\mathcal W=g_n+h$, where $g_n$ is the coefficient of the residual, and let $-\phi''+n^2\phi=h/C_0$. Then
+\[
+ \frac1{\eta\nu}\int e^{2\rho}|\mathcal W|^2d\rho+\int h\,\phi\,d\rho
+\]
+bounds the square of the norm of $g_n$ for every choice of $h$, and the bound is nearly sharp if $h$ is chosen in proportion to $e^{2\rho}\mathcal W$. This gives $\|F\|_{W'}\le1.55\cdot10^{-7}$ and $R\le0.020$. So the first estimate of $R$ is far from sharp. The gain is in the long waves, where the first method uses only the part $\eta\nu\|\nabla z\|_2^2$ of the norm. Test fields give lower bounds of the dual norms, and these are smaller, as they must be.
+
+Condition (A) was checked from both sides. Smooth test fields inserted in the definition give at least $34$ negative directions without the functionals and none with them. Another bound for the cells, with other cells and other moments, gives at most $34$ and none.
+
+The quadratic forms of Section~\ref{sec:forms} were computed again from both sides as well. Write $\mathbf M=\mathbf M_1-\mathbf M_2$ with the reserve $\mathbf M_1$. The supremum of $\mathbf M_2/\mathbf M_1$ has to be less than $1$. It lies between $0.42$ and $0.50$ for the first of the four groups, between $0.48$ and $0.52$ for the second, between $0.55$ and $0.65$ for the third, between $0.46$ and $0.85$ for the fourth, and between $0.15$ and $0.70$ for the strain. The best constant in the second inequality of Proposition~\ref{prop:forms}(d) lies between $1.19$ and $1.45$.
+
+The bounds of Propositions~\ref{prop:explicit} and \ref{prop:flowbounds} and of \eqref{eq:wake} were compared with values at many points. No larger value was found, and the numbers in \eqref{eq:wake} are attained up to one per cent. All numbers in Sections~\ref{sec:far} to \ref{sec:end} that follow from Section~\ref{sec:facts} by formulas were computed again in ball arithmetic from the constants as they are printed here.
+
+Both programs of each pair were developed with the same AI system, and so were the lemmas. An independent verification by other people is therefore still desirable.
+
+\subsection*{The size of the computations}
+Everything runs on a computer with two processor cores and $8$ GB of memory. The residual of $U$ takes $25$ minutes, and those of the $35$ solutions take several hours. Condition (A) and the forms of Proposition~\ref{prop:forms} take a few hours each. The flow is stored in $95$ MB.

@@ -1,37 +1,52 @@
 \section{The quadratic forms for the abstract part}\label{sec:forms}
 
-\subsection{One form for several constants}
-Let $q_j$ be nonnegative quadratic forms of $v=Jz$ and $t_j,\kappa_S>0$. If
-\begin{equation}\label{eq:M}
- \mathbf M(z)=\|z\|_+^2+\kappa_S\langle Jz,SJz\rangle-\sum_jq_j(Jz)/t_j\ge0\qquad(z\in\mathcal D),
-\end{equation}
-then $-\langle v,Sv\rangle\le\|z\|_+^2/\kappa_S$ and $q_j(v)\le t_j\|z\|_+^2$ for all $j$ at once. $\mathbf M$ is an integral of a quadratic form in the same variables $\mathbf u$ as in Section~\ref{sec:A}, so the same cells and the same error bounds apply. It is even simpler, because there are no functionals and every pivot must be positive. The weights in the $q_j$ are replaced on every cell by polynomials that are larger.
+In this section we prove Proposition~\ref{prop:forms}. All its statements are inequalities between quadratic forms of the same type as in Section~\ref{sec:A}, and the same cells are used.
 
-\subsection{The steady part alone}
-Most of the $q_j$ concern the steady part $v_s$ of $v$. To treat it without the other harmonics we use the following lemma.
+\subsection*{One form for several constants}
+Let $q_j$ be nonnegative quadratic forms of $v=Jz$. We consider forms
+\[
+ \mathbf M(z)=\|z\|_+^2+\kappa_S\langle Jz,SJz\rangle-\sum_jq_j(Jz)/t_j\qquad(z\in\D)
+\]
+with $\kappa_S\ge0$ and $t_j>0$ and show that $\mathbf M\ge0$. If there are no $q_j$, then this says that $-\langle v,Sv\rangle\le\|z\|_+^2/\kappa_S$. If $\kappa_S=0$, then $q_j(v)\le t_j\|z\|_+^2$ for all $j$ at once. The form $\mathbf M$ is an integral of a quadratic form in the variables $\mathbf u$ of \eqref{eq:CC}. So Lemmas~\ref{lem:cell} and \ref{lem:inverse} and the error bounds of Section~\ref{sec:A} apply. This case is simpler, because there are no functionals and every pivot must be positive. On every cell the weights in the $q_j$ are replaced by polynomials that are larger.
+
+\subsection*{The steady part alone}
+Most of the $q_j$ concern the steady part $v_s$ of $v$. We treat it without the other harmonics.
 
 \begin{lemma}\label{lem:steady}
-Let $A_2^2$ and $B_2^2$ be the means over a period of $|\tilde U|^2$ and $|\nabla\tilde U|^2$ at a point, $0<\sigma<1$, $\varkappa=\sigma/(\delta_0\eps(A_2^2/\eta\nu+B_2^2/C_0))$ and $p=\varkappa/(1+\varkappa)$. Then
-\[
- \|z\|_+^2\ge\eta\nu\|\nabla z_0\|_2^2+\delta_0\int(p\eps+\eps_0)|\nabla(U_0\cdot\nabla\psi_0)|^2+(1-\sigma)\big(\eta\nu\|\nabla\tilde z\|_2^2+C_0\|\tilde z\|_2^2\big).
-\]
+Let $A_2^2$ and $B_2^2$ be the means over a period of $|\tilde U|^2$ and $|\nabla\tilde U|^2$ at a point, let $0<\sigma<1$, $\varkappa=\sigma/(\delta_0\eps(A_2^2/\eta\nu+B_2^2/C_0))$ and $p=\varkappa/(1+\varkappa)$. Then
+\begin{align*}
+ \|z\|_+^2\ge{}&\eta\nu\|\nabla z_0\|_2^2+\delta_0\int(p\eps+\eps_0)|\nabla(U_0\cdot\nabla\psi_0)|^2\\
+ &+(1-\sigma)\big(\eta\nu\|\nabla\tilde z\|_2^2+C_0\|\tilde z\|_2^2\big).
+\end{align*}
 \end{lemma}
 
 \begin{proof}
-The steady part of $\varphi_T$ is $U_0\cdot\nabla\psi_0+g$ with $g=(\tilde U\cdot\nabla T\tilde\psi)_0$, and $\nabla^\perp g=(\tilde U\cdot\nabla T\tilde z-T\tilde z\cdot\nabla\tilde U)_0$. Hence, with norms in $L^2(\mathbb T)$ at a point, $|\nabla g|^2\le(A_2|\nabla\tilde z|+B_2|\tilde z|)^2\le(A_2^2/\eta\nu+B_2^2/C_0)(\eta\nu|\nabla\tilde z|^2+C_0|\tilde z|^2)$. Now use $|\nabla(\varphi_T)_0|^2\ge p|\nabla(U_0\cdot\nabla\psi_0)|^2-\varkappa|\nabla g|^2$.
+The steady part of $\varphi_T$ is $U_0\cdot\nabla\psi_0+g$ with $g=(\tilde U\cdot\nabla T\tilde\psi)_0$, and $\nabla^\perp g=(\tilde U\cdot\nabla T\tilde z-T\tilde z\cdot\nabla\tilde U)_0$. Hence, with norms in $L^2(\T)$ at a point,
+\[
+ |\nabla g|^2\le(A_2|\nabla\tilde z|+B_2|\tilde z|)^2\le\Big(\frac{A_2^2}{\eta\nu}+\frac{B_2^2}{C_0}\Big)\big(\eta\nu|\nabla\tilde z|^2+C_0|\tilde z|^2\big).
+\]
+Now we use $|\nabla(\varphi_T)_0|^2\ge p|\nabla(U_0\cdot\nabla\psi_0)|^2-\varkappa|\nabla g|^2$.
 \end{proof}
 
-The steady part of $v$ is $v^\sharp-\nabla^\perp(\eps g)$ with $v^\sharp=\nabla^\perp(\psi_0-(\eps+\eps_0)U_0\cdot\nabla\psi_0)$, and
+The steady part of $v$ is $v^\sharp-\nabla^\perp(\eps g)$ with $v^\sharp=\nabla^\perp(\psi_0-(\eps+\eps_0)U_0\cdot\nabla\psi_0)$, and as in the proof above
 \[
- |\nabla^\perp(\eps g)|^2\le G_g\,(\eta\nu|\nabla\tilde z|^2+C_0|\tilde z|^2),\qquad G_g=\frac{\eps^2A_2^2}{\eta\nu}+\frac{(\eps B_2+\eps'A_2)^2}{C_0}.
+ |\nabla^\perp(\eps g)|^2\le G_g\,(\eta\nu|\nabla\tilde z|^2+C_0|\tilde z|^2),\qquad G_g=\frac{\eps^2A_2^2}{\eta\nu}+\frac{(\eps B_2+|\eps'|A_2)^2}{C_0}.
 \]
-So if $\sum q_j(v^\sharp)/t_j$ is at most the part of the right side in Lemma~\ref{lem:steady} that contains $z_0$, and if $\gamma_*$ is the largest value of $G_g$ times the sum of the weights, then $q_j(v_s)\le t_j(1+\gamma_*/(1-\sigma))\|z\|_+^2$. The forms of Table~\ref{tab:forms} were divided into four groups, each with its own $\sigma$: $t_{15}$ to $t_{19}$ ($\sigma=0.7$), $t_1,t_3,t_8$ ($0.9$), $t_2,t_4,t_5,t_6,t_7$ ($0.9$) and $t_9$ to $t_{14}$ ($0.8$). The factors $1+\gamma_*/(1-\sigma)$ are $1.0912$, $1.0010$, $1.1171$ and $1.0008$. They are contained in the numbers $t_j$ of the table.
+Suppose that $\sum q_j(v^\sharp)/t_j$ is at most the part of the right side in Lemma~\ref{lem:steady} that contains $z_0$, and let $\gamma_*$ be the largest value of $G_g$ times the sum of the weights in $\sum q_j/t_j$. (For the forms that contain $\chi$ itself we use in addition $|\eps g|^2\le\eps^2A_2^2|\tilde z|^2$.) Then the triangle inequality for the norm $(\sum q_j/t_j)^{1/2}$ and the Cauchy--Schwarz inequality give
+\[
+ q_j(v_s)\le t_j\Big(1+\frac{\gamma_*}{1-\sigma}\Big)\|z\|_+^2 .
+\]
+We divide the forms $q_1,\dots,q_{19}$ into four groups, each with its own $\sigma$. They are $q_{15},\dots,q_{19}$ with $\sigma=0.7$; $q_1,q_3,q_8$ with $\sigma=0.9$; $q_2,q_4,q_5,q_6,q_7$ with $\sigma=0.9$; and $q_9,\dots,q_{14}$ with $\sigma=0.8$. The factors $1+\gamma_*/(1-\sigma)$ are at most $1.0912$, $1.0010$, $1.1171$ and $1.0008$. They are contained in the numbers $t_j$ of Section~\ref{sec:facts}.
 
-\subsection{The strain}
-The bound (i) of Proposition~\ref{prop:forms} is the form $\mathbf M$ with $\kappa_S=0.028$ and without the $q_j$. Here the harmonics $|k|\le5$ are coupled. The high harmonics are separated first.
+\subsection*{The strain}
+Part (a) of Proposition~\ref{prop:forms} is the form $\mathbf M$ with $\kappa_S=0.028$ and without the $q_j$. Here the harmonics $|k|\le5$ are coupled. We separate the high harmonics first.
 
 \begin{lemma}\label{lem:high}
-Let $S_*$ be the maximum of $|S|$ over $\tau$ at a point and $s_j$ the sum of the norms of the harmonics $l\ge j$ of $S$ as multiplication operators. Let $\mathsf w=S_*+s_1+\frac13s_2+\frac15s_3+\frac1{10}s_4+\frac1{10}s_5+s_6$ and $c_6=C_0+6C_1\gamma_6\bar\Omega$. Suppose there is a positive function $\mathsf h$ on $\overline{\mathcal E}$, whose gradient jumps only downwards, with
+Let $S_*$ be the maximum of $|S|$ over $\tau$ at a point, and let $s_j$ be the sum of the norms of the harmonics $l\ge j$ of $S$ as multiplication operators. Let
+\[
+ \mathsf w=S_*+s_1+\tfrac13s_2+\tfrac15s_3+\tfrac1{10}s_4+\tfrac1{10}s_5+s_6,\qquad c_6=C_0+6C_1\gamma_6\bar\Omega .
+\]
+Suppose that there is a positive function $\mathsf h$ on $\overline{\E}$, whose gradient jumps only downwards, with
 \[
  -\eta\nu\Delta\mathsf h+\big(c_6-\kappa_S(1+\gamma_6^2)\mathsf w\big)\mathsf h\ge0 .
 \]
@@ -39,49 +54,97 @@ Then the harmonics $|k|\ge6$ of $z$ may be left out in the strain term of $\math
 \end{lemma}
 
 \begin{proof}
-Since $T$ vanishes on the harmonics $|k|\ge6$, we have $v_k=(1-i\gamma_{|k|}\operatorname{sgn}k)z_k$ there, and the harmonics $|k|\le5$ of $v$ depend only on those of $z$. Harmonic $k\le5$ of $v$ meets the high part $v_H$ only through the harmonics $l\ge6-k$ of $S$, so
+\emph{Step 1.} Since $T$ vanishes on the harmonics $|k|\ge6$, we have $v_k=(1-i\gamma_{|k|}\sgn k)z_k$ there, and the harmonics $|k|\le5$ of $v$ depend only on those of $z$. Let $v_H$ be the part of $v$ with $|k|\ge6$. The strain of $v_H$ with itself is at most $\int S_*|v_H|^2$. Harmonic $k\le5$ of $v$ meets $v_H$ only through the harmonics $l\ge6-k$ of $S$. So
 \[
- 2\Big|\int v_k\cdot\tilde Sv_H\Big|\le\int s_{6-k}\big(\Lambda_k|v_k|^2+\Lambda_k^{-1}|v_H|^2\big).
+ 2\Big|\int v_k\cdot\tilde Sv_H\Big|\le\int s_{6-k}\big(\Lambda_k|v_k|^2+\Lambda_k^{-1}|v_H|^2\big),
 \]
-It remains to show $\eta\nu\int|\nabla g|^2+(C_0+C_1\gamma_kk\bar\Omega)\int g^2\ge\kappa_S(1+\gamma_k^2)\int\mathsf wg^2$ for $k\ge6$ and scalar functions $g$ that vanish on the wall. For $k=6$ put $g=\mathsf h\phi$. Then $\int|\nabla g|^2\ge-\int(\Delta\mathsf h/\mathsf h)g^2$ \cite{Barta}. For $k>6$ the difference of the two sides grows with $k$, because $\mathsf w\le5$.
+and for $k=0$ we use this with $\Lambda_0=1$. The coefficients of $|v_H|^2$ add up to $\mathsf w$.
+
+\emph{Step 2.} It remains to show that for $k\ge6$ and scalar functions $g$ that vanish on the wall
+\[
+ \eta\nu\int|\nabla g|^2+(C_0+C_1\gamma_kk\bar\Omega)\int g^2\ge\kappa_S(1+\gamma_k^2)\int\mathsf wg^2 .
+\]
+For $k=6$ we put $g=\mathsf h\phi$. Then
+\[
+ \int|\nabla g|^2=\int\mathsf h^2|\nabla\phi|^2+\int\nabla\mathsf h\cdot\nabla(\mathsf h\phi^2)\ge-\int\frac{\Delta\mathsf h}{\mathsf h}\,g^2 ,
+\]
+where the downward jumps of $\nabla\mathsf h$ have the right sign; see \cite{Barta}. For $k>6$ the difference of the two sides is larger by $\int\{C_1(\gamma_kk-6\gamma_6)\bar\Omega-\kappa_S(\gamma_k^2-\gamma_6^2)\mathsf w\}g^2$, and this is nonnegative because $\mathsf w\le5$.
 \end{proof}
 
-The function $\mathsf h$ is a cubic spline for $r<20$, for which the inequality was checked with Bernstein coefficients on $48{,}000$ cells, and a constant farther out.
+We take $\mathsf h=\min(\mathsf h_1,\mathsf H)$. The function $\mathsf h_1$ is a tensor product cubic spline for $r<20$, for which the inequality was checked with Bernstein coefficients on $48{,}000$ cells. The number $\mathsf H$ is a constant, and it is enough where $\kappa_S(1+\gamma_6^2)\mathsf w\le c_6$.
 
-\subsection{Far out}
-As in Section~\ref{sec:A}, the flow is replaced by $U_0$ for $r>2{,}600$, the harmonics $k\ne0$ are positive at every point there, and for the steady harmonic the cells go up to $R_\infty$. Beyond $R_\infty$ the reserve is $\eta\mathsf a^2+\delta_0\mathsf b^2$ in the notation of Lemma~\ref{lem:tail}. The forms $q_j$ for $r>R_\infty$ are zero, and the strain is small if the part named in Proposition~\ref{prop:forms} (i) is left out:
+\subsection*{Far out}
+For $r>2{,}600$ the flow is replaced by $U_0$. This costs at most $1.6\cdot10^{-3}\|z\|_W^2$, as in Lemma~\ref{lem:osctail}. Then the harmonics $k\ne0$ are positive at every point. Indeed $|S|\le10^{-3}$ there, and $|v_k|\le1.23|z_k|+\eps|\nabla\varphi_k|$, so $\kappa_S|S||v_k|^2$ is smaller than $C_0|z_k|^2+\delta_0\eps|\nabla\varphi_k|^2$. For the steady harmonic the cells go up to $R_\infty$. Beyond $R_\infty$ the reserve is $\eta\mathsf a^2+\delta_0\mathsf b^2$ in the notation of Lemma~\ref{lem:tail}. The forms $q_j$ vanish for $r>R_\infty$, apart from $q_{18}$, whose weight is smaller than $10^{-38}$ there. The strain term must be estimated. We need one more inequality.
 
-\begin{lemma}\label{lem:strainfar}
-For $r>R_\infty$ the strain term of $\mathbf M$, without the part $2S_{12}\psi_y\partial_x((\eps+\eps_0)\varphi)$, is at most $0.026\mathsf a^2+0.025\mathsf b^2$.
+\begin{lemma}\label{lem:farhardy}
+Let $R\ge5\cdot10^8$ and $y_0=0.99R^{3/4}$. For every $g\in H^1_{\mathrm{loc}}(\{r\ge R\})$ with bounded support
+\[
+ \int_{r>R}r^{-2}g^2\le y_0^{-2/3}\Big(11\int_{r>R}\varrho^{-1.2}g^2+63\int_{r>R}r^{0.8}(\partial_xg)^2\Big).
+\]
 \end{lemma}
 
 \begin{proof}
-Put $\Phi=(\eps+\eps_0)\varphi$. What is left of $-v\cdot Sv$ is at most $|S_{11}|\psi_y^2+2|S_{12}\psi_y\psi_x|+2|S_{11}\psi_y\Phi_y|+|S|(|\nabla\Phi|+|\psi_x|)^2$. As in the proof of Lemma~\ref{lem:tail} the number $\mathcal N=(\int\varrho^{-1.2}\psi_y^2)^{1/2}$ is at most $12.3\mathsf b+15\mathsf a$ up to terms with small factors. In the wake $|S_{11}|\varrho^{1.2}\le1.95\cdot10^{-3}$. Outside the wake $|S_{11}|\le0.227r^{-2}$, and
+\emph{Step 1.} Consider first the points with $|x|\ge|y|^{4/3}$. There $\varrho^2\le x^2+|x|^{5/2}$, and so
 \[
- \int_{r>R}r^{-2}g^2\le(0.99R^{3/4})^{-2/3}\Big(11\int_{r>R}\varrho^{-1.2}g^2+63\int_{r>R}r^{0.8}(\partial_xg)^2\Big)\qquad(R\ge5\cdot10^8).
+ r^{-2}\varrho^{1.2}\le|x|^{-1/2}(1+|x|^{-1/2})^{0.6}.
 \]
-To see the last inequality, note first that where $|x|\ge|y|^{4/3}$ the quotient of the weights is at most $|x|^{-1/2}(1+|x|^{-1/2})^{0.6}$. Where $|x|<|y|^{4/3}$ one compares $g(x)^2$ with its mean over the part of the horizontal line with $|x|<|y|^{5/3}$ that is connected with the point outside the disc. For the term with $\psi_x=(\varphi-u_2\psi_y)/(1+u_1)$ use $\varphi(\theta)^2\le\min(\theta,\pi-\theta)\int\varphi_\theta^2d\theta$, and for the last one $|S|(\eps+\eps_0)\le5.6\cdot10^{-3}$. Add up and multiply by $\kappa_S$.
+Moreover $|x|\ge0.999R$. So this part of the integral is at most $y_0^{-2/3}\int\varrho^{-1.2}g^2$.
+
+\emph{Step 2.} Where $|x|<|y|^{4/3}$ we have $|y|\ge y_0$. We fix $y$. Let $I$ be the part of the horizontal line with $|x|<|y|^{5/3}$ that lies outside the disc and is connected with the given point. Its length is at least $0.99|y|^{5/3}$, because $R$ is much smaller than $|y|^{5/3}$. We compare $g(x,y)^2$ with the mean of $g^2$ over $I$:
+\begin{align*}
+ g(x,y)^2&\le\frac2{|I|}\int_Ig^2+2\Big(\int_I|\partial_xg|\Big)^2\\
+ &\le3.1|y|^{1/3}\int_I\varrho^{-1.2}g^2+20|y|^{1/3}\int_Ir^{0.8}(\partial_xg)^2 .
+\end{align*}
+Here we used $\varrho^{1.2}\le2^{0.6}y^2$ on $I$ and $\int_Ir^{-0.8}dx\le10|y|^{1/3}$. We multiply by $r^{-2}$ and integrate. Since $\int r^{-2}dx\le\pi/|y|$ and $|y|^{-2/3}\le y_0^{-2/3}$, the factors are $3.1\pi\le10$ and $20\pi\le63$.
 \end{proof}
 
-\subsection{The remaining parts of Proposition \ref{prop:forms}}
-\emph{Part \textup{(iii)}.} For $k\ne0$ we have $\tilde v_k=(1-i\gamma_{|k|}\operatorname{sgn}k)z_k-\tau_{|k|}\nabla^\perp(\eps\varphi_T)_k$. For the first part $(1+\gamma_k^2)/(C_0+C_1\gamma_kk\bar\Omega)\le C_0^{-1}=500$. For the second part $\int\eps'^2\varphi^2\le69\int\eps|\partial_r\varphi|^2$ for all $\varphi$ that vanish on the wall. This one-dimensional Hardy inequality was proved with an explicit solution of the corresponding Riccati inequality on $1<r<r_0$. So the second part contributes at most $\delta_0^{-1}(4.25^{1/2}+69^{1/2})^2\le538$ times its part of $\|z\|_+^2$. Both are different parts of $\|z\|_+^2$, so the squares add: $\|\tilde v\|_2^2\le1{,}038\|z\|_+^2$, and $32.3^2>1{,}038$.
+\begin{lemma}\label{lem:strainfar}
+For $r>R_\infty$ the term $-\kappa_S\int v\cdot Sv$, without the part that is named in Proposition~\ref{prop:forms}\textup{(a)}, is at most $0.026\mathsf a^2+0.025\mathsf b^2$ in absolute value.
+\end{lemma}
 
-\emph{Part \textup{(iv)}.} The first inequality is Lemma~\ref{lem:steady} with $\sigma=0.05$; there $p\ge0.676$ for $r>250$. In the second one the constant would be $1$ if the stream were uniform, since then $\partial_x\partial_y\psi=\partial_y\phi$. The difference of the two sides is again an integral of a quadratic form in the derivatives of $\psi_0$, and it was shown to be positive with cells up to $R_\infty$. Beyond, the constant of Lemma~\ref{lem:tail} for $r^{0.8}\psi_{xy}^2$ is used.
-
-\subsection{Result and second program}
-All forms are positive. For the four steady groups and the second form in (iv) the elimination uses between $9{,}789$ and $14{,}063$ cells.
-
-A second program, written from the definitions, has computed all these forms again, from both sides: with test fields in a space of splines and with another set of cells. Write $\mathbf M=\mathbf M_1-\mathbf M_2$ with the reserve $\mathbf M_1$. Then $\sup\mathbf M_2/\mathbf M_1$ lies between $0.42$ and $0.50$ for the first steady group, between $0.48$ and $0.52$ for the second, between $0.55$ and $0.65$ for the third, between $0.46$ and $0.85$ for the fourth, and between $0.15$ and $0.70$ for the strain. In (iv) the best constant lies between $1.19$ and $1.45$. So all of them hold with some room.
-
-\subsection{The explicit part and the functionals}
-The numbers of Proposition~\ref{prop:explicit} are norms of explicit functions. For $\|Xc\|_4$ we rotate the $35$ fields $\beta_i^{1/2}x_i$ by an orthogonal matrix to fields $y_a$ such that two of them dominate, and use
+\begin{proof}
+Put $\Phi=(\eps+\eps_0)\varphi$. What is left of $|v\cdot Sv|$ is at most
 \[
- \|Xc\|_4^2\le\big(\|y_1\|_4^2+\|y_2\|_4^2+\big\|(\textstyle\sum_{a\ge3}|y_a|^2)^{1/2}\big\|_4^2\big)|c|^2
+ |S_{11}|\psi_y^2+2|S_{12}\psi_y\psi_x|+2|S_{11}\psi_y\Phi_y|+|S|\big(|\nabla\Phi|+|\psi_x|\big)^2 .
 \]
-with the values $213.2$, $81.4$ and $5.2$. The integrals are Gauss sums with $8\times8$ nodes per cell; the errors are bounded as in Section~\ref{sec:interp}, and in time $48$ points are exact. The largest direction $y_1$ is the slowly decaying change of the amplitude of the vortex street. Its frequency change is $6.68$, that of all others together $0.27$.
+By Lemma~\ref{lem:tail} $\mathcal N\le12.29\mathsf b+15.01\mathsf a$ and $D\le2.458\mathsf b+0.0005\mathsf a$. For the first term we have $|S_{11}|\varrho^{1.2}\le2.07\cdot10^{-3}$ in the wake. Outside the wake $|S_{11}|\le0.224r^{-2}$, and we use Lemma~\ref{lem:farhardy} with $g=\psi_y$. The second term is at most $1.0001K_2\mathsf b\mathcal N+10^{-6}\mathcal N^2$ with $K_2\le0.00708$, as in the proof of Lemma~\ref{lem:tail}. In the last one $|S|(\eps+\eps_0)\le5.64\cdot10^{-3}$ and $\int(\eps+\eps_0)^{-1}|\nabla\Phi|^2\le3.25\,\mathsf b^2$, because $r|\eps'+\eps_0'|\le0.8002(\eps+\eps_0)$ and $\int\varphi^2d\theta\le\int\varphi_\theta^2d\theta$. The third term is treated like the first one and is smaller. We add up in ball arithmetic and multiply by $\kappa_S=0.028$. The result is at most $0.0122\mathsf b^2+0.0252\mathsf a\mathsf b+0.0136\mathsf a^2$.
+\end{proof}
 
-For the functionals let $L_i=\nu\chi\omega(m_i)$. Since $\|\omega(z)\|_2=\|\nabla z\|_2$, the number $E$ is $c_W$ times the square root of the largest eigenvalue of the Gram matrix of the $\beta_i^{1/2}L_i$, which is $1.319$. For $e_i(Jz)$ one uses that $\int L_i\Delta\mathsf g=-\int\nabla L_i\cdot\nabla\mathsf g$ for $\mathsf g=T\eps\varphi_T+\eps_0U_0\cdot\nabla\psi_0$, because $\varphi_T$, $\varphi_0$ and their gradients vanish on the wall. This requires that $L_i$ is continuous. Its jumps are removed by functions $j_i$ that decrease linearly from the value of $L_i$ on the axis, or on the circle $r=719.9$, to $0$ in strips of width $0.2$ and $1$. For $|c|\le1$ the $L^2$ norm of $\sum\beta_i^{1/2}c_ij_i$ is at most $2.9\cdot10^{-4}$. This gives the last term in Proposition~\ref{prop:explicit}. The norms of its derivatives, weighted as above, are at most $0.0024$ and $0.0008$. They enlarge the constant $C_e$ from $22.16$ to $22.18$. With the Gram matrices of $\eps^{1/2}\nabla L_i$, $\partial_rL_i$ and $(r/400)^{0.4}\nabla L_i$ (the last one for the steady part and $r>400$), whose largest eigenvalues have the square roots $0.856$, $0.782$ and $0.0015$, one gets
+So at least $0.17\mathsf b^2+0.27\mathsf a^2$ of the reserve is left for the strain, and $0.199\mathsf b^2+0.299\mathsf a^2$ for the four groups. The proof of Lemma~\ref{lem:corner} uses only such a bound. It gives the constants $c=135$ and $c=2{,}895$ for the strain and $c=156$ and $c=3{,}358$ for the groups, for the two angles of that lemma. As before these bounds are added to the last matrix with the factors $0.7$ and $0.3$.
+
+\subsection*{A one-dimensional inequality}
+For the oscillating part of $v$ we need a version of Hardy's inequality with the weight $\eps$. Its constant enters $j_2$ and $C_e$.
+
+\begin{lemma}\label{lem:riccati}
+Let $f\in H^1_{\mathrm{loc}}([1,\infty))$ with $f(1)=0$. Then
 \[
- C_e^2\le1.49E^2+\delta_0^{-1}(0.856+69^{1/2}\cdot0.782)^2+\delta_0^{-1}(20^{1/2}+25.6^{1/2})^2\,0.0015^2 .
+ \int_1^\infty\eps'^2f^2\,r\,dr\le69\int_1^\infty\eps f'^2\,r\,dr .
 \]
-Here $\eps_0\le20q^{0.8}$ and $(r\eps_0')^2\le25.6\,q^{0.8}\eps_0$ with $q=r/400$ were used. The second inequality says $(w-1)^2\le2w(w-1-\ln w)$ for $w=q^{0.8}$, and the derivative of the difference of the two sides is $2(w-1-\ln w)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $x=\ln r$ and $X=\ln r_0$. Then $\eps_x=0$ for $x>X$. Suppose that there is a positive function $q$ on $[0,X]$ with $q_x+q^2/\eps+\eps_x^2/69\le0$. Then
+\begin{align*}
+ 0&\le\int_0^X\big(\eps^{1/2}f_x-\eps^{-1/2}qf\big)^2dx\\
+ &=\int_0^X\eps f_x^2\,dx+\int_0^X\Big(q_x+\frac{q^2}\eps\Big)f^2dx-q(X)f(X)^2\\
+ &\le\int_0^X\eps f_x^2\,dx-\frac1{69}\int_0^X\eps_x^2f^2dx ,
+\end{align*}
+and this is the claim. We construct $q$ step by step on $2\cdot10^7$ equal intervals. We start with $q(0)=60$, and on each interval $q$ decreases by the length of the interval times an upper bound of $q^2/\eps+\eps_x^2/69$. The computation shows that $q$ stays positive up to $X$.
+\end{proof}
+
+\subsection*{The result}
+We collect what has been shown.
+
+\begin{proof}[Proof of Proposition~\ref{prop:forms}]
+\emph{Parts \textup{(a)} and \textup{(b)}.} The forms $\mathbf M$ for the strain and for the four groups are positive. For the strain the cells carry the harmonics $|k|\le5$ for $r<123$ and fewer beyond, as in Section~\ref{sec:A}. For the steady forms the elimination uses between $9{,}789$ and $14{,}063$ cells. In the form for the strain the part $2S_{12}\psi_y\partial_x(\mathcal E_0\phi)$ is multiplied by $\vartheta$, and this gives the statement in (a).
+
+\emph{Part \textup{(c)}.} For $k\ne0$ we have $\tilde v_k=(1-i\gamma_{|k|}\sgn k)z_k-\tau_{|k|}\nabla^\perp(\eps\varphi_T)_k$. For the first part we use $(1+\gamma_k^2)/(C_0+C_1\gamma_kk\bar\Omega)\le C_0^{-1}=500$, which holds because $\gamma_k^2\le500\,C_1\gamma_kk\bar\Omega$. For the second part Lemma~\ref{lem:riccati} gives
+\[
+ \|\nabla(\eps\varphi)\|_2\le\big(4.25^{1/2}+69^{1/2}\big)\|\eps^{1/2}\nabla\varphi\|_2 .
+\]
+So the second part contributes at most $\delta_0^{-1}(4.25^{1/2}+69^{1/2})^2\le538$ times its part of $\|z\|_+^2$. The two parts of $\|z\|_+^2$ are different, so the squares add. We get $\|\tilde v\|_2^2\le1{,}038\,\|z\|_+^2$, and $1{,}038<32.3^2$.
+
+\emph{Part \textup{(d)}.} The first inequality is Lemma~\ref{lem:steady} with $\sigma=0.05$. For $r>250$ we have $p\ge0.676$ there. In the second inequality the constant would be $1$ if the stream were uniform, since then $\partial_x\partial_y\psi_0=\partial_y\phi$. The difference of the two sides, divided by $1.6$, is again an integral of a quadratic form in the derivatives of $\psi_0$. It was shown to be positive with cells up to $R_\infty$. Beyond $R_\infty$ the bound of $\int r^{0.8}\psi_{xy}^2$ in the proof of Lemma~\ref{lem:tail} shows that the form is at least $0.0748\mathsf b^2+0.008\mathsf a^2$, and Lemma~\ref{lem:corner} holds with $c=32.6$ and $c=788$.
+
+\emph{The losses.} The constants in the proposition contain a factor $1.012$. It pays for the division of $J$ by $1-0.003$, which multiplies the squares of $v$ by at most $1.0061$, and for the replacements of the flow in Section~\ref{sec:A}, which cost at most $0.003\,\|z\|_+^2$. For the same reason $j_2=32.5$ replaces $32.3$.
+\end{proof}

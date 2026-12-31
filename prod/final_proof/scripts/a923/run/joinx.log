@@ -1,0 +1,6 @@
+harmonic 1 , R = 2600.313 : the splines of the solutions end at r = 2600.313 ; sizes of the tails n=1:2.1e-03 n=2:1.3e-06 n=3:1.0e-08 n=4:8.2e-10 n=5:2.4e-10 ; contribution to R from the jumps at most 5.4e-07
+harmonic 2 , R = 1100.472 : the splines of the solutions end at r = 1100.472 ; sizes of the tails n=1:8.2e-05 n=2:7.1e-08 n=3:6.4e-10 ; contribution to R from the jumps at most 6.2e-08
+harmonic 3 , R = 700.072 : the splines of the solutions end at r = 700.072 ; sizes of the tails n=1:7.1e-05 n=2:1.7e-07 ; contribution to R from the jumps at most 2.0e-08
+harmonic 4 , R = 470.122 : the splines of the solutions end at r = 470.122 ; sizes of the tails n=1:1.0e-05 n=2:1.9e-08 ; contribution to R from the jumps at most 7.4e-09
+harmonic 5 , R = 355.224 : the splines of the solutions end at r = 355.224 ; sizes of the tails n=1:1.4e-05 n=2:2.7e-08 ; contribution to R from the jumps at most 3.2e-09
+sum 6.3e-07

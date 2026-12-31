@@ -6,6 +6,8 @@
 >
 > **Second correction (30 December, see 922 §1 (6)).** The harmonics 3 to 5 of the functionals end at r = 719.9 with a very small jump. The strong form of e_i has terms on this circle, which are not in the computation below. They add at most 1.1·10⁻⁵ to R. **So R ≤ 0.1372.** The proof uses 0.1374.
 >
+> **Third correction (30 December, see 923 §3 (2)–(4)).** For r > 3.366·10¹⁰ the steady part of x_i is now defined by the explicit formula a_iT₀ and not by a spline. This lowers the bound: **R ≤ 0.1324.** The terms on the circles where the tails are joined (6·10⁻⁷) and a guaranteed bound for the products that were left out (5·10⁻⁶) are included.
+>
 > A second program (921) finds R ≤ 0.0196. The estimate below is right but far from sharp, because the residuals are mostly long smooth waves.
 
 ## 1. What was wrong

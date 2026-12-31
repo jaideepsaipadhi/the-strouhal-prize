@@ -3,6 +3,8 @@
 **Status.** Lemmas 1–17 are proved by hand. Every constant is an upper bound. With the results of 914, 915 and 916 **the closing inequality holds: 4b‖F(ū)‖ ≤ 0.745 < 1** (§8). The programs have not been checked by a second person. The forms of §4 have been computed again by a second program (920). It found a wrong factor in the evaluation of b; the numbers in §8 are the corrected ones (before: 0.732).
 
 > **Later (30 Dec, see 922 and the paper).** Lemmas 1–8, 10, 11, 13–17 are used as they stand here. Lemma 9.2 and Lemma 12 had gaps: the force H started inside the box, one integral had been estimated in the wrong order, and the forces beyond R₂ had been treated like forces in the box. All of this is repaired in 922. The result is even a little better: **b ≤ 8.77·10⁵ and 4b‖F(ū)‖ ≤ 0.716.** The numbers of §8 below belong to the version before the repair.
+>
+> **Also (30 Dec, see 923 §3 (5)).** In Lemma 10 the last term with o_F in F₁ must be 2^{3/2}o_Fj₂ and not 2o_Fj₂, because the L² norms of two functions are added there. This changes b by less than 0.03 per cent, and the bound 8.77·10⁵ stays.
 
 ## 1. What this document does
 The closing inequality of 912 had about 25 constants, all of them floating-point numbers. Here it is proved again so that every constant is either estimated by hand, or follows from a quadratic form that is shown to be positive with the cells of 916.

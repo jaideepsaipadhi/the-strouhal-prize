@@ -2,28 +2,31 @@
 
 We keep the assumptions \eqref{eq:fbounds}. So $w=v+2Xc$ and $\delta=2\sum\beta_i^{1/2}c_id_i$, and we have to bound
 \[
- N(\sigma)=-\langle w\otimes w,\nabla\sigma\rangle-\delta\langle w,\partial_\tau\sigma\rangle\qquad(\sigma\in\mathcal D).
+ N(\sigma)=-\langle w\otimes w,\nabla\sigma\rangle-\delta\langle w,\partial_\tau\sigma\rangle\qquad(\sigma\in\D).
 \]
 Put $c_W=(\eta\nu)^{-1/2}=9.129$.
 
-\subsection{How the terms add}
-Let $\mathcal S$ be a symmetric tensor field with the trace-free part $\mathcal S_*$. Only the strain of $\sigma$ sees $\mathcal S_*$, and the square of its norm is $\frac12\|\nabla\sigma\|_2^2$, because $\sigma$ is solenoidal and vanishes on the wall. Hence $|\langle\mathcal S,\nabla\sigma\rangle|\le2^{-1/2}\|\mathcal S_*\|_2\|\nabla\sigma\|_2$. In two dimensions $|(p\otimes p')_*+(p'\otimes p)_*|=2^{1/2}|p||p'|$. So
+\subsection*{How the terms add}
+Let $\mathcal S$ be a symmetric tensor field with the trace-free part $\mathcal S_*$. Only the strain of $\sigma$ sees $\mathcal S_*$. The square of the norm of the strain is $\frac12\|\nabla\sigma\|_2^2$, because $\sigma$ is solenoidal and vanishes on the wall. Hence $|\langle\mathcal S,\nabla\sigma\rangle|\le2^{-1/2}\|\mathcal S_*\|_2\|\nabla\sigma\|_2$. In two dimensions $|(p\otimes p')_*+(p'\otimes p)_*|=2^{1/2}|p||p'|$. So
 \begin{equation}\label{eq:pair}
- |\langle p\otimes p'+p'\otimes p,\nabla\sigma\rangle|\le c_W\|\,|p||p'|\,\|_2\,(\eta\nu)^{1/2}\|\nabla\sigma\|_2,\qquad |\langle p\otimes p,\nabla\sigma\rangle|\le\tfrac12c_W\|p\|_4^2\,(\eta\nu)^{1/2}\|\nabla\sigma\|_2 .
+\begin{split}
+ |\langle p\otimes p'+p'\otimes p,\nabla\sigma\rangle|&\le c_W\|\,|p||p'|\,\|_2\,(\eta\nu)^{1/2}\|\nabla\sigma\|_2,\\
+ |\langle p\otimes p,\nabla\sigma\rangle|&\le\tfrac12c_W\|p\|_4^2\,(\eta\nu)^{1/2}\|\nabla\sigma\|_2 .
+\end{split}
 \end{equation}
-Let $\varsigma$ be the steady part of the stream function of $\sigma$. The strong norm controls more than $\|\cdot\|_W$: with
+Let $\varsigma$ be the steady part of the stream function of $\sigma$. The strong norm controls more than $\|\cdot\|_W$. With
 \[
  Q(\sigma)^2=\int_{r>250}w_0|\nabla(U_0\cdot\nabla\varsigma)|^2
 \]
-Proposition~\ref{prop:forms} (iv) says that
+Proposition~\ref{prop:forms}(d) says that
 \begin{gather}
  \eta\nu\|\nabla\sigma_0\|_2^2+\eta\nu\|\nabla\tilde\sigma\|_2^2+C_0\|\tilde\sigma\|_2^2+Q(\sigma)^2\le\|\sigma\|_+^2/0.95,\label{eq:parts}\\
  \Big(\int_{r>250}w_0(\partial_x\partial_y\varsigma)^2\Big)^{1/2}\le1.6^{1/2}\big(0.03^{1/2}(\eta\nu)^{1/2}\|\nabla\sigma_0\|_2+Q(\sigma)\big).\label{eq:xy}
 \end{gather}
 The terms of $N$ are paired with different parts of $\sigma$, and this is why they add like the sides of a right triangle.
 
-\subsection{The products}
-\emph{The explicit part.} By Proposition~\ref{prop:explicit} and \eqref{eq:pair}, the term $4\langle Xc\otimes Xc,\nabla\sigma\rangle$ is at most $E_1(\eta\nu)^{1/2}\|\nabla\sigma\|_2$ with $E_1=2c_W\zeta_4^2s^2$. In the mixed term $2(Xc\otimes v+v\otimes Xc)$ we treat first everything except the products of the steady parts for $r>\rho_1:=12{,}441$. This gives
+\subsection*{The explicit part}
+By Proposition~\ref{prop:explicit} and \eqref{eq:pair}, the term $4\langle Xc\otimes Xc,\nabla\sigma\rangle$ is at most $E_1(\eta\nu)^{1/2}\|\nabla\sigma\|_2$ with $E_1=2c_W\zeta_4^2s^2$. In the mixed term $2(Xc\otimes v+v\otimes Xc)$ we treat first everything except the products of the steady parts for $r>\rho_1:=12{,}441$. This gives
 \[
  E_2=2c_Ws\,(90.1j_2+t_{19}^{1/2})\,\mu .
 \]
@@ -31,89 +34,107 @@ The terms of $N$ are paired with different parts of $\sigma$, and this is why th
 \[
  2(v_s\otimes X_s+X_s\otimes v_s):\nabla\sigma=4(aA-bB)\,\partial_x\sigma_1+2(aB+bA)(\partial_y\sigma_1+\partial_x\sigma_2).
 \]
-On every vertical line Lemma~\ref{lem:sections} and Proposition~\ref{prop:explicit} give bounds for these products. With $\rho_2=1.9\cdot10^8$ the terms without $aA$ are at most $E_3(\eta\nu)^{1/2}\|\nabla\sigma\|_2$,
+On every vertical line Lemma~\ref{lem:sections} and Proposition~\ref{prop:explicit} give bounds for these products. With $\rho_2=1.9\cdot10^8$ the terms without $aA$ are at most $E_3(\eta\nu)^{1/2}\|\nabla\sigma\|_2$, where
 \[
  E_3=2c_Ws\big\{2(M_1+M_2)(2.07\rho_1^{-1/2}+103\rho_2^{-1/2})+1.7S_2\big\},
 \]
-because $\int\max(|x|,\rho_1)^{-2}dx=4/\rho_1$. The term $4aA\,\partial_x\sigma_1$ is paired with the left side of \eqref{eq:xy}, and
-\[
- \Big(\int_{r>\rho_1}\frac{a^2A^2}{w_0}\Big)^{1/2}\le sM_1\big(18.7^2I_1(\rho_1)+44^2I_1(\rho_2)\big)^{1/2},\qquad I_1(\rho)=\frac2{w_0(\rho)}+2\int_\rho^\infty\frac{dx}{xw_0(x)} .
-\]
+because $\int\max(|x|,\rho_1)^{-2}dx=4/\rho_1$. The term $4aA\,\partial_x\sigma_1$ is paired with the left side of \eqref{eq:xy}. For this we need
+\begin{gather*}
+ \Big(\int_{r>\rho_1}\frac{a^2A^2}{w_0}\Big)^{1/2}\le sM_1\big(18.7^2I_1(\rho_1)+44^2I_1(\rho_2)\big)^{1/2},\\
+ I_1(\rho)=\frac2{w_0(\rho)}+2\int_\rho^\infty\frac{dx}{xw_0(x)} .
+\end{gather*}
 
-\emph{The oscillating part.} By Lemma~\ref{lem:osc} the term $\langle\tilde v\otimes\tilde v,\nabla\sigma\rangle$ is at most $E_4(\eta\nu)^{1/2}\|\nabla\sigma\|_2$ with $E_4=\frac12c_WV_4$.
+\subsection*{The oscillating part}
+By Lemma~\ref{lem:osc} the term $\langle\tilde v\otimes\tilde v,\nabla\sigma\rangle$ is at most $E_4(\eta\nu)^{1/2}\|\nabla\sigma\|_2$ with $E_4=\frac12c_WV_4$.
 
-\emph{The steady part near the cylinder.} By the inequality of Gagliardo and Nirenberg and Proposition~\ref{prop:forms}
-\[
- \|\kappa a\|_4^2\le L_a:=0.17093^{1/2}t_{11}^{1/2}\mu(\mathcal G+t_{13}^{1/2}\mu),\qquad \|\kappa b\|_4^2\le L_b:=0.17093^{1/2}t_{12}^{1/2}\mu(\mathcal G+t_{14}^{1/2}\mu),
-\]
-and, since $\|\nabla a\|_2\|\nabla b\|_2\le\frac12\mathcal G^2$,
-\[
- \|\kappa a\|_4\|\kappa b\|_4\le L_{ab}:=0.17093^{1/2}(t_{11}t_{12})^{1/4}\mu\Big(\tfrac12\mathcal G^2+\mathcal G\mu(t_{13}+t_{14})^{1/2}+(t_{13}t_{14})^{1/2}\mu^2\Big)^{1/2}.
-\]
+\subsection*{The square of the steady part}
+Near the cylinder we use the inequality of Gagliardo and Nirenberg. With Proposition~\ref{prop:forms} it gives
+\begin{align*}
+ \|\kappa a\|_4^2&\le L_a:=0.17093^{1/2}t_{11}^{1/2}\mu(\mathcal G+t_{13}^{1/2}\mu),\\
+ \|\kappa b\|_4^2&\le L_b:=0.17093^{1/2}t_{12}^{1/2}\mu(\mathcal G+t_{14}^{1/2}\mu).
+\end{align*}
+Since $\|\nabla a\|_2\|\nabla b\|_2\le\frac12\mathcal G^2$, we also have
+\begin{align*}
+ \|\kappa a\|_4\|\kappa b\|_4\le L_{ab}:={}&0.17093^{1/2}(t_{11}t_{12})^{1/4}\mu\\
+ &\times\Big(\tfrac12\mathcal G^2+\mathcal G\mu(t_{13}+t_{14})^{1/2}+(t_{13}t_{14})^{1/2}\mu^2\Big)^{1/2}.
+\end{align*}
 In the same way $\|\kappa_1v_s\|_4^2\le L_1:=0.17093^{1/2}(t_{15}+t_{16})^{1/2}\mu(\mathcal G+t_{17}^{1/2}\mu)$.
 
-\emph{The square of the steady part.} We split $1=\kappa_1^4+(\kappa^4-\kappa_1^4)+(1-\kappa^4)$ and write
+We split $1=\kappa_1^4+(\kappa^4-\kappa_1^4)+(1-\kappa^4)$ and write
 \[
  (v_s\otimes v_s):\nabla\sigma=(a^2-b^2)\partial_x\sigma_1+ab(\partial_y\sigma_1+\partial_x\sigma_2).
 \]
-The term $a^2\partial_x\sigma_1$ in the second and in the third region is treated below. Let $P^2=4(\partial_x\sigma_1)^2+(\partial_y\sigma_1+\partial_x\sigma_2)^2$, so that $\|P\|_2=\|\nabla\sigma\|_2$. What is left is at most $\frac12|v_s|^2P$ in the first region and $(|ab|+\frac12b^2)P$ in the others. Since $\kappa^4-\kappa_1^4\le\kappa^4$ and $1-\kappa^4=\theta_1$, the three regions contribute at most $(B_1^2+B_2^2+B_3^2)^{1/2}(\eta\nu)^{1/2}\|\nabla\sigma_0\|_2$ with
+The term $a^2\partial_x\sigma_1$ in the second and in the third region is treated below. Let $P^2=4(\partial_x\sigma_1)^2+(\partial_y\sigma_1+\partial_x\sigma_2)^2$, so that $\|P\|_2=\|\nabla\sigma\|_2$. What is left is at most $\frac12|v_s|^2P$ in the first region and $(|ab|+\frac12b^2)P$ in the others. We have $\kappa^4-\kappa_1^4\le\kappa^4$ and $1-\kappa^4=\theta_1$. The three weights are nonnegative and add up to $1$. So by the convexity of the square the three regions together contribute at most $(B_1^2+B_2^2+B_3^2)^{1/2}(\eta\nu)^{1/2}\|\nabla\sigma_0\|_2$ with
 \[
  B_1=\tfrac12c_WL_1,\qquad B_2=c_W(L_{ab}+\tfrac12L_b),\qquad B_3=c_W(M_1+\tfrac12M_2)S_2 .
 \]
-In the third region $\|\theta_1^{1/2}ab\|_2\le\sup_x\|a(x,\cdot)\|_2(\int\sup_y\theta_1b^2dx)^{1/2}$ was used, and the same for $b^2$.
+In the third region we used $\|\theta_1^{1/2}ab\|_2\le\sup_x\|a(x,\cdot)\|_2(\int\sup_y\theta_1b^2dx)^{1/2}$, and the same for $b^2$.
 
-\emph{The term $a^2$.} The function $1-\kappa_1^4$ vanishes for $r<250$. So $\int(1-\kappa_1^4)a^2\,\partial_x\partial_y\varsigma$ is paired with the left side of \eqref{eq:xy}. For $r<3R_1$ we use $L_a$. For $r>R_1$ we have on every vertical line $\int a^4dy\le\sup a^2\int a^2\le M_1^3\|\partial_ya(x,\cdot)\|_2$; since $a$ is even in $y$, only the part of the line with $r>R_1$ is needed for this. Since $w_0$ increases,
+\subsection*{The term \texorpdfstring{$a^2$}{a squared}}
+The function $1-\kappa_1^4$ vanishes for $r<250$. So $\int(1-\kappa_1^4)a^2\,\partial_x\partial_y\varsigma$ is paired with the left side of \eqref{eq:xy}. For $r<3R_1$ we use $L_a$. For $r>R_1$ we have on every vertical line
 \[
- \int(1-\kappa_1^4)\frac{a^4}{w_0}\le\frac{L_a^2}{w_0(250)}+M_1^3\,\mathcal G\,I_0^{1/2},\qquad I_0=\int_\R w_0(\max(|x|,R_1))^{-2}dx\le377 .
+ \int a^4dy\le\sup a^2\int a^2dy\le M_1^3\|\partial_ya(x,\cdot)\|_2 .
 \]
-The integral converges because $w_0\sim r^{0.8}$. Together with the term $4aA$ this gives $Q_1\big(0.03^{1/2}(\eta\nu)^{1/2}\|\nabla\sigma_0\|_2+Q(\sigma)\big)$ with
-\[
- Q_1=1.6^{1/2}\Big\{\Big(\frac{L_a^2}{w_0(250)}+M_1^3\,\mathcal G\,I_0^{1/2}\Big)^{1/2}+4sM_1\big(18.7^2I_1(\rho_1)+44^2I_1(\rho_2)\big)^{1/2}\Big\}.
-\]
+Since $a$ is even in $y$, only the part of the line with $r>R_1$ is needed for this. Since $w_0$ increases,
+\begin{gather*}
+ \int(1-\kappa_1^4)\frac{a^4}{w_0}\le\frac{L_a^2}{w_0(250)}+M_1^3\,\mathcal G\,I_0^{1/2},\\
+ I_0=\int_\R w_0(\max(|x|,R_1))^{-2}dx\le377 .
+\end{gather*}
+The integral converges because $w_0$ grows like $r^{0.8}$. Together with the term $4aA$ this gives $Q_1\big(0.03^{1/2}(\eta\nu)^{1/2}\|\nabla\sigma_0\|_2+Q(\sigma)\big)$ with
+\begin{align*}
+ Q_1=1.6^{1/2}\Big\{&\Big(\frac{L_a^2}{w_0(250)}+M_1^3\,\mathcal G\,I_0^{1/2}\Big)^{1/2}\\
+ &+4sM_1\big(18.7^2I_1(\rho_1)+44^2I_1(\rho_2)\big)^{1/2}\Big\}.
+\end{align*}
 
-\emph{Products of the steady and the oscillating part.} We have $\|\kappa|v_s||\tilde v|\|_2^2\le(L_a+L_b)V_4$. For the rest note that $1-\kappa^2\le\theta_1$. On each line $\sup_y|\tilde v|^2\le\|\tilde v(x,\cdot)\|_2\|\partial_y\tilde v(x,\cdot)\|_2$, and in the same way with $x$ and $y$ exchanged. So the part with $a$ is at most $M_1^2j_2\mu\mathcal G$, and the part with $b$ at most $S_2^2\sup_x\|\tilde v(x,\cdot)\|_2^2\le S_2^2j_2\mu\mathcal G$. These products oscillate, so they are paired with $\nabla\tilde\sigma$ only, with the constant
+\subsection*{Products of the steady and the oscillating part}
+We have $\|\kappa|v_s||\tilde v|\|_2^2\le(L_a+L_b)V_4$. For the rest we note that $1-\kappa^2\le\theta_1$. On each line $\sup_y|\tilde v|^2\le\|\tilde v(x,\cdot)\|_2\|\partial_y\tilde v(x,\cdot)\|_2$, and the same holds with $x$ and $y$ exchanged. So the part with $a$ is at most $M_1^2j_2\mu\mathcal G$, and the part with $b$ is at most $S_2^2\sup_x\|\tilde v(x,\cdot)\|_2^2\le S_2^2j_2\mu\mathcal G$. These products oscillate. So they are paired with $\nabla\tilde\sigma$ only, with the constant
 \[
  B_4=c_W\big\{(L_a+L_b)V_4+(M_1^2+S_2^2)\,j_2\mu\,\mathcal G\big\}^{1/2}.
 \]
 
-\emph{The change of the frequency.} We have $-\delta\langle w,\partial_\tau\sigma\rangle=\delta\langle\partial_\tau\tilde w,\tilde\sigma\rangle$. The part with $2Xc$ is at most $D_1C_0^{1/2}\|\tilde\sigma\|_2$, $D_1=4D_2C_0^{-1/2}s^2$. For the part with $\tilde v$ we use the equation of $\tilde v$ (proof of Lemma~\ref{lem:osc}). It expresses $\bar\Omega\partial_\tau\tilde v$ by terms that are controlled, and gives the bound $D_3\|\sigma\|_W$ with
+\subsection*{The change of the frequency}
+We have $-\delta\langle w,\partial_\tau\sigma\rangle=\delta\langle\partial_\tau\tilde w,\tilde\sigma\rangle$. The part with $2Xc$ is at most $D_1C_0^{1/2}\|\tilde\sigma\|_2$, where $D_1=4D_2C_0^{-1/2}s^2$. For the part with $\tilde v$ we use the equation of $\tilde v$ from the proof of Lemma~\ref{lem:osc}. It expresses $\bar\Omega\partial_\tau\tilde v$ by terms that are controlled, and it gives the bound $D_3\|\sigma\|_W$ with
 \[
  D_3=\frac{2Ds}{\bar\Omega}\big\{G_*+c_W(\nu\mathcal G+j_2\mu+\mathcal M)\big\}.
 \]
 
-\subsection{The result}
-Collecting the terms and using \eqref{eq:parts} and the Cauchy--Schwarz inequality we obtain:
+\subsection*{The result}
+We collect the terms and use \eqref{eq:parts} and the Cauchy--Schwarz inequality.
 
 \begin{proposition}\label{prop:N}
-Under the assumptions \eqref{eq:fbounds} we have $|N(\sigma)|\le\mathbf N\,\|\sigma\|_+$ with
+Under the assumptions \eqref{eq:fbounds} we have $|N(\sigma)|\le\mathbf N\,\|\sigma\|_+$, where
 \begin{gather*}
  \mathbf N=0.95^{-1/2}\big\{(\mathbf V^2+Q_1^2+D_1^2)^{1/2}+D_3\big\},\\
  \mathbf V=E_1+E_2+E_3+E_4+\Big\{\Big((B_1^2+B_2^2+B_3^2)^{1/2}+0.03^{1/2}Q_1\Big)^2+B_4^2\Big\}^{1/2}.
 \end{gather*}
-For $0\le\mu\le1$ and $s=(\mu(1-\mu))^{1/2}$ one has $\mathbf N\le\mathbf N_*:=6.52\cdot10^5$.
+For $0\le\mu\le1$ and $s=(\mu(1-\mu))^{1/2}$ we have $\mathbf N\le\mathbf N_*:=6.52\cdot10^5$.
 \end{proposition}
 
-The last statement is a computation with explicit formulas. All quantities are increasing in $\mu$ and in $s$ if these are considered as independent. So on each of $500$ intervals of $\mu$ we evaluate $\mathbf N$ at the right end point with the largest $s$ of the interval, in ball arithmetic. Instead of $X_*$ we use a number $X$ for which the right side in Lemma~\ref{lem:energy} is at most $X$. The maximum is attained near $\mu=0.862$, $s=0.345$, where
-\[
-\begin{array}{lllll}
- \mathcal G=33.6,& M_1=242,& M_2=163,& S_2=96.7,& V_4=4406,\\
- E_1=1.14\cdot10^5,& E_2=5.69\cdot10^4,& E_3=1.2\cdot10^3,& E_4=2.02\cdot10^4,& L_a=4.49\cdot10^4,\\
- B_1=1.13\cdot10^5,& B_2=1.75\cdot10^5,& B_3=2.85\cdot10^5,& B_4=1.59\cdot10^5,& Q_1=1.45\cdot10^5,\\
- D_1=3.71\cdot10^4,& D_3=1.33\cdot10^4 .
-\end{array}
-\]
+The last statement is a computation with explicit formulas. All quantities are increasing in $\mu$ and in $s$ if these are considered as independent. So on each of $500$ intervals of $\mu$ we evaluate $\mathbf N$ in ball arithmetic at the right end point with the largest $s$ of the interval. Instead of $X_*$ we use a number $X$ for which the right side in Lemma~\ref{lem:energy} is at most $X$. The maximum is attained near $\mu=0.862$ and $s=0.345$. For the reader who wants to repeat the computation we give the values there, rounded to three digits:
+\begin{align*}
+ \mathcal G&=33.6,& M_1&=242,& M_2&=162,& S_2&=96.7,\\
+ V_4&=4.41\cdot10^3,& L_a&=4.48\cdot10^4,& E_1&=1.14\cdot10^5,& E_2&=5.69\cdot10^4,\\
+ E_3&=1.17\cdot10^3,& E_4&=2.01\cdot10^4,& B_1&=1.13\cdot10^5,& B_2&=1.75\cdot10^5,\\
+ B_3&=2.85\cdot10^5,& B_4&=1.58\cdot10^5,& Q_1&=1.45\cdot10^5,& D_1&=3.70\cdot10^4,
+\end{align*}
+$D_3=1.32\cdot10^4$ and $\mathbf N=6.49\cdot10^5$.
 
-\begin{remark}\label{rem:weak}
-The functional $N$ is not bounded in $W'$, because of the products $a^2$ and $aA$ far out. Let $\theta_2(r)=\sigma_5(\ln(r/\rho_1)/\ln3)$ and
+\subsection*{The part that is not bounded in \texorpdfstring{$W'$}{W'}}
+The functional $N$ is not bounded in $W'$, because of the products $a^2$ and $aA$ far out. We separate them. Let $\theta_2(r)=\sigma_5(\ln(r/\rho_1)/\ln3)$ and
 \begin{equation}\label{eq:newH}
  H'=-\theta_1(a^2+4\theta_2aA),\qquad N(\sigma)=N_g(\sigma)+\int H'\,\partial_x\partial_y\varsigma .
 \end{equation}
-Then $\|N_g\|_{W'}\le6.93\cdot10^5$. This follows from the same estimates. In the second region the whole tensor $v_s\otimes v_s$ is now bounded by $\frac12c_W(L_a+L_b)$ instead of $B_2$. In the third region $B_3$ remains, and between $\rho_1$ and $3\rho_1$ the product $aA$ adds $2c_W\cdot18.7sM_1(2+2\ln3)^{1/2}$ to $\mathbf V$. The terms with $Q_1$ are absent.
 
-The new function $H'$ satisfies
+\begin{lemma}\label{lem:weak}
+We have $\|N_g\|_{W'}\le6.93\cdot10^5$ and
 \begin{gather*}
  \|H'\|_3\le1.9\cdot10^4,\qquad\|\nabla H'\|_{3/2}\le1.4\cdot10^4,\\
  \|\theta_1^{-1/2}\partial_yH'\|_{L^2_xL^1_y}\le2.6\cdot10^4,\qquad\|w_0^{-1/2}H'\|_2<\infty .
 \end{gather*}
-Indeed $\int_{r>R_1}a^6\le\int\sup a^4\int a^2\,dy\,dx\le M_1^4\mathcal G^2$ and hence $\|a\|_6\le(M_1^2\mathcal G)^{1/3}$, in the same way $\|A\|_6\le((1.7s)^2\cdot5s)^{1/3}$, and the derivatives are estimated by H\"older's inequality; $|\nabla\theta_1|\le4\theta_1^{1/2}\kappa\cdot2.69/r$.
-\end{remark}
+\end{lemma}
+
+\begin{proof}
+For $N_g$ we use the same estimates as before, with three changes. In the second region the whole tensor $v_s\otimes v_s$ is now bounded by $\frac12c_W(L_a+L_b)$ instead of $B_2$. Between $\rho_1$ and $3\rho_1$ the product $aA$ adds $2c_W\cdot18.7sM_1(2+2\ln3)^{1/2}$ to $\mathbf V$. The terms with $Q_1$ are absent. The bound follows by the same computation as for $\mathbf N_*$.
+
+For $H'$ we have $\int_{r>R_1}a^6\le\int\sup_y a^4\int a^2\,dy\,dx\le M_1^4\mathcal G^2$ and hence $\|a\|_6\le(M_1^2\mathcal G)^{1/3}$. In the same way $\|A\|_6\le((1.7s)^2\cdot5s)^{1/3}$. The derivatives are estimated by H\"older's inequality, where $|\nabla\theta_1|\le4\theta_1^{1/2}\kappa\cdot2.69/r$. The last norm is finite by the estimates of $a^4/w_0$ and $a^2A^2/w_0$ above.
+\end{proof}

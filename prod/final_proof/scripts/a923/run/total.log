@@ -1,0 +1,21 @@
+harmonic  0 : 3.5288e-08   (of this 2.01e-09 from the circle and from the far wake)
+harmonic  1 : 1.2011e-07   (of this 5.15e-12 from the circle and from the far wake)
+harmonic  2 : 7.4003e-08   (of this 1.00e-12 from the circle and from the far wake)
+harmonic  3 : 7.4916e-08   (of this 1.00e-12 from the circle and from the far wake)
+harmonic  4 : 7.6876e-08
+harmonic  5 : 6.4160e-08
+harmonic  6 : 5.0635e-08
+harmonic  7 : 3.3992e-08
+harmonic  8 : 1.9125e-08
+harmonic  9 : 1.0290e-08
+harmonic 10 : 4.8905e-09
+harmonic 11 : 6.2052e-09
+harmonic 12 : 2.0815e-09
+harmonic 13 : 2.7956e-09
+harmonic 14 : 1.1705e-09
+harmonic 15 : 1.8215e-08
+harmonic 16 : 5.9775e-10
+harmonic 17 : 1.6495e-09
+missing harmonics: [] ; groups: 6-8: 6.3915e-08 ; 9-11: 1.2974e-08 ; 12-14: 3.6767e-09 ; 15-17: 1.8299e-08 ; 18-34: 1.1817e-08
+table of the paper (units 1e-8, rounded up): 3.529 12.011 7.401 7.492 7.688 6.417 6.392 1.298 0.368 1.830 1.182 ; root of the sum of the squares of these numbers: 20.3796
+TOTAL: |F| <= 2.0378e-07  (with the better inequality for the circle of harmonic 0: 2.0353e-07)

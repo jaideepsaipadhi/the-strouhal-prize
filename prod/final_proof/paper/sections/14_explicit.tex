@@ -1,0 +1,106 @@
+\section{The explicit part and the bounds of the flow}\label{sec:explicit}
+
+In this section we prove Propositions~\ref{prop:explicit} and \ref{prop:flowbounds}. All numbers that are proved here are norms of explicit functions. In the first two parts $\chi$ is again the cut-off function of Section~\ref{sec:setting}.
+
+\subsection*{The norms of the explicit part}
+Let $|c|\le1$ and $Xc=\sum\beta_i^{1/2}c_ix_i$. The $L^4$ norm of $Xc$ has to be bounded for all $c$ at the same time.
+
+\begin{lemma}\label{lem:rotation}
+Let $O$ be an orthogonal $35\times35$ matrix and $y_a=\sum_iO_{ai}\beta_i^{1/2}x_i$. Then
+\[
+ \|Xc\|_4^2\le\Big(\|y_1\|_4^2+\|y_2\|_4^2+\Big\|\Big(\sum_{a\ge3}|y_a|^2\Big)^{1/2}\Big\|_4^2\Big)|c|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $Xc=\sum_a(Oc)_ay_a$. We use the Cauchy--Schwarz inequality for the sum over $a\ge3$ at each point, then the triangle inequality in $L^4$, and then the Cauchy--Schwarz inequality for the three parts.
+\end{proof}
+
+For the rows of $O$ we take eigenvectors of the Gram matrix of the $\beta_i^{1/2}x_i$ in $L^2(r<12{,}441)$. Then two directions dominate. The three norms are at most $213.2$, $81.4$ and $5.2$, and with the factor $(1-0.003)^{-1/2}$ from the $\beta_i$ we get $\zeta_4=228.7$. The largest direction $y_1$ is the slowly decaying change of the amplitude of the vortex street. Its change of the frequency is $6.68$, and that of all others together is $0.27$. This gives $D$. The number $D_2$ is the product of this bound and of the bound of $\|\partial_\tau Xc\|_2$ before they are rounded.
+
+\begin{proof}[Proof of Proposition~\ref{prop:explicit}, first part]
+\emph{Step 1. The region $r<12{,}441$.} On each cell of the common mesh the fields are products of polynomials with functions of the map $\Theta$. At each point let $f=|y_1|^2$, $f=|y_2|^2$ or $f=\sum_{a\ge3}|y_a|^2$, and let $\mathcal If$ be the interpolation at $8\times8$ Gauss nodes. The Gauss rule is exact for $|\mathcal If|^2$. So
+\[
+ \|f\|_{L^2}\le\Big(\sum\text{Gauss sums of }f^2\Big)^{1/2}+\Big(\sum_{\mathcal C}\|f-\mathcal If\|^2_{L^2(\mathcal C)}\Big)^{1/2},
+\]
+and the last term is bounded with Lemma~\ref{lem:interp} and majorants. It is below $10^{-6}$ of the first one. The function $f^2$ has the harmonics $|k|\le44$ in $\tau$, so the average over $48$ equidistant values of $\tau$ is exact. The norm $\sup_{|c|\le1}\|\partial_\tau Xc\|_2$ is the square root of the largest eigenvalue of a Gram matrix, which is computed in the same way. The number $\sup_{|c|\le1}|Xc|^2$ at a point is the largest eigenvalue of $\sum_i\beta_ix_ix_i^T$. On a cell it is bounded by the values at the Gauss nodes and at $48$ times. For the points between the nodes we use the sizes of the coefficients, and for the other times the second derivative in $\tau$.
+
+\emph{Step 2. The region $r>12{,}441$.} The harmonics $1$ to $5$ of $Xc$ are potential tails there, and their sum is below $10^{-6}$. The harmonics $6$ to $11$ vanish. For $r<1.9\cdot10^8$ the numbers $r^{1/2}|X_s|$ and $r|B|$ are bounded on each cell as in Step 1. The integrals of $|X_s|^2$ over the vertical lines are bounded by sums of these maxima. For $r>1.8\cdot10^8$ the explicit part $a_i\chi_eT_0$ is added, where $\chi_e$ is its switch. For it we use majorants that hold for all $r\ge1.8\cdot10^8$ at once; see below. Together with the spline part we get $r^{1/2}|X_s|\le36.5$, $r|B|\le35.5$ and $\|X_s(x,\cdot)\|_2\le1.69$.
+
+\emph{Step 3. The gradient.} We have $\|\nabla X_s\|_2=\|D^2\xi_s\|_2$ for the stream function $\xi_s$ of $X_s$. The second derivatives of a spline $\mathsf s(\rho,\alpha)$ at fixed $\theta$ are linear combinations of its derivatives in $(\rho,\alpha)$ with coefficients that depend on $\Theta$ only. For example
+\[
+ \partial_\theta^2\mathsf s=\Theta_\alpha^{-2}\Big(\partial_\alpha^2\mathsf s-\frac{\Theta_{\alpha\alpha}}{\Theta_\alpha}\partial_\alpha\mathsf s\Big).
+\]
+We cut every cell into $3\times2$ parts, replace the coefficients on each part by upper bounds, and integrate the squares of the polynomials exactly. The coefficients were bounded in ball arithmetic. With the explicit part this gives $\|\nabla X_s\|_{L^2(r>12{,}441)}\le4.75$.
+\end{proof}
+
+\subsection*{The functionals}
+For $|c|\le1$ let $\mathsf L=\sum_i\beta_i^{1/2}c_i\nu\chi\omega(m_i)$, so that $\sum\beta_i^{1/2}c_ie_i(z)=\langle\mathsf L,\omega(z)\rangle$. The function $\mathsf L$ is a piecewise polynomial in $(\rho,\alpha)$ times powers of $r$. It has small jumps on the axis and on the circle $r=719.87$. Let $\mathsf j$ be the function that decreases linearly from the value of $\mathsf L$ on the axis to zero in strips of the width $0.2$ on both sides, and for the harmonics $3$ to $5$ from the value of $\mathsf L$ on the circle to zero in a ring of the width $1$. Then $\mathsf L-\mathsf j$ is Lipschitz continuous.
+
+\begin{lemma}\label{lem:functionals}
+Let $N_0,N_1,N_2$ be the suprema over $|c|\le1$ of the $L^2$ norms of $\mathsf L-\mathsf j$, $\eps^{1/2}\nabla(\mathsf L-\mathsf j)$ and $\partial_r(\mathsf L-\mathsf j)$, let $N_3$ be that of $(r/400)^{0.4}\nabla(\mathsf L-\mathsf j)$ for the steady part and $r>400$, and let $N_{\mathsf j}$ be that of $\mathsf j$. If $\nabla Jz\in L^2$, then
+\[
+ |\langle\mathsf L,\omega(Jz)\rangle|\le C\,\|z\|_++N_{\mathsf j}\|\nabla Jz\|_2
+\]
+with
+\[
+ C^2=1.49\,\frac{N_0^2}{\eta\nu}+\frac{(N_1+69^{1/2}N_2)^2}{\delta_0}+\frac{(20^{1/2}+25.6^{1/2})^2N_3^2}{\delta_0} .
+\]
+Here $J$ is the multiplier \eqref{eq:J} without the factor $1/(1-0.003)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf g=T(\eps\varphi_T)+\eps_0\varphi_0$. Then $\omega(Jz)=\omega(z+\mathcal Hz)+\Delta\mathsf g$, and therefore
+\[
+ \langle\mathsf L,\omega(Jz)\rangle=\langle\mathsf j,\omega(Jz)\rangle+\langle\mathsf L-\mathsf j,\omega(z+\mathcal Hz)\rangle-\langle\nabla(\mathsf L-\mathsf j),\nabla\mathsf g\rangle .
+\]
+The integration by parts is allowed because $\mathsf L-\mathsf j$ is Lipschitz continuous, and because $\varphi_T$, $\varphi_0$ and their gradients vanish on the wall. For every solenoidal field that vanishes on the wall $\|\omega(z)\|_2=\|\nabla z\|_2$. This gives the term with $N_{\mathsf j}$, and it gives the first term of $C^2$, since $1+\gamma_k^2\le1.49$.
+
+For the part of $\mathsf g$ with $\eps$ we use $\nabla(\eps\varphi)=\eps\nabla\varphi+\varphi\nabla\eps$ and Lemma~\ref{lem:riccati}. For the part with $\eps_0$ let $q=r/400$ and $w=q^{0.8}$. Then $\eps_0=20(w-1-\ln w)\le20w$ and $r\eps_0'=16(w-1)$. We claim that $(r\eps_0')^2\le25.6\,w\,\eps_0$. This means $(w-1)^2\le2w(w-1-\ln w)$, and the derivative of the difference of the two sides is $2(w-1-\ln w)\ge0$. Since $\varphi_0$ vanishes on the axis, $\|\eps_0^{1/2}\varphi_0/r\|_2\le\|\eps_0^{1/2}\nabla\varphi_0\|_2$. Hence
+\[
+ |\langle\nabla(\mathsf L-\mathsf j),\nabla(\eps_0\varphi_0)\rangle|\le N_3(20^{1/2}+25.6^{1/2})\|\eps_0^{1/2}\nabla\varphi_0\|_2 .
+\]
+The three parts of $\|z\|_+^2$ that we used are different, so the squares add.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:explicit}, second part]
+The suprema are square roots of the largest eigenvalues of Gram matrices, which are computed cell by cell as before. Without $\mathsf j$ the four numbers $N_0,\dots,N_3$ are at most $1.319$, $0.856$, $0.782$ and $0.0015$. On the axis the $L^2$ norm of $\mathsf L$ from one side is at most $7.8\cdot10^{-4}$, and the norm of its derivative along the axis is at most $1.8\cdot10^{-3}$. On the circle the jump is at most $5\cdot10^{-8}$. So the norms of $\mathsf j$, $\eps^{1/2}\partial_y\mathsf j$ and $\partial_x\mathsf j$ are at most $2.9\cdot10^{-4}$, $0.0025$ and $0.0007$. Hence $E\le12.05$ and $C\le22.08$. The factor $1/(1-0.003)$ of $J$ and the factors $(1-0.003)^{-1/2}$ of the $\beta_i^{1/2}$ multiply $E$ by at most $1.0016$ and the bound of the lemma by at most $1.0046$. This gives $E\le12.1$, $C_e\le22.2$ and $N_{\mathsf j}\le3\cdot10^{-4}$.
+\end{proof}
+
+\subsection*{Majorants of the explicit wake}
+The bounds \eqref{eq:wake}, those for the region $r>R_\infty$ and those of $T_0$ hold for all large $r$ at once. We explain how they are obtained. Let $x+iy=(s+it)^2$ and $h=1/(4r)$ with $r=s^2+t^2$. Then
+\begin{gather*}
+ s_x=2hs,\quad t_x=-2ht,\quad s_y=2ht,\quad t_y=2hs,\\
+ h_x=-16h^3(s^2-t^2),\qquad h_y=-32h^3st .
+\end{gather*}
+The localized part of the wake is $\sum s^{-n}(\ln s)^j\ell_{nj}(t)$. So every derivative of it with respect to $x$ and $y$ is a finite sum of terms
+\[
+ v\,s^it^kh^m\,\partial_s^p\partial_t^q\big(s^{-n}(\ln s)^j\ell_{nj}(t)\big)
+\]
+with rational numbers $v$. We have $h=(4s^2)^{-1}(1+t^2/s^2)^{-1}$. If the last factor is replaced by $1$, then the sum has the form $\sum_{a,b}s^{-a}(\ln s)^bc_{ab}(t)$, and each term changes by at most the factor $mt^2/s^2$. If $a_0$ is the smallest power, then for $s\ge s_0$
+\[
+ s^{a_0}\Big|\sum_{a,b}s^{-a}(\ln s)^bc_{ab}(t)\Big|\le\sum_{a,b}|c_{ab}(t)|\sup_{s\ge s_0}s^{a_0-a}(\ln s)^b .
+\]
+The right side is a function of $t\in[0,8\sqrt\nu]$. We bound it with Taylor expansions of the $\ell_{nj}$ at about $1{,}000$ points in ball arithmetic, and between the points with bounds of the second derivative. The derivatives of the potential part $\mathcal P$ are bounded term by term.
+
+\subsection*{The bounds of the flow}
+It remains to prove the bounds of $U$ near the box, in the wake, and for the first harmonic.
+
+\begin{proof}[Proof of Proposition~\ref{prop:flowbounds}]
+(a) On each cell of Section~\ref{sec:A} the flow is replaced by polynomials, and the difference is bounded by Lemma~\ref{lem:dist}. Each of the quantities $A_2$, $|U|$, $|u_1|$, $|u_2|$ and $|\partial_yu_2|$ is a supremum of linear functionals of these polynomials. For a polynomial of degree $n$ and $N>n$ Chebyshev points the maximum is at most the maximum over the points divided by $\cos(\pi n/2N)$; see \cite{EhlichZeller}. The same holds for trigonometric polynomials of degree $n$ and $N$ equidistant points on a period, with $\cos(\pi n/N)$. We used $96$ points in each variable. The cut-off functions are replaced by their largest values on the cell. This gives $|U|\le1.309$ and the bounds outside the box, with $0.01224$, $0.00366$, $0.1347$, $0.0026$ and $3.43\cdot10^{-4}$. For the second one we add up the maxima over $y$ on small intervals of $x$. For $R_1<r<228{,}800$ the cells give $r^{3/2}|\partial_yu_2|\le1.65$. Beyond $R_2$ the statement follows from \eqref{eq:wake}, since $\partial_yu_2=-\partial_xu_1$.
+
+(b) These are majorants of the explicit wake with $s_0^2=R_2-64\nu$. The numbers that are computed are slightly smaller than those in \eqref{eq:wake}. The wake part vanishes for $t>8.02\sqrt\nu$. So $|y|=2st\le3.21\sqrt x$ wherever it is not zero.
+
+(c) Let $\Psi_1$ be the first harmonic of the stream function, and let
+\[
+ \mathsf D(\rho)=\Psi_1|_{\theta=\pi}-\Psi_1|_{\theta=0}=\int_0^\pi\partial_\theta\Psi_1\,d\theta .
+\]
+Then $|\mathsf D|^2\le\pi\int_0^\pi|\partial_\theta\Psi_1|^2d\theta$. The square of the $L^2$ norm of the first harmonic of $U$ is
+\[
+ 2\int_{\E}|\nabla\Psi_1|^2\,dx\,dy\ge4\int_0^\infty\int_0^\pi|\partial_\theta\Psi_1|^2d\theta\,d\rho\ge\frac4\pi\int_0^\infty|\mathsf D|^2d\rho .
+\]
+The function $\mathsf D$ is a spline in $\rho$ whose coefficients are differences of coefficients of $\Psi_1$. The integral is computed exactly up to rounding. It is at least $0.128$, and so the norm is at least $0.4$.
+\end{proof}
+
+\subsection*{Some elementary numbers}
+In Sections~\ref{sec:abstract} and \ref{sec:quadratic} we used the numbers $d_\zeta\le0.310$, $d_\zeta'\le0.967$, $C_H\le1.278$, $\varrho_1\le0.186$ and $I_0\le377$. They are maxima and one-dimensional integrals of explicit elementary functions. They were bounded by sums with explicit remainders. The constant $C_H$ is found as follows. For $g$ with support in $[s_1,s_2]$ let $G(y)=\int_y^\infty g$. Then $G=0$ for $y>s_2$ and $G$ is constant for $y<s_1$. So we look for the largest value of $\int_0^{s_2}G^2/\int_{s_1}^{s_2}y^2G'^2$. The Euler equation $(y^2G')'+C_H^{-2}G=0$ on $[s_1,s_2]$ has the solutions $y^{-1/2}\cos(\omega\ln y+c)$ with $C_H^{-2}=\frac14+\omega^2$, and the boundary conditions $G(s_2)=0$ and $s_1G'(s_1)=-C_H^{-2}G(s_1)$ give the equation for $\omega$ in Section~\ref{sec:abstract}.

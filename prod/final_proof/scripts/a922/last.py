@@ -50,7 +50,7 @@ def parts(c,y,s):
     """all terms of the last inequality ; y stands for mu"""
     r=lambda k:c[k]**.5*y;g=c['cw']+2*c['E']*s;j=c['j2']*y;Tg=(eta*nu)**.5*g;gn=GN**.5
     def sections(G):
-        F1=(2**.5*r('t1')+(p+q)**.5*(r('t3')+CH*r('t4'))+2*(2*(q-p))**.5*r('t5')+4*q**.5*r('t6')+2*c['oF']*j+2*(Tg+nu*G)*(DZ+DDZ))
+        F1=(2**.5*r('t1')+(p+q)**.5*(r('t3')+CH*r('t4'))+2*(2*(q-p))**.5*r('t5')+4*q**.5*r('t6')+8**.5*c['oF']*j+2*(Tg+nu*G)*(DZ+DDZ))
         F2=((2*(q-p))**.5*r('t2')+2*(2*q)**.5*r('t6')+2*c['oF']*j+2*(Tg+nu*G)*DZ)
         T0=r('t7')+c['Tb']*y+2**.5*r('t8')+Tg+2**.5*c['oT']*j;T11=r('t9')+c['Ta']*y;T11y=2*(c['uz']+c['u2z'])*G+r('t10')+2*r('t6')+y+.01*G
         L=(2*nu)**-.5*T0+.5*(T11*T11y)**.5+3*(c['h3']*c['h4'])**.5+.7*(2*nu)**-.5*c['h4'];Fa,Fb=F1+c['F1']*y,F2+c['F2']*y

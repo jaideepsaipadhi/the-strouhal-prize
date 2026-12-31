@@ -1,6 +1,6 @@
 # 918 — The proof for Re = 50 at a glance
 
-This page says what is proved, which document contains which step, and which computation supplies which number. **The whole proof is written out in [`paper/strouhal.pdf`](paper/strouhal.pdf)**; the documents contain more detail and the history. It replaces the ledger of the older attempt at Re = 65 (documents 00–905), which was not finished.
+This page says what is proved, which document contains which step, and which computation supplies which number. **The whole proof is written out in [`paper/strouhal.pdf`](paper/strouhal.pdf)**, with full proofs of every lemma; the documents contain the history and the checks. It replaces the ledger of the older attempt at Re = 65 (documents 00–905), which was not finished.
 
 ## 1. The theorem
 Units: the cylinder is |x| ≤ 1, the stream at infinity is e₁. Re = 50 means ν = 0.04 (Re is formed with the diameter).
@@ -29,8 +29,8 @@ such that u has the period 2π/Ω in time and **does depend on time**. It has th
 | 3 | the multiplier J and the form of (A) | 909 §§2–4, 7 | by hand |
 | 4 | **(A) holds** with 35 functionals | 916; second program: 919 | `cell3.py`, `osc8.py`, `mode8.py`; `cells2nd.py`, `count2.py` |
 | 5 | the flow ū, explicit wake | 910, 912 §9, 914 §2 | `orb9.py` |
-| 6 | **‖F(ū)‖ ≤ 2.04·10⁻⁷** | 913, 914 | `rig9.py` |
-| 7 | (B), (C): the 35 solutions, **R ≤ 0.1372** | 915, 922 §1 | `cert9.py`, `rigc.py` |
+| 6 | **‖F(ū)‖ ≤ 2.04·10⁻⁷** | 913, 914, 923 §3 | `rig9.py`, `farres.py`, `join0.py`, `joink.py`, `total923.py` |
+| 7 | (B), (C): the 35 solutions, **R ≤ 0.1327** (the proof uses 0.1374) | 915, 922 §1, 923 §3 | `cert9.py`, `rigc.py`, `join0.py`, `joinx.py` |
 | 8 | five quadratic forms, one per group of constants | 917 §4; second program: 920 | `cellm.py`; `above1.py`, `aboveV.py` |
 | 9 | norms of the explicit part | 917 §3 | `xn17.py`, `modes17.py` |
 | 10 | **b ≤ 8.77·10⁵**, so 4b‖F(ū)‖ ≤ 0.716 < 1 | 917 §§5–8, repaired in 922; paper, Sections 5–9 | `last.py`, `last_arb.py` |
@@ -52,11 +52,11 @@ The oscillating part of ū has ‖ū − (time mean)‖₂ = 3.9 (mean square ov
 - The part of Lemma 2 of 915 against the exact dual norm on the corresponding test fields: 1.73·10⁻³ and 1.67·10⁻³.
 
 ## 6. What a referee should know
-- Everything numerical is done with floating-point numbers and explicit bounds for the rounding errors, not with interval arithmetic throughout. The bounds assume the IEEE standard. Ball arithmetic (`flint`) is used for the tables of the geometry and of the explicit wake.
-- A few small auxiliary computations have no bounds for the rounding errors: the explicit wake far out (`maj17.py`, `tail17.py`), the linear programmes behind Lemma 1 of 916, one norm that is only used multiplied by 5·10⁻⁷ (`dya17.py`), and the effect of the tiny jumps of the vorticity (922 §1 (6), (7)). They are one-dimensional sums and integrals of moderate size, and their results are used with a margin of a few per cent.
+- Everything numerical is done with floating-point numbers and explicit bounds for the rounding errors, not with interval arithmetic throughout. The bounds assume the IEEE standard. Ball arithmetic (`flint`) is used for the tables of the geometry, for the explicit wake, for the jumps of the vorticity and for the last inequality.
+- The few auxiliary computations that had no bounds for the rounding errors have been replaced (923 §1). None is left.
 - The second programs have no error bounds. They confirm 914, 915, 916 and 917 §4 but do not replace them. The lemma about the cells (909 §4) and the estimate for r > 10⁹ (909 §7) are used by both programs.
 - The second estimate of the residuals from above (921) starts from the values of the residual at the Gauss nodes that the first program computes. These values were compared with a second program at single points only.
-- Two versions of the flow are used, which differ by about 10⁻¹⁴ far out. ū is the flow of 914. 919 §8 shows that the difference does not change any stated bound.
+- Two versions of the flow are used, which differ by about 10⁻¹⁴ far out. ū is the flow of 914. 919 §8 and 923 §1 show that the difference does not change any stated bound.
 - The last inequality is evaluated twice, in double precision (`last.py`) and in ball arithmetic from the text of the paper (`last_arb.py`). Its margin is 28 per cent. (`close18.py` is the first version, with the old form of two lemmas.)
-- The lemmas have been derived a second time (922). Seven gaps in 917 and 909 were found and repaired, all of them small. But the second derivation was made with the same AI system as the first.
+- The lemmas have been derived a second time (922). Seven gaps in 917 and 909 were found and repaired, all of them small. When the paper was written out in full, a few more were found and repaired (923 §3), again without a change of the constants. But the second derivation was made with the same AI system as the first.
 - The programs have not been checked by a second person.

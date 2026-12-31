@@ -1,0 +1,3 @@
+harmonic 1 , R = 2600.3129 , radius of the balls 1e-91 ; L2 norms on the half circle: J0 2.4e-15 , J0_t 3.3e-14 , J0_tt 6.2e-13 , J1 2.5e-15 , J1_tt 1.8e-12 , J2 3.2e-15 , J3 1.3e-14 ; X = 3.4e-12 ; contribution to the dual norm 1.9e-12
+harmonic 2 , R = 1100.4720 , radius of the balls 2e-94 ; L2 norms on the half circle: J0 1.9e-18 , J0_t 3.0e-17 , J0_tt 9.8e-16 , J1 1.8e-18 , J1_tt 9.1e-16 , J2 3.5e-18 , J3 2.1e-17 ; X = 2.7e-15 ; contribution to the dual norm 2.3e-15
+harmonic 3 , R = 700.0720 , radius of the balls 6e-96 ; L2 norms on the half circle: J0 3.4e-20 , J0_t 4.8e-19 , J0_tt 8.1e-18 , J1 4.3e-20 , J1_tt 2.4e-17 , J2 7.3e-20 , J3 1.0e-18 ; X = 4.6e-17 ; contribution to the dual norm 5.0e-17

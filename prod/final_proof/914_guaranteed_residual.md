@@ -3,6 +3,8 @@
 **Status.** Lemmas 1–4 are proved by hand. The evaluation is a computer calculation with proved error bounds for the interpolation and the rounding.
 **Result: ‖F(ū)‖_{Z′} ≤ 2.04·10⁻⁷ for the orbit of 913 §6, on the whole exterior and for all harmonics.** The closing inequality with guaranteed constants allows 2.85·10⁻⁷ (922; the first version in 912 §7 had 1.1·10⁻⁶). A second program finds the upper bound 1.55·10⁻⁷ (921).
 
+> **Correction (30 December, see 923 §3 (1)).** At the circles r = R_k, k ≤ 3, the vorticity has a tiny jump, and the integration by parts leaves terms on the circle. They were missing here. They add 1.7·10⁻⁹ to harmonic 0 and less than 10⁻¹¹ to the others, and the correction outside costs less than was assumed. The total is 2.038·10⁻⁷, so the result stays. The new table is in 923 §4.
+
 ## 1. What is guaranteed here, and what is not
 Until now every number in the proof was a floating-point number. This document replaces the first of them: the error ‖F(ū)‖ of the computed orbit. The estimate is that of 913. What is new is that every step from the coefficients of the orbit to the final number comes with a proved error bound.
 
@@ -17,7 +19,7 @@ The orbit must be a definite function, not "the output of a program". Knots, coe
 
 and γ(ρ) > 0 is defined by Θ(ρ,1) = π. For |y| < (r+100)^{1/2} the spacing is almost uniform, outside it grows geometrically. The knots in x are n/52, for harmonic 0 n/104.
 
-**The harmonics.** ψ_k for k = 1,…,17 is a tensor spline of degree 11 in (ρ,x) for r < R_k. Beyond R_k it is zero, for k ≤ 3 a sum of explicit potentials c_n r^{−n}cos nθ (or sin nθ). For harmonic 0 and r < R₀ = 201,300
+**The harmonics.** ψ_k for k = 1,…,17 is a tensor spline of degree 11 in (ρ,x) for r < R_k. Beyond R_k it is zero, for k ≤ 3 a sum of explicit potentials c_n r^{−n}cos nθ (or sin nθ). For harmonic 0 and r < R₀ = 199,297 (the knot 199,296.80; the first version said 201,300)
 
  ψ₀ = (r − 3r^{−3} + 2r^{−5}) sin θ + κ₁P₁ + κ₂P₂ − H(ρ)(1−x) + spline.
 

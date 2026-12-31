@@ -1,32 +1,36 @@
 \section{Introduction}
 
-When a viscous fluid flows past a circular cylinder, the flow is steady at small Reynolds numbers. If the Reynolds number is larger than about $47$, vortices are shed from the cylinder in a regular rhythm, and the wake is the well known vortex street of B\'enard and von K\'arm\'an. Experiments and computations leave no doubt that the two-dimensional Navier--Stokes equations have a time-periodic solution then \cite{BarkleyHenderson,Jackson,Williamson}. A proof seems to be missing. Galdi \cite{Galdi} has given sufficient conditions for the bifurcation of a periodic flow from the steady one, but their verification requires information about the spectrum of the linearisation at the steady flow, which itself is known only from computations. The question whether a nonconstant time-periodic flow past a cylinder can be proved to exist was posed by L.~Ridgway Scott as the Strouhal prize problem.
+When a viscous fluid flows past a circular cylinder, the flow is steady at small Reynolds numbers. Above a Reynolds number of about $47$, vortices are shed from the cylinder in a regular rhythm, and the wake is the vortex street of B\'enard and von K\'arm\'an. Experiments and computations leave no doubt that the two-dimensional Navier--Stokes equations then have a time-periodic solution; see \cite{BarkleyHenderson,Jackson,Williamson}. A proof seems to be missing. Galdi \cite{Galdi} gave sufficient conditions under which a periodic flow bifurcates from the steady one. To verify them one needs information on the spectrum of the linearization at the steady flow, and this flow is itself known only from computations. L.~Ridgway Scott asked for a proof that a nonconstant time-periodic flow past a cylinder exists \cite{Scott}. This is the Strouhal prize problem.
 
-In this paper we prove the existence of such a flow for one Reynolds number. We take the radius of the cylinder and the speed of the stream at infinity as units.
+In this article we prove the existence of such a flow for one Reynolds number. We take the radius of the cylinder and the speed of the stream at infinity as units.
 
 \begin{theorem}\label{thm:main}
-Let $\nu=0.04$, which means that the Reynolds number formed with the diameter is $50$. There are a number $\Omega$ with $|\Omega-0.3831607|<10^{-5}$, a smooth velocity field $\mathbf u$ and a smooth pressure $p$ on $\{(x,y):x^2+y^2\ge1\}\times\R$ such that
+Let $\nu=0.04$, so that the Reynolds number formed with the diameter is $50$. There are a number $\Omega$ with $|\Omega-0.3831607|<10^{-5}$, a smooth velocity field $\mathbf u$ and a smooth pressure $p$ on $\{(x,y):x^2+y^2\ge1\}\times\R$ such that
 \begin{gather*}
- \partial_t\mathbf u+\mathbf u\cdot\nabla\mathbf u-\nu\Delta\mathbf u+\nabla p=0,\qquad\operatorname{div}\mathbf u=0,\\
+ \partial_t\mathbf u+\mathbf u\cdot\nabla\mathbf u-\nu\Delta\mathbf u+\nabla p=0,\qquad\Div\mathbf u=0,\\
  \mathbf u=0\ \text{ for }x^2+y^2=1,\qquad\mathbf u\to(1,0)\ \text{ as }x^2+y^2\to\infty,
 \end{gather*}
 and $\mathbf u$ is periodic in $t$ with the smallest period $2\pi/\Omega$. In particular $\mathbf u$ is not steady. A shift by half a period is the same as the reflection $(x,y)\mapsto(x,-y)$.
 \end{theorem}
 
-The Strouhal number of this flow is $2\Omega/2\pi=0.12196$. The theorem says nothing about uniqueness or stability.
+The Strouhal number of this flow is $\Omega/\pi$. By the proof it is $0.121964$ with an error of at most $10^{-6}$. The theorem says nothing about uniqueness or stability.
 
-The proof is computer-assisted. We compute a very accurate approximate solution $U$ and show that an exact solution lies next to it. Proofs of this type for periodic solutions of partial differential equations go back a long time; see \cite{NakaoPlumWatanabe} for the method, and \cite{BergBredenLessardVeen,CastelliGameiroLessard} for periodic solutions of the Navier--Stokes and Boussinesq equations on a torus. Two features make the present problem different. The domain is unbounded, and the steady part of the wake decays so slowly that perturbation arguments at infinity are exactly borderline. And the linearisation at $U$ is strongly nonnormal: the inverse has a norm of several thousand in natural norms.
+The proof is computer-assisted. We compute a very accurate approximate solution $U$ and show that an exact solution lies next to it. See \cite{NakaoPlumWatanabe} for this method. For the Navier--Stokes equations it was used by van den Berg, Breden, Lessard and van Veen \cite{BergBredenLessardVeen} to find periodic solutions on a torus with a steady force, by Arioli and Koch \cite{ArioliKoch} to prove a Hopf bifurcation in a square with a steady force, and by Wunderlich \cite{Wunderlich} to find steady solutions in a strip with an obstacle. Two features make the present problem different. The domain is the exterior of the cylinder, and the steady part of the wake decays so slowly that perturbation arguments at infinity are exactly borderline. Moreover the linearization at $U$ is strongly nonnormal, and its inverse is large.
 
-The proof runs as follows.
+\subsection*{Outline of the proof}
+Let $L$ be the linearization of the equations at $U$. We do not invert $L$ approximately on a large discrete space. Instead we study its adjoint. We prove that
+\begin{equation}\label{eq:introA}
+ \langle L^*z,Jz\rangle\ \ge\ \|z\|_+^2-\sum_{i=1}^{35}\beta_ie_i(z)^2
+\end{equation}
+for all test fields $z$, with an explicit multiplier $J$, a strong norm $\|\cdot\|_+$ and $35$ explicit functionals $e_i$. This is an inequality between quadratic forms, and the forms are local. So it can be proved cell by cell, for all fields and not only for discrete ones. In the end there remains a finite matrix whose negative eigenvalues are counted.
 
-(1) Instead of inverting the linearised operator $L$ approximately on a large discrete space, we study its adjoint. We show that $\langle L^*z,Jz\rangle\ge\|z\|_+^2-\sum\beta_ie_i(z)^2$ for an explicit multiplier $J$ and $35$ explicit functionals $e_i$ (condition (A)). This is an inequality between quadratic forms that are local, so it can be proved cell by cell, for all fields and not only for discrete ones. What remains is a finite matrix.
+For each of the $35$ functionals we compute an approximate solution $x_i$ of $Lx_i=e_i$. Together with \eqref{eq:introA} this gives a right inverse of $L$ with an explicit norm. This is Theorem~\ref{thm:right}.
 
-(2) For each of the $35$ functionals we compute an approximate solution $x_i$ of $Lx_i=e_i$. Together with (1) this gives a right inverse of $L$ with an explicit norm (Section~\ref{sec:scheme}).
+The unknown of the fixed point problem is not the correction $w$ of the flow, but the force $f=Lw$. Then no regularity is lost, and we only need a bound for the quadratic term in a dual norm. If $F$ is the residual of $U$ and $\mathbf b$ is this bound, then the condition is $4\,\mathbf b\,\|F\|<1$. In our case $\|F\|\le2.04\cdot10^{-7}$ and $\mathbf b\le8.77\cdot10^5$, so that $4\,\mathbf b\,\|F\|\le0.716$.
 
-(3) The unknown of the fixed point problem is not the correction $w$ of the flow but the force $f=Lw$. Then no regularity is lost, and only a bound for the quadratic term in a dual norm is needed. If $F$ is the residual of $U$ and $\mathbf b$ this bound, the condition is $4\mathbf b\|F\|<1$.
+The correction $w$ has two parts. One is a combination of the $35$ computed fields $x_i$. The other one is $Jz_0$ with a field $z_0$ of which we only know that $\|z_0\|_+$ is small. We control it by quadratic forms of the same type as in \eqref{eq:introA}, by the energy identity, and far from the cylinder by an estimate for the Oseen equation in which the coordinate $x$ plays the role of the time.
 
-(4) The part of $w$ that is not explicit is controlled by quadratic forms of the same type as in (1), by the energy identity, and far away by a simple estimate for the Oseen equation in which $x$ plays the role of the time (Sections~\ref{sec:oseen}--\ref{sec:quadratic}).
+The article separates the analysis from the use of the computer. Section~\ref{sec:facts} lists all inequalities that are proved with the help of a computer. In Sections~\ref{sec:oseen}--\ref{sec:end} we deduce Theorem~\ref{thm:main} from them. In Sections~\ref{sec:flow}--\ref{sec:explicit} we prove these inequalities. There we state the lemmas on which the computations rest, and we say what is computed. Section~\ref{sec:programs} describes the programs. The programs, the data and the output are in the repository \cite{repo}.
 
-In our case $\|F\|\le2.04\cdot10^{-7}$ and $\mathbf b\le8.77\cdot10^5$, so $4\mathbf b\|F\|\le0.716$.
-
-The paper is organised so that the use of the computer is separated from the analysis. Section~\ref{sec:facts} lists all inequalities that are proved with the help of a computer. Sections~\ref{sec:oseen}--\ref{sec:end} deduce the theorem from them. Sections~\ref{sec:flow}--\ref{sec:programs} explain how the inequalities are proved and what has been checked. The programs, the data and the output are available in the repository that accompanies this paper \cite{repo}.
+\subsection*{Conventions}
+All numbers in inequalities are exact decimal numbers. They have been rounded so that the inequalities stay true. We write $\zeta_y$ and $\partial_y\zeta$ for the same derivative. For a vector or a matrix $|\cdot|$ is the Euclidean norm, unless we say otherwise. The letter $C$ stands for constants whose value does not matter. Some letters have different meanings in different sections; this is said where it happens.

@@ -4,7 +4,7 @@ Private working archive for Ridgway Scott's Strouhal Prize (PPL 010): existence 
 
 **Start here: [`prod/final_proof/918_proof_at_a_glance.md`](prod/final_proof/918_proof_at_a_glance.md).** It states the theorem, lists the steps, and says which document and which program belongs to which step.
 
-**Status, 30 December 2026.** Every step is done, with an upper bound for every number. The last inequality holds with a margin of 28 per cent (4b‖F(ū)‖ ≤ 0.716 < 1). Every large computation has been repeated with a second program, and the lemmas have been derived a second time (document 922). The complete proof is written as a paper: [`prod/final_proof/paper/strouhal.pdf`](prod/final_proof/paper/strouhal.pdf). No other person has checked the lemmas or the programs yet, so this should be treated as a draft of a proof.
+**Status, 30 December 2026.** Every step is done, with an upper bound for every number. The last inequality holds with a margin of 28 per cent (4b‖F(ū)‖ ≤ 0.716 < 1). Every large computation has been repeated with a second program, and the lemmas have been derived a second time (documents 922 and 923). The complete proof is written as a paper of 61 pages, with a proof of every lemma: [`prod/final_proof/paper/strouhal.pdf`](prod/final_proof/paper/strouhal.pdf). No other person has checked the lemmas or the programs yet, so this should be treated as a draft of a proof.
 
 ## Where to find things
 
@@ -17,7 +17,8 @@ Private working archive for Ridgway Scott's Strouhal Prize (PPL 010): existence 
 | The approximate flow and its error | [`910`](prod/final_proof/910_far_wake.md), [`913`](prod/final_proof/913_two_integrations.md), [`914`](prod/final_proof/914_guaranteed_residual.md), [`921`](prod/final_proof/921_second_bound_for_the_residuals.md) (second bound) |
 | The 35 approximate solutions | [`915`](prod/final_proof/915_solutions_from_above.md) |
 | The steady flow far away, the last inequality | [`912`](prod/final_proof/912_steady_far_wake.md), [`917`](prod/final_proof/917_crude_closing_inequality.md), [`920`](prod/final_proof/920_second_program_for_the_five_forms.md) (second program for the forms), [`922`](prod/final_proof/922_the_last_lemmas_again.md) (repairs, final constant) |
-| Programs and logs | `prod/final_proof/scripts/a908/`, `prod/final_proof/scripts/a909/`, `prod/final_proof/scripts/a919/` to `a922/` |
+| What was added for the complete paper | [`923`](prod/final_proof/923_the_complete_paper.md) |
+| Programs and logs | `prod/final_proof/scripts/a908/`, `prod/final_proof/scripts/a909/`, `prod/final_proof/scripts/a919/` to `a923/` |
 | Data (flow, functionals, solutions) | `prod/final_proof/data/re50/final/` and `prod/final_proof/data/re50/run915/` |
 | Guide to the folder and to the older documents | [`prod/final_proof/README.md`](prod/final_proof/README.md) |
 

@@ -1,144 +1,409 @@
 \section{The inequality for the adjoint operator}\label{sec:A}
 
-In this section we explain the proof of Proposition~\ref{prop:A}.
+In this section we prove Proposition~\ref{prop:A}. The difference of the two sides of (A) without the functionals,
+\[
+ \mathcal Q(z)=\langle L^*z,Jz\rangle-\|z\|_+^2 ,
+\]
+is the integral of a quadratic form in the first and second derivatives of the stream function. We cut the plane into cells. On each cell we bound the form from below for all functions with given moments. This gives a finite matrix, and we count its negative eigenvalues. In this section $|S|$ and $|\nabla U|$ are the operator norms of the matrices.
 
-\subsection{The form at a point}
+\subsection*{The form at a point}
+We first express the left side of (A) by $\psi$ and its first and second derivatives. The point is that no higher derivatives occur.
+
 \begin{lemma}\label{lem:identity}
-Suppose that $W$ is Lipschitz continuous for $r\ge r'$, for every $r'>1$, and that $(r-1)\nabla W$ is bounded near the wall. Let $z=\nabla^\perp\psi\in\mathcal D$, $z_T=Tz$, $\psi_T=T\psi$, $\varphi=\varphi_T$ and $G=D_tz_T-Sz_T$. Then
+Suppose that $W$ is Lipschitz continuous for $r\ge r'$, for every $r'>1$, and that $(r-1)\nabla W$ is bounded near the wall. Let $z=\nabla^\perp\psi\in\D$, $z_T=Tz$, $\psi_T=T\psi$, $\varphi=\varphi_T$ and $G=D_tz_T-Sz_T$. Then
 \begin{align*}
-&\langle L^*z,\,z+\mathcal Hz-T\nabla^\perp(\eps\varphi)\rangle=\nu\|\nabla z\|_2^2+\langle z,Sz\rangle+\sum_k\gamma_{|k|}|k|\bar\Omega\|z_k\|_2^2+\langle-U\cdot\nabla z+(\nabla U)^Tz,\mathcal Hz\rangle\\
-&\quad+\big\langle\eps(|G|^2-\tfrac14W^2|z_T|^2)\big\rangle-\tfrac12\langle\Delta\eps\,\varphi^2\rangle+\langle W\varphi\,\nabla^\perp\eps\cdot\nabla\psi_T\rangle\\
-&\quad-\nu\big\langle\Delta\psi_T\{2\eps S:\nabla^2\psi_T-\eps\nabla^\perp W\cdot\nabla\psi_T+2\nabla\eps\cdot\nabla\varphi+\varphi\Delta\eps\}\big\rangle+\tfrac12\nu\langle(U\cdot\nabla\eps)(\Delta\psi_T)^2\rangle\\
-&\quad-\big\langle[T,-U\cdot\nabla+(\nabla U)^T]z,\nabla^\perp(\eps\varphi)\big\rangle,
+\langle L^*z,&\,z+\mathcal Hz-T\nabla^\perp(\eps\varphi)\rangle=\nu\|\nabla z\|_2^2+\langle z,Sz\rangle+\sum_k\gamma_{|k|}|k|\bar\Omega\|z_k\|_2^2\\
+&+\langle-U\cdot\nabla z+(\nabla U)^Tz,\mathcal Hz\rangle\\
+&+\big\langle\eps(|G|^2-\tfrac14W^2|z_T|^2)\big\rangle-\tfrac12\langle\Delta\eps\,\varphi^2\rangle+\langle W\varphi\,\nabla^\perp\eps\cdot\nabla\psi_T\rangle\\
+&-\nu\big\langle\Delta\psi_T\{2\eps S:\nabla^2\psi_T-\eps\nabla^\perp W\cdot\nabla\psi_T+2\nabla\eps\cdot\nabla\varphi+\varphi\Delta\eps\}\big\rangle\\
+&+\tfrac12\nu\langle(U\cdot\nabla\eps)(\Delta\psi_T)^2\rangle-\big\langle[T,-U\cdot\nabla+(\nabla U)^T]z,\nabla^\perp(\eps\varphi)\big\rangle,
 \end{align*}
-where $\langle\cdot\rangle$ is the integral over $\mathcal E\times\mathbb T$ and $[\cdot,\cdot]$ the commutator. The last term of $J$ adds the same expressions with $(T,\eps)$ replaced by the projection on the steady harmonic and $\eps_0$.
+where $\langle\cdot\rangle$ is the integral over $\E\times\T$ and $[\cdot,\cdot]$ is the commutator. The last term of $J$ adds the same expressions with $(T,\eps)$ replaced by the projection on the steady harmonic and $\eps_0$.
 \end{lemma}
 
 \begin{proof}
-$\mathcal H$ is antisymmetric and commutes with $\nabla$, which gives the first line. $T$ is symmetric, so the last part of the multiplier contributes $-\langle TL^*z,\nabla^\perp(\eps\varphi)\rangle$ with $TL^*z=L^*z_T+[T,-U\cdot\nabla+(\nabla U)^T]z$. For $z_T$ alone we have $\nabla^\perp\varphi=D_tz_T-z_T\cdot\nabla U$, and $(\nabla U)^Tz-z\cdot\nabla U$ is a rotation of $z$ by a right angle times $W$. Therefore $D_tz_T-(\nabla U)^Tz_T=\nabla^\perp\varphi+W\nabla\psi_T$. Multiplied by $\eps\nabla^\perp\varphi$ this is $\eps(|G|^2-\frac14W^2|z_T|^2)$ at every point. The remaining part is $\int\varphi\nabla\eps\cdot\nabla\varphi+\int W\varphi\nabla^\perp\eps\cdot\nabla\psi_T$; integrate the first term by parts. The viscous part is $-\nu\int\Delta\psi_T\Delta(\eps\varphi)$ with $\Delta\varphi=D_t\Delta\psi_T-\nabla^\perp W\cdot\nabla\psi_T+2S:\nabla^2\psi_T$, which is in $L^2$ because $\nabla\psi_T=0$ on the wall, and the term with $D_t\Delta\psi_T$ integrates to $\frac12\nu\int(U\cdot\nabla\eps)(\Delta\psi_T)^2$.
+\emph{Step 1.} The operator $\mathcal H$ is antisymmetric and commutes with $\nabla$. So $\langle-\nu\Delta z,\mathcal Hz\rangle=0$ and $\langle-\bar\Omega\partial_\tau z,\mathcal Hz\rangle=\sum\gamma_{|k|}|k|\bar\Omega\|z_k\|_2^2$. This gives the first two lines.
+
+\emph{Step 2.} The operator $T$ is symmetric. So the last part of the multiplier contributes $-\langle TL^*z,\nabla^\perp(\eps\varphi)\rangle$, and $TL^*z=L^*z_T+[T,-U\cdot\nabla+(\nabla U)^T]z$. For $z_T$ alone we have $\nabla^\perp\varphi=D_tz_T-z_T\cdot\nabla U$, and $(\nabla U)^Tz-z\cdot\nabla U=-W\nabla\psi$ for $z=\nabla^\perp\psi$. Therefore
+\[
+ D_tz_T-(\nabla U)^Tz_T=\nabla^\perp\varphi+W\nabla\psi_T .
+\]
+The product of this field with $\eps\nabla^\perp\varphi$ is equal to $\eps(|G|^2-\frac14W^2|z_T|^2)$ at every point, because the two factors are $G\mp\frac12W\nabla\psi_T$. The product with $\varphi\nabla^\perp\eps$ gives $\int\varphi\nabla\eps\cdot\nabla\varphi+\int W\varphi\nabla^\perp\eps\cdot\nabla\psi_T$. We integrate the first term by parts.
+
+\emph{Step 3.} The viscous part is $-\nu\int\Delta\psi_T\Delta(\eps\varphi)$ with
+\[
+ \Delta\varphi=D_t\Delta\psi_T-\nabla^\perp W\cdot\nabla\psi_T+2S:\nabla^2\psi_T .
+\]
+This function is in $L^2$, because $\nabla\psi_T=0$ on the wall. The term with $D_t\Delta\psi_T$ integrates to $\frac12\nu\int(U\cdot\nabla\eps)(\Delta\psi_T)^2$.
 \end{proof}
 
-The formula was also checked with random fields against the definition, computed by spectral differentiation; the two sides agree to $15$ digits.
-
-So in the variables $\rho,\theta$ the difference $\mathcal Q(z)=\langle L^*z,Jz\rangle-\|z\|_+^2$ is an integral
-\[
+So in the variables $(\rho,\theta)$ we have
+\begin{equation}\label{eq:CC}
  \mathcal Q(z)=\iint\mathbf u^T\mathbf C(\rho,\theta)\,\mathbf u\,d\rho\,d\theta,\qquad\mathbf u=(\psi_{\rho\rho},\psi_{\rho\theta},\psi_{\theta\theta},\psi_\rho,\psi_\theta,\psi),
-\]
-where $\mathbf C$ is a symmetric matrix that acts on the functions of $\tau$. The function $\psi$ itself enters only where $\eps$ is not constant, and only through the harmonics $|k|\le5$.
+\end{equation}
+where $\mathbf C$ is a symmetric matrix that acts on functions of $\tau$. The function $\psi$ itself enters only where $\eps$ is not constant, and only through the harmonics $|k|\le5$. By \eqref{eq:sym} it is enough to consider the half plane $0<\theta<\pi$. On the axis $\psi_k=0$ for even $k$ and $\partial_\theta\psi_k=0$ for odd $k$.
 
-\subsection{High harmonics}
-The operator $\mathcal H$ makes high harmonics harmless, because $\gamma_kk\bar\Omega$ grows linearly.
+\subsection*{High harmonics}
+The operator $\mathcal H$ makes high harmonics harmless, because $\gamma_kk\bar\Omega$ grows linearly in $k$.
 
 \begin{lemma}\label{lem:K}
-At a point let $U_l$, $S_l$, $(\nabla U)_l$, $1\le l\le L$, be the complex harmonics of the flow, and let $|U|$, $|S|$, $|\nabla U|$ be the maxima over $\tau$. Let $K\ge5+L$ and $G=(1-\eta)\nu$. Let $z_b$ be the part of $z$ with harmonics $|k|>K$ and $z_{(l)}$ the part with $K-l<|k|\le K$. For any positive numbers $p_l,t_l,q_l,\varrho$ with $t=\sum t_l<1$ the part of the form that contains $z_b$ is at least
+At a point let $U_l$, $S_l$, $(\nabla U)_l$, $1\le l\le L$, be the complex harmonics of the flow, and let $|U|$, $|S|$, $|\nabla U|$ be the maxima over $\tau$. Let $K\ge5+L$ and $\Gamma=(1-\eta)\nu$. Let $z_b$ be the part of $z$ with harmonics $|k|>K$ and $z_{(l)}$ the part with $K-l<|k|\le K$. Let $p_l,t_l,q_l,\varrho$ be positive numbers with $t=\sum t_l<1$, and let $a_l=2|S_l|+\gamma_K|(\nabla U)_l|$. Suppose that for all $k>K$
+\begin{align*}
+ (1-C_1)\gamma_kk\bar\Omega&-C_0-|S|-\frac\varrho2|\nabla U|-\sum_l\frac{a_l^2}{2q_l}\\
+ &\ge\gamma_k^2\Big\{\frac{|U|^2}{4(1-t)\Gamma}+\sum_l\frac{|U_l|^2}{4p_l}+\frac{|\nabla U|}{2\varrho}+\sum_l\frac{|(\nabla U)_l|^2}{2q_l}\Big\}.
+\end{align*}
+Then the part of the form that contains $z_b$ is at least
 \[
- -\sum_lp_l|\nabla z_{(l)}|^2-\sum_l\Big(q_l+\frac{|U_l|^2\gamma_K^2}{4t_lG}\Big)|z_{(l)}|^2
+ -\sum_lp_l|\nabla z_{(l)}|^2-\sum_l\Big(q_l+\frac{|U_l|^2\gamma_K^2}{4t_l\Gamma}\Big)|z_{(l)}|^2 ,
 \]
-(norms in $L^2(\mathbb T)$ at the point), provided that for all $k>K$, with $a_l=2|S_l|+\gamma_K|(\nabla U)_l|$,
-\[
- (1-C_1)\gamma_kk\bar\Omega-C_0-|S|-\frac\varrho2|\nabla U|-\sum_l\frac{a_l^2}{2q_l}\ \ge\ \gamma_k^2\Big\{\frac{|U|^2}{4(1-t)G}+\sum_l\frac{|U_l|^2}{4p_l}+\frac{|\nabla U|}{2\varrho}+\sum_l\frac{|(\nabla U)_l|^2}{2q_l}\Big\}.
-\]
+with norms in $L^2(\T)$ at the point.
 \end{lemma}
 
 \begin{proof}
-Since $T$ vanishes on harmonics $|k|>5$ and $K-L\ge5$, only the first line of Lemma~\ref{lem:identity} contains $z_b$. The part that is quadratic in $z_b$ is at least $G|\nabla z_b|^2-|U||\nabla z_b||\mathcal Hz_b|+\sum(1-C_1)\gamma_kk\bar\Omega|z_k|^2-(C_0+|S|)|z_b|^2-|\nabla U||z_b||\mathcal Hz_b|$. Harmonic $l$ of the flow connects $z_b$ only to $z_{(l)}$, and multiplication by it has at most the norm of its amplitude. Apply $2ab\le\lambda a^2+b^2/\lambda$ to every product and collect the coefficients.
+Since $T$ vanishes on the harmonics $|k|>5$ and $K-L\ge5$, only the first two lines of Lemma~\ref{lem:identity} contain $z_b$. The part that is quadratic in $z_b$ is at least
+\begin{align*}
+ \Gamma|\nabla z_b|^2&-|U||\nabla z_b||\mathcal Hz_b|+\sum_{|k|>K}(1-C_1)\gamma_{|k|}|k|\bar\Omega|z_k|^2\\
+ &-(C_0+|S|)|z_b|^2-|\nabla U||z_b||\mathcal Hz_b| .
+\end{align*}
+Harmonic $l$ of the flow connects $z_b$ only with $z_{(l)}$, and multiplication by it has at most the norm of its amplitude. So the mixed part is at least
+\begin{align*}
+ -\sum_l\Big\{&|U_l|\big(|\nabla z_{(l)}||\mathcal Hz_b|+|\nabla z_b|\gamma_K|z_{(l)}|\big)\\
+ &+a_l|z_{(l)}||z_b|+|(\nabla U)_l||z_{(l)}||\mathcal Hz_b|\Big\} .
+\end{align*}
+We apply $2ab\le\lambda a^2+b^2/\lambda$ to every product, with the weights in the statement, and collect the coefficients of $|z_k|^2$.
 \end{proof}
 
-The condition holds with $K$ between $32$ at the wall and $14$ for $r>10$, and the price for the harmonics that are kept is below $10^{-4}$ of their viscous part. In the same way, before any cell is chosen, all harmonics above a number $K_1(r)$ are eliminated at each point from the matrix $\mathbf C$; this is possible where their diagonal block is positive, because $\psi_k$ itself does not occur for these harmonics. $K_1$ is $21$ at the wall, $5$ for $14<r<123$, and $0$ for $r>1{,}040$.
+The condition holds with $K$ between $32$ at the wall and $14$ for $r>10$. The price for the harmonics that are kept is below $10^{-4}$ of their viscous part. In the same way more harmonics can be eliminated before any cell is chosen. We split $\mathbf u=(\mathbf u_{\mathrm{low}},\mathbf u_{\mathrm{high}})$ at a number $K_1(r)$. Where the block of $\mathbf C$ for $\mathbf u_{\mathrm{high}}$ is positive, we minimize over $\mathbf u_{\mathrm{high}}$ at each point. This is possible because $\psi_k$ itself does not occur for these harmonics. The number $K_1$ is $21$ at the wall, $5$ for $14<r<123$, and $0$ for $r>1{,}050$.
 
-\subsection{The cells}
-Let $\mathcal C$ be a rectangle in $(\rho,\theta)$ with sides $h_1,h_2$. We look for the best lower bound of $\int_{\mathcal C}\mathbf u^T\mathbf C\mathbf u$ over \emph{all} functions $\psi\in H^2(\mathcal C)$ with given moments. Let $\Pi_{ij}$ be the $L^2$ projection onto polynomials of degree at most $i$ in $\rho$ and $j$ in $\theta$, and $\lambda_q=1/(2\sqrt{(q+1)(q+2)})$.
+\subsection*{The cells}
+Let $\mathcal C$ be a rectangle in $(\rho,\theta)$ with sides $h_1,h_2$. We look for a lower bound of $\int_{\mathcal C}\mathbf u^T\mathbf C\mathbf u$ over \emph{all} functions $\psi\in H^2(\mathcal C)$ with given moments. Let $\Pi_{pq}$ be the $L^2$ projection onto polynomials of degree at most $p$ in $\rho$ and $q$ in $\theta$, and let $\lambda_q=\frac12((q+1)(q+2))^{-1/2}$.
 
 \begin{lemma}\label{lem:poincare}
-$\|(1-\Pi_{qq})f\|^2\le\lambda_q^2\big(h_1^2\|(1-\Pi^1_{q-1})f_\rho\|^2+h_2^2\|(1-\Pi^2_{q-1})f_\theta\|^2\big)$, where $\Pi^i_{q-1}$ is the projection in the $i$-th variable.
+For $f\in H^1(\mathcal C)$ and $p,q\ge1$ we have
+\[
+ \|f-\Pi_{pq}f\|^2\le\lambda_p^2h_1^2\big(\|f_\rho\|^2-\|\Pi_{p-1,q}f_\rho\|^2\big)+\lambda_q^2h_2^2\big(\|f_\theta\|^2-\|\Pi_{p,q-1}f_\theta\|^2\big).
+\]
 \end{lemma}
 
 \begin{proof}
-In one variable on $[-1,1]$ let $g=f-\Pi_qf=\sum_{n>q}a_nP_n$ and $\Gamma=\int_{-1}^xg$. Then $\Gamma$ vanishes at both ends and is orthogonal to polynomials of degree less than $q$, so $\|g\|^2=-\int\Gamma(1-\Pi_{q-1})f'$. From $((1-x^2)P_n')'=-n(n+1)P_n$ we get $\Gamma=-\sum a_n(1-x^2)P_n'/(n(n+1))$ and $\|\Gamma\|^2\le\int\Gamma^2/(1-x^2)=\sum a_n^2\|P_n\|^2/(n(n+1))\le\|g\|^2/((q+1)(q+2))$. In two variables $1-\Pi^1\Pi^2=(1-\Pi^1)+\Pi^1(1-\Pi^2)$ is an orthogonal sum.
+\emph{Step 1.} Consider one variable on $[-1,1]$. Let $g=f-\Pi_qf=\sum_{n>q}a_nP_n$ and $\Gamma(x)=\int_{-1}^xg$. Then $\Gamma$ vanishes at both ends and is orthogonal to polynomials of degree less than $q$. So $\|g\|^2=\int gf=-\int\Gamma(f'-\Pi_{q-1}f')$. From $((1-x^2)P_n')'=-n(n+1)P_n$ we get $\Gamma=-\sum a_n(1-x^2)P_n'/(n(n+1))$ and
+\[
+ \|\Gamma\|^2\le\int\frac{\Gamma^2}{1-x^2}=\sum_{n>q}\frac{a_n^2\|P_n\|^2}{n(n+1)}\le\frac{\|g\|^2}{(q+1)(q+2)} .
+\]
+Hence $\|g\|^2\le\|f'-\Pi_{q-1}f'\|^2/((q+1)(q+2))$. On an interval of length $h$ the factor $(h/2)^2$ appears.
+
+\emph{Step 2.} In two variables let $\Pi^1_p$ and $\Pi^2_q$ be the projections in the single variables. Then $1-\Pi_{pq}=(1-\Pi^1_p)\Pi^2_q+(1-\Pi^2_q)$ is an orthogonal sum, and we apply Step 1 to both parts.
 \end{proof}
 
-We take the moments $\mathbf m$ of $\mathbf u$ against polynomials of degree about $s=3$: the projections $\Pi_{s+2,s}\psi_{\rho\rho}$, $\Pi_{s+1,s+1}\psi_{\rho\theta}$, $\Pi_{s,s+2}\psi_{\theta\theta}$, $\Pi_{s+1,s}\psi_\rho$, $\Pi_{s,s+1}\psi_\theta$, $\Pi_{ss}\psi$. By partial integration they are linear functions of the \emph{data} of the cell, namely the moments of $\psi$ in $\mathcal C$, the moments of $\psi$ and $\partial_n\psi$ on the four sides and the four corner values. Neighbouring cells share the data on their common side. Lemma~\ref{lem:poincare} for $\psi_\rho$, $\psi_\theta$, $\psi$ and $\varphi$, multiplied by nonnegative numbers and added, changes $\mathbf C$ to a matrix $\tilde{\mathbf C}$ and adds a quadratic form $P(\mathbf m)$ in the moments and a term $\Theta_\varphi\|\Pi_{qq}\varphi\|^2$.
+We take the moments $\mathbf m$ of $\mathbf u$ that are given by the projections
+\[
+ \Pi_{s+2,s}\psi_{\rho\rho},\quad\Pi_{s+1,s+1}\psi_{\rho\theta},\quad\Pi_{s,s+2}\psi_{\theta\theta},\quad\Pi_{s+1,s}\psi_\rho,\quad\Pi_{s,s+1}\psi_\theta,\quad\Pi_{ss}\psi
+\]
+with $s=3$. By partial integration they are linear functions of the \emph{data} of the cell. These are the moments of $\psi$ up to the degree $s$ in $\mathcal C$, the moments up to the degree $s$ of $\psi$ and $\partial_n\psi$ on the four sides, and the four corner values. Neighbouring cells share the data on their common side.
+
+We use Lemma~\ref{lem:poincare} for $\psi_\rho$ with $\Pi_{s+1,s}$, for $\psi_\theta$ with $\Pi_{s,s+1}$, for $\psi$ with $\Pi_{ss}$, and for $\varphi$ with $\Pi_{qq}$. We multiply these inequalities by nonnegative numbers $\Theta_1$, $\Theta_2$, $\Theta_\psi$, $\Theta_\varphi$ and add them to the form. The full norms change $\mathbf C$ to a matrix $\tilde{\mathbf C}(\rho,\theta)$. For example, the first inequality adds $\Theta_1$ to the coefficient of $\psi_\rho^2$ and subtracts $\Theta_1\lambda_{s+1}^2h_1^2$ from that of $\psi_{\rho\rho}^2$ and $\Theta_1\lambda_s^2h_2^2$ from that of $\psi_{\rho\theta}^2$. The projected norms of the derivatives of $\psi$ are a quadratic form $P(\mathbf m)$, and there remains the term $-\Theta_\varphi\|\Pi_{qq}\varphi\|^2$.
 
 \begin{lemma}\label{lem:cell}
-Suppose $\tilde{\mathbf C}>0$ on $\mathcal C$. Let $\mathbf p$ be the polynomials that define $\mathbf m$ and $\mathcal G=\int_{\mathcal C}\mathbf p\tilde{\mathbf C}^{-1}\mathbf p^T$. Then for every $\psi\in H^2(\mathcal C)$
+Suppose that $\tilde{\mathbf C}>0$ on $\mathcal C$. Let $\mathbf p$ be the polynomials that define $\mathbf m$ and let $\mathcal G=\int_{\mathcal C}\mathbf p\tilde{\mathbf C}^{-1}\mathbf p^T$. Let $\mathbf w$ and $\Sigma$ be the conditional mean and the conditional covariance of the moments of $\varphi$ for given $\mathbf m$ in the metric $\tilde{\mathbf C}^{-1}$, and suppose that $\Sigma<\Theta_\varphi^{-1}$. Then for every $\psi\in H^2(\mathcal C)$
 \[
- \int_{\mathcal C}\mathbf u^T\mathbf C\mathbf u\ge\mathbf m^T\mathcal G^{-1}\mathbf m-\mathbf w^T(\Theta_\varphi^{-1}-\Sigma)^{-1}\mathbf w+P(\mathbf m),
+ \int_{\mathcal C}\mathbf u^T\mathbf C\mathbf u\ge\mathbf m^T\mathcal G^{-1}\mathbf m-\mathbf w^T(\Theta_\varphi^{-1}-\Sigma)^{-1}\mathbf w+P(\mathbf m).
 \]
-where $\mathbf w$ and $\Sigma$ are the conditional mean and covariance of the moments of $\varphi$ for given $\mathbf m$ in the metric $\tilde{\mathbf C}^{-1}$, provided $\Sigma<\Theta_\varphi^{-1}$.
 \end{lemma}
 
 \begin{proof}
-The left side is at least $\int\mathbf u^T\tilde{\mathbf C}\mathbf u-\Theta_\varphi\|\Pi_{qq}\varphi\|^2+P(\mathbf m)$. Now minimise over \emph{all} $\mathbf u\in L^2(\mathcal C)$ with the moments $\mathbf m$ and forget that $\mathbf u$ consists of derivatives of one function. Without the term with $\varphi$ the minimiser is $\tilde{\mathbf C}^{-1}\mathbf p^T\mathcal G^{-1}\mathbf m$ and the minimum is $\mathbf m^T\mathcal G^{-1}\mathbf m$. With it, minimise also over the moments of $\varphi$, which are linear in $\mathbf u$; this is a completion of squares in finite dimension.
+The left side is at least $\int\mathbf u^T\tilde{\mathbf C}\mathbf u-\Theta_\varphi\|\Pi_{qq}\varphi\|^2+P(\mathbf m)$. We minimize over \emph{all} $\mathbf u\in L^2(\mathcal C)$ with the moments $\mathbf m$ and forget that $\mathbf u$ consists of derivatives of one function. Without the term with $\varphi$ the minimizer is $\tilde{\mathbf C}^{-1}\mathbf p^T\mathcal G^{-1}\mathbf m$, and the minimum is $\mathbf m^T\mathcal G^{-1}\mathbf m$. With this term we minimize also over the vector $\mathbf n$ of the moments of $\varphi$, which are linear in $\mathbf u$. For given $\mathbf m$ and $\mathbf n$ the minimum is
+\[
+ \mathbf m^T\mathcal G^{-1}\mathbf m+(\mathbf n-\mathbf w)^T\Sigma^{-1}(\mathbf n-\mathbf w)-\Theta_\varphi|\mathbf n|^2 ,
+\]
+and the minimum over $\mathbf n$ is as stated.
 \end{proof}
 
-If the bounds of all cells are added, the result is a quadratic form in the shared data. A lower bound of it is a lower bound of $\mathcal Q$ for all fields. The functionals $e_i$ are linear functions of $\mathbf u$ and are treated together with the moments.
+We add the bounds of all cells. The result is a quadratic form in the shared data. The data are linear in $z$, so a lower bound of this form is a lower bound of $\mathcal Q$ for all fields. Harmonics that are not carried beyond a certain radius end there with free data, which only lowers the bound.
 
-\subsection{Far out}
-For $r>2{,}600$ the oscillating part $\tilde U$ is a potential flow of size $3.1\cdot10^{-9}(2600/r)^2$. If $U$ is replaced there by $U_0$, both sides of (A) change by at most $2\cdot10^{-3}\|z\|_W^2$: every term that is linear in $\tilde U$ contains a factor from $\tilde z$, and for the other factor one uses $\int|z_0|^2/(4r^2(1+\ln r)^2)\le\int|\partial_rz_0|^2$. After that the harmonics of $z$ decouple. For $k\ne0$ the form is positive at every point, because $\nu|\nabla z|^2+\eps|D_tz|^2$ controls $k^2\bar\Omega^2|z|^2/(|U|^2/\nu+1/\eps)$ and the strain is smaller. The steady harmonic is treated with cells up to $R_\infty=9.57\cdot10^8$, and beyond with the following lemma. In the form two terms are scale invariant and do not become small. They are small up to an exact derivative: with $\Phi=(\eps+\eps_0)\varphi$ and $u_1$ as in Section~\ref{sec:far}
+The functionals $e_i$ are linear functions of $\mathbf u$. They enter through multipliers, since $\beta e^2=\max_\lambda(2\lambda e-\lambda^2/\beta)$. The linear terms are treated in Lemma~\ref{lem:cell} together with the moments.
+
+\subsection*{Far out: the oscillating parts}
+For $r>2{,}600$ the oscillating part of the flow is a sum of dipole tails, and the harmonics of $z$ decouple if it is left out.
+
+\begin{lemma}\label{lem:osctail}
+For $r>2{,}600$ the field $\tilde U$ is a potential flow with $|\tilde U|\le3.1\cdot10^{-9}(2600/r)^2$ and $|\nabla\tilde U|\le2.4\cdot10^{-12}(2600/r)^3$. If $U$ is replaced there by $U_0$, then $\mathcal Q(z)$ changes by at most $1.6\cdot10^{-3}\|z\|_W^2$.
+\end{lemma}
+
+\begin{proof}
+The vorticity of $\tilde U$ is zero and $\eps$ is constant there. Every term of $\mathcal Q$ that is linear in $\tilde U$ connects two different harmonics of $z$. So at least one of its two factors belongs to $\tilde z$. If the other factor is $z_0$ itself, we use
+\[
+ \int\frac{|z_0|^2}{4r^2(1+\ln r)^2}\le\int|\partial_rz_0|^2 ,
+\]
+which holds because $z_0=0$ on the wall. So every term is at most a product of two of the numbers $\|\nabla z\|_2$ and $\|\tilde z\|_2$ with a coefficient that decreases in $r$. The largest one is $(\eps+\eps_0)|\nabla U_0||\tilde U|\cdot2r(1+\ln r)$. We add all of them at $r=2{,}600$ with $r|\nabla U_0|\le4.8$.
+\end{proof}
+
+\begin{lemma}\label{lem:Lk}
+For $r>2{,}600$ and the flow $U_0$ the form at a point is at least $\sum_{k\ne0}\Lambda_{|k|}|z_k|^2$ for the oscillating harmonics. Here, with $c=2$ and $A'=A/2$ for $3\le k\le5$, with $c=4$ for $k\ge6$, and with $A'=A$ for $k\le2$,
+\begin{align*}
+ \Lambda_k={}&\frac{A'B(k\bar\Omega)^2}{A'+B|U|^2}+\gamma_k\big((1-C_1)k\bar\Omega-|\nabla U|\big)-\frac{\gamma_k^2|U|^2}{cA}-C_0-|S|-c_1-c_2,\\
+ A={}&\nu\big(1-\eta-\eps\tau_k^2(4|S|+0.71|\nabla W|)\big),\qquad B=(1-\delta_0-0.05)\,\eps\,\tau_k^2,\\
+ c_1={}&0.71\,\nu\eps\tau_k^2|\nabla W|,\qquad c_2=\eps\tau_k^2\big(20(|S|+\delta_0|\nabla U|)^2+(1+\delta_0)|\nabla U|^2\big).
+\end{align*}
+For $k\ge6$ the first term is absent.
+\end{lemma}
+
+\begin{proof}
+Let $z$ have harmonic $k$ only, and let $D=ik\bar\Omega z+U\cdot\nabla z$. We estimate the terms of Lemma~\ref{lem:identity} at a point. The commutator vanishes.
+
+The viscous term and the strain give at least $\nu(1-\eta)|\nabla z|^2-(C_0+|S|)|z|^2$. The terms with $\mathcal H$ give at least $\gamma_k(1-C_1)k\bar\Omega|z|^2-\gamma_k(|U||\nabla z||z|+|\nabla U||z|^2)$. For the terms with $\eps$ we have $G=D-Sz$ and $\nabla^\perp\varphi=D-z\cdot\nabla U$ up to the factor $\tau_k$. So
+\begin{align*}
+ |G|^2-\tfrac14W^2|z|^2-\delta_0|\nabla\varphi|^2\ge{}&(1-\delta_0)|D|^2-2(|S|+\delta_0|\nabla U|)|D||z|\\
+ &-(1+\delta_0)|\nabla U|^2|z|^2 ,
+\end{align*}
+and by Young's inequality this gives $B|D|^2-c_2|z|^2$. Since $|S:\nabla^2\psi|\le\sqrt2|S||\nabla z|$ and $|\Delta\psi|\le\sqrt2|\nabla z|$, the viscous terms with $\eps$ are at most $\nu\eps\tau_k^2(4|S||\nabla z|^2+\sqrt2|\nabla W||z||\nabla z|)$. What is left of the viscosity is $A|\nabla z|^2$. Finally $ik\bar\Omega z=D-U\cdot\nabla z$, and so
+\[
+ k\bar\Omega|z|\le|D|+|U||\nabla z|\le\Big(\frac1B+\frac{|U|^2}{A'}\Big)^{1/2}\big(B|D|^2+A'|\nabla z|^2\big)^{1/2}.
+\]
+The rest of $A|\nabla z|^2$ pays for $\gamma_k|U||\nabla z||z|$.
+\end{proof}
+
+We evaluated $\Lambda_k$ with bounds of $|U|$, $|S|$, $|\nabla U|$ and $|\nabla W|$ on small patches. The smallest values for $k=1,\dots,6$ are $0.00088$, $0.012$, $0.027$, $0.055$, $0.065$ and $0.12$. For larger $k$ they grow, since $\gamma_k$ does not decrease and $\tau_k=0$. So all oscillating harmonics are positive at every point with $r>2{,}600$, and only the steady harmonic is left there. Its cells go up to
+\[
+ R_\infty=957{,}257{,}114.03 .
+\]
+
+\subsection*{Far out: the steady part}
+Let $\psi$ be the steady part of the stream function, $\varphi=U_0\cdot\nabla\psi$, $\mathcal E_0=\eps+\eps_0$, and $\Phi=\mathcal E_0\varphi$. The terms $W\nabla^\perp\Phi\cdot\nabla\psi$ and $S_{11}\psi_y^2$ of the form are scale invariant and do not become small. They are small up to an exact derivative. With $u=U_0-e_1$ we have
 \begin{equation}\label{eq:div}
- W\nabla^\perp\Phi\cdot\nabla\psi+S_{11}\psi_y^2=\partial_x(u_1\psi_y^2-W\Phi\psi_y)+W\Phi_y\psi_x+W_x\Phi\psi_y+W\Phi\psi_{xy}-2u_1\psi_y\psi_{xy}.
+\begin{split}
+ W\nabla^\perp\Phi\cdot\nabla\psi+S_{11}\psi_y^2={}&\partial_x(u_1\psi_y^2-W\Phi\psi_y)+W\Phi_y\psi_x\\
+ &+W_x\Phi\psi_y+W\Phi\psi_{xy}-2u_1\psi_y\psi_{xy}.
+\end{split}
 \end{equation}
-We subtract the derivative, multiplied by a cut-off function that is $0$ for $r<10^7$ and $1$ for $r>R_\infty$; its integral over $\mathcal E$ is zero.
+We subtract $\partial_x$ of the bracket multiplied by a cut-off function that is $0$ for $r<10^7$ and $1$ for $r>R_\infty$. Its integral over $\E$ is zero.
+
+The next two lemmas treat the region $r>R_\infty$ by hand. All functions are odd or even in $y$, and all integrals in these lemmas are over the half plane $y>0$, as in the cells.
 
 \begin{lemma}\label{lem:tail}
-Let $\mathsf a^2=\nu\int_{r>R_\infty}|\nabla^2\psi|^2$ and $\mathsf b^2=\int_{r>R_\infty}(\eps+\eps_0)|\nabla\varphi|^2$. The part of the form on $r>R_\infty$ is at least $0.143\mathsf b^2-0.411\,\mathsf a\mathsf b+0.675\mathsf a^2\ge0.073(\mathsf a^2+\mathsf b^2)$. Moreover, for $0<\theta_1<\frac\pi2$ and $y_1=R_\infty\sin\theta_1$ it is at least $c\,(\psi(R_\infty,\theta_1)/y_1)^2$ with $c=55.7$ for $\theta_1=173R_\infty^{-1/2}$ and $c=1{,}129$ for $\theta_1=1.05$.
+Let $\mathsf a^2=\nu\int_{r>R_\infty}|\nabla^2\psi|^2$ and $\mathsf b^2=\int_{r>R_\infty}\mathcal E_0|\nabla\varphi|^2$. Let $D=(\int_{r>R_\infty}r^{0.8}\psi_{xy}^2)^{1/2}$ and $\mathcal N=(\int_{r>R_\infty}\varrho^{-1.2}\psi_y^2)^{1/2}$. Then
+\[
+ D\le2.458\,\mathsf b+0.0005\,\mathsf a,\qquad\mathcal N\le12.29\,\mathsf b+15.01\,\mathsf a ,
+\]
+and the part of the form on $r>R_\infty$ is at least
+\[
+ 0.147\,\mathsf b^2-0.407\,\mathsf a\mathsf b+0.675\,\mathsf a^2\ge0.073(\mathsf a^2+\mathsf b^2).
+\]
 \end{lemma}
 
 \begin{proof}
-The main part is $(1-\delta_0)\mathsf b^2-\frac12\int\Delta(\eps+\eps_0)\varphi^2+(1-\eta)\mathsf a^2$. Since $\varphi$ is odd in $y$, $\int\varphi^2d\theta\le\int\varphi_\theta^2d\theta$ on every half circle, and $r^2\Delta\eps_0\le0.6401(\eps+\eps_0)$. So it is at least $0.4799\mathsf b^2+0.70\mathsf a^2$. Let $g=\psi_y$. From $\varphi_y=(1+u_1)\psi_{xy}+\partial_yu_1\psi_x+\partial_yu_2\,g+u_2\psi_{yy}$ one gets $(\int r^{0.8}\psi_{xy}^2)^{1/2}\le2.458\mathsf b+0.0005\mathsf a$, and by Lemma~\ref{lem:hardy} $\mathcal N:=(\int\varrho^{-1.2}g^2)^{1/2}\le5((\int r^{0.8}\psi_{xy}^2)^{1/2}+3\mathsf a)$, where $\nu^{-1/2}=5$ was used. The remaining terms are products of $u$ and its derivatives with $g$, $\psi_{xy}$, $\psi_x$ and $\varphi$. For example
-\[
- 2\int|u_1||g||\psi_{xy}|\le2\sup\big(|u_1|\varrho^{0.6}r^{-0.4}\big)\,\mathcal N\Big(\int r^{0.8}\psi_{xy}^2\Big)^{1/2},
-\]
-and in the wake $|u_1|\le2r^{-1/2}$, so the first factor is $2r^{-0.3}$. All other factors decay at least like $r^{-0.2}$. We evaluated them with majorants of the explicit wake that hold for all $r\ge R_\infty$ at once. The largest ones are $0.0225$ (from $4(\eps+\eps_0)|S|$), $0.0071$ and $0.0042$. This gives the first statement.
+\emph{Step 1. The main part.} It is $(1-\delta_0)\mathsf b^2-\frac12\int\Delta\mathcal E_0\,\varphi^2+(1-\eta)\mathsf a^2$. Since $\varphi$ is odd in $y$, $\int\varphi^2d\theta\le\int\varphi_\theta^2d\theta$ on every half circle, and $r^2\Delta\mathcal E_0\le0.6401\,\mathcal E_0$. So the main part is at least $0.4799\mathsf b^2+0.70\mathsf a^2$.
 
-For the second one let $X_0\ge R_\infty$, and put $\mathsf F=y_1$ for $x<0$, $\mathsf F=\min(y,y_1)$ for $0<x<X_0$ and $\mathsf F=y_1\min(1,y/Y)$, $Y=y_1(x/X_0)^{0.6}$, for $x>X_0$. (For $y<y_1$ the disc separates the two half planes.) The field $(\mathsf F_y,-\mathsf F_x)$ is divergence-free and has no flux through the axis. So
+\emph{Step 2. The numbers $D$ and $\mathcal N$.} We have
 \[
- \Big|\int_0^{\theta_1}\psi_yR_\infty\cos\theta\,d\theta\Big|=\Big|\int_{r>R_\infty}(\mathsf F_y\psi_{xy}-\mathsf F_x\psi_{yy})\Big|\le K_1^{1/2}\Big(\int r^{0.8}\psi_{xy}^2\Big)^{1/2}+K_2^{1/2}\|\psi_{yy}\|_2
+ \varphi_y=(1+u_1)\psi_{xy}+\partial_yu_1\,\psi_x+\partial_yu_2\,\psi_y+u_2\psi_{yy}
 \]
-with $K_1=\int\mathsf F_y^2r^{-0.8}\le y_1\{5(X_0^{0.2}-(R_\infty\cos\theta_1)^{0.2})+2.5X_0^{0.2}\}$ and $K_2=\int\mathsf F_x^2=0.3y_1^3/X_0$. The left side is $\psi(R_\infty,\theta_1)$ up to $\int_0^{\theta_1}R_\infty\sin\theta\,\psi_xd\theta$, which is small. Insert the first statement and choose $X_0$.
+and $\mathcal E_0\ge0.1657r^{0.8}$ for $r\ge R_\infty$. The first term gives the factor $0.1657^{-1/2}$, and the others are small. By Lemma~\ref{lem:hardy} $\mathcal N\le5D+3\|\psi_{yy}\|_2$, and $\|\psi_{yy}\|_2\le5\mathsf a$.
+
+\emph{Step 3. The other terms.} After the derivative in \eqref{eq:div} is subtracted, the following terms are left. The largest one is
+\[
+ 2\int|u_1||\psi_y||\psi_{xy}|\le2\sup\big(|u_1|\varrho^{0.6}r^{-0.4}\big)\,\mathcal N D\le2\cdot0.00407\,\mathcal ND .
+\]
+In the wake $|u_1|\le2r^{-1/2}$, so the supremum is about $2r^{-0.3}$. The term $2S_{12}\psi_x\psi_y$ contains $\psi_x=(\varphi-u_2\psi_y)/(1+u_1)$. We use $\varphi(\theta)^2\le\min(\theta,\pi-\theta)\int\varphi_\theta^2d\theta$ and find that it is at most $1.0001K_2\,\mathsf b\mathcal N+10^{-6}\mathcal N^2$ with
+\[
+ K_2^2=\sup_{r\ge R_\infty}\frac{r^2}{\mathcal E_0}\int_0^\pi(2S_{12})^2\varrho^{1.2}\min(\theta,\pi-\theta)\,d\theta\le0.00708^2 .
+\]
+The viscous terms are $-2\nu\mathcal E_0\Delta\psi\,S:\nabla^2\psi$, which is at most $4\sup(\mathcal E_0|S|)\mathsf a^2\le0.0225\mathsf a^2$, and $\frac12\nu(U_0\cdot\nabla\mathcal E_0)(\Delta\psi)^2$, which is at most $0.0021\mathsf a^2$. In all other terms, namely
+\begin{gather*}
+ W\Phi_y\psi_x,\quad W_x\Phi\psi_y,\quad W\Phi\psi_{xy},\quad S_{11}\psi_x^2,\quad\nu\mathcal E_0\Delta\psi\,\nabla^\perp W\cdot\nabla\psi,\\
+ \nu\Delta\psi\,\nabla\mathcal E_0\cdot\nabla\varphi,\quad\nu\Delta\psi\,\varphi\,\Delta\mathcal E_0,
+\end{gather*}
+the constants that belong to the products of $\mathsf a$, $\mathsf b$, $D$ and $\mathcal N$ are at most $1.2\cdot10^{-4}$. The bounds of $u$ and of its derivatives are majorants of the explicit wake that hold for all $r\ge R_\infty$ at once. They and the sum were computed in ball arithmetic.
 \end{proof}
 
-The second statement excludes the uniform translations $\psi=y$, in the wake and outside of it, which the first one does not see.
+There are two fields that $\mathsf a$ and $\mathsf b$ hardly see. They are the uniform translations $\psi=y$ in the wake and outside of it. The region $r>R_\infty$ excludes them, because the field must return to zero there. The next lemma puts a number on this.
 
-\subsection{Error bounds}\label{sec:loss}
-On each cell the coefficients of the form are replaced by polynomials in $(\rho,\theta)$ of degree up to $17$ for each harmonic of $U$. Their distance from the flow is bounded with majorants as in Section~\ref{sec:interp}, and it is paid by a part of the reserve. The integral $\mathcal G$ is then bounded from above with the following lemma.
+\begin{lemma}\label{lem:corner}
+Let $0<\theta_1<\frac\pi2$ and $y_1=R_\infty\sin\theta_1$. The part of the form on $r>R_\infty$ is at least $c\,(\psi(R_\infty,\theta_1)/y_1)^2$, where $c=58.6$ for $\theta_1=7/1280$ and $c=1{,}251$ for $\theta_1=1.05$.
+\end{lemma}
 
-\begin{lemma}
-Let $\tilde{\mathbf C}>0$ on a box, $Y$ a symmetric matrix function and $\Sigma'=1-\tilde{\mathbf C}Y$ with $|\Sigma'|\le\sigma<1$. Then
+\begin{proof}
+Let $X_0\ge R_\infty$. We define a function $\mathsf F$ by
+\[
+ \mathsf F=\begin{cases}y_1&(x<0),\\\min(y,y_1)&(0<x<X_0),\\y_1\min(1,y/Y),\quad Y=y_1(x/X_0)^{0.6}&(x>X_0).\end{cases}
+\]
+(For $y<y_1$ the disc separates the two half planes.) The field $(\mathsf F_y,-\mathsf F_x)$ is divergence-free and has no flux through the axis. So
+\begin{align*}
+ \Big|\int_0^{\theta_1}\psi_yR_\infty\cos\theta\,d\theta\Big|&=\Big|\int_{r>R_\infty}(\mathsf F_y\psi_{xy}-\mathsf F_x\psi_{yy})\Big|\\
+ &\le K_1^{1/2}D+K_2^{1/2}\|\psi_{yy}\|_2 ,
+\end{align*}
+where
+\begin{gather*}
+ K_1=\int\mathsf F_y^2r^{-0.8}\le y_1\{5(X_0^{0.2}-(R_\infty\cos\theta_1)^{0.2})+2.5X_0^{0.2}\},\\
+ K_2=\int\mathsf F_x^2=0.3y_1^3/X_0 .
+\end{gather*}
+The left side is $\psi(R_\infty,\theta_1)$ up to $\int_0^{\theta_1}R_\infty\sin\theta\,\psi_xd\theta$. This term is small. Indeed $\psi_x=(\varphi-u_2\psi_y)/(1+u_1)$, and on the circle $r=R_\infty$ we have $\int\varphi^2d\theta\le\mathcal E_0(R_\infty)^{-1}\mathsf b^2$ and $\int\psi_y^2d\theta\le2.001\,\mathcal N\|\nabla^2\psi\|_2$. We insert Lemma~\ref{lem:tail} and choose $X_0$.
+\end{proof}
+
+\subsection*{The flow on a cell}
+On each cell the quantities
+\[
+ U_r/r,\quad U_\theta/r,\quad\Psi_{rr},\quad\partial_r(\Psi_\theta/r),\quad\Psi_{\theta\theta}/r^2+\Psi_r/r,\quad rW_r,\quad rW_\theta
+\]
+are replaced by polynomials in $(\rho,\theta)$ of degree $9$, $13$ or $17$ in each variable, for each harmonic. Any polynomials are allowed, and we take those that interpolate at Gauss nodes. We need a bound of the difference at every point.
+
+\begin{lemma}\label{lem:dist}
+Let $K(d,m)$ be the largest value on $[-1,1]$ of a polynomial of degree $d<m$ that is at most $1$ in absolute value at the $m$ Gauss nodes. Suppose that a function $D$ on the square has distance at most $\delta$ from polynomials of degree $d$ in each variable. Then
+\[
+ \sup|D|\le K(d,m)^2\max_{\mathrm{nodes}}|D|+\big(1+K(d,m)^2\big)\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $q$ be a polynomial with $|D-q|\le\delta$. At the nodes $|q|\le\max|D|+\delta$, and so $|q|\le K(d,m)^2(\max|D|+\delta)$ on the square.
+\end{proof}
+
+The radial edges of the cells are knots of the common mesh. So a cell is covered by pieces on which every spline is one polynomial and all other functions are analytic, and $\delta$ is bounded by majorants as in Section~\ref{sec:flow}. For $K(d,m)$ we computed upper bounds in ball arithmetic. For $r>3\cdot10^5$ the uniform stream is compared separately with its own polynomial. In this way we get numbers $\epsilon_1,\dots,\epsilon_7$ for each cell such that the sum over all harmonics of the amplitudes of the $j$-th difference is at most $\epsilon_j$. This sum bounds the norm of the difference as a multiplication operator in $L^2(\T)$.
+
+Every term of the form is a product of two linear maps of $\mathbf u$. If the maps have the errors $\delta P$ and $\delta Q$, then the product changes by at most $|P||\delta Q|+|\delta P||Q|+|\delta P||\delta Q|$. The squares $\eps|G|^2$, $\eps|\nabla\varphi|^2$ and $|\varphi|^2$ have large coefficients. For them we use $2|a||\delta a|\le\kappa|a|^2+|\delta a|^2/\kappa$ with $\kappa=2\cdot10^{-4}$, so that the price is quadratic in the error. The rest has the form $\sum E_{ij}|u_i||u_j|$ and is subtracted from the diagonal of $\tilde{\mathbf C}$ with suitable weights.
+
+The maxima over $\tau$ in Lemma~\ref{lem:K} are bounded on small patches of the cell. Each of the quantities is a supremum of linear functionals of polynomials. In the variable $\vartheta$ with $\cos\vartheta$ as argument, a polynomial of degree $n$ with the maximum $F$ is a trigonometric polynomial with second derivative at most $n^2F$, by Bernstein's inequality. So linear interpolation between points with the distance $\pi/N$ has an error of at most $(\pi n/N)^2F/8$. The maximum $F$ is bounded by the maximum over the points, divided by $\cos(\pi n/2N)$; see \cite{EhlichZeller}.
+
+\subsection*{The integral of the inverse}
+The matrix $\mathcal G$ of Lemma~\ref{lem:cell} has to be bounded from above.
+
+\begin{lemma}\label{lem:inverse}
+Let $\tilde{\mathbf C}$ be a continuous symmetric matrix function on a box, let $Y$ be another one, and let $\Sigma'=1-\tilde{\mathbf C}Y$.
+
+\textup{(a)} If $|\Sigma'|<1$ on the box and $Y>0$ at one point, then $\tilde{\mathbf C}>0$ on the whole box.
+
+\textup{(b)} If $\tilde{\mathbf C}>0$ and $|\Sigma'|\le\sigma<1$ on the box, then
 \[
  \int\mathbf p\tilde{\mathbf C}^{-1}\mathbf p^T\le\int\mathbf p\big\{Y+\tfrac12(Y\Sigma'+\Sigma'^TY)\big\}\mathbf p^T+\frac{\sigma^2\sup|Y|}{1-\sigma}\int\mathbf p\mathbf p^T .
 \]
-If $|\Sigma'|<1$ on the box and $Y>0$ at one point, then $\tilde{\mathbf C}>0$ on the whole box.
 \end{lemma}
 
 \begin{proof}
-$\tilde{\mathbf C}^{-1}=Y+Y\Sigma'+\Sigma'^T\tilde{\mathbf C}^{-1}\Sigma'$ and $|\tilde{\mathbf C}^{-1}|=|Y(1-\Sigma')^{-1}|\le|Y|/(1-\sigma)$. If $|\Sigma'|<1$, then $\tilde{\mathbf C}$ and $Y$ are invertible on the box, so the numbers of their negative eigenvalues are constant. At the point where $Y>0$ the matrix $Y^{1/2}\tilde{\mathbf C}Y^{1/2}$ is similar to $\tilde{\mathbf C}Y$, whose spectrum lies in $|\lambda-1|<1$.
+(a) If $|\Sigma'|<1$, then $\tilde{\mathbf C}$ and $Y$ are invertible on the box. So the numbers of their negative eigenvalues are constant. At the point where $Y>0$ the matrix $Y^{1/2}\tilde{\mathbf C}Y^{1/2}$ is similar to $\tilde{\mathbf C}Y$, whose spectrum lies in $|\lambda-1|<1$. Hence $\tilde{\mathbf C}>0$ there.
+
+(b) We have $\tilde{\mathbf C}^{-1}=Y+Y\Sigma'+\Sigma'^T\tilde{\mathbf C}^{-1}\Sigma'$, and $|\tilde{\mathbf C}^{-1}|=|Y(1-\Sigma')^{-1}|\le|Y|/(1-\sigma)$.
 \end{proof}
 
-With a polynomial $Y$ close to $\tilde{\mathbf C}^{-1}$ the first integral on the right is a Gauss sum with a known error, and the last term is quadratically small. The bound $|\Sigma'|\le\sigma$ follows from values at Gauss nodes and from the coefficients of the polynomials. The maxima over $\tau$ in Lemma~\ref{lem:K} are bounded with Bernstein's inequality \cite{EhlichZeller}.
+Each cell is cut into boxes. On a box $\tilde{\mathbf C}$, scaled to unit diagonal, is replaced by the polynomial that interpolates it at $n\times n$ Gauss nodes, $n=14$, $18$ or $22$, minus a number $e_C$ times the unit matrix. The number $e_C$ bounds the error of the interpolation. If the matrix is at most $V_i$ when the $i$-th variable runs through the ellipse with parameter $\varrho$ and the other one is real, then as in Lemma~\ref{lem:interp}, with maxima instead of $L^2$ norms, we may take
+\[
+ e_C=\big(1+\Lambda_n\big)\big(V_1+\Lambda_nV_2\big)\frac{2\varrho^{-(n-1)}}{\varrho-1},
+\]
+where $\Lambda_n$ is the Lebesgue constant of the $n$ nodes. For $Y$ we take the polynomial that interpolates $\tilde{\mathbf C}^{-1}$ at $7\times7$, $9\times9$ or $11\times11$ nodes. The first integral on the right side of (b) is a Gauss sum with $24\times24$ nodes. If a function is analytic in the ellipse and bounded there by $M$, then the error of the rule with $N\ge2$ nodes on $[-1,1]$ is at most $\frac{64}{15}M\varrho^{-2N}/(1-\varrho^{-2})$. Indeed its Chebyshev coefficients are at most $2M\varrho^{-k}$, the odd ones do not contribute, and polynomials of degree $2N-1$ are integrated exactly. For even $k\ge2N$ the integral of $T_k$ is at most $2/(k^2-1)$ and the sum at most $2$. The bound $|\Sigma'|\le\sigma$ follows from the values at the Gauss nodes with Lemma~\ref{lem:dist}. For $r>5\cdot10^6$ the bounds are made in the Cartesian components $\psi_{xx},\psi_{xy},\psi_{yy},\psi_x,\psi_y,\psi$ of $\mathbf u$, because the form is extremely anisotropic there.
 
-\emph{The field $U^\sharp$.} The cells use the formula of Lemma~\ref{lem:identity} with the derivatives of $U$ taken inside the cells. But the lemma may be applied to $U^\sharp$ only, and this field has to be compared with $U$. Near the axis let $s$ be the length of the arc of the circle between a point and the axis, $\mathsf w(r,\tau)$ the value of $W$ on the axis from above, and $h(r)=\min(0.005,r-1)$. The stream function of $U^\sharp-U$ is $\frac12\mathsf w\,h^2f(s/h)$ with $f(t)=t^2(1-t)^3$ for $0<s<h$, continued as an odd function of $y$. Then $U^\sharp=0$ on the wall, and the vorticity of $U^\sharp$ vanishes on the axis and has no jump there. At the circles one proceeds in the same way. All terms of the difference of the two forms contain $U^\sharp-U$, for which $|U^\sharp-U|\le0.07h|\mathsf w|$, $|\nabla(U^\sharp-U)|\le1.01|\mathsf w|$ and $|\partial_y\omega(U^\sharp-U)|\le9.1|\mathsf w|/h$. The last derivative is multiplied by $\partial_x\psi_T$, whose steady part is $0$ on the axis. In the strip $\|\tilde z\|_2^2\le h(C_0\eta\nu)^{-1/2}\|z\|_W^2$, and for $z_0$ Hardy's inequality gives a similar gain. Now $|\mathsf w|\le1.2\cdot10^{-7}$; the maximum is attained near $r=17$, and $\mathsf w$ decays fast. The sum of all terms is less than $3\cdot10^{-4}\|z\|_+^2$, and most of it comes from the viscous term with $\partial_y\omega(U^\sharp-U)$. For the forms of Section~\ref{sec:forms} the change is still smaller, because they contain no derivative of $W$.
+The densities $\nu\chi\omega(m_i)$ of the functionals are splines on another mesh. On each cell they are replaced by polynomials of degree $17$. Let $q_i$ be the largest value of the difference on a cell, where the amplitudes are summed over the harmonics. By the Cauchy--Schwarz inequality the change of $\sum\beta_ie_i^2$ is paid by the part $\kappa$ of the weights $\beta_i$ and the part $\kappa'$ of $\eta\nu\|\nabla z\|_2^2$, if
+\[
+ 2\sum_i\beta_i\sum_{\mathcal C}q_i^2\,r^2|\mathcal C|\le\kappa\kappa'\eta\nu .
+\]
+We use $\kappa=0.02$ and $\kappa'=10^{-3}$. Then $2.4\cdot10^{-7}$ is allowed, and the left side is at most $1.93\cdot10^{-7}$. The harmonics of the functionals that are eliminated at each point are eliminated together with the fields.
 
-\emph{Rounding.} The data of a cell contain terms that cancel to about $10^{-7}$ of their size. Therefore the condensed matrices of the cells and the whole elimination are computed with pairs of double precision numbers. The rounding errors of a block step are bounded by a multiple of $u^2$ relative to a scaling of the matrix, by the usual backward error analysis \cite{Higham}, and four times this bound is subtracted from the diagonal.
+\subsection*{The elimination}
+The matrix of all data is eliminated from the cylinder outwards, strip by strip. The data of a cell contain terms that cancel to about $10^{-7}$ of their size. Therefore the condensed matrices of the cells and the whole elimination are computed with pairs of double precision numbers.
 
-\emph{Counting.} The elimination goes from the cylinder outwards, strip by strip. The form has negative directions, which only the functionals remove. To keep all pivots positive we add squares $(\mathbf v_q\cdot\mathbf x)^2$ of approximate negative directions and undo them by new unknowns, $-(\mathbf v\cdot\mathbf x)^2=\min_s[s^2-2s(\mathbf v\cdot\mathbf x)]$. The numbers $s$ are carried along. When a strip is finished, the directions in which their block is negative definite are eliminated and counted; by the additivity of the inertia \cite{Haynsworth} the count is that of the negative eigenvalues of the whole matrix. The functionals enter through multipliers, $\beta e^2=\max_\lambda[2\lambda e-\lambda^2/\beta]$. Hence (A) holds if the matrix of all data and all $35$ multipliers has at most $35$ negative eigenvalues.
+\begin{lemma}\label{lem:round}
+Let $u=2^{-53}$. Suppose that one step $s\leftarrow s+ab$ of the arithmetic has an error of at most $8u^2(|s|+|ab|)$. Let $F$ be a symmetric matrix with $N$ rows and $|F_{ij}|\le(D_iD_j)^{1/2}$. Then the product of matrices, the Cholesky factorization of a positive block and the triangular solution give the exact result for a matrix $F+\Delta F$ with $|\Delta F_{ij}|\le\gamma(D_iD_j)^{1/2}$, $\gamma=16(N+2)u^2$. The form changes by at most $N\gamma\sum_iD_ix_i^2$.
+\end{lemma}
 
-\subsection{The result}
-Table~\ref{tab:A} shows the run. After the last strip a matrix with $83$ rows is left, which belongs to the multipliers and to the free data at $r=R_\infty$. The two terms of Lemma~\ref{lem:tail} are added with the factors $0.7$ and $0.3$. This matrix has exactly one negative eigenvalue. So the total number is $34+1=35$, as required.
+\begin{proof}
+These are the standard backward error bounds \cite{Higham} with this step in place of the usual one. The rows of the Cholesky factor have the norm $F_{ii}^{1/2}$, so $(|\mathsf L||\mathsf L^T|)_{ij}\le(F_{ii}F_{jj})^{1/2}$. The same holds for the triangular solution and for the product $Y^TY$, if the squares of the columns of $Y$ are added to $D$. Finally $\sum\gamma(D_iD_j)^{1/2}|x_i||x_j|\le N\gamma\sum D_ix_i^2$.
+\end{proof}
 
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-$r$ & 1--48 & 48--120 & 120--400 & 400--1{,}050 & 1{,}050--$9.57\cdot10^8$\\
-\midrule
-cells & 387 & 340 & 692 & 1{,}257 & 7{,}113\\
-negative directions so far & 22 & 27 & 34 & 34 & 34\\
-\bottomrule
-\end{tabular}
-\caption{The elimination for condition (A).}\label{tab:A}
-\end{table}
+The numbers $D_i$ come from a scaling of the matrix that makes all entries at most $1$. We subtract four times the bound of the lemma from the diagonal. For the largest matrices this is $10^{-22}$ of the diagonal.
 
-The replacement of $U$ by $U_0$ for $r>2{,}600$ and a difference of about $10^{-14}$ between two versions of the far wake that are used in different programs cost at most $2.5\cdot10^{-3}\|z\|_+^2$, and the field $U^\sharp$ at most $3\cdot10^{-4}\|z\|_+^2$. We therefore divide $J$ and the $\beta_i$ by $1-0.003$. All constants in Section~\ref{sec:facts} contain the factors that this produces.
+The form has negative directions, which only the functionals remove, and these are complete only at the end. To keep all pivots positive we add squares $(\mathbf v_q\cdot\mathbf x)^2$ of approximate negative directions of the block that is eliminated. This is exact for any vectors $\mathbf v_q$, because the squares are undone by new unknowns,
+\[
+ -(\mathbf v\cdot\mathbf x)^2=\min_s\big(s^2-2s(\mathbf v\cdot\mathbf x)\big).
+\]
+The numbers $s$ are carried along in the last rows of the matrix.
 
-\emph{A second program.} Condition (A) has been checked with a second program that shares no code with the first one and works from both sides. Smooth test fields inserted in the definition give at least $34$ negative directions without the functionals and none with them. Another cell bound, with other cells and other moments, gives at most $34$ and none. The $35\times35$ matrices that remain for the functionals are ordered as they must be.
+\begin{lemma}\label{lem:count}
+After the elimination of the data of a strip let $\mathsf G$ be the block of the numbers $s$, in a basis in which it is nearly diagonal. The directions in which $\mathsf G$ is positive can be eliminated with positive pivots. If $\mathsf G$ is negative definite on $n$ other directions, these can be eliminated as well, and the number of negative eigenvalues of the whole matrix is $n$ plus that of the Schur complement.
+\end{lemma}
+
+\begin{proof}
+The value of the form is the minimum over all data and all numbers $s$, and the order of the minimizations does not matter. This gives the first statement. The second one is the additivity of the inertia \cite{Haynsworth}. The errors are treated as in Lemma~\ref{lem:round}, with $-F$ in place of $F$.
+\end{proof}
+
+The multipliers $\lambda$ of the functionals are also carried along. For a symmetric matrix $\mathsf Q$ on the data and linear functionals $e_i$ the inequality $\mathsf Q+\sum_{i=1}^n\beta_ie_i^2\ge0$ holds if the matrix of the form $\mathsf Q(\mathbf x)+\sum_i(2\lambda_ie_i(\mathbf x)-\lambda_i^2/\beta_i)$ in $(\mathbf x,\lambda)$ has at most $n$ negative eigenvalues. Indeed, if we eliminate the $\lambda_i$, then we find $n$ negative eigenvalues and the matrix of $\mathsf Q+\sum\beta_ie_i^2$. So (A) holds if the matrix of all data and all $35$ multipliers has at most $35$ negative eigenvalues.
+
+\subsection*{The flow in the multiplier}
+Lemma~\ref{lem:identity} needs a Lipschitz continuous vorticity. The vorticity of $U$ has tiny jumps on the axis and on the circles $r=R^{(k)}$, $k\le3$. We define the field $U^\sharp$ of Section~\ref{sec:setting}. Let $w(x,\tau)$ be the value of $W$ on the axis from above, and let
+\[
+ \psi^c=\tfrac12w(x,\tau)\,h^2f(y/h)\quad(0<y<h),\qquad f(t)=t^2(1-t)^3 ,
+\]
+continued as an odd function of $y$ and by zero. Then $U^\sharp=U+u^c$ with $u^c=\nabla^\perp\psi^c$ near the axis. Since $f(0)=f'(0)=0$ and $f''(0)=2$, the vorticity of $U^\sharp$ vanishes on the axis and is Lipschitz continuous there. The width $h$ is $0.005$ behind the cylinder for the harmonics $2$ to $16$ of $w$, where $|w|\le1.24\cdot10^{-7}$. For the steady part of $w$, which is smaller than $5\cdot10^{-11}$, it is $2\cdot10^{-5}$. In front of the cylinder, where $|w|\le3\cdot10^{-10}$, it is $10^{-4}$ for $r<50$ and $10^{-7}$ beyond. For $|x|<1+h$ it is replaced by $|x|-1$, so that $U^\sharp=0$ on the wall. There $|w|\le3\cdot10^{-13}$. At the circles we proceed in the same way with strips of width $R^{(k)}/100$.
+
+\begin{lemma}\label{lem:sharp}
+Let $\mathcal Q^\sharp$ be the form $\mathcal Q$ with $U^\sharp$ instead of $U$ in $J$ and in $\|\cdot\|_+$, but not in $L^*$. Let $\mathcal Q^{\mathrm c}$ be the integral \eqref{eq:CC}, where the matrix $\mathbf C$ is formed with $U$ and with the derivatives of $U$ on both sides of the axis and of the circles. Then $|\mathcal Q^\sharp(z)-\mathcal Q^{\mathrm c}(z)|\le2.9\cdot10^{-4}\|z\|_+^2$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. The terms.} Let $S^c$ and $W^c$ be the strain and the vorticity of $u^c$, let $\mathsf Mz=u^c\cdot\nabla z-(\nabla u^c)^Tz$, let $\varphi$ and $\varphi^\sharp=\varphi+\chi^c$ be formed with $U$ and $U^\sharp$, where $\chi^c=u^c\cdot\nabla\psi_T$, and let $W^\sharp=W+W^c$. We have $L^*=L^*_\sharp+\mathsf M$, where $L^*_\sharp$ contains $U^\sharp$. We apply Lemma~\ref{lem:identity} to $U^\sharp$ and compare. The part $z+\mathcal Hz$ of $J$ does not change. In the commutator the terms with $\mathsf M$ cancel. What is left are the following integrals over the strips:
+\begin{gather*}
+ -\langle\mathsf Mz_T,\nabla^\perp(\eps\varphi^\sharp)\rangle,\qquad(1-\delta_0)\langle\eps(|\nabla\varphi^\sharp|^2-|\nabla\varphi|^2)\rangle,\\
+ \langle\eps(W^\sharp\nabla^\perp\varphi^\sharp-W\nabla^\perp\varphi)\cdot\nabla\psi_T\rangle,\qquad\langle(W^\sharp\varphi^\sharp-W\varphi)\nabla^\perp\eps\cdot\nabla\psi_T\rangle,\\
+ -\tfrac12\langle\Delta\eps(\varphi^{\sharp2}-\varphi^2)\rangle,\qquad-\langle[T,-\tilde U\cdot\nabla+(\nabla\tilde U)^T]z,\nabla^\perp(\eps\chi^c)\rangle,\\
+ -\nu\langle\Delta\psi_T\{2\eps S^c:\nabla^2\psi_T-\eps\nabla^\perp W^c\cdot\nabla\psi_T+2\nabla\eps\cdot\nabla\chi^c+\chi^c\Delta\eps\}\rangle,\\
+ \tfrac12\nu\langle(u^c\cdot\nabla\eps)(\Delta\psi_T)^2\rangle,
+\end{gather*}
+and the same terms for the steady multiplier with $\eps_0$.
+
+\emph{Step 2. The sizes of $u^c$.} We have $|f|\le0.0346$, $|f'|\le0.1356$, $|f''|\le2$ and $|f'''|\le18$. If $|\partial_x^jw|\le M_j$, then
+\begin{gather*}
+ |u^c|\le h(0.0678M_0+0.0173hM_1),\\
+ |\nabla u^c|,\,|W^c|\le M_0+0.096hM_1+0.0173h^2M_2,\\
+ |\partial_yW^c|\le9M_0/h+0.0678hM_2,\qquad|\partial_xW^c|\le M_1+0.0173h^2M_3 .
+\end{gather*}
+For the harmonics $2$ to $16$ behind the cylinder the largest values are $M_0=1.24\cdot10^{-7}$, $M_1=3.4\cdot10^{-7}$, $M_2=1.1\cdot10^{-6}$ and $M_3=3.7\cdot10^{-6}$. They occur near $r=17$, and all of them decrease fast.
+
+\emph{Step 3. The strips.} Let $\|\cdot\|_h$ be the norm in $L^2$ over the strip $|y|<h$, and let $g\ge0$ be a function of $x$. Then
+\begin{align*}
+ \|g\tilde z\|_h&\le h^{1/2}(C_0\eta\nu)^{-1/4}\sup g\,\|z\|_W,\\
+ \|gz_0\|_h&\le(2h)^{1/2}\big\{0.798\sup(gx^{1/2}(1+\ln x))+0.724\sup(gx^{1/2})\\
+ &\qquad\qquad\quad+h^{1/2}\sup g\big\}\|\nabla z_0\|_2,\\
+ \|gz_{0,2}\|_h&\le2^{-1/2}h\sup g\,\|\nabla z_0\|_2,\\
+ \|\eps'\varphi\|_h&\le3.88\,(2h)^{1/2}\|\eps^{1/2}\nabla\varphi\|_2 .
+\end{align*}
+For the first inequality we use $\sup_y|\tilde z|^2\le\int|\tilde z||\partial_y\tilde z|dy$. For the second one we split $z_0$ on the axis into the mean over the circle and the rest, as in Lemma~\ref{lem:ineq}(b), and use $|z_0(x,y)-z_0(x,0)|^2\le h\int|\partial_yz_0|^2dy$. The third one holds because the second component of $z_0$ vanishes on the axis. The fourth one is proved like the second one. For the mean over the circle one uses $\int\eps'^2\varphi^2\le69\int\eps|\partial_r\varphi|^2$ (see Section~\ref{sec:forms}), and for the rest $\eps'^2r\le0.53\eps$ and $\eps'^2\le0.27\eps$.
+
+\emph{Step 4. The sum.} We estimate each term of Step 1 by the Cauchy--Schwarz inequality. The largest one is the viscous term with $\partial_yW^c$. It is at most $\sqrt2\,\nu\|\nabla z\|_2\,\|\eps\,\partial_yW^c\,\partial_x\psi_T\|_h$. Here $\partial_yW^c$ is of the size $M_0/h$, but the steady part of $\partial_x\psi_T$ is small in the strip by the third inequality. This term gives $1.6\cdot10^{-4}$. The terms with $W^\sharp$ and $W$ give $6.5\cdot10^{-5}$, the commutator gives $4.1\cdot10^{-5}$, and all others together give less than $2\cdot10^{-5}$. The strips in front of the cylinder and the steady part of $w$ add $4\cdot10^{-6}$. At the circles the jumps are smaller than $2\cdot10^{-15}$, and these strips add less than $10^{-6}$. The part next to the wall is negligible by Hardy's inequality.
+\end{proof}
+
+For the forms of Section~\ref{sec:forms} the change is still smaller, because they contain no derivative of $W$.
+
+\subsection*{Two versions of the far wake}
+For $r>R^{(0)}$ the programs for the cells use a spline for the localized part of the steady wake, and not the explicit formula. The difference $d$ of the two flows is at most $2\cdot10^{-14}$. But the region is large, so we need an estimate.
+
+\begin{lemma}\label{lem:twoflows}
+If the spline is replaced by the formula for $r>R^{(0)}$, then the form $\mathcal Q$ changes by at most $4.2\cdot10^{-4}\|z\|_+^2$.
+\end{lemma}
+
+\begin{proof}
+The difference is steady. For $r>R^{(0)}$ the oscillating harmonics are positive by Lemma~\ref{lem:Lk}, where $d$ does not matter. For the steady harmonic let $\mathsf a^2=\nu\int|\nabla^2\psi|^2$ and $\mathsf b^2=\int\mathcal E_0|\nabla\varphi|^2$, now over $r>R^{(0)}$. Then $\|z\|_+^2\ge0.3\mathsf a^2+0.2\mathsf b^2$. As in the proof of Lemma~\ref{lem:tail}
+\begin{gather*}
+ D\le2.75\,\mathsf b,\qquad\mathcal N\le13.75\,\mathsf b+15\,\mathsf a,\\
+ \|\mathcal E_0^{1/2}\varphi/r\|_2\le\mathsf b,\qquad\|\mathcal E_0^{1/2}\psi_x/r\|_2\le1.02\,\mathsf b .
+\end{gather*}
+The form is quadratic in the derivatives of $\psi$ and in $\varphi=U_0\cdot\nabla\psi$. So its change is a sum of products of two of these numbers and $\mathsf a$. The coefficients are maxima of $d$, of its strain, of its vorticity and of the gradient of the vorticity, multiplied by powers of $r$, $\varrho$ and $\mathcal E_0$. We computed them on all cells of the spline up to $R_\infty$, at $64\times64$ Chebyshev points of each cell and with the inequality of Ehlich and Zeller between these points. We divided the region at $r=6\cdot10^5$, $10^7$ and $10^8$. The four parts give at most $8.8\cdot10^{-5}$, $5\cdot10^{-6}$, $4.7\cdot10^{-5}$ and $2.8\cdot10^{-4}$. Beyond $R_\infty$ we have used the formula.
+\end{proof}
+
+The forms of Section~\ref{sec:forms} contain in addition the strain of $v=Jz$ and weighted squares of $v$. There $d$ enters through $\mathcal E_0$ times its strain, which is below $10^{-10}$, and through $\mathcal E_0^{1/2}\nabla(d\cdot\nabla\psi)$. Both are smaller than the terms above.
+
+\subsection*{The result}
+We can now put everything together.
+
+\begin{proof}[Proof of Proposition~\ref{prop:A}]
+The following display shows the elimination. The last row is the number of negative directions that have been counted up to the end of the region.
+\[
+\begin{array}{l@{\quad}ccccc}
+ r&1\text{--}48&48\text{--}120&120\text{--}400&400\text{--}1{,}050&1{,}050\text{--}R_\infty\\
+ \text{cells}&387&340&692&1{,}257&7{,}113\\
+ \text{count}&22&27&34&34&34
+\end{array}
+\]
+After the last strip a matrix with $83$ rows is left. It belongs to the $35$ multipliers and to the free data at $r=R_\infty$. We add the two bounds of Lemma~\ref{lem:corner} with the factors $0.7$ and $0.3$. This matrix has exactly one negative eigenvalue. So the total number is $34+1=35$, as required.
+
+This proves $\langle L^*z,Jz\rangle\ge\|z\|_+^2-\sum\beta_ie_i(z)^2$ for the flow that the cells use. Lemmas~\ref{lem:osctail}, \ref{lem:sharp} and \ref{lem:twoflows} show that the true form is smaller by at most
+\[
+ (1.6\cdot10^{-3}+2.9\cdot10^{-4}+4.2\cdot10^{-4})\|z\|_+^2\le0.003\,\|z\|_+^2 .
+\]
+We divide $J$ and the $\beta_i$ by $1-0.003$.
+\end{proof}

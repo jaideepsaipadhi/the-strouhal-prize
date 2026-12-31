@@ -1,70 +1,79 @@
 \section{The setting}\label{sec:setting}
 
-\subsection{Fields}
-Let $\mathcal E=\{(x,y)\in\R^2: x^2+y^2>1\}$. We use polar coordinates $(r,\theta)$ and write $\rho=\ln r$. Time is measured by the phase $\tau=\Omega t$, so all functions are $2\pi$-periodic in $\tau$; we write $\mathbb T=\R/2\pi\mathbb Z$. All integrals over $\mathcal E\times\mathbb T$ are averaged over $\tau$. Thus $\langle\cdot,\cdot\rangle$ is the $L^2$ pairing with the measure $dx\,dy\,d\tau/2\pi$, and $\|\cdot\|_p$ is the corresponding $L^p$ norm. For a function $f$ of $\tau$ we write $f=\sum_kf_ke^{ik\tau}$. The mean $f_0$ is called the steady part, and $\tilde f=f-f_0$ the oscillating part. In harmonic $k$ we do not distinguish between $k$ and $-k$.
+\subsection*{Fields}
+Let $\E=\{(x,y)\in\R^2: x^2+y^2>1\}$. We use polar coordinates $(r,\theta)$ and write $\rho=\ln r$. Time is measured by the phase $\tau=\Omega t$. So all functions are $2\pi$-periodic in $\tau$, and we write $\T=\R/2\pi\Z$. Integrals over $\E\times\T$ are averaged over $\tau$. Thus $\langle\cdot,\cdot\rangle$ is the $L^2$ pairing with the measure $dx\,dy\,d\tau/2\pi$, and $\|\cdot\|_p$ is the corresponding $L^p$ norm. For a function $f$ of $\tau$ we write $f=\sum_kf_ke^{ik\tau}$. We call $f_0$ the steady part and $\tilde f=f-f_0$ the oscillating part. When we speak of harmonic $k$, we mean $k$ and $-k$ together.
 
 A solenoidal field is written as $z=\nabla^\perp\psi=(\psi_y,-\psi_x)$, with vorticity $\omega(z)=-\Delta\psi$. A field has the \emph{symmetry of the vortex street} if
 \begin{equation}\label{eq:sym}
  z_1(x,-y,\tau+\pi)=z_1(x,y,\tau),\qquad z_2(x,-y,\tau+\pi)=-z_2(x,y,\tau).
 \end{equation}
-Then $\psi_k$ is odd in $y$ for even $k$ and even in $y$ for odd $k$, if $\psi$ is normalised to vanish on the wall. In particular the steady part of $\psi$ is odd in $y$.
+If $\psi$ is normalized to vanish on the wall, then $\psi_k$ is odd in $y$ for even $k$ and even in $y$ for odd $k$. In particular the steady part of $\psi$ is odd in $y$.
 
-Let $\mathcal D$ be the space of all smooth real fields $z=\nabla^\perp\psi$ on $\overline{\mathcal E}\times\mathbb T$ with \eqref{eq:sym} such that $\psi=0$ and $\nabla\psi=0$ for $r=1$ and $\nabla\psi=0$ for large $r$. For large $r$ the function $\psi$ need not vanish: it is a function of $\tau$ alone. This happens if $z$ has a net swirl, and only odd harmonics can have one.
+Let $\D$ be the space of all smooth real fields $z=\nabla^\perp\psi$ on $\overline{\E}\times\T$ with \eqref{eq:sym} such that $\psi=0$ and $\nabla\psi=0$ for $r=1$ and $\nabla\psi=0$ for large $r$. For large $r$ the function $\psi$ need not vanish. It is a function of $\tau$ alone there. This happens if $z$ has a net swirl, and only odd harmonics can have one.
 
-\subsection{The approximate flow and the linearised operator}
-Our approximate solution is a field $U$ with the frequency $\bar\Omega=0.38316072647$. It is an explicit function, described in Section~\ref{sec:flow}. It has the harmonics $|k|\le17$, it is divergence-free, it has the symmetry \eqref{eq:sym}, it vanishes for $r=1$, and $U-e_1$ tends to $0$ at infinity. $U$ is Lipschitz continuous, but its vorticity has tiny jumps, see Section~\ref{sec:norms}. We write
-\[
- U=U_0+\tilde U,\qquad u=U_0-e_1,\qquad S=\tfrac12(\nabla U+\nabla U^T),\qquad W=\omega(U),\qquad D_t=\bar\Omega\partial_\tau+U\cdot\nabla .
-\]
+\subsection*{The approximate flow and the linearized operator}
+Our approximate solution is a field $U$ with the frequency $\bar\Omega=0.38316072647$. It is an explicit function and is described in Section~\ref{sec:flow}. It has the harmonics $|k|\le17$, it is divergence-free, it has the symmetry \eqref{eq:sym}, it vanishes for $r=1$, and $U-e_1$ tends to $0$ at infinity, where $e_1=(1,0)$. The field $U$ is Lipschitz continuous, but its vorticity has tiny jumps, which we discuss below. We write
+\begin{gather*}
+ U=U_0+\tilde U,\qquad u=U_0-e_1,\qquad W=\omega(U),\\
+ S=\tfrac12(\nabla U+\nabla U^T),\qquad D_t=\bar\Omega\partial_\tau+U\cdot\nabla .
+\end{gather*}
 The residual of $U$ is the functional
 \[
- F(z)=\langle\bar\Omega\partial_\tau U+U\cdot\nabla U,z\rangle+\nu\langle\nabla U,\nabla z\rangle\qquad(z\in\mathcal D).
+ F(z)=\langle\bar\Omega\partial_\tau U+U\cdot\nabla U,z\rangle+\nu\langle\nabla U,\nabla z\rangle\qquad(z\in\D).
 \]
-We look for a solution $U+w$ with the frequency $\bar\Omega+\delta$. Tested with $z\in\mathcal D$ the equation is
+We look for a solution $U+w$ with the frequency $\bar\Omega+\delta$. Tested with $z\in\D$ the equation is
 \begin{equation}\label{eq:weak}
- \langle w,L^*z\rangle+\delta\langle\partial_\tau U,z\rangle=-F(z)-N(z),\qquad N(z)=-\langle w\otimes w,\nabla z\rangle-\delta\langle w,\partial_\tau z\rangle,
+\begin{gathered}
+ \langle w,L^*z\rangle+\delta\langle\partial_\tau U,z\rangle=-F(z)-N(z),\\
+ N(z)=-\langle w\otimes w,\nabla z\rangle-\delta\langle w,\partial_\tau z\rangle,
+\end{gathered}
 \end{equation}
 where $L^*z=-\bar\Omega\partial_\tau z-U\cdot\nabla z+(\nabla U)^Tz-\nu\Delta z$ and $((\nabla U)^Tz)_j=\sum_i\partial_jU_i\,z_i$. This is the adjoint of $Lw=\bar\Omega\partial_\tau w+U\cdot\nabla w+w\cdot\nabla U-\nu\Delta w$.
 
-\subsection{The multiplier and the norms}\label{sec:norms}
+\subsection*{The multiplier and the norms}
 The numbers
 \[
  \eta=0.3,\qquad C_0=0.002,\qquad C_1=0.04,\qquad \delta_0=0.2
 \]
-are fixed. Two norms measure test fields. The first one is
+are fixed. We measure test fields in two norms. The first one is
 \[
  \|z\|_W^2=\eta\nu\|\nabla z\|_2^2+C_0\|\tilde z\|_2^2 .
 \]
 The second one belongs to a multiplier $J$. Let
+\begin{gather*}
+ \gamma_k=\min(0.022k,0.7)\cdot\min\big(\max(\tfrac{k-2}4,0),1\big),\\
+ (\tau_0,\tau_1,\dots)=(1,1,1,1,0.7,0.35,0,0,\dots).
+\end{gather*}
+Let $\mathcal H$ and $T$ be the operators that multiply harmonic $k$ by $-i\sgn(k)\gamma_{|k|}$ and by $\tau_{|k|}$. Let
+\begin{gather*}
+ \eps(r)=0.06\,g+(1-g)\Big(4.25-4\big(1-\tfrac r{r_0}\big)_+^2\Big),\\
+ g=e^{-(r-1)^2/2.25},\qquad r_0=120.2215,
+\end{gather*}
+and let $\eps_0=0$ for $r\le400$ and
 \[
- \gamma_k=\min(0.022k,0.7)\cdot\min\big(\max(\tfrac{k-2}4,0),1\big),\qquad (\tau_0,\tau_1,\dots)=(1,1,1,1,0.7,0.35,0,0,\dots).
+ \eps_0(r)=20\,(q^{0.8}-1-0.8\ln q),\quad q=r/400,\qquad\text{for }r>400 .
 \]
-Let $\mathcal H$ and $T$ be the operators that multiply harmonic $k$ by $-i\,\mathrm{sgn}(k)\gamma_{|k|}$ and by $\tau_{|k|}$. Let
-\begin{equation}\label{eq:eps}
- \eps(r)=0.06\,g+(1-g)\Big(0.25+4-4\big(1-\tfrac r{r_0}\big)_+^2\Big),\quad g=e^{-(r-1)^2/2.25},\quad r_0=120.2215,
-\end{equation}
-\[
- \eps_0(r)=20\,(q^{0.8}-1-0.8\ln q)\ \text{ with } q=r/400\ \text{ for } r>400,\qquad \eps_0=0\ \text{ for } r\le400 .
-\]
-(To be precise, $g$ is multiplied with a smooth function that is $1$ for $r<50$ and $0$ for $r>60$. There $g<10^{-460}$, so no number below is affected.) So $\eps$ grows from $0.06$ on the wall to $4.25$ at $r_0$ and is constant from there on, and $\eps_0$ grows like $r^{0.8}$. For $z=\nabla^\perp\psi$ put $\varphi_T=D_t(T\psi)$ and $\varphi_0=U_0\cdot\nabla\psi_0$, and
+So $\eps$ grows from $0.06$ on the wall to $4.25$ at $r_0$ and is constant from there on, and $\eps_0$ grows like $r^{0.8}$. (To be precise, $g$ is multiplied by a smooth function that is $1$ for $r<50$ and $0$ for $r>60$. There $g<10^{-460}$, so no number below is affected.) For $z=\nabla^\perp\psi$ we put $\varphi_T=D_t(T\psi)$ and $\varphi_0=U_0\cdot\nabla\psi_0$, and
 \begin{equation}\label{eq:J}
  Jz=z+\mathcal Hz-T\nabla^\perp(\eps\varphi_T)-\nabla^\perp(\eps_0\varphi_0).
 \end{equation}
 The norm that belongs to $J$ is
 \begin{equation}\label{eq:plus}
- \|z\|_+^2=\eta\nu\|\nabla z\|_2^2+\sum_{k\ne0}(C_0+C_1\gamma_{|k|}|k|\bar\Omega)\|z_k\|_2^2+\delta_0\langle\eps\nabla\varphi_T,\nabla\varphi_T\rangle+\delta_0\langle\eps_0\nabla\varphi_0,\nabla\varphi_0\rangle .
+\begin{split}
+ \|z\|_+^2={}&\eta\nu\|\nabla z\|_2^2+\sum_{k\ne0}(C_0+C_1\gamma_{|k|}|k|\bar\Omega)\|z_k\|_2^2\\
+ &+\delta_0\langle\eps\nabla\varphi_T,\nabla\varphi_T\rangle+\delta_0\langle\eps_0\nabla\varphi_0,\nabla\varphi_0\rangle .
+\end{split}
 \end{equation}
-Let $Z$ be the completion of $\mathcal D$ in this norm. Clearly $\|z\|_W\le\|z\|_+$.
+Let $Z$ be the completion of $\D$ in this norm. Clearly $\|z\|_W\le\|z\|_+$. We denote the dual norms by $\|\cdot\|_{W'}$ and $\|\cdot\|_{Z'}$. So $\|f\|_{Z'}\le\|f\|_{W'}$.
 
-\emph{A small change of $U$.} The vorticity of $U$ has jumps on the axis $y=0$, because splines satisfy the conditions of symmetry there only approximately, and on the circles on which the pieces of $U$ are joined. On the axis they are smaller than $2.5\cdot10^{-7}$, on the circles they are much smaller. In $\Delta\varphi_T$ they would be a singular measure. Therefore $U$ is replaced in $\varphi_T$ and in $\varphi_0$ by a field $U^\sharp$ with $U^\sharp=0$ on the wall, whose vorticity has no jumps. It differs from $U$ only in strips of width at most $0.005$ along these lines. The operator $L^*$ and the residual $F$ contain $U$ itself. The effect of this change is so small that it is covered by the error bounds of Section~\ref{sec:loss}, and we do not distinguish between $U$ and $U^\sharp$ in the notation.
+The field $Jz$ is divergence-free. It vanishes on the wall, because $U=0$, $\psi=0$ and $\nabla\psi=0$ there, and hence $\varphi_T$, $\varphi_0$ and their gradients vanish. For $z\in\D$ it has compact support, since $\eps$ is constant for large $r$. By Hardy's inequality $J$ extends to a continuous map from $Z$ into the space $L^2(\E\times\T;(1+r)^{-4}dx\,dy\,d\tau)$.
 
-We denote the dual norms by $\|\cdot\|_{W'}$ and $\|\cdot\|_{Z'}$; so $\|f\|_{Z'}\le\|f\|_{W'}$.
+\subsection*{A small change of the flow in the multiplier}
+Splines satisfy the conditions of symmetry only approximately. For this reason the vorticity of $U$ has jumps on the axis $y=0$. They are smaller than $2.5\cdot10^{-7}$. There are also jumps smaller than $2\cdot10^{-15}$ on the circles on which the pieces of $U$ are joined. In $\Delta\varphi_T$ such a jump would be a singular measure. So we replace $U$ in $\varphi_T$ and in $\varphi_0$ by a field $U^\sharp$ whose vorticity has no jumps. It differs from $U$ only in very thin strips along these lines, and it is defined in Section~\ref{sec:A}. The operator $L^*$ and the residual $F$ contain $U$ itself. We show in Lemma~\ref{lem:sharp} that this change costs very little, and we do not distinguish between $U$ and $U^\sharp$ in the notation of $J$ and $\|\cdot\|_+$.
 
-The field $Jz$ is divergence-free and vanishes on the wall, because $U=0$, $\psi=0$ and $\nabla\psi=0$ there and hence $\varphi_T=\varphi_0=0$ and $\nabla\varphi_T=\nabla\varphi_0=0$. For $z\in\mathcal D$ it has compact support, since $\eps$ is constant for large $r$. By Hardy's inequality $J$ extends to a continuous map from $Z$ into the space $L^2(\mathcal E\times\mathbb T;(1+r)^{-4}dx\,dy\,d\tau)$.
-
-\subsection{The functionals}
-Let $m_1,\dots,m_{35}$ be certain fields with the harmonics $0$ to $5$ that were computed as approximate eigenfunctions of the quadratic form of Section~\ref{sec:A}, and let $\chi(r)$ be a cut-off function that is $1$ for $r<3{,}000$ and $0$ for $r>10{,}147$. The functionals are
+\subsection*{The functionals}
+Let $m_1,\dots,m_{35}$ be certain fields with the harmonics $0$ to $5$, which were computed as approximate eigenfunctions of the quadratic form of Section~\ref{sec:A}. They are splines and are part of the data. Let $\chi(r)$ be the cut-off function that is $1$ for $r<3{,}000.56$, $0$ for $r>10{,}147.1$, and a polynomial of degree $5$ in $\ln r$ between, twice continuously differentiable. The functionals are
 \[
  e_i(z)=\langle\nu\chi\,\omega(m_i),\omega(z)\rangle\qquad(i=1,\dots,35).
 \]
-The weights $\beta_i>0$ are listed in the data files. All that matters about the $m_i$ and the $\beta_i$ is contained in Propositions~\ref{prop:A}, \ref{prop:cert} and \ref{prop:explicit}. We mention one detail. The functions $\nu\chi\omega(m_i)$ have small jumps as well: on the axis, where the even harmonics do not vanish exactly, and on the circle $r=719.9$, where the harmonics $3$ to $5$ of $m_i$ end. If $|c|\le1$, the $L^2$ norms of $\sum\beta_i^{1/2}c_i\nu\chi\omega(m_i)$ on these lines, from one side, are at most $8\cdot10^{-4}$ and $5\cdot10^{-8}$.
+The weights $\beta_i>0$ are also part of the data. All that matters about the $m_i$ and the $\beta_i$ is contained in Propositions~\ref{prop:A}, \ref{prop:cert} and \ref{prop:explicit}. We mention one detail. The functions $\nu\chi\omega(m_i)$ have small jumps as well. They lie on the axis, where the even harmonics do not vanish exactly, and on the circle $r=719.87$, where the harmonics $3$ to $5$ of $m_i$ end. If $|c|\le1$, then the $L^2$ norms of $\sum_i\beta_i^{1/2}c_i\nu\chi\omega(m_i)$ on these lines, from one side, are at most $8\cdot10^{-4}$ and $5\cdot10^{-8}$.

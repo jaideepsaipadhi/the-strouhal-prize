@@ -1,30 +1,39 @@
-\section{A right inverse of the linearised operator}\label{sec:scheme}
+\section{A right inverse of the linearized operator}\label{sec:scheme}
 
-The linearised operator is not coercive. Its adjoint, however, satisfies an inequality with only finitely many defects, and this is enough for a constructive right inverse.
+The operator $L$ is not coercive. But its adjoint satisfies an inequality with only finitely many defects, and this is enough for a right inverse.
 
 \begin{theorem}\label{thm:right}
-Suppose that there are numbers $\beta_i>0$, fields $x_i=\nabla^\perp\xi_i$ in $L^2(\mathcal E\times\mathbb T;(1+r)^{-4})$ and numbers $d_i$ $(i\le n)$ with the following properties.
-\begin{itemize}[leftmargin=3.2em]
-\item[\textup{(A)}] $\langle L^*z,Jz\rangle\ge\|z\|_+^2-\sum_i\beta_ie_i(z)^2$ for all $z\in\mathcal D$.
-\item[\textup{(B)}] $\langle L^*z,x_i\rangle+d_i\langle\partial_\tau U,z\rangle=e_i(z)+\varrho_i(z)$ for all $z\in\mathcal D$, where $e_i,\varrho_i\in W'$.
-\item[\textup{(C)}] $\big(\sum_i\beta_i\|\varrho_i\|_{W'}^2\big)^{1/2}\le R<1$.
-\end{itemize}
+Suppose that there are numbers $\beta_i>0$, fields $x_i=\nabla^\perp\xi_i$ in $L^2(\E\times\T;(1+r)^{-4})$ and numbers $d_i$ $(1\le i\le n)$ with the following properties.
+
+\textup{(A)} $\langle L^*z,Jz\rangle\ge\|z\|_+^2-\sum_i\beta_ie_i(z)^2$ for all $z\in\D$.
+
+\textup{(B)} $\langle L^*z,x_i\rangle+d_i\langle\partial_\tau U,z\rangle=e_i(z)+\varrho_i(z)$ for all $z\in\D$, where $e_i$ and $\varrho_i$ are bounded in the norm $\|\cdot\|_{W'}$.
+
+\textup{(C)} $\big(\sum_i\beta_i\|\varrho_i\|_{W'}^2\big)^{1/2}\le R<1$.
+
 Then for every $f\in Z'$ there are $z_0\in Z$ and $c\in\R^n$, linear in $f$, and a number $\mu\in[0,\|f\|_{Z'}]$ with
 \begin{equation}\label{eq:yc}
  \|z_0\|_+\le\mu,\qquad |c|^2\le\mu\,(\|f\|_{Z'}-\mu),
 \end{equation}
 such that $w=Jz_0+2\sum_i\beta_i^{1/2}c_ix_i$ and $\delta=2\sum_i\beta_i^{1/2}c_id_i$ satisfy
 \begin{equation}\label{eq:lin}
- \langle w,L^*z\rangle+\delta\langle\partial_\tau U,z\rangle=f(z)+(\mathsf Kf)(z)\quad(z\in\mathcal D),\qquad \mathsf Kf=2\sum_i\beta_i^{1/2}c_i\varrho_i,\quad \|\mathsf Kf\|_{W'}\le R\,\|f\|_{Z'} .
+ \langle w,L^*z\rangle+\delta\langle\partial_\tau U,z\rangle=f(z)+(\mathsf Kf)(z)\qquad(z\in\D),
 \end{equation}
+where $\mathsf Kf=2\sum_i\beta_i^{1/2}c_i\varrho_i$ and $\|\mathsf Kf\|_{W'}\le R\,\|f\|_{Z'}$.
 \end{theorem}
 
 \begin{proof}
-For $z_0\in Z$ and $z\in\mathcal D$ put $B(z_0,z)=\langle L^*z,Jz_0\rangle+2\sum\beta_ie_i(z_0)e_i(z)$. This makes sense because $L^*z$ is bounded with compact support and $J$ is continuous on $Z$. By (A) we have $B(z,z)\ge\|z\|_+^2+\sum\beta_ie_i(z)^2$ for $z\in\mathcal D$.
+For $z_0\in Z$ and $z\in\D$ put
+\[
+ B(z_0,z)=\langle L^*z,Jz_0\rangle+2\sum_i\beta_ie_i(z_0)e_i(z).
+\]
+This makes sense because $L^*z$ is bounded with compact support and $J$ is continuous on $Z$. By (A) we have $B(z,z)\ge\|z\|_+^2+\sum_i\beta_ie_i(z)^2$ for $z\in\D$.
 
-Take subspaces $\mathcal D_1\subset\mathcal D_2\subset\dots$ of $\mathcal D$ of finite dimension such that every $z\in\mathcal D$ is the limit of some $z_n\in\bigcup\mathcal D_N$ with a common compact support and with all derivatives converging uniformly. On $\mathcal D_N$ there is a unique $z_N$ with $B(z_N,z)=f(z)$ for all $z\in\mathcal D_N$. Let $c_{N,i}=\beta_i^{1/2}e_i(z_N)$ and $\mu_N=\|z_N\|_+$. Testing with $z_N$ gives $\mu_N^2+|c_N|^2\le f(z_N)\le\|f\|_{Z'}\mu_N$, so $\mu_N\le\|f\|_{Z'}$ and $|c_N|^2\le\mu_N(\|f\|_{Z'}-\mu_N)$.
+\emph{Step 1.} We solve the equation on finite-dimensional spaces. Take subspaces $\D_1\subset\D_2\subset\cdots$ of $\D$ of finite dimension such that every $z\in\D$ is the limit of some $z_n\in\bigcup_N\D_N$ with a common compact support and with all derivatives converging uniformly. On $\D_N$ there is a unique $z_N$ with $B(z_N,z)=f(z)$ for all $z\in\D_N$. Let $c_{N,i}=\beta_i^{1/2}e_i(z_N)$ and $\mu_N=\|z_N\|_+$. We test with $z_N$ and obtain $\mu_N^2+|c_N|^2\le f(z_N)\le\|f\|_{Z'}\mu_N$. So $\mu_N\le\|f\|_{Z'}$ and $|c_N|^2\le\mu_N(\|f\|_{Z'}-\mu_N)$.
 
-The maps $f\mapsto z_N$ are linear and uniformly bounded, and $Z'$ is separable. So a subsequence, the same for all $f$, converges weakly in $Z$ to a limit $z_0$ that is linear in $f$. For a further subsequence, which may depend on $f$, the numbers $\mu_N$ converge to some $\mu$. The $e_i$ are weakly continuous and the norm is weakly lower semicontinuous, so \eqref{eq:yc} holds with $c_i=\beta_i^{1/2}e_i(z_0)$. For fixed $z\in\mathcal D_M$ the functional $B(\cdot,z)$ is weakly continuous on $Z$, hence $B(z_0,z)=f(z)$, and by approximation this holds for all $z\in\mathcal D$. Now (B) gives
+\emph{Step 2.} We pass to the limit. The maps $f\mapsto z_N$ are linear and uniformly bounded, and $Z'$ is separable. So there is a subsequence, the same for all $f$, along which $z_N$ converges weakly in $Z$ to a limit $z_0$ that is linear in $f$. For a further subsequence, which may depend on $f$, the numbers $\mu_N$ converge to some $\mu$. The $e_i$ are weakly continuous, and the norm is weakly lower semicontinuous. So \eqref{eq:yc} holds with $c_i=\beta_i^{1/2}e_i(z_0)$. For fixed $z\in\D_M$ the functional $B(\cdot,z)$ is weakly continuous on $Z$. Hence $B(z_0,z)=f(z)$, and by approximation this holds for all $z\in\D$.
+
+\emph{Step 3.} We insert (B) and get
 \[
  \langle w,L^*z\rangle+\delta\langle\partial_\tau U,z\rangle=B(z_0,z)+2\sum_i\beta_i^{1/2}c_i\varrho_i(z)=f(z)+(\mathsf Kf)(z).
 \]
@@ -32,7 +41,7 @@ Finally $\|\mathsf Kf\|_{W'}\le2|c|R$ by the Cauchy--Schwarz inequality, and $|c
 \end{proof}
 
 \begin{remark}\label{rem:solve}
-Since $\|\mathsf Kf\|_{Z'}\le\|\mathsf Kf\|_{W'}\le R\|f\|_{Z'}$, the operator $1+\mathsf K$ is invertible on $Z'$. To solve the linearised equation exactly with the right side $f$, apply the theorem to $f'=(1+\mathsf K)^{-1}f$, for which $\|f'\|_{Z'}\le\|f\|_{Z'}/(1-R)$.
+Since $\|\mathsf Kf\|_{Z'}\le\|\mathsf Kf\|_{W'}\le R\|f\|_{Z'}$, the operator $1+\mathsf K$ is invertible on $Z'$. To solve the linearized equation exactly with the right side $f$, we apply the theorem to $f'=(1+\mathsf K)^{-1}f$. We have $\|f'\|_{Z'}\le\|f\|_{Z'}/(1-R)$.
 \end{remark}
 
-The solution $w$ has two parts of a very different nature. The \emph{explicit part} $2Xc$, with $Xc=\sum\beta_i^{1/2}c_ix_i$, is a combination of computed fields. It is large, but it is known. The \emph{abstract part} $v=Jz_0$ is not known, but it is small, because $\|z_0\|_+$ is.
+The solution $w$ has two parts of a very different nature. The \emph{explicit part} is $2Xc$ with $Xc=\sum_i\beta_i^{1/2}c_ix_i$. It is a combination of computed fields. It is large, but it is known. The \emph{abstract part} is $v=Jz_0$. It is not known, but it is small, because $\|z_0\|_+$ is small.

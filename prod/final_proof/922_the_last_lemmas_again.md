@@ -3,6 +3,8 @@
 **Status.** All lemmas that the proof uses have been derived again: those of 917, and those of 908, 909, 912, 913, 914, 915 and 916 on which they rest. (The backward error bounds for the elimination in 916 §4 are standard and were only read again.) Seven places in 917 and 909 were wrong or incomplete. All of them could be repaired, and the constants hardly change. In the other documents some hypotheses and small arguments were missing (§2). One estimate could be improved. **The new bound is b ≤ 8.77·10⁵, so 4b‖F(ū)‖ ≤ 0.716 < 1** (before: 9.13·10⁵ and 0.745).
 The complete proof is now written as a paper, `paper/strouhal.tex`. This document only says what changed and why.
 
+> **Note (30 December).** The paper has been written again since then, with full proofs in Sections 10 to 14. The numbers of sections, lemmas and tables that are mentioned below belong to the first version. 923 says what was added. One factor in Lemma 10 of 917 (the force F₁) is corrected there; b does not change.
+
 ## 1. What was wrong in 917 and 909
 
 **(1) The far part of a² (Lemma 9.2 and §5).** The square a² of the steady part is not in L² far out. It is carried along as a force ∂₁(He₁) with H = θa². There θ = 1 − η₁⁴, which starts at r = 250. But this is inside the box of §6, and there the bound ‖a(x,·)‖₂ ≤ μy is not known. The derivative of θ had been ignored too.

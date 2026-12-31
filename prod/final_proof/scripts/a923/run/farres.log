@@ -1,0 +1,9 @@
+orders a <= 2 (they vanish): largest coefficient 2.1e-88 ; erfc: rest of the Taylor polynomial 1.3e-82
+r > 199296 , the wake: contribution to the dual norm (without C_0): axis 3.201e-13 , transverse part 1.900e-15 , lower order 2.737e-14 , rests of the expansions 4.0e-23 ; together 3.493e-13
+largest terms: a=3 j=0: 3.5e-13 (m 3.4e-13, Q 1.2e-12) ; a=4 j=0: 1.3e-15 (m 7.5e-13, Q 5.6e-12) ; a=11 j=0: 6.8e-16 (m 3.6e+06, Q 3.2e+06) ; a=11 j=1: 2.1e-16 (m 1.8e+05, Q 3.7e+04) ; a=4 j=1: 6.1e-17 (m 0.0e+00, Q 2.3e-13) ; a=5 j=0: 4.7e-17 (m 1.8e-11, Q 1.2e-11) ; a=12 j=0: 2.9e-17 (m 7.5e+07, Q 2.8e+07) ; a=11 j=2: 9.6e-18 (m 1.4e+03, Q 8.3e+02)
+orders a <= 2 (they vanish): largest coefficient 3.0e-88 ; erfc: rest of the Taylor polynomial 1.3e-82
+r > 2.03e11 , linearisation for T_0: contribution to the dual norm (without C_0): axis 4.640e-15 , transverse part 7.494e-16 , lower order 2.238e-14 , rests of the expansions 2.0e-58 ; together 2.777e-14
+largest terms: a=3 j=0: 2.8e-14 (m 2.5e-12, Q 1.5e-08) ; a=4 j=0: 2.7e-18 (m 9.4e-10, Q 1.3e-08) ; a=4 j=1: 8.5e-21 (m 3.7e-309, Q 2.5e-10) ; a=5 j=0: 7.1e-23 (m 1.4e-08, Q 1.5e-07) ; a=5 j=1: 4.5e-23 (m 6.5e-10, Q 2.2e-09) ; a=6 j=1: 1.8e-27 (m 1.4e-08, Q 2.7e-08) ; a=6 j=0: 7.6e-28 (m 7.6e-08, Q 2.6e-07) ; a=6 j=2: 1.3e-31 (m 1.6e-309, Q 7.9e-11)
+orders a <= 2 (they vanish): largest coefficient 3.0e-88 ; erfc: rest of the Taylor polynomial 1.3e-82
+r > 3.366e10 , linearisation for T_0: contribution to the dual norm (without C_0): axis 1.065e-14 , transverse part 2.884e-15 , lower order 8.034e-14 , rests of the expansions 9.2e-54 ; together 9.387e-14
+largest terms: a=3 j=0: 9.4e-14 (m 2.5e-12, Q 1.5e-08) ; a=4 j=0: 1.6e-17 (m 9.4e-10, Q 1.3e-08) ; a=4 j=1: 7.0e-20 (m 3.7e-309, Q 2.5e-10) ; a=5 j=0: 9.9e-22 (m 1.4e-08, Q 1.5e-07) ; a=5 j=1: 5.7e-22 (m 6.5e-10, Q 2.2e-09) ; a=6 j=1: 5.8e-26 (m 1.4e-08, Q 2.7e-08) ; a=6 j=0: 2.6e-26 (m 7.6e-08, Q 2.6e-07) ; a=6 j=2: 6.0e-30 (m 1.6e-309, Q 7.9e-11)

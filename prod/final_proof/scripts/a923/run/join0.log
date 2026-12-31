@@ -1,0 +1,5 @@
+gamma = 13.779567404402 , residual of the map 1.1e-88
+radius of the balls 5.1e-87 ; sup |J_m| 1.42e-14 2.38e-13 5.30e-12 1.19e-10 ; L2 norms on the half circle: J0 5.32e-16 , J0_t 3.07e-12 , J0_tt 5.53e-08 , J1 4.59e-15 , J1_tt 1.54e-06 , J2 9.55e-14 , J3 2.43e-12
+price of the correction outside (Lemma 1 of 914): 3.27e-10
+X = 3.73e-11 ; contribution of the jump of the vorticity to the dual norm of harmonic 0: 1.68e-09
+jumps in the wake X = 3.73e-11 , outside X = 3.40e-13 ; contribution to the dual norm: 1.87e-10

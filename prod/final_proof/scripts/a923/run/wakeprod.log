@@ -1,0 +1,2 @@
+guaranteed: |W0 (719.87/r)^2|_2 <= 1.128 , oscillating part <= 9.1e-04  (r < 7.147e+05 ; the rest is smaller than 1e-6) ; contribution to R <= 5.05e-06
+value (no error bounds): 0.228 ; contribution to R 1.0e-06

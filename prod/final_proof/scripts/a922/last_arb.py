@@ -49,7 +49,7 @@ def terms(mu, s, X):
     Gs = A('1.02') + 2 * E * s
     VW = (eta * X + C0 * (j2 * mu) ** 2).sqrt()
     Tg = (eta * nu).sqrt() * Gs
-    F1 = ((2 * t[1]).sqrt() + (p + q).sqrt() * (T[3] + CH * T[4]) + 2 * (2 * (q - p) * t[5]).sqrt() + 4 * (q * t[6]).sqrt() + 2 * o2 * j2) * mu + 2 * (Tg + nu * G) * (dz + dz1)
+    F1 = ((2 * t[1]).sqrt() + (p + q).sqrt() * (T[3] + CH * T[4]) + 2 * (2 * (q - p) * t[5]).sqrt() + 4 * (q * t[6]).sqrt() + A(8).sqrt() * o2 * j2) * mu + 2 * (Tg + nu * G) * (dz + dz1)      # 923: 8^(1/2) and not 2, because the L2 norms of two functions add only up to the factor 2^(1/2)
     F2 = ((2 * (q - p) * t[2]).sqrt() + 2 * (2 * q * t[6]).sqrt() + 2 * o2 * j2) * mu + 2 * (Tg + nu * G) * dz
     T1 = (T[9] + 2) * mu
     T1y = 2 * (su1 + su2) * G + (T[10] + 2 * T[6] + 1) * mu + A('0.01') * G

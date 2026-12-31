@@ -130,6 +130,8 @@ The difference is measured against the largest residual at the same radius. For 
 So the functions that 914 and 915 integrate are right. What was left with one program only is the estimate of their dual norms (913). It is bracketed from below by §6, and 921 has now done it a second time from above.
 
 ## 8. One flow in two versions
+> **Note (30 December, see 923 §1).** The maxima below were taken over sample points. `a923/twoflows923.py` bounds them between the points as well. The form of (A) changes by at most 4.2·10⁻⁴‖z‖_+². And R₀ is 199,297, not 201,300.
+
 In every step ū must be the same function. While reading the data files I noticed that this is not literally so. The difference is in the localised part of the steady wake.
 - *914* uses a spline for r < R₀ = 201,300 and the explicit formula beyond.
 - *915, 916 and 917* use a spline out to r = 2.04·10¹¹.
