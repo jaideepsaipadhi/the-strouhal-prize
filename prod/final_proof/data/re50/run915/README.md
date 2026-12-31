@@ -1,6 +1,8 @@
 # Data of the interrupted run 915/916 (27–28 Dec 2026)
 
-Unpack with `xz -d FILE.xz`, archives with `tar -xJf FILE.tar.xz`. The scripts in `scripts/a908/run915` and `scripts/a909/run916` read the files from `/tmp/w908`, `/tmp/w909`, `/tmp/w913`, `/tmp/w914`, `/tmp/w915` and `/tmp/w916`.
+The flow (`orbit914b.tar.xz`, `inputs.tar.xz`) and the functionals (`mA`, `mF`) are final. The solutions `xA6`, `xF1`, `xD1`, `xE1`, `xA1` and the strips `cells_A5_r2605` are older versions; the final ones are in `../final/`. `python3 scripts/setup_data.py` unpacks everything (see [`REPRODUCE.md`](../../../REPRODUCE.md)).
+
+By hand: `xz -d FILE.xz`, archives with `tar -xJf FILE.tar.xz`. The scripts in `scripts/a908/run915` and `scripts/a909/run916` read the files from `/tmp/w908`, `/tmp/w909`, `/tmp/w913`, `/tmp/w914`, `/tmp/w915` and `/tmp/w916`.
 
 | file | what | state |
 |---|---|---|

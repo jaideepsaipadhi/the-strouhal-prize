@@ -94,7 +94,7 @@ def walld(O,k,a,b_):
         for ic,c in enumerate(G['comp']):
             if (c+1)//2==k: f=1. if k==0 else (2**-.5 if c%2 else -1j*2**-.5);o=o+sg*f*np.einsum('nsj,nj->ns',G['BX'][b_].astype(float),np.array([G['D'][a,b_][ic][0][G['jx'][n]:G['jx'][n]+PD+1-b_] for n in range(O.nxi)]).astype(float)).ravel()
     return o
-W0F=[float(v) for v in os.environ.get('W0FAR','0,0').split(',')]                        # harmonic 0, 915 section 4: W0FAR = R_s , c_x :  int_{r>R_s} w_0 (zeta_xx^2 + zeta_xy^2) <= c_x ( .03 eta nu |grad z_s|^2 + int w_0 |grad phi|^2 )  (run xxy of 917) ; c_x = 0: the usual norm (only this one is used in 915) , but harmonic 0 is integrated from the outer end
+W0F=[float(v) for v in os.environ.get('W0FAR','0,0').split(',')]                        # harmonic 0.  W0FAR not set (the flow, 914 and Section 10 of the paper): the usual norm, S_2 as a whole.  W0FAR = 250,0 (the solutions, 915 and Section 11): integrals from the outer end, S_2 without the part c cos theta.  Third case, not used in the end, 915 section 4: W0FAR = R_s , c_x :  int_{r>R_s} w_0 (zeta_xx^2 + zeta_xy^2) <= c_x ( .03 eta nu |grad z_s|^2 + int w_0 |grad phi|^2 )  (run xxy of 917) ; c_x = 0: the usual norm (only this one is used in 915) , but harmonic 0 is integrated from the outer end
 def w0low(ra,rb,_t=[None]):
     """lower bound of w_0 = delta (p eps + eps_0) for ra < r < rb (table w0tab917.npy up to r = 10^4 ; beyond: 0.85 + delta eps_0 , increasing)"""
     if _t[0] is None: _t[0]=np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../a909/w0tab917.npy'))
@@ -143,7 +143,7 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
     pc=p.reshape(NR,nx,m);tc=pc@w_*hx/2;D1=(pc@JX.T*hx/2+np.concatenate([np.zeros((NR,1)),np.cumsum(tc,1)[:,:-1]],1)[:,:,None]).reshape(NR,nx*MF)
     RT,EA,EL=TF;Bf=basis(g_['t'],PD,i0+PD,kn[:E_],kn[1:E_+1],sf).astype(float);xf=((np.arange(nx)[:,None]+(1+sf)/2)*hx).ravel();wxf=np.tile(wf,nx)*hx/2;cum=lambda f:(lambda v,t:((v@J1F.T)*hx/2+np.concatenate([np.zeros((MF,1),t.dtype),np.cumsum(t,1)[:,:-1]],1)[:,:,None]).reshape(MF,-1))(f.reshape(MF,nx,MF),f.reshape(MF,nx,MF)@wf*hx/2)
     if k<3: log('     circle r = %.0f: largest |e1| %.1e , |e0| %.1e'%(R,abs(e1).max(),abs(e0).max()))
-    S=np.zeros(6);rr=[];r3=[];SN=[];AN=np.zeros((E_,MF));AS=np.zeros(E_);N1=k==0 and W0F[1]==0;KN=1. if k else 2**-.5                             # normalisation: 2|M|/sqrt(eta nu) for k>0 , sqrt2 |M|/sqrt(eta nu) for k=0
+    S=np.zeros(6);rr=[];r3=[];SN=[];AN=np.zeros((E_,MF));AS=np.zeros(E_);N1=k==0 and W0F[0]>0 and W0F[1]==0;KN=1. if k else 2**-.5                             # normalisation: 2|M|/sqrt(eta nu) for k>0 , sqrt2 |M|/sqrt(eta nu) for k=0
     for e in range(E_):
         H=h[e]/2;xi=H*(1+sf);G=g1(e);up=lambda f:(f.reshape(MF,nx,m)@XF.T).reshape(MF,-1);R1=up(q0[e]+np.outer(xi,q1[e])+H*H*(J2@G)-al-np.outer(kn[e]+xi,be));S1=up(SL[e]+np.outer(xi,q0[e]-al-be*kn[e])+np.outer(xi*xi/2,q1[e]-be)+H**3*(J3@G))
         a,bb,g=[RT[e,:,i:i+5] for i in (2,7,12)];E=(EA[e][:,:,None]*EL[e][:,None,:]).reshape(MF,-1);Sh,Ch=.5*(E-1/E),.5*(E+1/E);x=xf[None];g0,g1_,g2_,g3_=[g[:,i:i+1] for i in range(4)]
@@ -168,7 +168,7 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
             m_=[(sq(Txx)/(a_+b_)*dA_).sum(),(4*sq(Txy)/(2*a_+b_)*dA_).sum(),(sq(Tyy)/a_*dA_).sum()];v_=[(sq(Vx)*r2/b_*dA_).sum(),(sq(Vy)*Hw*dA_).sum()] if b_>0 else [0.,((sq(Vx)+sq(Vy))*Hw*dA_).sum()];SN.append([2*q for q in m_]+[2*CH_*v_[0],8/a_*v_[1]])
         v=np.array([((sq(Mnn)+sq(Mtt+R2)+2*sq(Mnt+.5*S2))*r2*tx*W).sum(),(sq(S1)*(a3n**2+a3t**2)*iT*W*Hw).sum(),(sq(S2)*tx*W*Hw).sum(),((sq(Mnn)+sq(Mtt)+2*sq(Mnt))*r2*tx*W).sum(),((sq(R2)+.5*sq(S2))*r2*tx*W).sum(),0])
         if N1: v[2]=0.;v[5]=(sq(S2)*r2*tx*W).sum()              # S_2 without the part c cos theta: no logarithm is needed (915, Lemma 2)
-        S+=v;rr.append(v[[0,3,4]]);r3.append(v[[1,5]])
+        S+=v;rr.append(v[[0,3,4]]);r3.append(v[[1,5]] if N1 else v[[1,2]])
     E1=0.
     if N1:
         # A(rho) = int_rho^end c r drho ;  (pi/2) int c f_1 drho = (pi/2) int A g_1' drho , f_1 = r g_1 , and  int |D^2 zeta|^2 >= 2 pi int g_1'^2 drho  (half plane; g_1 = g_1' = 0 on the cylinder)
@@ -185,7 +185,7 @@ def stage2(O,k,gk,er,ff,fc,Outer2,TF,AX,AE,QF=1.001):
         Dn=(1.53*float((m1_**2*rr_**2*r_1**2*h).sum())**.5+float((n2_*rr_**2*(2**-.5+2*r_1)**2*h).sum())**.5)/2**.5*(1+1e-9)*1.01;ddo=np.where(inn,0.,dd)                       # (in units of the factor 2 2^(1/2) / (eta nu)^(1/2) below)
     else: ddo=dd
     D_=Dn+float((ddo**2*it_*wd*h[:,None]*hx).sum())**.5;Da=float((dd*h[:,None]*hx).sum())
-    if k==0:
+    if k==0 and W0F[0]>0:
         rl_=np.exp(kn[:E_]);dr_=(ddo**2*it_*wd*h[:,None]*hx).sum(1);cd_=2*2**.5/(ETA*nu)**.5;Dr=lambda q:' '.join('%.0e:%.1e'%(a,cd_*q[(rl_>=a)&(rl_<b)].sum()**.5) for a,b in zip([1,1e3,1e4,1e5,1e6,1e7,1e8,1e9,3e9,1e10],[1e3,1e4,1e5,1e6,1e7,1e8,1e9,3e9,1e10,1e13]) if a<rl_[-1]);log('      defect by radius: theta > 1 '+Dr(dr_)+(' ; theta < 1 '+Dr((1.53*rr_*r_1*m1_)**2*h/2)+' ; '+Dr(n2_*rr_**2*(2**-.5+2*r_1)**2*h/2) if gk2 is not None else ''))
     N_=S[0]**.5*QF*2*KN/(ETA*nu)**.5;Tr=lambda q:2*TC_*q
     # rounding of the running integrals

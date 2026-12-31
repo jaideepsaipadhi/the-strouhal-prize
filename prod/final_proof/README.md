@@ -23,7 +23,7 @@
 
 Earlier documents contain numbers that later ones replace. If two documents disagree, the one with the higher number counts.
 
-**How to repeat the computations.** Every program is in `scripts/a908/` or `scripts/a909/`, the second program for (A) in `scripts/a919/` for the five forms in `scripts/a920/`, for the errors in `scripts/a921/`. The last inequality is `scripts/a922/last.py` and `last_arb.py`. The auxiliary computations with guaranteed bounds are in `scripts/a923/`. The run scripts with all parameters are in `scripts/a908/run914/`, `run915/` and `scripts/a909/run916/`, `run917/`, together with the logs. The data are in `data/re50/`. The programs need Python with numpy, scipy and python-flint, and a C compiler; two processors and 8 GB of memory are enough.
+**How to repeat the computations.** [`REPRODUCE.md`](REPRODUCE.md) says how to set everything up, how to repeat the short programs with one command, and how to run the large ones. Every program is in `scripts/a908/` or `scripts/a909/`, the second program for (A) in `scripts/a919/`, for the five forms in `scripts/a920/`, for the errors in `scripts/a921/`. The last inequality is `scripts/a922/last.py` and `last_arb.py`. The auxiliary computations with guaranteed bounds are in `scripts/a923/`. The run scripts with all parameters are in `scripts/a908/run914/`, `run915/` and `scripts/a909/run916/`, `run917/`, together with the logs. The data are in `data/re50/`. The programs need Python with numpy, scipy and python-flint, and a C compiler; two processors and 8 GB of memory are enough.
 
 ---
 

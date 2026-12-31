@@ -2,6 +2,8 @@
 
 `strouhal.pdf` is the complete proof, `strouhal.tex` and `sections/` the source. To build it: `latexmk -pdf strouhal.tex`.
 
+How to set up the programs and repeat the computations: [`../REPRODUCE.md`](../REPRODUCE.md). The short programs of the table run with `python3 ../scripts/check_all.py`, the large ones with `bash ../scripts/reproduce.sh`.
+
 Which program and which output belong to which statement (all paths below `../scripts/`; the first lines of each program say how it is called):
 
 | statement in the paper | documents | programs | output |
@@ -10,7 +12,7 @@ Which program and which output belong to which statement (all paths below `../sc
 | the circles, Lemma 10.5 | 923 §3 | `a923/join0.py`, `joink.py`, `circles.py` | `a923/run/join0.log`, `joink.log`, `circles.log` |
 | the wake beyond R⁽⁰⁾, Lemma 10.6 | 914, 923 | `a923/farres.py`, `wakearb.py`, `store_wake.py` | `a923/run/farres.log` |
 | the table of Section 10 | 923 §4 | `a923/total923.py` | `a923/run/total.log` |
-| Proposition 4.2 (condition (A)), Lemmas 12.1–12.6, 12.9–12.12 | 909, 916 | `a909/cell3.py`, `flowerr.py`, `formerr.py`, `mode8.py`, `osc8.py`, `osctail.py`; `a923/nodes.py` | `a909/run916/`, `a923/run/nodes.log` |
+| Proposition 4.2 (condition (A)), Lemmas 12.1–12.6, 12.9–12.12 | 909, 916 | `a909/cell3.py`, `flowerr.py`, `formerr.py`, `mode8.py`, `osc8.py`, `osctail.py`; `a923/nodes.py` | `a909/run916/` (last step with κ = 0.02: `final_kappa0.02.log`), `a923/run/nodes.log` |
 | the region r > R_∞, Lemmas 12.7, 12.8, 13.3, 13.4 | 909, 916, 917 | `a923/rinf.py`, `wakearb.py` | `a923/run/rinf.log` |
 | the flow in the multiplier, Lemma 12.13 | 922 §1 (7) | `a923/axis.py`, `usharp.py`, `geo923.py` | `a923/run/axis.log`, `usharp.log` |
 | two versions of the far wake, Lemma 12.14 | 919 §8 | `a923/twoflows923.py` | `a923/run/twoflows.log` |

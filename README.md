@@ -20,6 +20,7 @@ Private working archive for Ridgway Scott's Strouhal Prize (PPL 010): existence 
 | What was added for the complete paper | [`923`](prod/final_proof/923_the_complete_paper.md) |
 | Programs and logs | `prod/final_proof/scripts/a908/`, `prod/final_proof/scripts/a909/`, `prod/final_proof/scripts/a919/` to `a923/` |
 | Data (flow, functionals, solutions) | `prod/final_proof/data/re50/final/` and `prod/final_proof/data/re50/run915/` |
+| **How to repeat the computations** | [`REPRODUCE.md`](prod/final_proof/REPRODUCE.md) |
 | Guide to the folder and to the older documents | [`prod/final_proof/README.md`](prod/final_proof/README.md) |
 
 Documents 00–905 belong to an earlier attempt at Re = 65. It was not finished and is not used. It is kept for the record.

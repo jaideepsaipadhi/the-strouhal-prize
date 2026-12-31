@@ -36,7 +36,7 @@ def put(b,L):
         with open(t+'.part','wb') as f: f.write(b)
         os.replace(t+'.part',t);n['written']+=1
 for a,M in jobs.items():
-    p=os.path.join(base,a);print('   ',a,flush=True)
+    p=os.path.join(base,a);a[:5]=='data/' and print('   ',a,flush=True)
     if '' in M: b=open(p,'rb').read();put(lzma.decompress(b) if a.endswith('.xz') else b,M[''])
     else:
         with tarfile.open(p) as t:

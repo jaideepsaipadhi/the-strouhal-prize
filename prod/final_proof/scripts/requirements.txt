@@ -1,0 +1,7 @@
+# Python packages of the proof for Re = 50 (Python 3.13.18, Ubuntu 24.04, gcc 13.3.0)
+numpy==2.5.3
+scipy==1.18.1
+python-flint==0.9.0
+# only for the second bound of the residuals (a921/modal.py) and its tests
+finufft==2.6.0
+sympy==1.14.0
